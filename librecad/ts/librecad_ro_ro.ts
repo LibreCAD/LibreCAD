@@ -50710,15 +50710,5 @@ Sfârșit: (%8,%9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Alegeți o entitate pentru a afișa sau ascunde stratul acesteia</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Alegeți o entitate pentru a activa sau dezactiva imprimarea stratului acesteia</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Alegeți o entitate pentru a activa sau dezactiva modul de construcție al stratului acesteia</translation>
-    </message>
 </context>
 </TS>

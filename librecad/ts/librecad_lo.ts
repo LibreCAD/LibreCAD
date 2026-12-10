@@ -50633,15 +50633,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການເບິ່ງເຫັນເລເຢີ</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການພິມເລເຢີ</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບເລເຢີຊ່ວຍສ້າງ</translation>
-    </message>
 </context>
 </TS>

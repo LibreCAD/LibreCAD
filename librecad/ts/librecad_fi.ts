@@ -50716,15 +50716,5 @@ Loppu: (%8,%9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Näytä tai piilota kohteen taso valitsemalla kohde</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Ota kohteen tason tulostus käyttöön tai poista se käytöstä valitsemalla kohde</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Ota kohteen tason apuviivatila käyttöön tai poista se käytöstä valitsemalla kohde</translation>
-    </message>
 </context>
 </TS>

@@ -50702,16 +50702,6 @@ Fin: (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Seleccione una entidad para cambiar la visibilidad de la capa</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Seleccione una entidad para cambiar la impresión de la capa</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Seleccione una entidad para cambiar el estado de construcción de la capa</translation>
-    </message>
 </context>
 <context>
     <name>LC_ActionUCSCreate</name>

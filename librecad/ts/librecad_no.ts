@@ -50688,15 +50688,5 @@ Slutt: (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Velg et objekt for å vise eller skjule laget det ligger på</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Velg et objekt for å slå utskrift av laget det ligger på av eller på</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Velg et objekt for å slå konstruksjonsmodus for laget det ligger på av eller på</translation>
-    </message>
 </context>
 </TS>

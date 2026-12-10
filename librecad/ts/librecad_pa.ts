@@ -50663,15 +50663,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>ਪਰਤ ਦੀ ਦਿੱਖ ਬਦਲਣ ਲਈ ਐਂਟੀਟੀ ਚੁਣੋ</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>ਪਰਤ ਦੀ ਛਪਾਈ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ ਐਂਟੀਟੀ ਚੁਣੋ</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>ਪਰਤ ਦਾ ਕੰਸਟ੍ਰਕਸ਼ਨ ਮੋਡ ਬਦਲਣ ਲਈ ਐਂਟੀਟੀ ਚੁਣੋ</translation>
-    </message>
 </context>
 </TS>

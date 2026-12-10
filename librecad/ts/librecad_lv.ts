@@ -50712,15 +50712,5 @@ Beigas: (%8 ,%9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Izvēlieties objektu, lai mainītu slāņa redzamību</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Izvēlieties objektu, lai mainītu slāņa drukāšanu</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Izvēlieties objektu, lai mainītu slāņa konstruēšanas režīmu</translation>
-    </message>
 </context>
 </TS>

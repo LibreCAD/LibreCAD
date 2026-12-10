@@ -50714,15 +50714,5 @@ Koniec: (%8, %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Vyberte objekt na prepnutie viditeľnosti hladiny</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Vyberte objekt na prepnutie tlače hladiny</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Vyberte objekt na prepnutie konštrukčnej hladiny</translation>
-    </message>
 </context>
 </TS>

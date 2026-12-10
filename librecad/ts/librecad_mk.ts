@@ -50695,15 +50695,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>Изберете објект за промена на видливоста на слојот</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Изберете објект за промена на печатењето на слојот</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Изберете објект за промена на конструкцискиот режим на слојот</translation>
-    </message>
 </context>
 </TS>

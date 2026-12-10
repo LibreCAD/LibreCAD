@@ -50688,15 +50688,5 @@ Cartesian: (%2)%3
         <source>Select entity to toggle layer visibility</source>
         <translation>เลือกวัตถุเพื่อสลับการมองเห็นเลเยอร์ของวัตถุนั้น</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>เลือกวัตถุเพื่อสลับการพิมพ์เลเยอร์ของวัตถุนั้น</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>เลือกวัตถุเพื่อสลับสถานะเลเยอร์เส้นร่างของวัตถุนั้น</translation>
-    </message>
 </context>
 </TS>

@@ -50717,15 +50717,5 @@ Fin : (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Sélectionner une entité pour afficher ou masquer son calque</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Sélectionner une entité pour activer ou désactiver l'impression de son calque</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Sélectionner une entité pour activer ou désactiver le mode construction de son calque</translation>
-    </message>
 </context>
 </TS>

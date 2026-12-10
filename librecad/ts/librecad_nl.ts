@@ -50714,15 +50714,5 @@ Einde: (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Selecteer een object om de zichtbaarheid van de laag om te schakelen</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Selecteer een object om de constructiemodus van de laag om te schakelen</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Selecteer een object om het afdrukken van de laag om te schakelen</translation>
-    </message>
 </context>
 </TS>

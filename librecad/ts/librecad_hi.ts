@@ -50699,15 +50699,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>परत की दृश्यता बदलने के लिए इकाई चुनें</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>परत की प्रिंट सेटिंग बदलने के लिए इकाई चुनें</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>परत का निर्माण मोड बदलने के लिए इकाई चुनें</translation>
-    </message>
 </context>
 </TS>

@@ -50822,15 +50822,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>Выберите объект, чтобы изменить видимость его слоя</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Выберите объект, чтобы изменить режим построения его слоя</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Выберите объект, чтобы изменить печать его слоя</translation>
-    </message>
 </context>
 </TS>

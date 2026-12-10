@@ -50702,15 +50702,5 @@ Fund: (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Zgjidh një entitet për të shfaqur ose fshehur shtresën e tij</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Zgjidh një entitet për të aktivizuar ose çaktivizuar printimin e shtresës së tij</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Zgjidh një entitet për të aktivizuar ose çaktivizuar shtresën e tij si shtresë ndërtimi</translation>
-    </message>
 </context>
 </TS>

@@ -50700,15 +50700,5 @@ Polar: (%4 &lt;%)
         <source>Select entity to toggle layer visibility</source>
         <translation>בחר ישות לשינוי הנראות של השכבה שלה</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>בחר ישות לשינוי הגדרת ההדפסה של השכבה שלה</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>בחר ישות לשינוי מצב הבנייה של השכבה שלה</translation>
-    </message>
 </context>
 </TS>

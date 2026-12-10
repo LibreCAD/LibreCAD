@@ -50718,15 +50718,5 @@ Ende: (%8, %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Objekt wählen, um dessen Layer ein- oder auszublenden</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Objekt wählen, um das Drucken seines Layers ein- oder auszuschalten</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Objekt wählen, um den Konstruktionsmodus seines Layers ein- oder auszuschalten</translation>
-    </message>
 </context>
 </TS>

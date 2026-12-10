@@ -50706,15 +50706,5 @@ Befejezés: (%8,%9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Válasszon ki egy elemet a rétegének megjelenítéséhez vagy elrejtéséhez</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Válasszon ki egy elemet a rétege nyomtatásának be- vagy kikapcsolásához</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Válasszon ki egy elemet a rétege szerkesztési módjának be- vagy kikapcsolásához</translation>
-    </message>
 </context>
 </TS>

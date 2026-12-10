@@ -50717,15 +50717,5 @@ Fim: (%8,%9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Selecione uma entidade para mostrar ou ocultar a respetiva camada</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Selecione uma entidade para ativar ou desativar a impressão da respetiva camada</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Selecione uma entidade para ativar ou desativar o modo de construção da respetiva camada</translation>
-    </message>
 </context>
 </TS>

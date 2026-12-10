@@ -50701,15 +50701,5 @@ Amaiera: (%8, %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Hautatu entitate bat geruzaren ikusgarritasuna aldatzeko</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Hautatu entitate bat geruzaren inprimaketa aldatzeko</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Hautatu entitate bat geruzaren eraikuntza modua aldatzeko</translation>
-    </message>
 </context>
 </TS>

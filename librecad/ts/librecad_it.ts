@@ -50720,15 +50720,5 @@ Fine: (%8 , %9)</translation>
         <source>Select entity to toggle layer visibility</source>
         <translation>Selezionare un'entità per mostrare o nascondere il suo livello</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Selezionare un'entità per attivare o disattivare la stampa del suo livello</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Selezionare un'entità per attivare o disattivare la modalità costruzione del suo livello</translation>
-    </message>
 </context>
 </TS>

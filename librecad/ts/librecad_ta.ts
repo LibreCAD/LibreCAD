@@ -50683,15 +50683,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>அடுக்கின் தெரிவுநிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>அடுக்கின் அச்சிடும் நிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>அடுக்கின் கட்டுமான நிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
 </context>
 </TS>

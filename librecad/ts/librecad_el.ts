@@ -50707,15 +50707,5 @@ End: (%8 , %9)</source>
         <source>Select entity to toggle layer visibility</source>
         <translation>Επιλογή οντότητας για εμφάνιση ή απόκρυψη της στρώσης της</translation>
     </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
-        <source>Select entity to toggle layer print</source>
-        <translation>Επιλογή οντότητας για ενεργοποίηση ή απενεργοποίηση της εκτύπωσης της στρώσης της</translation>
-    </message>
-    <message>
-        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
-        <source>Select entity to toggle layer construction</source>
-        <translation>Επιλογή οντότητας για ενεργοποίηση ή απενεργοποίηση της λειτουργίας κατασκευής της στρώσης της</translation>
-    </message>
 </context>
 </TS>
