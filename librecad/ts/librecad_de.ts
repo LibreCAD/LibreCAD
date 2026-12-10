@@ -16720,7 +16720,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
-        <translation type="unfinished"></translation>
+        <translation>Dazwischen</translation>
     </message>
 </context>
 <context>

@@ -16719,7 +16719,7 @@ Isto pode recuperar desenhos guardados pelo LibreCAD 2.2.1, mas também irá rev
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
-        <translation type="unfinished"></translation>
+        <translation>Entre</translation>
     </message>
 </context>
 <context>
