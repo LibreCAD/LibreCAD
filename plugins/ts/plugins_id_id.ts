@@ -565,6 +565,10 @@ Ok to accept and start alignment.</source>
         <translation>Klik pilihan untuk mengaktifkan atau menonaktifkannya.
 Klik OK untuk menerima dan mulai menyelaraskan.</translation>
     </message>
+    <message>
+        <source>Align settings...</source>
+        <translation>Pengaturan penyelarasan...</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
