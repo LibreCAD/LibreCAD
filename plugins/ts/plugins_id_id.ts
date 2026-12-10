@@ -180,6 +180,29 @@ Catatan lingkaran: sebelum %6, sesudah %7
 Geometri lingkaran berulang (dibulatkan): %8
 Log: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Selesai.
+Pembaruan diminta: %1
+Lingkaran tidak berubah: %2
+Diabaikan (bukan lingkaran atau jari-jari tidak valid): %3
+Lingkaran tak terlihat dilewati: %4
+Dilewati karena identitas berulang atau geometri berulang setelah pembulatan: %5
+
+Catatan lingkaran: sebelum %6, sesudah %7
+Geometri lingkaran berulang (dibulatkan): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

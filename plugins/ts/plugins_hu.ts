@@ -180,6 +180,29 @@ Körbejegyzések: előtte %6, utána %7
 Ismétlődő körgeometria (kerekítve): %8
 Napló: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Kész.
+Kért frissítések: %1
+Változatlan körök: %2
+Kihagyva (nem kör vagy érvénytelen sugár): %3
+Kihagyott nem látható körök: %4
+Ismétlődő azonosító vagy kerekítés után ismétlődő geometria miatt kihagyva: %5
+
+Körbejegyzések: előtte %6, utána %7
+Ismétlődő körgeometria (kerekítve): %8
+Napló: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

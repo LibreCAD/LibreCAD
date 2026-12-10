@@ -180,6 +180,29 @@ Ringjoone kirjed: enne %6, pärast %7
 Korduv ringjoone geomeetria (ümardatud): %8
 Logi: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Taotletud uuendused: %1
+Muutmata ringjooned: %2
+Eiratud (pole ringjoon või raadius on vigane): %3
+Vahele jäetud nähtamatud ringjooned: %4
+Vahele jäetud korduva tunnuse või ümardamise järel korduva geomeetria tõttu: %5
+
+Ringjoone kirjed: enne %6, pärast %7
+Korduv ringjoone geomeetria (ümardatud): %8
+Logi: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

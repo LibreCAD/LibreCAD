@@ -180,6 +180,29 @@ Diametru nou: %5
 Geometrii de cerc repetate (rotunjite): %8
 Jurnal: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalizat.
+Actualizări solicitate: %1
+Cercuri neschimbate: %2
+Ignorate (nu sunt cercuri sau au rază nevalidă): %3
+Cercuri invizibile omise: %4
+Omise din cauza identității repetate sau geometriei repetate după rotunjire: %5
+
+Înregistrări de cercuri: înainte %6, după %7
+Geometrii de cerc repetate (rotunjite): %8
+Jurnal: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

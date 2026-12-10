@@ -180,6 +180,29 @@ Zapisi krožnic: prej %6, potem %7
 Ponovljena geometrija krožnic (zaokrožena): %8
 Dnevnik: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Končano.
+Zahtevane posodobitve: %1
+Nespremenjene krožnice: %2
+Prezrto (niso krožnice ali imajo neveljaven polmer): %3
+Preskočene nevidne krožnice: %4
+Preskočeno zaradi ponovljene identitete ali ponovljene geometrije po zaokrožitvi: %5
+
+Zapisi krožnic: prej %6, potem %7
+Ponovljena geometrija krožnic (zaokrožena): %8
+Dnevnik: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
