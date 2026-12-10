@@ -136,6 +136,17 @@ Use one of these methods:</source>
 หมายเหตุ: ใน LibreCAD รุ่นนี้ การเลือกหลายรายการในปลั๊กอินไม่น่าเชื่อถือ
 ใช้วิธีใดวิธีหนึ่งต่อไปนี้:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>กรองตามเลเยอร์หรือไม่?
+0 = ไม่ (ทุกเลเยอร์)
+1 = ใช่ (เลเยอร์ของวงกลมอ้างอิง หรือเลเยอร์ปัจจุบันหากป้อนเส้นผ่านศูนย์กลาง)
+2 = ใช่ (เลือกหรือป้อนชื่อเลเยอร์)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

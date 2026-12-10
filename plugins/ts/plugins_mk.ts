@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ЗАБЕЛЕШКА: Во оваа верзија на LibreCAD, повеќекратниот избор во приклучоците не е сигурен.
 Користете еден од овие начини:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Филтрирање по слој?
+0 = не (сите слоеви)
+1 = да (слојот на референтната кружница или тековниот слој ако е внесен дијаметар)
+2 = да (изберете или внесете име на слој)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ملاحظة: في نسخة LibreCAD هذه، التحديد المتعدد في الإضافات غير موثوق.
 استخدم إحدى هذه الطرق:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>التصفية حسب الطبقة؟
+0 = لا (كل الطبقات)
+1 = نعم (طبقة الدائرة المرجعية، أو الطبقة الحالية إذا أُدخل القطر)
+2 = نعم (اختر اسم طبقة أو أدخله)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

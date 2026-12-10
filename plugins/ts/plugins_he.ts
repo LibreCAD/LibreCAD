@@ -136,6 +136,17 @@ Use one of these methods:</source>
 הערה: בגרסה זו של LibreCAD, בחירה מרובה בתוספים אינה אמינה.
 השתמשו באחת מהשיטות הבאות:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>לסנן לפי שכבה?
+0 = לא (כל השכבות)
+1 = כן (שכבת מעגל הייחוס, או השכבה הנוכחית אם הקוטר הוזן ידנית)
+2 = כן (בחירה או הזנה של שם שכבה)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

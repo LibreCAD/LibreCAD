@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ध्यान दें: LibreCAD के इस संस्करण में प्लगइन में बहु-चयन विश्वसनीय नहीं है।
 इनमें से कोई एक तरीका अपनाएँ:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>परत के अनुसार छाँटें?
+0 = नहीं (सभी परतें)
+1 = हाँ (संदर्भ वृत्त की परत, या व्यास दर्ज किया हो तो वर्तमान परत)
+2 = हाँ (परत का नाम चुनें या दर्ज करें)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

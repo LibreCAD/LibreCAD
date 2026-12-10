@@ -136,6 +136,17 @@ Use one of these methods:</source>
 குறிப்பு: இந்த LibreCAD பதிப்பில் செருகுநிரல்களில் பல்தேர்வு நம்பகமாக இயங்காது.
 பின்வரும் முறைகளில் ஒன்றைப் பயன்படுத்தவும்:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>அடுக்கின்படி வடிகட்டவா?
+0 = இல்லை (அனைத்து அடுக்குகளும்)
+1 = ஆம் (குறிப்பு வட்டத்தின் அடுக்கு; விட்டம் உள்ளிடப்பட்டிருந்தால் தற்போதைய அடுக்கு)
+2 = ஆம் (அடுக்கின் பெயரைத் தேர்ந்தெடுக்கவும் அல்லது உள்ளிடவும்)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

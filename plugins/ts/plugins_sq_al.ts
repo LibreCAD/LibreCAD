@@ -136,6 +136,17 @@ Use one of these methods:</source>
 SHËNIM: Në këtë version të LibreCAD, përzgjedhja e shumëfishtë në shtojca nuk është e besueshme.
 Përdorni një nga këto mënyra:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Të filtrohet sipas shtresës?
+0 = jo (të gjitha shtresat)
+1 = po (shtresa e rrethit të referencës, ose shtresa aktuale nëse u dha diametri)
+2 = po (zgjidhni ose jepni emrin e një shtrese)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

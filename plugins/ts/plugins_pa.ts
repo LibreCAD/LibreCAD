@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ਨੋਟ: LibreCAD ਦੇ ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਪਲੱਗਇਨ ਵਿੱਚ ਬਹੁ-ਚੋਣ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਹੈ।
 ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਢੰਗ ਵਰਤੋ:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>ਲੇਅਰ ਮੁਤਾਬਕ ਛਾਂਟਣਾ ਹੈ?
+0 = ਨਹੀਂ (ਸਾਰੀਆਂ ਲੇਅਰਾਂ)
+1 = ਹਾਂ (ਹਵਾਲਾ ਚੱਕਰ ਦੀ ਲੇਅਰ, ਜਾਂ ਵਿਆਸ ਦਰਜ ਕੀਤਾ ਹੋਵੇ ਤਾਂ ਮੌਜੂਦਾ ਲੇਅਰ)
+2 = ਹਾਂ (ਲੇਅਰ ਦਾ ਨਾਂ ਚੁਣੋ ਜਾਂ ਦਰਜ ਕਰੋ)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

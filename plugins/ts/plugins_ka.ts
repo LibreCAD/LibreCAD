@@ -136,6 +136,17 @@ Use one of these methods:</source>
 შენიშვნა: LibreCAD-ის ამ ვერსიაში მოდულებში მრავალჯერადი არჩევა საიმედო არ არის.
 გამოიყენეთ ერთ-ერთი მეთოდი:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>გაიფილტროს ფენის მიხედვით?
+0 = არა (ყველა ფენა)
+1 = დიახ (საცნობარო წრის ფენა, ან მიმდინარე ფენა, თუ დიამეტრი შეიყვანეთ)
+2 = დიახ (აირჩიეთ ან შეიყვანეთ ფენის სახელი)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -135,6 +135,17 @@ Use one of these methods:</source>
 ໝາຍເຫດ: ໃນ LibreCAD ລຸ້ນນີ້ ການເລືອກຫຼາຍອັນໃນປລັກອິນບໍ່ໜ້າເຊື່ອຖື.
 ໃຊ້ວິທີໃດວິທີໜຶ່ງຕໍ່ໄປນີ້:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>ກັ່ນຕອງຕາມຊັ້ນບໍ?
+0 = ບໍ່ (ທຸກຊັ້ນ)
+1 = ແມ່ນ (ຊັ້ນຂອງວົງມົນອ້າງອີງ ຫຼື ຊັ້ນປັດຈຸບັນຖ້າປ້ອນເສັ້ນຜ່າກາງ)
+2 = ແມ່ນ (ເລືອກ ຫຼື ປ້ອນຊື່ຊັ້ນ)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
