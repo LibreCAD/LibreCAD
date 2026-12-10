@@ -428,6 +428,47 @@ TEST_CASE("Offset creation snapshots refuse unqualified derived source types",
     CHECK(f.graphic.countUndoCycles() == 0);
 }
 
+TEST_CASE("Offset creation snapshots refuse a destroyed enclosing graphic",
+          "[lc-offsetcurve][creation-sources][lifetime][asan]") {
+    REQUIRE(lc::test::application());
+    auto graphic = std::make_unique<Graphic>();
+    graphic->initForNewDocument();
+    RS_Block block(graphic.get(), RS_BlockData{"snapshot-block", {0, 0}, false});
+    auto* source = new RS_Line(&block, RS_Vector{0, 0}, RS_Vector{2, 0});
+    source->setLayer(graphic->getActiveLayer());
+    block.addEntity(source);
+    auto inputs = LC_OffsetCreationSources::capture(block, {source});
+    REQUIRE(inputs);
+    auto output = std::make_unique<RS_Line>(nullptr, RS_Vector{0, 1}, RS_Vector{2, 1});
+    output->setLayer(inputs->sources().front()->getLayer(false));
+    auto* privateLayer = output->getLayer(false);
+    graphic.reset();
+    CHECK_FALSE(inputs->matches(block));
+    CHECK_FALSE(inputs->localize({output.get()}, nullptr, false));
+    CHECK(output->getLayer(false) == privateLayer);
+    source->setLayer(nullptr);
+    block.setParent(nullptr);
+}
+
+TEST_CASE("Offset creation snapshots do not rebind after their document dies",
+          "[lc-offsetcurve][creation-sources][lifetime][asan]") {
+    REQUIRE(lc::test::application());
+    Graphic graphic;
+    graphic.initForNewDocument();
+    auto block = std::make_unique<RS_Block>(&graphic, RS_BlockData{"snapshot-block", {0, 0}, false});
+    auto* source = new RS_Line(block.get(), RS_Vector{0, 0}, RS_Vector{2, 0});
+    source->setLayer(graphic.getActiveLayer());
+    block->addEntity(source);
+    auto inputs = LC_OffsetCreationSources::capture(*block, {source});
+    REQUIRE(inputs);
+    auto output = std::make_unique<RS_Line>(nullptr, RS_Vector{0, 1}, RS_Vector{2, 1});
+    output->setLayer(inputs->sources().front()->getLayer(false));
+    auto* privateLayer = output->getLayer(false);
+    block.reset();
+    CHECK_FALSE(inputs->localize({output.get()}, nullptr, false));
+    CHECK(output->getLayer(false) == privateLayer);
+}
+
 TEST_CASE("Trim snapshots own detached limits and reject stale source values",
           "[lc-offsetcurve][creation-sources][trim-sources][asan]") {
     Fixture f; auto* target = f.line();

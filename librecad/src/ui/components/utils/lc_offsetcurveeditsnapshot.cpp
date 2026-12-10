@@ -455,6 +455,7 @@ struct LC_OffsetCreationSources::Data {
     };
     RS_Document* document;
     RS_Graphic* graphic = nullptr;
+    std::weak_ptr<void> documentLifetime, graphicLifetime;
     RS_Layer* activeLayer = nullptr;
     RS_Layer* documentLayer = nullptr;
     // Destroy frozen entities before their privately owned layer registry.
@@ -470,10 +471,11 @@ struct LC_OffsetCreationSources::Data {
     bool nestedLimit = false;
     bool worker = false;
     std::size_t bytes = 0;
-    explicit Data(RS_Document& doc) : document(&doc) {
+    explicit Data(RS_Document& doc) : document(&doc), documentLifetime(doc.watchLifetime()) {
         const RS_Entity* ancestor = &doc;
         for (unsigned i = 0; ancestor && i < 64; ++i, ancestor = ancestor->getParent())
             if ((graphic = const_cast<RS_Graphic*>(dynamic_cast<const RS_Graphic*>(ancestor)))) break;
+        if (graphic) graphicLifetime = graphic->watchLifetime();
         activeLayer = graphic ? graphic->getActiveLayer() : nullptr; documentLayer = doc.getLayer(false);
         for (auto* root : doc) topLevel.append(root);
     }
@@ -667,7 +669,8 @@ bool LC_OffsetCreationSources::matchesNested(const RS_Document& document, const 
 
 bool LC_OffsetCreationSources::matchesImpl(const RS_Document& document, const RS_Entity* ownedLimit) const {
     const auto& d = *m_data;
-    if (ownedLimit != d.detachedLimit || &document != d.document || !document.isOwner() || document.count() != d.topLevel.size() ||
+    if (d.documentLifetime.expired() || d.graphicLifetime.expired() ||
+        ownedLimit != d.detachedLimit || &document != d.document || !document.isOwner() || document.count() != d.topLevel.size() ||
         document.getLayer(false) != d.documentLayer || d.graphic->getActiveLayer() != d.activeLayer) return false;
     int index = 0; for (auto* member : document) if (member != d.topLevel[index++]) return false;
     for (const auto& layer : d.layers) {
@@ -750,6 +753,7 @@ RS_Entity* LC_OffsetCreationSources::original(const RS_Entity* frozen) const noe
 }
 bool LC_OffsetCreationSources::needsWorker() const noexcept { return m_data->worker; }
 bool LC_OffsetCreationSources::localize(const QList<RS_Entity*>& outputs, RS_Layer* active, bool useActive) const {
+    if (m_data->documentLifetime.expired() || m_data->graphicLifetime.expired()) return false;
     std::vector<RS_Entity*> pending(outputs.begin(), outputs.end()); std::set<RS_Entity*> seen;
     for (std::size_t i = 0; i < pending.size(); ++i) {
         auto* entity = pending[i];
