@@ -29534,72 +29534,72 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="31"/>
         <source>Position of point</source>
-        <translation type="unfinished"></translation>
+        <translation>Положення точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="47"/>
         <source>Selection operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Операції виділення</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="48"/>
         <source>Select points</source>
-        <translation type="unfinished"></translation>
+        <translation>Виділити точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="48"/>
         <source>Selecting points within selected area</source>
-        <translation type="unfinished"></translation>
+        <translation>Виділення точок у вибраній області</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="49"/>
         <source>Middle points</source>
-        <translation type="unfinished"></translation>
+        <translation>Проміжні точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="49"/>
         <source>Draw points in the middle of line between two points</source>
-        <translation type="unfinished"></translation>
+        <translation>Креслить проміжні точки на лінії між двома точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="52"/>
         <source>Other point operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Інші операції з точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
         <source>Line of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Лінія точок</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
         <source>Creation of several points along specified direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Створення кількох точок у заданому напрямку</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="54"/>
         <source>Lattice of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Решітка точок</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="54"/>
         <source>Creation of lattice of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Створення решітки точок</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="66"/>
         <source>Point operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Операції з точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="69"/>
         <source>Paste to points</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставити в точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="70"/>
         <source>Perform paste from clipboard, inserting copied content into positions of selected points</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставляє вміст буфера обміну в розташування виділених точок</translation>
     </message>
 </context>
 <context>
