@@ -1394,6 +1394,10 @@ berlawanan arah jarum jam.</translation>
         <source>format error in %1</source>
         <translation>terjadi kesalahan format di %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informasi</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

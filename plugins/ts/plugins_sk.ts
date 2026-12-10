@@ -1395,6 +1395,10 @@ proti smeru hodinových ručičiek.</translation>
         <source>format error in %1</source>
         <translation>chyba formátu v %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informácia</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

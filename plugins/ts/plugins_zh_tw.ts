@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>%1 中的格式錯誤</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>資訊</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ vastupäeva.</translation>
         <source>format error in %1</source>
         <translation>vormingu viga: %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

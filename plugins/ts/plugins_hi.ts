@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>%1 में प्रारूप त्रुटि</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>जानकारी</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>%1 で形式エラーが発生しました</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

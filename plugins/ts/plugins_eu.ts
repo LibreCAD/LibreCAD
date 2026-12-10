@@ -1395,6 +1395,10 @@ erloju-orratzen kontra.</translation>
         <source>format error in %1</source>
         <translation>formato okerra %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

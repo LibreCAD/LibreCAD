@@ -1395,6 +1395,10 @@ merge
         <source>format error in %1</source>
         <translation>eroare de format în %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informații</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

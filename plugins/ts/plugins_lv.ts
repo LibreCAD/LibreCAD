@@ -1395,6 +1395,10 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <source>format error in %1</source>
         <translation>formāta kļūda %1.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

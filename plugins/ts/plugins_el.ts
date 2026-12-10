@@ -1400,6 +1400,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>σφάλμα μορφής στο %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Πληροφορίες</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

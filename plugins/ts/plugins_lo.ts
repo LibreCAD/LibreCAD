@@ -1391,6 +1391,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>ຮູບແບບຜິດພາດໃນ %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ຂໍ້ມູນ</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

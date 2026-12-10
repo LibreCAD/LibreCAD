@@ -1395,6 +1395,10 @@ Vastapäivään.</translation>
         <source>format error in %1</source>
         <translation>muotovirhe kohteessa %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Tiedot</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

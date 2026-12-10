@@ -1390,6 +1390,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>%1 இல் வடிவமைப்பு பிழை</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ tegen de klok in.</translation>
         <source>format error in %1</source>
         <translation>formaatfout in %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1397,6 +1397,10 @@ En sentit antihorari.</translation>
         <source>format error in %1</source>
         <translation>error de format en %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ v nasprotni smeri urinega kazalca.</translation>
         <source>format error in %1</source>
         <translation>napaka v obliki v %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -157,7 +157,7 @@ void picPunto::processFile(Document_Interface *doc)
     processFilePic(&infile);
     infile.close ();
 
-    QMessageBox::information(this, "Info", QString(tr("%1 objects imported")).arg(cnt) );
+    QMessageBox::information(this, tr("Information"), QString(tr("%1 objects imported")).arg(cnt) );
     currDoc = NULL;
 }
 
@@ -179,7 +179,7 @@ void picPunto::drawLine()
             i++;
             break;
         } else {
-            QMessageBox::information(this, "Info", QString(tr("picPunto drawLine: first point is empty %1")).arg(i));
+            QMessageBox::information(this, tr("Information"), QString(tr("picPunto drawLine: first point is empty %1")).arg(i));
         }
     }
     for (; i < dataList.size(); ++i) {
@@ -192,7 +192,7 @@ void picPunto::drawLine()
             prevP = nextP;
             cnt++;
         } else {
-            QMessageBox::information(this, "Info", QString(tr("picPunto drawLine: next point is empty %1")).arg(i));
+            QMessageBox::information(this, tr("Information"), QString(tr("picPunto drawLine: next point is empty %1")).arg(i));
         }
     }
     while (!dataList.isEmpty())

@@ -1395,6 +1395,10 @@ anti-auricular.</translation>
         <source>format error in %1</source>
         <translation>error de formato en %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

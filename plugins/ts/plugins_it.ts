@@ -1395,6 +1395,10 @@ in senso antiorario.</translation>
         <source>format error in %1</source>
         <translation>Errore formato in %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazione</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

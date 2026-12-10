@@ -1391,6 +1391,10 @@ ellentétes irányban.</translation>
         <source>format error in %1</source>
         <translation>%1 formátumhiba</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

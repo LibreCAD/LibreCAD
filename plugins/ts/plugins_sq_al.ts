@@ -1395,6 +1395,10 @@ Kundër orës.</translation>
         <source>format error in %1</source>
         <translation>gabim formati në %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

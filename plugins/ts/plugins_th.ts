@@ -1394,6 +1394,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>ข้อผิดพลาดรูปแบบใน %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ข้อมูล</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>ошибка формата в %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Информация</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>format error in %1</source>
         <translation>ფორმატის შეცდომა %1-ში</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

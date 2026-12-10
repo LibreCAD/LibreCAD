@@ -1395,6 +1395,10 @@ Gündelik bir şekilde.</translation>
         <source>format error in %1</source>
         <translation>format hatası %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Bilgi</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
