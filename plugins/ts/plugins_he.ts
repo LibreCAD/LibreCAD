@@ -210,4 +210,163 @@
             <translation>הפרדה</translation>
         </message>
     </context>
+<context>
+    <name>LC_List</name>
+    <message>
+        <source>ARC</source>
+        <translation>קשת</translation>
+    </message>
+    <message>
+        <source>CIRCLE</source>
+        <translation>מעגל</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>סגור</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>צבע</translation>
+    </message>
+    <message>
+        <source>Column/Row Spacing</source>
+        <translation>מרווח עמודה/שורה</translation>
+    </message>
+    <message>
+        <source>Columns/Rows</source>
+        <translation>עמודות/שורות</translation>
+    </message>
+    <message>
+        <source>DIMALIGNED</source>
+        <translation>מידה מיושרת</translation>
+    </message>
+    <message>
+        <source>DIMANGULAR</source>
+        <translation>מידת זווית</translation>
+    </message>
+    <message>
+        <source>DIMDIAMETRIC</source>
+        <translation>מידת קוטר</translation>
+    </message>
+    <message>
+        <source>DIMLEADER</source>
+        <translation>קו שיוך של מידה</translation>
+    </message>
+    <message>
+        <source>DIMLINEAR</source>
+        <translation>מידה ליניארית</translation>
+    </message>
+    <message>
+        <source>DIMRADIAL</source>
+        <translation>מידה רדיאלית</translation>
+    </message>
+    <message>
+        <source>ELLIPSE</source>
+        <translation>אליפסה</translation>
+    </message>
+    <message>
+        <source>Empty Entity</source>
+        <translation>ישות ריקה</translation>
+    </message>
+    <message>
+        <source>HATCH</source>
+        <translation>קווקוו</translation>
+    </message>
+    <message>
+        <source>IMAGE</source>
+        <translation>תמונה</translation>
+    </message>
+    <message>
+        <source>Insertion point</source>
+        <translation>נקודת הכנסה</translation>
+    </message>
+    <message>
+        <source>LINE</source>
+        <translation>קו</translation>
+    </message>
+    <message>
+        <source>Layer</source>
+        <translation>שכבה</translation>
+    </message>
+    <message>
+        <source>Line thickness</source>
+        <translation>עובי קו</translation>
+    </message>
+    <message>
+        <source>Line type</source>
+        <translation>סוג קו</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>לא</translation>
+    </message>
+    <message>
+        <source>POINT</source>
+        <translation>נקודה</translation>
+    </message>
+    <message>
+        <source>POLYLINE</source>
+        <translation>פוליליין</translation>
+    </message>
+    <message>
+        <source>Rotation</source>
+        <translation>סיבוב</translation>
+    </message>
+    <message>
+        <source>SPLINE</source>
+        <translation>ספליין</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>קנה מידה</translation>
+    </message>
+    <message>
+        <source>TEXT</source>
+        <translation>טקסט</translation>
+    </message>
+    <message>
+        <source>UNKNOWN</source>
+        <translation>לא ידוע</translation>
+    </message>
+    <message>
+        <source>Vertices</source>
+        <translation>קודקודים</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>כן</translation>
+    </message>
+    <message>
+        <source>area</source>
+        <translation>שטח</translation>
+    </message>
+    <message>
+        <source>circumference</source>
+        <translation>היקף</translation>
+    </message>
+    <message>
+        <source>final angle</source>
+        <translation>זווית סופית</translation>
+    </message>
+    <message>
+        <source>from point</source>
+        <translation>מנקודה</translation>
+    </message>
+    <message>
+        <source>initial angle</source>
+        <translation>זווית ראשונית</translation>
+    </message>
+    <message>
+        <source>length</source>
+        <translation>אורך</translation>
+    </message>
+    <message>
+        <source>radius</source>
+        <translation>רדיוס</translation>
+    </message>
+    <message>
+        <source>to point</source>
+        <translation>לנקודה</translation>
+    </message>
+</context>
 </TS>

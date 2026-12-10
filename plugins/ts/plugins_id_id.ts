@@ -210,4 +210,107 @@
             <translation>Jarak</translation>
         </message>
     </context>
+<context>
+    <name>LC_List</name>
+    <message>
+        <source>Closed</source>
+        <translation>Tertutup</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Warna</translation>
+    </message>
+    <message>
+        <source>Column/Row Spacing</source>
+        <translation>Jarak Kolom/Baris</translation>
+    </message>
+    <message>
+        <source>Columns/Rows</source>
+        <translation>Kolom/Baris</translation>
+    </message>
+    <message>
+        <source>DIMALIGNED</source>
+        <translation>DIMENSI SEJAJAR</translation>
+    </message>
+    <message>
+        <source>DIMDIAMETRIC</source>
+        <translation>DIMENSI DIAMETRAL</translation>
+    </message>
+    <message>
+        <source>DIMLEADER</source>
+        <translation>GARIS PETUNJUK</translation>
+    </message>
+    <message>
+        <source>DIMLINEAR</source>
+        <translation>DIMENSI LINEAR</translation>
+    </message>
+    <message>
+        <source>DIMRADIAL</source>
+        <translation>DIMENSI RADIAL</translation>
+    </message>
+    <message>
+        <source>Empty Entity</source>
+        <translation>Entitas Kosong</translation>
+    </message>
+    <message>
+        <source>HATCH</source>
+        <translation>ARSIRAN</translation>
+    </message>
+    <message>
+        <source>IMAGE</source>
+        <translation>GAMBAR</translation>
+    </message>
+    <message>
+        <source>Insertion point</source>
+        <translation>Titik Penyisipan</translation>
+    </message>
+    <message>
+        <source>Layer</source>
+        <translation>Lapisan</translation>
+    </message>
+    <message>
+        <source>Line thickness</source>
+        <translation>Ketebalan garis</translation>
+    </message>
+    <message>
+        <source>Line type</source>
+        <translation>Jenis garis</translation>
+    </message>
+    <message>
+        <source>Rotation</source>
+        <translation>Rotasi</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skala</translation>
+    </message>
+    <message>
+        <source>UNKNOWN</source>
+        <translation>TIDAK DIKETAHUI</translation>
+    </message>
+    <message>
+        <source>circumference</source>
+        <translation>keliling</translation>
+    </message>
+    <message>
+        <source>final angle</source>
+        <translation>sudut akhir</translation>
+    </message>
+    <message>
+        <source>from point</source>
+        <translation>dari titik</translation>
+    </message>
+    <message>
+        <source>initial angle</source>
+        <translation>sudut awal</translation>
+    </message>
+    <message>
+        <source>length</source>
+        <translation>panjang</translation>
+    </message>
+    <message>
+        <source>to point</source>
+        <translation>ke titik</translation>
+    </message>
+</context>
 </TS>
