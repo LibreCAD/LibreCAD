@@ -17317,5 +17317,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Välj linje</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Välj entitet att duplicera</translation>
+    </message>
 </context>
 </TS>

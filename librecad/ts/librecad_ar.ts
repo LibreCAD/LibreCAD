@@ -17364,5 +17364,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>اختر خطًا</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>حدد الكيان المراد تكراره</translation>
+    </message>
 </context>
 </TS>

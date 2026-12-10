@@ -17342,5 +17342,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Alegeți linia</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Alegeți entitatea de duplicat</translation>
+    </message>
 </context>
 </TS>

@@ -17326,5 +17326,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Velg linje</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Velg entitet som skal dupliseres</translation>
+    </message>
 </context>
 </TS>

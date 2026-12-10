@@ -17323,5 +17323,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>เลือกเส้น</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>เลือกวัตถุที่จะทำสำเนา</translation>
+    </message>
 </context>
 </TS>

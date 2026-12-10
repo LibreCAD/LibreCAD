@@ -17354,5 +17354,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Изаберите линију</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Изаберите објекат за дупликацију</translation>
+    </message>
 </context>
 </TS>

@@ -17369,5 +17369,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>选择直线</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>选择要复制的实体</translation>
+    </message>
 </context>
 </TS>

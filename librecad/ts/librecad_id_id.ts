@@ -17332,5 +17332,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Pilih Garis</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Pilih entitas untuk digandakan</translation>
+    </message>
 </context>
 </TS>

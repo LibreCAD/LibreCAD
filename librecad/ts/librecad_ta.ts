@@ -17320,5 +17320,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>நகல் செய்ய வேண்டிய பொருளைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>

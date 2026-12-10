@@ -17333,5 +17333,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Select Line</source>
         <translation>Vali joon</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Vali dubleeritav element</translation>
+    </message>
 </context>
 </TS>

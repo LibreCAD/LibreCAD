@@ -17342,5 +17342,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Izvēlieties līniju</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Izvēlieties objektu, ko dublēt</translation>
+    </message>
 </context>
 </TS>

@@ -17368,5 +17368,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Vybrat čáru</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Vybrat prvek k duplikaci</translation>
+    </message>
 </context>
 </TS>

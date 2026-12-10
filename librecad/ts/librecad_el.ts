@@ -17358,5 +17358,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Επιλογή γραμμής</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Επιλογή οντότητας για αντιγραφή</translation>
+    </message>
 </context>
 </TS>

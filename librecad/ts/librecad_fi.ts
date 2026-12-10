@@ -17364,5 +17364,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select Line</source>
         <translation>Valitse viiva</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Valitse monistettava kohde</translation>
+    </message>
 </context>
 </TS>

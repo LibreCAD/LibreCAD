@@ -17444,5 +17444,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>線を選択</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>複製する図形を選択</translation>
+    </message>
 </context>
 </TS>

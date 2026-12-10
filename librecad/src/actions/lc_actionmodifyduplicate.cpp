@@ -143,7 +143,7 @@ void LC_ActionModifyDuplicate::doPreparePreviewEntities(QMouseEvent *e, [[maybe_
 void LC_ActionModifyDuplicate::updateMouseButtonHints(){
     switch (getStatus()){
         case SelectEntity:
-            updateMouseWidgetTR("Select entity to duplicate", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select entity to duplicate"), "Cancel");
             break;
         default:
             LC_AbstractActionWithPreview::updateMouseButtonHints();

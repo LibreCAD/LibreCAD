@@ -17359,5 +17359,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Виберіть лінію</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Виберіть об'єкт для дублювання</translation>
+    </message>
 </context>
 </TS>

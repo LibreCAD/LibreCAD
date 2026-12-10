@@ -17345,5 +17345,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Selezionare la linea</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Selezionare l'entità da duplicare</translation>
+    </message>
 </context>
 </TS>

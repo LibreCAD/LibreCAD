@@ -17334,5 +17334,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>აირჩიეთ ხაზი</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>აირჩიეთ ობიექტი, რომელიც უნდა გაკოპირდეს</translation>
+    </message>
 </context>
 </TS>

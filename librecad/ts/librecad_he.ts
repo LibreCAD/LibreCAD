@@ -17310,5 +17310,9 @@ This block cannot be inserted.</source>
         <source>Select Initial Point</source>
         <translation>בחירת נקודה ראשונה</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>בחר ישות לשכפול</translation>
+    </message>
 </context>
 </TS>

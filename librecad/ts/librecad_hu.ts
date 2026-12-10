@@ -17342,5 +17342,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select Line</source>
         <translation>A vonal kiválasztása</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Az elem kiválasztása a duplikáláshoz</translation>
+    </message>
 </context>
 </TS>

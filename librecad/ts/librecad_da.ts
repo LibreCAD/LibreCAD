@@ -17337,5 +17337,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select Line</source>
         <translation>Vælg linje</translation>
     </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Vælg objekt, der skal kopieres</translation>
+    </message>
 </context>
 </TS>
