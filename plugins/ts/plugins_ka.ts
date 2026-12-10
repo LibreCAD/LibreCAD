@@ -193,7 +193,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="178"/>
         <location filename="../list/list.cpp" line="220"/>
         <source>in point</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="92"/>
@@ -203,12 +203,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="97"/>
         <source>from point</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="100"/>
         <source>to point</source>
-        <translation type="unfinished"></translation>
+        <translation>ბოლო წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="105"/>
@@ -219,7 +219,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="110"/>
         <source>Angle in XY plane</source>
-        <translation type="unfinished"></translation>
+        <translation>კუთხე XY სიბრტყეში</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="111"/>
@@ -236,7 +236,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="133"/>
         <location filename="../list/list.cpp" line="143"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ცენტრის წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
@@ -248,12 +248,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="124"/>
         <source>initial angle</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი კუთხე</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="125"/>
         <source>final angle</source>
-        <translation type="unfinished"></translation>
+        <translation>საბოლოო კუთხე</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="132"/>
