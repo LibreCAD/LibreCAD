@@ -17217,7 +17217,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="196"/>
         <source>Create</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ້າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="209"/>
@@ -17232,7 +17232,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັບເດດ</translation>
     </message>
 </context>
 </TS>
