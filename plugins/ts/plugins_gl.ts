@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Escolla un círculo de referencia (clic esquerdo).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Xanela (2 puntos)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Escoller un por un</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primeiro recanto da xanela (prema para indicar o punto)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Segundo recanto da xanela (prema para indicar o punto)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

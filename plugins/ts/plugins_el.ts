@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Επιλέξτε κύκλο αναφοράς (αριστερό κλικ).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Παράθυρο (2 σημεία)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Επιλογή ένα προς ένα</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Πρώτη γωνία παραθύρου (κλικ για ορισμό σημείου)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Δεύτερη γωνία παραθύρου (κλικ για ορισμό σημείου)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Alegeți un cerc de referință (clic stânga).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Fereastră (2 puncte)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Selectează unul câte unul</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primul colț al ferestrei (clic pentru a indica punctul)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Al doilea colț al ferestrei (clic pentru a indica punctul)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

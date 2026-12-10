@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Bir referans çember seçin (sol tıklama).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Pencere (2 nokta)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Tek tek seç</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Pencerenin ilk köşesi (noktayı belirtmek için tıklayın)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Pencerenin ikinci köşesi (noktayı belirtmek için tıklayın)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

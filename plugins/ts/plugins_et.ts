@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Vali võrdlusringjoon (vasakklõps).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Aken (2 punkti)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Vali ükshaaval</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Akna esimene nurk (punkti määramiseks klõpsa)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Akna teine nurk (punkti määramiseks klõpsa)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

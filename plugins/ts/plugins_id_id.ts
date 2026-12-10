@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Pilih lingkaran acuan (klik kiri).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Jendela (2 titik)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Pilih satu per satu</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Sudut pertama jendela (klik untuk menentukan titik)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Sudut kedua jendela (klik untuk menentukan titik)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Válasszon referenciakört (bal kattintás).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Ablak (2 pont)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Kijelölés egyenként</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Az ablak első sarka (kattintson a pont megadásához)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Az ablak második sarka (kattintson a pont megadásához)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
