@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Vai pievienot vēl vienu riņķa līniju?</translation>
+        <source>Select another circle?</source>
+        <translation>Vai atlasīt vēl vienu riņķa līniju?</translation>
     </message>
 </context>
 <context>

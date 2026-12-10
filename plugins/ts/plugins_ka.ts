@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>დაემატოს კიდევ ერთი წრე?</translation>
+        <source>Select another circle?</source>
+        <translation>აირჩეს კიდევ ერთი წრე?</translation>
     </message>
 </context>
 <context>

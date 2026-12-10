@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Hozzáad még egy kört?</translation>
+        <source>Select another circle?</source>
+        <translation>Kijelöl még egy kört?</translation>
     </message>
 </context>
 <context>

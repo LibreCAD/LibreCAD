@@ -118,8 +118,8 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Voleu afegir un altre cercle?</translation>
+        <source>Select another circle?</source>
+        <translation>Voleu seleccionar un altre cercle?</translation>
     </message>
 </context>
 <context>

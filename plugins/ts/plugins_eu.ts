@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Beste zirkulu bat gehitu?</translation>
+        <source>Select another circle?</source>
+        <translation>Beste zirkulu bat hautatu?</translation>
     </message>
 </context>
 <context>

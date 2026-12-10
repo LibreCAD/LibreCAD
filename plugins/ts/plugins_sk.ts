@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Pridať ďalšiu kružnicu?</translation>
+        <source>Select another circle?</source>
+        <translation>Vybrať ďalšiu kružnicu?</translation>
     </message>
 </context>
 <context>

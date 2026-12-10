@@ -115,8 +115,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>ເພີ່ມວົງມົນອີກອັນບໍ?</translation>
+        <source>Select another circle?</source>
+        <translation>ເລືອກວົງມົນອີກອັນບໍ?</translation>
     </message>
 </context>
 <context>

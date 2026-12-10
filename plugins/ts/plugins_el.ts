@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Να προστεθεί άλλος ένας κύκλος;</translation>
+        <source>Select another circle?</source>
+        <translation>Να επιλεγεί άλλος ένας κύκλος;</translation>
     </message>
 </context>
 <context>

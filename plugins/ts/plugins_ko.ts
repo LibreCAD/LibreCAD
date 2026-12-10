@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>원을 하나 더 추가하시겠습니까?</translation>
+        <source>Select another circle?</source>
+        <translation>원을 하나 더 선택하시겠습니까?</translation>
     </message>
 </context>
 <context>

@@ -116,8 +116,8 @@
     </message>
 
     <message>
-        <source>Add another circle?</source>
-        <translation>Einen weiteren Kreis hinzufügen?</translation>
+        <source>Select another circle?</source>
+        <translation>Einen weiteren Kreis auswählen?</translation>
     </message>
 </context>
 <context>
