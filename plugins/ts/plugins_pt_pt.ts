@@ -350,7 +350,7 @@ primeiro ponto base, segundo ponto base, primeiro ponto alvo, segundo ponto alvo
     <message>
         <location filename="../list/list.cpp" line="217"/>
         <source>Vertices</source>
-        <translation>Vertices</translation>
+        <translation>Vértices</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="231"/>
