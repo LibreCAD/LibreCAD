@@ -17965,47 +17965,47 @@ Isso pode recuperar desenhos salvos pelo LibreCAD 2.2.1, mas também revelará e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="117"/>
         <source>Style of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Estilo da cota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="138"/>
         <source>Has style override</source>
-        <translation type="unfinished"></translation>
+        <translation>Possui substituição de estilo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="138"/>
         <source>Whether dimension has dimension style override or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se a cota possui substituição de estilo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="193"/>
         <source>Flip Arrow 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Seta 1 invertida</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="193"/>
         <source>Indicates whether first arrow of the dimension is flipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se a primeira seta da cota está invertida</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="198"/>
         <source>Flip Arrow 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Seta 2 invertida</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="198"/>
         <source>Indicates whether second arrow of the dimension is flipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se a segunda seta da cota está invertida</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="203"/>
         <source>Arrow size</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamanho da seta</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="203"/>
         <source>Specifies size of the dimension arrowhead (DIMASZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Especifica o tamanho da ponta de seta da cota (variável DIMASZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
@@ -18030,12 +18030,12 @@ Isso pode recuperar desenhos salvos pelo LibreCAD 2.2.1, mas também revelará e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Center mark size</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamanho da marca de centro</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Especifica o tamanho da marca de centro da cota (variável DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="224"/>
