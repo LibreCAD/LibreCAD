@@ -904,7 +904,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;ახალი&lt;/i&gt;</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -919,7 +919,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;"ახალი"&lt;/i&gt;&lt;br&gt;შეიყვანეთ სახელი&lt;br&gt;ახალი ფენისთვის&lt;br&gt;(საჭიროების შემთხვევაში?)&lt;br&gt;ნიშნების დასახაზად.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="250"/>
