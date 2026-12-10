@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>ਵਿੰਡੋ ਦਾ ਦੂਜਾ ਕੋਨਾ (ਬਿੰਦੂ ਦੱਸਣ ਲਈ ਕਲਿੱਕ ਕਰੋ)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ਲੇਅਰ ਦਾ ਨਾਂ ਖਾਲੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>ਟਿਕਾਣਾ ਲੇਅਰ (ਮੌਜੂਦਾ ਚੁਣੋ ਜਾਂ ਨਵਾਂ ਨਾਂ ਲਿਖੋ):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ਲੇਅਰ ਦਾ ਨਾਂ:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

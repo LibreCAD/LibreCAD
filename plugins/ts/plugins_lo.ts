@@ -100,6 +100,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>ມຸມທີສອງຂອງກອບ (ຄລິກເພື່ອກຳນົດຈຸດ)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ຊື່ຊັ້ນຫວ່າງເປົ່າ.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>ຊັ້ນປາຍທາງ (ເລືອກຊັ້ນທີ່ມີຢູ່ ຫຼື ພິມຊື່ໃໝ່):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ຊື່ຊັ້ນ:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

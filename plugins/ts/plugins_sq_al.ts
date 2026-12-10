@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Këndi i dytë i dritares (klikoni për të caktuar pikën)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Emri i shtresës është bosh.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Shtresa e synuar (zgjidhni një ekzistuese ose shkruani një të re):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Emri i shtresës:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

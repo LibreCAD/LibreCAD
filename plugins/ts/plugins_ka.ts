@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>ფანჯრის მეორე კუთხე (წერტილის მისათითებლად დააწკაპუნეთ)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ფენის სახელი ცარიელია.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>სამიზნე ფენა (აირჩიეთ არსებული ან შეიყვანეთ ახალი):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ფენის სახელი:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

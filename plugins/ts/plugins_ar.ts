@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>الزاوية الثانية للنافذة (انقر لتحديد النقطة)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>اسم الطبقة فارغ.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>الطبقة المستهدفة (اختر طبقة موجودة أو اكتب اسمًا جديدًا):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>اسم الطبقة:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

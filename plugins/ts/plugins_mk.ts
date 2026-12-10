@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Втор агол на прозорецот (кликнете за да ја зададете точката)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Името на слојот е празно.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Целен слој (изберете постоен или внесете нов):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Име на слојот:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

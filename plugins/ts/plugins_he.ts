@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>פינה שנייה של החלון (לחצו לקביעת הנקודה)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>שם השכבה ריק.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>שכבת יעד (בחרו שכבה קיימת או הקלידו שם חדש):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>שם השכבה:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

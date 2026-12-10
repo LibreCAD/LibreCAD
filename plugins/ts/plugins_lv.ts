@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Loga otrais stūris (noklikšķiniet, lai norādītu punktu)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Slāņa nosaukums ir tukšs.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mērķa slānis (izvēlieties esošu vai ierakstiet jaunu):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Slāņa nosaukums:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

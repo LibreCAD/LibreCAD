@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>சாளரத்தின் இரண்டாவது மூலை (புள்ளியைக் குறிப்பிட சொடுக்கவும்)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>அடுக்கின் பெயர் காலியாக உள்ளது.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>இலக்கு அடுக்கு (ஏற்கனவே உள்ளதைத் தேர்ந்தெடுக்கவும் அல்லது புதிய பெயரை உள்ளிடவும்):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>அடுக்கின் பெயர்:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

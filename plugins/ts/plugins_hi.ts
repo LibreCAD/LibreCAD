@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>विंडो का दूसरा कोना (बिंदु तय करने के लिए क्लिक करें)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>परत का नाम खाली है।</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>लक्ष्य परत (मौजूदा परत चुनें या नई परत का नाम टाइप करें):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>परत का नाम:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
