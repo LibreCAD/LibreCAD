@@ -819,6 +819,10 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>Preparing to import points.</source>
         <translation>Pontok importálásának előkészítése.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

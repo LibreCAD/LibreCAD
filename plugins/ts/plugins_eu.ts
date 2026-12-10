@@ -823,6 +823,10 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>Preparing to import points.</source>
         <translation>Puntuak inportatzeko prestatzen.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

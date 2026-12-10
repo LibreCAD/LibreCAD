@@ -823,6 +823,10 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>Preparing to import points.</source>
         <translation>Připravuje se import bodů.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -823,6 +823,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>กำลังเตรียมนำเข้าจุด</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -823,6 +823,10 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>Preparing to import points.</source>
         <translation>Priprava uvoza točk.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

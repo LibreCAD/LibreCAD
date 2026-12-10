@@ -823,6 +823,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>बिंदु आयात करने की तैयारी की जा रही है।</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

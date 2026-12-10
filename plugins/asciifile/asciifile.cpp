@@ -285,7 +285,7 @@ void dibPunto::checkAccept()
 
     errmsg.clear();
     if (failGUI(&errmsg)) {
-        QMessageBox::critical ( this, "Sample plugin", errmsg );
+        QMessageBox::critical ( this, tr("Error"), errmsg );
         errmsg.clear();
         return;
     }

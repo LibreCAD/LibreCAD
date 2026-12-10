@@ -823,6 +823,10 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>Preparing to import points.</source>
         <translation>Puntenimport voorbereiden.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

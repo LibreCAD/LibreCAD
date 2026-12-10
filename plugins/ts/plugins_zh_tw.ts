@@ -823,6 +823,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>正在準備匯入點。</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

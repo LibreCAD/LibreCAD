@@ -819,6 +819,10 @@ premier point de base, deuxième point de base, premier point cible, deuxième p
         <source>Preparing to import points.</source>
         <translation>Préparation de l’importation des points.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erreur</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

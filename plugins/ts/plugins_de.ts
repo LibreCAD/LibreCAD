@@ -819,6 +819,10 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
         <source>Preparing to import points.</source>
         <translation>Punktimport wird vorbereitet.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

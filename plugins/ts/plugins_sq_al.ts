@@ -823,6 +823,10 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>Preparing to import points.</source>
         <translation>Po përgatitet importimi i pikave.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

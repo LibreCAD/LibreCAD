@@ -821,6 +821,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>ກຳລັງກະກຽມນຳເຂົ້າຈຸດ.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

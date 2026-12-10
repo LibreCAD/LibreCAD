@@ -823,6 +823,10 @@ Prvá méta, druhá méta, prvý cieľ, druhý cieľ.</translation>
         <source>Preparing to import points.</source>
         <translation>Pripravuje sa import bodov.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

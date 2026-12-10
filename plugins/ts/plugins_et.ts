@@ -823,6 +823,10 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>Preparing to import points.</source>
         <translation>Punktide importimise ettevalmistamine.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

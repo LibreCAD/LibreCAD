@@ -823,6 +823,10 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Preparing to import points.</source>
         <translation>Menyiapkan impor titik.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

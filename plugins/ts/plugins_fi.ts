@@ -823,6 +823,10 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>Preparing to import points.</source>
         <translation>Valmistellaan pisteiden tuontia.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Virhe</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

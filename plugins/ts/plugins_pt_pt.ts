@@ -823,6 +823,10 @@ primeiro ponto base, segundo ponto base, primeiro ponto alvo, segundo ponto alvo
         <source>Preparing to import points.</source>
         <translation>A preparar a importação de pontos.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

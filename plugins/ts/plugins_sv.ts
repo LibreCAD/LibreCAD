@@ -819,6 +819,10 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>Preparing to import points.</source>
         <translation>Förbereder import av punkter.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -823,6 +823,10 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>Preparing to import points.</source>
         <translation>Noktaların içe aktarımı hazırlanıyor.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

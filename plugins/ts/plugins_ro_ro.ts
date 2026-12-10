@@ -823,6 +823,10 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>Preparing to import points.</source>
         <translation>Se pregătește importul punctelor.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Eroare</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

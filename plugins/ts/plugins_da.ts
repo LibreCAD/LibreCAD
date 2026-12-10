@@ -815,6 +815,10 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>Preparing to import points.</source>
         <translation>Forbereder import af punkter.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

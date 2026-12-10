@@ -823,6 +823,10 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>Preparing to import points.</source>
         <translation>Tiek gatavota punktu importēšana.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

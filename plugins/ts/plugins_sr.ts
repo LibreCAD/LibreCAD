@@ -822,6 +822,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>Припрема увоза тачака.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Грешка</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

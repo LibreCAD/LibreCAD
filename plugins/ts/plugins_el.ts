@@ -828,6 +828,10 @@ first base, second base, first target, second target.</source>
         <source>Preparing to import points.</source>
         <translation>Προετοιμασία εισαγωγής σημείων.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

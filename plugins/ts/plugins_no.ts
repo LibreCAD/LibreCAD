@@ -822,6 +822,10 @@ først basis, andre basis, første mål, andre mål.</translation>
         <source>Preparing to import points.</source>
         <translation>Forbereder import av punkter.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
