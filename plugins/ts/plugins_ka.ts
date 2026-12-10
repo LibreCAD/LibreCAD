@@ -1023,7 +1023,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="115"/>
         <source>Pressure angle (deg)</source>
-        <translation>წნევის კუთხე (გრად.)</translation>
+        <translation>მოდების კუთხე (გრად.)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="112"/>
@@ -1093,7 +1093,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="128"/>
         <source>Draw pressure line?</source>
-        <translation>წნევის ხაზის დახაზვა?</translation>
+        <translation>მოდების ხაზის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="129"/>
