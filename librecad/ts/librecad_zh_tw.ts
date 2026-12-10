@@ -17389,5 +17389,23 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>設定星芒數量</translation>
     </message>
+    <message>
+        <source>Specify line direction angle
+or [x|y|p|number|edges|distance]</source>
+        <translation>指定線段方向角度
+或 [x|y|p|number|edges|distance]</translation>
+    </message>
+    <message>
+        <source>Specify edge points mode
+[none|start|end|both|distance]</source>
+        <translation>指定端點模式
+[none|start|end|both|distance]</translation>
+    </message>
+    <message>
+        <source>Specify fixed distance between points
+or [x|y|p|number|edges]</source>
+        <translation>指定點之間的固定距離
+或 [x|y|p|number|edges]</translation>
+    </message>
 </context>
 </TS>

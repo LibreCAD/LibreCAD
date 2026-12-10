@@ -17472,5 +17472,17 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>星芒数を設定</translation>
     </message>
+    <message>
+        <source>Specify line direction angle
+or [x|y|p|number|edges|distance]</source>
+        <translation>線の方向角度を指定
+または [x|y|p|number|edges|distance]</translation>
+    </message>
+    <message>
+        <source>Specify edge points mode
+[none|start|end|both|distance]</source>
+        <translation>端点モードを指定
+[none|start|end|both|distance]</translation>
+    </message>
 </context>
 </TS>
