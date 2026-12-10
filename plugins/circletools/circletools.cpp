@@ -121,7 +121,7 @@ struct EscBlockerGuard {
 static bool promptOperationDialog(QWidget* parent, int& outOp) {
     outOp = 0; // safety default
     QDialog dlg(parent);
-    dlg.setWindowTitle(QStringLiteral("CircleTools"));
+    dlg.setWindowTitle(CircleToolsPlugin::tr("CircleTools"));
 
     QVBoxLayout* lay = new QVBoxLayout(&dlg);
 
@@ -474,7 +474,7 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
 
     if (outSel.isEmpty()) {
         QMessageBox::information(parent,
-                                 QStringLiteral("CircleTools"),
+                                 CircleToolsPlugin::tr("CircleTools"),
                                  CircleToolsPlugin::tr("No visible circles have centers in the window."));
         return false;
     }
@@ -485,7 +485,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
     outSel.clear();
     if (!doc) return false;
 
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     QSet<qulonglong> seenIds;
     QSet<QString> seenGeom;
@@ -555,7 +555,7 @@ static bool collectCirclesForBatchOps(Document_Interface* doc,
     if (!doc) return false;
 
     QMessageBox box(parent);
-    box.setWindowTitle(QStringLiteral("CircleTools"));
+    box.setWindowTitle(CircleToolsPlugin::tr("CircleTools"));
     box.setText(CircleToolsPlugin::tr("Select circles to change their diameter:\n\n"
                                    "NOTE: In your LibreCAD build, plugin multi-select is unreliable.\n"
                                    "Use one of these methods:"));
@@ -599,7 +599,7 @@ void CircleToolsPlugin::ensureLayerExists(Document_Interface* doc, const QString
 bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* parent, RefCircle& outRef) {
     if (!doc) return false;
 
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     // Give user a cancel-safe option (no CAD action needed).
     QMessageBox box(parent);
@@ -647,7 +647,7 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
 
 bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* parent, int& outMode, QString& outLayerName) {
     int m = 0;
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
     const QString msg =
         CircleToolsPlugin::tr("Filter by layer?\n"
                               "0 = no (all layers)\n"
@@ -675,7 +675,7 @@ bool CircleToolsPlugin::promptTolerance(Document_Interface* doc, QWidget* parent
     bool ok = false;
     const double tol = QInputDialog::getDouble(
         parent,
-        QStringLiteral("CircleTools"),
+        CircleToolsPlugin::tr("CircleTools"),
         CircleToolsPlugin::tr("Diameter tolerance (drawing units):"),
         0.001,   // default
         0.0,     // min
@@ -691,7 +691,7 @@ bool CircleToolsPlugin::promptTolerance(Document_Interface* doc, QWidget* parent
 
 
 void CircleToolsPlugin::opFindMoveToLayer(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     RefCircle ref;
     if (!promptReferenceCircle(doc, parent, ref)) return;
@@ -825,7 +825,7 @@ void CircleToolsPlugin::opFindMoveToLayer(Document_Interface* doc, QWidget* pare
 
 
 void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     const CircleStats statsBefore = scanCircleStats(doc);
     logSep();
@@ -922,7 +922,7 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
 }
 
 void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
 	const CircleStats statsBefore = scanCircleStats(doc);
     logSep();
@@ -1040,7 +1040,7 @@ void CircleToolsPlugin::execComm(Document_Interface* doc, QWidget* parent, QStri
         case 2: opResizeSelected(doc, parent); break;
         case 3: opFindResize(doc, parent); break;
         default:
-            warn(parent, QStringLiteral("CircleTools"), QStringLiteral("Invalid choice."));
+            warn(parent, CircleToolsPlugin::tr("CircleTools"), QStringLiteral("Invalid choice."));
             break;
     }
 }
