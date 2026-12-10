@@ -17507,5 +17507,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>กำหนดจำนวนแฉก</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>เลือกส่วนโค้งของวงกลมหรือส่วนโค้งของวงรี</translation>
+    </message>
 </context>
 </TS>

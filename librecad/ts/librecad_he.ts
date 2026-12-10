@@ -17478,5 +17478,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>בחרו קו, קשת או מעגל</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>בחרו את נקודת הסיום של המרווח</translation>
+    </message>
 </context>
 </TS>

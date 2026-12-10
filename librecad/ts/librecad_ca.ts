@@ -17573,5 +17573,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Defineix els radis d'arrodoniment (exterior, interior)</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Seleccioneu el punt final de la interrupció</translation>
+    </message>
 </context>
 </TS>

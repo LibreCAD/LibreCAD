@@ -17514,5 +17514,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>აირჩიეთ ხაზი, რკალი ან წრეწირი</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>აირჩიეთ წყვეტის ბოლო წერტილი</translation>
+    </message>
 </context>
 </TS>

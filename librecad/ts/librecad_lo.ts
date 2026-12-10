@@ -17539,5 +17539,9 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>ເລືອກເສັ້ນ</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>ເລືອກສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງຮີ</translation>
+    </message>
 </context>
 </TS>

@@ -17492,5 +17492,9 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>வட்டவில் அல்லது நீள்வட்ட வில்லைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>
