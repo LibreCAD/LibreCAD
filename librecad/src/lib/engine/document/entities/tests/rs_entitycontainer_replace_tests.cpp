@@ -20,9 +20,15 @@ void initializeSettings() {
 }
 struct AtomicContainer : RS_EntityContainer {
     using RS_EntityContainer::RS_EntityContainer;
-    using RS_EntityContainer::RetiredDocumentPolicy;
-    using RS_EntityContainer::RetiredEntityPolicy;
     using RS_EntityContainer::replaceOwnedEntities;
+
+    auto replaceRetiringDocuments(std::vector<std::unique_ptr<RS_Entity>> &&incoming) {
+        return replaceOwnedEntities(std::move(incoming), RetiredDocumentPolicy::Retire);
+    }
+
+    auto replaceDeferringEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming) {
+        return replaceOwnedEntities(std::move(incoming), RetiredDocumentPolicy::Reject, RetiredEntityPolicy::Defer);
+    }
 };
 std::vector<std::unique_ptr<RS_Entity>> replacement() {
     std::vector<std::unique_ptr<RS_Entity>> result;
@@ -188,7 +194,7 @@ TEST_CASE("Owned replacement safely retires nested document selection domains",
     CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(refused)), std::invalid_argument);
     REQUIRE(refused.size() == 1); CHECK(refused.front().get() == incoming);
     CHECK(target.first() == block); CHECK(outerRetired.destroyed == 0);
-    auto notification = target.replaceOwnedEntities(std::move(refused), AtomicContainer::RetiredDocumentPolicy::Retire);
+    auto notification = target.replaceRetiringDocuments(std::move(refused));
     CHECK(target.first() == incoming); CHECK(outerRetired.destroyed == 0); CHECK(innerRetired.destroyed == 0);
     CHECK(outerRetired.changes == 0); CHECK(innerRetired.changes == 0); CHECK(surviving.changes == 0);
     REQUIRE_FALSE(graphic.getSelection()->isEmpty()); CHECK(graphic.getSelection()->first() == borrowed);
@@ -223,7 +229,7 @@ TEST_CASE("Retired document callbacks cannot leave dangling selection notificati
     bool published = false; DestroyGraphic destroyGraphic; destroyGraphic.graphic = &graphic; destroyGraphic.published = &published;
     block->getSelection()->addListener(&destroyGraphic); OuterObserver outer; graphic->getSelection()->addListener(&outer);
     auto input = replacement();
-    auto notification = target.replaceOwnedEntities(std::move(input), AtomicContainer::RetiredDocumentPolicy::Retire);
+    auto notification = target.replaceRetiringDocuments(std::move(input));
     CHECK(destroyGraphic.destroyed == 0); CHECK(outer.changes == 0);
     published = true; notification.notify();
     CHECK_FALSE(graphic); CHECK(destroyGraphic.destroyed == 1); CHECK(destroyGraphic.changes == 0);
@@ -245,7 +251,7 @@ TEST_CASE("Unnotified replacement still releases retired document trees",
     block->getSelection()->addListener(&observer);
     {
         auto input = replacement();
-        auto notification = target.replaceOwnedEntities(std::move(input), AtomicContainer::RetiredDocumentPolicy::Retire);
+        auto notification = target.replaceRetiringDocuments(std::move(input));
         CHECK(observer.destroyed == 0);
     }
     CHECK(observer.destroyed == 1);
@@ -326,15 +332,13 @@ TEST_CASE("Deferred child retirement preserves document-domain refusal",
     bool destroyed=false;
     target.addEntity(new ObservedLine(&target,destroyed));
     auto input=replacement();
-    auto notification=target.replaceOwnedEntities(std::move(input),
-        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer);
+    auto notification=target.replaceDeferringEntities(std::move(input));
     CHECK_FALSE(destroyed);
     CHECK(target.getMin()==RS_Vector(100,200));
     notification.notify(); CHECK(destroyed);
     target.clear();
     auto *block=new RS_Block(&target,RS_BlockData("retired",{0,0},false)); target.addEntity(block);
     input=replacement();
-    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(input),
-        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer), std::invalid_argument);
+    CHECK_THROWS_AS(target.replaceDeferringEntities(std::move(input)), std::invalid_argument);
     CHECK(target.first()==block); CHECK(input.size()==1);
 }

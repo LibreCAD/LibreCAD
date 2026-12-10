@@ -478,7 +478,7 @@ namespace {
         // 2^24. Their three products and sum are exact binary64 integers below
         // 2^50, so the projection needs no arbitrary-precision intermediates.
         constexpr double integerLimit = 0x1p23;
-        const auto smallInteger = [](double value) {
+        const auto smallInteger = [integerLimit](double value) {
             return std::abs(value) <= integerLimit && std::trunc(value) == value;
         };
         if (std::numeric_limits<double>::radix == 2 && std::numeric_limits<double>::digits >= 53 &&
