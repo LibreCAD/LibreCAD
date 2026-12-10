@@ -897,6 +897,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>פנימי</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>סימונים - מופעלים</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>שבירה - מופעלת</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

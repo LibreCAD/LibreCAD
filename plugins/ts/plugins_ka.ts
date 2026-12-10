@@ -897,6 +897,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>შიგნიდან</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ტიკები - ჩართული</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>გაწყვეტები - ჩართული</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

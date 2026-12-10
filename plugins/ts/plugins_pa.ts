@@ -891,6 +891,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ਅੰਦਰ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ਟਿਕਸ - ਚਾਲੂ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ਬ੍ਰੇਕ - ਚਾਲੂ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

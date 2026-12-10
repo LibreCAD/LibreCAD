@@ -897,6 +897,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>अंदर</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>टिक - चालू</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ब्रेक - चालू</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

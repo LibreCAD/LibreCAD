@@ -897,6 +897,14 @@ v nasprotni smeri urinega kazalca.</translation>
         <source>Inside</source>
         <translation>Notranjost</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Oznake - vklopljeno</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prekinitve - vklopljeno</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

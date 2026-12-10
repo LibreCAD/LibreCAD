@@ -884,6 +884,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ທາງໃນ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ຂີດໝາຍ - ເປີດ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ການຕັດ - ເປີດ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
