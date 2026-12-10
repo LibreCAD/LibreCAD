@@ -13446,6 +13446,10 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>إطار (كبير)</translation>
     </message>
+    <message>
+        <source>darkorange</source>
+        <translation>برتقالي داكن</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13450,6 +13450,10 @@ Tahad sa seda asendada?</translation>
         <source>skyblue</source>
         <translation>taevasinine</translation>
     </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Tumeoranž</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13448,6 +13448,14 @@ Chcete ho nahradiť?</translation>
         <source>skyblue</source>
         <translation>modrá oblohy</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Hnedá</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Tmavá oranžová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

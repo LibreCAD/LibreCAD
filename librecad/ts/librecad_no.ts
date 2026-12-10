@@ -13389,6 +13389,14 @@ Vil du erstatte den?</translation>
         <source>Border (large)</source>
         <translation>Kantlinje (stor)</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Brun</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Mørk oransje</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

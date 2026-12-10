@@ -13481,6 +13481,14 @@ Vai vēlaties to aizvietot?</translation>
         <source>skyblue</source>
         <translation>debeszils</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Brūns</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Tumši oranžs</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13437,6 +13437,14 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Divide (large)</source>
         <translation>Linie-două puncte (mare)</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Maro</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Portocaliu închis</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

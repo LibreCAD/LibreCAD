@@ -13465,6 +13465,14 @@ Wilt u het vervangen?</translation>
         <source>skyblue</source>
         <translation>hemelsblauw</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Bruin</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Donkeroranje</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

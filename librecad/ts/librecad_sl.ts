@@ -13475,6 +13475,14 @@ Ali ga želite nadomestiti?</translation>
         <source>skyblue</source>
         <translation>nebesno modra</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>rjava</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>temno oranžna</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

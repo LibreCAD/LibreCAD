@@ -13428,6 +13428,10 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>เส้นขอบ (ใหญ่)</translation>
     </message>
+    <message>
+        <source>darkorange</source>
+        <translation>ส้มแก่</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

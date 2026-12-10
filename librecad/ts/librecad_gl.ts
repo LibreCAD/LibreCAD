@@ -13443,6 +13443,14 @@ Quere reemprazalo?</translation>
         <source>white</source>
         <translation>branco</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Marrón</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Laranxa escuro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

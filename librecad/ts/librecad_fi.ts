@@ -13481,6 +13481,14 @@ Haluatko korvata sen?</translation>
         <source>skyblue</source>
         <translation>taivaan sininen</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Ruskea</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Tummanoranssi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

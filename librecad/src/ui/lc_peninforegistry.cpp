@@ -345,6 +345,8 @@ void LC_PenInfoRegistry::registerColorNames(){
     (void)QT_TRANSLATE_NOOP("QObject", "lightyellow");
     (void)QT_TRANSLATE_NOOP("QObject", "white");
     (void)QT_TRANSLATE_NOOP("QObject", "skyblue");
+    (void)QT_TRANSLATE_NOOP("QObject", "brown");
+    (void)QT_TRANSLATE_NOOP("QObject", "darkorange");
 
     // register QT colors
     const QStringList &colorNamesList = QColor::colorNames();

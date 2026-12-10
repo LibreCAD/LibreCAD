@@ -13483,6 +13483,14 @@ Ordeztu nahi duzu?</translation>
         <source>skyblue</source>
         <translation>zeru-kolorea</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Marroia</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Laranja iluna</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

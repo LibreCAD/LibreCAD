@@ -13414,6 +13414,14 @@ Vil du overskrive den?</translation>
         <source>skyblue</source>
         <translation>himmelblå</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Brun</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Mørk orange</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13472,6 +13472,14 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>ਹਾਸ਼ੀਆ (ਵੱਡਾ)</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>ਭੂਰਾ</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>ਗੂੜ੍ਹਾ ਸੰਤਰੀ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13507,6 +13507,14 @@ Voleu substituir-ho?</translation>
         <source>skyblue</source>
         <translation>blau cel</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Marró</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Taronja fosc</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

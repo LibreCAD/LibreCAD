@@ -13478,6 +13478,14 @@ Czy chcesz zastąpić?</translation>
         <source>skyblue</source>
         <translation>błękitny</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Brązowy</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Ciemny pomarańczowy</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

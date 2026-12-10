@@ -13474,6 +13474,14 @@ Apakah Anda ingin menggantinya?</translation>
         <source>skyblue</source>
         <translation>biru langit</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Coklat</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Oranye Gelap</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

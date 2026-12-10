@@ -13472,6 +13472,14 @@ Do you want to replace it?</source>
         <source>skyblue</source>
         <translation>gökyüzü mavisi</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Kahverengi</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Koyu Turuncu</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

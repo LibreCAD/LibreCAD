@@ -13485,6 +13485,14 @@ Do you want to replace it?</source>
         <source>skyblue</source>
         <translation>γαλάζιο ουρανού</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Καφέ</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Σκούρο πορτοκαλί</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

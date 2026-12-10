@@ -13490,6 +13490,14 @@ Lecseréli?</translation>
         <source>skyblue</source>
         <translation>égszínkék</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Barna</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Sötétnarancs</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

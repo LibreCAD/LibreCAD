@@ -13405,6 +13405,14 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>גבול (גדול)</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>חום</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>כתום כהה</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

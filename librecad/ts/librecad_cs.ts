@@ -13515,6 +13515,14 @@ Přejete si ho přepsat?</translation>
         <source>skyblue</source>
         <translation>nebesky modrá</translation>
     </message>
+    <message>
+        <source>brown</source>
+        <translation>Hnědá</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>tmavě oranžová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
