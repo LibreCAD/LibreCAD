@@ -1083,7 +1083,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="126"/>
         <source>Draw base circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>საბაზო წრის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="127"/>
