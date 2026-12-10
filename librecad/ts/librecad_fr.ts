@@ -13669,12 +13669,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="88"/>
         <source>Moving or rotating operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Déplacement ou rotation</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="89"/>
         <source>Move / Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Déplacer / Copier</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="89"/>
@@ -13689,12 +13689,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="90"/>
         <source>Rotate of selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Faire pivoter les entités sélectionnées</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="93"/>
         <source>Duplicating or mirroring</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplication ou symétrie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="94"/>
@@ -13704,7 +13704,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="94"/>
         <source>Duplicate selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Dupliquer la sélection</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="95"/>
@@ -13714,12 +13714,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="95"/>
         <source>Mirror selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Effectuer une symétrie de la sélection</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="98"/>
         <source>Scaling and stretching</source>
-        <translation type="unfinished"></translation>
+        <translation>Mise à l’échelle et étirement</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="99"/>
@@ -13729,7 +13729,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="99"/>
         <source>Selection scaling</source>
-        <translation type="unfinished"></translation>
+        <translation>Mettre la sélection à l’échelle</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
@@ -13739,7 +13739,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
         <source>Stretch selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Étirer la sélection</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="103"/>
