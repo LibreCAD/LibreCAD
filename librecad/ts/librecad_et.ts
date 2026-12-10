@@ -13442,6 +13442,14 @@ Tahad sa seda asendada?</translation>
         <source>lightyellow</source>
         <translation>helekollane</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>valge</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>taevasinine</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

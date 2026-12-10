@@ -13470,6 +13470,14 @@ Czy chcesz zastąpić?</translation>
         <source>lightyellow</source>
         <translation>jasnożółty</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>biały</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>błękitny</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

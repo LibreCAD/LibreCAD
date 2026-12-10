@@ -13407,6 +13407,14 @@ Do you want to replace it?</source>
         <source>lightyellow</source>
         <translation>ljusgul</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>vit</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>himmelsblå</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

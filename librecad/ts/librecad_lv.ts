@@ -13473,6 +13473,14 @@ Vai vēlaties to aizvietot?</translation>
         <source>lightyellow</source>
         <translation>gaiši dzeltens</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>balts</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>debeszils</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

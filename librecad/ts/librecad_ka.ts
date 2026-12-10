@@ -13428,6 +13428,14 @@ Do you want to replace it?</source>
         <source>lightyellow</source>
         <translation>ღია ყვითელი</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>თეთრი</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>ცისფერი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

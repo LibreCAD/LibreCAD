@@ -13475,6 +13475,14 @@ Ordeztu nahi duzu?</translation>
         <source>lightyellow</source>
         <translation>hori argia</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>zuria</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>zeru-kolorea</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

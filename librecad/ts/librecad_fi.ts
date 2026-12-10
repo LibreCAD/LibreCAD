@@ -13473,6 +13473,14 @@ Haluatko korvata sen?</translation>
         <source>lightyellow</source>
         <translation>vaalean keltainen</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>valkoinen</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>taivaan sininen</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

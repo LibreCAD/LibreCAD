@@ -13581,6 +13581,14 @@ Do you want to replace it?</source>
         <source>lightyellow</source>
         <translation>淡い黄</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>白</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>スカイブルー</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

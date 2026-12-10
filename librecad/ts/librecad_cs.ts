@@ -13507,6 +13507,14 @@ Přejete si ho přepsat?</translation>
         <source>lightyellow</source>
         <translation>světle žlutá</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>bílá</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>nebesky modrá</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13467,6 +13467,14 @@ Ali ga želite nadomestiti?</translation>
         <source>lightyellow</source>
         <translation>svetlo rumena</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>bela</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>nebesno modra</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

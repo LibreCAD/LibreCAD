@@ -13440,6 +13440,14 @@ Chcete ho nahradiť?</translation>
         <source>lightyellow</source>
         <translation>svetlá žltá</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>biela</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>modrá oblohy</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

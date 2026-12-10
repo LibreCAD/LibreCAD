@@ -13439,6 +13439,10 @@ Quere reemprazalo?</translation>
         <source>lightyellow</source>
         <translation>amarelo claro</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>branco</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13477,6 +13477,14 @@ Do you want to replace it?</source>
         <source>lightyellow</source>
         <translation>ανοιχτό κίτρινο</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>λευκό</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>γαλάζιο ουρανού</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

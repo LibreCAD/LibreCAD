@@ -13482,6 +13482,14 @@ Lecseréli?</translation>
         <source>lightyellow</source>
         <translation>világossárga</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>fehér</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>égszínkék</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

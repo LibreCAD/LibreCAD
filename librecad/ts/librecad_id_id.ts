@@ -13466,6 +13466,14 @@ Apakah Anda ingin menggantinya?</translation>
         <source>lightyellow</source>
         <translation>kuning terang</translation>
     </message>
+    <message>
+        <source>white</source>
+        <translation>putih</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>biru langit</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
