@@ -17363,7 +17363,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="81"/>
         <source>Text to insert</source>
-        <translation type="unfinished"></translation>
+        <translation>உள்ளிட வேண்டிய உரை</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="94"/>

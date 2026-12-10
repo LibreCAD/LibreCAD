@@ -17365,7 +17365,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="81"/>
         <source>Text to insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekst som skal settes inn</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="94"/>
