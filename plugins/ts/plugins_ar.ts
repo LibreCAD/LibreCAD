@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>إذا تم تحديد 'الاحتفاظ بالكائنات الأصلية'،
+فستنسخ المحاذاة الكائنات المحددة بدلاً من نقلها.
+
+إذا تم تحديد 'حدد النقاط الأساسية أولاً'،
+فستطلب المحاذاة نقاط المحاذاة بالترتيب
+الأساس الأول، الأساس الثاني، الهدف الأول، الهدف الثاني.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

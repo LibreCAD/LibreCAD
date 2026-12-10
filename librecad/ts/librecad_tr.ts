@@ -15857,7 +15857,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="205"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Çizginin uzunluğu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="212"/>
@@ -17118,7 +17118,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="115"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Çizginin uzunluğu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="122"/>

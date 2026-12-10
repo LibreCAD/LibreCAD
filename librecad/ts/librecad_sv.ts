@@ -15859,7 +15859,7 @@ Detta kan återställa ritningar som sparats av LibreCAD 2.2.1, men visar även 
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="205"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Linjens längd</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="212"/>
@@ -17120,7 +17120,7 @@ Detta kan återställa ritningar som sparats av LibreCAD 2.2.1, men visar även 
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="115"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Linjens längd</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="122"/>

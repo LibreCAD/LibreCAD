@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ 'ਮੂਲ ਆਬਜੈਕਟਸ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਚੁਣੇ ਆਬਜੈਕਟਾਂ ਨੂੰ ਹਿਲਾਉਣ ਦੀ ਬਜਾਏ ਉਹਨਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਬਣਾਏਗੀ।
+
+ਜੇ 'ਪਹਿਲਾਂ ਬੇਸ ਬਿੰਦੂ ਦੱਸੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨਮੈਂਟ ਬਿੰਦੂ ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਪੁੱਛੇ ਜਾਣਗੇ:
+ਪਹਿਲਾ ਬੇਸ, ਦੂਜਾ ਬੇਸ, ਪਹਿਲਾ ਟੀਚਾ, ਦੂਜਾ ਟੀਚਾ।</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

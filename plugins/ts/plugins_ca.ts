@@ -96,7 +96,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si està marcada l'opció 'Mantingueu els objectes originals',
+la funció Alinea copiarà els objectes seleccionats en lloc de moure'ls.
+
+Si està marcada l'opció 'Especifiqueu els punts base primer',
+la funció Alinea demanarà els punts d'alineació en aquest ordre:
+primer punt base, segon punt base, primer punt de destinació, segon punt de destinació.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
