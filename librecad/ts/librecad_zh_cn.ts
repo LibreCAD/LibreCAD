@@ -24006,22 +24006,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="35"/>
         <source>Line</source>
-        <translation type="unfinished"></translation>
+        <translation>直线</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="36"/>
         <source>Arc tangental</source>
-        <translation type="unfinished"></translation>
+        <translation>相切圆弧</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="37"/>
         <source>Arc radius</source>
-        <translation type="unfinished"></translation>
+        <translation>相切圆弧：半径</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="38"/>
         <source>Arc angle</source>
-        <translation type="unfinished"></translation>
+        <translation>相切圆弧：角度</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="39"/>
@@ -24031,12 +24031,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="43"/>
         <source>Segment type</source>
-        <translation type="unfinished"></translation>
+        <translation>段类型</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="43"/>
         <source>Defines type of polyline&apos;s segment to be created)</source>
-        <translation type="unfinished"></translation>
+        <translation>指定要创建的多段线段的类型</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="51"/>
@@ -24066,17 +24066,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="69"/>
         <source>If selected, arc will be clockwise, otherwise - counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>选中时圆弧按顺时针方向绘制，否则按逆时针方向绘制</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>闭合</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
         <source>Connects endpoints of the polyline so closed contour is created</source>
-        <translation type="unfinished"></translation>
+        <translation>连接多段线的端点以形成闭合轮廓</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
@@ -24091,7 +24091,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="86"/>
         <source>Generic commands for polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>多段线通用命令</translation>
     </message>
 </context>
 <context>
