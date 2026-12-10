@@ -180,6 +180,29 @@ Registros de círculos: antes %6, depois %7
 Geometrias de círculos repetidas (arredondadas): %8
 Registro: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Concluído.
+Atualizações solicitadas: %1
+Círculos inalterados: %2
+Ignorados (não são círculos ou têm raio inválido): %3
+Círculos invisíveis ignorados: %4
+Ignorados por identidade repetida ou geometria repetida após arredondamento: %5
+
+Registros de círculos: antes %6, depois %7
+Geometrias de círculos repetidas (arredondadas): %8
+Registro: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

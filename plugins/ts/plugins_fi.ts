@@ -180,6 +180,29 @@ Ympyrätietueet: ennen %6, jälkeen %7
 Toistuva ympyrägeometria (pyöristetty): %8
 Loki: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Pyydetyt päivitykset: %1
+Muuttumattomat ympyrät: %2
+Ohitetut (eivät ole ympyröitä tai säde on virheellinen): %3
+Ohitetut näkymättömät ympyrät: %4
+Ohitettu toistuva tunniste tai toistuva pyöristetty geometria: %5
+
+Ympyrätietueet: ennen %6, jälkeen %7
+Toistuva ympyrägeometria (pyöristetty): %8
+Loki: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

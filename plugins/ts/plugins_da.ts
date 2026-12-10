@@ -180,6 +180,29 @@ Cirkelposter: før %6, efter %7
 Gentaget cirkelgeometri (afrundet): %8
 Log: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Færdig.
+Anmodede opdateringer: %1
+Uændrede cirkler: %2
+Ignoreret (ikke cirkler eller ugyldig radius): %3
+Usynlige cirkler sprunget over: %4
+Gentaget identitet eller gentaget afrundet geometri sprunget over: %5
+
+Cirkelposter: før %6, efter %7
+Gentaget cirkelgeometri (afrundet): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

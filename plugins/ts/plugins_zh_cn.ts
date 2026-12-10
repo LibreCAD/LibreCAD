@@ -180,6 +180,29 @@ Log: %9</source>
 重复的圆几何（经舍入）：%8
 日志：%9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>已完成。
+请求更新的圆：%1
+未更改的圆：%2
+忽略（非圆或半径无效）：%3
+跳过的不可见圆：%4
+跳过的重复标识或舍入后重复的几何：%5
+
+圆记录：更新前 %6，更新后 %7
+重复的圆几何（经舍入）：%8
+日志：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

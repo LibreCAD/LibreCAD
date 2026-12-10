@@ -900,15 +900,15 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
     logLine(QStringLiteral("AFTER  %1").arg(statsText(statsAfter)));
 
     info(parent, title,
-         QStringLiteral("Done (this run).\n"
-                        "Circles changed: %1\n"
-                        "Circles unchanged: %2\n"
-                        "Ignored (not circles / invalid): %3\n"
-                        "Skipped invisible (undo/history): %4\n"
-                        "Skipped duplicates (wrappers): %5\n\n"
-                        "Circles in drawing: before %6, after %7\n"
-                        "Geometry-duplicates after: %8\n"
-                        "Log: %9")
+         CircleToolsPlugin::tr("Finished.\n"
+                              "Updates requested: %1\n"
+                              "Circles unchanged: %2\n"
+                              "Ignored (not circles or invalid radius): %3\n"
+                              "Invisible circles skipped: %4\n"
+                              "Repeated identity or rounded geometry skipped: %5\n\n"
+                              "Circle records: before %6, after %7\n"
+                              "Repeated circle geometry (rounded): %8\n"
+                              "Log: %9")
              .arg(changed)
              .arg(unchanged)
              .arg(ignored)

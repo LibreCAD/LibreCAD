@@ -180,6 +180,29 @@ Record dei cerchi: prima %6, dopo %7
 Geometrie di cerchi ripetute (arrotondate): %8
 Registro: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Completato.
+Aggiornamenti richiesti: %1
+Cerchi invariati: %2
+Ignorati (non cerchi o raggio non valido): %3
+Cerchi invisibili saltati: %4
+Saltati per identità ripetuta o geometria ripetuta dopo l’arrotondamento: %5
+
+Record dei cerchi: prima %6, dopo %7
+Geometrie di cerchi ripetute (arrotondate): %8
+Registro: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

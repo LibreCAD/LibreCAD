@@ -180,6 +180,29 @@ Log: %9</source>
 重複する円の形状（丸め後）：%8
 ログ：%9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>完了しました。
+更新を要求した数：%1
+変更なしの円：%2
+無視（円ではない、または半径が無効）：%3
+非表示のため省略した円：%4
+同一識別子または丸め後の形状の重複により省略：%5
+
+円のレコード：変更前 %6、変更後 %7
+重複する円の形状（丸め後）：%8
+ログ：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

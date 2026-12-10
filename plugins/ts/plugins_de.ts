@@ -180,6 +180,29 @@ Kreiseinträge: vorher %6, nachher %7
 Wiederholte Kreisgeometrie (gerundet): %8
 Protokoll: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Fertig.
+Angeforderte Aktualisierungen: %1
+Unveränderte Kreise: %2
+Ignoriert (keine Kreise oder ungültiger Radius): %3
+Unsichtbare Kreise übersprungen: %4
+Wiederholte Identität oder wiederholte gerundete Geometrie übersprungen: %5
+
+Kreiseinträge: vorher %6, nachher %7
+Wiederholte Kreisgeometrie (gerundet): %8
+Protokoll: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

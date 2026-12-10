@@ -180,6 +180,29 @@ Záznamy kružnic: před %6, po %7
 Opakovaná geometrie kružnic (zaokrouhlená): %8
 Protokol: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Hotovo.
+Požadované aktualizace: %1
+Nezměněné kružnice: %2
+Ignorováno (nejsou kružnice nebo mají neplatný poloměr): %3
+Přeskočené neviditelné kružnice: %4
+Přeskočena opakovaná identita nebo opakovaná zaokrouhlená geometrie: %5
+
+Záznamy kružnic: před %6, po %7
+Opakovaná geometrie kružnic (zaokrouhlená): %8
+Protokol: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

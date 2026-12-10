@@ -180,6 +180,29 @@ Cirkelrecords: voor %6, na %7
 Herhaalde cirkelgeometrie (afgerond): %8
 Logboek: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Voltooid.
+Aangevraagde updates: %1
+Ongewijzigde cirkels: %2
+Genegeerd (geen cirkels of ongeldige straal): %3
+Onzichtbare cirkels overgeslagen: %4
+Herhaalde identiteit of herhaalde afgeronde geometrie overgeslagen: %5
+
+Cirkelrecords: voor %6, na %7
+Herhaalde cirkelgeometrie (afgerond): %8
+Logboek: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

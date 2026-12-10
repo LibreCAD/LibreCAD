@@ -180,6 +180,29 @@ Log: %9</source>
 반복된 원 형상 (반올림): %8
 로그: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>완료되었습니다.
+요청한 업데이트: %1
+변경되지 않은 원: %2
+무시됨 (원이 아니거나 반지름이 유효하지 않음): %3
+건너뛴 보이지 않는 원: %4
+중복된 식별자 또는 반올림 후 중복된 형상으로 건너뜀: %5
+
+원 레코드: 전 %6, 후 %7
+반복된 원 형상 (반올림): %8
+로그: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
