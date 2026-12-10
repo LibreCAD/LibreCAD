@@ -182,7 +182,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="86"/>
         <source>POINT</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="87"/>
@@ -194,7 +194,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="92"/>
         <source>LINE</source>
-        <translation type="unfinished"></translation>
+        <translation>Streko</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="97"/>
@@ -239,7 +239,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="137"/>
         <location filename="../list/list.cpp" line="224"/>
         <source>radius</source>
-        <translation type="unfinished"></translation>
+        <translation>radiuso</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="124"/>
@@ -254,7 +254,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="132"/>
         <source>CIRCLE</source>
-        <translation type="unfinished"></translation>
+        <translation>Cirklo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="138"/>
@@ -269,7 +269,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="142"/>
         <source>ELLIPSE</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipso</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="146"/>
