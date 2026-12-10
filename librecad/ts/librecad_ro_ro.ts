@@ -13301,6 +13301,30 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Roșu</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Galben</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Albastru</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gri</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gri deschis</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

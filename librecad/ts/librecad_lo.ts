@@ -13322,6 +13322,50 @@ Do you want to replace it?</source>
         <source>Creators</source>
         <translation type="unfinished">ຜູ້ສ້າງ</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>ສີແດງ</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>ສີແດງເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>ສີເຫຼືອງ</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>ສີເຫຼືອງເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>ສີຂຽວ</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>ສີຂຽວເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>ສີນ້ຳເງິນ</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>ສີນ້ຳເງິນເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>ສີເທົາ</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>ສີເທົາເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>ສີເທົາອ່ອນ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

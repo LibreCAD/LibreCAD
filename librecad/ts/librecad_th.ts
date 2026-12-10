@@ -13284,6 +13284,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11 มม.</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>แดง</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>แดงเข้ม</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>เหลือง</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>เหลืองเข้ม</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>เขียว</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>เขียวเข้ม</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>น้ําเงิน</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>น้ำเงินเข้ม</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>เทา</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>เทาเข้ม</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>เทาอ่อน</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

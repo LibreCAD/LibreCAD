@@ -13317,6 +13317,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Κόκκινο</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Σκούρο κόκκινο</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Κίτρινο</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Σκούρο κίτρινο</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Πράσινο</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Σκούρο πράσινο</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Μπλε</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Σκούρο μπλε</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Γκρι</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Σκούρο γκρι</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Ανοιχτό γκρι</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

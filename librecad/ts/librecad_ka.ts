@@ -13300,6 +13300,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11 მმ</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>წითელი</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>მუქი წითელი</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>ყვითელი</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>მუქი ყვითელი</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>მწვანე</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>მუქი მწვანე</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>ლურჯი</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>მუქი ლურჯი</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>ნაცრისფერი</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>მუქი ნაცრისფერი</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>ღია ნაცრისფერი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

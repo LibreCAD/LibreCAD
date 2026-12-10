@@ -13298,6 +13298,50 @@ Apakah Anda ingin menggantinya?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Merah</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Merah Tua</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Kuning</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Kuning Tua</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Hijau</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Hijau Tua</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Biru</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Biru Tua</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Abu-abu</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Abu-abu Tua</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Abu-abu Terang</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

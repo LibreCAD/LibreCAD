@@ -13307,6 +13307,50 @@ Ordeztu nahi duzu?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Gorria</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Gorri Iluna</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Horia</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Hori Iluna</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Berdea</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Berde Iluna</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Urdina</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Urdin Iluna</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Grisa</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Gris Iluna</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gris argia</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

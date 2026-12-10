@@ -13319,6 +13319,50 @@ Quere reemprazalo?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Encarnado</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Encarnado escuro</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Marelo</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Marelo escuro</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Verde escuro</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Azul escuro</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gris</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Gris escuro</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gris claro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13218,6 +13218,50 @@ Do you want to replace it?</source>
         <source>Creators</source>
         <translation>Креатори</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Црвена</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Тамноцрвена</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Жута</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Тамно жута</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелена</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Тамно зелена</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Плава</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Тамно плава</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Сива</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Тамно сива</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Светло сива</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

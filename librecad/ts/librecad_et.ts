@@ -13294,6 +13294,30 @@ Tahad sa seda asendada?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Punane</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Kollane</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Roheline</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Sinine</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Hall</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Helehall</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

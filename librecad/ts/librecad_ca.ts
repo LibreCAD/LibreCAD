@@ -13323,6 +13323,50 @@ Voleu substituir-ho?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Vermell</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Vermell fosc</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Groc</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Groc fosc</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verd</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Verd fosc</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blau</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Blau fosc</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gris</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Gris fosc</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gris clar</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13303,6 +13303,50 @@ A doni ta zëvendësoni?</translation>
         <source>2.11mm</source>
         <translation>2.11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>I kuq</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>E kuqe e errët</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>E verdhë</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>E verdhë e errët</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>E gjelbër</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>E gjelbër e errët</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blu</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>E kaltër e errët</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gri</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Gri e Errët</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gri i Lehtë</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

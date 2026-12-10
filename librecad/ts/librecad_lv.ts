@@ -13305,6 +13305,50 @@ Vai vēlaties to aizvietot?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Sarkans</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Tumši sarkans</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Dzeltens</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Tumši dzeltens</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zaļš</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Tumši zaļš</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Zils</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Tumši zils</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Pelēks</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Tumši pelēks</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gaiši pelēks</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13313,6 +13313,50 @@ Haluatko korvata sen?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Punainen</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Tummanpunainen</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Keltainen</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Tummankeltainen</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Vihreä</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Tummanvihreä</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Sininen</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Tummansininen</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Harmaa</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Tummanharmaa</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Vaaleanharmaa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

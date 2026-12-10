@@ -13389,6 +13389,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>赤</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>濃赤</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>黄</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>濃黄</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>緑</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>濃緑</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>青</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>濃青</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>灰色</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>濃灰色</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>明灰色</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

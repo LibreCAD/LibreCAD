@@ -13323,6 +13323,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Црвено</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Тамно црвено</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Жуто</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Тамно жуто</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелено</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Тамно зелено</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Плаво</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Тамно плаво</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Сиво</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Тамно сиво</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Светло сиво</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

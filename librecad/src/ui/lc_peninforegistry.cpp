@@ -346,22 +346,22 @@ void LC_PenInfoRegistry::registerColorNames(){
     }
 
     // register standard LibreCAD Colors
-    registerLCColor(Qt::red,"Red");
-    registerLCColor(Qt::darkRed, "Dark Red");
-    registerLCColor(Qt::yellow, "Yellow");
-    registerLCColor(Qt::darkYellow, "Dark Yellow");
-    registerLCColor(Qt::green, "Green");
-    registerLCColor(Qt::darkGreen, "Dark Green");
+    registerLCColor(Qt::red, QT_TRANSLATE_NOOP("QObject", "Red"));
+    registerLCColor(Qt::darkRed, QT_TRANSLATE_NOOP("QObject", "Dark Red"));
+    registerLCColor(Qt::yellow, QT_TRANSLATE_NOOP("QObject", "Yellow"));
+    registerLCColor(Qt::darkYellow, QT_TRANSLATE_NOOP("QObject", "Dark Yellow"));
+    registerLCColor(Qt::green, QT_TRANSLATE_NOOP("QObject", "Green"));
+    registerLCColor(Qt::darkGreen, QT_TRANSLATE_NOOP("QObject", "Dark Green"));
     registerLCColor(Qt::cyan, "Cyan");
     registerLCColor(Qt::darkCyan, "Dark Cyan");
-    registerLCColor(Qt::blue, "Blue");
-    registerLCColor(Qt::darkBlue, "Dark Blue");
+    registerLCColor(Qt::blue, QT_TRANSLATE_NOOP("QObject", "Blue"));
+    registerLCColor(Qt::darkBlue, QT_TRANSLATE_NOOP("QObject", "Dark Blue"));
     registerLCColor(Qt::magenta, "Magenta");
     registerLCColor(Qt::darkMagenta, "Dark Magenta");
     registerLCColor(Qt::black, "Black / White");
-    registerLCColor(Qt::gray,"Gray");
-    registerLCColor(Qt::darkGray,"Dark Gray");
-    registerLCColor(Qt::lightGray,"Light Gray");
+    registerLCColor(Qt::gray, QT_TRANSLATE_NOOP("QObject", "Gray"));
+    registerLCColor(Qt::darkGray, QT_TRANSLATE_NOOP("QObject", "Dark Gray"));
+    registerLCColor(Qt::lightGray, QT_TRANSLATE_NOOP("QObject", "Light Gray"));
 
 }
 

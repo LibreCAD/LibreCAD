@@ -13306,6 +13306,50 @@ Lecseréli?</translation>
         <source>2.11mm</source>
         <translation>2.11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Vörös</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Sötétvörös</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Sárga</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Sötétsárga</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zöld</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Sötétzöld</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Kék</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Sötétkék</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Szürke</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Sötétszürke</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Világos szürke</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

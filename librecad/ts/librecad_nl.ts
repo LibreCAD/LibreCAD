@@ -13293,6 +13293,50 @@ Wilt u het vervangen?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Rood</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Donkerrood</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Geel</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Donkergeel</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Groen</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Donkergroen</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blauw</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Donkerblauw</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Grijs</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Donkergrijs</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Licht Grijs</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

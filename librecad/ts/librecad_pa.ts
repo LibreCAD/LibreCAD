@@ -13324,6 +13324,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11ਮਿਮੀ</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>ਲਾਲ</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>ਗੂੜ੍ਹਾ ਲਾਲ</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>ਪੀਲੀ</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>ਗੂੜ੍ਹਾ ਪੀਲਾ</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>ਹਰਾ</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>ਗੂੜ੍ਹਾ ਹਰਾ</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>ਨੀਲਾ</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>ਗੂੜ੍ਹਾ ਨੀਲਾ</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>ਸਲੇਟੀ</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>ਗੂੜ੍ਹਾ ਸਲੇਟੀ</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>ਹਲਕਾ ਸਲੇਟੀ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

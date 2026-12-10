@@ -13302,6 +13302,50 @@ Czy chcesz zastąpić?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Czerwony</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Ciemnoczerwony</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Żółty</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Ciemnożółty</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zielony</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Ciemnozielony</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Niebieski</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Ciemnoniebieski</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Szary</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Ciemnoszary</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Jasnoszary</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13269,6 +13269,50 @@ Vil du erstatte den?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Rød</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Mørk rød</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Gul</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Mørk gul</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Grønn</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Mørk grønn</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blå</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Mørk blå</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Grå</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Mørk grå</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Lys grå</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

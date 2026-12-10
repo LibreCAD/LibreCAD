@@ -13295,6 +13295,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11 மிமீ</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>சிவப்பு</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>அடர் சிவப்பு</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>மஞ்சள்</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>அடர் மஞ்சள்</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>பச்சை</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>அடர் பச்சை</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>நீலம்</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>அடர் நீலம்</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>சாம்பல்</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>அடர் சாம்பல்</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>லேசான சாம்பல்</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

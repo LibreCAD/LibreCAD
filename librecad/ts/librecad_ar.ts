@@ -13314,6 +13314,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>أحمر</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>أحمر داكن</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>أصفر</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>أصفر داكن</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>أخضر</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>أخضر داكن</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>أزرق</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>أزرق داكن</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>رمادي</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>رمادي داكن</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>رمادي فاتح</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

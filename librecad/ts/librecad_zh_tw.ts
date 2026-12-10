@@ -13318,6 +13318,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11 公釐</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>紅</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>深紅</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>黃</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>深黃</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>綠</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>深綠</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>藍</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>深藍</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>灰</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>深灰</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>淺灰</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

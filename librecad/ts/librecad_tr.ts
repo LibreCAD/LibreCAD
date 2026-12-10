@@ -13316,6 +13316,50 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Kırmızı</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Koyu Kırmızı</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Sarı</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Koyu Sarı</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Yeşil</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Koyu Yeşil</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Mavi</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Koyu Mavi</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gri</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Koyu Gri</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Açık Gri</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

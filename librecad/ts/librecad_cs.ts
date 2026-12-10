@@ -13319,6 +13319,50 @@ Přejete si ho přepsat?</translation>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Červená</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Tmavě červená</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Žlutá</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Tmavě žlutá</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zelená</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Tmavě zelená</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Modrá</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Tmavě modrá</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Šedá</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Tmavě šedá</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Světle šedá</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
