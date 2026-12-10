@@ -17443,5 +17443,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Wybór punktu końcowego luki</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Określić szerokość</translation>
+    </message>
 </context>
 </TS>

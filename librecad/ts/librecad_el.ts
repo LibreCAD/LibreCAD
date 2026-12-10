@@ -17446,5 +17446,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Επιλογή τελικού σημείου του κενού</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Προσδιορίστε το πλάτος</translation>
+    </message>
 </context>
 </TS>

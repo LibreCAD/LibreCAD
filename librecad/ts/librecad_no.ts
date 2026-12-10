@@ -17410,5 +17410,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Velg endepunkt for åpningen</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Angi bredde</translation>
+    </message>
 </context>
 </TS>

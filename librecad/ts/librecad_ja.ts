@@ -17576,5 +17576,9 @@ or [x|y|p|number|edges|distance]</source>
         <source>Select endpoint of gap</source>
         <translation>ギャップの端点を選択</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>幅を指定</translation>
+    </message>
 </context>
 </TS>

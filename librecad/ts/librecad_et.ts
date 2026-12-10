@@ -17389,5 +17389,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Select endpoint of gap</source>
         <translation>Vahe lõpp-punkti valimine</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Määra laius</translation>
+    </message>
 </context>
 </TS>

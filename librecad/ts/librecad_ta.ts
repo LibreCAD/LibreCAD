@@ -17420,5 +17420,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>இடைவெளியின் முனைப்புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>அகலத்தை குறிப்பிடவும்</translation>
+    </message>
 </context>
 </TS>

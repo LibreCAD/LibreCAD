@@ -17456,5 +17456,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select endpoint of gap</source>
         <translation>Valitse välin päätepiste</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Määrittele leveys</translation>
+    </message>
 </context>
 </TS>

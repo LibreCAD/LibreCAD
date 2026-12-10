@@ -17413,5 +17413,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select endpoint of gap</source>
         <translation>Vælg endepunkt for mellemrum</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Angiv bredde</translation>
+    </message>
 </context>
 </TS>

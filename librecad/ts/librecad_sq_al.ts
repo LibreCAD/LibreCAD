@@ -17394,5 +17394,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select endpoint of gap</source>
         <translation>Zgjidh pikën fundore të boshllëkut</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Përcakto gjerësinë</translation>
+    </message>
 </context>
 </TS>

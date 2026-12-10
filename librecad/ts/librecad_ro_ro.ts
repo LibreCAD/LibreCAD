@@ -17402,5 +17402,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Selectați capătul golului</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Specifică lățimea</translation>
+    </message>
 </context>
 </TS>

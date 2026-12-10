@@ -17426,5 +17426,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select endpoint of gap</source>
         <translation>Válassza ki a hézag végpontját</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Adja meg a szélességet</translation>
+    </message>
 </context>
 </TS>

@@ -17469,5 +17469,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>选择间隙的终点</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>指定宽度</translation>
+    </message>
 </context>
 </TS>

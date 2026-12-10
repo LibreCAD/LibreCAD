@@ -17401,5 +17401,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Välj luckans ändpunkt</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Specificera bredden</translation>
+    </message>
 </context>
 </TS>

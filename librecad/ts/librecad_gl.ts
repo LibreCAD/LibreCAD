@@ -17437,5 +17437,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Seleccione o punto final do oco</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Especificar o ancho</translation>
+    </message>
 </context>
 </TS>

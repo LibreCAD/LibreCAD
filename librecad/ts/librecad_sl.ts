@@ -17421,5 +17421,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Izberite končno točko vrzeli</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Navedite širino</translation>
+    </message>
 </context>
 </TS>

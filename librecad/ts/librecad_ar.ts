@@ -17464,5 +17464,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>حدد نقطة نهاية الفجوة</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>حدد العرض</translation>
+    </message>
 </context>
 </TS>

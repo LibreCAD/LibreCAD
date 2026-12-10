@@ -570,7 +570,7 @@ void LC_ActionDrawRectangle3Points::calculateCorner4() const{
 void LC_ActionDrawRectangle3Points::doUpdateMouseButtonHints(int status){
     switch (status) {
         case SetWidth:
-            updateMouseWidgetTR("Specify width","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify width"),"Cancel");
             break;
         case SetHeight:
             updateMouseWidgetTR("Specify height","Back");

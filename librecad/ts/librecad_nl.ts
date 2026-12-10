@@ -17418,5 +17418,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Selecteer eindpunt van de onderbreking</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Breedte opgeven</translation>
+    </message>
 </context>
 </TS>

@@ -17451,5 +17451,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Виберіть кінцеву точку розриву</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Вкажіть ширину</translation>
+    </message>
 </context>
 </TS>

@@ -17430,5 +17430,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Izvēlieties atstarpes beigu punktu</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Norādīt platumu</translation>
+    </message>
 </context>
 </TS>

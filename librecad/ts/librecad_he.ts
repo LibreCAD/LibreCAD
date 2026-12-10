@@ -17398,5 +17398,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>קבע את מספר הקרניים</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>ציין רוחב</translation>
+    </message>
 </context>
 </TS>

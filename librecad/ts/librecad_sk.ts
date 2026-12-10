@@ -17440,5 +17440,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Vybrať koncový bod medzery</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Uveďte šírku</translation>
+    </message>
 </context>
 </TS>

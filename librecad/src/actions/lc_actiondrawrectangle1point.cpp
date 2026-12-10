@@ -245,7 +245,7 @@ void LC_ActionDrawRectangle1Point::doUpdateMouseButtonHints(int status){
             updateMouseWidgetTR("Specify height", "Back");
             break;
         case SetWidth:
-            updateMouseWidgetTR("Specify width", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify width"), "Back");
             break;
         case SetSize:
             updateMouseWidgetTR("Specify size (width, height)", "Back");

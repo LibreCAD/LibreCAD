@@ -17425,5 +17425,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Numero di raggi</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Specificare la larghezza</translation>
+    </message>
 </context>
 </TS>

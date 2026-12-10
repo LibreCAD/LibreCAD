@@ -17434,5 +17434,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select endpoint of gap</source>
         <translation>Hautatu tartearen amaiera-puntua</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Zehaztu zabalera</translation>
+    </message>
 </context>
 </TS>

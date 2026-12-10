@@ -17420,5 +17420,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Pilih titik akhir celah</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Tentukan lebar</translation>
+    </message>
 </context>
 </TS>

@@ -17443,5 +17443,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>ເລືອກຈຸດປາຍຂອງໄລຍະຫ່າງ</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>ລະບຸຄວາມກວ້າງ</translation>
+    </message>
 </context>
 </TS>

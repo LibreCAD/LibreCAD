@@ -17407,5 +17407,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>เลือกจุดสิ้นสุดของช่องว่าง</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>กําหนดความกว้าง</translation>
+    </message>
 </context>
 </TS>
