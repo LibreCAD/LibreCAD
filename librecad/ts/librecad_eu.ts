@@ -16551,7 +16551,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/ui/forms/qg_insertoptions.ui" line="163"/>
         <source>Array:</source>
-        <translation>Array:</translation>
+        <translation>Matrizea:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_insertoptions.ui" line="185"/>

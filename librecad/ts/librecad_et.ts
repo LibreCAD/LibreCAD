@@ -8230,7 +8230,7 @@ seega on teisendamiseks vaja vaikimisi sammu väärtust</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="318"/>
         <source>Oblique:</source>
-        <translation>Oblique:</translation>
+        <translation>Kaldenurk:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="328"/>
