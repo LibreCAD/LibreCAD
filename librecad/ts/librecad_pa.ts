@@ -24186,6 +24186,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
 <context>
     <name>LC_PrintPreviewOptionsFiller</name>
     <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>ਕਾਗਜ਼</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>ਪ੍ਰਿੰਟ ਕਾਗਜ਼ ਸੈਟਿੰਗਾਂ</translation>
+    </message>
+    <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="36"/>
         <source>Fixed scale</source>
         <translation type="unfinished"></translation>
