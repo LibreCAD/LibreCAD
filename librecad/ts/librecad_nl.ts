@@ -29308,7 +29308,7 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="74"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Gecentreerd</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="75"/>
@@ -29318,12 +29318,12 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontale uitlijning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontale uitlijning van de tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="90"/>
@@ -29343,12 +29343,12 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale uitlijning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale uitlijning van de tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="107"/>
@@ -30296,7 +30296,7 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="54"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Gecentreerd</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="55"/>
@@ -30362,22 +30362,22 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontale uitlijning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontale uitlijning van de tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale uitlijning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale uitlijning van de tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="106"/>
