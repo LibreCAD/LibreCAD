@@ -34136,32 +34136,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Import custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer brugerdefinerede menuer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Export custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksporter brugerdefinerede menuer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="53"/>
         <source>LibreCAD custom menus file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD-fil med brugerdefinerede menuer (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Import custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer brugerdefinerede værktøjslinjer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Export custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksporter brugerdefinerede værktøjslinjer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="57"/>
         <source>LibreCAD custom toolbars file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD-fil med brugerdefinerede værktøjslinjer (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="132"/>
@@ -34191,55 +34191,55 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="197"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="202"/>
         <source>Configurations Import Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Fejl ved import af konfigurationer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="191"/>
         <source>Can&apos;t open provided file for reading. Configurations were not imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den angivne fil kan ikke åbnes til læsning. Konfigurationerne blev ikke importeret.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="198"/>
         <source>Unexpected error during configurations file parsing. Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Uventet fejl ved behandling af konfigurationsfilen. Meddelelse: </translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="203"/>
         <source>Unexpected format of file, it does not contains proper LibreCAD data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uventet filformat: filen indeholder ikke gyldige LibreCAD-data.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
         <source>Configurations Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Import af konfigurationer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <source>No items to import.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen elementer at importere.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
         <source>Configurations were imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurationerne blev importeret.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="278"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="290"/>
         <source>Custom Menus Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksport af brugerdefinerede menuer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="278"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="293"/>
         <source>Custom Toolbars Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksport af brugerdefinerede værktøjslinjer</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="279"/>
         <source>Can&apos;t open provided file for writing - check that provided location is writable. Export was not exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den angivne fil kan ikke åbnes til skrivning. Kontrollér, at der kan skrives til den angivne placering. Eksporten blev ikke gennemført.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="290"/>
