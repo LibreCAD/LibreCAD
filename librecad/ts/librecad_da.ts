@@ -17521,4 +17521,11 @@ Denne blok kan ikke indsættes.</translation>
         <translation>Angiv bredde eller andet punkt først</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>Lines already intersects, can't merge</source>
+        <translation>Linjer krydser allerede, kan ikke flettes</translation>
+    </message>
+</context>
 </TS>

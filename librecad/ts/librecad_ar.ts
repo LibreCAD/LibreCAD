@@ -17552,4 +17552,11 @@ This block cannot be inserted.</source>
         <translation>حدد العرض أو النقطة الثانية أولًا</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>عدد الأشعة غير صالح، يجب أن يكون في النطاق [3..99]</translation>
+    </message>
+</context>
 </TS>

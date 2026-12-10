@@ -17577,4 +17577,11 @@ This block cannot be inserted.</source>
         <translation>Navedite najprej širino ali drugo točko</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Neveljavno število žarkov; dovoljeno območje je [3..99]</translation>
+    </message>
+</context>
 </TS>

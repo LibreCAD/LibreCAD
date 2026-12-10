@@ -17725,4 +17725,11 @@ or [x|y|p|number|edges|distance]</source>
         <translation>幅を指定</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>無効な星芒数です。範囲は [3..99] である必要があります</translation>
+    </message>
+</context>
 </TS>

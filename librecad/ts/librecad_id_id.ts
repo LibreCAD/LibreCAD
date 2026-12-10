@@ -17580,4 +17580,11 @@ This block cannot be inserted.</source>
         <translation>Tentukan lebar atau titik kedua terlebih dahulu</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>Lines already intersects, can't merge</source>
+        <translation>Garis sudah berpotongan, tidak dapat bergabung</translation>
+    </message>
+</context>
 </TS>

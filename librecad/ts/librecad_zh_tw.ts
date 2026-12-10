@@ -17652,4 +17652,11 @@ or [x|y|p|number|edges]</source>
         <translation>指定寬度</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>星芒數量無效，範圍應在 [3..99]</translation>
+    </message>
+</context>
 </TS>

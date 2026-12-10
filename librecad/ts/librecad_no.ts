@@ -17498,4 +17498,11 @@ This block cannot be inserted.</source>
         <translation>Angi bredde eller andre punkt først</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Ugyldig antall stråler, må være i området [3..99]</translation>
+    </message>
+</context>
 </TS>

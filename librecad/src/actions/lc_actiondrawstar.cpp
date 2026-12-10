@@ -178,7 +178,7 @@ bool LC_ActionDrawStar::doProcessCommand([[maybe_unused]]RS_CommandEvent *e, con
                         restoreMainStatus();
                     }
                     else{
-                        commandMessageTR("Invalid rays number, should be in range [3..99]");
+                        commandMessage(tr("Invalid rays number, should be in range [3..99]"));
                     }
                     break;
                 }

@@ -17606,4 +17606,11 @@ This block cannot be inserted.</source>
         <translation>指定宽度</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>角数无效，应在 [3..99] 范围内</translation>
+    </message>
+</context>
 </TS>

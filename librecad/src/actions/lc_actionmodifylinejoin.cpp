@@ -146,7 +146,7 @@ void LC_ActionModifyLineJoin::doOnLeftMouseButtonRelease(QMouseEvent *e, int sta
                     } else { // lines may merge with angle
                         if (joinData->areLinesAlreadyIntersected()){
                             // both lines are already crossed, do nothing
-                            commandMessageTR("Lines already intersects, can't merge");
+                            commandMessage(tr("Lines already intersects, can't merge"));
                         } else {
                             // check whether intersection is on the first line.
                             // if it so, and mode for line is EXTEND/TRIM, we need to ask the user

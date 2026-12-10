@@ -17592,4 +17592,11 @@ Tätä lohkoa ei voi lisätä.</translation>
         <translation>Määritä leveys tai toinen piste ensin</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Virheellinen säteiden määrä, sallittu väli on [3..99]</translation>
+    </message>
+</context>
 </TS>

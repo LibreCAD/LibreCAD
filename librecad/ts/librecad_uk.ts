@@ -17595,4 +17595,11 @@ This block cannot be inserted.</source>
         <translation>Спочатку вкажіть ширину або другу точку</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Неприпустима кількість променів, має бути в діапазоні [3..99]</translation>
+    </message>
+</context>
 </TS>

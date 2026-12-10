@@ -17572,4 +17572,11 @@ This block cannot be inserted.</source>
         <translation>Określić szerokość</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>Lines already intersects, can't merge</source>
+        <translation>Linie już przecinają się, nie mogą się połączyć</translation>
+    </message>
+</context>
 </TS>
