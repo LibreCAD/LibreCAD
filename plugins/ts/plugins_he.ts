@@ -593,4 +593,49 @@ first base, second base, first target, second target.</source>
         <translation>פנימי</translation>
     </message>
 </context>
+<context>
+    <name>plotDialog</name>
+    <message>
+        <source>Plot equation</source>
+        <translation>שרטוט משוואה</translation>
+    </message>
+    <message>
+        <source>Equation 1:</source>
+        <translation>משוואה 1:</translation>
+    </message>
+    <message>
+        <source>Equation 2:</source>
+        <translation>משוואה 2:</translation>
+    </message>
+    <message>
+        <source>start value:</source>
+        <translation>ערך התחלה:</translation>
+    </message>
+    <message>
+        <source>end value:</source>
+        <translation>ערך סיום:</translation>
+    </message>
+    <message>
+        <source>step size:</source>
+        <translation>גודל צעד:</translation>
+    </message>
+    <message>
+        <source>Draw</source>
+        <translation>צייר</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>בטל</translation>
+    </message>
+    <message>
+        <source>Line Segments</source>
+        <comment>Plot Equation to generate RS_Line segments</comment>
+        <translation>קטעי קו</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <comment>Plot Equation to generate RS_Polyline</comment>
+        <translation>פוליליין</translation>
+    </message>
+</context>
 </TS>

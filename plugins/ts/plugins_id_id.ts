@@ -519,4 +519,45 @@
         <translation>Di dalam</translation>
     </message>
 </context>
+<context>
+    <name>plotDialog</name>
+    <message>
+        <source>Plot equation</source>
+        <translation>Persamaan Plot</translation>
+    </message>
+    <message>
+        <source>Equation 1:</source>
+        <translation>Persamaan 1:</translation>
+    </message>
+    <message>
+        <source>Equation 2:</source>
+        <translation>Persamaan 2:</translation>
+    </message>
+    <message>
+        <source>start value:</source>
+        <translation>nilai awal:</translation>
+    </message>
+    <message>
+        <source>end value:</source>
+        <translation>nilai akhir:</translation>
+    </message>
+    <message>
+        <source>step size:</source>
+        <translation>ukuran langkah:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Line Segments</source>
+        <comment>Plot Equation to generate RS_Line segments</comment>
+        <translation>Segmen Garis</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <comment>Plot Equation to generate RS_Polyline</comment>
+        <translation>Polilin</translation>
+    </message>
+</context>
 </TS>
