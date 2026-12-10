@@ -27499,22 +27499,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="39"/>
         <source>Grid settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Налаштування сітки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Показувати сітку</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Defines whether grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає, чи показується сітка</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="69"/>
         <source>Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Ортогональна</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="70"/>
@@ -27534,12 +27534,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Grid Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип сітки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Defines which type of grid should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає тип сітки, що відображається</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -27549,7 +27549,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
         <source>Spacing of grid by X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Крок сітки вздовж осі X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="140"/>
@@ -27565,27 +27565,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="151"/>
         <source>Spacing of grid by Y axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Крок сітки вздовж осі Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Show meta-grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Показувати метасітку</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Defines whether meta-grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає, чи показується метасітка</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="220"/>
         <source>Meta grid every</source>
-        <translation type="unfinished"></translation>
+        <translation>Крок метасітки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="221"/>
         <source>Frequency of major grid lines compared to minor grid lines (amount of minor cells in major one).</source>
-        <translation type="unfinished"></translation>
+        <translation>Частота основних ліній сітки відносно допоміжних (кількість проміжків між основними лініями).</translation>
     </message>
 </context>
 <context>
@@ -28117,17 +28117,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="41"/>
         <source>Named View</source>
-        <translation type="unfinished"></translation>
+        <translation>Іменований вид</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="41"/>
         <source>Saved named views</source>
-        <translation type="unfinished"></translation>
+        <translation>Збережені іменовані види</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="56"/>
         <source>&lt;Select View&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;Виберіть вид&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="63"/>
@@ -28137,17 +28137,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="85"/>
         <source>View to restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Вид для відновлення</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="85"/>
         <source>Restoring one of previously saved named views</source>
-        <translation type="unfinished"></translation>
+        <translation>Відновлення одного з раніше збережених іменованих видів</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="95"/>
         <source>Save current view...</source>
-        <translation type="unfinished"></translation>
+        <translation>Зберегти поточний вид...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="96"/>
@@ -28158,27 +28158,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="115"/>
         <source>Auto zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>Автоматичне масштабування</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="116"/>
         <source>Adjusts drawing zoom and view to ensure that all content of drawing is visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Налаштовує масштаб і вигляд так, щоб увесь вміст креслення був видимий</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="117"/>
         <source>Previous View...</source>
-        <translation type="unfinished"></translation>
+        <translation>Попередній вид...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="117"/>
         <source>Positions drawing to previous view</source>
-        <translation type="unfinished"></translation>
+        <translation>Повертає попередній вигляд креслення</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="118"/>
         <source>Zoom related commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Команди масштабування</translation>
     </message>
 </context>
 <context>
