@@ -157,6 +157,29 @@ Gebruik een van deze methoden:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Diametertolerantie (tekeneenheden):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Voltooid.
+Referentiediameter: %1
+Tolerantie: %2
+Gecontroleerde cirkels: %3
+Aangevraagde updates: %4
+Nieuwe diameter: %5
+
+Cirkelrecords: voor %6, na %7
+Herhaalde cirkelgeometrie (afgerond): %8
+Logboek: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -1006,15 +1006,15 @@ void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
     logLine(QStringLiteral("AFTER  %1").arg(statsText(statsAfter)));
 
     info(parent, title,
-         QStringLiteral("Done (this run).\n"
-                        "Reference diameter: %1\n"
-                        "Tolerance: %2\n"
-                        "Checked circles: %3\n"
-                        "Circles changed: %4\n"
-                        "New diameter: %5\n\n"
-                        "Circles in drawing: before %6, after %7\n"
-                        "Geometry-duplicates after: %8\n"
-                        "Log: %9")
+         CircleToolsPlugin::tr("Finished.\n"
+                              "Reference diameter: %1\n"
+                              "Tolerance: %2\n"
+                              "Circles checked: %3\n"
+                              "Updates requested: %4\n"
+                              "New diameter: %5\n\n"
+                              "Circle records: before %6, after %7\n"
+                              "Repeated circle geometry (rounded): %8\n"
+                              "Log: %9")
              .arg(ref.diameter)
              .arg(tol)
              .arg(checked)

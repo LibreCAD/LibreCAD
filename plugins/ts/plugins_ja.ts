@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>直径の許容差（図面単位）：</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>完了しました。
+基準直径：%1
+許容差：%2
+確認した円：%3
+更新を要求した数：%4
+新しい直径：%5
+
+円のレコード：変更前 %6、変更後 %7
+重複する円の形状（丸め後）：%8
+ログ：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

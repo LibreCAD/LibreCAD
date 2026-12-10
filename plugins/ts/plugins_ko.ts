@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>지름 허용 오차 (도면 단위):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>완료되었습니다.
+기준 지름: %1
+허용 오차: %2
+검사한 원: %3
+요청한 업데이트: %4
+새 지름: %5
+
+원 레코드: 전 %6, 후 %7
+반복된 원 형상 (반올림): %8
+로그: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
