@@ -13783,7 +13783,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="193"/>
         <source>Not a valid expression</source>
-        <translation>Invalid expression</translation>
+        <translation>Ez da baliozko adierazpena</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="223"/>
@@ -13808,17 +13808,17 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="106"/>
         <source>radius=%1 is invalid (expression)</source>
-        <translation>Radius &apos;%1&apos; is invalid (expression)</translation>
+        <translation>erradioa=%1 ez da baliozkoa (adierazpena)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="108"/>
         <source>radius=%1 is invalid (negative)</source>
-        <translation>Radius &apos;%1&apos; is invalid (negative)</translation>
+        <translation>erradioa=%1 ez da baliozkoa (negatiboa)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="111"/>
         <source>radius=%1 is invalid (zero)</source>
-        <translation>Radius &apos;%1&apos; is invalid (zero)</translation>
+        <translation>erradioa=%1 ez da baliozkoa (zero)</translation>
     </message>
 </context>
 <context>
@@ -14056,7 +14056,7 @@ Ezin da bloke hau txertatu.</translation>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="325"/>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="337"/>
         <source>Not a valid expression</source>
-        <translation>Not a valid expression.</translation>
+        <translation>Ez da baliozko adierazpena</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="350"/>
@@ -14746,7 +14746,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawpoint.cpp" line="117"/>
         <source>Specify location</source>
-        <translation>Specify Location</translation>
+        <translation>Zehaztu posizioa</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawpoint.cpp" line="117"/>
