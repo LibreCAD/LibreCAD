@@ -24406,6 +24406,16 @@ Yeniden başlatmadan düzenleyici aracılığıyla kalem kaydederseniz, palettek
         <source>Orientation of page for printing</source>
         <translation>Baskı için sayfa yönü</translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>Kağıt</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>Yazdırma kağıdı ayarları</translation>
+    </message>
 </context>
 <context>
     <name>LC_PrintPreviewOptionsWidget</name>
