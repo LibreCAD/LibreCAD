@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Нов дијаметар на пронајдените кругови (единици на цртежот):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Изберете дејство (кликнете копче ИЛИ внесете 1..3 и притиснете Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Најди според дијаметар -&gt; ПРЕМЕСТИ на слој</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Смени ДИЈАМЕТАР (избери кружници)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Најди според дијаметар -&gt; смени ДИЈАМЕТАР</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Внесете 1..3 и притиснете Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Откажи</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

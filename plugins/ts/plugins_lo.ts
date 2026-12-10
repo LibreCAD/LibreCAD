@@ -41,6 +41,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>ເສັ້ນຜ່າກາງໃໝ່ຂອງວົງມົນທີ່ພົບ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>ເລືອກການດຳເນີນການ (ກົດປຸ່ມ ຫຼື ພິມ 1..3 ແລ້ວກົດ Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ຊອກຫາຕາມເສັ້ນຜ່າກາງ -&gt; ຍ້າຍໄປຊັ້ນ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ປ່ຽນເສັ້ນຜ່າກາງ (ເລືອກວົງມົນ)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ຊອກຫາຕາມເສັ້ນຜ່າກາງ -&gt; ປ່ຽນເສັ້ນຜ່າກາງ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>ພິມ 1..3 ແລ້ວກົດ Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ຍົກເລີກ</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

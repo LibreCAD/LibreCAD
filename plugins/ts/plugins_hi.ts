@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>पाए गए वृत्तों का नया व्यास (ड्राइंग इकाइयाँ):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>कार्रवाई चुनें (बटन पर क्लिक करें या 1..3 टाइप करके Enter दबाएँ):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. व्यास से खोजें -&gt; परत में ले जाएँ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. व्यास बदलें (वृत्त चुनें)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. व्यास से खोजें -&gt; व्यास बदलें</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 टाइप करके Enter दबाएँ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

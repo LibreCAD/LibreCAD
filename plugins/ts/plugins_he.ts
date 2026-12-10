@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>קוטר חדש למעגלים שנמצאו (יחידות השרטוט):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>בחרו פעולה (לחצו על כפתור או הקלידו 1..3 והקישו Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. חיפוש לפי קוטר -&gt; העברה לשכבה</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. שינוי קוטר (בחירת מעגלים)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. חיפוש לפי קוטר -&gt; שינוי קוטר</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>הקלידו 1..3 והקישו Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ביטול</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

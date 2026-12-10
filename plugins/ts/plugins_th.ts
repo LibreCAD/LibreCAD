@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>เส้นผ่านศูนย์กลางใหม่ของวงกลมที่พบ (หน่วยของแบบร่าง):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>เลือกการดำเนินการ (คลิกปุ่ม หรือพิมพ์ 1..3 แล้วกด Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ค้นหาตามเส้นผ่านศูนย์กลาง -&gt; ย้ายไปยังเลเยอร์</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. เปลี่ยนเส้นผ่านศูนย์กลาง (เลือกวงกลม)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ค้นหาตามเส้นผ่านศูนย์กลาง -&gt; เปลี่ยนเส้นผ่านศูนย์กลาง</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>พิมพ์ 1..3 แล้วกด Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

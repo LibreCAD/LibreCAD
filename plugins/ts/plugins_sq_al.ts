@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Diametri i ri për rrathët e gjetur (njësitë e vizatimit):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Zgjidhni veprimin (klikoni një buton OSE shkruani 1..3 dhe shtypni Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Gjej sipas diametrit -&gt; KALO në shtresë</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Ndrysho DIAMETRIN (zgjidh rrathët)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Gjej sipas diametrit -&gt; ndrysho DIAMETRIN</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Shkruani 1..3 dhe shtypni Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulo</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

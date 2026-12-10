@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>ਲੱਭੇ ਚੱਕਰਾਂ ਲਈ ਨਵਾਂ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>ਕਾਰਵਾਈ ਚੁਣੋ (ਬਟਨ ਦਬਾਓ ਜਾਂ 1..3 ਲਿਖ ਕੇ Enter ਦਬਾਓ):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ਵਿਆਸ ਨਾਲ ਲੱਭੋ -&gt; ਲੇਅਰ ਉੱਤੇ ਭੇਜੋ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ਵਿਆਸ ਬਦਲੋ (ਚੱਕਰ ਚੁਣੋ)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ਵਿਆਸ ਨਾਲ ਲੱਭੋ -&gt; ਵਿਆਸ ਬਦਲੋ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 ਲਿਖ ਕੇ Enter ਦਬਾਓ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

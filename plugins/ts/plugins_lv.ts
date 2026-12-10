@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Atrasto riņķa līniju jaunais diametrs (rasējuma vienībās):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Izvēlieties darbību (noklikšķiniet uz pogas VAI ievadiet 1..3 un nospiediet Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Meklēt pēc diametra -&gt; PĀRVIETOT uz slāni</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Mainīt DIAMETRU (atlasīt riņķa līnijas)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Meklēt pēc diametra -&gt; mainīt DIAMETRU</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Ievadiet 1..3 un nospiediet Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

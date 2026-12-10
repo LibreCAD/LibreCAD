@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>القطر الجديد للدوائر التي تم العثور عليها (وحدات الرسم):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>اختر عملية (انقر زرًا أو اكتب 1..3 واضغط Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. البحث حسب القطر -&gt; نقل إلى طبقة</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. تغيير القطر (اختيار الدوائر)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. البحث حسب القطر -&gt; تغيير القطر</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>اكتب 1..3 واضغط Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>கண்டறியப்பட்ட வட்டங்களின் புதிய விட்டம் (வரைபட அலகுகள்):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>செயலைத் தேர்ந்தெடுக்கவும் (பொத்தானைச் சொடுக்கவும் அல்லது 1..3 உள்ளிட்டு Enter அழுத்தவும்):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. விட்டத்தால் தேடு -&gt; அடுக்குக்கு நகர்த்து</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. விட்டத்தை மாற்று (வட்டங்களைத் தேர்ந்தெடு)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. விட்டத்தால் தேடு -&gt; விட்டத்தை மாற்று</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 உள்ளிட்டு Enter அழுத்தவும்</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ரத்துசெய்</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
