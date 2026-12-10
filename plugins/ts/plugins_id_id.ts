@@ -437,10 +437,6 @@
         <translation>POLILIN</translation>
     </message>
     <message>
-        <source>SPLINEPOINTS</source>
-        <translation>SPLINE MELALUI TITIK</translation>
-    </message>
-    <message>
         <source>DIMANGULAR</source>
         <translation>DIMENSI SUDUT</translation>
     </message>

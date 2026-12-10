@@ -473,10 +473,6 @@
         <translation>הפניית בלוק</translation>
     </message>
     <message>
-        <source>SPLINEPOINTS</source>
-        <translation>ספליין דרך נקודות</translation>
-    </message>
-    <message>
         <source>List entities</source>
         <translation>רשימת ישויות</translation>
     </message>
