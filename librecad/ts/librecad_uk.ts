@@ -34133,32 +34133,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Import custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпортувати власні меню</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Export custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Експортувати власні меню</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="53"/>
         <source>LibreCAD custom menus file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл власних меню LibreCAD (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Import custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпортувати власні панелі інструментів</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Export custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Експортувати власні панелі інструментів</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="57"/>
         <source>LibreCAD custom toolbars file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл власних панелей інструментів LibreCAD (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="132"/>
@@ -34188,55 +34188,55 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="197"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="202"/>
         <source>Configurations Import Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Помилка імпорту конфігурацій</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="191"/>
         <source>Can&apos;t open provided file for reading. Configurations were not imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не вдалося відкрити вказаний файл для читання. Конфігурації не імпортовано.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="198"/>
         <source>Unexpected error during configurations file parsing. Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Неочікувана помилка під час аналізу файлу конфігурацій. Повідомлення: </translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="203"/>
         <source>Unexpected format of file, it does not contains proper LibreCAD data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неочікуваний формат файлу: він не містить належних даних LibreCAD.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
         <source>Configurations Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпорт конфігурацій</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <source>No items to import.</source>
-        <translation type="unfinished"></translation>
+        <translation>Немає елементів для імпорту.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
         <source>Configurations were imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Конфігурації імпортовано.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="278"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="290"/>
         <source>Custom Menus Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Експорт власних меню</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="278"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="293"/>
         <source>Custom Toolbars Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Експорт власних панелей інструментів</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="279"/>
         <source>Can&apos;t open provided file for writing - check that provided location is writable. Export was not exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не вдалося відкрити вказаний файл для запису. Перевірте, чи дозволено запис у вказаному місці. Експорт не виконано.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="290"/>

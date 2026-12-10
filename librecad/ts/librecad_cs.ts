@@ -14861,7 +14861,7 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="55"/>
         <source>Duplicated layer name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název duplikované vrstvy</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="116"/>
@@ -14923,27 +14923,27 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="155"/>
         <source>Since there is no native support of hierarchical layers in DXF format, the entire tree of layers is emulated based on layer names.</source>
-        <translation type="unfinished"></translation>
+        <translation>Protože formát DXF nativně nepodporuje hierarchické vrstvy, celý strom vrstev se vytváří podle jejich názvů.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="165"/>
         <source>It is assumed that layers on diffent levels of hierarchy are separated by appropriate level separator. Thus the layer name &quot;level1SEPlevel2&quot; is transformed to &quot;level1-&gt;level2&quot; path. </source>
-        <translation type="unfinished"></translation>
+        <translation>Předpokládá se, že úrovně hierarchie jsou odděleny příslušným oddělovačem. Název vrstvy "level1SEPlevel2" se tak převede na cestu "level1-&gt;level2". </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="175"/>
         <source>Layer level name separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Oddělovač úrovní v názvu vrstvy</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="182"/>
         <source>Secondary layer suffixes</source>
-        <translation type="unfinished"></translation>
+        <translation>Přípony pomocných vrstev</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="260"/>
         <source>The type of the layer is defined by specified suffix in layer name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ vrstvy určuje zadaná přípona v jejím názvu.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="268"/>
@@ -14968,17 +14968,17 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="608"/>
         <source>Layer type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ vrstvy:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="768"/>
         <source>Here you may specify default pen for each type of layers. Default pen will be automatically assigned to newly created layer of corresponding type. </source>
-        <translation type="unfinished"></translation>
+        <translation>Zde lze určit výchozí pero pro každý typ vrstvy. Nové vrstvě daného typu bude automaticky přiřazeno. </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="790"/>
         <source>Type of layer to set default pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ vrstvy, pro který se nastavuje výchozí pero</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="794"/>
@@ -14988,7 +14988,7 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="804"/>
         <source>Alternative position</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternativní poloha</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="319"/>
@@ -15101,12 +15101,12 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="588"/>
         <source>If selected, grid lines will be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li vybráno, budou vykresleny čáry mřížky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="591"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit mřížku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="599"/>
