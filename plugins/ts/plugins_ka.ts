@@ -42,7 +42,7 @@
     <message>
         <location filename="../align/align.cpp" line="31"/>
         <source>Align settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>სწორების პარამეტრები...</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="32"/>
@@ -52,17 +52,17 @@
     <message>
         <location filename="../align/align.cpp" line="47"/>
         <source>Keep original objects</source>
-        <translation type="unfinished"></translation>
+        <translation>ორიგინალი ობიექტების შენარჩუნება</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="48"/>
         <source>Specify base points first</source>
-        <translation type="unfinished"></translation>
+        <translation>ჯერ მიუთითეთ ბაზის წერტილები</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="52"/>
         <source>Align Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>სწორების პარამეტრები</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="55"/>
@@ -83,23 +83,23 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი საბაზო წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="84"/>
         <source>first target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი სამიზნე წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="82"/>
         <location filename="../align/align.cpp" line="87"/>
         <source>second base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>მეორე საბაზო წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
         <source>second target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>მეორე სამიზნე წერტილი:</translation>
     </message>
 </context>
 <context>
