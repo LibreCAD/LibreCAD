@@ -8114,22 +8114,22 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="42"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal kolommen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="42"/>
         <source>Number of columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal kolommen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="49"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal rijen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="49"/>
         <source>Number of rows</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal rijen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="56"/>
@@ -8139,7 +8139,7 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="56"/>
         <source>Column spacing for block array</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolomafstand in de blokarray</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="62"/>
@@ -8149,7 +8149,7 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="62"/>
         <source>Row spacing for block array</source>
-        <translation type="unfinished"></translation>
+        <translation>Rijafstand in de blokarray</translation>
     </message>
 </context>
 <context>
