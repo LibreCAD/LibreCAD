@@ -29451,7 +29451,7 @@ Veuillez noter que si vous enregistrez le stylo via l&apos;éditeur sans redéma
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="33"/>
         <source>Focus of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Foyer de la parabole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
@@ -29461,7 +29461,7 @@ Veuillez noter que si vous enregistrez le stylo via l&apos;éditeur sans redéma
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
         <source>Vertex of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Sommet de la parabole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="45"/>
@@ -29471,7 +29471,7 @@ Veuillez noter que si vous enregistrez le stylo via l&apos;éditeur sans redéma
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="45"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’axe de la parabole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="51"/>
@@ -29481,32 +29481,32 @@ Veuillez noter que si vous enregistrez le stylo via l&apos;éditeur sans redéma
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="51"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur de la parabole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="65"/>
         <source>Dividing parabola or creation of bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Diviser la parabole ou créer un rectangle englobant</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="66"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Diviser</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="66"/>
         <source>Divide parabola in given point</source>
-        <translation type="unfinished"></translation>
+        <translation>Diviser la parabole au point indiqué</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Rectangle englobant</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
         <source>Creation of bounding box for parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Créer un rectangle englobant pour la parabole</translation>
     </message>
 </context>
 <context>

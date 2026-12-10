@@ -20645,7 +20645,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="35"/>
         <source>Spline degree</source>
-        <translation type="unfinished"></translation>
+        <translation>Stupeň spline</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="39"/>
@@ -20655,7 +20655,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="39"/>
         <source>Determines whether spline is closed or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je spline uzavřená</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="43"/>
@@ -20665,27 +20665,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="43"/>
         <source>Number of spline&apos;s control points</source>
-        <translation type="unfinished"></translation>
+        <translation>Počet řídicích bodů spline</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="47"/>
         <source>Vertex X</source>
-        <translation type="unfinished"></translation>
+        <translation>Řídicí bod X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="47"/>
         <source>X coordinate for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice X jednoho z řídicích bodů</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="51"/>
         <source>Vertex Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Řídicí bod Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="51"/>
         <source>Y coordinate  for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice Y jednoho z řídicích bodů</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
@@ -20723,57 +20723,57 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="40"/>
         <source>Determines whether spline is closed or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je spline uzavřená</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="44"/>
         <source>By Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Podle řídicích bodů</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="44"/>
         <source>Determines whether spline is controlled by control points or fit points</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je spline řízena řídicími nebo interpolačními body</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="48"/>
         <source>Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Bod X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="48"/>
         <source>X coordinate of spline point</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice X bodu spline</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="52"/>
         <source>Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Bod Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="52"/>
         <source>Y coordinate of spline point</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice Y bodu spline</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="56"/>
         <source>Vertex X</source>
-        <translation type="unfinished"></translation>
+        <translation>Řídicí bod X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="56"/>
         <source>X coordinate for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice X jednoho z řídicích bodů</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="60"/>
         <source>Vertex Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Řídicí bod Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="60"/>
         <source>Y coordinate  for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnice Y jednoho z řídicích bodů</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
