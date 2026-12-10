@@ -27905,12 +27905,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="37"/>
         <source>User Coordinate System (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Система координат користувача (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="37"/>
         <source>Active user coordinate system properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Властивості активної системи координат користувача</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="71"/>
@@ -27920,12 +27920,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="94"/>
         <source>Active UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>Активна UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="94"/>
         <source>UCS switch to</source>
-        <translation type="unfinished"></translation>
+        <translation>Система UCS, на яку потрібно перемкнутися</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="104"/>
@@ -27951,32 +27951,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="125"/>
         <source>Grid type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип сітки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="125"/>
         <source>Type of grid used by coordinate system</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип сітки, що використовується системою координат</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="150"/>
         <source>Add UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Додати UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="150"/>
         <source>New UCS creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Створення нової системи UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="151"/>
         <source>Remove UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Видалити UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="151"/>
         <source>Invokes removal of current UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>Викликає видалення поточної системи UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="152"/>
@@ -27986,47 +27986,47 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="175"/>
         <source>By ordinate dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>За координатним розміром</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
         <source>Set UCS that corresponds to selected ordinate dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Встановлює UCS, що відповідає вибраному координатному розміру</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="177"/>
         <source>Rename UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Перейменувати UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="178"/>
         <source>Renames UCS (ones with empty names are temporary and are not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Перейменовує UCS (системи без назви є тимчасовими й не зберігаються)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="179"/>
         <source>UCS-related commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Команди UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
         <source>Origin</source>
-        <translation type="unfinished"></translation>
+        <translation>Початок координат</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
         <source>Point of coordinates system origin (0,0) in world coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Початок (0,0) системи, заданий у світових координатах</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="198"/>
         <source>X Axis direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Напрямок осі X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="199"/>
         <source>Direction of X axis of coordinate system in world coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Напрямок осі X системи координат у світових координатах</translation>
     </message>
 </context>
 <context>
