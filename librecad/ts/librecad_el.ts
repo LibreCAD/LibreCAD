@@ -11148,7 +11148,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="498"/>
         <source>Creators</source>
-        <translation>Creators</translation>
+        <translation>Εργαλεία δημιουργίας</translation>
     </message>
     <message>
         <location filename="../src/ui/generic/widgetcreator.cpp" line="59"/>
