@@ -482,6 +482,26 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Draw a gear</source>
         <translation>Gambar roda gigi</translation>
     </message>
+    <message>
+        <source>Addendum (rel. to modulus)</source>
+        <translation>Adendum (relatif terhadap modul)</translation>
+    </message>
+    <message>
+        <source>Dedendum (rel. to modulus)</source>
+        <translation>Dedendum (relatif terhadap modul)</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (dedendum)</source>
+        <translation>Jumlah segmen yang akan digambar (dedendum)</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (addendum)</source>
+        <translation>Jumlah segmen yang akan digambar (adendum)</translation>
+    </message>
+    <message>
+        <source>Draw symmetric face?</source>
+        <translation>Gambar sisi simetris?</translation>
+    </message>
 </context>
 <context>
     <name>LC_Gear</name>

@@ -546,6 +546,30 @@ first base, second base, first target, second target.</source>
         <source>Draw a gear</source>
         <translation>ציור גלגל שיניים</translation>
     </message>
+    <message>
+        <source>Modulus</source>
+        <translation>מודול</translation>
+    </message>
+    <message>
+        <source>Addendum (rel. to modulus)</source>
+        <translation>גובה ראש השן (ביחס למודול)</translation>
+    </message>
+    <message>
+        <source>Dedendum (rel. to modulus)</source>
+        <translation>גובה עיקר השן (ביחס למודול)</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (dedendum)</source>
+        <translation>מספר מקטעים לציור (עיקר השן)</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (addendum)</source>
+        <translation>מספר מקטעים לציור (ראש השן)</translation>
+    </message>
+    <message>
+        <source>Draw symmetric face?</source>
+        <translation>לשרטט צד סימטרי?</translation>
+    </message>
 </context>
 <context>
     <name>LC_Gear</name>
