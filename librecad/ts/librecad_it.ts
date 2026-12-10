@@ -28495,7 +28495,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="37"/>
         <source>Name of image file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del file immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
@@ -28505,7 +28505,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
         <source>Point of image insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di inserimento dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
@@ -28515,17 +28515,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size, pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="112"/>
@@ -28542,32 +28542,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="114"/>
         <source>Width of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="115"/>
         <source>Height of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
         <source>Size in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="149"/>
         <source>Width of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="150"/>
         <source>Height of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
@@ -28577,27 +28577,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti per pollice dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="173"/>
         <source>By width</source>
-        <translation type="unfinished"></translation>
+        <translation>In larghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="174"/>
         <source>By height</source>
-        <translation type="unfinished"></translation>
+        <translation>In altezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="175"/>
         <source>DPI by width direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI nella direzione della larghezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="176"/>
         <source>DPI by height direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI nella direzione dell’altezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
@@ -28607,7 +28607,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione dell’immagine</translation>
     </message>
 </context>
 <context>

@@ -29681,7 +29681,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="99"/>
         <source>Polyline structure expanding</source>
-        <translation type="unfinished"></translation>
+        <translation>Udvidelse af polylinjens struktur</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
@@ -29701,12 +29701,12 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="101"/>
         <source>Append nodes to start or end points of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføjer knuder til polylinjens start- eller slutpunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="104"/>
         <source>Polyline nodes removal</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjernelse af polylinjens knuder</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
@@ -29727,7 +29727,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="109"/>
         <source>Trimming and exploding polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Beskæring og eksplodering af polylinje</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
@@ -29752,7 +29752,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="114"/>
         <source>Modification of segments of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Ændring af polylinjens segmenter</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
@@ -29777,17 +29777,17 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="119"/>
         <source>Parallel polyline and changing direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Parallel polylinje og ændring af retning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
         <source>Equidistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Ækvidistant</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
         <source>Creates equidistant polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Opretter en ækvidistant polylinje</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
@@ -29802,7 +29802,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
         <source>Creation of bounding box or spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Oprettelse af omsluttende rektangel eller spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
@@ -29822,7 +29822,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="126"/>
         <source>Creates spline from polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Opretter en spline ud fra polylinjen</translation>
     </message>
 </context>
 <context>
