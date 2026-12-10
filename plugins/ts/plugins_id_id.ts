@@ -655,6 +655,12 @@ Klik OK untuk menerima dan mulai menyelaraskan.</translation>
         <source>Select gear center</source>
         <translation>Pilih pusat roda gigi</translation>
     </message>
+    <message>
+        <source>Select point for center of gear and press left mouse button.
+Then fill in the fields and press 'Accept' button.</source>
+        <translation>Pilih pusat roda gigi dengan tombol kiri mouse.
+Lalu isi kolom dan klik tombol "Terima".</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

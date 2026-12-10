@@ -675,6 +675,12 @@ Ok to accept and start alignment.</source>
         <source>Select gear center</source>
         <translation>בחרו את מרכז גלגל השיניים</translation>
     </message>
+    <message>
+        <source>Select point for center of gear and press left mouse button.
+Then fill in the fields and press 'Accept' button.</source>
+        <translation>בחרו את מרכז גלגל השיניים בלחיצה על לחצן העכבר השמאלי.
+לאחר מכן מלאו את השדות ולחצו על "אשר".</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
