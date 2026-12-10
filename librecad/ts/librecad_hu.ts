@@ -7111,6 +7111,11 @@ Kérjük, válassza ki az új rajzokhoz használni kívánt egységet és a kív
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A szabad illesztés ideiglenes be- és kikapcsolása a szóköz lenyomásakor, ha a parancsablak aktív&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Kiválaszt</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

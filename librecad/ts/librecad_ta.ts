@@ -7111,6 +7111,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;இடைவெளி விசையை அழுத்தி கட்டளை சாளரம் செயல்படுத்தப்படும்போது தற்காலிகமாக கட்டற்ற ஸ்னாப்பிங்கை இயக்கவும்&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>தேர்ந்தெடு</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

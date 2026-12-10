@@ -7109,6 +7109,11 @@ Vyberte jednotku, ktorú chcete použiť pre nové výkresy, a preferovaný jazy
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dočasne zapnúť voľné prichytávanie, keď je stlačená klávesa medzerníka a aktivované je okno príkazov&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Vybrať</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

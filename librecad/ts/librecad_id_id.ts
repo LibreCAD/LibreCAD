@@ -7109,6 +7109,11 @@ Silakan pilih satuan yang ingin Anda gunakan untuk gambar baru dan bahasa piliha
         <source>This will also include custom menus and toolbars. Continue?</source>
         <translation>Ini juga akan menyertakan menu dan toolbar kustom. Lanjutkan?</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Pilih</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

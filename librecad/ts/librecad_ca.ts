@@ -7114,6 +7114,11 @@ Seleccioneu la unitat que voleu utilitzar per als dibuixos nous i el vostre idio
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activar/desactivar temporalment l&apos;ajust lliure quan es prem la barra espaiadora i s&apos;activa la finestra d&apos;ordres&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Tria</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

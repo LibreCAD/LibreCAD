@@ -7107,6 +7107,11 @@ Kies de eenheid die u wilt gebruiken voor nieuwe tekeningen en uw voorkeurstaal.
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vrije snap tijdelijk in-/uitschakelen wanneer de spatiebalk wordt ingedrukt en het opdrachtvenster actief is&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Kies</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

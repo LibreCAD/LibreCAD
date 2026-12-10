@@ -7107,6 +7107,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>This will also include custom menus and toolbars. Continue?</source>
         <translation>Tähän sisältyy myös räätälöidyt valikot ja työkalupalkit. Jatka?</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Valitse</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

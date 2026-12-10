@@ -7108,6 +7108,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;დროებით ჩართეთ/გამორთეთ თავისუფალი მიბმა, როდესაც დაჭერილია Space და ბრძანების ფანჯარა აქტიურია&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>აირჩიეთ</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

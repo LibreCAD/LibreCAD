@@ -7111,6 +7111,11 @@ Por favor, escolla as unidades preferidas para usar nos debuxos novos e mais a s
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alternar temporalmente o forzado libre ao premer a barra de espazo coa liña de comandos activa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Seleccionar</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

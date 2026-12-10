@@ -7109,6 +7109,11 @@ Ju lutemi, zgjidhni njësinë që dëshironi të përdorni për vizatimet e reja
         <source>This will also include custom menus and toolbars. Continue?</source>
         <translation>Kjo do të përfshijë gjithashtu menytë dhe shiritat e veglave të personalizuara. Vazhdoni?</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Zgjidh</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>

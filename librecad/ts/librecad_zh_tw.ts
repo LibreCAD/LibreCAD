@@ -7110,6 +7110,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>This will also include custom menus and toolbars. Continue?</source>
         <translation>這也將包含自訂選單與工具列。是否繼續？</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>選取</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>
