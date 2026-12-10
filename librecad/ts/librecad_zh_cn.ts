@@ -32111,22 +32111,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="59"/>
         <source>Point of rectangle wich will be placed to insertion point. </source>
-        <translation type="unfinished"></translation>
+        <translation>放置在插入点的矩形点。 </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>旋转</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>If checked, rectangle will be rotated on specified angle</source>
-        <translation type="unfinished"></translation>
+        <translation>选中时按指定角度旋转矩形</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="73"/>
         <source>Angle is Free</source>
-        <translation type="unfinished"></translation>
+        <translation>自由角度</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="74"/>
@@ -32151,7 +32151,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="83"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>选中时将矩形创建为多段线，而非独立线段</translation>
     </message>
 </context>
 <context>

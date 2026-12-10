@@ -32111,22 +32111,22 @@ p, li { espaço em branco: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="59"/>
         <source>Point of rectangle wich will be placed to insertion point. </source>
-        <translation type="unfinished"></translation>
+        <translation>Ponto do retângulo que será colocado no ponto de inserção. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotacionado</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>If checked, rectangle will be rotated on specified angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Se marcada, o retângulo será girado pelo ângulo especificado</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="73"/>
         <source>Angle is Free</source>
-        <translation type="unfinished"></translation>
+        <translation>Ângulo livre</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="74"/>
@@ -32151,7 +32151,7 @@ p, li { espaço em branco: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="83"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Se marcada, o retângulo será criado como polilinha em vez de segmentos individuais</translation>
     </message>
 </context>
 <context>
