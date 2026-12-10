@@ -17569,4 +17569,15 @@ This block cannot be inserted.</source>
         <translation>Atur jumlah sinar</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Tentukan titik pertama terlebih dahulu</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Tentukan lebar atau titik kedua terlebih dahulu</translation>
+    </message>
+</context>
 </TS>

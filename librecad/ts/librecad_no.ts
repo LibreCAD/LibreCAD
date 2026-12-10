@@ -17487,4 +17487,15 @@ This block cannot be inserted.</source>
         <translation>Angi bredde</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Angi første punkt først</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Angi bredde eller andre punkt først</translation>
+    </message>
+</context>
 </TS>

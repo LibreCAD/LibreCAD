@@ -532,7 +532,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify first point first");
+            commandMessage(tr("Specify first point first"));
         }
     }
     else if (checkCommand("height", command)){ // starts entering height value
@@ -541,7 +541,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify width or second point first");
+            commandMessage(tr("Specify width or second point first"));
         }
     }
     else if (checkCommand("size", command)){ // starts entering size as (width, height)
@@ -550,7 +550,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify first point first");
+            commandMessage(tr("Specify first point first"));
         }
     }
     else{

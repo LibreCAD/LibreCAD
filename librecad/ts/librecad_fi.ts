@@ -17581,4 +17581,15 @@ Tätä lohkoa ei voi lisätä.</translation>
         <translation>Aseta pyöristyssäteet (ulompi, sisempi)</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Määritä ensin ensimmäinen piste</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Määritä leveys tai toinen piste ensin</translation>
+    </message>
+</context>
 </TS>

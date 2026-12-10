@@ -17584,4 +17584,15 @@ This block cannot be inserted.</source>
         <translation>Вкажіть ширину</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Спочатку вкажіть першу точку</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Спочатку вкажіть ширину або другу точку</translation>
+    </message>
+</context>
 </TS>

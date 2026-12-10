@@ -17566,4 +17566,15 @@ This block cannot be inserted.</source>
         <translation>Izberite črto, lok ali krožnico</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Najprej navedite prvo točko</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Navedite najprej širino ali drugo točko</translation>
+    </message>
+</context>
 </TS>

@@ -17541,4 +17541,15 @@ This block cannot be inserted.</source>
         <translation>حدد العرض</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>حدد النقطة الأولى أولًا</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>حدد العرض أو النقطة الثانية أولًا</translation>
+    </message>
+</context>
 </TS>
