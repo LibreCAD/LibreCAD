@@ -16158,7 +16158,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
         <source>Free size</source>
-        <translation type="unfinished"></translation>
+        <translation>Freie Größe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
@@ -16168,7 +16168,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Größe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
