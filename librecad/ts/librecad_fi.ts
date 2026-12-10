@@ -13421,6 +13421,18 @@ Haluatko korvata sen?</translation>
         <source>Dash (large)</source>
         <translation>Katkoviiva (suuri)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Keskiviiva (hyvin pieni)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Keskiviiva (pieni)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Keskiviiva (suuri)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13404,6 +13404,10 @@ Chcete ho nahradiť?</translation>
         <source>Dash Dot (large)</source>
         <translation>Bodkočiarkovaná (veľká)</translation>
     </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Stredová (veľká)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

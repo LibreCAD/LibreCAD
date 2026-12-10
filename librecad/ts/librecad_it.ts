@@ -13433,6 +13433,18 @@ Vuoi sovrascrivere?</translation>
         <source>Dash Dot (large)</source>
         <translation>Tratto punto ingrandita</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Tratto lungo tratto breve ridottissima</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Tratto lungo tratto breve ridotta</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Tratto lungo tratto breve ingrandita</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

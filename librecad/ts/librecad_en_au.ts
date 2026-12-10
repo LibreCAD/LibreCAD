@@ -13221,6 +13221,18 @@ Do you want to replace it?</translation>
         <source>Center</source>
         <translation>Centre</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Centre (tiny)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Centre (small)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Centre (large)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13446,6 +13446,18 @@ Do you want to replace it?</source>
         <source>Dash Dot (large)</source>
         <translation>点划线（大）</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>中心线（极小）</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>中心线（小）</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>中心线（大）</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

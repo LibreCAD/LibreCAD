@@ -13423,6 +13423,18 @@ Ali ga želite nadomestiti?</translation>
         <source>Dash Dot (large)</source>
         <translation>Črtkana-pikčasta (velika)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Sredina (zelo majhna)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Sredina (majhna)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Sredina (velika)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13391,6 +13391,18 @@ A doni ta zëvendësoni?</translation>
         <source>Dash (large)</source>
         <translation>Vizë (e madhe)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Qendër (shumë e vogël)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Qendër (e vogël)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Qendër (e madhe)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

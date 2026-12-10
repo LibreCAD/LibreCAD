@@ -13418,6 +13418,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Dash Dot (large)</source>
         <translation>Garis putus-titik (besar)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Tengah (mini)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Tengah (kecil)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Tengah (besar)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

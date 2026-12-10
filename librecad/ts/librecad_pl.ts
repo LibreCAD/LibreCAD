@@ -13426,6 +13426,18 @@ Czy chcesz zastąpić?</translation>
         <source>Dash Dot (large)</source>
         <translation>Kreska kropka (duża)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Osiowa (bardzo mała)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Osiowa (mała)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Osiowa (duża)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

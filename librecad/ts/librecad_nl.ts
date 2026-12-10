@@ -13409,6 +13409,18 @@ Wilt u het vervangen?</translation>
         <source>Dash Dot (large)</source>
         <translation>Streep Punt (groot)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Hartlijn (zeer klein)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Hartlijn (klein)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Hartlijn (groot)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

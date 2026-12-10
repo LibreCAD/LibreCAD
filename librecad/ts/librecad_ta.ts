@@ -13399,6 +13399,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>புள்ளி (பெரியது)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>மையம் (மிகச் சிறியது)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>மையம் (சிறியது)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>மையம் (பெரியது)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

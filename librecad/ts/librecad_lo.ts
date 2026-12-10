@@ -13450,6 +13450,18 @@ Do you want to replace it?</source>
         <source>Dash Dot (large)</source>
         <translation>ຂີດ ຈຸດ (ໃຫຍ່)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>ສູນກາງ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>ເສັ້ນໃຈກາງ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>ເສັ້ນໃຈກາງ (ໃຫຍ່)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13423,6 +13423,18 @@ Ordeztu nahi duzu?</translation>
         <source>Dash Dot (large)</source>
         <translation>Marra-puntua (handia)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Zentroa (oso txikia)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Zentroa (txikia)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Zentroa (handia)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13388,6 +13388,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>წერტილი (დიდი)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>ცენტრი (ძალიან პატარა)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>ცენტრი (პატარა)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>ცენტრი (დიდი)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

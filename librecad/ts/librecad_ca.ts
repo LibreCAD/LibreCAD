@@ -13447,6 +13447,18 @@ Voleu substituir-ho?</translation>
         <source>Dash Dot (large)</source>
         <translation>Guió i punt (grans)</translation>
     </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Centre (minúscul)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Centre (petit)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Centre (gran)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

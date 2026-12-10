@@ -321,9 +321,9 @@ void LC_PenInfoRegistry::registerLineTypes(){
     doRegisterLineType(":ui/linetype05.png", "Divide (small)", RS2::DivideLine2);
     doRegisterLineType(":ui/linetype05.png", "Divide (large)", RS2::DivideLineX2);
     doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center"), RS2::CenterLine);
-    doRegisterLineType(":ui/linetype06.png", "Center (tiny)", RS2::CenterLineTiny);
-    doRegisterLineType(":ui/linetype06.png", "Center (small)", RS2::CenterLine2);
-    doRegisterLineType(":ui/linetype06.png", "Center (large)", RS2::CenterLineX2);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (tiny)"), RS2::CenterLineTiny);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (small)"), RS2::CenterLine2);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (large)"), RS2::CenterLineX2);
     doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border"), RS2::BorderLine);
     doRegisterLineType(":ui/linetype07.png", "Border (tiny)", RS2::BorderLineTiny);
     doRegisterLineType(":ui/linetype07.png", "Border (small)", RS2::BorderLine2);
