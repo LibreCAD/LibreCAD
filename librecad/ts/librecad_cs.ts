@@ -17608,5 +17608,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Upřesněte šířku</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Zaokrouhlovací poloměry (vnější, vnitřní)</translation>
+    </message>
 </context>
 </TS>
