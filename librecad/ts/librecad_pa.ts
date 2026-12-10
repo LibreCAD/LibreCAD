@@ -17283,5 +17283,29 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>ਪਿੱਛੇ</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>ਸ਼ੁਰੂਆਤੀ ਬਿੰਦੂ ਨਿਰਧਾਰਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>ਤੀਜਾ ਬਿੰਦੂ ਦਿਓ</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>ਪਹਿਲੀ ਰੇਖਾ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>ਦੂਜੀ ਰੇਖਾ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>ਸ਼ਾਮਿਲ ਬਿੰਦੂ ਦਿਓ</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>ਚੱਕਰ, ਚਾਪ ਜਾਂ ਅੰਡਾਕਾਰ ਚੁਣੋ</translation>
+    </message>
 </context>
 </TS>

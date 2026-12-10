@@ -17282,5 +17282,21 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Одредите другу тачку</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Наведи почетну тачку</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Одредите трећу тачку</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Одредите тачку уметања</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Изаберите круг, лук или елипсу</translation>
+    </message>
 </context>
 </TS>

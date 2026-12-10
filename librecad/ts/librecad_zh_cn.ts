@@ -17285,5 +17285,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>指定第二点</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>指定起点</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>指定第三点</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>选择第一条直线</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>选择第二条直线</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>指定插入点</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>选择圆、圆弧或椭圆</translation>
+    </message>
 </context>
 </TS>

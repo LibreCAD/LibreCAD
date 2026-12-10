@@ -17285,5 +17285,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Especifique o segundo punto</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Especificar punto de inicio</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Especifique o terceiro punto</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Escolla a primeira liña</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Escolla a segunda liña</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Especifique o punto de inserción</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Escolla un círculo, arco ou elipse</translation>
+    </message>
 </context>
 </TS>

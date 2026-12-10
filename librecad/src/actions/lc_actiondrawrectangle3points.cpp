@@ -576,14 +576,14 @@ void LC_ActionDrawRectangle3Points::doUpdateMouseButtonHints(int status){
             updateMouseWidgetTR("Specify height","Back");
             break;
         case SetPoint1:
-            updateMouseWidgetTR("Specify start point","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify start point"),"Back");
             break;
         case SetPoint2:
             updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify second point"),
                                 QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Back"));
             break;
         case SetPoint3:
-            updateMouseWidgetTR("Specify third point","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify third point"),"Back");
             break;
         case SetAngle:
             updateMouseWidgetTR("Specify angle","Back");

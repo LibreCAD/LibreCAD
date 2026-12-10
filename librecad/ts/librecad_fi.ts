@@ -17280,5 +17280,29 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Specify second point</source>
         <translation>Määritä toinen piste</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Määritä aloituspiste</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Määritä kolmas piste</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Valitse ensimmäinen viiva</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Valitse toinen viiva</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Määritä lisäyspiste</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Valitse ympyrä, kaari tai ellipsi</translation>
+    </message>
 </context>
 </TS>

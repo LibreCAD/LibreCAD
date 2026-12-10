@@ -17269,5 +17269,21 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Back</source>
         <translation>Vissza</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Adja meg a kezdőpontot</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Válassza ki az első vonalat</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Válassza ki a második vonalat</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Adja meg a beszúrás helyét</translation>
+    </message>
 </context>
 </TS>

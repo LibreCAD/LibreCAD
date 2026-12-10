@@ -17265,5 +17265,21 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Späť</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Určite počiatočný bod</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Zvoľte tretí bod</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Zvoľte prvú čiaru</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Zvoľte druhú čiaru</translation>
+    </message>
 </context>
 </TS>

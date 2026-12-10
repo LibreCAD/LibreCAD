@@ -430,7 +430,7 @@ void LC_AbstractActionDrawRectangle::updateMouseButtonHints() {
     int status = getStatus();
     switch (status) {
         case SetPoint1:
-            updateMouseWidgetTR("Specify insertion point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify insertion point"),"Cancel");
             break;
         case SetAngle:
             updateMouseWidgetTR("Specify angle","Back");

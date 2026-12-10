@@ -756,10 +756,10 @@ LC_ActionModifyLineJoin::LC_PointsDisposition LC_ActionModifyLineJoin::determine
 void LC_ActionModifyLineJoin::updateMouseButtonHints(){
     switch (getStatus()) {
         case SetLine1:
-            updateMouseWidgetTR("Select first line", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select first line"), "Back");
             break;
         case SetLine2:
-            updateMouseWidgetTR("Select second line", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select second line"), "Back");
             break;
         case ResolveFirstLineTrim:
             updateMouseWidgetTR("Select part of first line that should remain after trim", "Back");

@@ -285,7 +285,7 @@ void LC_ActionDrawCross::coordinateEvent([[maybe_unused]]RS_CoordinateEvent *e){
 void LC_ActionDrawCross::updateMouseButtonHints(){
     switch (getStatus()) {
         case SetEntity:
-            updateMouseWidgetTR("Select circle, arc or ellipse","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select circle, arc or ellipse"),"Back");
             break;
         default:
             updateMouseWidget();

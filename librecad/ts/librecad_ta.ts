@@ -17248,5 +17248,25 @@ This block cannot be inserted.</source>
         <source>Cancel</source>
         <translation>ரத்து செய்</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>தொடக்க புள்ளியை குறிப்பிடு</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>மூன்றாவது புள்ளியைக் குறிப்பிடவும்</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>முதல் கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>இரண்டாவது கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>செருகும் புள்ளியைக் குறிப்பிடவும்</translation>
+    </message>
 </context>
 </TS>

@@ -17259,5 +17259,21 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Terug</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Geef startpunt op</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Specificeer derde punt</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Selecteer eerste lijn</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Selecteer tweede lijn</translation>
+    </message>
 </context>
 </TS>

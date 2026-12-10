@@ -17269,5 +17269,17 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Наведи почетна точка</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Означете третата точка</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Изберете круг, лак или елипса</translation>
+    </message>
 </context>
 </TS>

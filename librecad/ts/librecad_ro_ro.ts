@@ -17259,5 +17259,25 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Înapoi</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Specificați punctul de start</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Specificati al treilea punct</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Selectati prima linie</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Selectati a doua linie</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Selectati un obiect de tip cerc, arc sau elipsa</translation>
+    </message>
 </context>
 </TS>

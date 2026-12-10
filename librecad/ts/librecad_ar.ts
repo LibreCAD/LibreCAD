@@ -17272,5 +17272,21 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>رجوع</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>حدد نقطة البداية</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>حدد ثالث نقطة</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>تحديد نقطة الإدراج</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>اِخْتار دائرة، قوس أو قطْع ناقص</translation>
+    </message>
 </context>
 </TS>

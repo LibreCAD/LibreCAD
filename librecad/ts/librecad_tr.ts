@@ -17275,5 +17275,17 @@ Bu blok eklenemez.</translation>
         <source>Specify second point</source>
         <translation>İkinci noktayı belirtin</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Başlangıç noktasını belirtin</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Üçüncü noktayı belirtin</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>İkinci çizgiyi seçin</translation>
+    </message>
 </context>
 </TS>

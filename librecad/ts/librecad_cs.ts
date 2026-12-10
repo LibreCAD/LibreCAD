@@ -17284,5 +17284,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Zadejte druhý bod</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Určete počáteční bod</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Zadejte třetí bod</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Vyberte první úsečku</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Vyberte druhou úsečku</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Zadejte bod pro vložení</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Vyberte kružnici, oblouk nebo elipsu</translation>
+    </message>
 </context>
 </TS>

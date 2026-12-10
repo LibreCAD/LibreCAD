@@ -17266,5 +17266,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>მიუთითეთ მეორე წერტილი</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>მიუთითეთ საწყისი წერტილი</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>მითითეთ მესამე წერტილი.</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>აირჩიეთ პირველი ხაზი</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>აირჩიეთ მეორე ხაზი</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>მიუთითეთ ჩასმის წერტილი</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>აირჩიეთ წრე, რკალი ან ელიფსი</translation>
+    </message>
 </context>
 </TS>

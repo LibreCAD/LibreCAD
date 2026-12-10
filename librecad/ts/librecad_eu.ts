@@ -17266,5 +17266,29 @@ Ezin da bloke hau txertatu.</translation>
         <source>Back</source>
         <translation>Atzera</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Zehaztu hasierapuntua</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Zehaztu hirugarren puntua</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Hautatu lehen lerroa</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Hautatu bigarren lerroa</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Zehaztu txertatze-puntua</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Hautatu zirkulua, arkua edo elipsea</translation>
+    </message>
 </context>
 </TS>

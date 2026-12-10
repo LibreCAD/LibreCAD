@@ -17250,5 +17250,29 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>חזור</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>ציין נקודת התחלה</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>הגדר נקודה שלישית</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>בחר קו ראשון</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>בחר קו שני</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>הגדר נקודת הכנסה</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>בחר מעגל, קשת או אליפסה</translation>
+    </message>
 </context>
 </TS>

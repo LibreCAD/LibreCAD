@@ -17269,5 +17269,25 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Tentukan titik kedua</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Tentukan titik awal</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Tentukan titik ketiga</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Pilih garis pertama</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Pilih garis kedua</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Pilih lingkaran, busur, atau elips</translation>
+    </message>
 </context>
 </TS>

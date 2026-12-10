@@ -17278,5 +17278,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Norādiet otro punktu</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Norādiet sākuma punktu</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Norādiet trešo punktu</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Izvēlieties pirmo līniju</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Izvēlēties otro līniju</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Norādiet ievietošanas punktu</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Izvēlēties riņķi, loku vai elipsi</translation>
+    </message>
 </context>
 </TS>

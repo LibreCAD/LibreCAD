@@ -17290,5 +17290,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Καθορίστε σημείο έναρξης</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Καθορίστε το τρίτο σημείο</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Επιλέξτε την πρώτη γραμμή</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Επιλέξτε τη δεύτερη γραμμή</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Καθορίστε το σημείο εισαγωγής</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Επιλέξτε κύκλο, τόξο ή έλλειψη</translation>
+    </message>
 </context>
 </TS>

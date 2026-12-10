@@ -17279,5 +17279,25 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Вкажіть другу точку</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Вкажіть початкову точку</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Вкажіть третю точку</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Виділіть першу лінію</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Виділіть другу лінію</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Вкажіть точку вставки</translation>
+    </message>
 </context>
 </TS>

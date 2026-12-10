@@ -17285,5 +17285,29 @@ Aquest bloc no es pot inserir.</translation>
         <source>Specify second point</source>
         <translation>Especifiqueu el segon punt</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Especifiqueu el punt inicial</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Especifiqueu el tercer punt</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Seleccioneu la primera línia</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Seleccioneu la segona línia</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Especifiqueu el punt d'inserció</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Seleccioneu la circumferència, arc o el·lipse</translation>
+    </message>
 </context>
 </TS>

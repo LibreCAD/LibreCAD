@@ -17242,5 +17242,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Angi andre punkt</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Angi startpunkt</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Angi tredje punkt</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Velg første linje</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Velg andre linje</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Angi innsettingspunkt</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Velg sirkel, bue eller ellipse</translation>
+    </message>
 </context>
 </TS>

@@ -17285,5 +17285,21 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>指定第二點</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>指定起點</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>指定第三點</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>指定插入點</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>選擇圓、弧或橢圓</translation>
+    </message>
 </context>
 </TS>

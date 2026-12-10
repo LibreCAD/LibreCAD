@@ -17360,5 +17360,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>2番目の点を指定</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>始点を指定</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>3番目の点を指定</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>最初の線を選択</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>2番目の線を選択</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>挿入点を指定</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>円、円弧、または楕円を選択</translation>
+    </message>
 </context>
 </TS>

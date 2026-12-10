@@ -17252,4 +17252,27 @@ Ky bllok nuk mund të futet.</translation>
         <translation>Përditëso</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Specify start point</source>
+        <translation>Specifiko pikën e fillimit</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Specifikoni pikën e tretë</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Zgjidhni vijën e parë</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Zgjidhni vijën e dytë</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Specifikoni pikën e futjes</translation>
+    </message>
+</context>
 </TS>

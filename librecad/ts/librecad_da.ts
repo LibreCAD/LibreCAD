@@ -17249,5 +17249,25 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify first point</source>
         <translation>Angiv første punkt</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Angiv startpunkt</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Angiv det tredie punkt</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Vælg første linje</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Vælg anden linje</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Vælg cirkel, bue eller ellipse</translation>
+    </message>
 </context>
 </TS>

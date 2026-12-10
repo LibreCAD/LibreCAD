@@ -17233,5 +17233,21 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Tillbaka</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Ange startpunkt</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Ange tredje punkten</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Välj andra linjen</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Ange införingspunkt</translation>
+    </message>
 </context>
 </TS>

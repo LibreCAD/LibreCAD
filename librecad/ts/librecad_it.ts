@@ -17275,5 +17275,25 @@ This block cannot be inserted.</source>
         <source>Back</source>
         <translation>Indietro</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Specifica punto iniziale</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Specificare terzo punto</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Selezionare la prima linea</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Selezionare la seconda linea</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Specifica punto di inserimento</translation>
+    </message>
 </context>
 </TS>

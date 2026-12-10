@@ -17271,5 +17271,29 @@ This block cannot be inserted.</source>
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>ລະບຸຈຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>ກຳນົດຈຸດທີສາມ</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>ເລືອກເສັ້ນທຳອິດ</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>ເລືອກເສັ້ນທີສອງ</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>ກຳນົດຈຸດແຊກ</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>ເລືອກວົງມົນ, ເສັ້ນໂຄ້ງ ຫຼື ວົງຮີ</translation>
+    </message>
 </context>
 </TS>

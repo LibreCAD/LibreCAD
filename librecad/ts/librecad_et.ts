@@ -17265,5 +17265,25 @@ Seda plokki ei saa lisada.</translation>
         <source>Specify second point</source>
         <translation>Määra teine punkt</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Määra alguspunkt</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Määra kolmas punkt</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Vali esimene joon</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Vali teine joon</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Vali ringjoon, kaar või ellips</translation>
+    </message>
 </context>
 </TS>

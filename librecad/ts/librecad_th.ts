@@ -17259,5 +17259,29 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>ระบุจุดที่สอง</translation>
     </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>ระบุจุดเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>ระบุจุดที่สาม</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>เลือกเส้นแรก</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>เลือกเส้นที่สอง</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>ระบุจุดแทรก</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>เลือกวงกลม ส่วนโค้ง หรือวงรี</translation>
+    </message>
 </context>
 </TS>
