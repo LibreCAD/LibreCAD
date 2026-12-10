@@ -439,16 +439,16 @@ void LC_AbstractActionDrawRectangle::updateMouseButtonHints() {
             updateMouseWidgetTR("Specify size (width, height)","Back");
             break;
         case SetCorners:
-            updateMouseWidgetTR("Specify corners type\n[str|round|bevels]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corners type\n[str|round|bevels]"),"Back");
             break;
         case SetBevels:
-            updateMouseWidgetTR("Specify corner bevel length (x,y)","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corner bevel length (x,y)"),"Back");
             break;
         case SetRadius:
             updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corner radius"),"Back");
             break;
         case SetEdges:
-            updateMouseWidgetTR("Specify edges mode\n[both|hor|vert]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify edges mode\n[both|hor|vert]"),"Back");
             break;
         default:
             doUpdateMouseButtonHints(status); // delegate to inherited classes to process additional statuses

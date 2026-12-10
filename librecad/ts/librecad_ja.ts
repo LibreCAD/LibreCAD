@@ -17484,5 +17484,21 @@ or [x|y|p|number|edges|distance]</source>
         <translation>端点モードを指定
 [none|start|end|both|distance]</translation>
     </message>
+    <message>
+        <source>Specify corners type
+[str|round|bevels]</source>
+        <translation>角のタイプを指定
+[str|round|bevels]</translation>
+    </message>
+    <message>
+        <source>Specify corner bevel length (x,y)</source>
+        <translation>角の面取り長さを指定 (x, y)</translation>
+    </message>
+    <message>
+        <source>Specify edges mode
+[both|hor|vert]</source>
+        <translation>辺のモードを指定
+[both|hor|vert]</translation>
+    </message>
 </context>
 </TS>

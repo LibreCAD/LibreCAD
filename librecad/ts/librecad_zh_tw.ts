@@ -17407,5 +17407,21 @@ or [x|y|p|number|edges]</source>
         <translation>指定點之間的固定距離
 或 [x|y|p|number|edges]</translation>
     </message>
+    <message>
+        <source>Specify corners type
+[str|round|bevels]</source>
+        <translation>指定角點類型
+[str|round|bevels]</translation>
+    </message>
+    <message>
+        <source>Specify corner bevel length (x,y)</source>
+        <translation>指定角點倒角長度 (x,y)</translation>
+    </message>
+    <message>
+        <source>Specify edges mode
+[both|hor|vert]</source>
+        <translation>指定邊線模式
+[both|hor|vert]</translation>
+    </message>
 </context>
 </TS>
