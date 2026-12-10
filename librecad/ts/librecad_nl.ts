@@ -12881,12 +12881,12 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
         <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Het oorspronkelijke oudere DXF-bestand is beschermd. Kies een andere naam voor de herstelde tekening.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
         <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD kan ‘%1’ niet in de oorspronkelijke indeling opslaan. Kies een naam om de tekening op te slaan.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
@@ -12897,12 +12897,12 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
         <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Het oorspronkelijke oudere DXF-bestand is beschermd. Sla de herstelde tekening op in een ander bestand.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
         <source>Skipped a backup that would replace the protected original legacy DXF.</source>
-        <translation type="unfinished"></translation>
+        <translation>Een reservekopie die het beschermde oorspronkelijke oudere DXF-bestand zou vervangen, is overgeslagen.</translation>
     </message>
 </context>
 <context>
@@ -45034,7 +45034,7 @@ Wilt u het vervangen?</translation>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
         <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Het oorspronkelijke oudere DXF-bestand is beschermd. Sla de herstelde tekening op in een ander bestand.</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="69"/>
