@@ -893,6 +893,14 @@ ellentétes irányban.</translation>
         <source>Inside</source>
         <translation>Belül</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Jelölők - be</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Törések - bekapcsolva</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

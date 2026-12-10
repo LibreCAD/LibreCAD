@@ -897,6 +897,14 @@ proti směru hodinových ručiček.</translation>
         <source>Inside</source>
         <translation>Uvnitř</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Značky - Zapnuto</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Přerušení - zapnuto</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

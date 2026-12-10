@@ -897,6 +897,14 @@ Kundër orës.</translation>
         <source>Inside</source>
         <translation>Brenda</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Shenjat - Ndezur</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Ndërprerjet - Ndezur</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

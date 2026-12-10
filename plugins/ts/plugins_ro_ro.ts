@@ -897,6 +897,14 @@ merge
         <source>Inside</source>
         <translation>Înăuntru</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcaje - Activate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Întreruperi - Activate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

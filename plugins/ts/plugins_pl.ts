@@ -891,6 +891,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Wewnątrz</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Podział - Włączony</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Przerwy - Włączone</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

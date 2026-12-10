@@ -358,14 +358,14 @@ void dividedlg::onQtyChangedSlot( int q )
 
 void dividedlg::onOffTicksSlot( bool state )
 {
-    state ? R1->setText( "Ticks - On" ) : R1->setText( "Ticks - Off" );
+    R1->setText(state ? tr("Ticks - On") : tr("Ticks - Off"));
 
     ticksShowHideFlag = state;
 }
 
 void dividedlg::onOffBreaksSlot( bool state )
 {
-    state ? R2->setText( "Breaks - On" ) : R2->setText( "Breaks - Off" );
+    R2->setText(state ? tr("Breaks - On") : tr("Breaks - Off"));
 
     breaksOnOffFlag = state;
 }

@@ -896,6 +896,14 @@ berlawanan arah jarum jam.</translation>
         <source>Inside</source>
         <translation>Di dalam</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tanda - Hidup</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pemisah - Hidup</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

@@ -871,7 +871,7 @@ mod uret.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Ticks</translation>
+        <translation>Markeringer</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -892,6 +892,14 @@ mod uret.</translation>
         <location filename="../divide/dividedlg.cpp" line="264"/>
         <source>Inside</source>
         <translation>Indenfor</translation>
+    </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringer - Slået til</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Afbrydelser - Slået til</translation>
     </message>
 </context>
 <context>

@@ -875,7 +875,7 @@ erloju-orratzen kontra.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Ticks</translation>
+        <translation>Markak</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -896,6 +896,14 @@ erloju-orratzen kontra.</translation>
         <location filename="../divide/dividedlg.cpp" line="264"/>
         <source>Inside</source>
         <translation>Barruan</translation>
+    </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markak - Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Etenak - Aktibatuta</translation>
     </message>
 </context>
 <context>

@@ -885,7 +885,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="259"/>
         <source>Below</source>
-        <translation>Below</translation>
+        <translation>أسفل</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="263"/>
@@ -896,6 +896,14 @@ anti-clockwise.</source>
         <location filename="../divide/dividedlg.cpp" line="264"/>
         <source>Inside</source>
         <translation>داخل</translation>
+    </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>علامات - مفعّلة</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>فواصل - مفعّلة</translation>
     </message>
 </context>
 <context>

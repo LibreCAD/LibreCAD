@@ -897,6 +897,14 @@ Vastapäivään.</translation>
         <source>Inside</source>
         <translation>Sisällä</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Merkit - päällä</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Katkot - päällä</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

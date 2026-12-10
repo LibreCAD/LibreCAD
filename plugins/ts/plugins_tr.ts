@@ -897,6 +897,14 @@ Gündelik bir şekilde.</translation>
         <source>Inside</source>
         <translation>Içeride</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>İşaretler - Açık</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Kesmeler - Açık</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

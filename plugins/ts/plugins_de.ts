@@ -897,6 +897,14 @@ gegen den Uhrzeigersinn.</translation>
         <source>Inside</source>
         <translation>Innenausstattung</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Teilstriche - Ein</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Unterbrechungen - Ein</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

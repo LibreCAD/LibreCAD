@@ -897,6 +897,14 @@ in senso antiorario.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tacche - Attivate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interruzioni - Attivate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

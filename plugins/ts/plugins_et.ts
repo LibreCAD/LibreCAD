@@ -897,6 +897,14 @@ vastupäeva.</translation>
         <source>Inside</source>
         <translation>Sisse</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Märgid - sees</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Katkestused - sees</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

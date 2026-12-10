@@ -897,6 +897,14 @@ anti-auricular.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Activadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupciones - Activadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

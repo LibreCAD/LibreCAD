@@ -897,6 +897,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>内側</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>目盛 - オン</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>分割 - オン</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
