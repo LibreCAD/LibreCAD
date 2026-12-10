@@ -32395,12 +32395,12 @@ p, li { espai blanc: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="37"/>
         <source>Mid-vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Mig del costat vertical</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="38"/>
         <source>Mid-horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Mig del costat horitzontal</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="39"/>
@@ -32410,27 +32410,27 @@ p, li { espai blanc: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Start Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajust inicial</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Defines which point of rectangle should be placed into start point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Defineix quin punt del rectangle es col·loca al punt inicial</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>End Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajust final</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>Defines which point of rectangle should be placed into end point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Defineix quin punt del rectangle es col·loca al punt final</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Girat</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
@@ -32455,7 +32455,7 @@ p, li { espai blanc: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Si està marcada, el rectangle es crearà com una polilínia en lloc de segments individuals</translation>
     </message>
 </context>
 <context>

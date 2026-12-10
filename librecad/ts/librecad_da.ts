@@ -32409,12 +32409,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="37"/>
         <source>Mid-vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Midt på lodret side</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="38"/>
         <source>Mid-horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Midt på vandret side</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="39"/>
@@ -32424,27 +32424,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Start Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Startpunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Defines which point of rectangle should be placed into start point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestemmer hvilket punkt på rektanglet der placeres i startpunktet</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>End Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Slutpunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>Defines which point of rectangle should be placed into end point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestemmer hvilket punkt på rektanglet der placeres i slutpunktet</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Roteret</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
@@ -32469,7 +32469,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvis markeret, oprettes rektanglet som en polylinje i stedet for enkelte linjestykker</translation>
     </message>
 </context>
 <context>

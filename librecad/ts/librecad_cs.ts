@@ -32411,12 +32411,12 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="37"/>
         <source>Mid-vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed svislé strany</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="38"/>
         <source>Mid-horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed vodorovné strany</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="39"/>
@@ -32426,27 +32426,27 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Start Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Počáteční bod</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Defines which point of rectangle should be placed into start point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, který bod obdélníku bude umístěn do počátečního bodu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>End Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Koncový bod</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>Defines which point of rectangle should be placed into end point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, který bod obdélníku bude umístěn do koncového bodu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Otočený</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
@@ -32471,7 +32471,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, obdélník se vytvoří jako křivka místo jednotlivých úseček</translation>
     </message>
 </context>
 <context>
