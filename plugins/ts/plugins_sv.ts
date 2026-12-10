@@ -290,7 +290,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Textinnehåll</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>

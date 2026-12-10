@@ -290,7 +290,7 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Testuaren edukia</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>

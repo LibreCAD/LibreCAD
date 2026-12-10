@@ -290,7 +290,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Textinhalt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>

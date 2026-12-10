@@ -290,7 +290,7 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Contenido del texto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>

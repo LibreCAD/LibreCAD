@@ -290,7 +290,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Вміст тексту</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
