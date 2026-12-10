@@ -48587,7 +48587,7 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="42"/>
         <source>-Unchanged-</source>
-        <translation>-Tidak Berubah-</translation>
+        <translation>-Unchanged-</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="61"/>
