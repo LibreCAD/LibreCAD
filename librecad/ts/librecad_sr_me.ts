@@ -13294,6 +13294,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Прекидана тачаста линија</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Без линије</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Центар</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Оивичавање</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

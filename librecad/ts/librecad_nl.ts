@@ -13361,6 +13361,18 @@ Wilt u het vervangen?</translation>
         <source>Dash Dot</source>
         <translation>Streep Punt</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Geen Pen</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Hartlijn</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Rand</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

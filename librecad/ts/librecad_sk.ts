@@ -13380,6 +13380,18 @@ Chcete ho nahradiť?</translation>
         <source>Dash Dot</source>
         <translation>Bodkočiarkovaná</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Žiadna</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Stredová</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Okrajová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

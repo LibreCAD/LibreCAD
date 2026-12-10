@@ -13399,6 +13399,22 @@ Quere reemprazalo?</translation>
         <source>Dash Dot</source>
         <translation>A trazo e punto</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Sen trazo</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>A trazo e dobre punto</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>A trazo curto e longo</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>A dobre trazo e punto</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

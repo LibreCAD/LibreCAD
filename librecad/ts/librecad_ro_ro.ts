@@ -13349,6 +13349,22 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Dash Dot</source>
         <translation>Linie-punct</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Fără stilou</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>Linie-două puncte</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Axă</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Bordură</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

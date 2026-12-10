@@ -13469,6 +13469,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>一点鎖線</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ペンなし</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>中心</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>境界線</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

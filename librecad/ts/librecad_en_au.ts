@@ -13217,6 +13217,10 @@ Do you want to replace it?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Center</source>
+        <translation>Centre</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13393,6 +13393,14 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Παύλα Τελεία</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Χωρίς πένα</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Αξονική</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

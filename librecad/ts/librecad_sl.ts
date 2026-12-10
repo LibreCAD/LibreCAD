@@ -13375,6 +13375,18 @@ Ali ga želite nadomestiti?</translation>
         <source>Dash Dot</source>
         <translation>Črta-pika</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Brez črte</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Sredina</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Obroba</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

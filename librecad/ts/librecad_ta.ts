@@ -13375,6 +13375,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>கோடு புள்ளி</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>பேனா இல்லை</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>மையம்</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>எல்லை</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

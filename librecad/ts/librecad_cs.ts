@@ -13391,6 +13391,22 @@ Přejete si ho přepsat?</translation>
         <source>Dash Dot</source>
         <translation>Čerchovaná</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Bez pera</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>Čerchovaná, dvě tečky</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Středová</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Obrysová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

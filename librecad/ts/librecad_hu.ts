@@ -13382,6 +13382,18 @@ Lecseréli?</translation>
         <source>Dash Dot</source>
         <translation>Pontvonal</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Toll nélkül</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Közép</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Határ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

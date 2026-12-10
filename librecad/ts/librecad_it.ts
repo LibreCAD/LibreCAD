@@ -13381,6 +13381,22 @@ Vuoi sovrascrivere?</translation>
         <source>Dash Dot</source>
         <translation>Tratto punto</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Nessun tratto</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>Tratto due punti</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Tratto lungo tratto breve</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Punto due tratti</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

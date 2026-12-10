@@ -13388,6 +13388,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Noktalı kesikli çizgi</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Kalemsiz</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Eksen çizgisi</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Sınır çizgisi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

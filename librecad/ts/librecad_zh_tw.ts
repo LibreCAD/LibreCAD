@@ -13398,6 +13398,22 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>點劃線</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>無畫筆</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>雙點劃線</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>中心線</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>邊框線</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

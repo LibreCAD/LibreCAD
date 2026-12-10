@@ -13370,6 +13370,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Dash Dot</source>
         <translation>Garis putus-titik</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Tanpa Pena</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Tengah</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Batas</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

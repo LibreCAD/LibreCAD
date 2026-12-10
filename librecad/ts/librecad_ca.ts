@@ -13399,6 +13399,18 @@ Voleu substituir-ho?</translation>
         <source>Dash Dot</source>
         <translation>Guió i punt</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Sense traç</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Centre</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Vora</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

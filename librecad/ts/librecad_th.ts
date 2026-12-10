@@ -13364,6 +13364,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>เส้นประจุด</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ไม่มีเส้น</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>ตรงกลาง</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>เส้นขอบ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

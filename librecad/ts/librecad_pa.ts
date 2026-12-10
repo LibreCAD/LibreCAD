@@ -13400,6 +13400,18 @@ Do you want to replace it?</source>
         <source>Dash</source>
         <translation>ਡੈਸ਼</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ਕੋਈ ਪੈਨ ਨਹੀਂ</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>ਕੇਂਦਰ</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>ਹਾਸ਼ੀਆ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

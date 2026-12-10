@@ -13339,6 +13339,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Streck-punkt</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Ingen penna</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Centrum</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Kantlinje</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

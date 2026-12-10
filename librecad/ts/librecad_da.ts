@@ -13354,6 +13354,14 @@ Vil du overskrive den?</translation>
         <source>Dash Dot</source>
         <translation>Prik streg</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Ingen pen</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Ramme</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

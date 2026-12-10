@@ -13385,6 +13385,18 @@ Haluatko korvata sen?</translation>
         <source>Dash</source>
         <translation>Katkoviiva</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Ei Kynää</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Keskiviiva</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Reunus</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13402,6 +13402,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>ຂີດ ຈຸດ</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ບໍ່ມີປາກກາ</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>ໃຈກາງ</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>ຂອບ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

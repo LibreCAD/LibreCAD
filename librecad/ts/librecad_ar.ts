@@ -13394,6 +13394,14 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>شرطة منقطة</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>بدون قلم</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>إطار</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

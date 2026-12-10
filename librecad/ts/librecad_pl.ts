@@ -13378,6 +13378,18 @@ Czy chcesz zastąpić?</translation>
         <source>Dash Dot</source>
         <translation>Kreska kropka</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Bez pióra</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Osiowa</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Obwódka</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

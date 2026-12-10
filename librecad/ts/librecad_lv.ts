@@ -13385,6 +13385,18 @@ Vai vēlaties to aizvietot?</translation>
         <source>Dash Dot</source>
         <translation>Svītra, punkts</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Bez zīmuļa</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Centrs</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Mala</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

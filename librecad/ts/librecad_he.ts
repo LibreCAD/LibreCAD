@@ -13373,6 +13373,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>מקף עם נקודה</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ללא עט</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>מרכז</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>גבול</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

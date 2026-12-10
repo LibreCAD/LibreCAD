@@ -13387,6 +13387,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Штрихпунктирна</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Без пера</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Осьова</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Гранична</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

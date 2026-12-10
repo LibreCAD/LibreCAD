@@ -13342,6 +13342,18 @@ Tahad sa seda asendada?</translation>
         <source>Dash Dot</source>
         <translation>Kriipspunkt</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Pliiats puudub</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Tsentrijoon</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Piirijoon</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

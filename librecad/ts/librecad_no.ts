@@ -13341,6 +13341,18 @@ Vil du erstatte den?</translation>
         <source>Dash Dot</source>
         <translation>Strek-punkt</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Ingen penn</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Senter</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Kantlinje</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

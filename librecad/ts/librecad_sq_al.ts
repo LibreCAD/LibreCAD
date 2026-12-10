@@ -13371,6 +13371,18 @@ A doni ta zëvendësoni?</translation>
         <source>Dash Dot</source>
         <translation>Vizë-pikë</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Pa vijë</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Qendër</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Kufi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

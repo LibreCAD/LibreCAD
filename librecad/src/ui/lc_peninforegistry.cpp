@@ -302,7 +302,7 @@ void LC_PenInfoRegistry::registerLineTypes(){
 //    registerLineType(":ui/linetype00.png", "By Layer", RS2::LineByLayer);
     doRegisterLineType(":/icons/point_plus_square.svg", "By Block", RS2::LineByBlock);
 //    registerLineType(":ui/linetype00.png", "By Block", RS2::LineByBlock);
-    doRegisterLineType(":ui/linetype00.png", "No Pen", RS2::NoPen);
+    doRegisterLineType(":ui/linetype00.png", QT_TRANSLATE_NOOP("QObject", "No Pen"), RS2::NoPen);
     doRegisterLineType(":ui/linetype01.png", QT_TRANSLATE_NOOP("QObject", "Continuous"), RS2::SolidLine);
     doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot"), RS2::DotLine);
     doRegisterLineType(":ui/linetype02.png", "Dot (tiny)", RS2::DotLineTiny);
@@ -316,15 +316,15 @@ void LC_PenInfoRegistry::registerLineTypes(){
     doRegisterLineType(":ui/linetype04.png", "Dash Dot (tiny)", RS2::DashDotLineTiny);
     doRegisterLineType(":ui/linetype04.png", "Dash Dot (small)", RS2::DashDotLine2);
     doRegisterLineType(":ui/linetype04.png", "Dash Dot (large)", RS2::DashDotLineX2);
-    doRegisterLineType(":ui/linetype05.png", "Divide", RS2::DivideLine);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide"), RS2::DivideLine);
     doRegisterLineType(":ui/linetype05.png", "Divide (tiny)", RS2::DivideLineTiny);
     doRegisterLineType(":ui/linetype05.png", "Divide (small)", RS2::DivideLine2);
     doRegisterLineType(":ui/linetype05.png", "Divide (large)", RS2::DivideLineX2);
-    doRegisterLineType(":ui/linetype06.png", "Center", RS2::CenterLine);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center"), RS2::CenterLine);
     doRegisterLineType(":ui/linetype06.png", "Center (tiny)", RS2::CenterLineTiny);
     doRegisterLineType(":ui/linetype06.png", "Center (small)", RS2::CenterLine2);
     doRegisterLineType(":ui/linetype06.png", "Center (large)", RS2::CenterLineX2);
-    doRegisterLineType(":ui/linetype07.png", "Border", RS2::BorderLine);
+    doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border"), RS2::BorderLine);
     doRegisterLineType(":ui/linetype07.png", "Border (tiny)", RS2::BorderLineTiny);
     doRegisterLineType(":ui/linetype07.png", "Border (small)", RS2::BorderLine2);
     doRegisterLineType(":ui/linetype07.png", "Border (large)", RS2::BorderLineX2);

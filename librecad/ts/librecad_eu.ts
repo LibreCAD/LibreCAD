@@ -13375,6 +13375,18 @@ Ordeztu nahi duzu?</translation>
         <source>Dash Dot</source>
         <translation>Marra-puntua</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Lumarik ez</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Zentroa</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Ertza</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

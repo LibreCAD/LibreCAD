@@ -13392,6 +13392,22 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>Цртичка-точка</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Без линија</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>Црта-две точки</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Центар</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Граница</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13364,6 +13364,18 @@ Do you want to replace it?</source>
         <source>Dash Dot</source>
         <translation>შტრიხ-პუნქტირი</translation>
     </message>
+    <message>
+        <source>No Pen</source>
+        <translation>კალმის გარეშე</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>ცენტრი</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>საზღვარი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
