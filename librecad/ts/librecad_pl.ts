@@ -9419,6 +9419,31 @@ Jeśli tak – obiekty z ustawieniem „Zgodnie z warstwą” będą wyglądać 
 
 Jeśli nie – wartości „Zgodnie z warstwą” pozostaną, a pióro warstwy docelowej będzie definiować pióro dla tych obiektów.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>siatki</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>wyróżnionego elementu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>tła warstwy wirtualnej</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>tła wybranych elementów</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>tła aktywnej warstwy</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

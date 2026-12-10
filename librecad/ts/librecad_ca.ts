@@ -9440,6 +9440,31 @@ Si es respon &quot;Sí&quot;, les entitats amb llapis &quot;Per capa&quot; es ve
 
 Si es respon &quot;No&quot;, els valors &quot;Per capa&quot; es mantindran, i per tant, el llapis de la capa de destinació definirà el llapis d&apos;aquestes entitats.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>de la quadrícula</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>de l’element ressaltat</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>del fons de la capa virtual</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>del fons dels elements seleccionats</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>del fons de la capa activa</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

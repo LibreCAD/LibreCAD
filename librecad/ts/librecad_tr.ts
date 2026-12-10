@@ -9433,6 +9433,31 @@ Evet ise, &quot;Katman Bazlı&quot; kalemlere sahip nesneler yeni katmanda önce
 
 Hayır ise, &quot;Katman Bazlı&quot; değerleri korunacak ve böylece hedef katmanın kalemi bu tür nesneler için kullanılacak kalem olacaktır.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>ızgara</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>vurgulanan öğe</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>sanal katmanın arka plan</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>seçili öğelerin arka plan</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>aktif katmanın arka plan</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

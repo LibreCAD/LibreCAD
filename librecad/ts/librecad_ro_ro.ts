@@ -9423,6 +9423,31 @@ Dacă da, entitățile cu stilouri „După strat” vor arăta pe noul strat ex
 
 Dacă nu, valorile „După strat” vor rămâne, iar stiloul stratului țintă va defini stiloul pentru aceste entități.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>grilei</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>elementului evidențiat</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>fundalului stratului virtual</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>fundalului elementelor selectate</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>fundalului stratului activ</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
