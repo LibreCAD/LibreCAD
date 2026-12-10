@@ -1488,7 +1488,7 @@ Use t ou x na equação como variável/parâmetro.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline por pontos</translation>
     </message>
 </context>
 <context>

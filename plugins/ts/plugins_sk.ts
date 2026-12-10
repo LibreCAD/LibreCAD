@@ -1487,7 +1487,7 @@ Použite t alebo x vo vašej rovnici ako premennú/parameter.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline cez body</translation>
     </message>
 </context>
 <context>

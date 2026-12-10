@@ -1487,7 +1487,7 @@ Kasuta oma võrrandis t või x muutuja/parameetrina.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Splain läbi punktide</translation>
     </message>
 </context>
 <context>

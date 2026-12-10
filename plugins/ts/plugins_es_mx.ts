@@ -1239,7 +1239,7 @@ Use t o x en su ecuación como variable/parámetro.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

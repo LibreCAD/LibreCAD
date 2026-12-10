@@ -1484,7 +1484,7 @@ Az egyenletben a t vagy az x használható változóként/paraméterként.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline pontokon át</translation>
     </message>
 </context>
 <context>
