@@ -9479,6 +9479,14 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <source>active layer background</source>
         <translation>на позадината на активниот слој</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>на заднината на активниот ред</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>на ставката што одговара на филтерот</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

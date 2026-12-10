@@ -9475,6 +9475,14 @@ Ak nie, hodnoty „Podľa hladiny“ zostanú a pero cieľovej hladiny bude defi
         <source>active layer background</source>
         <translation>pozadia aktívnej hladiny</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>pozadia aktívneho riadka</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>položky zodpovedajúcej filtru</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

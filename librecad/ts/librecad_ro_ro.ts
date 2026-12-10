@@ -9468,6 +9468,14 @@ Dacă nu, valorile „După strat” vor rămâne, iar stiloul stratului țintă
         <source>active layer background</source>
         <translation>fundalului stratului activ</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>fundalului rândului activ</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>elementului care corespunde filtrului</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

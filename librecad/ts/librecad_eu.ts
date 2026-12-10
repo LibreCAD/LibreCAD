@@ -9474,6 +9474,14 @@ Ez bada, &quot;Geruzaren arabera&quot; balioak mantenduko dira, eta, beraz, helb
         <source>active layer background</source>
         <translation>Geruza aktiboaren atzeko planoa</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>Errenkada aktiboaren atzeko planoaren</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>Iragazkiarekin bat datorren elementuaren</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

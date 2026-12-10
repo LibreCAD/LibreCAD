@@ -9486,6 +9486,14 @@ Se di &quot;Non&quot;, os valores &quot;Por capa&quot; mantéñense e o lapis da
         <source>active layer background</source>
         <translation>do fondo da capa activa</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>do fondo da fila activa</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>do elemento que coincide co filtro</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

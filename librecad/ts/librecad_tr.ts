@@ -9483,6 +9483,14 @@ Hayır ise, &quot;Katman Bazlı&quot; değerleri korunacak ve böylece hedef kat
         <source>active layer background</source>
         <translation>aktif katmanın arka plan</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>Aktif satırın arka plan</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>Filtreyle eşleşen öğenin</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

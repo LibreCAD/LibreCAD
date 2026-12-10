@@ -9470,6 +9470,14 @@ Please specify a different value.</source>
         <source>active layer background</source>
         <translation>e sfondit të shtresës aktive</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>e sfondit të rreshtit aktiv</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>e elementit që përputhet me filtrin</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
