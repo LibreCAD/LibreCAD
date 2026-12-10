@@ -530,7 +530,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
         const auto ret = QMessageBox::question(
             parent,
             title,
-            QStringLiteral("Add another circle?\n\nYes = pick more\nNo = finish"),
+            CircleToolsPlugin::tr("Add another circle?"),
             QMessageBox::Yes | QMessageBox::No,
             QMessageBox::Yes
         );

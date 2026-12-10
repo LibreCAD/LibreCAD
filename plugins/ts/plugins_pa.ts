@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>ਲੇਅਰ ਦਾ ਨਾਂ:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>ਕੀ ਇੱਕ ਹੋਰ ਚੱਕਰ ਜੋੜਨਾ ਹੈ?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Réteg neve:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Hozzáad még egy kört?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Nome del livello:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Aggiungere un altro cerchio?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>שם השכבה:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>להוסיף מעגל נוסף?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

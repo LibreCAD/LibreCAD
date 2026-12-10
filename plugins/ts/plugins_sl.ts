@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Ime plasti:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Dodam še eno krožnico?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -113,6 +113,11 @@
         <source>Layer name:</source>
         <translation>ຊື່ຊັ້ນ:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>ເພີ່ມວົງມົນອີກອັນບໍ?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -116,6 +116,11 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>Layer name:</source>
         <translation>Nom de la capa:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Voleu afegir un altre cercle?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

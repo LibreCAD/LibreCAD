@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Tason nimi:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Lisätäänkö toinen ympyrä?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

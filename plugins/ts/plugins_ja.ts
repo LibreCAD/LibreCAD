@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>画層名：</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>別の円を追加しますか？</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

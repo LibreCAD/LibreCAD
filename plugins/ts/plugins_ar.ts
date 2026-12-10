@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>اسم الطبقة:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>هل تريد إضافة دائرة أخرى؟</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

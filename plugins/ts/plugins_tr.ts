@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Katman adı:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Başka bir çember eklensin mi?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

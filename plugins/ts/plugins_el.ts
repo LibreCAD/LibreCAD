@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Όνομα επιπέδου:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Να προστεθεί άλλος ένας κύκλος;</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

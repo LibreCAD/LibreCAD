@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Nombre de la capa:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>¿Añadir otro círculo?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

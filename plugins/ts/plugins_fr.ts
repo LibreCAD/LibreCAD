@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Nom du calque :</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Ajouter un autre cercle ?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

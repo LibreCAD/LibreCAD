@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Kihi nimi:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Kas lisada veel üks ringjoon?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

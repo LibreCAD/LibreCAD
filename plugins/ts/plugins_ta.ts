@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>அடுக்கின் பெயர்:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>மற்றொரு வட்டத்தைச் சேர்க்கவா?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

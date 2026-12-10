@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>도면층 이름:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>원을 하나 더 추가하시겠습니까?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

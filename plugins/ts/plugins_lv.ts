@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Slāņa nosaukums:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Vai pievienot vēl vienu riņķa līniju?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

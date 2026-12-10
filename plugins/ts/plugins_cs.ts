@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Název vrstvy:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Přidat další kružnici?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

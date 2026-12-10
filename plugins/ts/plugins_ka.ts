@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>ფენის სახელი:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>დაემატოს კიდევ ერთი წრე?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

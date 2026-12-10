@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Ebenenname:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Einen weiteren Kreis hinzufügen?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

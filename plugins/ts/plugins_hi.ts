@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>परत का नाम:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>एक और वृत्त जोड़ें?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

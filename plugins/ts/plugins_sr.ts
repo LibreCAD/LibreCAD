@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Назив слоја:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Додати још једну кружницу?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

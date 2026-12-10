@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Lagernamn:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Lägg till ytterligare en cirkel?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

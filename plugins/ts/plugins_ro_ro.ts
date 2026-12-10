@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Numele stratului:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Adăugați încă un cerc?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

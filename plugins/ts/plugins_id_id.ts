@@ -114,6 +114,11 @@
         <source>Layer name:</source>
         <translation>Nama lapisan:</translation>
     </message>
+
+    <message>
+        <source>Add another circle?</source>
+        <translation>Tambahkan lingkaran lain?</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
