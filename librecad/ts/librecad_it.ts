@@ -18589,52 +18589,52 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Dim prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefisso della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Specifies the text prefix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il prefisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Dim suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Suffisso della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Specifies the text suffix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il suffisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Dim roundoff</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotondamento della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Specifies the distance rounding value (DIMRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il valore di arrotondamento delle distanze (variabile DIMRND)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Dim scale linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala lineare delle quote</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di scala globale delle quote lineari (variabile DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Dim units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato delle unità delle quote lineari (variabile DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="574"/>
@@ -18675,22 +18675,22 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Sets suppression of leading zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Sets suppression of trailing zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="606"/>
