@@ -27243,7 +27243,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="33"/>
         <source>Center point of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt central de l’el·lipse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="39"/>
@@ -27253,27 +27253,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="39"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’eix major de l’el·lipse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="50"/>
         <source>Radius Major</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix major</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="50"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix major de l’el·lipse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
         <source>Radius Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix menor</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix menor de l’el·lipse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="74"/>
@@ -27293,7 +27293,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="80"/>
         <source>Start angle of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle inicial de l’arc el·líptic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="86"/>
@@ -27303,7 +27303,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="86"/>
         <source>End angle of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle final de l’arc el·líptic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="94"/>
@@ -27334,7 +27334,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="107"/>
         <source>Start point of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt inicial de l’arc el·líptic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="111"/>
@@ -27344,7 +27344,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="111"/>
         <source>End point of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt final de l’arc el·líptic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
@@ -28302,7 +28302,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="31"/>
         <source>Center point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt central de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="37"/>
@@ -28312,7 +28312,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="37"/>
         <source>First focus point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Primer focus de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="43"/>
@@ -28322,7 +28322,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="43"/>
         <source>Second focus point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Segon focus de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="49"/>
@@ -28332,27 +28332,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="49"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’eix transversal de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="61"/>
         <source>Radius Major</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix transversal</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="61"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix transversal de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="71"/>
         <source>Radius Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix conjugat</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="71"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Semieix conjugat de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="77"/>
@@ -28372,7 +28372,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="83"/>
         <source>Start angle of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle inicial de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="89"/>
@@ -28382,7 +28382,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="89"/>
         <source>End angle of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle final de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="95"/>
@@ -28433,7 +28433,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="123"/>
         <source>Start point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt inicial de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
@@ -28443,7 +28443,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
         <source>End point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Punt final de la hipèrbola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="136"/>

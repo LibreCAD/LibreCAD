@@ -19677,7 +19677,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="29"/>
         <source>Hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hyperbel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
@@ -19702,43 +19702,43 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>Focus 1 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Brennpunkt 1 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>X coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>X-Koordinate des ersten Brennpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Focus 1 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Brennpunkt 1 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Y coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-Koordinate des zweiten Brennpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Brennpunkt 2 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Y coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-Koordinate des ersten Brennpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>X coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>X-Koordinate des zweiten Brennpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Focus 2 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Brennpunkt 2 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
@@ -19748,7 +19748,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Länge der Haupthalbachse der Hyperbel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19758,7 +19758,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Länge der Nebenhalbachse der Hyperbel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19778,7 +19778,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel der Hyperbelhauptachse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19828,7 +19828,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
         <source>Start point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel des Startpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
@@ -19838,18 +19838,18 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
         <source>End point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel des Endpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity</source>
         <comment>hyperbola</comment>
-        <translation type="unfinished"></translation>
+        <translation>Exzentrizität</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Exzentrizität der Hyperbel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
@@ -19860,7 +19860,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
         <source>Circumference of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Bogenlänge der Hyperbel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="102"/>
