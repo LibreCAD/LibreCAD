@@ -2353,6 +2353,7 @@ target_compile_definitions(librecad_filter_compile_check PRIVATE
 )
 
 if (WIN32)
+    target_link_libraries(librecad_lib PRIVATE dwmapi)
     target_compile_definitions (librecad_lib PRIVATE _USE_MATH_DEFINES)
     target_compile_definitions(librecad_filter_compile_check PRIVATE
         _USE_MATH_DEFINES)
@@ -2442,10 +2443,6 @@ target_link_libraries (librecad PRIVATE
                        librecad_lib
                        Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network
 )
-
-if(WIN32)
-    target_link_libraries(librecad PRIVATE dwmapi)
-endif()
 
 if(APPLE)
     install(TARGETS librecad
