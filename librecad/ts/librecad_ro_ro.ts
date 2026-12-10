@@ -4883,7 +4883,7 @@ Aceasta modifică recursiv toate entitățile blocului în sine.</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgdimlinear.ui" line="103"/>
         <source>Angle:</source>
-        <translation>Angle :</translation>
+        <translation>Unghi:</translation>
     </message>
 </context>
 <context>
