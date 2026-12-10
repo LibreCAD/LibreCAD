@@ -14351,7 +14351,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="70"/>
         <source>Height of image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Výška obrázku v jednotkách výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="98"/>
@@ -14361,7 +14361,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="121"/>
         <source>Dots per inch for width and height directions of image</source>
-        <translation type="unfinished"></translation>
+        <translation>Body na palec ve směru šířky a výšky obrázku</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="124"/>
@@ -14372,17 +14372,17 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="131"/>
         <source>Scaling factor for image heigth</source>
-        <translation type="unfinished"></translation>
+        <translation>Měřítko výšky obrázku</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="165"/>
         <source>Angle of image rotation over insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>Úhel otočení obrázku kolem bodu vložení</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="178"/>
         <source>Width of image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Šířka obrázku v jednotkách výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="191"/>
@@ -14392,12 +14392,12 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="212"/>
         <source>Picture Size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Velikost obrázku:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="266"/>
         <source>Scaling factor for image width</source>
-        <translation type="unfinished"></translation>
+        <translation>Měřítko šířky obrázku</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="273"/>
@@ -14463,7 +14463,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="319"/>
         <source>Size of the image, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Velikost obrázku v pixelech</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="329"/>
