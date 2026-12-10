@@ -17507,6 +17507,10 @@ This block cannot be inserted.</source>
         <source>Invalid value</source>
         <translation>தவறான மதிப்பு</translation>
     </message>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>தவறான கதிர்கள் எண்ணிக்கை, [3..99] வரம்பில் இருக்க வேண்டும்</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyLineJoin</name>

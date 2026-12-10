@@ -17558,6 +17558,10 @@ This block cannot be inserted.</source>
         <source>Invalid value</source>
         <translation>ຄ່າບໍ່ຖືກຕ້ອງ</translation>
     </message>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>ຈຳນວນແຂນດາວ (ລັງສີ) ບໍ່ຖືກຕ້ອງ, ຄວນຢູ່ໃນຊ່ວງ [3..99]</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyLineJoin</name>

@@ -17583,4 +17583,11 @@ This block cannot be inserted.</source>
         <translation>Nie wybrano linii</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Nieprawidłowa wartość</translation>
+    </message>
+</context>
 </TS>

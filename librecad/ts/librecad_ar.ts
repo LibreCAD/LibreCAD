@@ -17558,6 +17558,10 @@ This block cannot be inserted.</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>عدد الأشعة غير صالح، يجب أن يكون في النطاق [3..99]</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>قيمة غير صالحة</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyLineJoin</name>

@@ -17568,6 +17568,10 @@ This block cannot be inserted.</source>
         <source>Invalid value</source>
         <translation>Невалидна вредност</translation>
     </message>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Невалиден број на зраци, треба да биде во опсег [3..99]</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyLineJoin</name>

@@ -17597,4 +17597,11 @@ Aquest bloc no es pot inserir.</translation>
         <translation>No hi ha cap línia seleccionada</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Valor no vàlid</translation>
+    </message>
+</context>
 </TS>

@@ -17612,6 +17612,10 @@ This block cannot be inserted.</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>角数无效，应在 [3..99] 范围内</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>无效的值</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyLineJoin</name>

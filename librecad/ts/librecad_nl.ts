@@ -17562,4 +17562,11 @@ This block cannot be inserted.</source>
         <translation>Geen lijn geselecteerd</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Ongeldige waarde</translation>
+    </message>
+</context>
 </TS>
