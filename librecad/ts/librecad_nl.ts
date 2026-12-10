@@ -25944,32 +25944,32 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="466"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="520"/>
         <source>Ext line linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijntype van de hulplijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="467"/>
         <source>Specifies the linetype of the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt het lijntype van de hulplijn (variabele DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="478"/>
         <source>Ext line 1 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijntype van hulplijn 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="479"/>
         <source>Specifies the linetype of the first extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt het lijntype van de eerste hulplijn (variabele DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="489"/>
         <source>Ext line 2 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijntype van hulplijn 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="490"/>
         <source>Specifies the linetype of the second extension line (DIMLTEX2 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt het lijntype van de tweede hulplijn (variabele DIMLTEX2)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="498"/>
@@ -25994,7 +25994,7 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="520"/>
         <source>Specifies the linetype for the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt het lijntype van de hulplijn (variabele DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="529"/>
@@ -26009,42 +26009,42 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="536"/>
         <source>Ext line fixed length</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaste lengte van de hulplijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="536"/>
         <source>Sets extension line fixed length (DIMFXL variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Stelt de vaste lengte van hulplijnen in (variabele DIMFXL)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="544"/>
         <source>Ext line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleur van de hulplijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="544"/>
         <source>Specifies color of the extension line (DIMCLRE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt de kleur van de hulplijn (variabele DIMCLRE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="556"/>
         <source>Ext line ext</source>
-        <translation type="unfinished"></translation>
+        <translation>Verlenging van de hulplijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="557"/>
         <source>Specifies amount to extend extension line beyond the dimension line  (DIMEXE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt hoeveel de hulplijn voorbij de maatlijn uitsteekt (variabele DIMEXE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="566"/>
         <source>Ext line offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Afstand van de hulplijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="566"/>
         <source>Specifies offset of extension lines from the origin points (DIMEXO variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt de afstand van hulplijnen tot de oorsprongspunten (variabele DIMEXO)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="575"/>
