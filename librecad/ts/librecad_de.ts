@@ -26994,7 +26994,7 @@ Bitte beachten Sie: Wenn Sie den Stift über den Editor ohne Neustart speichern,
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="36"/>
         <source>Definition point of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Definitionspunkt der Bemaßung</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="43"/>
@@ -27189,12 +27189,12 @@ Bitte beachten Sie: Wenn Sie den Stift über den Editor ohne Neustart speichern,
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="29"/>
         <source>Center Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="29"/>
         <source>Center point of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkt der Bemaßung</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="36"/>
