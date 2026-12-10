@@ -6923,7 +6923,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1104"/>
         <source>Layout</source>
-        <translation>Diseinua</translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1117"/>
