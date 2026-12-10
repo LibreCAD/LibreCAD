@@ -456,6 +456,10 @@
         <source>Yes</source>
         <translation>Ya</translation>
     </message>
+    <message>
+        <source>List entities</source>
+        <translation>Daftar entitas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -505,6 +509,10 @@
     <message>
         <source>select entities to change</source>
         <translation>pilih entitas yang akan diubah</translation>
+    </message>
+    <message>
+        <source>Same properties</source>
+        <translation>Properti yang sama</translation>
     </message>
 </context>
 <context>
@@ -895,6 +903,27 @@ Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
     <message>
         <source>ARC</source>
         <translation>BUSUR</translation>
+    </message>
+</context>
+<context>
+    <name>AsciiFile</name>
+    <message>
+        <source>Read ASCII points</source>
+        <translation>Impor titik ASCII</translation>
+    </message>
+</context>
+<context>
+    <name>PicFile</name>
+    <message>
+        <source>Read PIC file</source>
+        <translation>Impor file PIC</translation>
+    </message>
+</context>
+<context>
+    <name>ExpTo_Csv</name>
+    <message>
+        <source>Export points to csv</source>
+        <translation>Ekspor titik ke CSV</translation>
     </message>
 </context>
 </TS>

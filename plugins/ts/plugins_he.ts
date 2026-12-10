@@ -476,6 +476,10 @@
         <source>SPLINEPOINTS</source>
         <translation>ספליין דרך נקודות</translation>
     </message>
+    <message>
+        <source>List entities</source>
+        <translation>רשימת ישויות</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -525,6 +529,10 @@
     <message>
         <source>select entities to change</source>
         <translation>בחר ישויות לשינוי</translation>
+    </message>
+    <message>
+        <source>Same properties</source>
+        <translation>אותן תכונות</translation>
     </message>
 </context>
 <context>
@@ -914,6 +922,27 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <source>ARC</source>
         <translation>קשת</translation>
+    </message>
+</context>
+<context>
+    <name>AsciiFile</name>
+    <message>
+        <source>Read ASCII points</source>
+        <translation>ייבוא נקודות ASCII</translation>
+    </message>
+</context>
+<context>
+    <name>PicFile</name>
+    <message>
+        <source>Read PIC file</source>
+        <translation>ייבוא קובץ PIC</translation>
+    </message>
+</context>
+<context>
+    <name>ExpTo_Csv</name>
+    <message>
+        <source>Export points to csv</source>
+        <translation>ייצוא נקודות ל־CSV</translation>
     </message>
 </context>
 </TS>
