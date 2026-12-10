@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>ไม่มีวงกลมที่มองเห็นได้ซึ่งมีจุดศูนย์กลางอยู่ในหน้าต่าง</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ค่าคลาดเคลื่อนของเส้นผ่านศูนย์กลาง (หน่วยแบบวาด):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

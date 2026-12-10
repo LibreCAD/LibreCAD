@@ -152,6 +152,11 @@ Használja az alábbi módszerek egyikét:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Egyetlen látható kör középpontja sincs az ablakban.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Átmérőtűrés (rajzi egységek):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>காணக்கூடிய எந்த வட்டத்தின் மையமும் சாளரத்தில் இல்லை.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>விட்ட அனுமதி வேறுபாடு (வரைபட அலகுகள்):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

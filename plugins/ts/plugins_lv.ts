@@ -152,6 +152,11 @@ Izmantojiet kādu no šīm metodēm:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Nevienas redzamas riņķa līnijas centrs neatrodas logā.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametra pielaide (rasējuma vienībās):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

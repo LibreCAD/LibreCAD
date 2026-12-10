@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>ਕਿਸੇ ਵੀ ਦਿੱਸਦੇ ਚੱਕਰ ਦਾ ਕੇਂਦਰ ਵਿੰਡੋ ਵਿੱਚ ਨਹੀਂ ਹੈ।</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ਵਿਆਸ ਸਹਿਣਸ਼ੀਲਤਾ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

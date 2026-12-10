@@ -154,6 +154,11 @@ Feu servir un d’aquests mètodes:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Cap cercle visible no té el centre dins de la finestra.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerància del diàmetre (unitats del dibuix):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

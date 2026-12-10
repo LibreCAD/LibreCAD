@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>視窗內沒有可見圓的圓心。</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>直徑公差（圖面單位）：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

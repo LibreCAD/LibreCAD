@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>ფანჯარაში არცერთი ხილული წრის ცენტრი არ არის.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>დიამეტრის დასაშვები გადახრა (ნახაზის ერთეულები):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

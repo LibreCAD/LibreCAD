@@ -151,6 +151,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>ບໍ່ມີວົງມົນທີ່ເຫັນໄດ້ທີ່ມີຈຸດສູນກາງຢູ່ໃນກອບ.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ຄ່າຄວາມຄາດເຄື່ອນເສັ້ນຜ່າກາງ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

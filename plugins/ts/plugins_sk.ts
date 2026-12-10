@@ -152,6 +152,11 @@ Použite jednu z týchto metód:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Žiadna viditeľná kružnica nemá stred v okne.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerancia priemeru (jednotky výkresu):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

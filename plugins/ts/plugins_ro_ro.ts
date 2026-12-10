@@ -152,6 +152,11 @@ Folosiți una dintre metodele următoare:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Niciun cerc vizibil nu are centrul în fereastră.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleranța diametrului (unități de desen):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

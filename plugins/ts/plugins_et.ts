@@ -152,6 +152,11 @@ Kasuta üht järgmistest viisidest:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Ühegi nähtava ringjoone keskpunkt ei asu aknas.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Läbimõõdu tolerants (joonise ühikutes):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

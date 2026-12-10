@@ -152,6 +152,11 @@ Use un destes métodos:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Ningún círculo visible ten o centro dentro da xanela.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerancia do diámetro (unidades de debuxo):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

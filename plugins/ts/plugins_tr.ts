@@ -152,6 +152,11 @@ NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
         <source>No visible circles have centers in the window.</source>
         <translation>Görünür çemberlerin hiçbirinin merkezi pencere içinde değil.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Çap toleransı (çizim birimleri):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

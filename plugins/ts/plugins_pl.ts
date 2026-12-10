@@ -152,6 +152,11 @@ Użyj jednej z tych metod:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Żaden widoczny okrąg nie ma środka w oknie.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerancja średnicy (jednostki rysunku):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

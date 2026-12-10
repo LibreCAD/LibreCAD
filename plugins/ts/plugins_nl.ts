@@ -152,6 +152,11 @@ Gebruik een van deze methoden:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Geen zichtbare cirkels hebben hun middelpunt in het venster.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametertolerantie (tekeneenheden):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

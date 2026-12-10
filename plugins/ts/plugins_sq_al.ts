@@ -152,6 +152,11 @@ Përdorni një nga këto mënyra:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Asnjë rreth i dukshëm nuk e ka qendrën brenda dritares.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleranca e diametrit (njësitë e vizatimit):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

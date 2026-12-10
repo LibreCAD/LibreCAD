@@ -152,6 +152,11 @@ Bruk en av disse metodene:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Ingen synlige sirkler har sentrum i vinduet.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametertoleranse (tegneenheter):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

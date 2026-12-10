@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>表示されている円の中心は窓内にありません。</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>直径の許容差（図面単位）：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

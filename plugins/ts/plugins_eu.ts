@@ -152,6 +152,11 @@ Erabili metodo hauetako bat:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Ez dago zentroa leihoan duen zirkulu ikusgarririk.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametroaren tolerantzia (marrazki-unitateak):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

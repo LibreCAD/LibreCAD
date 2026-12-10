@@ -671,12 +671,12 @@ bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* pare
 bool CircleToolsPlugin::promptTolerance(Document_Interface* doc, QWidget* parent, double& outTol) {
     Q_UNUSED(doc);
 
-    // Recommended default tolerance: 0.001 mm
+    // Default tolerance: 0.001 drawing units
     bool ok = false;
     const double tol = QInputDialog::getDouble(
         parent,
         QStringLiteral("CircleTools"),
-        QStringLiteral("Diameter tolerance [mm]:"),
+        CircleToolsPlugin::tr("Diameter tolerance (drawing units):"),
         0.001,   // default
         0.0,     // min
         1e9,     // max

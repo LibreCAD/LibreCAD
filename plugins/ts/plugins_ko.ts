@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>창 안에 중심이 있는 표시된 원이 없습니다.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>지름 허용 오차 (도면 단위):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

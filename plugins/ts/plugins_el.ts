@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>Κανένας ορατός κύκλος δεν έχει το κέντρο του μέσα στο παράθυρο.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Ανοχή διαμέτρου (μονάδες σχεδίου):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

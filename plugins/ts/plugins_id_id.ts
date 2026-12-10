@@ -152,6 +152,11 @@ Gunakan salah satu metode berikut:</translation>
         <source>No visible circles have centers in the window.</source>
         <translation>Tidak ada lingkaran terlihat yang pusatnya berada di dalam jendela.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleransi diameter (satuan gambar):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -152,6 +152,11 @@ Use one of these methods:</source>
         <source>No visible circles have centers in the window.</source>
         <translation>Ниједна видљива кружница нема центар у прозору.</translation>
     </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Толеранција пречника (јединице цртежа):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
