@@ -9440,6 +9440,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 Ако одговорите одрично, вредности „По слоју“ ће остати, па ће оловка циљног слоја дефинисати оловку за такве ентитете.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>мреже</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>истакнуте ставке</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>позадине виртуелног слоја</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>позадине изабраних елемената</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>позадине активног слоја</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

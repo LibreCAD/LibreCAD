@@ -9429,6 +9429,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 Ако е „Не“ - вредностите „Според слој“ остануваат, и затоа перото на целниот слој ќе го дефинира перото за таквите објекти.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>на мрежата</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>на означениот елемент</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>на позадината на виртуелниот слој</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>на позадината на избраните елементи</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>на позадината на активниот слој</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

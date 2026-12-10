@@ -9432,6 +9432,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 Якщо &quot;Ні&quot; - значення &quot;За шаром&quot; залишиться, і перо шару-призначення визначатиме перо таких об’єктів.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>сітки</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>виділеного елемента</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>тла віртуального шару</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>тла вибраних елементів</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>тла активного шару</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
