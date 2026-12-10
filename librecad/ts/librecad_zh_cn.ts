@@ -25559,32 +25559,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸界线点 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>第一尺寸界线点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸界线点 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>第二尺寸界线点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>定义点 </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>定义点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="54"/>
@@ -27027,32 +27027,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸界线点 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>第一尺寸界线点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸界线点 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>第二尺寸界线点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>定义点 </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>定义点的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="51"/>
