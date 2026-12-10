@@ -27113,32 +27113,32 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
         <source>Feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Målepunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
         <source>Position of feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Målepunktets position</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="42"/>
         <source>Leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Henvisningslinjens slutpunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="42"/>
         <source>Position of leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Henvisningslinjens slutpunkts position</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="49"/>
         <source>Is for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Gælder X-aksen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="49"/>
         <source>Defines whether ordinate dimension is for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestemmer om koordinatmålet gælder X-aksen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="99"/>
@@ -27173,12 +27173,12 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="128"/>
         <source>Re-Base to current UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>Skift basis til aktuelt UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="129"/>
         <source>Rebase selected ordinate dimensions to current UCS - </source>
-        <translation type="unfinished"></translation>
+        <translation>Skift basis for valgte koordinatmål til aktuelt UCS - </translation>
     </message>
 </context>
 <context>

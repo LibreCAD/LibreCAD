@@ -25699,12 +25699,12 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="29"/>
         <source>Center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponto central</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="29"/>
         <source>Center point of arc dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponto central da cota de comprimento de arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="42"/>
@@ -25727,12 +25727,12 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="62"/>
         <source>Misc</source>
-        <translation type="unfinished"></translation>
+        <translation>Diversos</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="62"/>
         <source>Misc dimension data</source>
-        <translation type="unfinished"></translation>
+        <translation>Outros dados da cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="63"/>
@@ -25742,27 +25742,27 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="63"/>
         <source>Specifies current dimension style by name</source>
-        <translation type="unfinished"></translation>
+        <translation>Especifica pelo nome o estilo de cota atual</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="99"/>
         <source>Clear dim style override</source>
-        <translation type="unfinished"></translation>
+        <translation>Limpar substituição do estilo de cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="100"/>
         <source>Clears dimension style override, if one is present for dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Limpa a substituição do estilo de cota, se existir na cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Abre a gestão dos estilos de cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="130"/>
         <source>Dimension styles management</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestão de estilos de cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="139"/>
@@ -26302,7 +26302,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
         <source>Manage styles...</source>
-        <translation type="unfinished"></translation>
+        <translation>Gerir estilos...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
@@ -26899,12 +26899,12 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
         <source>Dim geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometria da cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
         <source>Dimension&apos;s geometry properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Propriedades geométricas da cota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1789"/>
