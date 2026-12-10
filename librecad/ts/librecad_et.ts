@@ -7003,7 +7003,7 @@ Palun valige ühik, mida soovite uute jooniste jaoks kasutada, ning oma eelistat
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="111"/>
         <source>Auto-panning</source>
-        <translation>Autopanning</translation>
+        <translation>Vaate automaatne nihutamine</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="265"/>
