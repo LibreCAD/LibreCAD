@@ -74,8 +74,6 @@
 #endif
 #include <io.h>
 #include <windows.h>
-#include <dwmapi.h>
-#pragma comment(lib, "dwmapi.lib")
 #endif
 
 // default version: if not supplied by during building
@@ -565,25 +563,6 @@ int main(int argc, char** argv) {
     const bool maximize = LC_GET_ONE_BOOL("Startup","Maximize", false);
 
     appWin.prepareWindowForShow();
-
-#ifdef Q_OS_WIN
-    // Let the title bar follow the system dark/light preference
-    BOOL darkMode = TRUE;
-    HKEY hKey = nullptr;
-    if (RegOpenKeyExW(HKEY_CURRENT_USER,
-                      L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
-                      0, KEY_READ, &hKey) == ERROR_SUCCESS) {
-        DWORD value = 0, size = sizeof(value);
-        if (RegQueryValueExW(hKey, L"AppsUseLightTheme", nullptr, nullptr,
-                             reinterpret_cast<LPBYTE>(&value), &size) == ERROR_SUCCESS) {
-            darkMode = (value == 0) ? TRUE : FALSE;
-        }
-        RegCloseKey(hKey);
-    }
-    DwmSetWindowAttribute(reinterpret_cast<HWND>(appWin.winId()),
-                          20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &darkMode, sizeof(darkMode));
-#endif
-
     if (maximize || first_load) {
         appWin.showMaximized();
     }
