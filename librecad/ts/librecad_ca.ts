@@ -29397,17 +29397,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="150"/>
         <source>Explode operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operacions de descomposició</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="151"/>
         <source>Explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompon el text</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="151"/>
         <source>Explodes text into individual letters</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompon el text en caràcters individuals</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="152"/>
@@ -29422,17 +29422,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="155"/>
         <source>Other text operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Altres operacions de text</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa delimitadora</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
         <source>Creation of bounding box for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una caixa delimitadora per al text</translation>
     </message>
 </context>
 <context>
@@ -30406,17 +30406,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="140"/>
         <source>Explode operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operacions de descomposició</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="141"/>
         <source>Explode text </source>
-        <translation type="unfinished"></translation>
+        <translation>Descompon el text </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="141"/>
         <source>Explodes text into individual letters</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompon el text en caràcters individuals</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="142"/>
@@ -30431,17 +30431,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Other text operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Altres operacions de text</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa delimitadora</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Creation of bounding box for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una caixa delimitadora per al text</translation>
     </message>
 </context>
 <context>
