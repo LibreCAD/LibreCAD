@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Annuleren</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Geef de referentiediameter op:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Kies uit tekening</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Diameter invoeren</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Kies een referentiecirkel (linkermuisklik).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

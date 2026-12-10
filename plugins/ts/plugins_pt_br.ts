@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Informe o diâmetro de referência:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Escolher no desenho</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Informar diâmetro</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Escolha um círculo de referência (clique esquerdo).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>기준 지름을 지정하세요:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>도면에서 선택</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>지름 입력</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>기준 원을 선택하세요 (마우스 왼쪽 클릭).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

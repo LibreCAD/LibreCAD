@@ -607,9 +607,9 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
     // Give user a cancel-safe option (no CAD action needed).
     QMessageBox box(parent);
     box.setWindowTitle(title);
-    box.setText(QStringLiteral("Provide reference diameter:"));
-    QPushButton* bPick  = box.addButton(QStringLiteral("Pick from drawing"), QMessageBox::ActionRole);
-    QPushButton* bEnter = box.addButton(QStringLiteral("Enter diameter"),   QMessageBox::ActionRole);
+    box.setText(CircleToolsPlugin::tr("Provide reference diameter:"));
+    QPushButton* bPick  = box.addButton(CircleToolsPlugin::tr("Pick from drawing"), QMessageBox::ActionRole);
+    QPushButton* bEnter = box.addButton(CircleToolsPlugin::tr("Enter diameter"),   QMessageBox::ActionRole);
     box.addButton(QMessageBox::Cancel);
     box.exec();
 
@@ -630,7 +630,7 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
     Plug_Entity* ent = nullptr;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetEnt
-        ent = doc->getEnt(QStringLiteral("Pick a reference CIRCLE (left click)."));
+        ent = doc->getEnt(CircleToolsPlugin::tr("Pick a reference CIRCLE (left click)."));
     }
     if (!ent) return false;
 

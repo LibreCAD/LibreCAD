@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>基準直径を指定してください：</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>図面から選択</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>直径を入力</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>基準円を選択してください（左クリック）。</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

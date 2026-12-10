@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Indiquez le diamètre de référence :</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Choisir dans le dessin</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Saisir le diamètre</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Sélectionnez un cercle de référence (clic gauche).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
