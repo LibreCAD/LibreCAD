@@ -17375,5 +17375,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Виберіть частину першої лінії, яка має залишитися після обрізання</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Задати радіуси заокруглення (зовнішній, внутрішній)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Задати кількість променів</translation>
+    </message>
 </context>
 </TS>

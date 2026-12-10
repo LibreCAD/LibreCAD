@@ -17354,5 +17354,13 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Válassza ki az első vonal azon részét, amelynek a levágás után meg kell maradnia</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Kerekítő sugarak beállítása (külső, belső)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>A sugarak számának beállítása</translation>
+    </message>
 </context>
 </TS>

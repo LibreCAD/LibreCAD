@@ -17380,5 +17380,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Valitse osa ensimmäisestä viivasta, jonka pitäisi jäädä rajauksen jälkeen</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Säteiden määrä</translation>
+    </message>
 </context>
 </TS>

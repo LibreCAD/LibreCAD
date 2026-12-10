@@ -17341,5 +17341,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Izberite del prve črte, ki naj ostane po obrezovanju</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Nastavi polmere zaokroževanja (zunanji, notranji)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Nastavi število žarkov</translation>
+    </message>
 </context>
 </TS>

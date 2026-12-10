@@ -17335,5 +17335,9 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>เลือกส่วนของเส้นแรกที่ควรคงไว้หลังการตัดแต่ง</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>กำหนดรัศมีมุมมน (นอก, ใน)</translation>
+    </message>
 </context>
 </TS>

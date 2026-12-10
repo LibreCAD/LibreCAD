@@ -17381,5 +17381,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>選擇第一條線在修剪後欲保留的部分</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>設定圓角半徑 (外, 內)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>設定星芒數量</translation>
+    </message>
 </context>
 </TS>

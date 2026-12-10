@@ -17354,5 +17354,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Izvēlieties daļu no pirmās līnijas, kurai jāpaliek pēc apgriešanas</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Iestatīt noapaļošanas rādiusus (ārējie, iekšējie)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Noteikt staru skaitu</translation>
+    </message>
 </context>
 </TS>

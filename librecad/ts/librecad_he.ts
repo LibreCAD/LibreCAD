@@ -17322,5 +17322,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>בחר את החלק של הקו הראשון שצריך להישאר לאחר הקיצוץ</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>קבע את רדיוסי העיגול (חיצוני, פנימי)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>קבע את מספר הקרניים</translation>
+    </message>
 </context>
 </TS>

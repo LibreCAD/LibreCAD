@@ -17384,5 +17384,9 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Vyberte část první čáry, která má po oříznutí zůstat</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Nastavit číslo paprsků</translation>
+    </message>
 </context>
 </TS>

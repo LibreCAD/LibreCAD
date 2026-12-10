@@ -17345,5 +17345,13 @@ Seda plokki ei saa lisada.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Esimese joone osa valimine, mis peaks jääma pärast kärpimist</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Ümardamisraadiuste määramine (välimine, sisemine)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Kiirte arv</translation>
+    </message>
 </context>
 </TS>

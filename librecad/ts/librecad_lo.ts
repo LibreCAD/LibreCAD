@@ -17359,5 +17359,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>ເລືອກສ່ວນຂອງເສັ້ນທຳອິດທີ່ຕ້ອງການໃຫ້ເຫຼືອໄວ້ຫຼັງຈາກຕັດ</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>ກຳນົດລັດສະໝີມຸມມົນ (ນອກ, ໃນ)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>ກຳນົດຈຳນວນແຂນດາວ (ລັງສີ)</translation>
+    </message>
 </context>
 </TS>

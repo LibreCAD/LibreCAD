@@ -17363,5 +17363,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Wybierz część pierwszej linii, która powinna pozostać po przycięciu</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Ustaw promienie zaokrąglające (zewnętrzne, wewnętrzne)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Ustaw liczbę promieni</translation>
+    </message>
 </context>
 </TS>

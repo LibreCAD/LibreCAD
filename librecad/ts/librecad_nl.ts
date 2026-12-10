@@ -17358,5 +17358,9 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Selecteer een deel van de eerste lijn dat moet blijven na het trimmen</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Aantal stralen instellen</translation>
+    </message>
 </context>
 </TS>

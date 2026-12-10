@@ -17342,5 +17342,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Velg delen av den første linjen som skal beholdes etter beskjæring</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Angi avrundingsradius (ytre, indre)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Angi antall stråler</translation>
+    </message>
 </context>
 </TS>

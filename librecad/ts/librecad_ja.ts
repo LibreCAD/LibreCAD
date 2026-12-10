@@ -17464,5 +17464,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>トリム後に残す1番目の線の部分を選択</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>丸め半径を設定 (外側, 内側)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>星芒数を設定</translation>
+    </message>
 </context>
 </TS>

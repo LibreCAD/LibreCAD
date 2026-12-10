@@ -17361,5 +17361,9 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Selezionare la parte della prima linea che deve rimanere dopo il taglio</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Numero di raggi</translation>
+    </message>
 </context>
 </TS>

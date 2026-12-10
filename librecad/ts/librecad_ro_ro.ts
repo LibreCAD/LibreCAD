@@ -17354,5 +17354,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Specifică unghiul</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Setează numărul razelor</translation>
+    </message>
 </context>
 </TS>

@@ -17353,5 +17353,13 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Определете агол</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Поставете радиуси на заоблување (надворешен, внатрешен)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Поставете број на зраци</translation>
+    </message>
 </context>
 </TS>

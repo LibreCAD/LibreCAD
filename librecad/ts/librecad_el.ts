@@ -17374,5 +17374,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Επιλέξτε το τμήμα της πρώτης γραμμής που θα παραμείνει μετά την περικοπή</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Ορίστε τις ακτίνες στρογγύλευσης (εξωτερική, εσωτερική)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Ορισμός αριθμού ακτίνων</translation>
+    </message>
 </context>
 </TS>

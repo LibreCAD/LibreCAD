@@ -17361,5 +17361,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Specify angle</source>
         <translation>Especifica l'angle</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Estableix el número de raigs</translation>
+    </message>
 </context>
 </TS>

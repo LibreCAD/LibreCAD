@@ -17336,5 +17336,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>வெட்டப்பட்ட பிறகு இருக்க வேண்டிய முதல் கோட்டின் பகுதியைத் தேர்ந்தெடுக்கவும்.</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>வட்டமாக்கல் ஆரங்களை அமைக்கவும் (வெளி, உள்)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>கதிர்கள் எண்ணிக்கையை அமைக்கவும்</translation>
+    </message>
 </context>
 </TS>

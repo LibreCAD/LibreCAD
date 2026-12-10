@@ -17380,5 +17380,13 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>اختر جزء الخط الأول الذي يجب أن يبقى بعد القص</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>تعيين أنصاف أقطار التقويس (الخارجي، الداخلي)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>تعيين عدد الأشعة</translation>
+    </message>
 </context>
 </TS>

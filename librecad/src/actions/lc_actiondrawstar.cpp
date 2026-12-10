@@ -623,10 +623,10 @@ void LC_ActionDrawStar::updateMouseButtonHints(){
             updateMouseWidgetTR("Set inner point", "Back");
             break;
         case SetRadiuses:
-            updateMouseWidgetTR("Set rounding radiuses (outer, inner)", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set rounding radiuses (outer, inner)"), "Back");
             break;
         case SetRays:
-            updateMouseWidgetTR("Set rays number", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set rays number"), "Back");
             break;
         default:
             LC_AbstractActionWithPreview::updateMouseButtonHints();

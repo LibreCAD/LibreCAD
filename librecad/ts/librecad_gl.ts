@@ -17357,5 +17357,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Especificar o ángulo</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Número de raios</translation>
+    </message>
 </context>
 </TS>

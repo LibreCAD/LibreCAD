@@ -17348,5 +17348,9 @@ This block cannot be inserted.</source>
         <source>Select part of first line that should remain after trim</source>
         <translation>Pilih bagian dari garis pertama yang harus tetap setelah pemangkasan</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Atur radius bulat (luar, dalam)</translation>
+    </message>
 </context>
 </TS>

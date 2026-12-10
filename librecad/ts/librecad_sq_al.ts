@@ -17322,5 +17322,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Zgjidh pjesën e vijës së parë që duhet të mbetet pas shkurtimit</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Cakto numrin e rrezeve</translation>
+    </message>
 </context>
 </TS>
