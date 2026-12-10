@@ -23,6 +23,7 @@
 **********************************************************************/
 #include <QColorDialog>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QLineEdit>
 #include <QMessageBox>
 #include "lc_penpaletteoptionsdialog.h"
@@ -125,7 +126,9 @@ void LC_PenPaletteOptionsDialog::set_color(QComboBox* combo, QColor &custom)
 
     QColorDialog::setCustomColor(0, custom.rgb());
 
-    QColor color = QColorDialog::getColor(current, this, "Select Color", QColorDialog::DontUseNativeDialog);
+    QColor color = QColorDialog::getColor(current, this,
+                                         QCoreApplication::translate("LC_LayerTreeOptionsDialog", "Select Color"),
+                                         QColorDialog::DontUseNativeDialog);
     if (color.isValid()){
         combo->lineEdit()->setText(color.name());
     }

@@ -27,6 +27,7 @@
 
 #include <QAction>
 #include <QColorDialog>
+#include <QCoreApplication>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QSettings>
@@ -108,7 +109,9 @@ void ColorWizard::invokeColorDialog()
     QColorDialog dlg;
     dlg.setCustomColor(0, current);
 
-    QColor color = dlg.getColor(current, this, "Select Color", QColorDialog::DontUseNativeDialog);
+    QColor color = dlg.getColor(current, this,
+                                QCoreApplication::translate("LC_LayerTreeOptionsDialog", "Select Color"),
+                                QColorDialog::DontUseNativeDialog);
     if (color.isValid())
     {
         QPixmap pixmap(32, 32);
