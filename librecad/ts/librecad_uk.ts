@@ -8522,7 +8522,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="39"/>
         <source>Radius Shift</source>
-        <translation type="unfinished"></translation>
+        <translation>Зміна радіуса</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="39"/>
@@ -8549,7 +8549,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="52"/>
         <source>Pen to apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Перо для застосування</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="52"/>
@@ -15480,12 +15480,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="45"/>
         <source>By X</source>
-        <translation type="unfinished"></translation>
+        <translation>Проєкція на вісь X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="46"/>
         <source>By Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Проєкція на вісь Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="47"/>
@@ -15496,12 +15496,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип довжини</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає спосіб використання параметра довжини</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="68"/>
@@ -15920,7 +15920,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Кількість</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
@@ -16162,7 +16162,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
         <source>Free size</source>
-        <translation type="unfinished"></translation>
+        <translation>Вільний розмір</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
@@ -16172,7 +16172,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Розмір</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
@@ -22376,7 +22376,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="49"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation>Якщо позначено, початкові об’єкти будуть збережені; інакше їх буде видалено</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="56"/>
@@ -22406,7 +22406,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="73"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Якщо позначено, створені об’єкти отримають поточні атрибути; інакше буде використано початкові</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="82"/>
@@ -22416,7 +22416,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="83"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation>Якщо позначено, створені об’єкти буде розміщено на поточному шарі; інакше вони залишаться на початкових шарах</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
