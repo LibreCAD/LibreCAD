@@ -341,6 +341,10 @@ edo [%2]</translation>
         <source>Specify point or [%1]</source>
         <translation>Zehaztu puntua edo [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Ezin da desegin: historiaren hasiera iritsi da</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>

@@ -341,6 +341,10 @@ or [%2]</source>
         <source>Specify point or [%1]</source>
         <translation>ລະບຸຈຸດ ຫຼື [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>ບໍ່ສາມາດເລີກທຳໄດ້: ຮອດຈຸດເລີ່ມຕົ້ນຂອງປະຫວັດແລ້ວ</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>

@@ -342,6 +342,10 @@ o [%2]</translation>
         <source>Specify point or [%1]</source>
         <translation>Specifica punto o [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Impossibile annullare: raggiunto l'inizio della cronologia</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>

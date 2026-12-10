@@ -342,6 +342,10 @@ alebo [%2]</translation>
         <source>Specify point or [%1]</source>
         <translation>Určite bod alebo [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Nemôžem vrátiť späť: Dosiahnutý začiatok histórie</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>
