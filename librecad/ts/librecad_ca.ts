@@ -13947,22 +13947,22 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="41"/>
         <source>Solid Fill:</source>
-        <translation type="unfinished"></translation>
+        <translation>Farciment sòlid:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="48"/>
         <source>Toggle solid fill (no pattern)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activa o desactiva el farciment sòlid (sense patró)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="58"/>
         <source>Pattern:</source>
-        <translation type="unfinished"></translation>
+        <translation>Patró:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="65"/>
         <source>Hatch pattern name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nom del patró de trama</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="75"/>
@@ -13972,7 +13972,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="88"/>
         <source>Hatch pattern scale factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Factor d’escala del patró de trama</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="95"/>
@@ -13988,42 +13988,42 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="111"/>
         <source>Hatch pattern rotation angle, degrees</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de gir del patró de trama, en graus</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="121"/>
         <source>Area &amp; Centroid</source>
-        <translation type="unfinished"></translation>
+        <translation>Àrea i centroide</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="127"/>
         <source>Area:</source>
-        <translation type="unfinished"></translation>
+        <translation>Àrea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="134"/>
         <source>Total enclosed area of the hatch region</source>
-        <translation type="unfinished"></translation>
+        <translation>Àrea total delimitada de la regió de trama</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="144"/>
         <source>Centroid (x):</source>
-        <translation type="unfinished"></translation>
+        <translation>Centroide (x):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="151"/>
         <source>X coordinate of centroid</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordenada X del centroide</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="161"/>
         <source>Centroid (y):</source>
-        <translation type="unfinished"></translation>
+        <translation>Centroide (y):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="168"/>
         <source>Y coordinate of centroid</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordenada Y del centroide</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="181"/>
