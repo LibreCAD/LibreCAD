@@ -17543,5 +17543,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>ເລືອກສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງຮີ</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>ເລືອກວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງມົນ</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>ເລືອກເສັ້ນຊື່, ສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ວົງມົນ</translation>
+    </message>
 </context>
 </TS>

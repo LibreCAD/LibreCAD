@@ -17496,5 +17496,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>வட்டவில் அல்லது நீள்வட்ட வில்லைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>வட்டம் அல்லது வட்டத்தின் வில் ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>

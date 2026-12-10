@@ -17577,5 +17577,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select endpoint of gap</source>
         <translation>Seleccioneu el punt final de la interrupció</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Selecciona una circumferència o un arc</translation>
+    </message>
 </context>
 </TS>

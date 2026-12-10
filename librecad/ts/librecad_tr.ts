@@ -17539,5 +17539,9 @@ Bu blok eklenemez.</translation>
         <source>Set outer point</source>
         <translation>Dış noktayı belirleyin</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Çizgi, yay veya çember seçin</translation>
+    </message>
 </context>
 </TS>

@@ -17525,5 +17525,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Seleccione un arco circular ou elíptico</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Seleccione unha circunferencia ou un arco</translation>
+    </message>
 </context>
 </TS>
