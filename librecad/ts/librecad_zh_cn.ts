@@ -17373,5 +17373,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>选择要复制的实体</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>选择直线、圆弧或圆</translation>
+    </message>
 </context>
 </TS>

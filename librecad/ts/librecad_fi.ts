@@ -17368,5 +17368,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select entity to duplicate</source>
         <translation>Valitse monistettava kohde</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Valitse viiva, kaari tai ympyrä</translation>
+    </message>
 </context>
 </TS>

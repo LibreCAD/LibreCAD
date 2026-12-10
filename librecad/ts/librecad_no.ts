@@ -17330,5 +17330,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Velg entitet som skal dupliseres</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Velg linje, bue eller sirkel</translation>
+    </message>
 </context>
 </TS>

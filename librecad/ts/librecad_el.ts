@@ -17362,5 +17362,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Επιλογή οντότητας για αντιγραφή</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Επιλογή γραμμής, τόξου ή κύκλου</translation>
+    </message>
 </context>
 </TS>

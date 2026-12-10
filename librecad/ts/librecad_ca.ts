@@ -17353,5 +17353,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select Line</source>
         <translation>Selecciona línia</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Selecciona una recta, arc o cercle</translation>
+    </message>
 </context>
 </TS>

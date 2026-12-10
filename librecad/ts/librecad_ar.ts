@@ -17368,5 +17368,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>حدد الكيان المراد تكراره</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>حدد خطًا أو قوسًا أو دائرة</translation>
+    </message>
 </context>
 </TS>

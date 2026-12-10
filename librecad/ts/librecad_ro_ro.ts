@@ -17346,5 +17346,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Alegeți entitatea de duplicat</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Alegeți linia, arc sau cerc</translation>
+    </message>
 </context>
 </TS>

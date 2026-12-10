@@ -17327,5 +17327,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>เลือกวัตถุที่จะทำสำเนา</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>เลือกเส้นตรง, ส่วนโค้งหรือวงกลม</translation>
+    </message>
 </context>
 </TS>

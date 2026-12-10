@@ -17336,5 +17336,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Pilih entitas untuk digandakan</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Pilih garis, busur atau lingkaran</translation>
+    </message>
 </context>
 </TS>

@@ -17349,5 +17349,9 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>Seleccione liña</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Seleccione liña, arco ou círculo</translation>
+    </message>
 </context>
 </TS>

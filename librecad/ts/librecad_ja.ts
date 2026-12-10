@@ -17448,5 +17448,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>複製する図形を選択</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>線、円弧、または円を選択</translation>
+    </message>
 </context>
 </TS>

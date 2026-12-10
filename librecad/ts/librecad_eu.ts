@@ -17358,5 +17358,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select Line</source>
         <translation>Hautatu lerroa</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Hautatu lerroa, arkua edo zirkulua</translation>
+    </message>
 </context>
 </TS>

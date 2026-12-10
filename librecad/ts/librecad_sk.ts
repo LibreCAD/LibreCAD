@@ -17352,5 +17352,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Vybrať objekt na duplikáciu</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Vyberte čiaru, oblúk alebo kružnicu</translation>
+    </message>
 </context>
 </TS>

@@ -17349,5 +17349,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Selezionare l'entità da duplicare</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Selezionare la linea, l'arco o il cerchio</translation>
+    </message>
 </context>
 </TS>

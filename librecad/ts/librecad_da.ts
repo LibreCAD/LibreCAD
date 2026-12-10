@@ -17341,5 +17341,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select entity to duplicate</source>
         <translation>Vælg objekt, der skal kopieres</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Vælg linje, bue eller cirkel</translation>
+    </message>
 </context>
 </TS>

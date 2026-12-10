@@ -17324,5 +17324,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>நகல் செய்ய வேண்டிய பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>கோடு, வளைவு அல்லது வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>
