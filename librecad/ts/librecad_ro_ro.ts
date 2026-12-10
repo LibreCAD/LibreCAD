@@ -12998,7 +12998,7 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
         <source>In place</source>
-        <translation type="unfinished"></translation>
+        <translation>Pe loc</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
@@ -13008,7 +13008,7 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="40"/>
         <source>Offset X</source>
-        <translation type="unfinished"></translation>
+        <translation>Decalaj X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="40"/>
@@ -13018,7 +13018,7 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="48"/>
         <source>Offset Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Decalaj Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="48"/>
@@ -13038,12 +13038,12 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="61"/>
         <source>Original (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Original (determinat)</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="65"/>
         <source>Pen mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modul peniței</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="65"/>
@@ -13065,7 +13065,7 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="82"/>
         <source>Layer mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modul stratului</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="82"/>
