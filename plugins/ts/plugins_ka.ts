@@ -865,7 +865,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="47"/>
         <source>Divide - </source>
-        <translation type="unfinished"></translation>
+        <translation>გაყოფა - </translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="68"/>
@@ -885,7 +885,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="84"/>
         <source>Divide at</source>
-        <translation type="unfinished"></translation>
+        <translation>გაყოფა:</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="91"/>
@@ -920,7 +920,12 @@ decimal degrees
 0° at 3 o&apos;clock
 goes
 anti-clockwise.</source>
-        <translation type="unfinished"></translation>
+        <translation>შეიყვანეთ საწყისი
+კუთხე ათობით
+გრადუსებში.
+0° 3 საათზეა,
+ზრდა საათის ისრის
+საწინააღმდეგოდ.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
