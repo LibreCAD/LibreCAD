@@ -13491,6 +13491,22 @@ Přejete si ho přepsat?</translation>
         <source>pink</source>
         <translation>růžová</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>světle modrá</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>světle azurová</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>světle zelená</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>světle žlutá</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

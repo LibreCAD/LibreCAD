@@ -13461,6 +13461,22 @@ Do you want to replace it?</source>
         <source>pink</source>
         <translation>ροζ</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>ανοιχτό γαλάζιο</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>ανοιχτό κυανό</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>ανοιχτό πράσινο</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>ανοιχτό κίτρινο</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

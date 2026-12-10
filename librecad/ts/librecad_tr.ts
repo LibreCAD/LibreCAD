@@ -13452,6 +13452,18 @@ Do you want to replace it?</source>
         <source>pink</source>
         <translation>pembe</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>açık mavi</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>açık yeşil</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>açık sarı</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

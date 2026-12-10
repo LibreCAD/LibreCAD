@@ -13463,6 +13463,18 @@ Do you want to replace it?</source>
         <source>pink</source>
         <translation>роза</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>светлоплава</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>светлозелена</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>светложута</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

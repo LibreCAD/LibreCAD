@@ -13450,6 +13450,22 @@ Apakah Anda ingin menggantinya?</translation>
         <source>orange</source>
         <translation>oranye</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>biru terang</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>cyan muda</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>hijau terang</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>kuning terang</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

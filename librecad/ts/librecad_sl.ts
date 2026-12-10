@@ -13455,6 +13455,18 @@ Ali ga želite nadomestiti?</translation>
         <source>pink</source>
         <translation>roza</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>svetlo modra</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>svetlo zelena</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>svetlo rumena</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

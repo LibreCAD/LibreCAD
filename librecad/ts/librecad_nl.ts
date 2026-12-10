@@ -13441,6 +13441,22 @@ Wilt u het vervangen?</translation>
         <source>pink</source>
         <translation>roze</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>lichtblauw</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>licht cyaan</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>lichtgroen</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>lichtgeel</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

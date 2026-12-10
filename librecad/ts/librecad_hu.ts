@@ -13466,6 +13466,22 @@ Lecseréli?</translation>
         <source>pink</source>
         <translation>rózsaszín</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>világoskék</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>világoscián</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>világoszöld</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>világossárga</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

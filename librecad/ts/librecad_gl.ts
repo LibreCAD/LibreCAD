@@ -13423,6 +13423,22 @@ Quere reemprazalo?</translation>
         <source>pink</source>
         <translation>rosa</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>azul claro</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>cian claro</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>verde claro</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>amarelo claro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

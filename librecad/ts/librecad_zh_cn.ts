@@ -13482,6 +13482,22 @@ Do you want to replace it?</source>
         <source>pink</source>
         <translation>粉色</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>浅蓝</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>浅青</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>浅绿</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>浅黄</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

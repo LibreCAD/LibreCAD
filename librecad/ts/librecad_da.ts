@@ -13390,6 +13390,22 @@ Vil du overskrive den?</translation>
         <source>gold</source>
         <translation>guld</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>lyseblå</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>lysecyan</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>lysegrøn</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>lysegul</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

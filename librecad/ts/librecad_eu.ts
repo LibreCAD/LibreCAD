@@ -13459,6 +13459,22 @@ Ordeztu nahi duzu?</translation>
         <source>pink</source>
         <translation>arrosa</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>urdin argia</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>zian argia</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>berde argia</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>hori argia</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

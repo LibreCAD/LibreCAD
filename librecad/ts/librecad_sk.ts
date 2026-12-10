@@ -13424,6 +13424,22 @@ Chcete ho nahradiť?</translation>
         <source>pink</source>
         <translation>ružová</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>svetlá modrá</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>svetlá modrozelená</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>svetlá zelená</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>svetlá žltá</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

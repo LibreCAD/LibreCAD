@@ -13483,6 +13483,22 @@ Voleu substituir-ho?</translation>
         <source>pink</source>
         <translation>rosa</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>blau clar</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>cian clar</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>verd clar</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>groc clar</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

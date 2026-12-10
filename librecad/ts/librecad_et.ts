@@ -13426,6 +13426,22 @@ Tahad sa seda asendada?</translation>
         <source>pink</source>
         <translation>roosa</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>helesinine</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>heletsüaan</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>heleroheline</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>helekollane</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

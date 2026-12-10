@@ -13462,6 +13462,14 @@ Czy chcesz zastąpić?</translation>
         <source>pink</source>
         <translation>różowy</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>jasnoniebieski</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>jasnożółty</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

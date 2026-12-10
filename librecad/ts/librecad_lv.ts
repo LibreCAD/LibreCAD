@@ -13457,6 +13457,22 @@ Vai vēlaties to aizvietot?</translation>
         <source>pink</source>
         <translation>rozā</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>gaiši zils</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>gaiši ciāns</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>gaiši zaļš</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>gaiši dzeltens</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

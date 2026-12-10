@@ -13481,6 +13481,22 @@ Vuoi sovrascrivere?</translation>
         <source>pink</source>
         <translation>rosa</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>blu chiaro</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>ciano chiaro</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>verde chiaro</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>giallo chiaro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

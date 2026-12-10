@@ -13457,6 +13457,22 @@ Haluatko korvata sen?</translation>
         <source>pink</source>
         <translation>pinkki</translation>
     </message>
+    <message>
+        <source>lightblue</source>
+        <translation>vaalean sininen</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>vaalean sinivihreä</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>vaalean vihreä</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>vaalean keltainen</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
