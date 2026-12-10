@@ -364,7 +364,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation type="unfinished"></translation>
+        <translation>СПЛАЈН КРОЗ ТАЧКЕ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
