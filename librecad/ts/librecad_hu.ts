@@ -17334,5 +17334,13 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Set outer point</source>
         <translation>Külső pont beállítása</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>A kiindulási pont kiválasztása</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>A vonal kiválasztása</translation>
+    </message>
 </context>
 </TS>

@@ -17306,5 +17306,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select base line</source>
         <translation>Zgjidh vijën bazë</translation>
     </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Zgjidh vijën</translation>
+    </message>
 </context>
 </TS>

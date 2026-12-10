@@ -17309,5 +17309,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Ställ in yttre punkt</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Välj startpunkt</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Välj linje</translation>
+    </message>
 </context>
 </TS>

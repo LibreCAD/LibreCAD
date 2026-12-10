@@ -17350,5 +17350,13 @@ Ezin da bloke hau txertatu.</translation>
         <source>Set outer point</source>
         <translation>Ezarri kanpoko puntua</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Hautatu hasierako puntua</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Hautatu lerroa</translation>
+    </message>
 </context>
 </TS>

@@ -17337,5 +17337,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Specificare la lunghezza</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Selezionare Punto iniziale</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Selezionare la linea</translation>
+    </message>
 </context>
 </TS>

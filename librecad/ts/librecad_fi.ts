@@ -17356,5 +17356,13 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Set outer point</source>
         <translation>Aseta ulkopiste</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Valitse alkupiste</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Valitse viiva</translation>
+    </message>
 </context>
 </TS>

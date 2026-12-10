@@ -17325,5 +17325,13 @@ Seda plokki ei saa lisada.</translation>
         <source>Set outer point</source>
         <translation>Välimise punkti määramine</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Algpunkti valimine</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Vali joon</translation>
+    </message>
 </context>
 </TS>

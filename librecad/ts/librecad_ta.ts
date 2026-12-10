@@ -17312,5 +17312,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>வெளிப்புற புள்ளியை அமைக்கவும்</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>தொடக்க புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>

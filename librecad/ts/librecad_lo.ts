@@ -17339,5 +17339,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>ກຳນົດຈຸດດ້ານນອກ</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>ເລືອກຈຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>ເລືອກເສັ້ນ</translation>
+    </message>
 </context>
 </TS>

@@ -17329,5 +17329,13 @@ Denne blok kan ikke indsættes.</translation>
         <source>Set outer point</source>
         <translation>Sæt ydre punkt</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Vælg startpunkt</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Vælg linje</translation>
+    </message>
 </context>
 </TS>

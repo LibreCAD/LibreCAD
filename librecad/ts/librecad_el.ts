@@ -17350,5 +17350,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Ορισμός εξωτερικού σημείου</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Επιλογή αρχικού σημείου</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Επιλογή γραμμής</translation>
+    </message>
 </context>
 </TS>

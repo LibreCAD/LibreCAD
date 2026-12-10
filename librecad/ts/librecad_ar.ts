@@ -17356,5 +17356,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>تعيين النقطة الخارجية</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>حدد النقطة الأولية</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>اختر خطًا</translation>
+    </message>
 </context>
 </TS>

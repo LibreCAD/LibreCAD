@@ -17324,5 +17324,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Atur titik luar</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Pilih Titik Awal</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Pilih Garis</translation>
+    </message>
 </context>
 </TS>

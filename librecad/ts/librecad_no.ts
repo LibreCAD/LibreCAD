@@ -17318,5 +17318,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Angi ytre punkt</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Velg startpunkt</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Velg linje</translation>
+    </message>
 </context>
 </TS>

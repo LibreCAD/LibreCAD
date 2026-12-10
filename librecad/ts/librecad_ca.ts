@@ -17345,5 +17345,13 @@ Aquest bloc no es pot inserir.</translation>
         <source>Set outer point</source>
         <translation>Estableix el punt exterior</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Selecciona el punt inicial</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Selecciona línia</translation>
+    </message>
 </context>
 </TS>

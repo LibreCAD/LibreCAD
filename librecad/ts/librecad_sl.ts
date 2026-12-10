@@ -17321,5 +17321,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Nastavi zunanjo točko</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Izberite začetno točko</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Izberi črto</translation>
+    </message>
 </context>
 </TS>

@@ -17346,5 +17346,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Поставите спољашњу тачку</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Изаберите почетну тачку</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Изаберите линију</translation>
+    </message>
 </context>
 </TS>

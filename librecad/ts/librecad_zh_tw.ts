@@ -17361,5 +17361,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>設定外點</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>選擇初始點</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>選擇線段</translation>
+    </message>
 </context>
 </TS>

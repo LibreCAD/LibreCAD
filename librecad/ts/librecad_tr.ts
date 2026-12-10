@@ -17335,5 +17335,13 @@ Bu blok eklenemez.</translation>
         <source>Select base line</source>
         <translation>Temel çizgi seçin</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Başlangıç noktasını seçin</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Çizgiyi Seç</translation>
+    </message>
 </context>
 </TS>

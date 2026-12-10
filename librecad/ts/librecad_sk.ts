@@ -17340,5 +17340,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Nastaviť vonkajší bod</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Vybrať počiatočný bod</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Vybrať čiaru</translation>
+    </message>
 </context>
 </TS>

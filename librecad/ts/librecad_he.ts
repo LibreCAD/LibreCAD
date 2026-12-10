@@ -17306,5 +17306,9 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>ציין אורך</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>בחירת נקודה ראשונה</translation>
+    </message>
 </context>
 </TS>

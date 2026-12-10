@@ -17339,5 +17339,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Ustaw punkt zewnętrzny</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Wybierz punkt początkowy</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Wybierz linię</translation>
+    </message>
 </context>
 </TS>

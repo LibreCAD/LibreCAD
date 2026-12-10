@@ -17326,5 +17326,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>გარე წერტილის დანიშვნა</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>აირჩიეთ საწყისი წერტილი</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>აირჩიეთ ხაზი</translation>
+    </message>
 </context>
 </TS>

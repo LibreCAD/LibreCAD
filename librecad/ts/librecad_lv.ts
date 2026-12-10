@@ -17334,5 +17334,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Iestatīt ārējo punktu</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Izvēlieties sākuma punktu</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Izvēlieties līniju</translation>
+    </message>
 </context>
 </TS>

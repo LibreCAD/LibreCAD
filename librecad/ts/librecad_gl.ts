@@ -17341,5 +17341,13 @@ This block cannot be inserted.</source>
         <source>Set center point</source>
         <translation>Definir o punto central</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Seleccione punto inicial</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Seleccione liña</translation>
+    </message>
 </context>
 </TS>

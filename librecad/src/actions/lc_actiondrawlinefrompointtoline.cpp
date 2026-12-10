@@ -303,10 +303,10 @@ RS_Line *LC_ActionDrawLineFromPointToLine::createLineFromPointToTarget(RS_Line *
 void LC_ActionDrawLineFromPointToLine::updateMouseButtonHints(){
     switch (getStatus()){
         case SetPoint:
-            updateMouseWidgetTR("Select Initial Point", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select Initial Point"), "Cancel");
             break;
         case SelectLine:
-            updateMouseWidgetTR("Select Line", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select Line"), "Back");
             break;
         default:
             break;

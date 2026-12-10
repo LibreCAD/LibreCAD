@@ -17334,5 +17334,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Setează punctul exterior</translation>
     </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Alegeți punctul inițial</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Alegeți linia</translation>
+    </message>
 </context>
 </TS>
