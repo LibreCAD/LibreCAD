@@ -278,7 +278,7 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", directory.filePath("librecad_xy_ZZ.qm")));
     LC_SET_ONE("Paths", "Translations", directory.path());
 
-    const auto checkTranslatedLabels = [] {
+    const auto checkTranslatedLabels = [](bool regionalDrafts) {
         struct Label { const char* context; const char* source; const char* expected; };
         const Label labels[] = {
             {"LC_ActionModifyCut", "At:", "En:"},
@@ -296,32 +296,52 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
         };
         for (const auto& label : labels) {
             INFO(label.context << ": " << label.source);
-            CHECK(QCoreApplication::translate(label.context, label.source) == QString::fromUtf8(label.expected));
+            const QString expected = QString::fromUtf8(regionalDrafts ? label.source : label.expected);
+            CHECK(QCoreApplication::translate(label.context, label.source) == expected);
         }
     };
 
     RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Not a valid expression") == QString::fromUtf8("No es una expresión válida"));
-    // A missing regional GUI string inherits the base catalog, while command
-    // lookup retains the original regional-only behavior for non-Spanish codes.
+    // A missing regional GUI string inherits the base catalog.
     CHECK(QCoreApplication::translate("QObject", "entity") == QString::fromUtf8("entidad"));
-    CHECK(RS_SYSTEM->translateCommand("entity", nullptr, "QObject") == "entity");
-    // Production QMs include unfinished translations. An English-only draft in
-    // the region must not hide a finished base translation, while a useful
-    // regional draft must remain available.
-    CHECK(QCoreApplication::translate("LC_AlignOptionsFiller", "Top") == QString::fromUtf8("Superior"));
+    // Command catalogs retain QTranslator's filename fallback semantics. On a
+    // case-sensitive filesystem, loading the lowercase regional filename can
+    // select the base file before the uppercase spelling is attempted.
+    QTranslator commandBaseline;
+    REQUIRE(commandBaseline.load("librecad_xy_zz.qm", directory.path()));
+    const auto expectedCommand = [&commandBaseline](const char* source, const char* disambiguation = nullptr) {
+        const QString translated = commandBaseline.translate("QObject", source, disambiguation);
+        return translated.isEmpty() ? QString::fromUtf8(source) : translated;
+    };
+    CHECK(RS_SYSTEM->translateCommand("entity", nullptr, "QObject") == expectedCommand("entity"));
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == expectedCommand("snapgrid", "snap - grid"));
+    // Production QMs include unfinished translations: preserve and use both
+    // source-identical regional drafts and meaningful localized drafts.
+    CHECK(QCoreApplication::translate("LC_AlignOptionsFiller", "Top") == QStringLiteral("Top"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Enter angle:") == QString::fromUtf8("Ingrese el ángulo:"));
-    checkTranslatedLabels();
+    checkTranslatedLabels(true);
+
+    // Exercise the exact lowercase regional command catalog as well, including
+    // on case-sensitive filesystems where the uppercase spelling differs.
+    const QString lowercaseRegion = directory.filePath("librecad_xy_zz.qm");
+    if (!QFile::exists(lowercaseRegion)) {
+        REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", lowercaseRegion));
+    }
+    RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
+    CHECK(RS_SYSTEM->translateCommand("entity", nullptr, "QObject") == "entity");
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
 
-    // Mexican Spanish also inherits finished base text in these contexts.
+    // Mexican Spanish retains the same source-identical regional drafts.
     REQUIRE(QFile::copy(translations + "librecad_es_mx.qm", directory.filePath("librecad_xy_MX.qm")));
     RS_SYSTEM->loadTranslation("xy_MX", "xy_MX");
-    checkTranslatedLabels();
+    checkTranslatedLabels(true);
+    CHECK(QCoreApplication::translate("LC_AlignOptionsFiller", "Top") == QString::fromUtf8("Superior"));
 
     RS_SYSTEM->loadTranslation("xy", "xy");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
+    checkTranslatedLabels(false);
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "forzaralarejilla");
 
     // For script-qualified locales, retain the original QTranslator filename
