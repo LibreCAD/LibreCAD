@@ -127,6 +127,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>ເລືອກຈຸດໃຈກາງຂອງເຟືອງ ແລະ ກົດປຸ່ມເມົ້າຊ້າຍ.
 ຈາກນັ້ນ ປ້ອນຂໍ້ມູນໃສ່ຊ່ອງຕ່າງໆ ແລະ ກົດປຸ່ມ &apos;ຍອມຮັບ&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ເລືອກຈຸດສູນກາງຂອງເຟືອງ</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1101,6 +1105,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ແຕ້ມເຟືອງ</translation>
     </message>
 </context>
 <context>

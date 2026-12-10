@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Selecteer het punt voor het middelpunt van het tandwiel en druk op de linker muisknop. Vul vervolgens de velden in en druk op de knop &apos;Accepteren&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecteer het middelpunt van het tandwiel</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1099,6 +1103,10 @@ markeringen op te tekenen.</translation>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tandwiel tekenen</translation>
     </message>
 </context>
 <context>

@@ -121,6 +121,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Izberite točko za središče zobnika in pritisnite levi gumb miške.
 Nato izpolnite polja in pritisnite gumb &apos;Sprejmi&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izberite središče zobnika</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1092,6 +1096,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nariši zobnik</translation>
     </message>
 </context>
 <context>

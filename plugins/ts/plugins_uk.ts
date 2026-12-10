@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Виберіть точку для центру шестерні та натисніть ліву кнопку миші. Потім заповніть поля та натисніть кнопку «Прийняти».</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Виберіть центр зубчастого колеса</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Намалювати зубчасте колесо</translation>
     </message>
 </context>
 <context>

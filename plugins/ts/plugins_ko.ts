@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>기어의 중심점을 선택하고 왼쪽 마우스 버튼을 누릅니다. 그런 다음 필드를 입력하고 &apos;확인&apos; 버튼을 누릅니다.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>기어 중심 선택</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>취소</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>기어 그리기</translation>
     </message>
 </context>
 <context>

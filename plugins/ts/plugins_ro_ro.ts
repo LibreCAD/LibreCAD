@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Selectați un punct pentru centrul roții dințate și apăsați butonul stâng al mouse-ului. Apoi completați câmpurile și apăsați butonul „Acceptă”.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selectați centrul roții dințate</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1087,6 +1091,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Desenează o roată dințată</translation>
     </message>
 </context>
 <context>

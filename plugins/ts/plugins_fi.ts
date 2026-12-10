@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Valitse hammaspyörän keskipiste ja paina hiiren vasenta painiketta. Täytä sitten kentät ja paina &apos;Hyväksy&apos;-painiketta.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Valitse hammaspyörän keskipiste</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Piirrä hammaspyörä</translation>
     </message>
 </context>
 <context>

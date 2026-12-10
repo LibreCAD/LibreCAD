@@ -125,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>கியரின் மையத்திற்கான புள்ளியைத் தேர்ந்தெடுத்து இடது சுட்டி பொத்தானை அழுத்தவும். பின்னர் புலங்களை நிரப்பி &apos;ஏற்றுக்கொள்&apos; பொத்தானை அழுத்தவும்.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>பற்சக்கரத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ரத்து செய்</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>பற்சக்கரத்தை வரை</translation>
     </message>
 </context>
 <context>

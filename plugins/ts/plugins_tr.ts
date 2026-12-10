@@ -125,6 +125,10 @@ birinci kaynak, ikinci kaynak, birinci hedef, ikinci hedef.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Dişlinin merkezi için bir nokta seçin ve sol fare düğmesine basın. Ardından alanları doldurun ve &quot;Kabul Et&quot; düğmesine basın.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Dişlinin merkezini seçin</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dişli çiz</translation>
     </message>
 </context>
 <context>

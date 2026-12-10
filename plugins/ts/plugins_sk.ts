@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Vyberte bod pre stred ozubeného kolesa a stlačte ľavé tlačidlo myši. Potom vyplňte polia a stlačte tlačidlo „Prijat“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte stred ozubeného kolesa</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1087,6 +1091,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakresliť ozubené koleso</translation>
     </message>
 </context>
 <context>

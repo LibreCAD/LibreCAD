@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>حدد نقطة لمركز الترس واضغط على زر الماوس الأيسر. ثم املأ الحقول واضغط على زر &quot;موافق&quot;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>حدد مركز الترس</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>رسم ترس</translation>
     </message>
 </context>
 <context>

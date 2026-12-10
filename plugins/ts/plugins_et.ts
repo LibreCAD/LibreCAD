@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Valige hammasratta keskpunkt ja vajutage vasak hiirenup. Seejärel täitke väljad ja vajutage nuppu „Aktsepteeri“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vali hammasratta keskpunkt</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Tühista</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Joonista hammasratas</translation>
     </message>
 </context>
 <context>

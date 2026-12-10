@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>गियर के केंद्र के लिए एक बिंदु का चयन करें और बाएँ माउस बटन दबाएँ। फिर फ़ील्ड भरें और &apos;स्वीकार करें&apos; बटन दबाएँ।</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>गियर का केंद्र चुनें</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>गियर बनाएँ</translation>
     </message>
 </context>
 <context>

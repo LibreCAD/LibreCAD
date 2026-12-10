@@ -444,5 +444,16 @@
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Gambar roda gigi</translation>
+    </message>
+</context>
+<context>
+    <name>LC_Gear</name>
+    <message>
+        <source>Select gear center</source>
+        <translation>Pilih pusat roda gigi</translation>
+    </message>
 </context>
 </TS>

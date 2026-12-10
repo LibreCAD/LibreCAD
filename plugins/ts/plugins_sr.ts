@@ -125,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Изаберите тачку за центар зупчаника и притисните лево дугме миша. Затим попуните поља и притисните дугме „Прихвати“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Изаберите центар зупчаника</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Откажи</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нацртај зупчаник</translation>
     </message>
 </context>
 <context>

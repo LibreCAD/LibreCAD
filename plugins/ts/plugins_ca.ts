@@ -122,6 +122,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleccioneu el punt per al centre de l&apos;engranatge i feu clic amb el botó esquerra del ratolí. A continuació, ompliu els camps i feu clic al botó &apos;Accepta&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccioneu el centre de l’engranatge</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1089,6 +1093,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibuixa un engranatge</translation>
     </message>
 </context>
 <context>

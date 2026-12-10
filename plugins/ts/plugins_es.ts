@@ -125,6 +125,10 @@ primera base, segunda base, primer objetivo, segundo objetivo.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleccione el punto para el centro del engranaje y presione el botón izquierdo del ratón. A continuación, complete los campos y presione el botón &apos;Aceptar&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione el centro del engranaje</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1092,6 +1096,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibujar un engranaje</translation>
     </message>
 </context>
 <context>

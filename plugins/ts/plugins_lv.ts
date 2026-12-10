@@ -121,6 +121,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Atlasiet punktu rīka centram un nospiediet kreiso peles pogu.
 Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izvēlieties zobrata centru</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1092,6 +1096,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="132"/>
         <source>Number of segments to draw (interference)</source>
         <translation>Zīmējamā segmentu skaits (traucējumi)</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zīmēt zobratu</translation>
     </message>
 </context>
 <context>

@@ -125,6 +125,10 @@ Align будет копировать, а не перемещать выбран
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Выберите точку для центра шестерни и нажмите левую кнопку мыши. Затем заполните поля и нажмите кнопку «Принять».</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Выберите центр зубчатого колеса</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нарисовать зубчатое колесо</translation>
     </message>
 </context>
 <context>

@@ -125,6 +125,10 @@ primo iniziale, secondo iniziale, primo finale, secondo finale.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleziona il punto centrale dell&apos;ingranaggio e premi il pulsante sinistro del mouse. Quindi, compila i campi e premi il pulsante &apos;Accetta&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleziona il centro dell’ingranaggio</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Disegna un ingranaggio</translation>
     </message>
 </context>
 <context>

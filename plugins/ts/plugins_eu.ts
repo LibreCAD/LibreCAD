@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Sakatu ezkerreko botoia engranajearen erdigunea adierazteko. Ondoren, bete eremuak eta sakatu &apos;Onartu&apos; botoia.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Hautatu engranajearen zentroa</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Marraztu engranajea</translation>
     </message>
 </context>
 <context>

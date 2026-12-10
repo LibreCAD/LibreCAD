@@ -127,6 +127,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>选择齿轮中心点并单击鼠标左键。
 然后填写各字段并单击“确定”按钮。</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>选择齿轮中心</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1103,6 +1107,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>绘制齿轮</translation>
     </message>
 </context>
 <context>

@@ -125,6 +125,10 @@ erste Basis, zweite Basis, erstes Ziel, zweites Ziel.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Wählen Sie den Punkt für die Mitte des Zahnrads aus und drücken Sie die linke Maustaste. Füllen Sie dann die Felder aus und drücken Sie die Schaltfläche „Akzeptieren“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zahnradmittelpunkt wählen</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1092,6 +1096,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zahnrad zeichnen</translation>
     </message>
 </context>
 <context>

@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Изберете точка за центар на забник и притиснете лево копче на глушецот. Потоа пополнете ги полињата и притиснете го копчето „Прифати“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Изберете го центарот на запчаникот</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1091,6 +1095,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>откажи</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нацртај запчаник</translation>
     </message>
 </context>
 <context>

@@ -580,6 +580,10 @@ Use t or x in your equation as a variable/parameter.
         <source>Draw root circle?</source>
         <translation>歯底円を描画しますか？</translation>
     </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>歯車を描画</translation>
+    </message>
 </context>
 <context>
     <name>LC_Align</name>
@@ -1020,6 +1024,10 @@ OKをクリックして確定し、位置合わせを開始します。</transla
     <message>
         <source>Gear creation plugin</source>
         <translation>歯車作成プラグイン</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>歯車の中心を選択</translation>
     </message>
 </context>
 <context>

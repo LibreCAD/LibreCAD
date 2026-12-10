@@ -125,6 +125,10 @@ első bázis, második bázis, első cél, második cél.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Válassza ki a fogaskerék közepontjának megfelelő pontot, majd nyomja meg a bal egérgombot. Ezután töltse ki a mezőket, és nyomja meg az „Elfogad” gombot.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Válassza ki a fogaskerék középpontját</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Fogaskerék rajzolása</translation>
     </message>
 </context>
 <context>

@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Επιλέξτε το σημείο για το κέντρο του γραναζιού και πατήστε το αριστερό κουμπί του ποντικιού. Στη συνέχεια, συμπληρώστε τα πεδία και πατήστε το κουμπί &apos;Αποδοχή&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Επιλέξτε το κέντρο του γραναζιού</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1096,6 +1100,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Σχεδίαση γραναζιού</translation>
     </message>
 </context>
 <context>

@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Välj en punkt för kugghjulets mitt och tryck på vänster musknapp. Fyll sedan i fälten och tryck på knappen &quot;Acceptera&quot;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Välj kugghjulets centrum</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1087,6 +1091,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rita ett kugghjul</translation>
     </message>
 </context>
 <context>

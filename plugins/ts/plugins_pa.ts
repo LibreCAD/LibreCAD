@@ -121,6 +121,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>ਗੀਅਰ ਦੇ ਕੇਂਦਰ ਲਈ ਇੱਕ ਬਿੰਦੂ ਚੁਣੋ ਅਤੇ ਖੱਬੇ ਮਾਊਸ ਬਟਨ &apos;ਤੇ ਕਲਿੱਕ ਕਰੋ।
 ਫਿਰ ਖੇਤ ਭਰੋ ਅਤੇ &apos;ਸਵੀਕਾਰ ਕਰੋ&apos; ਬਟਨ ਦਬਾਓ।</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ਗੇਅਰ ਦਾ ਕੇਂਦਰ ਚੁਣੋ</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1097,6 +1101,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ਗੇਅਰ ਬਣਾਓ</translation>
     </message>
 </context>
 <context>

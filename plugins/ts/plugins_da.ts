@@ -120,6 +120,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Vælg et punkt til tandhjulets centrum, og tryk på venstre museknap. Udfyld derefter felterne, og tryk på knappen &apos;Accepter&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vælg tandhjulets centrum</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1087,6 +1091,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tegn et tandhjul</translation>
     </message>
 </context>
 <context>

@@ -121,6 +121,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Selecione o ponto para o centro da engrenagem e prima o botão esquerdo do rato.
 Em seguida, preencha os campos e prima o botão &apos;Aceitar&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecione o centro da engrenagem</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1099,6 +1103,10 @@ desenhar as marcas.</translation>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Desenhar uma engrenagem</translation>
     </message>
 </context>
 <context>
