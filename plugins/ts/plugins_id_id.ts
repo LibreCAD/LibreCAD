@@ -669,6 +669,10 @@ Then fill in the fields and press 'Accept' button.</source>
         <translation>Pilih pusat roda gigi dengan tombol kiri mouse.
 Lalu isi kolom dan klik tombol "Terima".</translation>
     </message>
+    <message>
+        <source>Gear plugin</source>
+        <translation>Pengaya roda gigi</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -904,6 +908,10 @@ Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
         <source>ARC</source>
         <translation>BUSUR</translation>
     </message>
+    <message>
+        <source>Divide</source>
+        <translation>Bagi</translation>
+    </message>
 </context>
 <context>
     <name>AsciiFile</name>
@@ -924,6 +932,20 @@ Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
     <message>
         <source>Export points to csv</source>
         <translation>Ekspor titik ke CSV</translation>
+    </message>
+</context>
+<context>
+    <name>plot</name>
+    <message>
+        <source>Plot plugin</source>
+        <translation>Grafik persamaan</translation>
+    </message>
+</context>
+<context>
+    <name>LC_Sample</name>
+    <message>
+        <source>Sample plugin</source>
+        <translation>Plugin contoh</translation>
     </message>
 </context>
 </TS>

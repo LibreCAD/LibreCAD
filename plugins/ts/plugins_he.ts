@@ -689,6 +689,10 @@ Then fill in the fields and press 'Accept' button.</source>
         <translation>בחרו את מרכז גלגל השיניים בלחיצה על לחצן העכבר השמאלי.
 לאחר מכן מלאו את השדות ולחצו על "אשר".</translation>
     </message>
+    <message>
+        <source>Gear plugin</source>
+        <translation>תוסף גלגלי שיניים</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -923,6 +927,10 @@ Use t or x in your equation as a variable/parameter.
         <source>ARC</source>
         <translation>קשת</translation>
     </message>
+    <message>
+        <source>Divide</source>
+        <translation>חלוקה</translation>
+    </message>
 </context>
 <context>
     <name>AsciiFile</name>
@@ -943,6 +951,20 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <source>Export points to csv</source>
         <translation>ייצוא נקודות ל־CSV</translation>
+    </message>
+</context>
+<context>
+    <name>plot</name>
+    <message>
+        <source>Plot plugin</source>
+        <translation>שרטוט גרף משוואה</translation>
+    </message>
+</context>
+<context>
+    <name>LC_Sample</name>
+    <message>
+        <source>Sample plugin</source>
+        <translation>תוסף לדוגמה</translation>
     </message>
 </context>
 </TS>
