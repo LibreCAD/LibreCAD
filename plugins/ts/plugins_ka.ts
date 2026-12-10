@@ -118,7 +118,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../gear/gear.cpp" line="41"/>
         <source>Gear plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილანას შექმნა</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="42"/>
@@ -462,7 +462,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../sample/sample.cpp" line="26"/>
         <location filename="../sample/sample.cpp" line="33"/>
         <source>Sample plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>საჩვენებელი მოდული</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="34"/>
@@ -1273,7 +1273,7 @@ anti-clockwise.</source>
         <location filename="../plotequation/plot.cpp" line="30"/>
         <location filename="../plotequation/plot.cpp" line="37"/>
         <source>Plot plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>განტოლების გრაფიკი</translation>
     </message>
     <message>
         <location filename="../plotequation/plot.cpp" line="38"/>

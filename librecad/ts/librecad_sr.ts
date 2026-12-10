@@ -17377,7 +17377,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="110"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Угао ротације</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="117"/>
@@ -32304,7 +32304,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="300"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Угао ротације</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="307"/>
@@ -33720,7 +33720,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="236"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Угао ротације</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="239"/>
@@ -35369,7 +35369,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="76"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Угао ротације</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="83"/>
