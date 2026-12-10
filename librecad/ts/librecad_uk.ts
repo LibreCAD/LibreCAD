@@ -8381,7 +8381,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="39"/>
         <source>Total Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Загальна довжина</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="40"/>
@@ -8391,12 +8391,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Mark Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Defines how to handle size of cross</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає спосіб задання розміру хрестика</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="51"/>
@@ -12683,7 +12683,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="261"/>
         <source>Separator &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Роздільник &gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="344"/>
@@ -12703,7 +12703,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="428"/>
         <source>Import from file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпортувати з файлу...</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="439"/>
@@ -12713,7 +12713,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="442"/>
         <source>Export to file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Експортувати у файл...</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="275"/>
@@ -12793,12 +12793,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="69"/>
         <source>Export custom menus setup to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Експортувати налаштування власних меню у файл</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="70"/>
         <source>Import custom  menus setup from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпортувати налаштування власних меню з файлу</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="73"/>
@@ -12833,12 +12833,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="87"/>
         <source>Export custom toolbars setup to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Експортувати налаштування власних панелей інструментів у файл</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="88"/>
         <source>Import custom  toolbars setup from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Імпортувати налаштування власних панелей інструментів з файлу</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="224"/>
@@ -23840,7 +23840,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
         <source>Edges number</source>
-        <translation type="unfinished"></translation>
+        <translation>Кількість сторін</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
@@ -23855,7 +23855,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="37"/>
         <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, багатокутник буде накреслено як полілінію; інакше буде створено окремі об’єкти</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
@@ -23865,7 +23865,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
         <source>If checked, vertexes of polygon will be rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, вершини багатокутника буде заокруглено</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
@@ -23875,7 +23875,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
         <source>Rounding radius for vertex fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Радіус заокруглення вершин</translation>
     </message>
 </context>
 <context>

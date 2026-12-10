@@ -23835,7 +23835,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
         <source>Edges number</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de lados</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
@@ -23850,7 +23850,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="37"/>
         <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selecionada, o polígono é desenhado como polilinha; caso contrário, são criadas entidades individuais</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
@@ -23860,7 +23860,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
         <source>If checked, vertexes of polygon will be rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selecionada, os vértices do polígono são arredondados</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
@@ -23870,7 +23870,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
         <source>Rounding radius for vertex fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Raio de arredondamento dos vértices</translation>
     </message>
 </context>
 <context>
