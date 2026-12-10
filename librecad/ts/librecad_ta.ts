@@ -9462,6 +9462,14 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <source>active layer background</source>
         <translation>செயலில் உள்ள அடுக்கின் பின்புலத்தின்</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>செயலில் உள்ள வரிசையின் பின்னணி</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>வடிகட்டியுடன் பொருந்தும் உருப்படியின்</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

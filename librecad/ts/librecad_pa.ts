@@ -9491,6 +9491,14 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <source>active layer background</source>
         <translation>ਐਕਟਿਵ ਲੇਅਰ ਦੇ ਬੈਕਗ੍ਰਾਊਂਡ ਦੇ</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>ਸਰਗਰਮ ਕਤਾਰ ਦੇ ਪਿਛੋਕੜ ਦੇ</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>ਫਿਲਟਰ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਆਈਟਮ ਦੇ</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

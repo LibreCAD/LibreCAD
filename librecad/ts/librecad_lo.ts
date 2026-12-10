@@ -9489,6 +9489,14 @@ Please specify a different value.</source>
         <source>active layer background</source>
         <translation>ພື້ນຫຼັງຂອງເລເຢີທີ່ກຳລັງໃຊ້ງານ</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>ພື້ນຫຼັງຂອງແຖວທີ່ໃຊ້ງານ</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>ລາຍການທີ່ກົງກັບຕົວກອງ</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
