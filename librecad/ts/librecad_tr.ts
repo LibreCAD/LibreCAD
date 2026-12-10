@@ -19676,7 +19676,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="29"/>
         <source>Hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbol</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
@@ -19701,43 +19701,43 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>Focus 1 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Odak 1 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>X coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Birinci odağın X koordinatı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Focus 1 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Odak 1 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Y coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>İkinci odağın Y koordinatı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Odak 2 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Y coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Birinci odağın Y koordinatı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>X coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>İkinci odağın X koordinatı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Focus 2 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Odak 2 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
@@ -19747,7 +19747,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolün büyük yarıçapı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19757,7 +19757,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolün küçük yarıçapı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19767,7 +19767,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
         <source>Ratio of hyperbola axes</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbol eksenlerinin oranı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
@@ -19777,7 +19777,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolün büyük ekseninin açısı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19827,7 +19827,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
         <source>Start point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Başlangıç noktasının açısı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
@@ -19837,18 +19837,18 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
         <source>End point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Bitiş noktasının açısı</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity</source>
         <comment>hyperbola</comment>
-        <translation type="unfinished"></translation>
+        <translation>Dış merkezlik</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolün dış merkezliği</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
@@ -19859,7 +19859,7 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
         <source>Circumference of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbol yayının uzunluğu</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="102"/>

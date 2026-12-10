@@ -17668,7 +17668,7 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="39"/>
         <source>Layer of the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Laag van het object</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="45"/>
@@ -17678,17 +17678,17 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="45"/>
         <source>Color attribute as it is stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleurattribuut zoals opgeslagen in het object</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="51"/>
         <source>Color (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleur (effectief)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="51"/>
         <source>Resolved color that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Effectieve kleur waarmee het object wordt getekend</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
@@ -17698,17 +17698,17 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
         <source>Width of line attribute that is stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijndikte zoals opgeslagen in het object</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="63"/>
         <source>Line Width (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijndikte (effectief)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="63"/>
         <source>Resolved width of line that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Effectieve lijndikte waarmee het object wordt getekend</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="69"/>
@@ -17718,17 +17718,17 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="69"/>
         <source>Type of line attribute stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijntype zoals opgeslagen in het object</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="75"/>
         <source>Line Type (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijntype (effectief)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="75"/>
         <source>Resolved type of line that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Effectief lijntype waarmee het object wordt getekend</translation>
     </message>
 </context>
 <context>
