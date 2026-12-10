@@ -114,6 +114,19 @@ public:
         if (col >= 0){
             const LC_LayerTreeItem *layerItem = m_treeModel->getItemForIndex(index);
             const bool nonVirtualItem = layerItem != nullptr && !layerItem->isVirtual();
+            if (actualCol == LC_LayerTreeModel::COLUMN_NAME && nonVirtualItem) {
+                RS_Layer *layer = layerItem->getLayer();
+                if (layer) {
+                    QColor layerColor = layer->getPen().getColor().toQColor();
+                    painter->save();
+                    painter->setPen(layerColor);
+                    QRect textRect = opt.rect;
+                    textRect.adjust(4, 0, -4, 0);
+                    painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft,
+                                      index.data(Qt::DisplayRole).toString());
+                    painter->restore();
+                }
+            }
             if (actualCol == LC_LayerTreeModel::COLUMN_COLOR_SAMPLE && nonVirtualItem) {
                 m_treeView->style()->drawPrimitive(QStyle::PE_PanelItemViewRow, &option, painter, m_treeView);
                 QRect colorRect = option.rect;
