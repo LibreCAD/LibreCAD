@@ -7999,7 +7999,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_widget.ui" line="128"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -8181,7 +8181,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_widget.ui" line="167"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_widget.ui" line="193"/>
@@ -8272,7 +8272,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_library_insert_options_widget.ui" line="111"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -8495,7 +8495,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_widget.ui" line="241"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -13309,7 +13309,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="199"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -14298,7 +14298,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/image/lc_image_options_widget.ui" line="70"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/image/lc_image_options_widget.ui" line="84"/>
@@ -15862,7 +15862,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="233"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="265"/>
@@ -16049,7 +16049,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="51"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="65"/>
@@ -16807,7 +16807,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="264"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -17098,7 +17098,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="79"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="99"/>
@@ -17322,7 +17322,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="331"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -17378,7 +17378,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="117"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -22046,7 +22046,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="183"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -22593,7 +22593,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -22759,7 +22759,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="221"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="235"/>
@@ -24165,7 +24165,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="258"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="293"/>
@@ -35366,7 +35366,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="83"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>
@@ -35899,7 +35899,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/other/lc_ucs_create_options_widget.ui" line="68"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடு</translation>
     </message>
 </context>
 <context>

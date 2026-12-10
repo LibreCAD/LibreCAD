@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvis «Behold de originale objektene» er valgt,
+vil Juster kopiere i stedet for å flytte de valgte objektene.
+
+Hvis «Angi basispunktene først» er valgt,
+vil Juster be om justeringspunktene i følgende rekkefølge:
+første basispunkt, andre basispunkt, første målpunkt, andre målpunkt.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

@@ -7999,7 +7999,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_widget.ui" line="128"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -8181,7 +8181,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_widget.ui" line="167"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_widget.ui" line="193"/>
@@ -8272,7 +8272,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_library_insert_options_widget.ui" line="111"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -8495,7 +8495,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_widget.ui" line="241"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -13309,7 +13309,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="199"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -14298,7 +14298,7 @@ Er du sikker på at du vil forkaste endringene?</translation>
     <message>
         <location filename="../src/ui/action_options/image/lc_image_options_widget.ui" line="70"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/image/lc_image_options_widget.ui" line="84"/>
@@ -15864,7 +15864,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="233"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="265"/>
@@ -16051,7 +16051,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="51"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="65"/>
@@ -16809,7 +16809,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="264"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -17100,7 +17100,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="79"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="99"/>
@@ -17324,7 +17324,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="331"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -17380,7 +17380,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="117"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -22048,7 +22048,7 @@ Dette kan gjenopprette tegninger lagret av LibreCAD 2.2.1, men vil også vise ob
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="183"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -22596,7 +22596,7 @@ Advarsel: Denne handlingen kan ikke angres!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -22762,7 +22762,7 @@ Advarsel: Denne handlingen kan ikke angres!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="221"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="235"/>
@@ -24168,7 +24168,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="258"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="293"/>
@@ -35369,7 +35369,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="83"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>
@@ -35902,7 +35902,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/other/lc_ucs_create_options_widget.ui" line="68"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Velg vinkel fra tegningen</translation>
     </message>
 </context>
 <context>

@@ -63,7 +63,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja opcija "Saglabājiet sākotnējos objektus" ir atzīmēta,
+izlīdzināšanas funkcija kopēs, nevis pārvietos atlasītos objektus.
+
+Ja opcija "Vispirms norādiet pamata punktus" ir atzīmēta,
+izlīdzināšanas funkcija lūgs norādīt izlīdzināšanas punktus šādā secībā:
+pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mērķa punkts.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
