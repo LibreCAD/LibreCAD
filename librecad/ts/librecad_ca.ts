@@ -22992,22 +22992,22 @@ Avís: aquesta acció NO es pot desfer!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
         <source>Hidden (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (molt petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
         <source>Hidden (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
         <source>Hidden (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (gran)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
@@ -23072,22 +23072,22 @@ Avís: aquesta acció NO es pot desfer!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
         <source>Phantom</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
         <source>Phantom (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (molt petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
         <source>Phantom (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
         <source>Phantom (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (gran)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -43835,22 +43835,22 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
         <source>Hidden (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (molt petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
         <source>Hidden (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
         <source>Hidden (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Oculta (gran)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
@@ -43900,22 +43900,22 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
         <source>Phantom</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
         <source>Phantom (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (molt petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
         <source>Phantom (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (petita)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
         <source>Phantom (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (gran)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
