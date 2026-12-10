@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>ਵਿਆਸ ਸਹਿਣਸ਼ੀਲਤਾ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ਮੁਕੰਮਲ।
+ਹਵਾਲਾ ਵਿਆਸ: %1
+ਸਹਿਣਸ਼ੀਲਤਾ: %2
+ਜਾਂਚੇ ਚੱਕਰ: %3
+ਮੰਗੇ ਗਏ ਅੱਪਡੇਟ: %4
+ਨਵਾਂ ਵਿਆਸ: %5
+
+ਚੱਕਰ ਰਿਕਾਰਡ: ਪਹਿਲਾਂ %6, ਬਾਅਦ %7
+ਦੁਹਰਾਈ ਚੱਕਰ ਜਿਓਮੈਟਰੀ (ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ): %8
+ਲਾਗ: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

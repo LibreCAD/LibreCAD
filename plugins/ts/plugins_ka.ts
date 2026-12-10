@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>დიამეტრის დასაშვები გადახრა (ნახაზის ერთეულები):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>დასრულდა.
+საცნობარო დიამეტრი: %1
+დასაშვები გადახრა: %2
+შემოწმებული წრეები: %3
+მოთხოვნილი განახლებები: %4
+ახალი დიამეტრი: %5
+
+წრის ჩანაწერები: მანამდე %6, შემდეგ %7
+განმეორებული წრის გეომეტრია (დამრგვალებული): %8
+ჟურნალი: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

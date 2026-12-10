@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>விட்ட அனுமதி வேறுபாடு (வரைபட அலகுகள்):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>முடிந்தது.
+குறிப்பு விட்டம்: %1
+அனுமதி வேறுபாடு: %2
+சரிபார்த்த வட்டங்கள்: %3
+கோரிய புதுப்பிப்புகள்: %4
+புதிய விட்டம்: %5
+
+வட்டப் பதிவுகள்: முன் %6, பின் %7
+மீண்டும் வரும் வட்ட வடிவியல் (எண்களை வட்டமாக்கிய பின்): %8
+பதிவு: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

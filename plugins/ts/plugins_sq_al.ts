@@ -157,6 +157,29 @@ Përdorni një nga këto mënyra:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Toleranca e diametrit (njësitë e vizatimit):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Përfundoi.
+Diametri i referencës: %1
+Toleranca: %2
+Rrathë të kontrolluar: %3
+Përditësime të kërkuara: %4
+Diametri i ri: %5
+
+Regjistrime rrathësh: para %6, pas %7
+Gjeometri rrethore të përsëritura (të rrumbullakosura): %8
+Regjistri: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

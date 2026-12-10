@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>سماحية القطر (وحدات الرسم):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>اكتمل.
+القطر المرجعي: %1
+السماحية: %2
+الدوائر المفحوصة: %3
+التحديثات المطلوبة: %4
+القطر الجديد: %5
+
+سجلات الدوائر: قبل %6، بعد %7
+هندسة الدوائر المتكررة (بعد التقريب): %8
+السجل: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

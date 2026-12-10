@@ -156,6 +156,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>ຄ່າຄວາມຄາດເຄື່ອນເສັ້ນຜ່າກາງ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ສຳເລັດແລ້ວ.
+ເສັ້ນຜ່າກາງອ້າງອີງ: %1
+ຄ່າຄວາມຄາດເຄື່ອນ: %2
+ວົງມົນທີ່ກວດສອບ: %3
+ການອັບເດດທີ່ຮ້ອງຂໍ: %4
+ເສັ້ນຜ່າກາງໃໝ່: %5
+
+ລາຍການວົງມົນ: ກ່ອນ %6, ຫຼັງ %7
+ຮູບຊົງວົງມົນທີ່ຊ້ຳກັນ (ປັດເລກແລ້ວ): %8
+ບັນທຶກ: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

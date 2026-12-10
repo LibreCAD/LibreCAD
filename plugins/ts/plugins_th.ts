@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>ค่าคลาดเคลื่อนของเส้นผ่านศูนย์กลาง (หน่วยแบบวาด):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>เสร็จสิ้น
+เส้นผ่านศูนย์กลางอ้างอิง: %1
+ค่าคลาดเคลื่อน: %2
+วงกลมที่ตรวจสอบ: %3
+การอัปเดตที่ร้องขอ: %4
+เส้นผ่านศูนย์กลางใหม่: %5
+
+รายการวงกลม: ก่อน %6, หลัง %7
+เรขาคณิตวงกลมที่ซ้ำกัน (หลังปัดเศษ): %8
+บันทึก: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

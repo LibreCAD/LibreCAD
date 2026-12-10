@@ -157,6 +157,29 @@ Izmantojiet kādu no šīm metodēm:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Diametra pielaide (rasējuma vienībās):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Pabeigts.
+Atsauces diametrs: %1
+Pielaide: %2
+Pārbaudītās riņķa līnijas: %3
+Pieprasītie atjauninājumi: %4
+Jaunais diametrs: %5
+
+Riņķa līniju ieraksti: pirms %6, pēc %7
+Atkārtota riņķa līniju ģeometrija (noapaļota): %8
+Žurnāls: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

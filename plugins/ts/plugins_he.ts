@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>סבולת הקוטר (יחידות שרטוט):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>הסתיים.
+קוטר ייחוס: %1
+סבולת: %2
+מעגלים שנבדקו: %3
+עדכונים שהתבקשו: %4
+קוטר חדש: %5
+
+רשומות מעגלים: לפני %6, אחרי %7
+גאומטריית מעגלים חוזרת (מעוגלת): %8
+יומן: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
