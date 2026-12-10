@@ -752,4 +752,15 @@ first base, second base, first target, second target.</source>
         <translation>פלאגין לדוגמה</translation>
     </message>
 </context>
+<context>
+    <name>divide</name>
+    <message>
+        <source>Error</source>
+        <translation>שגיאה</translation>
+    </message>
+    <message>
+        <source>Select a line, circle or arc and press return</source>
+        <translation>בחר קו, מעגל או קשת ולחץ Enter</translation>
+    </message>
+</context>
 </TS>

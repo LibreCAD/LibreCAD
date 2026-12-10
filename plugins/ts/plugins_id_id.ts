@@ -680,4 +680,15 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <translation>Plugin Contoh</translation>
     </message>
 </context>
+<context>
+    <name>divide</name>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
+    <message>
+        <source>Select a line, circle or arc and press return</source>
+        <translation>Pilih garis, lingkaran, atau busur dan tekan Enter</translation>
+    </message>
+</context>
 </TS>

@@ -688,7 +688,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="53"/>
         <source>Select a line, circle or arc and press return</source>
-        <translation type="unfinished"></translation>
+        <translation>მონიშნეთ ხაზი, წრე ან რკალი და დააჭირეთ Enter</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="64"/>
