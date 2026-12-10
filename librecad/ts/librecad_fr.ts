@@ -20436,42 +20436,42 @@ Cela peut récupérer des dessins enregistrés avec LibreCAD 2.2.1, mais révél
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="34"/>
         <source>Focus X</source>
-        <translation type="unfinished"></translation>
+        <translation>Foyer X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="34"/>
         <source>X coordinate for parabola focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordonnée X du foyer de la parabole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="38"/>
         <source>Focus Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Foyer Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="38"/>
         <source>Y coordinate for parabola focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordonnée Y du foyer de la parabole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="42"/>
         <source>Vertex X</source>
-        <translation type="unfinished"></translation>
+        <translation>Sommet X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="42"/>
         <source>X coordinate for parabola vertex point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordonnée X du sommet de la parabole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="46"/>
         <source>Vertex Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Sommet Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="46"/>
         <source>Y coordinate for parabola vertex point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordonnée Y du sommet de la parabole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
@@ -20481,7 +20481,7 @@ Cela peut récupérer des dessins enregistrés avec LibreCAD 2.2.1, mais révél
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’axe de la parabole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20491,7 +20491,7 @@ Cela peut récupérer des dessins enregistrés avec LibreCAD 2.2.1, mais révél
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur de la parabole</translation>
     </message>
 </context>
 <context>
