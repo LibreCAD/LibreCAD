@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Wybrać kolejny okrąg?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Kliknij okrąg, aby zmienić jego średnicę.
+Naciśnij Esc, aby zakończyć wybieranie.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Wybierz okręgi, których średnica ma zostać zmieniona:
+
+UWAGA: w tej wersji LibreCAD wielokrotny wybór we wtyczkach jest zawodny.
+Użyj jednej z tych metod:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

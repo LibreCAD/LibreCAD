@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Valitaanko toinen ympyrä?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Napsauta ympyrää muuttaaksesi sen halkaisijaa.
+Lopeta valinta painamalla Esc.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Valitse ympyrät, joiden halkaisijaa muutetaan:
+
+HUOMAUTUS: Tässä LibreCAD-versiossa liitännäisten monivalinta on epäluotettava.
+Käytä jotakin näistä tavoista:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
