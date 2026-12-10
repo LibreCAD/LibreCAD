@@ -296,6 +296,10 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>Gear plugin</source>
         <translation>Gear plugin-a</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Hautatu engranajearen zentroa</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ erloju-orratzen kontra.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Marraztu engranajea</translation>
     </message>
 </context>
 <context>

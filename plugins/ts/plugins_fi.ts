@@ -296,6 +296,10 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>Gear plugin</source>
         <translation>Vaihdeliitännäinen</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Valitse hammaspyörän keskipiste</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ Vastapäivään.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Piirrä hammaspyörä</translation>
     </message>
 </context>
 <context>

@@ -296,6 +296,10 @@ premier point de base, deuxième point de base, premier point cible, deuxième p
         <source>Gear plugin</source>
         <translation>Greffon de roue dentée</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Sélectionner le centre de l’engrenage</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ dans le sens antihoraire.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dessiner un engrenage</translation>
     </message>
 </context>
 <context>

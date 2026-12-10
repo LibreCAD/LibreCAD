@@ -296,6 +296,10 @@ primeiro punto base, segundo punto base, primeiro punto de destino, segundo punt
         <source>Gear plugin</source>
         <translation>Complemento de engranaxes</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione o centro da engrenaxe</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-horario.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Debuxar unha engrenaxe</translation>
     </message>
 </context>
 <context>

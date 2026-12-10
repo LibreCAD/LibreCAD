@@ -296,6 +296,10 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>Gear plugin</source>
         <translation>Växelplugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Välj kugghjulets centrum</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ moturs.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Avbokning</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rita ett kugghjul</translation>
     </message>
 </context>
 <context>

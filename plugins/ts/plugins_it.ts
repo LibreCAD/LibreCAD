@@ -296,6 +296,10 @@ primo punto base, secondo punto base, primo punto di riferimento, secondo punto 
         <source>Gear plugin</source>
         <translation>Plugin ruota dentata</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleziona il centro dell’ingranaggio</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ in senso antiorario.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Disegna un ingranaggio</translation>
     </message>
 </context>
 <context>

@@ -292,6 +292,10 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>Gear plugin</source>
         <translation>Tandhjulsplugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vælg tandhjulets centrum</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1239,6 +1243,10 @@ mod uret.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tegn et tandhjul</translation>
     </message>
 </context>
 <context>

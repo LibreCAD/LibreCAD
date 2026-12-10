@@ -296,6 +296,10 @@ Prvá méta, druhá méta, prvý cieľ, druhý cieľ.</translation>
         <source>Gear plugin</source>
         <translation>Name</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte stred ozubeného kolesa</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ proti smeru hodinových ručičiek.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakresliť ozubené koleso</translation>
     </message>
 </context>
 <context>

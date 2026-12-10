@@ -296,6 +296,10 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>Gear plugin</source>
         <translation>Vstavek za orodja</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izberite središče zobnika</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ v nasprotni smeri urinega kazalca.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nariši zobnik</translation>
     </message>
 </context>
 <context>

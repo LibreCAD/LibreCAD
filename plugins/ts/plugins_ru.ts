@@ -296,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>Плагин Gear</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Выберите центр зубчатого колеса</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нарисовать зубчатое колесо</translation>
     </message>
 </context>
 <context>

@@ -296,6 +296,10 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
         <source>Gear plugin</source>
         <translation>Plugin de engranaje</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione el centro del engranaje</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-auricular.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibujar un engranaje</translation>
     </message>
 </context>
 <context>

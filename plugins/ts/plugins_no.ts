@@ -295,6 +295,10 @@ først basis, andre basis, første mål, andre mål.</translation>
         <source>Gear plugin</source>
         <translation>Tannhjul-plugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Velg tannhjulets sentrum</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1237,6 +1241,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tegn et tannhjul</translation>
     </message>
 </context>
 <context>

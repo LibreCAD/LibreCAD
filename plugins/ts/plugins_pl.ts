@@ -295,6 +295,10 @@ pierwszy punkt bazowy, drugi punkt bazowy, pierwszy punkt docelowy, drugi punkt 
         <source>Gear plugin</source>
         <translation>Wtyczka przekładni</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Wybierz środek koła zębatego</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1237,6 +1241,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rysuj koło zębate</translation>
     </message>
 </context>
 <context>

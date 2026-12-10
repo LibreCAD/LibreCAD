@@ -296,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>齿轮插件</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>选择齿轮中心</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>绘制齿轮</translation>
     </message>
 </context>
 <context>

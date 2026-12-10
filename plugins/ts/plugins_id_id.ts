@@ -296,6 +296,10 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Gear plugin</source>
         <translation>Pengaya gear</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Pilih pusat roda gigi</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1242,6 +1246,10 @@ berlawanan arah jarum jam.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Gambar roda gigi</translation>
     </message>
 </context>
 <context>

@@ -292,6 +292,10 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>Gear plugin</source>
         <translation>Fogaskerék beépülő modul</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Válassza ki a fogaskerék középpontját</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1239,6 +1243,10 @@ ellentétes irányban.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Fogaskerék rajzolása</translation>
     </message>
 </context>
 <context>

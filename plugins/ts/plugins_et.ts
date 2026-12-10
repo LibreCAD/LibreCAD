@@ -296,6 +296,10 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>Gear plugin</source>
         <translation>Käiguplugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vali hammasratta keskpunkt</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ vastupäeva.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Joonista hammasratas</translation>
     </message>
 </context>
 <context>

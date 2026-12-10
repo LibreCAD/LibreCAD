@@ -296,6 +296,10 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
         <source>Gear plugin</source>
         <translation>Zahnrad Plugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zahnradmittelpunkt wählen</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ gegen den Uhrzeigersinn.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zahnrad zeichnen</translation>
     </message>
 </context>
 <context>

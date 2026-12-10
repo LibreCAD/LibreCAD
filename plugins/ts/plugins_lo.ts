@@ -294,6 +294,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>ປລັກອິນເຟືອງ</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ເລືອກຈຸດສູນກາງຂອງເຟືອງ</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1239,6 +1243,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ແຕ້ມເຟືອງ</translation>
     </message>
 </context>
 <context>

@@ -296,6 +296,10 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>Gear plugin</source>
         <translation>Zobratu spraudnis</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izvēlieties zobrata centru</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <location filename="../gear/gear.cpp" line="133"/>
         <source>Number of segments to draw (interference)</source>
         <translation>Uzzīmējamo segmentu skaits (traucējumi)</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zīmēt zobratu</translation>
     </message>
 </context>
 <context>

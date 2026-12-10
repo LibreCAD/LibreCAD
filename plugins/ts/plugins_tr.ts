@@ -296,6 +296,10 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>Gear plugin</source>
         <translation>Gear eklentisi</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Dişlinin merkezini seçin</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ Gündelik bir şekilde.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dişli çiz</translation>
     </message>
 </context>
 <context>

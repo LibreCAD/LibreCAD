@@ -296,6 +296,10 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>Gear plugin</source>
         <translation>Përmbushës i mekanizmit</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zgjidhni qendrën e ingranazhit</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ Kundër orës.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Anullo</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Vizato një ingranazh</translation>
     </message>
 </context>
 <context>

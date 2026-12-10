@@ -295,6 +295,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>ਗੀਅਰ ਪਲੱਗਇਨ</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ਗੇਅਰ ਦਾ ਕੇਂਦਰ ਚੁਣੋ</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1242,6 +1246,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ਗੇਅਰ ਬਣਾਓ</translation>
     </message>
 </context>
 <context>

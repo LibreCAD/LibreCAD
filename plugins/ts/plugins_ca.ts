@@ -298,6 +298,10 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <source>Gear plugin</source>
         <translation>Connector d&apos; engranatgesName</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccioneu el centre de l’engranatge</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1245,6 +1249,10 @@ En sentit antihorari.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibuixa un engranatge</translation>
     </message>
 </context>
 <context>

@@ -296,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>კბილანას დამატება</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>აირჩიეთ კბილანას ცენტრი</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>კბილანას დახაზვა</translation>
     </message>
 </context>
 <context>

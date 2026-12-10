@@ -296,6 +296,10 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>Gear plugin</source>
         <translation>Modul de unelte</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selectați centrul roții dințate</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ merge
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Desenează o roată dințată</translation>
     </message>
 </context>
 <context>

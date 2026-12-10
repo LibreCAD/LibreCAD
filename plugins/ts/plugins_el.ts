@@ -296,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>Πρόσθετο εργαλείων</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Επιλέξτε το κέντρο του γραναζιού</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1248,6 +1252,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Σχεδίαση γραναζιού</translation>
     </message>
 </context>
 <context>

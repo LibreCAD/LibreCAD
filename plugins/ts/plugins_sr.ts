@@ -295,6 +295,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>додатак за зупчанике</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Изаберите центар зупчаника</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1237,6 +1241,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Откажи</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нацртај зупчаник</translation>
     </message>
 </context>
 <context>

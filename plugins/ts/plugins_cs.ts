@@ -296,6 +296,10 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>Gear plugin</source>
         <translation>Comment</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte střed ozubeného kola</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ proti směru hodinových ručiček.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakreslit ozubené kolo</translation>
     </message>
 </context>
 <context>

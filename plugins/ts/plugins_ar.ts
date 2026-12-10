@@ -296,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>مكوّن التروس</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>حدد مركز الترس</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>رسم ترس</translation>
     </message>
 </context>
 <context>

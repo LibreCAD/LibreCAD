@@ -296,6 +296,10 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>Gear plugin</source>
         <translation>Versnellingsplugin</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecteer het middelpunt van het tandwiel</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -1243,6 +1247,10 @@ tegen de klok in.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tandwiel tekenen</translation>
     </message>
 </context>
 <context>
