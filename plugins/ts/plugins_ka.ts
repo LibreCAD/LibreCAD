@@ -652,12 +652,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილი %1 არ არსებობს</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="363"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
     </message>
     <message>
         <source>Error</source>
@@ -1214,17 +1214,17 @@ anti-clockwise.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="118"/>
         <source>Scale Factor is empty or invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>მასშტაბის კოეფიციენტი ცარიელია ან არასწორია</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="131"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილი %1 არ არსებობს</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="136"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="143"/>
@@ -1245,7 +1245,7 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="260"/>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფორმატის შეცდომა %1-ში</translation>
     </message>
     <message>
         <source>Error</source>
