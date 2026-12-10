@@ -580,6 +580,23 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Inside</source>
         <translation>Di dalam</translation>
     </message>
+    <message>
+        <source>Enter start
+angle, in
+decimal degrees
+0° at 3 o'clock
+goes
+anti-clockwise.</source>
+        <translation>Masukkan sudut awal,
+dalam derajat desimal.
+0° berada pada pukul 3
+dan berputar
+berlawanan arah jarum jam.</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;"New"&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
+        <translation>&lt;i&gt;"Baru"&lt;/i&gt;&lt;br&gt;Masukkan nama&lt;br&gt;untuk lapisan baru&lt;br&gt;(jika diperlukan)&lt;br&gt;untuk menggambar tanda.</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>

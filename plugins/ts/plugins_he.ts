@@ -648,6 +648,22 @@ first base, second base, first target, second target.</source>
         <source>Inside</source>
         <translation>פנימי</translation>
     </message>
+    <message>
+        <source>Enter start
+angle, in
+decimal degrees
+0° at 3 o'clock
+goes
+anti-clockwise.</source>
+        <translation>הזן זווית התחלה
+במעלות עשרוניות.
+0° בשעה 3,
+נגד כיוון השעון.</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;"New"&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
+        <translation>&lt;i&gt;"חדש"&lt;/i&gt;&lt;br&gt;הכנס שם&lt;br&gt;לשכבה חדשה&lt;br&gt;(אם נדרש?) כדי&lt;br&gt;לצייר עליה סימונים.</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
