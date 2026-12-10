@@ -13204,17 +13204,17 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>Major Axis rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoofdas gedraaid</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>If checked, angle for major axis may be specified</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien aangevinkt kan de hoek van de hoofdas worden opgegeven</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
         <source>Free Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Vrije hoek</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
@@ -13239,7 +13239,7 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="60"/>
         <source>If selected, arc will be clockwise, otherwise - counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien aangevinkt wordt de boog met de klok mee getekend; anders tegen de klok in</translation>
     </message>
 </context>
 <context>
