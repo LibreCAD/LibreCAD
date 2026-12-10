@@ -17522,5 +17522,9 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Stabilește razele de rotunjire (exterioară, interioară)</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Specificați punctul central</translation>
+    </message>
 </context>
 </TS>

@@ -17566,5 +17566,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select circle or arc</source>
         <translation>Válasszon ki egy kört vagy ívet</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Válasszon körívet vagy ellipszisívet</translation>
+    </message>
 </context>
 </TS>

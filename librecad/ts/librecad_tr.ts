@@ -17531,5 +17531,13 @@ Bu blok eklenemez.</translation>
         <source>Set rays number</source>
         <translation>Işın sayısını ayarlayın</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Merkez noktasını belirleyin</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Dış noktayı belirleyin</translation>
+    </message>
 </context>
 </TS>

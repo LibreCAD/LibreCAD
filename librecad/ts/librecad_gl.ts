@@ -17517,5 +17517,13 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Definir os radios de arredondamento (exterior, interior)</translation>
     </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Indicar o punto exterior</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Seleccione un arco circular ou elíptico</translation>
+    </message>
 </context>
 </TS>

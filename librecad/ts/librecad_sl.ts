@@ -17553,5 +17553,9 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>Izberi črto</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Izberite krožni ali eliptični lok</translation>
+    </message>
 </context>
 </TS>

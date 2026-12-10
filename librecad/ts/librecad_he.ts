@@ -17458,5 +17458,17 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>ציין רוחב</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>קביעת נקודת המרכז</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>קביעת הנקודה החיצונית</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>בחרו קשת מעגלית או קשת אליפטית</translation>
+    </message>
 </context>
 </TS>

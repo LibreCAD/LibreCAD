@@ -17558,5 +17558,13 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>Izvēlēties līniju</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Norādīt centra punktu</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Izvēlieties riņķa līnijas loku vai elipses loku</translation>
+    </message>
 </context>
 </TS>

@@ -17462,5 +17462,13 @@ Ky bllok nuk mund të futet.</translation>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Vendos rrezet e rrumbullakimit (e jashtme, e brendshme)</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Përcaktoni pikën qendrore</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Përcaktoni pikën e jashtme</translation>
+    </message>
 </context>
 </TS>

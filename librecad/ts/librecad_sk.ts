@@ -17536,5 +17536,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Uveďte šírku</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Vyberte kruhový alebo eliptický oblúk</translation>
+    </message>
 </context>
 </TS>
