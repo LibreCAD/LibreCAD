@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Ringi tööriistad</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Ühtegi ringjoont pole valitud.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Läbimõõt peab olema suurem kui 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Valitud objekt ei ole ringjoon.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Võrdlusläbimõõt (joonise ühikud):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Uus läbimõõt (joonise ühikud):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Leitud ringjoonte uus läbimõõt (joonise ühikud):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

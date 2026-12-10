@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Instrumente de cerc</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nu a fost selectat niciun cerc.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametrul trebuie să fie mai mare decât 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Entitatea selectată nu este un cerc.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diametru de referință (unități de desen):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametru nou (unități de desen):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diametru nou pentru cercurile găsite (unități de desen):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Orodja za kroge</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nobena krožnica ni izbrana.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Premer mora biti večji od 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Izbrani objekt ni krožnica.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenčni premer (enote risbe):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Novi premer (enote risbe):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Novi premer najdenih krožnic (enote risbe):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

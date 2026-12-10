@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Kör eszközök</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nincs kijelölt kör.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Az átmérőnek nagyobbnak kell lennie 0-nál.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>A kijelölt objektum nem kör.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenciaátmérő (rajzi egységek):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Új átmérő (rajzi egységek):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>A megtalált körök új átmérője (rajzi egységek):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

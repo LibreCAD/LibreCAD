@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Инструменты для окружностей</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Окружности не выбраны.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Диаметр должен быть больше 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Выбранный объект не является окружностью.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Опорный диаметр (единицы чертежа):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Новый диаметр (единицы чертежа):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Новый диаметр найденных окружностей (единицы чертежа):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

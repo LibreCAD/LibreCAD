@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Daire Araçları</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Hiç daire seçilmedi.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Çap 0’dan büyük olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Seçilen nesne bir daire değil.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referans çapı (çizim birimleri):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Yeni çap (çizim birimleri):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Bulunan daireler için yeni çap (çizim birimleri):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Alat Lingkaran</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Tidak ada lingkaran yang dipilih.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diameter harus lebih besar dari 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Entitas yang dipilih bukan lingkaran.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diameter acuan (satuan gambar):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diameter baru (satuan gambar):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diameter baru untuk lingkaran yang ditemukan (satuan gambar):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

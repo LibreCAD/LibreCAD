@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Εργαλεία Κύκλου</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Δεν επιλέχθηκε κανένας κύκλος.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Η διάμετρος πρέπει να είναι μεγαλύτερη από 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Η επιλεγμένη οντότητα δεν είναι κύκλος.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Διάμετρος αναφοράς (μονάδες σχεδίου):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Νέα διάμετρος (μονάδες σχεδίου):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Νέα διάμετρος για τους κύκλους που βρέθηκαν (μονάδες σχεδίου):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
