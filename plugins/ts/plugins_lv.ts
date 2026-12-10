@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Izvēlieties atsauces riņķa līniju (kreisais klikšķis).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Logs (2 punkti)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Izvēlēties pa vienam</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Loga pirmais stūris (noklikšķiniet, lai norādītu punktu)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Loga otrais stūris (noklikšķiniet, lai norādītu punktu)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

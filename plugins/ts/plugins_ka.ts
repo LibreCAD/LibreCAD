@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>აირჩიეთ საცნობარო წრე (მარცხენა დაწკაპუნება).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ფანჯარა (2 წერტილი)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>სათითაოდ არჩევა</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ფანჯრის პირველი კუთხე (წერტილის მისათითებლად დააწკაპუნეთ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ფანჯრის მეორე კუთხე (წერტილის მისათითებლად დააწკაპუნეთ)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

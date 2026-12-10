@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Изаберите референтну кружницу (леви клик).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Прозор (2 тачке)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Изабери једну по једну</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Први угао прозора (кликните да одредите тачку)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Други угао прозора (кликните да одредите тачку)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

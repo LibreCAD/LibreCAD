@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>اختر دائرة مرجعية (بالنقر بالزر الأيسر).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>نافذة (نقطتان)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>اختر واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>الزاوية الأولى للنافذة (انقر لتحديد النقطة)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>الزاوية الثانية للنافذة (انقر لتحديد النقطة)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

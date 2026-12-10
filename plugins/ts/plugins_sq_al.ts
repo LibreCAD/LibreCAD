@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Zgjidhni një rreth reference (klikim majtas).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Dritare (2 pika)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Zgjidh një nga një</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Këndi i parë i dritares (klikoni për të caktuar pikën)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Këndi i dytë i dritares (klikoni për të caktuar pikën)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

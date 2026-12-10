@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>ਹਵਾਲਾ ਚੱਕਰ ਚੁਣੋ (ਖੱਬਾ ਕਲਿੱਕ)।</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ਵਿੰਡੋ (2 ਬਿੰਦੂ)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ਇੱਕ-ਇੱਕ ਕਰਕੇ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ਵਿੰਡੋ ਦਾ ਪਹਿਲਾ ਕੋਨਾ (ਬਿੰਦੂ ਦੱਸਣ ਲਈ ਕਲਿੱਕ ਕਰੋ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ਵਿੰਡੋ ਦਾ ਦੂਜਾ ਕੋਨਾ (ਬਿੰਦੂ ਦੱਸਣ ਲਈ ਕਲਿੱਕ ਕਰੋ)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

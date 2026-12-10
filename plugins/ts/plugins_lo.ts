@@ -83,6 +83,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>ເລືອກວົງມົນອ້າງອີງ (ຄລິກຊ້າຍ).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ກອບ (2 ຈຸດ)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ເລືອກເທື່ອລະອັນ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ມຸມທຳອິດຂອງກອບ (ຄລິກເພື່ອກຳນົດຈຸດ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ມຸມທີສອງຂອງກອບ (ຄລິກເພື່ອກຳນົດຈຸດ)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>संदर्भ वृत्त चुनें (बायाँ क्लिक)।</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>विंडो (2 बिंदु)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>एक-एक करके चुनें</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>विंडो का पहला कोना (बिंदु तय करने के लिए क्लिक करें)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>विंडो का दूसरा कोना (बिंदु तय करने के लिए क्लिक करें)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

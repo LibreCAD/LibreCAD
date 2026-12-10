@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>เลือกวงกลมอ้างอิง (คลิกซ้าย)</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>หน้าต่าง (2 จุด)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>เลือกทีละรายการ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>มุมแรกของหน้าต่าง (คลิกเพื่อระบุจุด)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>มุมที่สองของหน้าต่าง (คลิกเพื่อระบุจุด)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>குறிப்பு வட்டத்தைத் தேர்ந்தெடுக்கவும் (இடது சொடுக்கு).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>சாளரம் (2 புள்ளிகள்)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ஒவ்வொன்றாகத் தேர்ந்தெடு</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>சாளரத்தின் முதல் மூலை (புள்ளியைக் குறிப்பிட சொடுக்கவும்)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>சாளரத்தின் இரண்டாவது மூலை (புள்ளியைக் குறிப்பிட சொடுக்கவும்)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
