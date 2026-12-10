@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>לא ניתן לפתוח קובץ</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>סוג ישות:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>בחר אובייקטים</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ייצוא</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>בחירה: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>נקודה</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>קו</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>פוליליין</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

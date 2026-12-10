@@ -923,6 +923,34 @@ proti smeru hodinových ručičiek.</translation>
         <source>Unable to open file</source>
         <translation>Nepodarilo sa otvoriť súbor</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ objektu:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vyberte objekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Export</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Výber: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Bod</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Čiara</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylínia</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

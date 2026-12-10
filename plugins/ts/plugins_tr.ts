@@ -923,6 +923,34 @@ Gündelik bir şekilde.</translation>
         <source>Unable to open file</source>
         <translation>Open file</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Nesne türü:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Nesne seç</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Dışa aktar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seçim: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Nokta</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Çizgi</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Çoklu çizgi</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

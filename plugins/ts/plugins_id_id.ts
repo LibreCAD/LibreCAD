@@ -922,6 +922,34 @@ berlawanan arah jarum jam.</translation>
         <source>Unable to open file</source>
         <translation>Tidak dapat membuka file</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Jenis entitas:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Pilih objek</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspor</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Terpilih: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Titik</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Garis</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Poli Garis</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

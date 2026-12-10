@@ -928,6 +928,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Αδυναμία ανοίγματος του αρχείου</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Τύπος οντότητας:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Επιλογή αντικειμένων</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Επιλογή: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Σημείο</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Γραμμή</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Πολυγραμμή</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

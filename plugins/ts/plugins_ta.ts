@@ -918,6 +918,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>கோப்பைத் திறக்க முடியவில்லை</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>பொருள் வகை:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ஏற்றுமதி</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>தேர்வு: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>புள்ளி</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>கோடு</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>பாலிலைன்</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

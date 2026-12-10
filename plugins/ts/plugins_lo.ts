@@ -919,6 +919,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>ບໍ່ສາມາດເປີດໄຟລ໌ໄດ້</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ປະເພດອົງປະກອບ:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ເລືອກອົງປະກອບ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ສົ່ງອອກ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ເລືອກແລ້ວ: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ຈຸດ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ເສັ້ນ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ເສັ້ນຕໍ່ເນື່ອງ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>غير قادر على فتح ملف</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>نوع العنصر:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>تحديد الكائنات</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>التحديد: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>نقطة</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>خط</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>خط متعدد</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

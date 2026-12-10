@@ -923,6 +923,34 @@ vastupäeva.</translation>
         <source>Unable to open file</source>
         <translation>Faili avamine nurjus</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekti tüüp:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Valige objektid</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspordi</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valitud: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Joon</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polüjoon</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

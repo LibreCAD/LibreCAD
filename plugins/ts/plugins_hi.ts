@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>फाइल खोलने में असमर्थ</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>इकाई प्रकार:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ऑब्जेक्ट चुनें</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>चयनित: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>बिंदु</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>रेखा</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>पॉलीलाइन</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

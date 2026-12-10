@@ -922,6 +922,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>ਫਾਈਲ ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ਇਕਾਈ ਦੀ ਕਿਸਮ:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ਆਬਜੈਕਟ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ਐਕਸਪੋਰਟ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ਚੋਣ: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ਬਿੰਦੂ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ਰੇਖਾ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ਪੌਲੀਲਾਈਨ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

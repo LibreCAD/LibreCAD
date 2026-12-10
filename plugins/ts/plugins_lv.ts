@@ -923,6 +923,34 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <source>Unable to open file</source>
         <translation>Neizdevās atvērt failu</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekta tips:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Atlasiet objektus</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportēt</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Atlase: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkts</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Līnija</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilīnija</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
