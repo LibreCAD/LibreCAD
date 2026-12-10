@@ -17588,4 +17588,11 @@ This block cannot be inserted.</source>
         <translation>Neveljavna vrednost</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Ni izbrane črte</translation>
+    </message>
+</context>
 </TS>

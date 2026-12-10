@@ -17578,5 +17578,9 @@ This block cannot be inserted.</source>
         <source>Lines already intersects, can't merge</source>
         <translation>Linie już przecinają się, nie mogą się połączyć</translation>
     </message>
+    <message>
+        <source>No line selected</source>
+        <translation>Nie wybrano linii</translation>
+    </message>
 </context>
 </TS>

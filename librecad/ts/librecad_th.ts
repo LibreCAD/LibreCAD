@@ -17520,4 +17520,11 @@ This block cannot be inserted.</source>
         <translation>ระบุมุม</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>ค่าไม่ถูกต้อง</translation>
+    </message>
+</context>
 </TS>

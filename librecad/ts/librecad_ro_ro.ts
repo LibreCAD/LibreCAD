@@ -17527,4 +17527,11 @@ This block cannot be inserted.</source>
         <translation>Specificați punctul central</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Valoare nevalidă</translation>
+    </message>
+</context>
 </TS>

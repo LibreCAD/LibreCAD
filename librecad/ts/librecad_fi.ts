@@ -17603,4 +17603,11 @@ Tätä lohkoa ei voi lisätä.</translation>
         <translation>Virheellinen arvo</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Ei valittua viivaa</translation>
+    </message>
+</context>
 </TS>

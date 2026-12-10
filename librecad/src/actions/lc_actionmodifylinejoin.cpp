@@ -121,7 +121,7 @@ void LC_ActionModifyLineJoin::doOnLeftMouseButtonRelease(QMouseEvent *e, int sta
                 line1 = snappedLine;
                 setStatus(SetLine2);
             } else {
-                commandMessageTR("No line selected");
+                commandMessage(tr("No line selected"));
             }
             break;
         case SetLine2:

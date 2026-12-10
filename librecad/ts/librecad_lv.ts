@@ -17575,4 +17575,11 @@ This block cannot be inserted.</source>
         <translation>Izvēlieties līniju, loku vai riņķa līniju</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Nederīga vērtība</translation>
+    </message>
+</context>
 </TS>

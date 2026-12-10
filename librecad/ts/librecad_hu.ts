@@ -17575,4 +17575,11 @@ Ez a blokk nem illeszthető be.</translation>
         <translation>Válasszon ki egy vonalat</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Érvénytelen érték</translation>
+    </message>
+</context>
 </TS>

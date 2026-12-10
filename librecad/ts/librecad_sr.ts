@@ -17575,4 +17575,11 @@ This block cannot be inserted.</source>
         <translation>Одредите ширину</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Неисправна вредност</translation>
+    </message>
+</context>
 </TS>

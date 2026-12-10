@@ -17552,4 +17552,11 @@ This block cannot be inserted.</source>
         <translation>ເລືອກເສັ້ນຊື່, ສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ວົງມົນ</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>ຄ່າບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+</context>
 </TS>

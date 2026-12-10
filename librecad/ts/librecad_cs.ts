@@ -17613,4 +17613,11 @@ This block cannot be inserted.</source>
         <translation>Zaokrouhlovací poloměry (vnější, vnitřní)</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Není vybrána žádná čára</translation>
+    </message>
+</context>
 </TS>

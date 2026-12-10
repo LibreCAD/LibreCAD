@@ -17501,4 +17501,11 @@ This block cannot be inserted.</source>
         <translation>வட்டம் அல்லது வட்டத்தின் வில் ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>தவறான மதிப்பு</translation>
+    </message>
+</context>
 </TS>

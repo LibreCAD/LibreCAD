@@ -17527,6 +17527,10 @@ Denne blok kan ikke indsættes.</translation>
         <source>Lines already intersects, can't merge</source>
         <translation>Linjer krydser allerede, kan ikke flettes</translation>
     </message>
+    <message>
+        <source>No line selected</source>
+        <translation>Ingen linje valgt</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawStar</name>

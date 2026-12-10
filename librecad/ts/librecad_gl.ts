@@ -17530,4 +17530,11 @@ This block cannot be inserted.</source>
         <translation>Seleccione unha circunferencia ou un arco</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Valor inválido</translation>
+    </message>
+</context>
 </TS>

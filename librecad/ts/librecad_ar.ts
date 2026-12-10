@@ -17559,4 +17559,11 @@ This block cannot be inserted.</source>
         <translation>عدد الأشعة غير صالح، يجب أن يكون في النطاق [3..99]</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>لم يتم تحديد أي خط</translation>
+    </message>
+</context>
 </TS>

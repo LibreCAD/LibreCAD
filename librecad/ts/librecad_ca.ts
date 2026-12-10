@@ -17590,4 +17590,11 @@ Aquest bloc no es pot inserir.</translation>
         <translation>Selecciona una línia</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>No hi ha cap línia seleccionada</translation>
+    </message>
+</context>
 </TS>

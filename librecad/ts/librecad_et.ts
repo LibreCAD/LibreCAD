@@ -17538,4 +17538,11 @@ Seda plokki ei saa lisada.</translation>
         <translation>Vali joon, kaar või ringjoon</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Vigane väärtus</translation>
+    </message>
+</context>
 </TS>

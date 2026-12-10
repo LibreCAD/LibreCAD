@@ -17613,4 +17613,11 @@ This block cannot be inserted.</source>
         <translation>角数无效，应在 [3..99] 范围内</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>未选择直线</translation>
+    </message>
+</context>
 </TS>

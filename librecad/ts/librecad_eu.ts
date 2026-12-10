@@ -17579,4 +17579,11 @@ Ezin da bloke hau txertatu.</translation>
         <translation>Ezarri biribiltze-erradioak (kanpokoa, barrukoa)</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Balio baliogabea</translation>
+    </message>
+</context>
 </TS>

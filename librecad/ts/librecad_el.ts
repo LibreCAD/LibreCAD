@@ -17579,4 +17579,11 @@ This block cannot be inserted.</source>
         <translation>Επιλογή κύκλου ή τόξου</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Μη έγκυρη τιμή</translation>
+    </message>
+</context>
 </TS>

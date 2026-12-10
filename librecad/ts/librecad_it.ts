@@ -17598,4 +17598,11 @@ This block cannot be inserted.</source>
         <translation>Seleziona il punto finale dell'interruzione</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Nessuna linea selezionata</translation>
+    </message>
+</context>
 </TS>

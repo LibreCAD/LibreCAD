@@ -17541,4 +17541,11 @@ This block cannot be inserted.</source>
         <translation>Vyberte kruhový alebo eliptický oblúk</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Neplatná hodnota</translation>
+    </message>
+</context>
 </TS>
