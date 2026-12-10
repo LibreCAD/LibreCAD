@@ -132,10 +132,16 @@ OUTPUT_DMG=${APP_FILE}.dmg
 
 if [[ $CODESIGN_IDENTITY ]]
 then
-	${QT_PATH}macdeployqt ${APP_FILE}.app -verbose=2 -dmg -always-overwrite -codesign=$CODESIGN_IDENTITY
+	${QT_PATH}macdeployqt ${APP_FILE}.app -verbose=2 -always-overwrite -codesign=$CODESIGN_IDENTITY
 else
-	${QT_PATH}macdeployqt ${APP_FILE}.app -verbose=2 -dmg -always-overwrite
+	${QT_PATH}macdeployqt ${APP_FILE}.app -verbose=2 -always-overwrite
 fi
+
+# add the libraries macdeployqt leaves out, and stop if any is still missing
+scripts/bundle-osx-libs.sh ${APP_FILE}.app "$CODESIGN_IDENTITY"
+
+# the disk image comes after that, made the way "macdeployqt -dmg" makes it
+hdiutil create ${OUTPUT_DMG} -ov -srcfolder ${APP_FILE}.app -format UDZO -fs HFS+ -volname ${APP_FILE}
 
 #zlib compression
 for i in {1..20}
