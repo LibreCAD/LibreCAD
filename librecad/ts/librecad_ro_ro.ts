@@ -17408,7 +17408,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="50"/>
         <source>Left-to-right paragraph base direction (UAX#9)</source>
-        <translation type="unfinished"></translation>
+        <translation>Direcția de bază a paragrafului de la stânga la dreapta (UAX#9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="53"/>
@@ -17418,7 +17418,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="63"/>
         <source>Right-to-left paragraph base direction (UAX#9)</source>
-        <translation type="unfinished"></translation>
+        <translation>Direcția de bază a paragrafului de la dreapta la stânga (UAX#9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="66"/>
@@ -17438,7 +17438,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="80"/>
         <source>Nominal text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Înălțimea nominală a textului</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="81"/>
@@ -17448,7 +17448,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="82"/>
         <source>Reference rectangle width</source>
-        <translation type="unfinished"></translation>
+        <translation>Lățimea dreptunghiului de referință</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="83"/>
@@ -17458,7 +17458,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="84"/>
         <source>Rotation angle in degrees (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghiul de rotație în grade (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="85"/>
@@ -17468,7 +17468,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="86"/>
         <source>Line spacing factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Factorul de spațiere a liniilor</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="87"/>
@@ -17478,7 +17478,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="88"/>
         <source>Text style / font name</source>
-        <translation type="unfinished"></translation>
+        <translation>Numele stilului de text sau al fontului</translation>
     </message>
 </context>
 <context>
@@ -35391,7 +35391,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="31"/>
         <source>Single-line text content</source>
-        <translation type="unfinished"></translation>
+        <translation>Conținutul textului pe o singură linie</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="41"/>
@@ -35401,17 +35401,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="47"/>
         <source>Detect base direction from first strong character (UAX#9 P-rules)</source>
-        <translation type="unfinished"></translation>
+        <translation>Detectează direcția de bază după primul caracter puternic (regulile P din UAX#9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="50"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Automat</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="60"/>
         <source>Force left-to-right base direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Forțează direcția de bază de la stânga la dreapta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="63"/>
@@ -35421,7 +35421,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="70"/>
         <source>Force right-to-left base direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Forțează direcția de bază de la dreapta la stânga</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="73"/>
@@ -35441,7 +35441,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="87"/>
         <source>Nominal text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Înălțimea nominală a textului</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="88"/>
@@ -35451,7 +35451,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="89"/>
         <source>Relative width factor (1.0 = nominal)</source>
-        <translation type="unfinished"></translation>
+        <translation>Factorul de lățime relativă (1.0 = nominal)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="90"/>
@@ -35461,7 +35461,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="91"/>
         <source>Rotation angle in degrees (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghiul de rotație în grade (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="92"/>
@@ -35471,7 +35471,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="93"/>
         <source>Justification / anchor point for the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Justificarea sau punctul de ancorare al textului</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="94"/>
@@ -35481,7 +35481,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.ui" line="95"/>
         <source>Text style / font name</source>
-        <translation type="unfinished"></translation>
+        <translation>Numele stilului de text sau al fontului</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.cpp" line="46"/>
