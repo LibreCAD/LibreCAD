@@ -17581,5 +17581,13 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Imposta i raggi di arrotondamento (esterno, interno)</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Specifica il punto centrale</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Specifica il punto esterno</translation>
+    </message>
 </context>
 </TS>
