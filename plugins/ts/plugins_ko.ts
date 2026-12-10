@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>'원래 객체 유지'가 선택된 경우,
+정렬은 선택한 객체를 이동하는 대신 복사합니다.
+
+'기준점 먼저 지정'이 선택된 경우,
+정렬은 다음 순서로 정렬 지점을 묻습니다.
+첫 번째 기준점, 두 번째 기준점, 첫 번째 대상점, 두 번째 대상점.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

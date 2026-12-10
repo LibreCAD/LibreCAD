@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>यदि 'मूल वस्तुओं को रखें' चेक किया गया है,
+तो संरेखण चयनित वस्तुओं को स्थानांतरित करने के बजाय कॉपी करेगा।
+
+यदि 'पहले आधार बिंदु निर्दिष्ट करें' चेक किया गया है,
+तो संरेखण संरेखण बिंदुओं के लिए संकेत देगा, क्रम इस प्रकार होगा:
+पहला आधार, दूसरा आधार, पहला लक्ष्य, दूसरा लक्ष्य।</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

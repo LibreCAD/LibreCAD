@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dacă este bifată opțiunea „Păstrează obiectele originale”,
+funcția Aliniere va copia, în loc să mute, obiectele selectate.
+
+Dacă este bifată opțiunea „Specifică mai întâi punctele de bază”,
+funcția Aliniere va solicita punctele de aliniere în următoarea ordine:
+prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
