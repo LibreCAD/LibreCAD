@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Укажите опорный диаметр:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Выбрать на чертеже</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ввести диаметр</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Выберите опорную окружность (левой кнопкой мыши).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

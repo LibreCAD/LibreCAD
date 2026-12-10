@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Anulează</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Specificați diametrul de referință:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Alege din desen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Introdu diametrul</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Alegeți un cerc de referință (clic stânga).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

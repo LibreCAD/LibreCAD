@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Tentukan diameter acuan:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Pilih dari gambar</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Masukkan diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Pilih lingkaran acuan (klik kiri).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

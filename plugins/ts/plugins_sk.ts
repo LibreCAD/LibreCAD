@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Zadajte referenčný priemer:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Vybrať z výkresu</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Zadať priemer</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Vyberte referenčnú kružnicu (ľavým tlačidlom myši).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
