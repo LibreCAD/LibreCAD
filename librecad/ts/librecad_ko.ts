@@ -17367,7 +17367,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="53"/>
         <source>Text:</source>
-        <translation type="unfinished"></translation>
+        <translation>내용:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_m_text_options_widget.ui" line="81"/>
@@ -35367,7 +35367,7 @@ p, li { 흰색 공간 : 사전 랩; }
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="53"/>
         <source>Text:</source>
-        <translation type="unfinished"></translation>
+        <translation>내용:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/text/lc_text_options_widget.ui" line="66"/>

@@ -210,7 +210,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="105"/>
         <location filename="../list/list.cpp" line="129"/>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>longo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="110"/>
@@ -225,14 +225,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="116"/>
         <source>ARC</source>
-        <translation type="unfinished"></translation>
+        <translation>Cirkla arko</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="117"/>
         <location filename="../list/list.cpp" line="133"/>
         <location filename="../list/list.cpp" line="143"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>centra punkto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
@@ -244,12 +244,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="124"/>
         <source>initial angle</source>
-        <translation type="unfinished"></translation>
+        <translation>komenca angulo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="125"/>
         <source>final angle</source>
-        <translation type="unfinished"></translation>
+        <translation>fina angulo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="132"/>
@@ -259,7 +259,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="138"/>
         <source>circumference</source>
-        <translation type="unfinished"></translation>
+        <translation>cirkonferenco</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="139"/>
