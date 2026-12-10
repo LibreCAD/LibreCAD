@@ -12243,7 +12243,7 @@ Ordeztu nahi duzu?</translation>
     <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="82"/>
         <source>Information</source>
-        <translation>Information</translation>
+        <translation>Informazioa</translation>
     </message>
     <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="93"/>
