@@ -485,7 +485,7 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Név</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

@@ -489,7 +489,7 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Název</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

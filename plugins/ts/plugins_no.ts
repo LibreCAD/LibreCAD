@@ -488,7 +488,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

@@ -491,7 +491,7 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nom</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

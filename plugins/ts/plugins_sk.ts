@@ -489,7 +489,7 @@ Prvá méta, druhá méta, prvý cieľ, druhý cieľ.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Názov</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

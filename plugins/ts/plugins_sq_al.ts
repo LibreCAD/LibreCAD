@@ -489,7 +489,7 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Emri</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

@@ -489,7 +489,7 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nume</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
