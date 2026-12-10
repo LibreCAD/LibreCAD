@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>検出された円の新しい直径（図面単位）：</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>操作を選択してください（ボタンをクリックするか、1..3 を入力して Enter キーを押します）：</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. 直径で検索 -&gt; 画層に移動</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. 直径を変更（円を選択）</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. 直径で検索 -&gt; 直径を変更</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 を入力して Enter キーを押す</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

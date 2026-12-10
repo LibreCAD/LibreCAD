@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Nouveau diamètre des cercles trouvés (unités du dessin) :</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Choisissez une opération (cliquez sur un bouton OU saisissez 1..3 puis appuyez sur Entrée) :</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Rechercher par diamètre -&gt; DÉPLACER vers un calque</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Modifier le DIAMÈTRE (sélectionner les cercles)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Rechercher par diamètre -&gt; modifier le DIAMÈTRE</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Saisissez 1..3 puis appuyez sur Entrée</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

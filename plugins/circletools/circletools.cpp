@@ -118,7 +118,6 @@ struct EscBlockerGuard {
 // Main operation chooser dialog:
 // - Buttons are stacked vertically
 // - Numeric input is available (focused by default)
-// - ASCII-only labels (avoids garbled diacritics on some Windows builds)
 static bool promptOperationDialog(QWidget* parent, int& outOp) {
     outOp = 0; // safety default
     QDialog dlg(parent);
@@ -127,7 +126,7 @@ static bool promptOperationDialog(QWidget* parent, int& outOp) {
     QVBoxLayout* lay = new QVBoxLayout(&dlg);
 
     QLabel* label = new QLabel(
-        QStringLiteral("Choose operation (click a button OR type 1..3 and press Enter):"),
+        CircleToolsPlugin::tr("Choose operation (click a button OR type 1..3 and press Enter):"),
         &dlg);
     label->setWordWrap(true);
     lay->addWidget(label);
@@ -148,17 +147,17 @@ static bool promptOperationDialog(QWidget* parent, int& outOp) {
         });
     };
 
-    addOpButton(1, QStringLiteral("1. Find by diameter -> MOVE to layer"));
-    addOpButton(2, QStringLiteral("2. Change DIAMETER (select circles)"));
-    addOpButton(3, QStringLiteral("3. Find by diameter -> change DIAMETER"));
+    addOpButton(1, CircleToolsPlugin::tr("1. Find by diameter -> MOVE to layer"));
+    addOpButton(2, CircleToolsPlugin::tr("2. Change DIAMETER (select circles)"));
+    addOpButton(3, CircleToolsPlugin::tr("3. Find by diameter -> change DIAMETER"));
 
     QLineEdit* edit = new QLineEdit(&dlg);
-    edit->setPlaceholderText(QStringLiteral("Type 1..3 and press Enter"));
+    edit->setPlaceholderText(CircleToolsPlugin::tr("Type 1..3 and press Enter"));
     edit->setMaxLength(1);
     edit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     lay->addWidget(edit);
 
-    QPushButton* cancel = new QPushButton(QStringLiteral("Cancel"), &dlg);
+    QPushButton* cancel = new QPushButton(CircleToolsPlugin::tr("Cancel"), &dlg);
     cancel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     lay->addWidget(cancel);
 

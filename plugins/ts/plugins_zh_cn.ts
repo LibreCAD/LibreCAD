@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>找到的圆的新直径（图形单位）：</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>选择操作（点击按钮，或输入 1..3 并按回车键）：</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. 按直径查找 -&gt; 移动到图层</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. 更改直径（选择圆）</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. 按直径查找 -&gt; 更改直径</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>输入 1..3 并按回车键</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
