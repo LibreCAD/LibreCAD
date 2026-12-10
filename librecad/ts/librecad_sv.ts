@@ -25206,7 +25206,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point for the block (0,0). This point will be in block insertion point.</source>
-        <translation>Blockets baspunkt (0,0). Denna punkt placeras vid blockets insättningspunkt.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

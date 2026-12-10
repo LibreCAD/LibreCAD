@@ -15478,12 +15478,12 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="45"/>
         <source>By X</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="46"/>
         <source>By Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="47"/>
@@ -15494,12 +15494,12 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene usato il parametro della lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="68"/>
@@ -25207,7 +25207,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point for the block (0,0). This point will be in block insertion point.</source>
-        <translation>Punto base del blocco (0,0). Questo punto sarà collocato nel punto di inserimento del blocco.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

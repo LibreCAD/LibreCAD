@@ -25186,7 +25186,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="34"/>
         <source>Block settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ustawienia bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="44"/>
@@ -25201,7 +25201,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkt bazowy</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
@@ -28629,7 +28629,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="35"/>
         <source>Block name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
@@ -28639,7 +28639,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
         <source>Point of block insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkt wstawienia bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
@@ -28649,7 +28649,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
         <source>Scale factor of block by X</source>
-        <translation type="unfinished"></translation>
+        <translation>Współczynnik skali bloku w osi X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
@@ -28659,7 +28659,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
         <source>Scale factor of block by Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Współczynnik skali bloku w osi Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
@@ -28669,17 +28669,17 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kąt obrotu bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolumny</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Amount of array columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba kolumn szyku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
@@ -28689,7 +28689,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
         <source>Amount of array rows</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba wierszy szyku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
@@ -28699,7 +28699,7 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
         <source>Spacing between columns of array (by X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstęp między kolumnami szyku w osi X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
@@ -28709,32 +28709,32 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
         <source>Spacing between rows of array (by Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstęp między wierszami szyku w osi Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="127"/>
         <source>Block exploding and editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozbijanie i edycja bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozbij</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explodes insert to individual entities of the block</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozbija wstawienie na poszczególne obiekty bloku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Edit block</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytuj blok</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Performs editing of insert&apos;s block</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwiera do edycji blok danego wstawienia</translation>
     </message>
 </context>
 <context>

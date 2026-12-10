@@ -25194,7 +25194,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point for the block (0,0). This point will be in block insertion point.</source>
-        <translation>Blokkens basispunkt (0,0). Dette punktet plasseres ved blokkens innsettingspunkt.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

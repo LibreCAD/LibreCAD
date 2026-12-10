@@ -25203,7 +25203,7 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point for the block (0,0). This point will be in block insertion point.</source>
-        <translation>Lohkon peruspiste (0,0). Tämä piste sijoitetaan lohkon lisäyspisteeseen.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
