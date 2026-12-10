@@ -7166,12 +7166,12 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="41"/>
         <source>Align To</source>
-        <translation type="unfinished"></translation>
+        <translation>Alinhar a</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="41"/>
         <source>Defines the way of selected entities alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Define a referência de alinhamento das entidades selecionadas</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="51"/>
@@ -7203,7 +7203,7 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="58"/>
         <source>Mode of horizontal align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de alinhamento horizontal</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="69"/>
@@ -7223,7 +7223,7 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="75"/>
         <source>Mode of vertical align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de alinhamento vertical</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="83"/>
@@ -7347,12 +7347,12 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="41"/>
         <source>Align To</source>
-        <translation type="unfinished"></translation>
+        <translation>Alinhar a</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="41"/>
         <source>Defines the way of selected entities alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Define a referência de alinhamento das entidades selecionadas</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="53"/>
@@ -7384,7 +7384,7 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="60"/>
         <source>Mode of horizontal align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de alinhamento horizontal</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="71"/>
@@ -7404,7 +7404,7 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="77"/>
         <source>Mode of vertical align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de alinhamento vertical</translation>
     </message>
 </context>
 <context>
