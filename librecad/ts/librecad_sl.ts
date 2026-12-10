@@ -17300,5 +17300,10 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Določite točko vstavljanja</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcross.cpp" line="288"/>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Izberite krožnico, lok ali elipso</translation>
+    </message>
 </context>
 </TS>

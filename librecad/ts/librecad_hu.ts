@@ -17313,5 +17313,10 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify second point</source>
         <translation>Add meg a második pontot</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawrectangle3points.cpp" line="586"/>
+        <source>Specify third point</source>
+        <translation>Adja meg a harmadik pontot</translation>
+    </message>
 </context>
 </TS>
