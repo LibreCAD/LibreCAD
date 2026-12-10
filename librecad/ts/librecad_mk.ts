@@ -17297,5 +17297,9 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Определете ја втората точка</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Определете ја точката на вметнување</translation>
+    </message>
 </context>
 </TS>

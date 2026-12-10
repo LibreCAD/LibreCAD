@@ -17285,5 +17285,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Select circle, arc or ellipse</source>
         <translation>Vali ringjoon, kaar või ellips</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Määra sisestuspunkt</translation>
+    </message>
 </context>
 </TS>

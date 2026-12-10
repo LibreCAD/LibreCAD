@@ -17276,5 +17276,9 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>Izberite drugo črto</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Določite točko vstavljanja</translation>
+    </message>
 </context>
 </TS>

@@ -17273,5 +17273,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify second point</source>
         <translation>Angiv det andet punkt</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Angiv indsætningspunkt</translation>
+    </message>
 </context>
 </TS>

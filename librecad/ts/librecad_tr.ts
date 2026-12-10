@@ -17291,5 +17291,9 @@ Bu blok eklenemez.</translation>
         <source>Select first line</source>
         <translation>İlk çizgiyi seçin</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Yerleştirileceği noktayı belirtin</translation>
+    </message>
 </context>
 </TS>

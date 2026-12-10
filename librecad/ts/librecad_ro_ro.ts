@@ -17287,5 +17287,9 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Specificați al doilea punct</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Specificați punctul de inserare</translation>
+    </message>
 </context>
 </TS>

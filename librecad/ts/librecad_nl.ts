@@ -17283,5 +17283,9 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Specificeer tweede punt</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Geef het invoegpunt op</translation>
+    </message>
 </context>
 </TS>

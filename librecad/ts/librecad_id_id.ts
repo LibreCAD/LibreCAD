@@ -17289,5 +17289,9 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>Pilih lingkaran, busur, atau elips</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Tentukan titik penyisipan</translation>
+    </message>
 </context>
 </TS>

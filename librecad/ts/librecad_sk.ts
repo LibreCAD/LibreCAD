@@ -17289,5 +17289,9 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Zvoľte druhý bod</translation>
     </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Zadajte bod vloženia</translation>
+    </message>
 </context>
 </TS>
