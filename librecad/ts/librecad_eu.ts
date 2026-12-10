@@ -7156,7 +7156,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="48"/>
         <source>Default width of elements, mm</source>
-        <translation>Default element width, mm</translation>
+        <translation>Elementuen zabalera lehenetsia, mm</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="135"/>
@@ -7222,7 +7222,7 @@ estilo hori erabilgarria izan daiteke kontratxapatua laserrez ebakitzeko edo pap
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.cpp" line="38"/>
         <source>Default width of elements can affect some CAM&apos;s/SVG Editors, 
 but ignored by other</source>
-        <translation>The default width of elements may affect some CAM/SVG editors, but is ignored by others.</translation>
+        <translation>Elementuen zabalera lehenetsiak CAM programa edo SVG editore batzuetan eragina izan dezake, baina beste batzuek ez dute kontuan hartzen.</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.cpp" line="39"/>
@@ -16251,7 +16251,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="127"/>
         <source>Click and drag to pan zoom</source>
-        <translation>Click and drag to pan and zoom</translation>
+        <translation>Egin klik eta arrastatu ikuspegia desplazatzeko</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="128"/>
