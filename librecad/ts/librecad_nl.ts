@@ -19883,27 +19883,27 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="35"/>
         <source>Name of the image file</source>
-        <translation type="unfinished"></translation>
+        <translation>Naam van het afbeeldingsbestand</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>Plaatsingspunt X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>X coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>X-coördinaat van het plaatsingspunt van de afbeelding</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Plaatsingspunt Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Y coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-coördinaat van het plaatsingspunt van de afbeelding</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
@@ -19913,7 +19913,7 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>Schaalfactor van de afbeelding</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
@@ -19923,27 +19923,27 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Draaihoek van de afbeelding</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Breedte in pixels</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Breedte van de afbeelding in pixels</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoogte in pixels</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Hoogte van de afbeelding in pixels</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="63"/>
@@ -19973,7 +19973,7 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="72"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>Punten per inch voor de afbeelding</translation>
     </message>
 </context>
 <context>

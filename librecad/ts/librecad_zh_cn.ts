@@ -19884,27 +19884,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="35"/>
         <source>Name of the image file</source>
-        <translation type="unfinished"></translation>
+        <translation>图像文件名</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>插入点 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>X coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>图像插入点的 X 坐标</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>插入点 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Y coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>图像插入点的 Y 坐标</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
@@ -19914,7 +19914,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>图像的缩放系数</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
@@ -19924,27 +19924,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>图像的旋转角度</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>宽度（像素）</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>图像的像素宽度</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>高度（像素）</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>图像的像素高度</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="63"/>
@@ -19974,7 +19974,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="72"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>图像每英寸的点数</translation>
     </message>
 </context>
 <context>
