@@ -693,4 +693,55 @@ first base, second base, first target, second target.</source>
         <translation>רשימת ישויות</translation>
     </message>
 </context>
+<context>
+    <name>lc_Sampledlg</name>
+    <message>
+        <source>Draw line</source>
+        <translation>שרטט קו</translation>
+    </message>
+    <message>
+        <source>Start X:</source>
+        <translation>התחלת X:</translation>
+    </message>
+    <message>
+        <source>Start Y:</source>
+        <translation>התחלת Y:</translation>
+    </message>
+    <message>
+        <source>End X:</source>
+        <translation>סיום X:</translation>
+    </message>
+    <message>
+        <source>End Y:</source>
+        <translation>סיום Y:</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>אשר</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>בטל</translation>
+    </message>
+    <message>
+        <source>Start X is empty</source>
+        <translation>התחלת X ריקה</translation>
+    </message>
+    <message>
+        <source>Start Y is empty</source>
+        <translation>התחלת Y ריקה</translation>
+    </message>
+    <message>
+        <source>End X is empty</source>
+        <translation>סיום X ריק</translation>
+    </message>
+    <message>
+        <source>End Y is empty</source>
+        <translation>סיום Y ריק</translation>
+    </message>
+    <message>
+        <source>Sample plugin</source>
+        <translation>פלאגין לדוגמה</translation>
+    </message>
+</context>
 </TS>

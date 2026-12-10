@@ -621,4 +621,55 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <translation>Daftar entitas</translation>
     </message>
 </context>
+<context>
+    <name>lc_Sampledlg</name>
+    <message>
+        <source>Draw line</source>
+        <translation>Gambar garis</translation>
+    </message>
+    <message>
+        <source>Start X:</source>
+        <translation>Mulai X:</translation>
+    </message>
+    <message>
+        <source>Start Y:</source>
+        <translation>Mulai Y:</translation>
+    </message>
+    <message>
+        <source>End X:</source>
+        <translation>Akhir X:</translation>
+    </message>
+    <message>
+        <source>End Y:</source>
+        <translation>Akhir Y:</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Terima</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Start X is empty</source>
+        <translation>Nilai Mulai X kosong</translation>
+    </message>
+    <message>
+        <source>Start Y is empty</source>
+        <translation>Nilai Mulai Y kosong</translation>
+    </message>
+    <message>
+        <source>End X is empty</source>
+        <translation>Nilai Akhir X kosong</translation>
+    </message>
+    <message>
+        <source>End Y is empty</source>
+        <translation>Nilai Akhir Y kosong</translation>
+    </message>
+    <message>
+        <source>Sample plugin</source>
+        <translation>Plugin Contoh</translation>
+    </message>
+</context>
 </TS>
