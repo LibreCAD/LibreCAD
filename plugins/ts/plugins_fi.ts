@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Valitse vertailuympyrä (napsauta vasemmalla).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Ikkuna (2 pistettä)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Valitse yksi kerrallaan</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Ikkunan ensimmäinen kulma (osoita piste napsauttamalla)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Ikkunan toinen kulma (osoita piste napsauttamalla)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Vyberte referenční kružnici (levým tlačítkem myši).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Okno (2 body)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Vybrat po jednom</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>První roh okna (klepnutím určete bod)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Druhý roh okna (klepnutím určete bod)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

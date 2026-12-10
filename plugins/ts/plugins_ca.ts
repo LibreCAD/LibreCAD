@@ -86,6 +86,23 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Trieu un cercle de referència (clic esquerre).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Finestra (2 punts)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Tria d’un en un</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primer cantó de la finestra (feu clic per indicar el punt)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Segon cantó de la finestra (feu clic per indicar el punt)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

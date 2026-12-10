@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Виберіть опорне коло (лівою кнопкою миші).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Вікно (2 точки)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Вибрати по одному</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Перший кут вікна (клацніть, щоб вказати точку)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Другий кут вікна (клацніть, щоб вказати точку)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

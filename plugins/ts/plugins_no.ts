@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Velg en referansesirkel (venstreklikk).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Vindu (2 punkter)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Velg én om gangen</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Vinduets første hjørne (klikk for å angi punktet)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Vinduets andre hjørne (klikk for å angi punktet)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
