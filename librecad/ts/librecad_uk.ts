@@ -16893,22 +16893,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Radiant Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Номер точки променів</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation type="unfinished"></translation>
+        <translation>Вибір точки променів (центра), до якої спрямована лінія</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Radiant Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Точка променів</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Specifies position of active radiant point</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає положення активної точки променів</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="47"/>
@@ -16918,17 +16918,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="48"/>
         <source>By X</source>
-        <translation type="unfinished"></translation>
+        <translation>За X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="49"/>
         <source>By Y</source>
-        <translation type="unfinished"></translation>
+        <translation>За Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="50"/>
         <source>To Point</source>
-        <translation type="unfinished"></translation>
+        <translation>До точки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="51"/>
@@ -16938,12 +16938,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Спосіб визначення довжини</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає спосіб використання параметра довжини</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="63"/>
