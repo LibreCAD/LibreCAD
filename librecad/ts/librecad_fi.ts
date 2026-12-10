@@ -17576,5 +17576,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Specify width</source>
         <translation>Määrittele leveys</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Aseta pyöristyssäteet (ulompi, sisempi)</translation>
+    </message>
 </context>
 </TS>

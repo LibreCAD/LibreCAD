@@ -17501,5 +17501,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify width</source>
         <translation>Angiv bredde</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Angiv afrundingsradier (ydre, indre)</translation>
+    </message>
 </context>
 </TS>

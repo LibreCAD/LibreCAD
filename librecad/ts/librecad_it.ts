@@ -17577,5 +17577,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Specificare la larghezza</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Imposta i raggi di arrotondamento (esterno, interno)</translation>
+    </message>
 </context>
 </TS>
