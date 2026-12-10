@@ -456,4 +456,67 @@ first base, second base, first target, second target.</source>
 בסיס ראשון, בסיס שני, יעד ראשון, יעד שני.</translation>
     </message>
 </context>
+<context>
+    <name>lc_Geardlg</name>
+    <message>
+        <source>Number of teeth</source>
+        <translation>מספר שיניים</translation>
+    </message>
+    <message>
+        <source>Pressure angle (deg)</source>
+        <translation>זווית לחץ (מעלות)</translation>
+    </message>
+    <message>
+        <source>Rotation angle</source>
+        <translation>זווית סיבוב</translation>
+    </message>
+    <message>
+        <source>Draw all teeth?</source>
+        <translation>לשרטט את כל השיניים?</translation>
+    </message>
+    <message>
+        <source>Use layers?</source>
+        <translation>להשתמש בשכבות?</translation>
+    </message>
+    <message>
+        <source>Draw addendum circle?</source>
+        <translation>לשרטט את מעגל הראשים?</translation>
+    </message>
+    <message>
+        <source>Draw pitch circle?</source>
+        <translation>לשרטט את מעגל החלוקה?</translation>
+    </message>
+    <message>
+        <source>Draw base circle?</source>
+        <translation>לשרטט את מעגל הבסיס?</translation>
+    </message>
+    <message>
+        <source>Draw root circle?</source>
+        <translation>לשרטט את מעגל העיקרים?</translation>
+    </message>
+    <message>
+        <source>Draw pressure line?</source>
+        <translation>לצייר קו לחץ?</translation>
+    </message>
+    <message>
+        <source>Draw pressure limits?</source>
+        <translation>לצייר גבולות לחץ?</translation>
+    </message>
+    <message>
+        <source>Calculate interference?</source>
+        <translation>לחשב הפרעה?</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (interference)</source>
+        <translation>מספר קטעים לציור (הפרעה)</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>אשר</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>בטל</translation>
+    </message>
+</context>
 </TS>

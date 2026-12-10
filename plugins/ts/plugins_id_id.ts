@@ -382,4 +382,67 @@
         <translation>titik target kedua:</translation>
     </message>
 </context>
+<context>
+    <name>lc_Geardlg</name>
+    <message>
+        <source>Number of teeth</source>
+        <translation>Jumlah gigi</translation>
+    </message>
+    <message>
+        <source>Pressure angle (deg)</source>
+        <translation>Sudut tekanan (derajat)</translation>
+    </message>
+    <message>
+        <source>Rotation angle</source>
+        <translation>Sudut rotasi</translation>
+    </message>
+    <message>
+        <source>Draw all teeth?</source>
+        <translation>Gambar semua gigi?</translation>
+    </message>
+    <message>
+        <source>Use layers?</source>
+        <translation>Gunakan lapisan?</translation>
+    </message>
+    <message>
+        <source>Draw addendum circle?</source>
+        <translation>Gambar lingkaran adendum?</translation>
+    </message>
+    <message>
+        <source>Draw pitch circle?</source>
+        <translation>Gambar lingkaran pitch?</translation>
+    </message>
+    <message>
+        <source>Draw base circle?</source>
+        <translation>Gambar lingkaran dasar?</translation>
+    </message>
+    <message>
+        <source>Draw root circle?</source>
+        <translation>Gambar lingkaran kaki?</translation>
+    </message>
+    <message>
+        <source>Draw pressure line?</source>
+        <translation>Gambar garis tekanan?</translation>
+    </message>
+    <message>
+        <source>Draw pressure limits?</source>
+        <translation>Gambar batas tekanan?</translation>
+    </message>
+    <message>
+        <source>Calculate interference?</source>
+        <translation>Hitung interferensi?</translation>
+    </message>
+    <message>
+        <source>Number of segments to draw (interference)</source>
+        <translation>Jumlah segmen yang akan digambar (interferensi)</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Terima</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+</context>
 </TS>
