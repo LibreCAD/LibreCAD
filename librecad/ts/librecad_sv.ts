@@ -17329,5 +17329,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Specificera vinkel</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Välj den del av första linjen som ska finnas kvar efter trimning</translation>
+    </message>
 </context>
 </TS>

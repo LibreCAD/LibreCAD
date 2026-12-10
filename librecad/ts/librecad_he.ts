@@ -17318,5 +17318,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>ציין זווית</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>בחר את החלק של הקו הראשון שצריך להישאר לאחר הקיצוץ</translation>
+    </message>
 </context>
 </TS>

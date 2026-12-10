@@ -17460,5 +17460,9 @@ This block cannot be inserted.</source>
         <source>Specify corner radius</source>
         <translation>角の半径を指定</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>トリム後に残す1番目の線の部分を選択</translation>
+    </message>
 </context>
 </TS>

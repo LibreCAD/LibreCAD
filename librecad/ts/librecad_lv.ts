@@ -17350,5 +17350,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Norādīt leņķi</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Izvēlieties daļu no pirmās līnijas, kurai jāpaliek pēc apgriešanas</translation>
+    </message>
 </context>
 </TS>

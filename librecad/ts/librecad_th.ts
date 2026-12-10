@@ -17331,5 +17331,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>เลือกเส้นตรง, ส่วนโค้งหรือวงกลม</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>เลือกส่วนของเส้นแรกที่ควรคงไว้หลังการตัดแต่ง</translation>
+    </message>
 </context>
 </TS>

@@ -17349,5 +17349,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify angle</source>
         <translation>Angiv vinkel</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Vælg del af første linje, der skal forblive efter trim</translation>
+    </message>
 </context>
 </TS>

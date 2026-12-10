@@ -762,7 +762,7 @@ void LC_ActionModifyLineJoin::updateMouseButtonHints(){
             updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select second line"), "Back");
             break;
         case ResolveFirstLineTrim:
-            updateMouseWidgetTR("Select part of first line that should remain after trim", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select part of first line that should remain after trim"), "Back");
             break;
         default:
             updateMouseWidget();

@@ -17359,5 +17359,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Określić kąt</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Wybierz część pierwszej linii, która powinna pozostać po przycięciu</translation>
+    </message>
 </context>
 </TS>

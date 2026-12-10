@@ -17370,5 +17370,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Ορισμός γωνίας</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Επιλέξτε το τμήμα της πρώτης γραμμής που θα παραμείνει μετά την περικοπή</translation>
+    </message>
 </context>
 </TS>

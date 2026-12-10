@@ -17362,5 +17362,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Одредите угао</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Изаберите део прве линије који треба да остане након одсецања</translation>
+    </message>
 </context>
 </TS>

@@ -17332,5 +17332,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>கோணத்தை குறிப்பிடவும்</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>வெட்டப்பட்ட பிறகு இருக்க வேண்டிய முதல் கோட்டின் பகுதியைத் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
 </context>
 </TS>

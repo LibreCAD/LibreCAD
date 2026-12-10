@@ -17350,5 +17350,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify angle</source>
         <translation>Adja meg a szöget</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Válassza ki az első vonal azon részét, amelynek a levágás után meg kell maradnia</translation>
+    </message>
 </context>
 </TS>

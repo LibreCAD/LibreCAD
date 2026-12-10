@@ -17343,5 +17343,9 @@ Bu blok eklenemez.</translation>
         <source>Select Line</source>
         <translation>Çizgiyi Seç</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Kırpmadan sonra kalacak ilk çizgi parçasını seçin</translation>
+    </message>
 </context>
 </TS>

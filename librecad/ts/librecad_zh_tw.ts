@@ -17377,5 +17377,9 @@ This block cannot be inserted.</source>
         <source>Specify corner radius</source>
         <translation>指定角點半徑</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>選擇第一條線在修剪後欲保留的部分</translation>
+    </message>
 </context>
 </TS>

@@ -17376,5 +17376,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>تحديد الزاوية</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>اختر جزء الخط الأول الذي يجب أن يبقى بعد القص</translation>
+    </message>
 </context>
 </TS>

@@ -17371,5 +17371,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Вкажіть кут</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Виберіть частину першої лінії, яка має залишитися після обрізання</translation>
+    </message>
 </context>
 </TS>

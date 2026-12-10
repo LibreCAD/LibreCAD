@@ -17341,5 +17341,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Specify angle</source>
         <translation>Määrake nurk</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Esimese joone osa valimine, mis peaks jääma pärast kärpimist</translation>
+    </message>
 </context>
 </TS>

@@ -17381,5 +17381,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>指定角度</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>选择第一条直线修剪后应保留的部分</translation>
+    </message>
 </context>
 </TS>

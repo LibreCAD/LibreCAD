@@ -17376,5 +17376,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Specify angle</source>
         <translation>Määrittele kulma</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Valitse osa ensimmäisestä viivasta, jonka pitäisi jäädä rajauksen jälkeen</translation>
+    </message>
 </context>
 </TS>

@@ -17380,5 +17380,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Upřesněte úhel</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Vyberte část první čáry, která má po oříznutí zůstat</translation>
+    </message>
 </context>
 </TS>

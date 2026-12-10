@@ -17318,5 +17318,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Specify angle</source>
         <translation>Përcakto këndin</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Zgjidh pjesën e vijës së parë që duhet të mbetet pas shkurtimit</translation>
+    </message>
 </context>
 </TS>

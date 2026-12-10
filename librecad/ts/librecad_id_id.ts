@@ -17344,5 +17344,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Nyatakan sudut</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Pilih bagian dari garis pertama yang harus tetap setelah pemangkasan</translation>
+    </message>
 </context>
 </TS>

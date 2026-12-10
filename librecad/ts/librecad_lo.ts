@@ -17355,5 +17355,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>ລະບຸມຸມ</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>ເລືອກສ່ວນຂອງເສັ້ນທຳອິດທີ່ຕ້ອງການໃຫ້ເຫຼືອໄວ້ຫຼັງຈາກຕັດ</translation>
+    </message>
 </context>
 </TS>

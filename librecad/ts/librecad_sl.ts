@@ -17337,5 +17337,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>Določi kot</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Izberite del prve črte, ki naj ostane po obrezovanju</translation>
+    </message>
 </context>
 </TS>

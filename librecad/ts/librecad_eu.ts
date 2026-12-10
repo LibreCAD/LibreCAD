@@ -17366,5 +17366,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Specify angle</source>
         <translation>Zehaztu angelua</translation>
     </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Hautatu moztu ondoren geratu behar den lehen lerroaren zatia</translation>
+    </message>
 </context>
 </TS>
