@@ -12916,7 +12916,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="30"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatz des erzeugten Rechtecks vom tatsächlichen Begrenzungsrechteck</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
@@ -12926,7 +12926,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
         <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, werden nur die Eckpunkte des Begrenzungsrechtecks gezeichnet, sonst dessen Umriss</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
@@ -12946,7 +12946,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="48"/>
         <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, wird ein Begrenzungsrechteck für die gesamte Auswahl erstellt, sonst eines für jedes einzelne Objekt</translation>
     </message>
 </context>
 <context>
@@ -12959,7 +12959,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="32"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatz des erzeugten Rechtecks vom tatsächlichen Begrenzungsrechteck</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="46"/>
@@ -12974,7 +12974,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="56"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatz:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="63"/>

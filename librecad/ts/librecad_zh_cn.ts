@@ -12918,7 +12918,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="30"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>所创建框相对于实际包围框的偏移量</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
@@ -12928,7 +12928,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
         <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>选中时仅绘制包围框的角点；否则绘制边框</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
@@ -12948,7 +12948,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="48"/>
         <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities</source>
-        <translation type="unfinished"></translation>
+        <translation>选中时为整个选择集创建一个包围框；否则为各实体分别创建包围框</translation>
     </message>
 </context>
 <context>
@@ -12961,7 +12961,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="32"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>所创建框相对于实际包围框的偏移量</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="46"/>
@@ -12976,7 +12976,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="56"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>偏移：</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="63"/>
