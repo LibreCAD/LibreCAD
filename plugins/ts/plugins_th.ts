@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>เลือกวงกลมอีกวงหรือไม่?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>คลิกวงกลมเพื่อเปลี่ยนเส้นผ่านศูนย์กลาง
+กด Esc เพื่อสิ้นสุดการเลือก</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>เลือกวงกลมที่ต้องการเปลี่ยนเส้นผ่านศูนย์กลาง:
+
+หมายเหตุ: ใน LibreCAD รุ่นนี้ การเลือกหลายรายการในปลั๊กอินไม่น่าเชื่อถือ
+ใช้วิธีใดวิธีหนึ่งต่อไปนี้:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

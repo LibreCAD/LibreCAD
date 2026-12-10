@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Да се избере уште една кружница?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Кликнете кружница за да го смените нејзиниот дијаметар.
+Притиснете Esc за да го завршите изборот.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Изберете ги кружниците чиј дијаметар треба да се смени:
+
+ЗАБЕЛЕШКА: Во оваа верзија на LibreCAD, повеќекратниот избор во приклучоците не е сигурен.
+Користете еден од овие начини:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

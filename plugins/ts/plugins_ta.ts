@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>மற்றொரு வட்டத்தைத் தேர்ந்தெடுக்கவா?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>விட்டத்தை மாற்ற ஒரு வட்டத்தைச் சொடுக்கவும்.
+தேர்வை முடிக்க Esc அழுத்தவும்.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>விட்டத்தை மாற்ற வேண்டிய வட்டங்களைத் தேர்ந்தெடுக்கவும்:
+
+குறிப்பு: இந்த LibreCAD பதிப்பில் செருகுநிரல்களில் பல்தேர்வு நம்பகமாக இயங்காது.
+பின்வரும் முறைகளில் ஒன்றைப் பயன்படுத்தவும்:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

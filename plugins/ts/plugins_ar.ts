@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>هل تريد اختيار دائرة أخرى؟</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>انقر دائرة لتغيير قطرها.
+اضغط Esc لإنهاء التحديد.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>حدد الدوائر التي تريد تغيير قطرها:
+
+ملاحظة: في نسخة LibreCAD هذه، التحديد المتعدد في الإضافات غير موثوق.
+استخدم إحدى هذه الطرق:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

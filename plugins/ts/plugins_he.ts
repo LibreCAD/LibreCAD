@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>לבחור מעגל נוסף?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>לחצו על מעגל כדי לשנות את קוטרו.
+הקישו Esc לסיום הבחירה.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>בחרו מעגלים שקוטרם ישתנה:
+
+הערה: בגרסה זו של LibreCAD, בחירה מרובה בתוספים אינה אמינה.
+השתמשו באחת מהשיטות הבאות:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

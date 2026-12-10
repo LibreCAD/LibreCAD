@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>एक और वृत्त चुनें?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>व्यास बदलने के लिए किसी वृत्त पर क्लिक करें।
+चयन पूरा करने के लिए Esc दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>जिन वृत्तों का व्यास बदलना है उन्हें चुनें:
+
+ध्यान दें: LibreCAD के इस संस्करण में प्लगइन में बहु-चयन विश्वसनीय नहीं है।
+इनमें से कोई एक तरीका अपनाएँ:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

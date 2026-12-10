@@ -133,7 +133,7 @@ NOTE: In your LibreCAD build, plugin multi-select is unreliable.
 Use one of these methods:</source>
         <translation>选择要更改直径的圆：
 
-注意：在此 LibreCAD 版本中，插件多选不可靠。
+注意：在此 LibreCAD 版本中，在插件中进行多选不可靠。
 请使用以下方法之一：</translation>
     </message>
 </context>

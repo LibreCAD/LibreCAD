@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>ਕੀ ਇੱਕ ਹੋਰ ਚੱਕਰ ਚੁਣਨਾ ਹੈ?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>ਵਿਆਸ ਬਦਲਣ ਲਈ ਚੱਕਰ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।
+ਚੋਣ ਮੁਕਾਉਣ ਲਈ Esc ਦਬਾਓ।</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>ਉਹ ਚੱਕਰ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਦਾ ਵਿਆਸ ਬਦਲਣਾ ਹੈ:
+
+ਨੋਟ: LibreCAD ਦੇ ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਪਲੱਗਇਨ ਵਿੱਚ ਬਹੁ-ਚੋਣ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਹੈ।
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਢੰਗ ਵਰਤੋ:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

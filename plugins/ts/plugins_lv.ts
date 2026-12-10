@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Vai atlasīt vēl vienu riņķa līniju?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Noklikšķiniet uz riņķa līnijas, lai mainītu tās diametru.
+Nospiediet Esc, lai beigtu atlasi.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Atlasiet riņķa līnijas, kuru diametrs jāmaina:
+
+PIEZĪME: šajā LibreCAD versijā vairākatlase spraudņos nav uzticama.
+Izmantojiet kādu no šīm metodēm:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

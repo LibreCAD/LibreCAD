@@ -118,6 +118,23 @@
         <source>Select another circle?</source>
         <translation>ເລືອກວົງມົນອີກອັນບໍ?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>ຄລິກວົງມົນເພື່ອປ່ຽນເສັ້ນຜ່າກາງ.
+ກົດ Esc ເພື່ອສິ້ນສຸດການເລືອກ.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>ເລືອກວົງມົນທີ່ຕ້ອງການປ່ຽນເສັ້ນຜ່າກາງ:
+
+ໝາຍເຫດ: ໃນ LibreCAD ລຸ້ນນີ້ ການເລືອກຫຼາຍອັນໃນປລັກອິນບໍ່ໜ້າເຊື່ອຖື.
+ໃຊ້ວິທີໃດວິທີໜຶ່ງຕໍ່ໄປນີ້:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
