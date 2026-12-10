@@ -551,6 +551,12 @@ Jika 'Tentukan titik dasar terlebih dahulu' dicentang,
 Perataan akan meminta titik perataan dalam urutan:
 titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua.</translation>
     </message>
+    <message>
+        <source>Click on options to set/unset,
+Ok to accept and start alignment.</source>
+        <translation>Klik pilihan untuk mengaktifkan atau menonaktifkannya.
+Klik OK untuk menerima dan mulai menyelaraskan.</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

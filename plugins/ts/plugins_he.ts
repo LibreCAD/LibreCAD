@@ -571,6 +571,12 @@ first base, second base, first target, second target.</source>
 היישור ישאל על נקודות היישור בסדר
 בסיס ראשון, בסיס שני, יעד ראשון, יעד שני.</translation>
     </message>
+    <message>
+        <source>Click on options to set/unset,
+Ok to accept and start alignment.</source>
+        <translation>לחץ על האפשרויות כדי להפעיל או לבטל אותן.
+לחץ על אישור כדי לאשר ולהתחיל ביישור.</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
