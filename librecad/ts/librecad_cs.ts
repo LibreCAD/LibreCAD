@@ -18586,52 +18586,52 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Dim prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Předpona kóty</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Specifies the text prefix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje textovou předponu kót (proměnná DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Dim suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Přípona kóty</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Specifies the text suffix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje textovou příponu kót (proměnná DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Dim roundoff</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaokrouhlení kóty</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Specifies the distance rounding value (DIMRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje hodnotu zaokrouhlení vzdáleností (proměnná DIMRND)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Dim scale linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineární měřítko kóty</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje globální měřítko délkových kót (proměnná DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Dim units</source>
-        <translation type="unfinished"></translation>
+        <translation>Jednotky kóty</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje formát jednotek délkových kót (proměnná DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="574"/>
@@ -18672,22 +18672,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Potlačit úvodní nuly</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Sets suppression of leading zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavuje potlačení úvodních nul u kót (proměnná DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Potlačit koncové nuly</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Sets suppression of trailing zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavuje potlačení koncových nul u kót (proměnná DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="606"/>
