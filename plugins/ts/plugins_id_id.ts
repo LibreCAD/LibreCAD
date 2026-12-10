@@ -359,6 +359,14 @@
         <source>Selected: %1</source>
         <translation>Terpilih: %1</translation>
     </message>
+    <message>
+        <source>Unable to open file</source>
+        <translation>Tidak dapat membuka file</translation>
+    </message>
+    <message>
+        <source>Export to file</source>
+        <translation>Ekspor ke file</translation>
+    </message>
 </context>
 <context>
     <name>LC_SameProp</name>

@@ -423,6 +423,14 @@
         <source>Selected: %1</source>
         <translation>בחירה: %1</translation>
     </message>
+    <message>
+        <source>Unable to open file</source>
+        <translation>לא ניתן לפתוח קובץ</translation>
+    </message>
+    <message>
+        <source>Export to file</source>
+        <translation>ייצא לקובץ</translation>
+    </message>
 </context>
 <context>
     <name>LC_SameProp</name>
