@@ -13414,6 +13414,18 @@ Czy chcesz zastąpić?</translation>
         <source>Dash (large)</source>
         <translation>Kreska (duża)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Kreska kropka (bardzo mała)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Kreska kropka (mała)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Kreska kropka (duża)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

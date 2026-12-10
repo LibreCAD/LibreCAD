@@ -13322,6 +13322,14 @@ Do you want to replace it?</source>
         <source>Dash (large)</source>
         <translation>Прекидана линија (велика)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Прекидана тачаста линија (врло мала)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Прекидана тачаста линија (мала)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

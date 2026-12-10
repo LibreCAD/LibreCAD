@@ -13400,6 +13400,10 @@ Chcete ho nahradiť?</translation>
         <source>Dash (large)</source>
         <translation>Čiarkovaná (veľká)</translation>
     </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Bodkočiarkovaná (veľká)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

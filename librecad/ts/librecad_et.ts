@@ -13378,6 +13378,18 @@ Tahad sa seda asendada?</translation>
         <source>Dash (large)</source>
         <translation>Kriips (suur)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Kriipspunkt (pisike)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Kriipspunkt (väike)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Kriipspunkt (suur)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

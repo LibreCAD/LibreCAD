@@ -13411,6 +13411,18 @@ Ali ga želite nadomestiti?</translation>
         <source>Dash (large)</source>
         <translation>Črta (velika)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Črta-pika (zelo majhna)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Črta-pika (majhna)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Črtkana-pikčasta (velika)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

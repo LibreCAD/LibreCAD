@@ -13406,6 +13406,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Dash (large)</source>
         <translation>Garis putus (besar)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Garis putus-titik (sangat kecil)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Garis putus-titik (kecil)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Garis putus-titik (besar)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

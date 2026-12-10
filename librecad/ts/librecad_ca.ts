@@ -13435,6 +13435,18 @@ Voleu substituir-ho?</translation>
         <source>Dash (large)</source>
         <translation>Guió (gran)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Guió i punt (minúsculs)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Guió i punt (petits)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Guió i punt (grans)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

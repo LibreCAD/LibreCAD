@@ -13418,6 +13418,18 @@ Lecseréli?</translation>
         <source>Dash (large)</source>
         <translation>Szaggatott (nagy)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Pontvonal (apró)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Pontvonal (kicsi)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Pontvonal (nagy)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

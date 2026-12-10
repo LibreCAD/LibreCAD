@@ -13389,6 +13389,18 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Dash (large)</source>
         <translation>Întreruptă (mare)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Linie-punct (foarte mică)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Linie-punct (mică)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Linie-punct (mare)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

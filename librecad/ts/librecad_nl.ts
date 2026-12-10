@@ -13397,6 +13397,18 @@ Wilt u het vervangen?</translation>
         <source>Dash (large)</source>
         <translation>Streep (groot)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Streep Punt (zeer klein)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Streep Punt (klein)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Streep Punt (groot)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

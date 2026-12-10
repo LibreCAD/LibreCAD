@@ -13423,6 +13423,18 @@ Do you want to replace it?</source>
         <source>Dash (large)</source>
         <translation>Штрихова (велика)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Штрихпунктирна (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Штрихпунктирна (мала)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Штрихпунктирна (велика)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

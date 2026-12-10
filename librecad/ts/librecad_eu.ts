@@ -13411,6 +13411,18 @@ Ordeztu nahi duzu?</translation>
         <source>Dash (large)</source>
         <translation>Marra (handia)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Marra-puntua (oso txikia)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Marra-puntua (txikia)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Marra-puntua (handia)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

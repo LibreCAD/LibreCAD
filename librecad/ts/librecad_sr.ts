@@ -13423,6 +13423,14 @@ Do you want to replace it?</source>
         <source>Dash (large)</source>
         <translation>повлака (велика)</translation>
     </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>црта тачка (малецка)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>црта тачка (мала)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

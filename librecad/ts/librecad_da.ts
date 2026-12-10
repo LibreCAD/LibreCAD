@@ -13374,6 +13374,14 @@ Vil du overskrive den?</translation>
         <source>Dash (large)</source>
         <translation>Streg (stor)</translation>
     </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Prik streg (lille)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Prik streg (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

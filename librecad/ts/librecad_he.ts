@@ -13393,6 +13393,10 @@ Do you want to replace it?</source>
         <source>Dash (large)</source>
         <translation>מקף גדול</translation>
     </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>מקף עם נקודה (גדול)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
