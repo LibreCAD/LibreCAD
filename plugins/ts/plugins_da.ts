@@ -157,6 +157,29 @@ Brug en af disse metoder:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Diametertolerance (tegneenheder):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Færdig.
+Referencediameter: %1
+Tolerance: %2
+Kontrollerede cirkler: %3
+Anmodede opdateringer: %4
+Ny diameter: %5
+
+Cirkelposter: før %6, efter %7
+Gentaget cirkelgeometri (afrundet): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

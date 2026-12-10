@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Допуск діаметра (одиниці креслення):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Завершено.
+Опорний діаметр: %1
+Допуск: %2
+Перевірено кіл: %3
+Запитано оновлень: %4
+Новий діаметр: %5
+
+Записи кіл: до %6, після %7
+Повторювана геометрія кіл (округлена): %8
+Журнал: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

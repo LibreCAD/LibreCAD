@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>直徑公差（圖面單位）：</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>已完成。
+參考直徑：%1
+公差：%2
+檢查的圓：%3
+要求更新的圓：%4
+新直徑：%5
+
+圓記錄：更新前 %6，更新後 %7
+重複的圓幾何（經捨入）：%8
+日誌：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

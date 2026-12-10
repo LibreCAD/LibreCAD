@@ -157,6 +157,29 @@ Použijte jednu z těchto metod:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Tolerance průměru (jednotky výkresu):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Hotovo.
+Referenční průměr: %1
+Tolerance: %2
+Zkontrolované kružnice: %3
+Požadované aktualizace: %4
+Nový průměr: %5
+
+Záznamy kružnic: před %6, po %7
+Opakovaná geometrie kružnic (zaokrouhlená): %8
+Protokol: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

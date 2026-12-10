@@ -159,6 +159,29 @@ Feu servir un d’aquests mètodes:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Tolerància del diàmetre (unitats del dibuix):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalitzat.
+Diàmetre de referència: %1
+Tolerància: %2
+Cercles comprovats: %3
+Actualitzacions sol·licitades: %4
+Diàmetre nou: %5
+
+Registres de cercles: abans %6, després %7
+Geometries de cercles repetides (arrodonides): %8
+Registre: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

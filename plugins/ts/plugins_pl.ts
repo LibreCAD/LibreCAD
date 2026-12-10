@@ -157,6 +157,29 @@ Użyj jednej z tych metod:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Tolerancja średnicy (jednostki rysunku):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Zakończono.
+Średnica odniesienia: %1
+Tolerancja: %2
+Sprawdzone okręgi: %3
+Zlecone aktualizacje: %4
+Nowa średnica: %5
+
+Rekordy okręgów: przed %6, po %7
+Powtórzona geometria okręgów (po zaokrągleniu): %8
+Dziennik: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
