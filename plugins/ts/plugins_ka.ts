@@ -597,7 +597,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="304"/>
         <source>Point 2D layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>2D წერტილების ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="307"/>
@@ -607,47 +607,47 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="310"/>
         <source>Point elevation layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="311"/>
         <source>Point elevation height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="312"/>
         <source>Point elevation separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="315"/>
         <source>Point number layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="316"/>
         <source>Point number height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="317"/>
         <source>Point number separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="320"/>
         <source>Point code layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="321"/>
         <source>Point code height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="322"/>
         <source>Point code separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
