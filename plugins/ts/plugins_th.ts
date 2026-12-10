@@ -180,6 +180,29 @@ Log: %9</source>
 เรขาคณิตวงกลมที่ซ้ำกัน (หลังปัดเศษ): %8
 บันทึก: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>เสร็จสิ้น
+การอัปเดตที่ร้องขอ: %1
+วงกลมที่ไม่เปลี่ยนแปลง: %2
+ละเว้น (ไม่ใช่วงกลมหรือรัศมีไม่ถูกต้อง): %3
+ข้ามวงกลมที่มองไม่เห็น: %4
+ข้ามเนื่องจากตัวระบุซ้ำหรือเรขาคณิตซ้ำหลังปัดเศษ: %5
+
+รายการวงกลม: ก่อน %6, หลัง %7
+เรขาคณิตวงกลมที่ซ้ำกัน (หลังปัดเศษ): %8
+บันทึก: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

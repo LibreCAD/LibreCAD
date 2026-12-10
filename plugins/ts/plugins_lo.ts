@@ -179,6 +179,29 @@ Log: %9</source>
 ຮູບຊົງວົງມົນທີ່ຊ້ຳກັນ (ປັດເລກແລ້ວ): %8
 ບັນທຶກ: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ສຳເລັດແລ້ວ.
+ການອັບເດດທີ່ຮ້ອງຂໍ: %1
+ວົງມົນທີ່ບໍ່ປ່ຽນແປງ: %2
+ບໍ່ສົນໃຈ (ບໍ່ແມ່ນວົງມົນ ຫຼື ລັດສະໝີບໍ່ຖືກຕ້ອງ): %3
+ຂ້າມວົງມົນທີ່ມອງບໍ່ເຫັນ: %4
+ຂ້າມເພາະລະຫັດຊ້ຳ ຫຼື ຮູບຊົງຊ້ຳຫຼັງຈາກປັດເລກ: %5
+
+ລາຍການວົງມົນ: ກ່ອນ %6, ຫຼັງ %7
+ຮູບຊົງວົງມົນທີ່ຊ້ຳກັນ (ປັດເລກແລ້ວ): %8
+ບັນທຶກ: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

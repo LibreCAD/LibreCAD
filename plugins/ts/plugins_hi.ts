@@ -180,6 +180,29 @@ Log: %9</source>
 दोहराई गई वृत्त ज्यामिति (गोल करने के बाद): %8
 लॉग: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>पूर्ण।
+अनुरोधित अद्यतन: %1
+अपरिवर्तित वृत्त: %2
+अनदेखा किया गया (वृत्त नहीं या त्रिज्या अमान्य): %3
+छोड़े गए अदृश्य वृत्त: %4
+दोहराए गए पहचानकर्ता या गोल करने के बाद दोहराई गई ज्यामिति के कारण छोड़ा गया: %5
+
+वृत्त रिकॉर्ड: पहले %6, बाद में %7
+दोहराई गई वृत्त ज्यामिति (गोल करने के बाद): %8
+लॉग: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

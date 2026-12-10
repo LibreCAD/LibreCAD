@@ -180,6 +180,29 @@ Log: %9</source>
 Повторена геометрија на кружници (заокружена): %8
 Дневник: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Завршено.
+Побарани ажурирања: %1
+Непроменети кружници: %2
+Игнорирано (не се кружници или радиусот е невалиден): %3
+Прескокнати невидливи кружници: %4
+Прескокнато поради повторен идентификатор или повторена геометрија по заокружување: %5
+
+Записи на кружници: пред %6, потоа %7
+Повторена геометрија на кружници (заокружена): %8
+Дневник: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

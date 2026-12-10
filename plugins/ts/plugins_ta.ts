@@ -180,6 +180,29 @@ Log: %9</source>
 மீண்டும் வரும் வட்ட வடிவியல் (எண்களை வட்டமாக்கிய பின்): %8
 பதிவு: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>முடிந்தது.
+கோரிய புதுப்பிப்புகள்: %1
+மாறாத வட்டங்கள்: %2
+புறக்கணிக்கப்பட்டவை (வட்டங்கள் அல்ல அல்லது தவறான ஆரம்): %3
+தவிர்க்கப்பட்ட கண்ணுக்குத் தெரியாத வட்டங்கள்: %4
+மீண்டும் வரும் அடையாளம் அல்லது எண்களை வட்டமாக்கிய பின் மீண்டும் வரும் வடிவியல் காரணமாகத் தவிர்க்கப்பட்டது: %5
+
+வட்டப் பதிவுகள்: முன் %6, பின் %7
+மீண்டும் வரும் வட்ட வடிவியல் (எண்களை வட்டமாக்கிய பின்): %8
+பதிவு: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

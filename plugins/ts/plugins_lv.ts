@@ -180,6 +180,29 @@ Riņķa līniju ieraksti: pirms %6, pēc %7
 Atkārtota riņķa līniju ģeometrija (noapaļota): %8
 Žurnāls: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Pabeigts.
+Pieprasītie atjauninājumi: %1
+Nemainītas riņķa līnijas: %2
+Ignorēts (nav riņķa līnija vai nederīgs rādiuss): %3
+Izlaistas neredzamas riņķa līnijas: %4
+Izlaists atkārtota identifikatora vai pēc noapaļošanas atkārtotas ģeometrijas dēļ: %5
+
+Riņķa līniju ieraksti: pirms %6, pēc %7
+Atkārtota riņķa līniju ģeometrija (noapaļota): %8
+Žurnāls: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

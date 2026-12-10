@@ -180,6 +180,29 @@ Log: %9</source>
 ਦੁਹਰਾਈ ਚੱਕਰ ਜਿਓਮੈਟਰੀ (ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ): %8
 ਲਾਗ: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ਮੁਕੰਮਲ।
+ਮੰਗੇ ਗਏ ਅੱਪਡੇਟ: %1
+ਨਾ ਬਦਲੇ ਚੱਕਰ: %2
+ਅਣਡਿੱਠੇ (ਚੱਕਰ ਨਹੀਂ ਜਾਂ ਅਵੈਧ ਅਰਧ-ਵਿਆਸ): %3
+ਛੱਡੇ ਗਏ ਅਦਿੱਖ ਚੱਕਰ: %4
+ਦੁਹਰਾਏ ਪਛਾਣਕਰਤਾ ਜਾਂ ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦੁਹਰਾਈ ਜਿਓਮੈਟਰੀ ਕਾਰਨ ਛੱਡੇ: %5
+
+ਚੱਕਰ ਰਿਕਾਰਡ: ਪਹਿਲਾਂ %6, ਬਾਅਦ %7
+ਦੁਹਰਾਈ ਚੱਕਰ ਜਿਓਮੈਟਰੀ (ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ): %8
+ਲਾਗ: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -180,6 +180,29 @@ Log: %9</source>
 هندسة الدوائر المتكررة (بعد التقريب): %8
 السجل: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>اكتمل.
+التحديثات المطلوبة: %1
+الدوائر دون تغيير: %2
+تم التجاهل (ليست دوائر أو نصف القطر غير صالح): %3
+الدوائر غير المرئية المتخطاة: %4
+تم التخطي لتكرار المعرّف أو تكرار الهندسة بعد التقريب: %5
+
+سجلات الدوائر: قبل %6، بعد %7
+هندسة الدوائر المتكررة (بعد التقريب): %8
+السجل: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

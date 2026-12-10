@@ -180,6 +180,29 @@ Log: %9</source>
 განმეორებული წრის გეომეტრია (დამრგვალებული): %8
 ჟურნალი: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>დასრულდა.
+მოთხოვნილი განახლებები: %1
+უცვლელი წრეები: %2
+უგულებელყოფილია (არ არის წრე ან რადიუსი არასწორია): %3
+გამოტოვებული უხილავი წრეები: %4
+გამოტოვებულია განმეორებული იდენტიფიკატორის ან დამრგვალების შემდეგ განმეორებული გეომეტრიის გამო: %5
+
+წრის ჩანაწერები: მანამდე %6, შემდეგ %7
+განმეორებული წრის გეომეტრია (დამრგვალებული): %8
+ჟურნალი: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -180,6 +180,29 @@ Log: %9</source>
 גאומטריית מעגלים חוזרת (מעוגלת): %8
 יומן: %9</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>הסתיים.
+עדכונים שהתבקשו: %1
+מעגלים שלא השתנו: %2
+התעלמות (לא מעגלים או רדיוס לא תקין): %3
+מעגלים בלתי נראים שדולגו: %4
+דולגו עקב מזהה חוזר או גאומטריה חוזרת לאחר עיגול: %5
+
+רשומות מעגלים: לפני %6, אחרי %7
+גאומטריית מעגלים חוזרת (מעוגלת): %8
+יומן: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
