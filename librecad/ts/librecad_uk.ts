@@ -342,6 +342,10 @@ or [%2]</source>
         <source>Specify point or [%1]</source>
         <translation>Вкажіть точку або [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Неможливо скасувати: досягнуто початку історії</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>

@@ -538,7 +538,7 @@ void LC_ActionDrawLineSnake::undo(){
         h = pPoints->history.at(pPoints->index());
         pPoints->startOffset = h.startOffset;
     } else {
-        commandMessageTR("Cannot undo: Begin of history reached");
+        commandMessage(tr("Cannot undo: Begin of history reached"));
     }
 }
 

@@ -342,6 +342,10 @@ atau [%2]</translation>
         <source>Specify point or [%1]</source>
         <translation>Tentukan titik atau [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Tidak dapat membatalkan: Awal riwayat telah tercapai</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>

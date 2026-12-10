@@ -342,6 +342,10 @@ eller [%2]</translation>
         <source>Specify point or [%1]</source>
         <translation>Angi punkt eller [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Kan ikke angre: Begynnelsen av historikken nådd</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>
