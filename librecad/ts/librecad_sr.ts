@@ -5500,7 +5500,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="204"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Одредите референтну тачку</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="207"/>
@@ -5572,7 +5572,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="355"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Одредите референтну тачку</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="358"/>
@@ -5863,7 +5863,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Одредите референтну тачку</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
@@ -6105,7 +6105,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="236"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Одредите референтну тачку</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="239"/>

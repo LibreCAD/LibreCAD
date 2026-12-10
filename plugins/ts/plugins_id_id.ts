@@ -686,6 +686,18 @@ berlawanan arah jarum jam.</translation>
         <comment>Plot Equation to generate RS_Polyline</comment>
         <translation>Polilin</translation>
     </message>
+    <message>
+        <source>This plugin allows you to plot mathematical equations.
+If you don't want to use the parametric form, just leave out "Equation2".
+You can use pi when you need the value of pi (i.e. (3*pi)).
+Use t or x in your equation as a variable/parameter.
+</source>
+        <translation>Pengaya ini menggambar grafik persamaan matematika.
+Jika tidak menggunakan bentuk parametrik, biarkan "Persamaan 2" kosong.
+Gunakan pi untuk nilai pi (misalnya (3*pi)).
+Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
+</translation>
+    </message>
 </context>
 <context>
     <name>lc_Listdlg</name>

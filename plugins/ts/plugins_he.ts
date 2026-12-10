@@ -769,6 +769,18 @@ anti-clockwise.</source>
         <comment>Plot Equation to generate RS_Polyline</comment>
         <translation>פוליליין</translation>
     </message>
+    <message>
+        <source>This plugin allows you to plot mathematical equations.
+If you don't want to use the parametric form, just leave out "Equation2".
+You can use pi when you need the value of pi (i.e. (3*pi)).
+Use t or x in your equation as a variable/parameter.
+</source>
+        <translation>תוסף זה משרטט גרפים של משוואות מתמטיות.
+כדי לא להשתמש בצורה פרמטרית, השאר את "משוואה 2" ריקה.
+ניתן להשתמש ב-pi עבור ערכו של פאי (למשל (3*pi)).
+השתמש ב-t או ב-x כמשתנה או כפרמטר במשוואה.
+</translation>
+    </message>
 </context>
 <context>
     <name>lc_Listdlg</name>
