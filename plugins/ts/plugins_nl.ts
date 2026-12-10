@@ -147,6 +147,11 @@ Gebruik een van deze methoden:</translation>
 1 = ja (laag van de referentiecirkel, of huidige laag als de diameter is ingevoerd)
 2 = ja (een laagnaam kiezen of invoeren)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Geen zichtbare cirkels hebben hun middelpunt in het venster.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

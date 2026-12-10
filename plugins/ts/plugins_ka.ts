@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = დიახ (საცნობარო წრის ფენა, ან მიმდინარე ფენა, თუ დიამეტრი შეიყვანეთ)
 2 = დიახ (აირჩიეთ ან შეიყვანეთ ფენის სახელი)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ფანჯარაში არცერთი ხილული წრის ცენტრი არ არის.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

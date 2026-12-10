@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = ஆம் (குறிப்பு வட்டத்தின் அடுக்கு; விட்டம் உள்ளிடப்பட்டிருந்தால் தற்போதைய அடுக்கு)
 2 = ஆம் (அடுக்கின் பெயரைத் தேர்ந்தெடுக்கவும் அல்லது உள்ளிடவும்)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>காணக்கூடிய எந்த வட்டத்தின் மையமும் சாளரத்தில் இல்லை.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

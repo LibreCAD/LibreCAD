@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = 是（參考圓所在圖層；若手動輸入直徑則為目前圖層）
 2 = 是（選取或輸入圖層名稱）</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>視窗內沒有可見圓的圓心。</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

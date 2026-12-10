@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = так (шар опорного кола або поточний шар, якщо діаметр введено вручну)
 2 = так (вибрати або ввести назву шару)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Жодне видиме коло не має центра у вікні.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

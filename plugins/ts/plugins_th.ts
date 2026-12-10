@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = ใช่ (เลเยอร์ของวงกลมอ้างอิง หรือเลเยอร์ปัจจุบันหากป้อนเส้นผ่านศูนย์กลาง)
 2 = ใช่ (เลือกหรือป้อนชื่อเลเยอร์)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ไม่มีวงกลมที่มองเห็นได้ซึ่งมีจุดศูนย์กลางอยู่ในหน้าต่าง</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

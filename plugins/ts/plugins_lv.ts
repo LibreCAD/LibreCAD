@@ -147,6 +147,11 @@ Izmantojiet kādu no šīm metodēm:</translation>
 1 = jā (atsauces riņķa līnijas slānis vai pašreizējais slānis, ja diametrs tika ievadīts)
 2 = jā (izvēlēties vai ievadīt slāņa nosaukumu)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nevienas redzamas riņķa līnijas centrs neatrodas logā.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

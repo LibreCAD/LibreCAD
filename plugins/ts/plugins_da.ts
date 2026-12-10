@@ -147,6 +147,11 @@ Brug en af disse metoder:</translation>
 1 = ja (referencecirklens lag eller det aktuelle lag, hvis diameteren blev indtastet)
 2 = ja (vælg eller indtast et lagnavn)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ingen synlige cirkler har centrum i vinduet.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

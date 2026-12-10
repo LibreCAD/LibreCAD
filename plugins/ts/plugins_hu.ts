@@ -147,6 +147,11 @@ Használja az alábbi módszerek egyikét:</translation>
 1 = igen (a referenciakör rétege, illetve a jelenlegi réteg, ha az átmérőt adta meg)
 2 = igen (rétegnév kiválasztása vagy megadása)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Egyetlen látható kör középpontja sincs az ablakban.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

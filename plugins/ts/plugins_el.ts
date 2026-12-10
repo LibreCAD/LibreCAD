@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = ναι (επίπεδο του κύκλου αναφοράς ή τρέχον επίπεδο αν εισήχθη διάμετρος)
 2 = ναι (επιλογή ή εισαγωγή ονόματος επιπέδου)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Κανένας ορατός κύκλος δεν έχει το κέντρο του μέσα στο παράθυρο.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -147,6 +147,11 @@ Usare uno di questi metodi:</translation>
 1 = sì (livello del cerchio di riferimento oppure livello corrente se il diametro è stato inserito)
 2 = sì (scegliere o inserire un nome di livello)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nessun cerchio visibile ha il centro nella finestra.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

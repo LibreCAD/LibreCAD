@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = ਹਾਂ (ਹਵਾਲਾ ਚੱਕਰ ਦੀ ਲੇਅਰ, ਜਾਂ ਵਿਆਸ ਦਰਜ ਕੀਤਾ ਹੋਵੇ ਤਾਂ ਮੌਜੂਦਾ ਲੇਅਰ)
 2 = ਹਾਂ (ਲੇਅਰ ਦਾ ਨਾਂ ਚੁਣੋ ਜਾਂ ਦਰਜ ਕਰੋ)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ਕਿਸੇ ਵੀ ਦਿੱਸਦੇ ਚੱਕਰ ਦਾ ਕੇਂਦਰ ਵਿੰਡੋ ਵਿੱਚ ਨਹੀਂ ਹੈ।</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

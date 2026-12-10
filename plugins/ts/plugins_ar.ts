@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = نعم (طبقة الدائرة المرجعية، أو الطبقة الحالية إذا أُدخل القطر)
 2 = نعم (اختر اسم طبقة أو أدخله)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>لا توجد دوائر مرئية تقع مراكزها داخل النافذة.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

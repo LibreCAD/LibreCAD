@@ -147,6 +147,11 @@ Erabili metodo hauetako bat:</translation>
 1 = bai (erreferentziako zirkuluaren geruza, edo uneko geruza diametroa sartu bada)
 2 = bai (aukeratu edo sartu geruzaren izena)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ez dago zentroa leihoan duen zirkulu ikusgarririk.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

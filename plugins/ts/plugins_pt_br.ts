@@ -147,6 +147,11 @@ Use um destes métodos:</translation>
 1 = sim (camada do círculo de referência ou camada atual se o diâmetro foi informado)
 2 = sim (escolher ou informar um nome de camada)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nenhum círculo visível tem o centro dentro da janela.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

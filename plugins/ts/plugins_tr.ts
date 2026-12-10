@@ -147,6 +147,11 @@ NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
 1 = evet (referans çemberin katmanı veya çap girildiyse geçerli katman)
 2 = evet (katman adı seçin veya girin)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Görünür çemberlerin hiçbirinin merkezi pencere içinde değil.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

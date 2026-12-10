@@ -147,6 +147,11 @@ Përdorni një nga këto mënyra:</translation>
 1 = po (shtresa e rrethit të referencës, ose shtresa aktuale nëse u dha diametri)
 2 = po (zgjidhni ose jepni emrin e një shtrese)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Asnjë rreth i dukshëm nuk e ka qendrën brenda dritares.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

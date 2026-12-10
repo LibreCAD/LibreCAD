@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = да (слой опорной окружности или текущий слой, если диаметр введён вручную)
 2 = да (выбрать или ввести имя слоя)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ни у одной видимой окружности центр не находится в окне.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

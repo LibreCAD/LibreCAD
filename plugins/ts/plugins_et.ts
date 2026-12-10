@@ -147,6 +147,11 @@ Kasuta üht järgmistest viisidest:</translation>
 1 = jah (võrdlusringjoone kiht või aktiivne kiht, kui läbimõõt sisestati)
 2 = jah (vali või sisesta kihi nimi)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ühegi nähtava ringjoone keskpunkt ei asu aknas.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

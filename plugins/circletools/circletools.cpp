@@ -475,7 +475,7 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
     if (outSel.isEmpty()) {
         QMessageBox::information(parent,
                                  QStringLiteral("CircleTools"),
-                                 QStringLiteral("No circles found inside the window."));
+                                 CircleToolsPlugin::tr("No visible circles have centers in the window."));
         return false;
     }
 

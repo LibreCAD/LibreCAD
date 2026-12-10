@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = 예 (기준 원의 도면층 또는 지름을 입력한 경우 현재 도면층)
 2 = 예 (도면층 이름 선택 또는 입력)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>창 안에 중심이 있는 표시된 원이 없습니다.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

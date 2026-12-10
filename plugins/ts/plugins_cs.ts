@@ -147,6 +147,11 @@ Použijte jednu z těchto metod:</translation>
 1 = ano (vrstva referenční kružnice nebo aktuální vrstva, pokud byl zadán průměr)
 2 = ano (vybrat nebo zadat název vrstvy)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Žádná viditelná kružnice nemá střed v okně.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

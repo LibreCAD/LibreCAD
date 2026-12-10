@@ -147,6 +147,11 @@ Eine dieser Methoden verwenden:</translation>
 1 = ja (Ebene des Referenzkreises oder aktuelle Ebene bei eingegebenem Durchmesser)
 2 = ja (Ebenennamen auswählen oder eingeben)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Im Fenster liegen keine Mittelpunkte sichtbarer Kreise.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

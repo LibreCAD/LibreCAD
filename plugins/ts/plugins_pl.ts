@@ -147,6 +147,11 @@ Użyj jednej z tych metod:</translation>
 1 = tak (warstwa okręgu odniesienia lub bieżąca warstwa, jeśli podano średnicę)
 2 = tak (wybierz lub wpisz nazwę warstwy)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Żaden widoczny okrąg nie ma środka w oknie.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

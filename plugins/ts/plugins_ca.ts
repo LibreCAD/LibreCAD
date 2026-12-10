@@ -149,6 +149,11 @@ Feu servir un d’aquests mètodes:</translation>
 1 = sí (capa del cercle de referència, o capa actual si s’ha introduït el diàmetre)
 2 = sí (triar o introduir un nom de capa)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Cap cercle visible no té el centre dins de la finestra.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -147,6 +147,11 @@ Käytä jotakin näistä tavoista:</translation>
 1 = kyllä (vertailuympyrän taso tai nykyinen taso, jos halkaisija syötettiin)
 2 = kyllä (valitse tai syötä tason nimi)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Yhdenkään näkyvän ympyrän keskipiste ei ole ikkunassa.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

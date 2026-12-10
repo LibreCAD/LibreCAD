@@ -147,6 +147,11 @@ Uporabite enega od teh načinov:</translation>
 1 = da (plast referenčne krožnice ali trenutna plast, če je bil premer vnesen)
 2 = da (izberite ali vnesite ime plasti)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nobena vidna krožnica nima središča v oknu.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

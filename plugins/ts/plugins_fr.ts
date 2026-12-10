@@ -147,6 +147,11 @@ Utilisez l’une de ces méthodes :</translation>
 1 = oui (calque du cercle de référence, ou calque courant si le diamètre a été saisi)
 2 = oui (choisir ou saisir un nom de calque)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Aucun cercle visible n’a son centre dans la fenêtre.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

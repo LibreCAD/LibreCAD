@@ -147,6 +147,11 @@ Folosiți una dintre metodele următoare:</translation>
 1 = da (stratul cercului de referință sau stratul curent dacă diametrul a fost introdus)
 2 = da (alegeți sau introduceți numele unui strat)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Niciun cerc vizibil nu are centrul în fereastră.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

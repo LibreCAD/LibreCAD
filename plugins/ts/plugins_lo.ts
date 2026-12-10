@@ -146,6 +146,11 @@ Use one of these methods:</source>
 1 = ແມ່ນ (ຊັ້ນຂອງວົງມົນອ້າງອີງ ຫຼື ຊັ້ນປັດຈຸບັນຖ້າປ້ອນເສັ້ນຜ່າກາງ)
 2 = ແມ່ນ (ເລືອກ ຫຼື ປ້ອນຊື່ຊັ້ນ)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ບໍ່ມີວົງມົນທີ່ເຫັນໄດ້ທີ່ມີຈຸດສູນກາງຢູ່ໃນກອບ.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

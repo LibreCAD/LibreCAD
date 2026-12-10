@@ -147,6 +147,11 @@ Use un destes métodos:</translation>
 1 = si (capa do círculo de referencia ou capa actual se se introduciu o diámetro)
 2 = si (escoller ou introducir un nome de capa)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ningún círculo visible ten o centro dentro da xanela.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = да (слојот на референтната кружница или тековниот слој ако е внесен дијаметар)
 2 = да (изберете или внесете име на слој)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ниту една видлива кружница нема центар во прозорецот.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

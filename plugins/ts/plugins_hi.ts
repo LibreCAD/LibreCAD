@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = हाँ (संदर्भ वृत्त की परत, या व्यास दर्ज किया हो तो वर्तमान परत)
 2 = हाँ (परत का नाम चुनें या दर्ज करें)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>किसी भी दिखने वाले वृत्त का केंद्र विंडो में नहीं है।</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -147,6 +147,11 @@ Gunakan salah satu metode berikut:</translation>
 1 = ya (lapisan lingkaran acuan, atau lapisan aktif jika diameter dimasukkan)
 2 = ya (pilih atau masukkan nama lapisan)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Tidak ada lingkaran terlihat yang pusatnya berada di dalam jendela.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

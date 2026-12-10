@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = はい（基準円の画層。直径を入力した場合は現在の画層）
 2 = はい（画層名を選択または入力）</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>表示されている円の中心は窓内にありません。</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

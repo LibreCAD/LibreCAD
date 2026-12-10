@@ -147,6 +147,11 @@ Använd en av dessa metoder:</translation>
 1 = ja (referenscirkelns lager eller aktuellt lager om diametern angavs)
 2 = ja (välj eller ange ett lagernamn)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ingen synlig cirkel har sitt centrum i fönstret.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

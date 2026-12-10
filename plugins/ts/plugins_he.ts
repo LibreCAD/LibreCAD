@@ -147,6 +147,11 @@ Use one of these methods:</source>
 1 = כן (שכבת מעגל הייחוס, או השכבה הנוכחית אם הקוטר הוזן ידנית)
 2 = כן (בחירה או הזנה של שם שכבה)</translation>
     </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>לא נמצאו מעגלים גלויים שמרכזם בתוך החלון.</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
