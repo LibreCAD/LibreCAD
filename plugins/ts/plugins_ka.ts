@@ -438,7 +438,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../sameprop/sameprop.cpp" line="21"/>
         <location filename="../sameprop/sameprop.cpp" line="28"/>
         <source>Same properties</source>
-        <translation type="unfinished"></translation>
+        <translation>იგივე თვისებები</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="29"/>
@@ -448,12 +448,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="40"/>
         <source>select original entity:</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ საწყისი ობიექტი:</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="42"/>
         <source>select entities to change</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ შესაცვლელი ობიექტები</translation>
     </message>
 </context>
 <context>
