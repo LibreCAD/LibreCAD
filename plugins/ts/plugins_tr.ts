@@ -315,7 +315,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="197"/>
         <source>Rotation</source>
-        <translation>Rotation</translation>
+        <translation>Dönüş</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
