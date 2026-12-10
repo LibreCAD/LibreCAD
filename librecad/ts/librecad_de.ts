@@ -33864,22 +33864,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="64"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, bleiben die ursprünglichen Objekte erhalten; andernfalls werden sie entfernt.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Mehrere Kopien</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, werden mehrere Kopien erstellt.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopien</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>

@@ -13486,7 +13486,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="40"/>
         <source>No Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný výběr</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="55"/>
@@ -13551,7 +13551,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="90"/>
         <source>MText</source>
-        <translation type="unfinished"></translation>
+        <translation>Víceřádkový text</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="91"/>
@@ -13571,7 +13571,7 @@ Jste si jistý, že se chystáte zahodit změny?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="94"/>
         <source>Dimension Angular</source>
-        <translation type="unfinished"></translation>
+        <translation>Úhlová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="95"/>
@@ -30661,12 +30661,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="228"/>
         <source>Selects which type of selected entities will be shown in property sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje typ vybraných entit zobrazených v panelu vlastností</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="292"/>
         <source>Action:</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="299"/>
