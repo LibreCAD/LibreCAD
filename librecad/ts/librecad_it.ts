@@ -19636,12 +19636,12 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
         <source>Is Solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Riempimento pieno</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
         <source>Determines whether hatch is solid or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il riempimento è pieno</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="38"/>
@@ -19661,7 +19661,7 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="42"/>
         <source>Hatch scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
@@ -19671,7 +19671,7 @@ Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del motivo di tratteggio</translation>
     </message>
 </context>
 <context>
@@ -28248,12 +28248,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="33"/>
         <source>Is Solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Riempimento pieno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="33"/>
         <source>Determines whether hatch is solid or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il riempimento è pieno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="39"/>
@@ -28273,7 +28273,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="53"/>
         <source>Hatch scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="59"/>
@@ -28283,7 +28283,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="59"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
@@ -28293,7 +28293,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
-        <translation type="unfinished"></translation>
+        <translation>Area del riempimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
