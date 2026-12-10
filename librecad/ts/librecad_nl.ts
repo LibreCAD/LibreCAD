@@ -34296,7 +34296,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="60"/>
         <source>Ticks Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Aantal markeringen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="43"/>
@@ -34316,17 +34316,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="53"/>
         <source>Distance between ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Afstand tussen markeringen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Tick length</source>
-        <translation type="unfinished"></translation>
+        <translation>Lengte van markering</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Length of tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Lengte van de markering</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="74"/>
@@ -34373,12 +34373,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Tick Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Aangrijpingspunt van markering</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Defines which point of tick should be placed to intersection point with selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt welk punt van de markering op het snijpunt met het geselecteerde object wordt geplaatst.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
@@ -34388,7 +34388,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
         <source>Offset of tick snap point to intersection point</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschuiving van het aangrijpingspunt van de markering ten opzichte van het snijpunt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="116"/>
@@ -34403,27 +34403,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Edge Tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Markeringen aan uiteinden</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Defines how ticks on entity edges should be placed. </source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt hoe markeringen aan de uiteinden van het object worden geplaatst.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start Circle Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginhoek op cirkel</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start angle for circle from which ticks will start</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginhoek op de cirkel vanaf waar de markeringen beginnen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Verdelen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>

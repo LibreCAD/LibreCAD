@@ -34296,7 +34296,7 @@ p, li { espace blanc: pré-emballage; }
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="60"/>
         <source>Ticks Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de repères</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="43"/>
@@ -34316,17 +34316,17 @@ p, li { espace blanc: pré-emballage; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="53"/>
         <source>Distance between ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance entre les repères</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Tick length</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur du repère</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Length of tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur du repère</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="74"/>
@@ -34357,7 +34357,7 @@ p, li { espace blanc: pré-emballage; }
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="94"/>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="118"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Début</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="95"/>
@@ -34373,12 +34373,12 @@ p, li { espace blanc: pré-emballage; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Tick Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Point d’accrochage du repère</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Defines which point of tick should be placed to intersection point with selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Définit quel point du repère est placé à l’intersection avec l’entité sélectionnée.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
@@ -34388,12 +34388,12 @@ p, li { espace blanc: pré-emballage; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
         <source>Offset of tick snap point to intersection point</source>
-        <translation type="unfinished"></translation>
+        <translation>Décalage du point d’accrochage du repère par rapport à l’intersection</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="116"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucun</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="117"/>
@@ -34403,27 +34403,27 @@ p, li { espace blanc: pré-emballage; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Edge Tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Repères aux extrémités</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Defines how ticks on entity edges should be placed. </source>
-        <translation type="unfinished"></translation>
+        <translation>Définit comment placer les repères aux extrémités de l’entité.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start Circle Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de départ sur le cercle</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start angle for circle from which ticks will start</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de départ sur le cercle à partir duquel les repères sont placés</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Diviser</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
