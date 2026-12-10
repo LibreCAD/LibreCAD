@@ -45,7 +45,7 @@ void LC_Align::execComm(Document_Interface *doc,
     bool base_first = settings.value("base_first", false).toBool();
     bool acting = true;
 
-    if (cmd.length() > 6) { // cheapo settings dialog, could be improved
+    if (cmd == tr("Align settings...")) {
         QCheckBox* cbkeep = new QCheckBox(tr("Keep original objects"));
         QCheckBox* cbbase = new QCheckBox(tr("Specify base points first"));
 	cbkeep->setChecked(keep_orig);
