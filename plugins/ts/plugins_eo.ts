@@ -157,7 +157,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="75"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Tavolo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="77"/>
@@ -167,12 +167,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Linia tipo</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
         <source>Line thickness</source>
-        <translation type="unfinished"></translation>
+        <translation>Linia dikeco</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="80"/>
