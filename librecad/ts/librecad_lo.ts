@@ -9439,6 +9439,31 @@ Please specify a different value.</source>
         <source>Please select only one entity to pick pen setting.</source>
         <translation>ກະລຸນາເລືອກອົງປະກອບພຽງອັນດຽວເພື່ອດຶງຄ່າການຕັ້ງຄ່າປາກກາ.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>ຕາຕະລາງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>ລາຍການທີ່ເນັ້ນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>ພື້ນຫຼັງຂອງເລເຢີສະເໝືອນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>ພື້ນຫຼັງຂອງລາຍການທີ່ຖືກເລືອກ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>ພື້ນຫຼັງຂອງເລເຢີທີ່ກຳລັງໃຊ້ງານ</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

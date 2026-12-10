@@ -9412,6 +9412,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 இல்லை எனில் - &quot;அடுக்கு மூலம்&quot; மதிப்புகள் அப்படியே இருக்கும், இதனால் இலக்கு அடுக்கின் பேனா, அத்தகைய கூறுகளுக்கான பேனாவை வரையறுக்கும்.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>கட்டத்தின்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>தனிப்படுத்தப்பட்ட உருப்படியின்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>மெய்நிகர் அடுக்கின் பின்புலத்தின்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>தேர்ந்தெடுக்கப்பட்ட உருப்படிகளின் பின்புலத்தின்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>செயலில் உள்ள அடுக்கின் பின்புலத்தின்</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

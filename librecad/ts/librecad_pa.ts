@@ -9441,6 +9441,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 ਜੇ ਨਹੀਂ - &quot;ਪਰਤ ਨਾਲ&quot; ਮੁੱਲ ਬਣੇ ਰਹਿਣਗੇ ਅਤੇ ਇਸ ਲਈ ਨਿਸ਼ਾਨਾ ਲੇਅਰ ਦੀ ਪੈਨ ਹੀ ਅਜਿਹੀਆਂ ਐਂਟੀਟੀਆਂ ਲਈ ਪੈਨ ਨਿਰਧਾਰਤ ਕਰੇਗੀ।</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>ਗਰਿੱਡ ਦੇ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>ਹਾਈਲਾਈਟ ਕੀਤੀ ਆਈਟਮ ਦੇ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>ਵਰਚੁਅਲ ਲੇਅਰ ਦੇ ਬੈਕਗ੍ਰਾਊਂਡ ਦੇ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਦੇ ਬੈਕਗ੍ਰਾਊਂਡ ਦੇ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>ਐਕਟਿਵ ਲੇਅਰ ਦੇ ਬੈਕਗ੍ਰਾਊਂਡ ਦੇ</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
