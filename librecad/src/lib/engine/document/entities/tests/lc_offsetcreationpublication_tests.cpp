@@ -406,6 +406,28 @@ TEST_CASE("Offset creation source capture rejects stale addresses and oversized 
     CHECK_FALSE(LC_OffsetCreationSources::capture(f.graphic, {spline}));
 }
 
+TEST_CASE("Offset creation snapshots refuse unqualified derived source types",
+          "[lc-offsetcurve][creation-sources]") {
+    struct DerivedLine final : RS_Line {
+        using RS_Line::RS_Line;
+        RS_Entity* clone() const override { return new DerivedLine(*this); }
+    };
+    Fixture f;
+    auto* source = new DerivedLine(&f.graphic, RS_Vector{0, 0}, RS_Vector{2, 0});
+    source->setLayer(f.graphic.getActiveLayer());
+    f.graphic.addEntity(source);
+    f.graphic.select(QList<RS_Entity*>{source}, true);
+    CHECK_FALSE(LC_OffsetCreationSources::capture(f.graphic, {source}));
+    CHECK(f.graphic.first() == source);
+    CHECK(source->isSelected());
+    auto* ordinary = f.line({0, 3}, {2, 3});
+    CHECK_FALSE(LC_OffsetCreationSources::capture(f.graphic, {ordinary, source}));
+    CHECK(f.graphic.count() == 2);
+    CHECK(f.graphic.findEntityIndex(ordinary) >= 0);
+    CHECK(source->isSelected());
+    CHECK(f.graphic.countUndoCycles() == 0);
+}
+
 TEST_CASE("Trim snapshots own detached limits and reject stale source values",
           "[lc-offsetcurve][creation-sources][trim-sources][asan]") {
     Fixture f; auto* target = f.line();

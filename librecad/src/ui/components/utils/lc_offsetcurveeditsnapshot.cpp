@@ -328,6 +328,13 @@ namespace {
 unsigned creationFlags(const RS_Entity& entity) {
     return stableFlags(entity) | (entity.getFlags() & RS2::FlagSelected);
 }
+bool qualifiedCreationType(const RS_Entity& entity) {
+    const auto& type = typeid(entity);
+    return type == typeid(RS_Line) || type == typeid(RS_Arc) || type == typeid(RS_Ellipse) ||
+        type == typeid(RS_Circle) || type == typeid(RS_Polyline) || type == typeid(RS_Spline) ||
+        type == typeid(LC_OffsetCurve) || type == typeid(LC_SplinePoints) ||
+        type == typeid(LC_Parabola) || type == typeid(LC_Hyperbola);
+}
 std::optional<std::vector<std::uint64_t>> creationGeometry(const RS_Entity& entity) {
     std::vector<std::uint64_t> key;
     const auto number = [&](double value) { std::uint64_t bits; std::memcpy(&bits, &value, sizeof(bits)); key.push_back(bits); };
@@ -498,7 +505,7 @@ struct LC_OffsetCreationSources::Data {
         return owner == document && !nestedOwners.empty();
     }
     bool captureNode(RS_Entity& entity, unsigned depth) {
-        if (nodes.size() == MaximumNodes || depth > 64 || !charge(1024) ||
+        if (!qualifiedCreationType(entity) || nodes.size() == MaximumNodes || depth > 64 || !charge(1024) ||
             !seen.insert(&entity).second ||
             !boundedExtData(entity.getDrwExtData()) || !boundedPen(entity.getPen(false)) ||
             entity.reactorHandles().size() > MaximumNodes || entity.userDefVarCount() > MaximumNodes) return false;
@@ -534,12 +541,7 @@ struct LC_OffsetCreationSources::Data {
             for (auto* child : *container) {
                 // Qualified root clones still invoke child clone(). Admit only
                 // built-in implementations, with every descendant preflighted.
-                if (!child || child->getParent() != container ||
-                    (typeid(*child) != typeid(RS_Line) && typeid(*child) != typeid(RS_Arc) &&
-                     typeid(*child) != typeid(RS_Ellipse) && typeid(*child) != typeid(RS_Circle) &&
-                     typeid(*child) != typeid(RS_Polyline) && typeid(*child) != typeid(RS_Spline) &&
-                     typeid(*child) != typeid(LC_OffsetCurve) && typeid(*child) != typeid(LC_SplinePoints) &&
-                     typeid(*child) != typeid(LC_Parabola) && typeid(*child) != typeid(LC_Hyperbola))) return false;
+                if (!child || !qualifiedCreationType(*child) || child->getParent() != container) return false;
                 node.children.append(child);
             }
         }
