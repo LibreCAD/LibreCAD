@@ -32,7 +32,7 @@
 namespace {
 void formatError(QWidget* parent, const QString& line)
 {
-    QMessageBox::critical(parent, "picPunto", picPunto::tr("format error in %1").arg(line));
+    QMessageBox::critical(parent, picPunto::tr("Error"), picPunto::tr("format error in %1").arg(line));
 }
 
 bool readCoordinates(const QString& value, QString& x, QString& y)
@@ -114,7 +114,7 @@ void picPunto::checkAccept()
 
     errmsg.clear();
     if (failGUI(&errmsg)) {
-        QMessageBox::critical ( this, "Pic file read plugin", errmsg );
+        QMessageBox::critical ( this, tr("Error"), errmsg );
         errmsg.clear();
         return;
     }
@@ -144,19 +144,19 @@ void picPunto::processFile(Document_Interface *doc)
     scale = (scaleedit->text()).toDouble();
 
     if (!QFile::exists(fileedit->text()) ) {
-        QMessageBox::critical ( this, "picPunto", QString(tr("The file %1 not exist")).arg(fileedit->text()) );
+        QMessageBox::critical ( this, tr("Error"), QString(tr("The file %1 not exist")).arg(fileedit->text()) );
         return;
     }
     QFile infile(fileedit->text());
     if (!infile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QMessageBox::critical ( this, "picPunto", QString(tr("Can't open the file %1")).arg(fileedit->text()) );
+        QMessageBox::critical ( this, tr("Error"), QString(tr("Can't open the file %1")).arg(fileedit->text()) );
          return;
     }
     // QString currlay = currDoc->getCurrentLayer();
     processFilePic(&infile);
     infile.close ();
 
-    QMessageBox::information(this, "Info", QString(tr("%1 objects imported")).arg(cnt) );
+    QMessageBox::information(this, tr("Information"), QString(tr("%1 objects imported")).arg(cnt) );
     currDoc = NULL;
 }
 
@@ -177,7 +177,7 @@ void picPunto::drawLine()
             i++;
             break;
         } else {
-            QMessageBox::information(this, "Info", QString(tr("picPunto drawLine: first point is empty %1")).arg(i));
+            QMessageBox::information(this, tr("Information"), QString(tr("picPunto drawLine: first point is empty %1")).arg(i));
         }
     }
     for (; i < dataList.size(); ++i) {
@@ -190,7 +190,7 @@ void picPunto::drawLine()
             prevP = nextP;
             cnt++;
         } else {
-            QMessageBox::information(this, "Info", QString(tr("picPunto drawLine: next point is empty %1")).arg(i));
+            QMessageBox::information(this, tr("Information"), QString(tr("picPunto drawLine: next point is empty %1")).arg(i));
         }
     }
     while (!dataList.isEmpty())

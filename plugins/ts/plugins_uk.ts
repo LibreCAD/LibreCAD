@@ -655,6 +655,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Неможливо відкрити файл %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Інформація</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Підготовка до імпорту точок.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1186,6 +1198,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Помилка формату у %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Інформація</translation>
     </message>
 </context>
 <context>

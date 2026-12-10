@@ -660,6 +660,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nem lehet megnyitni a(z) %1 fájlt</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pontok importálásának előkészítése.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1191,6 +1203,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Formázási hiba a(z) %1 fájlban.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
     </message>
 </context>
 <context>

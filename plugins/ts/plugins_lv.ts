@@ -656,6 +656,18 @@ Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Nevar atvērt datni %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Tiek gatavota punktu importēšana.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1187,6 +1199,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>formāta kļūda %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
     </message>
 </context>
 <context>

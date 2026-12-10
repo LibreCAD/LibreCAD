@@ -656,6 +656,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ਫਾਈਲ %1 ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>ਬਿੰਦੂ ਦਰਾਮਦ ਕਰਨ ਦੀ ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ।</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1192,6 +1204,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>ਪਰਮਾਣ %1 ਵਿੱਚ ਫਾਰਮੈਟ ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
     </message>
 </context>
 <context>

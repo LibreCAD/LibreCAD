@@ -655,6 +655,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>მიმდინარეობს წერტილების იმპორტისთვის მზადება.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1186,6 +1198,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
     </message>
 </context>
 <context>

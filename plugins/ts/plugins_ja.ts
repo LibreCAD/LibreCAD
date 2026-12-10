@@ -834,6 +834,18 @@ OKをクリックして確定し、位置合わせを開始します。</transla
         <source>Point number layer is empty</source>
         <translation>点番号レイヤーが空です</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>点の読み込みを準備しています。</translation>
+    </message>
 </context>
 <context>
     <name>AsciiFile</name>
@@ -906,6 +918,14 @@ OKをクリックして確定し、位置合わせを開始します。</transla
     <message>
         <source>File...</source>
         <translation>ファイル...</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
     </message>
 </context>
 <context>

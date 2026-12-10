@@ -655,6 +655,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Kan ikke åbne filen %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Forbereder import af punkter.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -1186,6 +1194,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Formatfejl i %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
     </message>
 </context>
 <context>
