@@ -9420,6 +9420,31 @@ Please specify a different value.</source>
         <source>Please select only one entity to pick pen setting.</source>
         <translation>Ju lutemi, zgjidhni vetëm një objekt për të zgjedhur cilësimet e lapsit.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>e rrjetës</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>e artikullit të theksuar</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>e sfondit të shtresës virtuale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>e sfondit të artikujve të zgjedhur</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>e sfondit të shtresës aktive</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

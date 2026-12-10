@@ -9420,6 +9420,31 @@ Mohon tentukan nilai yang berbeda.</translation>
         <source>Please select only one entity to pick pen setting.</source>
         <translation>Harap pilih hanya satu entitas untuk memilih pengaturan pena.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>kisi</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>item yang disorot</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>latar belakang lapisan virtual</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>latar belakang item terpilih</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>latar belakang lapisan aktif</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

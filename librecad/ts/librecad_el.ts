@@ -9442,6 +9442,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 Αν &quot;Όχι&quot; - οι τιμές &quot;Ανά στρώση&quot; παραμένουν και έτσι η πένα της στρώσης προορισμού θα καθορίζει την πένα αυτών των οντοτήτων.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>του πλέγματος</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>του επισημασμένου στοιχείου</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>του φόντου της εικονικής στρώσης</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>του φόντου των επιλεγμένων στοιχείων</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>του φόντου της ενεργής στρώσης</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

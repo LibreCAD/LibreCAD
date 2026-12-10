@@ -9436,6 +9436,31 @@ Pokud „Ano“, prvky s pery „Dle hladiny“ budou v nové hladině vypadat s
 
 Pokud „Ne“, hodnoty „Dle hladiny“ zůstanou a pero cílové hladiny bude určovat pero těchto prvků.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>mřížky</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>zvýrazněné položky</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>pozadí virtuální hladiny</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>pozadí vybraných položek</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>pozadí aktivní hladiny</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
