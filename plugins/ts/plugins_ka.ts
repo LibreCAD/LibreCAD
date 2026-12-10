@@ -68,7 +68,8 @@
         <location filename="../align/align.cpp" line="55"/>
         <source>Click on options to set/unset,
 Ok to accept and start alignment.</source>
-        <translation type="unfinished"></translation>
+        <translation>დააწკაპუნეთ პარამეტრებზე ჩასართავად ან გამოსართავად.
+დააჭირეთ OK-ს დასადასტურებლად და გასასწორებლად.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="58"/>
@@ -78,7 +79,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>თუ 'ორიგინალი ობიექტების შენარჩუნება' მონიშნულია,
+გასწორება არჩეულ ობიექტებს გადაადგილების ნაცვლად დააკოპირებს.
+
+თუ 'ჯერ მიუთითეთ ბაზის წერტილები' მონიშნულია,
+გასწორების წერტილები მოითხოვება შემდეგი რიგით:
+პირველი საბაზო, მეორე საბაზო, პირველი სამიზნე, მეორე სამიზნე.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="79"/>
