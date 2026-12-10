@@ -474,5 +474,49 @@
         <source>Breaks - Off</source>
         <translation>Pemisah - Mati</translation>
     </message>
+    <message>
+        <source>Layers</source>
+        <translation>Lapisan</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Divide at</source>
+        <translation>Bagi pada</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <source>places</source>
+        <translation>tempat</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;New&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Baru&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Ticks</source>
+        <translation>Tanda</translation>
+    </message>
+    <message>
+        <source>Above</source>
+        <translation>Di atas</translation>
+    </message>
+    <message>
+        <source>Below</source>
+        <translation>Di bawah</translation>
+    </message>
+    <message>
+        <source>Outside</source>
+        <translation>Di luar</translation>
+    </message>
+    <message>
+        <source>Inside</source>
+        <translation>Di dalam</translation>
+    </message>
 </context>
 </TS>

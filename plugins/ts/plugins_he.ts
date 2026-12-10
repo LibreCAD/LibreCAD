@@ -548,5 +548,49 @@ first base, second base, first target, second target.</source>
         <source>Breaks - Off</source>
         <translation>שבירה - כבויה</translation>
     </message>
+    <message>
+        <source>Layers</source>
+        <translation>שכבות</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>בטל</translation>
+    </message>
+    <message>
+        <source>Divide at</source>
+        <translation>חלק ב-</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>גודל</translation>
+    </message>
+    <message>
+        <source>places</source>
+        <translation>מיקומים</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;New&lt;/i&gt;</source>
+        <translation>&lt;i&gt;חדש&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Ticks</source>
+        <translation>סימונים</translation>
+    </message>
+    <message>
+        <source>Above</source>
+        <translation>מעל</translation>
+    </message>
+    <message>
+        <source>Below</source>
+        <translation>מתחת</translation>
+    </message>
+    <message>
+        <source>Outside</source>
+        <translation>חיצוני</translation>
+    </message>
+    <message>
+        <source>Inside</source>
+        <translation>פנימי</translation>
+    </message>
 </context>
 </TS>
