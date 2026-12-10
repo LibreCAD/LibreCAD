@@ -17589,5 +17589,13 @@ This block cannot be inserted.</source>
         <source>Set outer point</source>
         <translation>Specifica il punto esterno</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Seleziona un arco circolare o un arco ellittico</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Seleziona il punto finale dell'interruzione</translation>
+    </message>
 </context>
 </TS>
