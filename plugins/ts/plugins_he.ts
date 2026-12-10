@@ -668,6 +668,10 @@ anti-clockwise.</source>
         <source>&lt;i&gt;"New"&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
         <translation>&lt;i&gt;"חדש"&lt;/i&gt;&lt;br&gt;הכנס שם&lt;br&gt;לשכבה חדשה&lt;br&gt;(אם נדרש?) כדי&lt;br&gt;לצייר עליה סימונים.</translation>
     </message>
+    <message>
+        <source>Divide - </source>
+        <translation>חלוקה - </translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
@@ -785,6 +789,18 @@ anti-clockwise.</source>
     <message>
         <source>Select only one entity.</source>
         <translation>בחר ישות אחת בלבד.</translation>
+    </message>
+    <message>
+        <source>LINE</source>
+        <translation>קו</translation>
+    </message>
+    <message>
+        <source>CIRCLE</source>
+        <translation>מעגל</translation>
+    </message>
+    <message>
+        <source>ARC</source>
+        <translation>קשת</translation>
     </message>
 </context>
 </TS>

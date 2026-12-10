@@ -601,6 +601,10 @@ berlawanan arah jarum jam.</translation>
         <source>&lt;i&gt;"New"&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
         <translation>&lt;i&gt;"Baru"&lt;/i&gt;&lt;br&gt;Masukkan nama&lt;br&gt;untuk lapisan baru&lt;br&gt;(jika diperlukan)&lt;br&gt;untuk menggambar tanda.</translation>
     </message>
+    <message>
+        <source>Divide - </source>
+        <translation>Bagi - </translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
@@ -714,6 +718,18 @@ berlawanan arah jarum jam.</translation>
     <message>
         <source>Select only one entity.</source>
         <translation>Pilih hanya satu entitas.</translation>
+    </message>
+    <message>
+        <source>LINE</source>
+        <translation>GARIS</translation>
+    </message>
+    <message>
+        <source>CIRCLE</source>
+        <translation>LINGKARAN</translation>
+    </message>
+    <message>
+        <source>ARC</source>
+        <translation>BUSUR</translation>
     </message>
 </context>
 </TS>
