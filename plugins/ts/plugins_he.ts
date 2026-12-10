@@ -128,6 +128,22 @@
             <source>Format:</source>
             <translation>פורמט:</translation>
         </message>
+        <message>
+            <source>Point 2D layer is empty</source>
+            <translation>שם השכבה של נקודות דו־ממדיות ריק</translation>
+        </message>
+        <message>
+            <source>Point number layer is empty</source>
+            <translation>שם השכבה של מספרי הנקודות ריק</translation>
+        </message>
+        <message>
+            <source>Point elevation layer is empty</source>
+            <translation>שם השכבה של גבהי הנקודות ריק</translation>
+        </message>
+        <message>
+            <source>Point code layer is empty</source>
+            <translation>שם השכבה של קודי הנקודות ריק</translation>
+        </message>
     </context>
     <context>
         <name>picPunto</name>

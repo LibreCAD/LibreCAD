@@ -120,6 +120,22 @@
             <source>Can't open the file %1</source>
             <translation>Tidak dapat membuka berkas %1</translation>
         </message>
+        <message>
+            <source>Point 2D layer is empty</source>
+            <translation>Nama lapisan titik 2D kosong</translation>
+        </message>
+        <message>
+            <source>Point number layer is empty</source>
+            <translation>Nama lapisan nomor titik kosong</translation>
+        </message>
+        <message>
+            <source>Point elevation layer is empty</source>
+            <translation>Nama lapisan elevasi titik kosong</translation>
+        </message>
+        <message>
+            <source>Point code layer is empty</source>
+            <translation>Nama lapisan kode titik kosong</translation>
+        </message>
     </context>
     <context>
         <name>picPunto</name>
