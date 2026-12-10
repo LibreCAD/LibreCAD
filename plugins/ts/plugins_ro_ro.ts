@@ -1001,6 +1001,10 @@ anti-clockwise.</source>
         <source>Selected: %1</source>
         <translation>Selecție: %1</translation>
     </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportă</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
