@@ -370,7 +370,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Γραμμή</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -441,7 +441,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>Εμβαδό</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -477,7 +477,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Κείμενο</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -492,7 +492,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

@@ -489,7 +489,7 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Izena</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

@@ -369,7 +369,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Līnija</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -474,7 +474,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Teksts</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -484,7 +484,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nosaukums</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
