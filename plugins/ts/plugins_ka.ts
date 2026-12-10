@@ -6,7 +6,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="35"/>
         <source>Read ASCII points</source>
-        <translation type="unfinished"></translation>
+        <translation>ASCII წერტილების წაკითხვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="36"/>
@@ -24,7 +24,7 @@
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="34"/>
         <source>Export points to csv</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილების CSV-ში ექსპორტი</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="41"/>
@@ -137,7 +137,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="22"/>
         <location filename="../list/list.cpp" line="29"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ობიექტების ჩამონათვალი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="30"/>
@@ -475,7 +475,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="36"/>
         <source>Read PIC file</source>
-        <translation type="unfinished"></translation>
+        <translation>PIC ფაილის წაკითხვა</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="37"/>
@@ -1129,7 +1129,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../list/list.cpp" line="276"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ობიექტების ჩამონათვალი</translation>
     </message>
 </context>
 <context>
