@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="id_ID">
+    <context>
+        <name>dibPunto</name>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="220" />
+            <source>Read ascii points</source>
+            <translation>Baca titik ASCII</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="235" />
+            <source>Space Separator</source>
+            <translation>Pemisah Spasi</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="235" />
+            <source>Tab Separator</source>
+            <translation>Pemisah Tab</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="235" />
+            <source>Comma Separator</source>
+            <translation>Pemisah Koma</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="235" />
+            <source>Space in Columns</source>
+            <translation>Spasi di Kolom</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="235" />
+            <source>*.odb for Psion 2</source>
+            <translation>*.odb untuk Psion 2</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="237" />
+            <source>Connect points</source>
+            <translation>Hubungkan titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="245" />
+            <source>2D Point</source>
+            <translation>Titik 2D</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="245" />
+            <source>Draw 2D Point</source>
+            <translation>Gambar Titik 2D</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="247" />
+            <source>Point Number</source>
+            <translation>Nomor Titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="247" />
+            <source>Draw point number</source>
+            <translation>Gambar nomor titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="248" />
+            <source>Point Elevation</source>
+            <translation>Elevasi Titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="248" />
+            <source>Draw point elevation</source>
+            <translation>Gambar elevasi titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="249" />
+            <source>Point Code</source>
+            <translation>Kode Titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="249" />
+            <source>Draw point code</source>
+            <translation>Gambar kode titik</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="263" />
+            <source>Accept</source>
+            <translation>Terima</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="268" />
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="288" />
+            <location filename="../asciifile/asciifile.cpp" line="358" />
+            <location filename="../asciifile/asciifile.cpp" line="363" />
+            <source>Error</source>
+            <translation>Kesalahan</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="298" />
+            <source>Select file</source>
+            <translation>Pilih file</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="330" />
+            <source>Information</source>
+            <translation>Informasi</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="330" />
+            <source>Preparing to import points.</source>
+            <translation>Menyiapkan impor titik.</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="358" />
+            <source>The file %1 not exist</source>
+            <translation>Berkas %1 tidak ada</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="363" />
+            <source>Can't open the file %1</source>
+            <translation>Tidak dapat membuka berkas %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>picPunto</name>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="35" />
+            <location filename="../picfile/picfile.cpp" line="117" />
+            <location filename="../picfile/picfile.cpp" line="147" />
+            <location filename="../picfile/picfile.cpp" line="152" />
+            <source>Error</source>
+            <translation>Kesalahan</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="35" />
+            <source>format error in %1</source>
+            <translation>terjadi kesalahan format di %1</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="91" />
+            <source>Scale:</source>
+            <translation>Skala:</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="95" />
+            <source>Accept</source>
+            <translation>Terima</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="99" />
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="127" />
+            <source>Select file</source>
+            <translation>Pilih file</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="134" />
+            <source>Scale Factor is empty or invalid</source>
+            <translation>Faktor Skala kosong atau tidak valid</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="147" />
+            <source>The file %1 not exist</source>
+            <translation>File %1 tidak ada</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="152" />
+            <source>Can't open the file %1</source>
+            <translation>Tidak dapat membuka file %1</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="159" />
+            <location filename="../picfile/picfile.cpp" line="180" />
+            <location filename="../picfile/picfile.cpp" line="193" />
+            <source>Information</source>
+            <translation>Informasi</translation>
+        </message>
+        <message>
+            <location filename="../picfile/picfile.cpp" line="159" />
+            <source>%1 objects imported</source>
+            <translation>%1 objek diimpor</translation>
+        </message>
+    </context>
+    <context>
+        <name>pointBox</name>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="176" />
+            <source>Layer:</source>
+            <translation>Lapisan:</translation>
+        </message>
+    </context>
+    <context>
+        <name>textBox</name>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="204" />
+            <source>Style:</source>
+            <translation>Gaya:</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="205" />
+            <source>Height:</source>
+            <translation>Tinggi:</translation>
+        </message>
+        <message>
+            <location filename="../asciifile/asciifile.cpp" line="206" />
+            <source>Separation</source>
+            <translation>Jarak</translation>
+        </message>
+    </context>
+</TS>
