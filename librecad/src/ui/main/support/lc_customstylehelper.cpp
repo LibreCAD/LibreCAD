@@ -24,10 +24,16 @@
 #include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QRegularExpression>
 #include <QStyleFactory>
 
 #include "rs_settings.h"
 #include "rs_system.h"
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <dwmapi.h>
+#endif
 
 void LC_CustomStyleHelper::loadFromSettings() {
     LC_GROUP("Widgets");
@@ -50,17 +56,22 @@ bool LC_CustomStyleHelper::loadStyleSheet(const QString& path) {
     if (!resolvedPath.isEmpty() && !QFile::exists(resolvedPath)) {
         resolvedPath = resolveBundledPath(path);
     }
+    bool isDark = false;
     if (!resolvedPath.isEmpty() && QFile::exists(resolvedPath)) {
         QFile file(resolvedPath);
         if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-            qApp->setStyleSheet(QString::fromLatin1(file.readAll()));
+            QByteArray contents = file.readAll();
+            qApp->setStyleSheet(QString::fromLatin1(contents));
             m_styleSheetPath = path;
+            isDark = detectDarkStyleSheet(contents);
+            updateTitleBarTheme(isDark);
             return true;
         }
     }
     else {
         qApp->setStyleSheet("");
         m_styleSheetPath = path;
+        updateTitleBarTheme(false);
     }
     return false;
 }
@@ -97,4 +108,36 @@ QString LC_CustomStyleHelper::resolveBundledPath(const QString& name) const {
 
 void LC_CustomStyleHelper::reloadStyleSheet() {
     loadStyleSheet(m_styleSheetPath);
+}
+
+bool LC_CustomStyleHelper::detectDarkStyleSheet(const QByteArray& contents) {
+    QRegularExpression rx(R"(QWidget\s*\{[^}]*background-color\s*:\s*([^;]+))");
+    auto match = rx.match(QString::fromLatin1(contents));
+    if (match.hasMatch()) {
+        QColor bg(match.captured(1).trimmed());
+        if (bg.isValid()) {
+            return bg.lightnessF() < 0.4;
+        }
+    }
+    return false;
+}
+
+void LC_CustomStyleHelper::updateTitleBarTheme([[maybe_unused]] bool dark) {
+#ifdef Q_OS_WIN
+    auto *win = qApp->activeWindow();
+    if (!win) {
+        const auto widgets = qApp->topLevelWidgets();
+        for (auto *w : widgets) {
+            if (w->isWindow() && w->isVisible()) {
+                win = w;
+                break;
+            }
+        }
+    }
+    if (win) {
+        BOOL useDark = dark ? TRUE : FALSE;
+        DwmSetWindowAttribute(reinterpret_cast<HWND>(win->winId()),
+                              20, &useDark, sizeof(useDark));
+    }
+#endif
 }

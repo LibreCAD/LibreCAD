@@ -39,6 +39,8 @@ public:
     QStringList getBundledStyleSheets() const;
     QString resolveBundledPath(const QString& name) const;
 private:
+    static bool detectDarkStyleSheet(const QByteArray& contents);
+    static void updateTitleBarTheme(bool dark);
     QString m_styleSheetPath;
 };
 
