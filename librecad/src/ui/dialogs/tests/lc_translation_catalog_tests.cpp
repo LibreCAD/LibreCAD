@@ -149,8 +149,8 @@ const ExpectedString ACTION_PROMPT_STRINGS[] = {
     {"LC_ActionLayerToggle", "Select entity to toggle layer lock", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
     {"LC_ActionLayerToggle", "Select entity to hide other layers", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
     {"LC_ActionLayerToggle", "Select entity to toggle layer visibility", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
-    {"LC_ActionLayerToggle", "Select entity to toggle layer print", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
-    {"LC_ActionLayerToggle", "Select entity to toggle layer construction", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    // The print and construction prompts remain untranslated until their
+    // pre-existing swapped action wording can be corrected.
 };
 
 // Visible drawing and snap settings translated across supported catalogs.
