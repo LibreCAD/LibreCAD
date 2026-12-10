@@ -456,6 +456,26 @@
         <source>Angle in XY plane</source>
         <translation>זווית במישור XY</translation>
     </message>
+    <message>
+        <source>in point</source>
+        <translation>נקודה</translation>
+    </message>
+    <message>
+        <source>Inc.</source>
+        <translation>הפרש</translation>
+    </message>
+    <message>
+        <source>MTEXT</source>
+        <translation>טקסט רב־שורות</translation>
+    </message>
+    <message>
+        <source>INSERT</source>
+        <translation>הפניית בלוק</translation>
+    </message>
+    <message>
+        <source>SPLINEPOINTS</source>
+        <translation>ספליין דרך נקודות</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
