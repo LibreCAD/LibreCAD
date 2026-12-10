@@ -17244,4 +17244,11 @@ This block cannot be inserted.</source>
         <translation>עדכן</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>חזור</translation>
+    </message>
+</context>
 </TS>

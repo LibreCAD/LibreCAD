@@ -17342,4 +17342,23 @@ This block cannot be inserted.</source>
         <translation>更新</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>始点を指定</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>2番目の点を指定</translation>
+    </message>
+</context>
 </TS>

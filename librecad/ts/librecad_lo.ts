@@ -17265,4 +17265,11 @@ This block cannot be inserted.</source>
         <translation>ອັບເດດ</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>ຍົກເລີກ</translation>
+    </message>
+</context>
 </TS>

@@ -17267,4 +17267,23 @@ This block cannot be inserted.</source>
         <translation>Actualizar</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Especifique o primeiro punto</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Especifique o segundo punto</translation>
+    </message>
+</context>
 </TS>

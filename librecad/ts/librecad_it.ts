@@ -17265,4 +17265,15 @@ This block cannot be inserted.</source>
         <translation>Aggiorna</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Indietro</translation>
+    </message>
+</context>
 </TS>

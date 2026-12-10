@@ -17262,4 +17262,23 @@ Tätä lohkoa ei voi lisätä.</translation>
         <translation>Päivitä</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Takaisin</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Määritä ensimmäinen piste</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Määritä toinen piste</translation>
+    </message>
+</context>
 </TS>

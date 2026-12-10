@@ -17265,4 +17265,15 @@ Bu blok eklenemez.</translation>
         <translation>Güncelle</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Specify first point</source>
+        <translation>İlk noktayı belirt</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>İkinci noktayı belirtin</translation>
+    </message>
+</context>
 </TS>

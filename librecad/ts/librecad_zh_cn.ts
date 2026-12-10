@@ -17267,4 +17267,23 @@ This block cannot be inserted.</source>
         <translation>更新</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>指定第一点</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>指定第二点</translation>
+    </message>
+</context>
 </TS>

@@ -17248,4 +17248,23 @@ This block cannot be inserted.</source>
         <translation>განახლება</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>უკან</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>მიუთითეთ პირველი წერტილი</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>მიუთითეთ მეორე წერტილი</translation>
+    </message>
+</context>
 </TS>

@@ -17246,4 +17246,19 @@ This block cannot be inserted.</source>
         <translation>Posodobi</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Nazaj</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Določite prvo točko</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Določite drugo točko</translation>
+    </message>
+</context>
 </TS>

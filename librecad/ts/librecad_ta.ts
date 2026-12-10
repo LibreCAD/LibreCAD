@@ -17242,4 +17242,11 @@ This block cannot be inserted.</source>
         <translation>புதுப்பி</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>ரத்து செய்</translation>
+    </message>
+</context>
 </TS>

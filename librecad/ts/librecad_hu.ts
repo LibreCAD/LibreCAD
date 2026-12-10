@@ -17263,4 +17263,11 @@ Ez a blokk nem illeszthető be.</translation>
         <translation>Frissítés</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Vissza</translation>
+    </message>
+</context>
 </TS>

@@ -17239,4 +17239,15 @@ Denne blok kan ikke indsættes.</translation>
         <translation>Opdater</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Tilbage</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Angiv første punkt</translation>
+    </message>
+</context>
 </TS>

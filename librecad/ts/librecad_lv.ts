@@ -17260,4 +17260,23 @@ This block cannot be inserted.</source>
         <translation>Atjaunināt</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Atpakaļ</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Norādiet pirmo punktu</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Norādiet otro punktu</translation>
+    </message>
+</context>
 </TS>

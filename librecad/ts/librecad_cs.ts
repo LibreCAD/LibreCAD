@@ -17266,4 +17266,23 @@ This block cannot be inserted.</source>
         <translation>Aktualizovat</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Zadejte první bod</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zadejte druhý bod</translation>
+    </message>
+</context>
 </TS>

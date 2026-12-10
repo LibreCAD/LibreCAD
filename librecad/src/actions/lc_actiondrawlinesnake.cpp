@@ -426,7 +426,8 @@ void LC_ActionDrawLineSnake::updateMouseButtonHints(){
 
     switch (getStatus()) {
         case SetStartPoint:
-            updateMouseWidgetTR("Specify first point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify first point"),
+                                QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Cancel"));
             break;
         case SetDirection:
             msg += "/";

@@ -17251,4 +17251,23 @@ This block cannot be inserted.</source>
         <translation>Perbarui</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Kembali</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Tentukan titik pertama</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Tentukan titik kedua</translation>
+    </message>
+</context>
 </TS>

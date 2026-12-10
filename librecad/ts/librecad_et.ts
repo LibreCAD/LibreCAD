@@ -17251,4 +17251,19 @@ Seda plokki ei saa lisada.</translation>
         <translation>Uuenda</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Tagasi</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Määra esimene punkt</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Määra teine punkt</translation>
+    </message>
+</context>
 </TS>

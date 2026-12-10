@@ -17271,4 +17271,19 @@ Aquest bloc no es pot inserir.</translation>
         <translation>Actualitzar</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Enrere</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Especifiqueu el primer punt</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Especifiqueu el segon punt</translation>
+    </message>
+</context>
 </TS>

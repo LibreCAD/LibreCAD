@@ -17273,4 +17273,15 @@ This block cannot be inserted.</source>
         <translation>ਅੱਪਡੇਟ</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>ਪਿੱਛੇ</translation>
+    </message>
+</context>
 </TS>

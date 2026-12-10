@@ -17253,4 +17253,11 @@ This block cannot be inserted.</source>
         <translation>Bijwerken</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Terug</translation>
+    </message>
+</context>
 </TS>

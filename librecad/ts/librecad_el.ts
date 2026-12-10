@@ -17272,4 +17272,23 @@ This block cannot be inserted.</source>
         <translation>Ενημέρωση</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Πίσω</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
+    </message>
+</context>
 </TS>

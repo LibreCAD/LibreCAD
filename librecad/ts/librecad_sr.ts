@@ -17272,4 +17272,15 @@ This block cannot be inserted.</source>
         <translation>Обнови</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Одредите другу тачку</translation>
+    </message>
+</context>
 </TS>

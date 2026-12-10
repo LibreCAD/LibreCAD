@@ -17241,4 +17241,23 @@ This block cannot be inserted.</source>
         <translation>อัปเดต</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>ย้อนกลับ</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>ระบุจุดแรก</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>ระบุจุดที่สอง</translation>
+    </message>
+</context>
 </TS>

@@ -17265,4 +17265,19 @@ This block cannot be inserted.</source>
         <translation>Оновити</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Вкажіть першу точку</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Вкажіть другу точку</translation>
+    </message>
+</context>
 </TS>

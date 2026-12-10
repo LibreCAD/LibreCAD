@@ -17256,4 +17256,15 @@ Ezin da bloke hau txertatu.</translation>
         <translation>Eguneratu</translation>
     </message>
 </context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Atzera</translation>
+    </message>
+</context>
 </TS>
