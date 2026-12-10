@@ -411,7 +411,7 @@ Ez a blokk nem illeszthető be.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg a harmadik pontot</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
@@ -642,7 +642,7 @@ A pontok közötti távolság=%2 nagyobb mint az átmérő=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="182"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg a harmadik pontot</translation>
     </message>
 </context>
 <context>
