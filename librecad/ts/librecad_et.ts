@@ -50275,7 +50275,7 @@ Lõpp: (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
         <source>Middle</source>
         <comment>visual snap</comment>
-        <translation>Keskpunkt</translation>
+        <translation type="unfinished">Middle</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1429"/>
