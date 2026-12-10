@@ -638,6 +638,10 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Draw symmetric face?</source>
         <translation>Gambar sisi simetris?</translation>
     </message>
+    <message>
+        <source>Modulus</source>
+        <translation>Modul</translation>
+    </message>
 </context>
 <context>
     <name>LC_Gear</name>
@@ -790,6 +794,10 @@ Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
         <translation>Spline melalui titik</translation>
+    </message>
+    <message>
+        <source>Draw</source>
+        <translation>Gambar</translation>
     </message>
 </context>
 <context>
