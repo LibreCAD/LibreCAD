@@ -1038,22 +1038,22 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="116"/>
         <source>Addendum (rel. to modulus)</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის თავის სიმაღლე (მოდულის მიმართ)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="117"/>
         <source>Dedendum (rel. to modulus)</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის ფეხის სიმაღლე (მოდულის მიმართ)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="118"/>
         <source>Number of segments to draw (dedendum)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (კბილის ფეხი)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="119"/>
         <source>Number of segments to draw (addendum)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (კბილის თავი)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="120"/>
