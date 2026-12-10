@@ -470,7 +470,7 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Tekst</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -485,7 +485,7 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

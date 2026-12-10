@@ -444,7 +444,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -489,7 +489,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -544,7 +544,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="231"/>
         <source>IMAGE</source>
-        <translation>IMAGE</translation>
+        <translation>Bild</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="234"/>
@@ -554,7 +554,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>Spline-punkter</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>

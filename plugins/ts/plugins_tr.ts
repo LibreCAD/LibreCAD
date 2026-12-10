@@ -369,7 +369,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Çizgi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -444,7 +444,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Elips</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -474,7 +474,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Metin</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -489,7 +489,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Ad</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -544,7 +544,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="231"/>
         <source>IMAGE</source>
-        <translation>IMAGE</translation>
+        <translation>Görüntü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="234"/>
@@ -554,7 +554,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>Spline Noktaları</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>

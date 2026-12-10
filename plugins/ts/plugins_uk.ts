@@ -439,7 +439,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>Площа</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -489,7 +489,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Назва</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

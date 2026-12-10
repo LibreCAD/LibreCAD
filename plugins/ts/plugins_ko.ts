@@ -369,7 +369,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>선</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -439,7 +439,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>면적</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -474,7 +474,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>문자</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -489,7 +489,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>이름</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>

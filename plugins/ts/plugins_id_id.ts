@@ -489,7 +489,7 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nama</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
