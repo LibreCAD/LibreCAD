@@ -365,7 +365,7 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation type="unfinished"></translation>
+        <translation>SPLINEPOINTS</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
