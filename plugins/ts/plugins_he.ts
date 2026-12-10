@@ -784,6 +784,10 @@ anti-clockwise.</source>
         <source> (ticks)</source>
         <translation> (סימונים)</translation>
     </message>
+    <message>
+        <source>OK</source>
+        <translation>אישור</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
