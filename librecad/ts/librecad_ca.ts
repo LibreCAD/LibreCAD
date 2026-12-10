@@ -7682,7 +7682,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="40"/>
         <source>Radius of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Radi de l’arc que es crearà</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="41"/>
@@ -7692,7 +7692,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="45"/>
         <source>Height of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Alçària de l’arc que es crearà</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="46"/>
@@ -7702,7 +7702,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="50"/>
         <source>Length (circumference) of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Longitud de l’arc que es crearà</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="51"/>
@@ -7712,7 +7712,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="55"/>
         <source>Central angle of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle central de l’arc que es crearà</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="56"/>
