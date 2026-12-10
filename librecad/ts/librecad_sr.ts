@@ -17570,5 +17570,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Изаберите линију, лук или кружницу</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Одредите ширину</translation>
+    </message>
 </context>
 </TS>

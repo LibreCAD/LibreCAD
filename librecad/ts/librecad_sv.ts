@@ -17505,5 +17505,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Specificera bredden</translation>
     </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Ange längd</translation>
+    </message>
 </context>
 </TS>

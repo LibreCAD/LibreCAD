@@ -17518,5 +17518,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>აირჩიეთ წყვეტის ბოლო წერტილი</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>მიუთითეთ სიგანე</translation>
+    </message>
 </context>
 </TS>

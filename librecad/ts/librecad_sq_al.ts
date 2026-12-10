@@ -17470,5 +17470,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Set outer point</source>
         <translation>Përcaktoni pikën e jashtme</translation>
     </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Përcaktoni gjatësinë</translation>
+    </message>
 </context>
 </TS>

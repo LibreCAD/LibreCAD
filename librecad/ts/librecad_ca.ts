@@ -17581,5 +17581,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select circle or arc</source>
         <translation>Selecciona una circumferència o un arc</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Especifica l'amplada</translation>
+    </message>
 </context>
 </TS>

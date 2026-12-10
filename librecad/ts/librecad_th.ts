@@ -17511,5 +17511,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>เลือกส่วนโค้งของวงกลมหรือส่วนโค้งของวงรี</translation>
     </message>
+    <message>
+        <source>Specify length</source>
+        <translation>ระบุความยาว</translation>
+    </message>
 </context>
 </TS>

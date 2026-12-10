@@ -17543,5 +17543,9 @@ Bu blok eklenemez.</translation>
         <source>Select line, arc or circle</source>
         <translation>Çizgi, yay veya çember seçin</translation>
     </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Genişliği belirtin</translation>
+    </message>
 </context>
 </TS>
