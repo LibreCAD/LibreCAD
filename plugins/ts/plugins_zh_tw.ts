@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>必須是線、圓或弧</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>選取一條線、圓或弧，然後按下 Enter 鍵</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>請只選取一個實體。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

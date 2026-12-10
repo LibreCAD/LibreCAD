@@ -996,6 +996,14 @@ premier point de base, deuxième point de base, premier point cible, deuxième p
         <source>MUST be a line, circle or arc</source>
         <translation>DOIT être une ligne, un cercle ou un arc</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Sélectionnez une ligne, un cercle ou un arc et appuyez sur Entrée.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Sélectionnez une seule entité.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>חייב להיות קו, מעגל או קשת</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>בחר קו, מעגל או קשת ולחץ Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>בחר ישות אחת בלבד.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

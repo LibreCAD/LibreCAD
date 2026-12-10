@@ -1005,6 +1005,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ΠΡΕΠΕΙ να είναι μια γραμμή, κύκλος ή τόξο</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Επιλέξτε μια γραμμή, έναν κύκλο ή ένα τόξο και πατήστε Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Επιλέξτε μόνο μία οντότητα.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

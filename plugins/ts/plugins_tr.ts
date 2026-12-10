@@ -1000,6 +1000,14 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>MUST be a line, circle or arc</source>
         <translation>Bir çizgi, çember veya yay OLMALIDIR</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Bir çizgi, çember veya yay seçin ve Enter tuşuna basın</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Yalnızca bir varlık seçin.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

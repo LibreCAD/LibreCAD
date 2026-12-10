@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>இது ஒரு கோடு, வட்டம் அல்லது வளைவாக இருக்க வேண்டும்</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ஒரு கோடு, வட்டம் அல்லது வளைவுப் பகுதியைத் தேர்ந்தெடுத்து, எண்டர் விசையை அழுத்தவும்</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ஒரே ஒரு பொருளை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

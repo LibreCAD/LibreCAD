@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>रेखा, वृत्त या चाप होना अनिवार्य है</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>एक रेखा, वृत्त या चाप चुनें और एंटर दबाएं</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>केवल एक ऑब्जेक्ट चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

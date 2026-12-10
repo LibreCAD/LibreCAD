@@ -999,6 +999,14 @@ først basis, andre basis, første mål, andre mål.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MÅ være en linje, sirkel eller bue</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Velg en linje, sirkel eller bue og trykk Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Velg bare ett objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

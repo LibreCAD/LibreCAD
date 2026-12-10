@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>უნდა იყოს ხაზი, წრე ან რკალი</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>მონიშნეთ ხაზი, წრეწირი ან რკალი და დააჭირეთ Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>მონიშნეთ მხოლოდ ერთი ობიექტი.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

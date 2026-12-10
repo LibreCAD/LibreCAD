@@ -1000,6 +1000,14 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>MUST be a line, circle or arc</source>
         <translation>MOETEN een lijn, cirkel of boog zijn</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Selecteer een lijn, cirkel of boog en druk op Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selecteer slechts één object.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

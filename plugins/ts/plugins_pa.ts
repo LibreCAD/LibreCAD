@@ -999,6 +999,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ਇਹ ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਚੁਣੋ ਅਤੇ ਐਂਟਰ ਦਬਾਓ</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ਸਿਰਫ਼ ਇੱਕ ਇਕਾਈ ਚੁਣੋ।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

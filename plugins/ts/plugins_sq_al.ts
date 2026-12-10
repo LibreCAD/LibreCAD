@@ -1000,6 +1000,14 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MUST të jetë një vijë, rreth ose hark</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Zgjidhni një vijë, rreth ose hark dhe shtypni Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Zgjidhni vetëm një objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

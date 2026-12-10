@@ -1001,6 +1001,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>線、円、または円弧である必要があります</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>線、円、または円弧を選択して Enter キーを押してください</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>要素を 1 つだけ選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

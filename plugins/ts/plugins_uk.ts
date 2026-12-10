@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>МАЄ бути лінією, колом або дугою</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Виберіть лінію, коло або дугу та натисніть Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Виберіть лише один об’єкт.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

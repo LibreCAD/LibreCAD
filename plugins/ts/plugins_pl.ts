@@ -999,6 +999,14 @@ pierwszy punkt bazowy, drugi punkt bazowy, pierwszy punkt docelowy, drugi punkt 
         <source>MUST be a line, circle or arc</source>
         <translation>Musi to być linia, okrąg lub łuk</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Wybierz linię, okrąg lub łuk i naciśnij Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Wybierz tylko jeden obiekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

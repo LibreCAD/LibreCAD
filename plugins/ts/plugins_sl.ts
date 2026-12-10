@@ -1000,6 +1000,14 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>MUST be a line, circle or arc</source>
         <translation>MORA biti črta, krog ali lok</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Izberite črto, krožnico ali lok in pritisnite Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Izberite samo en objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

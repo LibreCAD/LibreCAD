@@ -999,6 +999,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Мора да биде линија, круг или лак</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Изберете линија, кружница или лак и притиснете Enter.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Изберете само еден објект.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

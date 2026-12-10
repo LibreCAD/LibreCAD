@@ -996,6 +996,14 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>MUST be a line, circle or arc</source>
         <translation>Kell lennie egy vonalnak, körnek vagy ívnek</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Válasszon ki egy vonalat, kört vagy ívet, majd nyomja meg az Entert</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Csak egy elemet válasszon ki.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

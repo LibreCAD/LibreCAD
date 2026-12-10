@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>선, 원 또는 호여야 합니다</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>선을 선택하거나 원 또는 호를 선택하고 Enter 키를 누르세요.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>객체를 하나만 선택하세요.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

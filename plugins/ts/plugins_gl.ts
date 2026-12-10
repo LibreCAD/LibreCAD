@@ -1000,6 +1000,14 @@ primeiro punto base, segundo punto base, primeiro punto de destino, segundo punt
         <source>MUST be a line, circle or arc</source>
         <translation>Debe ser unha liña, círculo ou arco</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Seleccione unha liña, círculo ou arco e prema Retorno</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccione só unha entidade.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

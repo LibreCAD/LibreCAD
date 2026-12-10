@@ -1000,6 +1000,14 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>MUST be a line, circle or arc</source>
         <translation>TREBUIE să fie o linie, cerc sau arc</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Selectați o linie, un cerc sau un arc și apăsați Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selectați o singură entitate.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

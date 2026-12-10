@@ -1000,6 +1000,14 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>MUST be a line, circle or arc</source>
         <translation>Jābūt līnijai, aplim vai lokam</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Atlasiet līniju, riņķa līniju vai loku un nospiediet taustiņu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Atlasiet tikai vienu objektu.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

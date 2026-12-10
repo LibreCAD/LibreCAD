@@ -1000,6 +1000,14 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>MUST be a line, circle or arc</source>
         <translation>Musí to být čára, kružnice nebo oblouk</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Vyberte čáru, kružnici nebo oblouk a stiskněte klávesu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte pouze jeden prvek.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

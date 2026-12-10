@@ -1000,6 +1000,14 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>MUST be a line, circle or arc</source>
         <translation>Lerroa, zirkulua edo arkua izan behar du</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Hautatu lerro, zirkulu edo arku bat eta sakatu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Hautatu entitate bakarra.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

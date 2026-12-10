@@ -992,6 +992,14 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>MUST be a line, circle or arc</source>
         <translation>SKAL være en linje, cirkel eller bue</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Vælg en linje, cirkel eller bue, og tryk på Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vælg kun ét objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

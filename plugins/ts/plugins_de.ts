@@ -996,6 +996,14 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
         <source>MUST be a line, circle or arc</source>
         <translation>NICHT eine Linie, Kreis oder Bogen sein</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Wählen Sie eine Linie, einen Kreis oder einen Bogen aus und drücken Sie die Eingabetaste.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Wählen Sie nur ein Objekt aus.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

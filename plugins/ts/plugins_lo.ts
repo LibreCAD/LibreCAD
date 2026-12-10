@@ -998,6 +998,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ຕ້ອງເປັນ ເສັ້ນຊື່, ວົງມົນ ຫຼື ເສັ້ນໂຄ້ງ</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ເລືອກເສັ້ນຊື່, ວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງມົນ ແລ້ວກົດ return</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ເລືອກພຽງໜຶ່ງວັດຖຸເທົ່ານັ້ນ.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

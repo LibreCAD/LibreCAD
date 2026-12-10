@@ -1000,6 +1000,14 @@ Prvá méta, druhá méta, prvý cieľ, druhý cieľ.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSÍ byť priamka, kružnica alebo oblúk</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Vyberte čiaru, kružnicu alebo oblúk a stlačte kláves Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte iba jeden objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

@@ -996,6 +996,14 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>MUST be a line, circle or arc</source>
         <translation>Måste vara en linje, cirkel eller båge</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Välj en linje, cirkel eller båge och tryck på Retur</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Välj endast ett objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

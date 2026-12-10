@@ -1000,6 +1000,14 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>MUST be a line, circle or arc</source>
         <translation>Peab olema joon, ring või kaar</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Valige joon, ringjoon või kaar ja vajutage Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valige ainult üks element.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

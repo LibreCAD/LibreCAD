@@ -1000,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ต้องเป็นเส้น วงกลม หรือส่วนโค้ง</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>เลือกเส้นตรง, วงกลม หรือส่วนโค้ง แล้วกด Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>เลือกวัตถุเพียงรายการเดียว</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

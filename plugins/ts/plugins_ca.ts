@@ -998,6 +998,14 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSAR ser una recta, cercle o arc</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Seleccioneu una línia, un cercle o un arc i premeu Retorn</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccioneu només una entitat.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

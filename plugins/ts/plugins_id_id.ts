@@ -1000,6 +1000,14 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>MUST be a line, circle or arc</source>
         <translation>HARUS berupa garis, lingkaran, atau busur</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Pilih garis, lingkaran, atau busur dan tekan Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Pilih hanya satu entitas.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

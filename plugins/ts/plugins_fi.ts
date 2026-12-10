@@ -1000,6 +1000,14 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>MUST be a line, circle or arc</source>
         <translation>PITÄÄ olla viiva, ympyrä tai kaari</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Valitse viiva, ympyrä tai kaari ja paina Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valitse vain yksi kohde.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
