@@ -6908,7 +6908,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1117"/>
         <source>restores the program to its original state</source>
-        <translation>Restores the program to its original state</translation>
+        <translation>Programa jatorrizko egoerara leheneratzen du</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
@@ -7166,7 +7166,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="143"/>
         <source>Raster Image export</source>
-        <translation>Raster Image Export</translation>
+        <translation>Raster irudiak esportatu</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="155"/>
@@ -16262,7 +16262,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="131"/>
         <source>Zoom panning</source>
-        <translation>Zoom Panning</translation>
+        <translation>Ikuspegia desplazatu</translation>
     </message>
 </context>
 <context>
