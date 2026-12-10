@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>再选择一个圆吗？</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>单击圆以更改其直径。
+按 Esc 完成选择。</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>选择要更改直径的圆：
+
+注意：在此 LibreCAD 版本中，插件多选不可靠。
+请使用以下方法之一：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

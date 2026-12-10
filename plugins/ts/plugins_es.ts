@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>¿Seleccionar otro círculo?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Pulse un círculo para cambiar su diámetro.
+Pulse Esc para terminar la selección.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Seleccione los círculos cuyo diámetro desea cambiar:
+
+NOTA: en esta versión de LibreCAD, la selección múltiple de complementos no es fiable.
+Use uno de estos métodos:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

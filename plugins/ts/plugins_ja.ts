@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>別の円を選択しますか？</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>直径を変更する円をクリックしてください。
+Esc キーで選択を終了します。</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>直径を変更する円を選択してください：
+
+注：この LibreCAD 版では、プラグインによる複数選択は不安定です。
+次のいずれかの方法を使用してください：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

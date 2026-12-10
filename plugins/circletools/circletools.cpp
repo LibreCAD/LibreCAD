@@ -481,7 +481,7 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
 
     return true;
 }
-static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<Plug_Entity*>& outSel, const QString& purpose) {
+static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<Plug_Entity*>& outSel) {
     outSel.clear();
     if (!doc) return false;
 
@@ -495,8 +495,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
         // Right-click behavior is inconsistent across builds (can crash in some setups),
         // therefore we finish picking with ESC / cancel, or with the dialog below.
         Plug_Entity* ent = doc->getEnt(
-            QStringLiteral("Click a CIRCLE to %1.\nPress ESC to finish picking.")
-                .arg(purpose)
+            CircleToolsPlugin::tr("Click a circle to change its diameter.\nPress Esc to finish selecting.")
         );
 
         if (!ent) break; // ESC / cancel => finish
@@ -551,17 +550,15 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
 
 static bool collectCirclesForBatchOps(Document_Interface* doc,
                                       QWidget* parent,
-                                      QList<Plug_Entity*>& outSel,
-                                      const QString& purpose) {
+                                      QList<Plug_Entity*>& outSel) {
     outSel.clear();
     if (!doc) return false;
 
     QMessageBox box(parent);
     box.setWindowTitle(QStringLiteral("CircleTools"));
-    box.setText(QStringLiteral("Select circles to %1:\n\n"
-                               "NOTE: In your LibreCAD build, plugin multi-select is unreliable.\n"
-                               "Use one of these methods:")
-                    .arg(purpose));
+    box.setText(CircleToolsPlugin::tr("Select circles to change their diameter:\n\n"
+                                   "NOTE: In your LibreCAD build, plugin multi-select is unreliable.\n"
+                                   "Use one of these methods:"));
     box.setTextFormat(Qt::PlainText);
 
     QPushButton* bWin = box.addButton(CircleToolsPlugin::tr("Window (2 points)"), QMessageBox::ActionRole);
@@ -574,7 +571,7 @@ static bool collectCirclesForBatchOps(Document_Interface* doc,
         return windowSelectCirclesBy2Points(doc, parent, outSel);
     }
     if (box.clickedButton() == bPick) {
-        return pickCirclesByClick(doc, parent, outSel, purpose);
+        return pickCirclesByClick(doc, parent, outSel);
     }
     return false;
 }
@@ -836,7 +833,7 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
     logLine(QStringLiteral("BEFORE %1").arg(statsText(statsBefore)));
 
 	QList<Plug_Entity*> sel;
-	if (!collectCirclesForBatchOps(doc, parent, sel, QStringLiteral("change DIAMETER"))) return;
+	if (!collectCirclesForBatchOps(doc, parent, sel)) return;
 
     qreal newDia = 0.0;
     if (!doc->getReal(&newDia, CircleToolsPlugin::tr("New diameter (drawing units):"), title)) {

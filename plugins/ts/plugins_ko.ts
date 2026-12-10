@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>원을 하나 더 선택하시겠습니까?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>지름을 변경할 원을 클릭하세요.
+Esc를 눌러 선택을 마칩니다.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>지름을 변경할 원을 선택하세요:
+
+참고: 이 LibreCAD 빌드에서는 플러그인의 다중 선택을 신뢰할 수 없습니다.
+다음 방법 중 하나를 사용하세요:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
