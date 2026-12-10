@@ -380,6 +380,42 @@
         <source>in point</source>
         <translation>titik</translation>
     </message>
+    <message>
+        <source>POINT</source>
+        <translation>TITIK</translation>
+    </message>
+    <message>
+        <source>LINE</source>
+        <translation>GARIS</translation>
+    </message>
+    <message>
+        <source>ARC</source>
+        <translation>BUSUR</translation>
+    </message>
+    <message>
+        <source>CIRCLE</source>
+        <translation>LINGKARAN</translation>
+    </message>
+    <message>
+        <source>ELLIPSE</source>
+        <translation>ELIPS</translation>
+    </message>
+    <message>
+        <source>radius</source>
+        <translation>jari-jari</translation>
+    </message>
+    <message>
+        <source>area</source>
+        <translation>luas</translation>
+    </message>
+    <message>
+        <source>Angle in XY plane</source>
+        <translation>sudut pada bidang XY</translation>
+    </message>
+    <message>
+        <source>Inc.</source>
+        <translation>selisih</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
