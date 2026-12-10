@@ -13383,6 +13383,14 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>Kantlinje (stor)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>guld</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

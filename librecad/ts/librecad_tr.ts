@@ -13440,6 +13440,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>Geniş kesikli sınır çizgisi</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>altın</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>turuncu</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>pembe</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

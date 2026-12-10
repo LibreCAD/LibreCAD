@@ -13445,6 +13445,18 @@ Haluatko korvata sen?</translation>
         <source>Border (large)</source>
         <translation>Reunus (suuri)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>kulta</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranssi</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>pinkki</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

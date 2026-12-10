@@ -13414,6 +13414,18 @@ Tahad sa seda asendada?</translation>
         <source>Border (large)</source>
         <translation>Piirijoon (suur)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>kuldne</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranž</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>roosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

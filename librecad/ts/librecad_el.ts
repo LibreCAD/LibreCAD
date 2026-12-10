@@ -13449,6 +13449,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>Αξονική (μεγάλη)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>χρυσαφί</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>πορτοκαλί</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>ροζ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

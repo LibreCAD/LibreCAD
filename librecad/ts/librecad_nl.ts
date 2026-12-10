@@ -13433,6 +13433,14 @@ Wilt u het vervangen?</translation>
         <source>Border (large)</source>
         <translation>Rand (groot)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>goud</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>roze</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13479,6 +13479,18 @@ Přejete si ho přepsat?</translation>
         <source>Divide (large)</source>
         <translation>Čerchovaná, dvě tečky (dlouhá)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>zlatá</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranžová</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>růžová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13471,6 +13471,18 @@ Voleu substituir-ho?</translation>
         <source>Border (large)</source>
         <translation>Vora (gran)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>or</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>taronja</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

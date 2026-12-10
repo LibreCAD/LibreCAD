@@ -13443,6 +13443,18 @@ Ali ga želite nadomestiti?</translation>
         <source>Border (large)</source>
         <translation>Obroba (velika)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>zlata</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranžna</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>roza</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13470,6 +13470,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>边界线（大）</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>金色</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>橙色</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>粉色</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13412,6 +13412,18 @@ Chcete ho nahradiť?</translation>
         <source>Border (large)</source>
         <translation>Okrajová (veľká)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>zlatá</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranžová</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>ružová</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

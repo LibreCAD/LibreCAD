@@ -13469,6 +13469,18 @@ Vuoi sovrascrivere?</translation>
         <source>Divide (large)</source>
         <translation>Tratto due punti ingrandita</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>oro</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>arancione</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

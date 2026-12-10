@@ -13442,6 +13442,14 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Border (large)</source>
         <translation>Batas (besar)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>emas</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranye</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13415,6 +13415,14 @@ Quere reemprazalo?</translation>
         <source>Border</source>
         <translation>A dobre trazo e punto</translation>
     </message>
+    <message>
+        <source>orange</source>
+        <translation>laranxa</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

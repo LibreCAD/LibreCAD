@@ -335,6 +335,11 @@ void LC_PenInfoRegistry::registerLineTypes(){
  * Also, we register names for standard colors as they are used in LibreCAD
  */
 void LC_PenInfoRegistry::registerColorNames(){
+    // QColor supplies these names dynamically, so mark them for translation extraction.
+    (void)QT_TRANSLATE_NOOP("QObject", "gold");
+    (void)QT_TRANSLATE_NOOP("QObject", "orange");
+    (void)QT_TRANSLATE_NOOP("QObject", "pink");
+
     // register QT colors
     const QStringList &colorNamesList = QColor::colorNames();
     int count = colorNamesList.count();

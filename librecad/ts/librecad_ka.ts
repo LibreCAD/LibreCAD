@@ -13404,6 +13404,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>საზღვარი (დიდი)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>ოქროსფერი</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>ნარინჯისფერი</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>ვარდისფერი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

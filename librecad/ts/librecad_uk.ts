@@ -13459,6 +13459,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>Гранична (велика)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>золотий</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>помаранчевий</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>рожевий</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

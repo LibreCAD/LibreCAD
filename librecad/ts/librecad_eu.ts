@@ -13447,6 +13447,18 @@ Ordeztu nahi duzu?</translation>
         <source>Border (large)</source>
         <translation>Ertza (handia)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>urre-kolorea</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>laranja</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>arrosa</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

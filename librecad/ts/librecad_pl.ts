@@ -13450,6 +13450,18 @@ Czy chcesz zastąpić?</translation>
         <source>Border (large)</source>
         <translation>Obwódka (duża)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>złoty</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>pomarańczowy</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>różowy</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13553,6 +13553,18 @@ Do you want to replace it?</source>
         <source>Divide (large)</source>
         <translation>二点鎖線 (大)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>金</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>橙</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>ピンク</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

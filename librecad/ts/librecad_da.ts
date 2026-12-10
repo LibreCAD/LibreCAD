@@ -13386,6 +13386,10 @@ Vil du overskrive den?</translation>
         <source>Border (large)</source>
         <translation>Ramme (stor)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>guld</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

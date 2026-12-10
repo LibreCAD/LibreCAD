@@ -13454,6 +13454,18 @@ Lecseréli?</translation>
         <source>Border (large)</source>
         <translation>Határ (nagy)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>arany</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>narancssárga</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rózsaszín</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

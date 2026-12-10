@@ -13445,6 +13445,18 @@ Vai vēlaties to aizvietot?</translation>
         <source>Border (large)</source>
         <translation>Mala (liela)</translation>
     </message>
+    <message>
+        <source>gold</source>
+        <translation>zelta</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>oranžs</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rozā</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
