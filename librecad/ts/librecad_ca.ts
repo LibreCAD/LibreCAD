@@ -14028,7 +14028,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="181"/>
         <source>Moment of Inertia</source>
-        <translation type="unfinished"></translation>
+        <translation>Moment d’inèrcia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="187"/>
@@ -14078,13 +14078,13 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="247"/>
         <source>Principal Axes</source>
-        <translation type="unfinished"></translation>
+        <translation>Eixos principals</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="257"/>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="267"/>
         <source>Maximum principal second moment of area</source>
-        <translation type="unfinished"></translation>
+        <translation>Moment quadràtic principal màxim de l’àrea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="260"/>
@@ -14095,7 +14095,7 @@ Esteu segur que voleu descartar els canvis?</translation>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="277"/>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="287"/>
         <source>Minimum principal second moment of area</source>
-        <translation type="unfinished"></translation>
+        <translation>Moment quadràtic principal mínim de l’àrea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="280"/>
@@ -14105,22 +14105,22 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="300"/>
         <source>Axis Angle (°):</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’eix (°):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="307"/>
         <source>Angle of the minimum principal axis from the x-axis, degrees</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de l’eix principal mínim respecte de l’eix X, en graus</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="317"/>
         <source>Indicates if the moment of inertia matrix is degenerate (I₁ ≈ I₂)</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica si la matriu de moments d’inèrcia és degenerada (I₁ ≈ I₂)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="320"/>
         <source>Degenerate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Degenerat:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="327"/>

@@ -13486,7 +13486,7 @@ Tem a certeza que vai descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="40"/>
         <source>No Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Nenhuma seleção</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="55"/>
@@ -13541,7 +13541,7 @@ Tem a certeza que vai descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="88"/>
         <source>Hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hipérbole</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="89"/>
@@ -13571,7 +13571,7 @@ Tem a certeza que vai descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="94"/>
         <source>Dimension Angular</source>
-        <translation type="unfinished"></translation>
+        <translation>Cota angular</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="95"/>
@@ -13611,7 +13611,7 @@ Tem a certeza que vai descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="102"/>
         <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Referência de bloco</translation>
     </message>
 </context>
 <context>

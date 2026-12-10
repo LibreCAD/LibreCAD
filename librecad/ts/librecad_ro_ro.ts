@@ -14029,7 +14029,7 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="181"/>
         <source>Moment of Inertia</source>
-        <translation type="unfinished"></translation>
+        <translation>Moment de inerție</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="187"/>
@@ -14079,13 +14079,13 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="247"/>
         <source>Principal Axes</source>
-        <translation type="unfinished"></translation>
+        <translation>Axe principale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="257"/>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="267"/>
         <source>Maximum principal second moment of area</source>
-        <translation type="unfinished"></translation>
+        <translation>Momentul pătratic principal maxim al ariei</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="260"/>
@@ -14096,7 +14096,7 @@ Sigur doriți să renunțați la modificări?</translation>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="277"/>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="287"/>
         <source>Minimum principal second moment of area</source>
-        <translation type="unfinished"></translation>
+        <translation>Momentul pătratic principal minim al ariei</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="280"/>
@@ -14106,22 +14106,22 @@ Sigur doriți să renunțați la modificări?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="300"/>
         <source>Axis Angle (°):</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghiul axei (°):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="307"/>
         <source>Angle of the minimum principal axis from the x-axis, degrees</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghiul axei principale minime față de axa X, în grade</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="317"/>
         <source>Indicates if the moment of inertia matrix is degenerate (I₁ ≈ I₂)</source>
-        <translation type="unfinished"></translation>
+        <translation>Indică dacă matricea momentelor de inerție este degenerată (I₁ ≈ I₂)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="320"/>
         <source>Degenerate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Degenerat:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="327"/>
