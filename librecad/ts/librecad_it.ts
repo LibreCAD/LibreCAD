@@ -17318,5 +17318,16 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>Specificare il secondo punto</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Selezionare la linea</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Selezionare cerchio o arco</translation>
+    </message>
 </context>
 </TS>

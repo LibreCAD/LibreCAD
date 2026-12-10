@@ -17329,5 +17329,21 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>選取第二條線</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>選擇線段</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>選擇圓形或圓弧</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>選擇圓弧或橢圓弧</translation>
+    </message>
 </context>
 </TS>

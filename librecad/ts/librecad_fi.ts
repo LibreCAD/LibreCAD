@@ -17324,5 +17324,21 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select circle, arc or ellipse</source>
         <translation>Valitse ympyrä, kaari tai ellipsi</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Valitse viiva</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Valitse ympyrä tai kaari</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Valitse kaari tai ellipsikaari</translation>
+    </message>
 </context>
 </TS>

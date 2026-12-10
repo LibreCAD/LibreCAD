@@ -17306,5 +17306,21 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Specificați punctul de inserare</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Alegeți linia</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Alegeți cercul sau arcul</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Alegeți arcul sau arcul elipsei</translation>
+    </message>
 </context>
 </TS>

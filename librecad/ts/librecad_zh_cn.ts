@@ -17329,5 +17329,21 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>选择圆、圆弧或椭圆</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>选择直线</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>选择圆或弧</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>选择弧或椭圆弧</translation>
+    </message>
 </context>
 </TS>

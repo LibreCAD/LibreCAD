@@ -17315,5 +17315,21 @@ Bu blok eklenemez.</translation>
         <source>Specify insertion point</source>
         <translation>Yerleştirileceği noktayı belirtin</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Çizgiyi Seç</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Çember veya yay seçin</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Yay veya elips yayı seçin</translation>
+    </message>
 </context>
 </TS>

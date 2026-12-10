@@ -17297,5 +17297,21 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify insertion point</source>
         <translation>Angiv indsætningspunkt</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Vælg linje</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Vælg cirkel eller bue</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Vælg bue eller ellipsebue</translation>
+    </message>
 </context>
 </TS>

@@ -17319,5 +17319,21 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Вкажіть точку вставки</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Виберіть лінію</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Виберіть коло або дугу</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Виберіть дугу або дугу еліпса</translation>
+    </message>
 </context>
 </TS>

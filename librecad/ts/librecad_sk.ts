@@ -17313,5 +17313,16 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Zadajte bod vloženia</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Vybrať čiaru</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Vyberte kružnicu alebo oblúk</translation>
+    </message>
 </context>
 </TS>

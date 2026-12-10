@@ -17404,5 +17404,21 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>円、円弧、または楕円を選択</translation>
     </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>線を選択</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>円または円弧を選択</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>円弧または楕円弧を選択</translation>
+    </message>
 </context>
 </TS>
