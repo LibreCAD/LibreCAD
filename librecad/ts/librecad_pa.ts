@@ -4295,6 +4295,26 @@ Printer settings:
         <source>Shift+Right-Click</source>
         <translation>Shift+ਸੱਜਾ ਕਲਿੱਕ</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>ਮਾਊਸ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>ਗ੍ਰਾਫਿਕਸ ਟੈਬਲੈੱਟ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>ਟ੍ਰੈਕਪੈਡ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>ਟੱਚਸਕ੍ਰੀਨ</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

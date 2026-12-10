@@ -4295,6 +4295,26 @@ Printer settings:
         <source>Shift+Right-Click</source>
         <translation>Shift+按右鍵</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>滑鼠</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>繪圖板</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>觸控板</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>觸控螢幕</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

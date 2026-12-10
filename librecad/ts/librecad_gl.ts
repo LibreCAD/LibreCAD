@@ -4295,6 +4295,26 @@ Configuración da impresora:
         <source>Shift+Right-Click</source>
         <translation>Maiús+Clic dereito</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Rato</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tableta gráfica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Panel táctil</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Pantalla táctil</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

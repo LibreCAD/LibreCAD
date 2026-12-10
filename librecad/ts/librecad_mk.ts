@@ -4295,6 +4295,26 @@ Printer settings:
         <source>Shift+Right-Click</source>
         <translation>Shift+Десен клик</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Мишка</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Графичка табла</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Подлога на допир</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Екран на допир</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

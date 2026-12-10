@@ -4295,6 +4295,26 @@ Yazıcı ayarları:
         <source>Shift+Right-Click</source>
         <translation>Shift+Sağ tıklama</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Fare</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Grafik tablet</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Dokunmatik yüzey</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Dokunmatik ekran</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

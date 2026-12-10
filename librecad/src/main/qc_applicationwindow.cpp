@@ -4295,7 +4295,10 @@ void QC_ApplicationWindow::showDeviceOptions()
     auto layout = new QVBoxLayout;
     auto device_combo = new ComboBoxOption(&dlg);
     device_combo->setTitle(tr("Device"));
-    device_combo->setOptionsList(QStringList({"Mouse", "Tablet", "Trackpad", "Touchscreen"}));
+    device_combo->setOptionsList({{tr("Mouse"), "Mouse"},
+                                  {tr("Tablet"), "Tablet"},
+                                  {tr("Trackpad"), "Trackpad"},
+                                  {tr("Touchscreen"), "Touchscreen"}});
     device_combo->setCurrentOption(settings.value("Hardware/Device", "Mouse").toString());
     layout->addWidget(device_combo);
     dlg.setLayout(layout);

@@ -4294,6 +4294,26 @@ Printer settings:
         <source>Shift+Right-Click</source>
         <translation>Shift+ຄລິກຂວາ</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>ເມົາສ໌</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>ແທັບເລັດສຳລັບວາດຮູບ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>ແຜ່ນຮອງສຳຜັດ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>ໜ້າຈໍສຳຜັດ</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

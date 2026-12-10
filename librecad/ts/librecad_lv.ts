@@ -4295,6 +4295,26 @@ Printera iestatījumi:
         <source>Shift+Right-Click</source>
         <translation>Shift+Labais klikšķis</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Pele</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Grafiskais planšetdators</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Skārienpaliktnis</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Skārienekrāns</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

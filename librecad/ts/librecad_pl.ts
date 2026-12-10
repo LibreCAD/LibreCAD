@@ -4295,6 +4295,26 @@ Ustawienia drukarki:
         <source>Shift+Right-Click</source>
         <translation>Shift+kliknięcie prawym przyciskiem</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Mysz</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tablet graficzny</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Panel dotykowy</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Ekran dotykowy</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

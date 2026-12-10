@@ -4295,6 +4295,26 @@ Printer settings:
         <source>Shift+Right-Click</source>
         <translation>Shift+მარჯვენა დაწკაპუნება</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>მაუსი</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>გრაფიკული ტაბლეტი</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>სენსორული პანელი</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>სენსორული ეკრანი</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

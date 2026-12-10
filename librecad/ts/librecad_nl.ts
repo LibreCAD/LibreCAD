@@ -4292,6 +4292,21 @@ Printerinstellingen:
         <source>Shift+Right-Click</source>
         <translation>Shift+Rechtsklikken</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Muis</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tekentablet</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Aanraakscherm</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

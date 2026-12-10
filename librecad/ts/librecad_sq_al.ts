@@ -4295,6 +4295,26 @@ Cilësimet e printerit:
         <source>Shift+Right-Click</source>
         <translation>Shift+Klikim i djathtë</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Miu</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tabletë grafike</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Panel me prekje</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Ekran me prekje</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

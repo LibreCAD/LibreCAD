@@ -4295,6 +4295,26 @@ Nyomtatóbeállítások:
         <source>Shift+Right-Click</source>
         <translation>Shift+jobb kattintás</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Egér</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Digitalizáló tábla</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Érintőpad</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Érintőképernyő</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

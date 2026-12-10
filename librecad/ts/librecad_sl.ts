@@ -4294,6 +4294,26 @@ Nastavitve tiskalnika:
         <source>Shift+Right-Click</source>
         <translation>Shift+Desni klik</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Miš</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Grafična tablica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Sledilna ploščica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Zaslon na dotik</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

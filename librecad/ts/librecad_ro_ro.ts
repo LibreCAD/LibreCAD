@@ -4295,6 +4295,21 @@ Setări imprimantă:
         <source>Shift+Right-Click</source>
         <translation>Shift+Clic dreapta</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tabletă grafică</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Panou tactil</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Ecran tactil</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

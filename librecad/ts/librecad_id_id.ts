@@ -4295,6 +4295,21 @@ Pengaturan printer:
         <source>Shift+Right-Click</source>
         <translation>Shift+Klik kanan</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Tetikus</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tablet grafis</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Layar sentuh</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

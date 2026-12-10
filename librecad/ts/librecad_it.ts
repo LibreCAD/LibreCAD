@@ -4299,6 +4299,21 @@ Impostazioni stampante:
         <source>Shift+Right-Click</source>
         <translation>Maiusc+Clic destro</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tavoletta grafica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Touchpad</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Schermo tattile</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

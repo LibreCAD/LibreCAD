@@ -4294,6 +4294,26 @@ Inprimagailuaren ezarpenak:
         <source>Shift+Right-Click</source>
         <translation>Shift+Eskuineko klika</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Sagua</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tableta grafikoa</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Ukipen-panela</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Ukipen-pantaila</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

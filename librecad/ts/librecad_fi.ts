@@ -4295,6 +4295,26 @@ Tulostimen asetukset:
         <source>Shift+Right-Click</source>
         <translation>Vaihto+oikea napsautus</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Hiiri</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Piirtopöytä</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Kosketuslevy</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Kosketusnäyttö</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>
