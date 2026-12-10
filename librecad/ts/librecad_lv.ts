@@ -17510,5 +17510,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Norādīt platumu</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Izvēlēties līniju</translation>
+    </message>
 </context>
 </TS>

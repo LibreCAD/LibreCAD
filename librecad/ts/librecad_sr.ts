@@ -17514,5 +17514,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Изаберите крајњу тачку размака</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Изаберите линију</translation>
+    </message>
 </context>
 </TS>

@@ -17485,5 +17485,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Kaare või ellipsikaare valimine</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Vali joon</translation>
+    </message>
 </context>
 </TS>

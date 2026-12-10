@@ -17545,5 +17545,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Изберете лак или дел од елипса</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Изберете линија</translation>
+    </message>
 </context>
 </TS>

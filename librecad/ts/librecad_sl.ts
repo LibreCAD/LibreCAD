@@ -17509,5 +17509,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Navedite širino</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Izberi črto</translation>
+    </message>
 </context>
 </TS>

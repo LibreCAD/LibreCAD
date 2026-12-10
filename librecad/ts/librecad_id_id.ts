@@ -17516,5 +17516,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Pilih busur atau busur elips</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Pilih garis</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Pilih lingkaran atau busur</translation>
+    </message>
 </context>
 </TS>

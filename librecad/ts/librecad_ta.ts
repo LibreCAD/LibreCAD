@@ -17488,5 +17488,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>அகலத்தை குறிப்பிடவும்</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>

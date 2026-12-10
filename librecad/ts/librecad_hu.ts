@@ -17518,5 +17518,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify width</source>
         <translation>Adja meg a szélességet</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Válasszon ki egy kört vagy ívet</translation>
+    </message>
 </context>
 </TS>

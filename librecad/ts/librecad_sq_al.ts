@@ -17450,5 +17450,13 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Zgjidh një hark ose hark eliptik</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Zgjidh vijën</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Zgjidh një rreth ose hark</translation>
+    </message>
 </context>
 </TS>

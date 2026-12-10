@@ -17535,5 +17535,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>ລະບຸຄວາມກວ້າງ</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>ເລືອກເສັ້ນ</translation>
+    </message>
 </context>
 </TS>

@@ -17491,5 +17491,13 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>กําหนดความกว้าง</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>เลือกเส้น</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>เลือกวงกลมหรือส่วนโค้ง</translation>
+    </message>
 </context>
 </TS>

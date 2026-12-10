@@ -17473,5 +17473,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Especificar o ancho</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Seleccione liña</translation>
+    </message>
 </context>
 </TS>

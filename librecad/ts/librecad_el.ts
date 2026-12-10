@@ -17526,5 +17526,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Επιλέξτε τόξο ή τόξο έλλειψης</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Επιλογή γραμμής</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Επιλογή κύκλου ή τόξου</translation>
+    </message>
 </context>
 </TS>
