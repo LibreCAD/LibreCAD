@@ -17274,5 +17274,13 @@ Ky bllok nuk mund të futet.</translation>
         <source>Specify insertion point</source>
         <translation>Specifikoni pikën e futjes</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Specifikoni pikën e parë</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Specifikoni pikën e dytë</translation>
+    </message>
 </context>
 </TS>

@@ -17306,5 +17306,9 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>Одаберите другу линију</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Одредите прву тачку</translation>
+    </message>
 </context>
 </TS>

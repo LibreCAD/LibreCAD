@@ -17281,5 +17281,13 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>Zvoľte druhú čiaru</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Zvoľte prvý bod</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zvoľte druhý bod</translation>
+    </message>
 </context>
 </TS>

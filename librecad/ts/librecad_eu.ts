@@ -17290,5 +17290,13 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select circle, arc or ellipse</source>
         <translation>Hautatu zirkulua, arkua edo elipsea</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Zehaztu lehen puntua</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zehaztu bigarren puntua</translation>
+    </message>
 </context>
 </TS>

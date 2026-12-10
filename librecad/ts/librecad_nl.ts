@@ -17275,5 +17275,13 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>Selecteer tweede lijn</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Specificeer eerste punt</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Specificeer tweede punt</translation>
+    </message>
 </context>
 </TS>

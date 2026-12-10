@@ -17253,5 +17253,13 @@ This block cannot be inserted.</source>
         <source>Select first line</source>
         <translation>Välj första linjen</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Ange första punkten</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Ange andra punkten</translation>
+    </message>
 </context>
 </TS>

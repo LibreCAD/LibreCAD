@@ -17307,5 +17307,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>ਚੱਕਰ, ਚਾਪ ਜਾਂ ਅੰਡਾਕਾਰ ਚੁਣੋ</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>ਪਹਿਲਾ ਬਿੰਦੂ ਨਿਰਧਾਰਤ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>ਦੂਜਾ ਬਿੰਦੂ ਨਿਰਧਾਰਤ ਕਰੋ</translation>
+    </message>
 </context>
 </TS>

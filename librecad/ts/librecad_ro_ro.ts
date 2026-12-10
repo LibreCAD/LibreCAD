@@ -17279,5 +17279,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>Selectati un obiect de tip cerc, arc sau elipsa</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Specificați primul punct</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Specificați al doilea punct</translation>
+    </message>
 </context>
 </TS>

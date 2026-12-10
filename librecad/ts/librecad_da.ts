@@ -17269,5 +17269,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select circle, arc or ellipse</source>
         <translation>Vælg cirkel, bue eller ellipse</translation>
     </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Angiv det andet punkt</translation>
+    </message>
 </context>
 </TS>

@@ -17285,5 +17285,13 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify insertion point</source>
         <translation>Adja meg a beszúrás helyét</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Add meg az első pontot</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Add meg a második pontot</translation>
+    </message>
 </context>
 </TS>

@@ -17274,5 +17274,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>בחר מעגל, קשת או אליפסה</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>הגדר את הנקודה הראשונה</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>הגדר את הנקודה השנייה</translation>
+    </message>
 </context>
 </TS>

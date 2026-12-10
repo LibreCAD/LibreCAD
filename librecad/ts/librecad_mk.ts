@@ -17289,5 +17289,13 @@ This block cannot be inserted.</source>
         <source>Select second line</source>
         <translation>Изберете ја втората линија</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Определете ја првата точка</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Определете ја втората точка</translation>
+    </message>
 </context>
 </TS>

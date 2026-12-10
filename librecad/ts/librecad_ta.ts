@@ -17268,5 +17268,13 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>செருகும் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>முதல் புள்ளியைக் குறிப்பிடவும்</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
+    </message>
 </context>
 </TS>

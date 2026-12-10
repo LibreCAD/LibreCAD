@@ -17295,5 +17295,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>ເລືອກວົງມົນ, ເສັ້ນໂຄ້ງ ຫຼື ວົງຮີ</translation>
     </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>ກຳນົດຈຸດທຳອິດ</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>ກຳນົດຈຸດທີສອງ</translation>
+    </message>
 </context>
 </TS>
