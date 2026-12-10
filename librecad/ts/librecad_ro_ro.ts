@@ -33246,7 +33246,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="91"/>
         <source>Relative point assistant. Use keys to activate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Asistent pentru punct relativ. Taste de activare:</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="92"/>
@@ -33261,22 +33261,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="93"/>
         <source>Offset/Abs X</source>
-        <translation type="unfinished"></translation>
+        <translation>Decalaj/absolut X</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="94"/>
         <source>Offset/Abs Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Decalaj/absolut Y</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="95"/>
         <source>Toggle delta/absolute mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Comută între modurile decalaj și absolut</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="95"/>
         <source>Pick input value from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Alege valoarea de intrare din desen</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="96"/>
@@ -33291,7 +33291,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="98"/>
         <source>Cancel assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Anulează asistentul</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="328"/>
