@@ -17528,4 +17528,11 @@ Denne blok kan ikke indsættes.</translation>
         <translation>Linjer krydser allerede, kan ikke flettes</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Ugyldig værdi</translation>
+    </message>
+</context>
 </TS>

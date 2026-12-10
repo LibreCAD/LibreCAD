@@ -186,7 +186,7 @@ bool LC_ActionDrawStar::doProcessCommand([[maybe_unused]]RS_CommandEvent *e, con
         }
         else {
             processed = false;
-            commandMessageTR("Invalid value");
+            commandMessage(tr("Invalid value"));
         }
     }
     return processed;

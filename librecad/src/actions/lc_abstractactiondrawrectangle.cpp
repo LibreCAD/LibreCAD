@@ -196,7 +196,7 @@ void LC_AbstractActionDrawRectangle::onCoordinateEvent(const RS_Vector &coord, b
                 updateOptions();
                 restoreMainStatus();
             } else {
-                commandMessageTR("Invalid Angle");
+                commandMessage(tr("Invalid Angle"));
                 updateMouseButtonHints();
             }
             break;
@@ -207,7 +207,7 @@ void LC_AbstractActionDrawRectangle::onCoordinateEvent(const RS_Vector &coord, b
                 restoreMainStatus();
             }
             else{
-                commandMessageTR("Invalid radius");
+                commandMessage(tr("Invalid radius"));
                 updateMouseButtonHints();
             }
             break;
@@ -355,7 +355,7 @@ bool LC_AbstractActionDrawRectangle::doProcessCommand(RS_CommandEvent *e, const 
         }
         else {
             processed = false;
-            commandMessageTR("Invalid value");
+            commandMessage(tr("Invalid value"));
         }
     }
     if (processed){

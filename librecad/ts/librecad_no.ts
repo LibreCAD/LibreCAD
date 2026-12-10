@@ -17504,5 +17504,9 @@ This block cannot be inserted.</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>Ugyldig antall stråler, må være i området [3..99]</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>Ugyldig verdi</translation>
+    </message>
 </context>
 </TS>

@@ -17583,5 +17583,9 @@ This block cannot be inserted.</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>Neveljavno število žarkov; dovoljeno območje je [3..99]</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>Neveljavna vrednost</translation>
+    </message>
 </context>
 </TS>

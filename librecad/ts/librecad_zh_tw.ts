@@ -17658,5 +17658,24 @@ or [x|y|p|number|edges]</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>星芒數量無效，範圍應在 [3..99]</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>無效的值</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionDrawRectangle</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>無效的值</translation>
+    </message>
+    <message>
+        <source>Invalid Angle</source>
+        <translation>無效的角度</translation>
+    </message>
+    <message>
+        <source>Invalid radius</source>
+        <translation>無效的半徑</translation>
+    </message>
 </context>
 </TS>

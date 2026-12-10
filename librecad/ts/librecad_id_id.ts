@@ -17587,4 +17587,11 @@ This block cannot be inserted.</source>
         <translation>Garis sudah berpotongan, tidak dapat bergabung</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Nilai tidak valid</translation>
+    </message>
+</context>
 </TS>

@@ -17731,5 +17731,24 @@ or [x|y|p|number|edges|distance]</source>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>無効な星芒数です。範囲は [3..99] である必要があります</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>無効な値</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionDrawRectangle</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>無効な値</translation>
+    </message>
+    <message>
+        <source>Invalid Angle</source>
+        <translation>無効な角度</translation>
+    </message>
+    <message>
+        <source>Invalid radius</source>
+        <translation>無効な半径</translation>
+    </message>
 </context>
 </TS>

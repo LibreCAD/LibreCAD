@@ -17598,5 +17598,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Invalid rays number, should be in range [3..99]</source>
         <translation>Virheellinen säteiden määrä, sallittu väli on [3..99]</translation>
     </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>Virheellinen arvo</translation>
+    </message>
 </context>
 </TS>
