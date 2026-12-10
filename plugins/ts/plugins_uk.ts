@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Другий кут вікна (клацніть, щоб вказати точку)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Назва шару порожня.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Цільовий шар (виберіть наявний або введіть новий):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Назва шару:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

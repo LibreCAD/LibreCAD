@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Ikkunan toinen kulma (osoita piste napsauttamalla)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Tason nimi on tyhjä.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Kohdetaso (valitse olemassa oleva taso tai kirjoita uusi):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Tason nimi:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

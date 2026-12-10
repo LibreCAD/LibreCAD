@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Leihoaren bigarren izkina (egin klik puntua zehazteko)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Geruzaren izena hutsik dago.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Helburuko geruza (aukeratu lehendik dagoen bat edo idatzi berri bat):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Geruzaren izena:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

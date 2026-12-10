@@ -103,6 +103,19 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Segon cantó de la finestra (feu clic per indicar el punt)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>El nom de la capa és buit.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Capa de destinació (trieu-ne una d’existent o escriviu-ne una de nova):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nom de la capa:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

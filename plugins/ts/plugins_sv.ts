@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Fönstrets andra hörn (klicka för att ange punkten)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Lagernamnet är tomt.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mållager (välj ett befintligt lager eller skriv ett nytt):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Lagernamn:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

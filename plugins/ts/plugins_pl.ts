@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Drugi narożnik okna (kliknij, aby wskazać punkt)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Nazwa warstwy jest pusta.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Warstwa docelowa (wybierz istniejącą lub wpisz nową):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nazwa warstwy:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Vinduets andre hjørne (klikk for å angi punktet)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Lagnavnet er tomt.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mållag (velg et eksisterende lag eller skriv et nytt):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Lagnavn:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
