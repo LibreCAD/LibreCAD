@@ -17541,5 +17541,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>Изберете крајна точка на празнината</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Изберете лак или дел од елипса</translation>
+    </message>
 </context>
 </TS>

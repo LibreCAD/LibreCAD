@@ -17522,5 +17522,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Προσδιορίστε το πλάτος</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Επιλέξτε τόξο ή τόξο έλλειψης</translation>
+    </message>
 </context>
 </TS>

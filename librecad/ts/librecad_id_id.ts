@@ -17512,5 +17512,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Tentukan lebar</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Pilih busur atau busur elips</translation>
+    </message>
 </context>
 </TS>

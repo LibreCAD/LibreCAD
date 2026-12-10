@@ -17454,5 +17454,9 @@ This block cannot be inserted.</source>
         <source>Specify angle</source>
         <translation>კუთხის მითითება</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>აირჩიეთ რკალი ან ელიფსის რკალი</translation>
+    </message>
 </context>
 </TS>

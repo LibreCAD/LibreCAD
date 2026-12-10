@@ -17446,5 +17446,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Specify width</source>
         <translation>Përcakto gjerësinë</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Zgjidh një hark ose hark eliptik</translation>
+    </message>
 </context>
 </TS>

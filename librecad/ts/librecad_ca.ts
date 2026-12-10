@@ -17521,5 +17521,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Set rays number</source>
         <translation>Estableix el número de raigs</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Seleccioneu un arc o un arc d'el·lipse</translation>
+    </message>
 </context>
 </TS>

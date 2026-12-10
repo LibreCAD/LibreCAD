@@ -17481,5 +17481,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Specify width</source>
         <translation>Määra laius</translation>
     </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Kaare või ellipsikaare valimine</translation>
+    </message>
 </context>
 </TS>
