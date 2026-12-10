@@ -17585,5 +17585,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Specify width</source>
         <translation>Especifica l'amplada</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Selecciona una línia</translation>
+    </message>
 </context>
 </TS>

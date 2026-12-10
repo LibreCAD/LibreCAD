@@ -17570,5 +17570,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Válasszon körívet vagy ellipszisívet</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>Válasszon ki egy vonalat</translation>
+    </message>
 </context>
 </TS>

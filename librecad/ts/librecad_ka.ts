@@ -17522,5 +17522,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>მიუთითეთ სიგანე</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>აირჩიეთ ხაზი</translation>
+    </message>
 </context>
 </TS>

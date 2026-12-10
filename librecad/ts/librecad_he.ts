@@ -17482,5 +17482,9 @@ This block cannot be inserted.</source>
         <source>Select endpoint of gap</source>
         <translation>בחרו את נקודת הסיום של המרווח</translation>
     </message>
+    <message>
+        <source>Select line</source>
+        <translation>בחרו קו</translation>
+    </message>
 </context>
 </TS>

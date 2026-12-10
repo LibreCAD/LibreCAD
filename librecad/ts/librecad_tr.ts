@@ -17547,5 +17547,9 @@ Bu blok eklenemez.</translation>
         <source>Specify width</source>
         <translation>Genişliği belirtin</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Açıyı belirtin</translation>
+    </message>
 </context>
 </TS>

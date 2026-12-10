@@ -17515,5 +17515,9 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>ระบุความยาว</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>ระบุมุม</translation>
+    </message>
 </context>
 </TS>
