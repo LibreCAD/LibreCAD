@@ -17298,5 +17298,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>Изаберите круг, лук или елипсу</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Одаберите прву линију</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Одаберите другу линију</translation>
+    </message>
 </context>
 </TS>

@@ -17249,5 +17249,9 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Ange införingspunkt</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Välj första linjen</translation>
+    </message>
 </context>
 </TS>

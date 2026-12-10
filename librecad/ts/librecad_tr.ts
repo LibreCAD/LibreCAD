@@ -17287,5 +17287,9 @@ Bu blok eklenemez.</translation>
         <source>Select second line</source>
         <translation>İkinci çizgiyi seçin</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>İlk çizgiyi seçin</translation>
+    </message>
 </context>
 </TS>

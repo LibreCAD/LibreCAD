@@ -17301,5 +17301,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>選擇圓、弧或橢圓</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>選取第一條線</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>選取第二條線</translation>
+    </message>
 </context>
 </TS>

@@ -17288,5 +17288,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>اِخْتار دائرة، قوس أو قطْع ناقص</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>اختر الخط الأول</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>اختر الخط الثاني</translation>
+    </message>
 </context>
 </TS>

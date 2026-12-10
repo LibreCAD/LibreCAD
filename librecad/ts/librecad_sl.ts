@@ -17268,5 +17268,13 @@ This block cannot be inserted.</source>
         <source>Specify third point</source>
         <translation>Določite tretjo točko</translation>
     </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Izberite prvo črto</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Izberite drugo črto</translation>
+    </message>
 </context>
 </TS>
