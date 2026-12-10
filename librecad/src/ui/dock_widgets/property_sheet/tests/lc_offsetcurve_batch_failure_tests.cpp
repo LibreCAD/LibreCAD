@@ -6,6 +6,7 @@
 #include "rs_debug.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
+#include "rs_modification.h"
 #include "rs_layer.h"
 #include "rs_settings.h"
 #include <QCoreApplication>
@@ -132,6 +133,47 @@ int error(int code, const char* reason) {
     std::fprintf(stderr, "native-batch-failure: %s code=%d\n", reason, code);
     return code;
 }
+
+int testOffsetPreparationFailures() {
+    std::size_t failures = 0;
+    for (std::size_t ordinal = 1; ordinal < 4096; ++ordinal) {
+        Graphic graphic; graphic.initForNewDocument();
+        auto* first = new RS_Line(&graphic, RS_Vector{0, 0}, RS_Vector{2, 0});
+        auto* second = new RS_Line(&graphic, RS_Vector{0, 2}, RS_Vector{2, 2});
+        graphic.addEntity(first); graphic.addEntity(second);
+        QList<RS_Entity*> sources{first, second};
+        auto sentinel = std::make_unique<RS_Line>(nullptr, RS_Vector{8, 8}, RS_Vector{9, 9});
+        LC_DocumentModificationBatch batch;
+        batch.entitiesToAdd.append(sentinel.get());
+        batch.entitiesToDelete.append(first);
+        batch.setActiveLayer = false; batch.setActivePen = false; batch.success = true;
+        RS_OffsetData data; data.coord = {0, 5}; data.distance = 1; data.keepOriginals = true;
+        data.useCurrentLayer = true; data.useCurrentAttributes = true;
+        bool threw = false;
+        arm(ordinal);
+        try { RS_Modification::offsetWithOutcome(data, sources, true, {}, batch); }
+        catch (const std::bad_alloc&) { threw = true; }
+        armed = false;
+        const bool unchanged = batch.entitiesToAdd.size() == 1 && batch.entitiesToAdd.first() == sentinel.get() &&
+            batch.entitiesToDelete.size() == 1 && batch.entitiesToDelete.first() == first &&
+            !batch.setActiveLayer && !batch.setActivePen && batch.success && graphic.count() == 2 &&
+            !first->isDeleted() && !second->isDeleted() && graphic.countUndoCycles() == 0;
+        const bool completed = batch.entitiesToAdd.size() == 3 && batch.entitiesToAdd.first() == sentinel.get() &&
+            batch.entitiesToDelete.size() == 1 && batch.entitiesToDelete.first() == first &&
+            batch.setActiveLayer && batch.setActivePen && batch.success && graphic.count() == 2 &&
+            !first->isDeleted() && !second->isDeleted() && graphic.countUndoCycles() == 0;
+        for (auto* item : batch.entitiesToAdd) if (item != sentinel.get()) delete item;
+        if (threw) {
+            ++failures;
+            if (!hit || !unchanged) return error(70, "offset failure changed caller batch");
+        } else if (!hit) {
+            if (!completed) return error(73, "offset success did not publish both outputs");
+            std::printf("offset_preparation_std_new_failures=%zu\n", failures);
+            return failures ? 0 : error(71, "no offset allocation failures exercised");
+        }
+    }
+    return error(72, "offset allocation census exceeded");
+}
 }
 
 int main(int argc, char** argv) {
@@ -144,6 +186,7 @@ int main(int argc, char** argv) {
     RS_Settings::init("LibreCAD", "LibreCAD-tests");
     RS_DEBUG->setLevel(RS_Debug::D_WARNING);
     try {
+        if (const int result = testOffsetPreparationFailures()) return result;
         Fixture f;
         arm();
         auto observed = Batch::tryPrepare(f.pending, f.epoch, f.graphic, f.viewport);

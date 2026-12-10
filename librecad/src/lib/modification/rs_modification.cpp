@@ -2193,7 +2193,25 @@ void LC_OffsetBatchPreparation::release() noexcept {
 LC_OffsetBatchOutcome RS_Modification::offsetWithOutcome(const RS_OffsetData& data, const QList<RS_Entity*>& entitiesList,
                                                          const bool forPreviewOnly, const LC_OffsetBatchLimits& limits,
                                                          LC_DocumentModificationBatch& ctx, LC_OffsetPreviewCache* const cache) {
-    return offsetWithOutcomeImpl(data, entitiesList, forPreviewOnly, limits, ctx, cache, nullptr);
+    // Keep generated roots owned until every caller-batch allocation succeeds.
+    // A failed request must not leave partial additions or changed flags in ctx.
+    struct StagedBatch {
+        LC_DocumentModificationBatch batch;
+        bool published = false;
+        ~StagedBatch() { if (!published) qDeleteAll(batch.entitiesToAdd); }
+    } staged;
+    auto outcome = offsetWithOutcomeImpl(data, entitiesList, forPreviewOnly, limits, staged.batch, cache, nullptr);
+    auto added = ctx.entitiesToAdd;
+    auto removed = ctx.entitiesToDelete;
+    added.append(staged.batch.entitiesToAdd);
+    removed.append(staged.batch.entitiesToDelete);
+    ctx.entitiesToAdd.swap(added);
+    ctx.entitiesToDelete.swap(removed);
+    ctx.setActiveLayer = staged.batch.setActiveLayer;
+    ctx.setActivePen = staged.batch.setActivePen;
+    ctx.success = staged.batch.success;
+    staged.published = true;
+    return outcome;
 }
 
 LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData& data, const QList<RS_Entity*>& entitiesList,
@@ -2344,7 +2362,8 @@ LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData
             // highlight is used by trim actions. do not carry over flag
             root->setHighlighted(false);
             result.createdEntities.append(root.get());
-            ctx += preparation ? root.get() : root.release();
+            ctx += root.get();
+            if (!preparation) root.release();
           }
           if (result.complete() && segmentRun == nullptr &&
               (!e->getParent() || (e->getParent()->isDocument() &&
