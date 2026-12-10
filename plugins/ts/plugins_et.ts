@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Kas valida veel üks ringjoon?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klõpsa ringjoont, mille läbimõõtu soovid muuta.
+Valimise lõpetamiseks vajuta Esc.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Vali ringjooned, mille läbimõõtu muuta:
+
+MÄRKUS: selles LibreCADi versioonis on mitmikvalik pluginates ebausaldusväärne.
+Kasuta üht järgmistest viisidest:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

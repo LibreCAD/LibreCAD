@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Vybrať ďalšiu kružnicu?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Kliknite na kružnicu, ktorej priemer chcete zmeniť.
+Stlačením Esc ukončite výber.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Vyberte kružnice, ktorých priemer sa má zmeniť:
+
+POZNÁMKA: V tejto verzii LibreCADu je viacnásobný výber v zásuvných moduloch nespoľahlivý.
+Použite jednu z týchto metód:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Pilih lingkaran lain?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klik lingkaran untuk mengubah diameternya.
+Tekan Esc untuk menyelesaikan pemilihan.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Pilih lingkaran yang diameternya akan diubah:
+
+CATATAN: Pada versi LibreCAD ini, pemilihan ganda oleh plugin tidak andal.
+Gunakan salah satu metode berikut:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

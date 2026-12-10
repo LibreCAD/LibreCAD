@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Başka bir çember seçilsin mi?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Çapını değiştirmek için bir çembere tıklayın.
+Seçimi bitirmek için Esc tuşuna basın.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Çapı değiştirilecek çemberleri seçin:
+
+NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
+Şu yöntemlerden birini kullanın:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

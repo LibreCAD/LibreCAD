@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Kijelöl még egy kört?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Kattintson egy körre az átmérője módosításához.
+A kijelölés befejezéséhez nyomja meg az Esc billentyűt.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Jelölje ki azokat a köröket, amelyek átmérőjét módosítja:
+
+MEGJEGYZÉS: Ebben a LibreCAD-verzióban a bővítményekben a többszörös kijelölés nem megbízható.
+Használja az alábbi módszerek egyikét:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

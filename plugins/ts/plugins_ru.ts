@@ -119,6 +119,23 @@
         <source>Select another circle?</source>
         <translation>Выбрать ещё одну окружность?</translation>
     </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Щёлкните окружность, чтобы изменить её диаметр.
+Нажмите Esc, чтобы завершить выбор.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Выберите окружности, диаметр которых нужно изменить:
+
+ПРИМЕЧАНИЕ: в этой сборке LibreCAD множественный выбор в модулях ненадёжен.
+Используйте один из следующих способов:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
