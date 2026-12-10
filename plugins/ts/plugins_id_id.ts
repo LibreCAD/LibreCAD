@@ -786,6 +786,11 @@ Gunakan pi untuk nilai pi (misalnya (3*pi)).
 Gunakan t atau x sebagai variabel atau parameter dalam persamaan.
 </translation>
     </message>
+    <message>
+        <source>SplinePoints</source>
+        <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
+        <translation>Spline melalui titik</translation>
+    </message>
 </context>
 <context>
     <name>lc_Listdlg</name>

@@ -793,6 +793,11 @@ Use t or x in your equation as a variable/parameter.
 השתמש ב-t או ב-x כמשתנה או כפרמטר במשוואה.
 </translation>
     </message>
+    <message>
+        <source>SplinePoints</source>
+        <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
+        <translation>ספליין דרך נקודות</translation>
+    </message>
 </context>
 <context>
     <name>lc_Listdlg</name>
