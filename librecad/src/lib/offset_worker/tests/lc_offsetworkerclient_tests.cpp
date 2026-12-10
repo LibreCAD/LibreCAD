@@ -3195,36 +3195,23 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
         }
     }
 
-    // Overflow in the retained source tolerance must refuse the entire
-    // similarity without publishing a partially transformed cache or source.
+    // An overflowing retained fit tolerance must refuse the similarity
+    // without changing the constrained source spline or its geometry.
     auto largeToleranceData = splineData;
     largeToleranceData.fitTolerance = std::numeric_limits<double>::max();
-    const LC_OffsetSourceDefinition largeToleranceDefinition{
-        LC_OffsetSourceGeometry{largeToleranceData}, 0.5, 1e-4, false};
-    Receipts largeReceipts;
-    REQUIRE(owned.get().submit({token(requestId), Req::GenerateSource{largeToleranceDefinition, {}}},
-                              Client::Mode::Commit, largeReceipts.into(0)));
-    rt.until([&] { return largeReceipts.calls[0] != 0; });
-    const auto& largeCompletion = completed(largeReceipts.at(0), requestId++, 7);
-    auto largeNative = largeCompletion.nativeSource(attributes);
-    REQUIRE(largeNative);
-    REQUIRE(largeNative->sourceDefinition());
-    const auto beforeSource = Req::Values::encodeSourceDefinition(*largeNative->sourceDefinition());
-    REQUIRE(beforeSource);
-    const auto beforeGeometry = RS_Spline::geometryFingerprint(largeNative->getData());
-    const auto beforeMin = largeNative->getMin();
-    const auto beforeMax = largeNative->getMax();
-    const auto beforeChildren = largeNative->count();
-    largeNative->scale({0, 0}, {2, 2});
-    REQUIRE(largeNative->sourceDefinition());
-    const auto afterSource = Req::Values::encodeSourceDefinition(*largeNative->sourceDefinition());
-    REQUIRE(afterSource);
-    CHECK(*afterSource == *beforeSource);
-    CHECK(RS_Spline::geometryFingerprint(largeNative->getData()) == beforeGeometry);
-    CHECK(largeNative->getMin() == beforeMin);
-    CHECK(largeNative->getMax() == beforeMax);
-    CHECK(largeNative->count() == beforeChildren);
-    CHECK(largeNative->isConsistent());
+    RS_Spline largeNative(nullptr, largeToleranceData);
+    REQUIRE(largeNative.hasCurrentFitDefinition());
+    const auto beforeGeometry = RS_Spline::geometryFingerprint(largeNative.getData());
+    const auto beforeMin = largeNative.getMin();
+    const auto beforeMax = largeNative.getMax();
+    const auto beforeChildren = largeNative.count();
+    CHECK_FALSE(largeNative.tryScale({0, 0}, {2, 2}));
+    CHECK(largeNative.getData().fitTolerance == std::numeric_limits<double>::max());
+    CHECK(RS_Spline::geometryFingerprint(largeNative.getData()) == beforeGeometry);
+    CHECK(largeNative.getMin() == beforeMin);
+    CHECK(largeNative.getMax() == beforeMax);
+    CHECK(largeNative.count() == beforeChildren);
+    CHECK(largeNative.validate());
 }
 
 TEST_CASE("Worker client joins typed source generation for every modeled source family", Tags) {

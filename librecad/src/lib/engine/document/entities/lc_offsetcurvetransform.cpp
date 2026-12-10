@@ -39,6 +39,35 @@ bool sameCache(const RS_SplineData &a, const RS_SplineData &b) {
         a.weights == b.weights && a.knotslist == b.knotslist && a.savedOpenKnots == b.savedOpenKnots;
 }
 
+// Text and dimensions are semantic leaves whose owned containers are display
+// caches (glyphs, stems, arrowheads). Their virtual transforms keep defining
+// data and those caches in sync; a glyph's nested INSERT is not a source edit.
+bool isSemanticContainerLeaf(const RS_Entity &entity) {
+    const auto type = entity.rtti();
+    return RS2::isTextEntity(type) || RS2::isDimensionalEntity(type) ||
+           type == RS2::EntityTolerance || type == RS2::EntityMLeader;
+}
+
+bool descendantInsertEditsSucceeded(const RS_Entity &root) {
+    std::vector<const RS_Entity *> pending{&root};
+    std::unordered_set<const RS_Entity *> seen;
+    std::size_t visits = 0;
+    while (!pending.empty()) {
+        const auto *entity = pending.back();
+        pending.pop_back();
+        if (++visits > MaximumEntities) return false;
+        if (!entity || !seen.insert(entity).second) continue;
+        if (const auto *insert = dynamic_cast<const RS_Insert *>(entity);
+            insert && !insert->lastSourceEditSucceeded()) return false;
+        if (const auto *container = dynamic_cast<const RS_EntityContainer *>(entity)) {
+            if (container->size() > MaximumEntities - visits ||
+                pending.size() > MaximumEntities - visits - container->size()) return false;
+            for (const auto *child : *container) pending.push_back(child);
+        }
+    }
+    return true;
+}
+
 bool knownType(RS_SplineData::SplineType type) {
     using Type = RS_SplineData::SplineType;
     return type == Type::Standard || type == Type::ClampedOpen || type == Type::WrappedClosed;
@@ -416,6 +445,10 @@ bool LC_OffsetCurveTransform::rotateStagedEntity(RS_Entity &entity,
     const auto rotate = [&](auto &&self, RS_Entity &item, unsigned depth, bool vectorMode) -> bool {
         if (++visits > MaximumEntities || depth > MaximumDepth || !seen.insert(&item).second) return false;
         if (dynamic_cast<LC_OffsetCurve *>(&item)) return false;
+        if (isSemanticContainerLeaf(item)) {
+            if (vectorMode) item.rotate(center, angleVector); else item.rotate(center, angle);
+            return descendantInsertEditsSucceeded(item);
+        }
         if (auto *spline = dynamic_cast<RS_Spline *>(&item)) {
             if (typeid(item) != typeid(RS_Spline)) return false;
             return vectorMode ? spline->tryRotate(center, angleVector) : spline->tryRotate(center, angle);
