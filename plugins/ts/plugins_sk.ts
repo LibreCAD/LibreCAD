@@ -78,7 +78,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ak je začiarknutá možnosť 'Zachovajte pôvodné objekty',
+Zarovnanie vybrané objekty skopíruje namiesto ich presunutia.
+
+Ak je začiarknutá možnosť 'Najprv zadajte základné body',
+Zarovnanie vyžiada body v tomto poradí:
+prvý základný bod, druhý základný bod, prvý cieľový bod, druhý cieľový bod.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="79"/>

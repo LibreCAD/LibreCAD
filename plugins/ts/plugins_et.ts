@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kui on märgitud „Säilita algsed objektid”,
+kopeerib joondamine valitud objektid, mitte ei liiguta neid.
+
+Kui on märgitud „Määra esmalt aluspunktid”,
+küsib joondamine joonduspunktid järgmises järjekorras:
+esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>

@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse është zgjedhur 'Ruaj objektet origjinale',
+Rreshtimi do t'i kopjojë objektet e zgjedhura në vend që t'i lëvizë.
+
+Nëse është zgjedhur 'Specifiko pikët bazë së pari',
+Rreshtimi do të kërkojë pikat e rreshtimit në këtë rend:
+pika e parë bazë, pika e dytë bazë, pika e parë e synimit, pika e dytë e synimit.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
