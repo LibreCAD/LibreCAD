@@ -17549,5 +17549,13 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>Изберете линија</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Изберете кружница или лак</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Изберете линија, лак или кружница</translation>
+    </message>
 </context>
 </TS>

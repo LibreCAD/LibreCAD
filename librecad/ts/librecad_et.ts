@@ -17529,5 +17529,13 @@ Seda plokki ei saa lisada.</translation>
         <source>Select line</source>
         <translation>Vali joon</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Vali ringjoon või kaar</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Vali joon, kaar või ringjoon</translation>
+    </message>
 </context>
 </TS>

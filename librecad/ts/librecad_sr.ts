@@ -17562,5 +17562,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Изаберите кружни или елиптични лук</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Изаберите кружницу или лук</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Изаберите линију, лук или кружницу</translation>
+    </message>
 </context>
 </TS>

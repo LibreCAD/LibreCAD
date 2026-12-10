@@ -17557,5 +17557,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Izberite krožni ali eliptični lok</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Izberite krožnico ali lok</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Izberite črto, lok ali krožnico</translation>
+    </message>
 </context>
 </TS>

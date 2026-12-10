@@ -17566,5 +17566,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Izvēlieties riņķa līnijas loku vai elipses loku</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Izvēlieties riņķa līniju vai loku</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Izvēlieties līniju, loku vai riņķa līniju</translation>
+    </message>
 </context>
 </TS>

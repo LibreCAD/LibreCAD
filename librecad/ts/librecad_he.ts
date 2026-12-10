@@ -17470,5 +17470,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>בחרו קשת מעגלית או קשת אליפטית</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>בחרו מעגל או קשת</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>בחרו קו, קשת או מעגל</translation>
+    </message>
 </context>
 </TS>

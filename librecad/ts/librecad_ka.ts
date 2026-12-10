@@ -17506,5 +17506,13 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>მიუთითეთ მომრგვალების რადიუსები (გარე, შიდა)</translation>
     </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>აირჩიეთ წრეწირი ან რკალი</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>აირჩიეთ ხაზი, რკალი ან წრეწირი</translation>
+    </message>
 </context>
 </TS>
