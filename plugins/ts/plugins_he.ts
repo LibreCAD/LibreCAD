@@ -392,6 +392,10 @@
         <source>CONSTRUCTIONLINE</source>
         <translation>קו בנייה</translation>
     </message>
+    <message>
+        <source>Angle in XY plane</source>
+        <translation>זווית במישור XY</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

@@ -328,6 +328,10 @@
         <source>Name</source>
         <translation>Nama</translation>
     </message>
+    <message>
+        <source>in point</source>
+        <translation>titik</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
