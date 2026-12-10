@@ -32902,7 +32902,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="34"/>
         <source>Vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Вертикальні</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="35"/>
@@ -32912,7 +32912,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="41"/>
         <source>Edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Сторони</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="42"/>
@@ -32937,12 +32937,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="62"/>
         <source>Corners</source>
-        <translation type="unfinished"></translation>
+        <translation>Кути</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="62"/>
         <source>Controls how corners of rectangle should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає спосіб креслення кутів прямокутника</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="77"/>
@@ -32952,12 +32952,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="77"/>
         <source>Radius of rounded corners</source>
-        <translation type="unfinished"></translation>
+        <translation>Радіус заокруглення кутів</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="85"/>
         <source>Snap Shift</source>
-        <translation type="unfinished"></translation>
+        <translation>Зсув точки прив’язки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="86"/>
@@ -32972,7 +32972,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="98"/>
         <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, вказані висота й ширина прямокутника визначають відстані між центрами дуг заокруглення кутів; інакше вони визначають зовнішні розміри прямокутника</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="109"/>
@@ -34301,7 +34301,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="60"/>
         <source>Ticks Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Кількість позначок</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="43"/>
@@ -34321,17 +34321,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="53"/>
         <source>Distance between ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Відстань між позначками</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Tick length</source>
-        <translation type="unfinished"></translation>
+        <translation>Довжина позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Length of tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Довжина позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="74"/>
@@ -34378,12 +34378,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Tick Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Точка прив’язки позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Defines which point of tick should be placed to intersection point with selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає, яку точку позначки розмістити в точці перетину з вибраним об’єктом</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
@@ -34393,7 +34393,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
         <source>Offset of tick snap point to intersection point</source>
-        <translation type="unfinished"></translation>
+        <translation>Зсув точки прив’язки позначки відносно точки перетину</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="116"/>
@@ -34408,27 +34408,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Edge Tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Кінцеві позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Defines how ticks on entity edges should be placed. </source>
-        <translation type="unfinished"></translation>
+        <translation>Визначає спосіб розміщення позначок на кінцях об’єкта.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start Circle Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Початковий кут на колі</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start angle for circle from which ticks will start</source>
-        <translation type="unfinished"></translation>
+        <translation>Початковий кут на колі, від якого розміщуються позначки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Розділити</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
