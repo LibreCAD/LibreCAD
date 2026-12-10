@@ -28730,32 +28730,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Has arrowhead</source>
-        <translation type="unfinished"></translation>
+        <translation>Are vârf de săgeată</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Determines whether leader has arrowhead or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Stabilește dacă linia de indicație are vârf de săgeată</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Vertexes count</source>
-        <translation type="unfinished"></translation>
+        <translation>Număr de vârfuri</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Amount of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Numărul de vârfuri</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="62"/>
         <source>Vertex index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicele vârfului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="63"/>
         <source>Index of current vertex of leader</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicele vârfului curent al liniei de indicație</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
@@ -28765,7 +28765,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
         <source>Vertex of leader with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Vârful liniei de indicație cu indicele specificat</translation>
     </message>
 </context>
 <context>
