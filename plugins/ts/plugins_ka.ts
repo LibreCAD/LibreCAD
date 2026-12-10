@@ -1063,7 +1063,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="121"/>
         <source>Draw symmetric face?</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის მეორე სიმეტრიული მხარის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="123"/>
@@ -1093,7 +1093,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="128"/>
         <source>Draw pressure line?</source>
-        <translation type="unfinished"></translation>
+        <translation>წნევის ხაზის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="129"/>
@@ -1103,12 +1103,12 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="131"/>
         <source>Calculate interference?</source>
-        <translation type="unfinished"></translation>
+        <translation>ინტერფერენციის გამოთვლა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="132"/>
         <source>Number of segments to draw (interference)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (ინტერფერენცია)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="134"/>
