@@ -9259,7 +9259,8 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp" line="192"/>
         <source>Invalid value provide for %1 color.
 Please specify a different value.</source>
-        <translation>Invalid value provided for %1 color. Please specify a different value.</translation>
+        <translation>“%1” aukeraren kolorerako balio baliogabea eman da.
+Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_layertreewidget.cpp" line="980"/>
@@ -9341,7 +9342,7 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="1294"/>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="1313"/>
         <source>Are you sure you&apos;d like to proceed?</source>
-        <translation>Are you sure you want to proceed?</translation>
+        <translation>Ziur zaude jarraitu nahi duzula?</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="1295"/>
@@ -9422,6 +9423,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 Bai bada, &quot;Geruzaren arabera&quot; lumak dituzten entitateak geruza berrian aurreko geruzetan bezala ikusiko dira, eta &quot;Geruzaren arabera&quot; balioa ebatzitako lumekin ordeztuko da.
 
 Ez bada, &quot;Geruzaren arabera&quot; balioak mantenduko dira, eta, beraz, helburuko geruzaren lumak definituko du entitate horien luma.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>Sareta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>Nabarmendutako elementua</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>Geruza birtualaren atzeko planoa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>Hautatutako elementuaren atzeko planoa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>Geruza aktiboaren atzeko planoa</translation>
     </message>
 </context>
 <context>
