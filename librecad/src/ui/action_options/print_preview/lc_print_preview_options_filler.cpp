@@ -117,7 +117,7 @@ namespace {
 void LC_PrintPreviewOptionsFiller::createPaperSection(QObject* parent, RS_ActionPrintPreview* action) {
     const auto parentContainer = dynamic_cast<LC_PropertyContainer*>(parent);
     if (parentContainer != nullptr) {
-        const auto paperSection = createSection(parentContainer, {"_secPaper", "Paper", "Print paper settings"});
+        const auto paperSection = createSection(parentContainer, {"_secPaper", tr("Paper"), tr("Print paper settings")});
         createPageFormat(paperSection, action);
         createPageSize(paperSection, action);
         createPrintOrientation(paperSection, action);
