@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Angi referansediameter:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Velg fra tegningen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Angi diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Velg en referansesirkel (venstreklikk).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

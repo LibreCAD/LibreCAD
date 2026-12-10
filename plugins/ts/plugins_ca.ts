@@ -69,6 +69,23 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Indiqueu el diàmetre de referència:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Tria del dibuix</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Introdueix el diàmetre</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Trieu un cercle de referència (clic esquerre).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

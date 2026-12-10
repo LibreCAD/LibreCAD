@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Вкажіть опорний діаметр:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Вибрати з креслення</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ввести діаметр</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Виберіть опорне коло (лівою кнопкою миші).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

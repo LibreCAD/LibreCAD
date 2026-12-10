@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Ange referensdiameter:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Välj från ritningen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ange diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Välj en referenscirkel (vänsterklick).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

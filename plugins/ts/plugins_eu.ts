@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Utzi</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Zehaztu erreferentziako diametroa:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Hautatu marrazkian</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Sartu diametroa</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Hautatu erreferentziako zirkulua (ezkerreko klikaz).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

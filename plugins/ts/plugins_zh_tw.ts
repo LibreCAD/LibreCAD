@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>指定參考直徑：</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>從圖面選取</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>輸入直徑</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>選取參考圓（按一下滑鼠左鍵）。</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

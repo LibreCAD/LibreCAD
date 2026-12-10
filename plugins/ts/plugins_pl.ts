@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Podaj średnicę odniesienia:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Wybierz z rysunku</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Wprowadź średnicę</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Wybierz okrąg odniesienia (lewy przycisk myszy).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
