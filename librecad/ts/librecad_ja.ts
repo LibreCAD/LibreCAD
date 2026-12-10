@@ -13541,6 +13541,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>境界線 (大)</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>二点鎖線 (極小)</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>二点鎖線 (小)</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>二点鎖線 (大)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

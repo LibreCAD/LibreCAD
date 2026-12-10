@@ -13474,6 +13474,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>邊框線 (大)</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>雙點劃線 (極小)</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>雙點劃線 (小)</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>雙點劃線 (大)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

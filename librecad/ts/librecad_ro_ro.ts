@@ -13425,6 +13425,18 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Border (large)</source>
         <translation>Bordură (mare)</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Linie-două puncte (foarte mică)</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>Linie-două puncte (mică)</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>Linie-două puncte (mare)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

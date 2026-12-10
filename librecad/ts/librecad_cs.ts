@@ -13467,6 +13467,18 @@ Přejete si ho přepsat?</translation>
         <source>Border (large)</source>
         <translation>Obrysová (dlouhá)</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Čerchovaná, dvě tečky (velmi krátká)</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>Čerchovaná, dvě tečky (krátká)</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>Čerchovaná, dvě tečky (dlouhá)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

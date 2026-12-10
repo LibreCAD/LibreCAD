@@ -13457,6 +13457,18 @@ Vuoi sovrascrivere?</translation>
         <source>Border (large)</source>
         <translation>Punto due tratti ingrandita</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Tratto due punti ridottissima</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>Tratto due punti ridotta</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>Tratto due punti ingrandita</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

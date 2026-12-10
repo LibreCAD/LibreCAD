@@ -317,9 +317,9 @@ void LC_PenInfoRegistry::registerLineTypes(){
     doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot (small)"), RS2::DashDotLine2);
     doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot (large)"), RS2::DashDotLineX2);
     doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide"), RS2::DivideLine);
-    doRegisterLineType(":ui/linetype05.png", "Divide (tiny)", RS2::DivideLineTiny);
-    doRegisterLineType(":ui/linetype05.png", "Divide (small)", RS2::DivideLine2);
-    doRegisterLineType(":ui/linetype05.png", "Divide (large)", RS2::DivideLineX2);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (tiny)"), RS2::DivideLineTiny);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (small)"), RS2::DivideLine2);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (large)"), RS2::DivideLineX2);
     doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center"), RS2::CenterLine);
     doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (tiny)"), RS2::CenterLineTiny);
     doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (small)"), RS2::CenterLine2);

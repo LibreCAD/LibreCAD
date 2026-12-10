@@ -13468,6 +13468,18 @@ Do you want to replace it?</source>
         <source>Border (large)</source>
         <translation>Граница (голема)</translation>
     </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Црта-две точки (ситна)</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>Црта-две точки (мала)</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>Црта-две точки (голема)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
