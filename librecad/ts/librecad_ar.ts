@@ -13414,6 +13414,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>نقطي (كبير)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>شرطة (ضئيلة)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>شرطة (صغيرة)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>شرطة (كبيرة)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13409,6 +13409,18 @@ Haluatko korvata sen?</translation>
         <source>Dot (large)</source>
         <translation>Piste (suuri)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Katkoviiva (hyvin pieni)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Katkoviiva (pieni)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Katkoviiva (suuri)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

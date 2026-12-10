@@ -13423,6 +13423,18 @@ Voleu substituir-ho?</translation>
         <source>Dot (large)</source>
         <translation>Punt (gran)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Guió (minúscul)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Guió (petit)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Guió (gran)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13426,6 +13426,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>ຈຸດ (ໃຫຍ່)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>ຂີດ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>ຂີດ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>ຂີດ (ໃຫຍ່)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

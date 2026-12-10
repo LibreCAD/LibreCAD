@@ -13409,6 +13409,18 @@ Vai vēlaties to aizvietot?</translation>
         <source>Dot (large)</source>
         <translation>Punkts (liels)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Svītra (sīka)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Svītra (maza)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Svītra (liela)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13413,6 +13413,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>Τελεία (μεγάλη)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Παύλα (μικροσκοπική)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Παύλα (μικρή)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Παύλα (μεγάλη)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13396,6 +13396,10 @@ Chcete ho nahradiť?</translation>
         <source>Dot (large)</source>
         <translation>Bodkovaná (veľká)</translation>
     </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Čiarkovaná (veľká)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

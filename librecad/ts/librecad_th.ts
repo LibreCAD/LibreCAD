@@ -13388,6 +13388,18 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>จุด (ใหญ่)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>เส้นประ (เล็กมาก)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>เส้นประ (เล็ก)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>เส้นประ (ใหญ่)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13406,6 +13406,18 @@ Lecseréli?</translation>
         <source>Dot (large)</source>
         <translation>Pontozott (nagy)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Szaggatott (apró)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Szaggatott (kicsi)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Szaggatott (nagy)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13408,6 +13408,14 @@ Do you want to replace it?</source>
         <source>Dot (large)</source>
         <translation>Geniş noktalamalı</translation>
     </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Dar kesikli çizgi</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Geniş kesikli çizgi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

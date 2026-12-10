@@ -309,9 +309,9 @@ void LC_PenInfoRegistry::registerLineTypes(){
     doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (small)"), RS2::DotLine2);
     doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (large)"), RS2::DotLineX2);
     doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash"), RS2::DashLine);
-    doRegisterLineType(":ui/linetype03.png", "Dash (tiny)", RS2::DashLineTiny);
-    doRegisterLineType(":ui/linetype03.png", "Dash (small)", RS2::DashLine2);
-    doRegisterLineType(":ui/linetype03.png", "Dash (large)", RS2::DashLineX2);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (tiny)"), RS2::DashLineTiny);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (small)"), RS2::DashLine2);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (large)"), RS2::DashLineX2);
     doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot"), RS2::DashDotLine);
     doRegisterLineType(":ui/linetype04.png", "Dash Dot (tiny)", RS2::DashDotLineTiny);
     doRegisterLineType(":ui/linetype04.png", "Dash Dot (small)", RS2::DashDotLine2);

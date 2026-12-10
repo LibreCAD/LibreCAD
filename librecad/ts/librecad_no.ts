@@ -13365,6 +13365,18 @@ Vil du erstatte den?</translation>
         <source>Dot (large)</source>
         <translation>Punkt (stor)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Strek (veldig liten)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Strek (liten)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Strek (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

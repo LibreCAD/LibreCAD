@@ -13387,6 +13387,10 @@ A doni ta zëvendësoni?</translation>
         <source>Dot (large)</source>
         <translation>Pikë (e madhe)</translation>
     </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Vizë (e madhe)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

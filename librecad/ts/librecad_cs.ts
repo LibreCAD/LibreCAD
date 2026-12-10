@@ -13419,6 +13419,18 @@ Přejete si ho přepsat?</translation>
         <source>Dot (large)</source>
         <translation>Tečkovaná (dlouhá)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Čárkovaná (velmi krátká)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Čárkovaná (krátká)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Čárkovaná (dlouhá)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13377,6 +13377,18 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Dot (large)</source>
         <translation>Punctată (mare)</translation>
     </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Întreruptă (foarte mică)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Întreruptă (mică)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Întreruptă (mare)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
