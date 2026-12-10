@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Інструменти для кіл</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Не вибрано жодного кола.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Діаметр має бути більшим за 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Вибраний об’єкт не є колом.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Опорний діаметр (одиниці креслення):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Новий діаметр (одиниці креслення):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Новий діаметр знайдених кіл (одиниці креслення):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

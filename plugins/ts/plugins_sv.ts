@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Cirkelverktyg</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Inga cirklar är valda.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametern måste vara större än 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Det valda objektet är inte en cirkel.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referensdiameter (ritningsenheter):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Ny diameter (ritningsenheter):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Ny diameter för hittade cirklar (ritningsenheter):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

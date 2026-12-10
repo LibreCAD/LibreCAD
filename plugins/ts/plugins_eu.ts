@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Zirkulu-tresnak</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Ez da zirkulurik hautatu.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametroak 0 baino handiagoa izan behar du.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Hautatutako entitatea ez da zirkulua.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Erreferentzia-diametroa (marrazkiaren unitateak):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametro berria (marrazkiaren unitateak):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Aurkitutako zirkuluen diametro berria (marrazkiaren unitateak):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

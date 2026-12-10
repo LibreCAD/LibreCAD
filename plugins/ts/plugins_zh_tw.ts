@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>圓形工具</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>未選取任何圓。</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>直徑必須大於 0。</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>所選物件不是圓。</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>參考直徑（圖面單位）：</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>新直徑（圖面單位）：</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>找到的圓的新直徑（圖面單位）：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

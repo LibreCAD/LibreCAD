@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Ympyrätyökalut</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Yhtään ympyrää ei ole valittu.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Halkaisijan on oltava suurempi kuin 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Valittu kohde ei ole ympyrä.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Viitehalkaisija (piirustuksen yksiköt):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Uusi halkaisija (piirustuksen yksiköt):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Löydettyjen ympyröiden uusi halkaisija (piirustuksen yksiköt):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Kreiswerkzeuge</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Keine Kreise ausgewählt.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Der Durchmesser muss größer als 0 sein.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Das ausgewählte Objekt ist kein Kreis.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenzdurchmesser (Zeichnungseinheiten):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Neuer Durchmesser (Zeichnungseinheiten):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Neuer Durchmesser für gefundene Kreise (Zeichnungseinheiten):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Circelgereedschappen</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Geen cirkels geselecteerd.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>De diameter moet groter zijn dan 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Het geselecteerde object is geen cirkel.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referentiediameter (tekeneenheden):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Nieuwe diameter (tekeneenheden):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Nieuwe diameter voor gevonden cirkels (tekeneenheden):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -541,7 +541,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
     if (outSel.isEmpty()) {
         QMessageBox::information(parent,
                                  title,
-                                 QStringLiteral("No circles selected."));
+                                 CircleToolsPlugin::tr("No circles selected."));
         return false;
     }
 
@@ -616,9 +616,9 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
 
     if (box.clickedButton() == bEnter) {
         qreal dia = 0.0;
-        if (!doc->getReal(&dia, QStringLiteral("Reference diameter (drawing units):"), title)) return false;
+        if (!doc->getReal(&dia, CircleToolsPlugin::tr("Reference diameter (drawing units):"), title)) return false;
         if (dia <= 0.0) {
-            warn(parent, title, QStringLiteral("Diameter must be > 0."));
+            warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
             return false;
         }
         outRef.diameter = static_cast<double>(dia);
@@ -640,7 +640,7 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
     delete ent;
 
     if (!isCircle(data)) {
-        warn(parent, title, QStringLiteral("Selected entity is not a CIRCLE."));
+        warn(parent, title, CircleToolsPlugin::tr("Selected entity is not a CIRCLE."));
         return false;
     }
 
@@ -840,13 +840,13 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
 	if (!collectCirclesForBatchOps(doc, parent, sel, QStringLiteral("change DIAMETER"))) return;
 
     qreal newDia = 0.0;
-    if (!doc->getReal(&newDia, QStringLiteral("New diameter (drawing units):"), title)) {
+    if (!doc->getReal(&newDia, CircleToolsPlugin::tr("New diameter (drawing units):"), title)) {
         qDeleteAll(sel);
         return;
     }
     if (newDia <= 0.0) {
         qDeleteAll(sel);
-        warn(parent, title, QStringLiteral("Diameter must be > 0."));
+        warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
         return;
     }
     const double newR = static_cast<double>(newDia) / 2.0;
@@ -944,9 +944,9 @@ void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
     if (!promptLayerFilter(doc, parent, layerMode, layerName)) return;
 
     qreal newDia = 0.0;
-    if (!doc->getReal(&newDia, QStringLiteral("New diameter for FOUND circles (drawing units):"), title)) return;
+    if (!doc->getReal(&newDia, CircleToolsPlugin::tr("New diameter for FOUND circles (drawing units):"), title)) return;
     if (newDia <= 0.0) {
-        warn(parent, title, QStringLiteral("Diameter must be > 0."));
+        warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
         return;
     }
     const double newR = static_cast<double>(newDia) / 2.0;

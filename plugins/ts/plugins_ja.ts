@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>円ツール</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>円が選択されていません。</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>直径は 0 より大きくなければなりません。</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>選択された要素は円ではありません。</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>基準直径（図面単位）：</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>新しい直径（図面単位）：</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>検出された円の新しい直径（図面単位）：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -20,6 +20,30 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>CircleTools</source>
         <translation>Eines de cercle</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>No s’ha seleccionat cap circumferència.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>El diàmetre ha de ser superior a 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>L’entitat seleccionada no és una circumferència.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diàmetre de referència (unitats del dibuix):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diàmetre nou (unitats del dibuix):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diàmetre nou de les circumferències trobades (unitats del dibuix):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

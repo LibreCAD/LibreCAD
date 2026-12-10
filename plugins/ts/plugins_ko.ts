@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>원 도구</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>선택한 원이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>지름은 0보다 커야 합니다.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>선택한 객체는 원이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>기준 지름 (도면 단위):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>새 지름 (도면 단위):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>찾은 원의 새 지름 (도면 단위):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

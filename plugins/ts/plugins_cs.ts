@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Nástroje pro kružnice</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nebyly vybrány žádné kružnice.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Průměr musí být větší než 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Vybraný objekt není kružnice.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenční průměr (jednotky výkresu):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Nový průměr (jednotky výkresu):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Nový průměr nalezených kružnic (jednotky výkresu):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
