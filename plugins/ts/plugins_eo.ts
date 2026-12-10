@@ -593,7 +593,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="304"/>
         <source>Point 2D layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomo de tavolo por 2D-punktoj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="307"/>
@@ -603,47 +603,47 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="310"/>
         <source>Point elevation layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomo de tavolo por Z-koordinatoj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="311"/>
         <source>Point elevation height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Alteco de Z-koordinata teksto estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="312"/>
         <source>Point elevation separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanco de Z-koordinata teksto estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="315"/>
         <source>Point number layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomo de tavolo por punktaj numeroj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="316"/>
         <source>Point number height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Alteco de punktaj numeroj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="317"/>
         <source>Point number separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanco de punktaj numeroj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="320"/>
         <source>Point code layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Nomo de tavolo por punktaj kodoj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="321"/>
         <source>Point code height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Alteco de punktaj kodoj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="322"/>
         <source>Point code separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanco de punktaj kodoj estas malplena</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
@@ -1302,7 +1302,7 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <location filename="../asciifile/asciifile.cpp" line="176"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tavolo:</translation>
     </message>
 </context>
 <context>
@@ -1310,17 +1310,17 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <location filename="../asciifile/asciifile.cpp" line="204"/>
         <source>Style:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilo:</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="205"/>
         <source>Height:</source>
-        <translation type="unfinished"></translation>
+        <translation>Alteco:</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="206"/>
         <source>Separation</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanco</translation>
     </message>
 </context>
 </TS>
