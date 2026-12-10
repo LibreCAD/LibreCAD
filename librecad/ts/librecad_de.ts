@@ -19348,7 +19348,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
         <source>Direction of ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Richtung der Koordinatenbemaßung</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
@@ -19383,42 +19383,42 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="55"/>
         <source>Leader End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Endpunkt der Hinweislinie X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="55"/>
         <source>X coordinate for dimension leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>X-Koordinate des Endpunkts der Bemaßungshinweislinie</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="59"/>
         <source>Leader End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Endpunkt der Hinweislinie Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="59"/>
         <source>Y coordinate for dimension leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-Koordinate des Endpunkts der Bemaßungshinweislinie</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="63"/>
         <source>Text middle point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Textmittelpunkt X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="63"/>
         <source>X coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>X-Koordinate des Textmittelpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="67"/>
         <source>Text middle point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Textmittelpunkt Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="67"/>
         <source>Y coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-Koordinate des Textmittelpunkts</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
@@ -19428,7 +19428,7 @@ Dies kann Zeichnungen wiederherstellen, die mit LibreCAD 2.2.1 gespeichert wurde
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
         <source>Angle of horizontal direction for this dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel der horizontalen Richtung dieser Bemaßung</translation>
     </message>
 </context>
 <context>
