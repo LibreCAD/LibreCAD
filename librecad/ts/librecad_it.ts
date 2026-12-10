@@ -26690,27 +26690,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
         <source>Tolerance settings for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni delle tolleranze delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1355"/>
         <source>Operational symbols</source>
-        <translation type="unfinished"></translation>
+        <translation>Simboli operativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1356"/>
         <source>Decimal separators</source>
-        <translation type="unfinished"></translation>
+        <translation>Separatori decimali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1360"/>
         <source>Tolerance alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1360"/>
         <source>Specifies alignment for stacked numbers (DIMTALN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento dei numeri sovrapposti (variabile DIMTALN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1369"/>
@@ -26765,7 +26765,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1435"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>In basso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1436"/>
@@ -26775,29 +26775,29 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1437"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>In alto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1443"/>
         <source>Tolerance pos vert</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione verticale delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1444"/>
         <source>Specifies vertical justification for tolerance values relative to nominal dimension text (DIMTOLJ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento verticale dei valori di tolleranza rispetto al testo nominale della quota (variabile DIMTOLJ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1457"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1472"/>
         <source>Tolerance precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1458"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1473"/>
         <source>Specifies number of decimal places for tolerance values of a dimension (DIMTDEC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il numero di decimali dei valori di tolleranza di una quota (variabile DIMTDEC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1498"/>
