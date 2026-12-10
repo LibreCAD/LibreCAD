@@ -9410,6 +9410,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 หากเลือก &quot;ไม่ใช่&quot; ค่า &quot;ตามเลเยอร์&quot; จะยังคงอยู่ และปากกาของเลเยอร์เป้าหมายจะกำหนดปากกาสำหรับองค์ประกอบเหล่านั้น</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>รายการที่เน้น</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>พื้นหลังเลเยอร์เสมือน</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>พื้นหลังรายการที่เลือก</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>พื้นหลังเลเยอร์ที่ใช้งาน</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

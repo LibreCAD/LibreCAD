@@ -9431,6 +9431,31 @@ Igen esetén a „Réteg szerint” tollú elemek az új rétegen pontosan úgy 
 
 Nem esetén a „Réteg szerint” értékek megmaradnak, így az ilyen elemek tollát a célréteg tolla határozza meg.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>rácshoz tartozó</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>kiemelt elemhez tartozó</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>virtuális réteg hátteréhez tartozó</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>kiválasztott elemek hátteréhez tartozó</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>jelenlegi réteg hátteréhez tartozó</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
