@@ -30540,17 +30540,17 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="40"/>
         <source>(Empty)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Prázdné)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="45"/>
         <source>(Multiline Text)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Víceřádkový text)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="56"/>
         <source>%1 (Read only)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (pouze pro čtení)</translation>
     </message>
 </context>
 <context>
