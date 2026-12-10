@@ -1006,22 +1006,22 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="113"/>
         <source>Number of teeth</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილების რაოდენობა</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="115"/>
         <source>Pressure angle (deg)</source>
-        <translation type="unfinished"></translation>
+        <translation>წნევის კუთხე (გრად.)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="112"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ბრუნვის კუთხე</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="114"/>
         <source>Modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>მოდული</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="116"/>
@@ -1046,7 +1046,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="120"/>
         <source>Draw all teeth?</source>
-        <translation type="unfinished"></translation>
+        <translation>ყველა კბილის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="121"/>
@@ -1056,7 +1056,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="123"/>
         <source>Use layers?</source>
-        <translation type="unfinished"></translation>
+        <translation>ფენების გამოყენება?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
