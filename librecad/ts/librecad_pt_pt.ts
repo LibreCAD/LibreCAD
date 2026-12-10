@@ -28740,32 +28740,32 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Has arrowhead</source>
-        <translation type="unfinished"></translation>
+        <translation>Com ponta de seta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Determines whether leader has arrowhead or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Define se a linha de indicação tem ponta de seta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Vertexes count</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de vértices</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Amount of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de vértices</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="62"/>
         <source>Vertex index</source>
-        <translation type="unfinished"></translation>
+        <translation>Índice do vértice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="63"/>
         <source>Index of current vertex of leader</source>
-        <translation type="unfinished"></translation>
+        <translation>Índice do vértice atual da linha de indicação</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
@@ -28775,7 +28775,7 @@ Tenha em atenção que, se guardar uma caneta pelo editor sem reiniciar, as cane
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
         <source>Vertex of leader with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Vértice da linha de indicação com o índice indicado</translation>
     </message>
 </context>
 <context>

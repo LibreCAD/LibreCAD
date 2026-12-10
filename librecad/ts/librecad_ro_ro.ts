@@ -29832,42 +29832,42 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="36"/>
         <source>Graphic View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vizualizare grafică</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="36"/>
         <source>Setting that affects drawing appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Setare care influențează aspectul desenului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="58"/>
         <source>Draft mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mod schiță</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="58"/>
         <source>Defines whether draft mode is enabled for drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Stabilește dacă modul schiță este activat pentru desen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="75"/>
         <source>Draft lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Linii de schiță</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="76"/>
         <source>Defines whether draft or actual line width is rendered in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Stabilește dacă liniile sunt afișate cu lățimea de schiță sau cu lățimea reală</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="106"/>
         <source>Antialiasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Netezirea marginilor</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="107"/>
         <source>Defines whether antialiased rendering is used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Stabilește dacă desenul este afișat cu marginile netezite</translation>
     </message>
 </context>
 <context>
