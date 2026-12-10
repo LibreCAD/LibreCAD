@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Nový priemer nájdených kružníc (jednotky výkresu):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Vyberte operáciu (kliknite na tlačidlo ALEBO zadajte 1..3 a stlačte Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Nájsť podľa priemeru -&gt; PRESUNÚŤ do vrstvy</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Zmeniť PRIEMER (vybrať kružnice)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Nájsť podľa priemeru -&gt; zmeniť PRIEMER</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Zadajte 1..3 a stlačte Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

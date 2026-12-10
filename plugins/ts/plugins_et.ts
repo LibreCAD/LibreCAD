@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Leitud ringjoonte uus läbimõõt (joonise ühikud):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Vali toiming (klõpsa nuppu VÕI sisesta 1..3 ja vajuta Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Otsi läbimõõdu järgi -&gt; TEISALDA kihile</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Muuda LÄBIMÕÕTU (vali ringjooned)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Otsi läbimõõdu järgi -&gt; muuda LÄBIMÕÕTU</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Sisesta 1..3 ja vajuta Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Loobu</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

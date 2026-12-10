@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Νέα διάμετρος για τους κύκλους που βρέθηκαν (μονάδες σχεδίου):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Επιλέξτε ενέργεια (πατήστε ένα κουμπί Ή πληκτρολογήστε 1..3 και πατήστε Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Εύρεση βάσει διαμέτρου -&gt; ΜΕΤΑΚΙΝΗΣΗ σε επίπεδο</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Αλλαγή ΔΙΑΜΕΤΡΟΥ (επιλογή κύκλων)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Εύρεση βάσει διαμέτρου -&gt; αλλαγή ΔΙΑΜΕΤΡΟΥ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Πληκτρολογήστε 1..3 και πατήστε Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

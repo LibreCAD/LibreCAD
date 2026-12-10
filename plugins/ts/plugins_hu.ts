@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>A megtalált körök új átmérője (rajzi egységek):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Válasszon műveletet (kattintson egy gombra VAGY írjon be 1..3 értéket és nyomja meg az Entert):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Keresés átmérő alapján -&gt; ÁTHELYEZÉS rétegre</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ÁTMÉRŐ módosítása (körök kijelölése)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Keresés átmérő alapján -&gt; ÁTMÉRŐ módosítása</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Írjon be 1..3 értéket és nyomja meg az Entert</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
