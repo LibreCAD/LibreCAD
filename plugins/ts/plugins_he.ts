@@ -144,6 +144,30 @@
             <source>Point code layer is empty</source>
             <translation>שם השכבה של קודי הנקודות ריק</translation>
         </message>
+        <message>
+            <source>Point number height is empty</source>
+            <translation>שדה גובה הטקסט של מספר הנקודה ריק</translation>
+        </message>
+        <message>
+            <source>Point number separation is empty</source>
+            <translation>שדה המרחק של טקסט מספר הנקודה ריק</translation>
+        </message>
+        <message>
+            <source>Point elevation height is empty</source>
+            <translation>שדה גובה הטקסט של גובה הנקודה ריק</translation>
+        </message>
+        <message>
+            <source>Point elevation separation is empty</source>
+            <translation>שדה המרחק של טקסט גובה הנקודה ריק</translation>
+        </message>
+        <message>
+            <source>Point code height is empty</source>
+            <translation>שדה גובה הטקסט של קוד הנקודה ריק</translation>
+        </message>
+        <message>
+            <source>Point code separation is empty</source>
+            <translation>שדה המרחק של טקסט קוד הנקודה ריק</translation>
+        </message>
     </context>
     <context>
         <name>picPunto</name>

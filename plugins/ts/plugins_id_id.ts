@@ -136,6 +136,30 @@
             <source>Point code layer is empty</source>
             <translation>Nama lapisan kode titik kosong</translation>
         </message>
+        <message>
+            <source>Point number height is empty</source>
+            <translation>Kolom tinggi teks nomor titik kosong</translation>
+        </message>
+        <message>
+            <source>Point number separation is empty</source>
+            <translation>Kolom jarak teks nomor titik kosong</translation>
+        </message>
+        <message>
+            <source>Point elevation height is empty</source>
+            <translation>Kolom tinggi teks elevasi titik kosong</translation>
+        </message>
+        <message>
+            <source>Point elevation separation is empty</source>
+            <translation>Kolom jarak teks elevasi titik kosong</translation>
+        </message>
+        <message>
+            <source>Point code height is empty</source>
+            <translation>Kolom tinggi teks kode titik kosong</translation>
+        </message>
+        <message>
+            <source>Point code separation is empty</source>
+            <translation>Kolom jarak teks kode titik kosong</translation>
+        </message>
     </context>
     <context>
         <name>picPunto</name>
