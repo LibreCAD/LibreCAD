@@ -1073,12 +1073,12 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
         <source>Draw addendum circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>შვერების წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
         <source>Draw pitch circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="126"/>
@@ -1088,7 +1088,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="127"/>
         <source>Draw root circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>ძირების წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="128"/>
