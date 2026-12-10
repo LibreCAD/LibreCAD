@@ -9422,6 +9422,16 @@ Hvis Ja - objekter med &quot;Efter lag&quot;-penne vil se ud på det nye lag pr�
 
 Hvis Nej - &quot;Efter lag&quot;-værdierne bevares, og pennen for mållaget vil definere pennen for disse objekter.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>gitterets</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>det fremhævede elements</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
