@@ -44302,7 +44302,9 @@ Please specify a different value.</source>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
 Clear filtering mask and repeat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Βρέθηκαν στρώσεις χωρίς οντότητες, αλλά είναι φιλτραρισμένες και δεν φαίνονται.
+
+Καθαρίστε τη μάσκα φιλτραρίσματος και επαναλάβετε.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="973"/>

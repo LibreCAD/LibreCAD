@@ -44304,7 +44304,9 @@ Zadajte inú hodnotu.</translation>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
 Clear filtering mask and repeat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Našli sa hladiny bez objektov, sú však filtrované a nie sú viditeľné.
+
+Vymažte masku filtrovania a opakujte.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="973"/>

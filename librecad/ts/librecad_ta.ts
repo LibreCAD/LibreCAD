@@ -44278,7 +44278,9 @@ Please specify a different value.</source>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
 Clear filtering mask and repeat.</source>
-        <translation type="unfinished"></translation>
+        <translation>எந்த பொருள்களும் இல்லாத அடுக்கு(கள்) காணப்பட்டது, ஆனால் அவை வடிகட்டப்பட்டு மறைக்கப்பட்டுள்ளன.
+
+வடிகட்டி முகமூடியை நீக்கி மீண்டும் செய்யவும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="973"/>
