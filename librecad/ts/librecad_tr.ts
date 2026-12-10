@@ -17523,5 +17523,9 @@ Bu blok eklenemez.</translation>
         <source>Select endpoint of gap</source>
         <translation>Boşluk uç noktası seçin</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Yuvarlatma yarıçaplarını ayarlayın (dış, iç)</translation>
+    </message>
 </context>
 </TS>

@@ -17569,5 +17569,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Seleccioneu un arc o un arc d'el·lipse</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Defineix els radis d'arrodoniment (exterior, interior)</translation>
+    </message>
 </context>
 </TS>

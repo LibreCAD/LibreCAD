@@ -17518,5 +17518,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Specifică lățimea</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Stabilește razele de rotunjire (exterioară, interioară)</translation>
+    </message>
 </context>
 </TS>

@@ -17550,5 +17550,9 @@ This block cannot be inserted.</source>
         <source>Specify width</source>
         <translation>Breedte opgeven</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Afrondingsstralen instellen (buiten, binnen)</translation>
+    </message>
 </context>
 </TS>
