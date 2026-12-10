@@ -22635,32 +22635,32 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>Paste As Array</source>
-        <translation type="unfinished"></translation>
+        <translation>Incolla come matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>If checked, arrays of copies will be created on paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene creata una matrice di copie all’incollaggio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Array columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Array rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="59"/>
@@ -22685,12 +22685,12 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Array Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Rotation angle for array</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="74"/>

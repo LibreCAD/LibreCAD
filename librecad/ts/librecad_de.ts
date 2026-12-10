@@ -22633,32 +22633,32 @@ Warnung: Diese Aktion kann NICHT rückgängig gemacht werden!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>Paste As Array</source>
-        <translation type="unfinished"></translation>
+        <translation>Als Anordnung einfügen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>If checked, arrays of copies will be created on paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, wird beim Einfügen eine Anordnung von Kopien erstellt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl der Spalten</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Array columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl der Spalten in der Anordnung</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl der Zeilen</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Array rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl der Zeilen in der Anordnung</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="59"/>
@@ -22683,12 +22683,12 @@ Warnung: Diese Aktion kann NICHT rückgängig gemacht werden!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Array Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel der Anordnung</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Rotation angle for array</source>
-        <translation type="unfinished"></translation>
+        <translation>Drehwinkel der Anordnung</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="74"/>

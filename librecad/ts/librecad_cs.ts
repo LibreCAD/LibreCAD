@@ -34755,7 +34755,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="31"/>
         <source>Spline degree</source>
-        <translation type="unfinished"></translation>
+        <translation>Stupeň spline</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="31"/>
@@ -34765,12 +34765,12 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="38"/>
         <source>Fit points</source>
-        <translation type="unfinished"></translation>
+        <translation>Interpolační body</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="39"/>
         <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and ordinary spline will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, vrcholy křivky se použijí jako interpolační body a vytvoří se spline přes body. Jinak se použijí jako řídicí body a vytvoří se běžná spline</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="44"/>
@@ -34790,22 +34790,22 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="51"/>
         <source>If unchecked, original polyline will be removed, otherwise it will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Není-li zaškrtnuto, původní křivka se odstraní, jinak se zachová</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="60"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální atributy</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="61"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, vytvořené entity použijí aktuální atributy, jinak původní</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="70"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální vrstva</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="71"/>
