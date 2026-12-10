@@ -23743,7 +23743,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="35"/>
         <source>Fixed Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="35"/>
@@ -23764,13 +23764,13 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="55"/>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="99"/>
         <source>Points number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="55"/>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="99"/>
         <source>Number of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="61"/>
@@ -23790,7 +23790,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="70"/>
         <source>Distance between points</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra i punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="75"/>
@@ -23800,7 +23800,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="76"/>
         <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se tutti i punti devono rientrare tra gli estremi della linea o se la lunghezza viene calcolata dal numero di punti e dalla loro distanza.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="84"/>
@@ -23825,12 +23825,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="91"/>
         <source>Edge Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti alle estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="91"/>
         <source>Controls how points on the edges (start/end points) should be created. </source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica come creare i punti alle estremità (inizio e fine).</translation>
     </message>
 </context>
 <context>

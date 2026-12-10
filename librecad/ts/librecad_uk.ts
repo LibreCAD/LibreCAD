@@ -21608,12 +21608,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>By line</source>
-        <translation type="unfinished"></translation>
+        <translation>Відносно лінії</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>If checked, mirror will be performed by selected line entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, віссю відображення буде вибрана лінія</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="38"/>
@@ -21623,27 +21623,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="38"/>
         <source>If unchecked, original entities will be removed, otherwise they will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо не позначено, початкові об’єкти буде видалено; інакше їх буде збережено</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="47"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Поточні атрибути</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="48"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, відображені об’єкти отримають поточні атрибути; інакше буде використано початкові</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="57"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Поточний шар</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="58"/>
         <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, відображені об’єкти буде розміщено на поточному шарі; інакше вони залишаться на початкових шарах</translation>
     </message>
 </context>
 <context>
@@ -21797,22 +21797,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="31"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, початкові об’єкти будуть збережені; інакше їх буде видалено</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Кілька копій</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, буде створено кілька копій</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Копії</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
@@ -21822,22 +21822,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="54"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Поточні атрибути</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="55"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, створені об’єкти отримають поточні атрибути; інакше буде використано початкові</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="64"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Поточний шар</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="65"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, створені об’єкти буде розміщено на поточному шарі; інакше вони залишаться на початкових шарах</translation>
     </message>
 </context>
 <context>
@@ -33868,22 +33868,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="64"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, початкові об’єкти будуть збережені; інакше їх буде видалено</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Кілька копій</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо позначено, буде створено кілька копій</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Копії</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>
