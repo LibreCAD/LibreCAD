@@ -456,4 +456,23 @@
         <translation>Pilih pusat roda gigi</translation>
     </message>
 </context>
+<context>
+    <name>dividedlg</name>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tanda - Hidup</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pemisah - Hidup</translation>
+    </message>
+    <message>
+        <source>Ticks - Off</source>
+        <translation>Tanda - Mati</translation>
+    </message>
+    <message>
+        <source>Breaks - Off</source>
+        <translation>Pemisah - Mati</translation>
+    </message>
+</context>
 </TS>

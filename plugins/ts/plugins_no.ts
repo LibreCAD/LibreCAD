@@ -942,6 +942,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Innenfor</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Merker – På</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Brudd – På</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

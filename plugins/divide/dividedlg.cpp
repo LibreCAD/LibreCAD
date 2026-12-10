@@ -116,7 +116,10 @@ dividedlg::dividedlg( Document_Interface *doc, int entityType,
     R1 = new QRadioButton(Fr1); // ticks on/off
     fr1layout->addWidget(R1);
     R1->setFont( font2 );
+    R1->setText(tr("Ticks - On"));
+    const int ticksOnWidth = R1->sizeHint().width();
     R1->setText(tr("Ticks - Off"));
+    R1->setMinimumWidth(qMax(ticksOnWidth, R1->sizeHint().width()));
     ticksShowHideFlag = false;
     QObject::connect( R1, SIGNAL( toggled( bool ) ), this,
                       SLOT( onOffTicksSlot( bool ) ) );
@@ -124,7 +127,10 @@ dividedlg::dividedlg( Document_Interface *doc, int entityType,
     R2 = new QRadioButton(Fr2); // breaks on/off
     fr2layout->addWidget(R2);
     R2->setFont( font2 );
+    R2->setText(tr("Breaks - On"));
+    const int breaksOnWidth = R2->sizeHint().width();
     R2->setText(tr("Breaks - Off"));
+    R2->setMinimumWidth(qMax(breaksOnWidth, R2->sizeHint().width()));
     breaksOnOffFlag = false;
     QObject::connect (R2, SIGNAL( toggled( bool ) ), this,
                       SLOT( onOffBreaksSlot( bool ) ) );

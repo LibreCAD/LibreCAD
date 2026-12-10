@@ -954,6 +954,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>内部</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>刻度线 - 开启</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>打断 - 开启</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

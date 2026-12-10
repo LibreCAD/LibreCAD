@@ -952,6 +952,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ด้านใน</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ขีด - เปิด</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>การตัด - เปิด</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

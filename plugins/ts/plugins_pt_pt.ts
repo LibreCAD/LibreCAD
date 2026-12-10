@@ -950,6 +950,14 @@ desenhar as marcas.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Ligadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Quebras - Ligadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

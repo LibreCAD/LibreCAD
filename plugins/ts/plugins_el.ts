@@ -947,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Μέσα</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Σημάδια - ενεργά</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Διακοπές - ενεργές</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

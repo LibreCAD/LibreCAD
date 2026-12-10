@@ -947,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Interno</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tacche - Attivate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interruzioni - Attivate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

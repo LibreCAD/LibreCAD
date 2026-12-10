@@ -890,12 +890,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="125"/>
         <source>Ticks - Off</source>
-        <translation type="unfinished"></translation>
+        <translation>ტიკები - გამორთული</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="133"/>
         <source>Breaks - Off</source>
-        <translation type="unfinished"></translation>
+        <translation>გაწყვეტები - გამორთული</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
@@ -941,6 +941,14 @@ anti-clockwise.</source>
         <location filename="../divide/dividedlg.cpp" line="262"/>
         <source>Inside</source>
         <translation>შიგნიდან</translation>
+    </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ტიკები - ჩართული</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>გაწყვეტები - ჩართული</translation>
     </message>
 </context>
 <context>

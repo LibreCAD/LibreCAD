@@ -943,6 +943,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Iekšpusē</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Atzīmes - ieslēgtas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pārtraukumi - ieslēgti</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

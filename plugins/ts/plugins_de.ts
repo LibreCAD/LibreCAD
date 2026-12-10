@@ -943,6 +943,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Innerhalb</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Teilstriche - Ein</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Unterbrechungen - Ein</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

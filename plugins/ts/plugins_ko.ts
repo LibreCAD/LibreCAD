@@ -942,6 +942,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>안쪽</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>틱 - 켬</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>끊기 - 켬</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

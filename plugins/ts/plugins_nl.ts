@@ -950,6 +950,14 @@ markeringen op te tekenen.</translation>
         <source>Inside</source>
         <translation>Binnen</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringen - aan</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Onderbrekingen - aan</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

@@ -942,6 +942,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Barruan</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markak - Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Etenak - Aktibatuta</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

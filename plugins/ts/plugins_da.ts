@@ -938,6 +938,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Indeni</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringer - Slået til</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Afbrydelser - Slået til</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

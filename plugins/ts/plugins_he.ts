@@ -530,4 +530,23 @@ first base, second base, first target, second target.</source>
         <translation>בחרו את מרכז גלגל השיניים</translation>
     </message>
 </context>
+<context>
+    <name>dividedlg</name>
+    <message>
+        <source>Ticks - On</source>
+        <translation>סימונים - מופעלים</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>שבירה - מופעלת</translation>
+    </message>
+    <message>
+        <source>Ticks - Off</source>
+        <translation>סימונים - כבויים</translation>
+    </message>
+    <message>
+        <source>Breaks - Off</source>
+        <translation>שבירה - כבויה</translation>
+    </message>
+</context>
 </TS>

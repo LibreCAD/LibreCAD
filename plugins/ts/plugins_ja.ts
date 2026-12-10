@@ -446,6 +446,14 @@ anti-clockwise.</source>
         <source>Divide at</source>
         <translation>分割位置</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>目盛 - オン</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>分割 - オン</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>

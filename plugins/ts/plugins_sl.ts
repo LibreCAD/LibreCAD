@@ -943,6 +943,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Znotraj</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Oznake - vklopljeno</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prekinitve - vklopljeno</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

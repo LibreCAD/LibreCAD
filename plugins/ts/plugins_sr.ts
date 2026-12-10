@@ -947,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Унутра</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Ознаке - Укључено</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Прекиди - Укључено</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

@@ -947,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>உள்ளே</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>குறிகள் - இயக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>இடைவெளிகள் - இயக்கப்பட்டது</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

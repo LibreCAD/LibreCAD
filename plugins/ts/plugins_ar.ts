@@ -942,6 +942,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>داخل</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>علامات - مفعّلة</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>فواصل - مفعّلة</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

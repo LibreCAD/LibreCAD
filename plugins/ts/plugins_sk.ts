@@ -942,6 +942,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Vnútorné</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Značky - Zapnuté</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prerušenia - Zapnuté</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>

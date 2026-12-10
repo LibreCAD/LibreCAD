@@ -940,6 +940,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>A l&apos;interior</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcadors - Activats</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupcions - Activades</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
