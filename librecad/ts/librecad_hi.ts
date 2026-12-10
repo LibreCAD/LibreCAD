@@ -29953,32 +29953,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="135"/>
         <source>Spline points adding</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन बिंदु जोड़ना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="136"/>
         <source>Insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>बिंदु डालें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="136"/>
         <source>Insert point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन में बिंदु डालता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="137"/>
         <source>Append point</source>
-        <translation type="unfinished"></translation>
+        <translation>सिरे पर बिंदु जोड़ें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="137"/>
         <source>Append point to start or end points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के प्रारंभ या अंत में बिंदु जोड़ता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="140"/>
         <source>Spline points removal</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन बिंदु हटाना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="141"/>
@@ -29988,57 +29988,57 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="141"/>
         <source>Remove point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन का बिंदु हटाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="142"/>
         <source>Delete between 2</source>
-        <translation type="unfinished"></translation>
+        <translation>दो बिंदुओं के बीच हटाएँ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="142"/>
         <source>Delete points between two points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के दो बिंदुओं के बीच के बिंदु हटाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
         <source>Exploding spline and creating bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन विखंडन और परिबद्ध बॉक्स बनाना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="146"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>विखंडित करें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="146"/>
         <source>Explode spline to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन को रेखाओं में विखंडित करता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
         <source>Create bounding box around spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के चारों ओर परिबद्ध बॉक्स बनाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>परिबद्ध बॉक्स</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="158"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>दिशा उलटना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="159"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>दिशा उलटें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="159"/>
         <source>Changes direction of spline by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ और अंत बिंदुओं को आपस में बदलकर स्प्लाइन की दिशा उलटता है</translation>
     </message>
 </context>
 <context>
@@ -30121,32 +30121,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="99"/>
         <source>Spline points adding</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन बिंदु जोड़ना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="100"/>
         <source>Insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>बिंदु डालें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="100"/>
         <source>Insert point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन में बिंदु डालता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="101"/>
         <source>Append point</source>
-        <translation type="unfinished"></translation>
+        <translation>सिरे पर बिंदु जोड़ें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="101"/>
         <source>Append point to start or end points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के प्रारंभ या अंत में बिंदु जोड़ता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="104"/>
         <source>Spline points removal</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन बिंदु हटाना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="105"/>
@@ -30156,22 +30156,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="105"/>
         <source>Remove point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन का बिंदु हटाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="106"/>
         <source>Delete between 2</source>
-        <translation type="unfinished"></translation>
+        <translation>दो बिंदुओं के बीच हटाएँ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="106"/>
         <source>Delete points between two points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के दो बिंदुओं के बीच के बिंदु हटाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="109"/>
         <source>Dividing and exploding spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन विभाजन और विखंडन</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="110"/>
@@ -30181,22 +30181,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="110"/>
         <source>Divide spline in provided point</source>
-        <translation type="unfinished"></translation>
+        <translation>दिए गए बिंदु पर स्प्लाइन को विभाजित करता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="111"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>विखंडित करें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="111"/>
         <source>Explode spline to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन को रेखाओं में विखंडित करता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
         <source>Tangent and bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>स्पर्श रेखा और परिबद्ध बॉक्स</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
@@ -30206,32 +30206,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
         <source>Create tangental line in given position of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन की दी हुई स्थिति पर स्पर्श रेखा बनाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
         <source>Create bounding box around spline</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्लाइन के चारों ओर परिबद्ध बॉक्स बनाता है</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>परिबद्ध बॉक्स</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="127"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>दिशा उलटना</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>दिशा उलटें</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Change direction of spline by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ और अंत बिंदुओं को आपस में बदलकर स्प्लाइन की दिशा उलटता है</translation>
     </message>
 </context>
 <context>
