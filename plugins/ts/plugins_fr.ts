@@ -136,6 +136,17 @@ Use one of these methods:</source>
 REMARQUE : dans cette version de LibreCAD, la sélection multiple par les greffons n’est pas fiable.
 Utilisez l’une de ces méthodes :</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrer par calque ?
+0 = non (tous les calques)
+1 = oui (calque du cercle de référence, ou calque courant si le diamètre a été saisi)
+2 = oui (choisir ou saisir un nom de calque)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

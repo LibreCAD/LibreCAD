@@ -136,6 +136,17 @@ Use one of these methods:</source>
 참고: 이 LibreCAD 빌드에서는 플러그인의 다중 선택을 신뢰할 수 없습니다.
 다음 방법 중 하나를 사용하세요:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>도면층별로 필터링하시겠습니까?
+0 = 아니요 (모든 도면층)
+1 = 예 (기준 원의 도면층 또는 지름을 입력한 경우 현재 도면층)
+2 = 예 (도면층 이름 선택 또는 입력)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

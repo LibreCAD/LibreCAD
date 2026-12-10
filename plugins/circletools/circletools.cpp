@@ -649,10 +649,10 @@ bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* pare
     int m = 0;
     const QString title = QStringLiteral("CircleTools");
     const QString msg =
-        QStringLiteral("Filter by layer?\n"
-                       "0 = no (all layers)\n"
-                       "1 = yes (only the reference circle layer)\n"
-                       "2 = yes (choose / enter a layer name)");
+        CircleToolsPlugin::tr("Filter by layer?\n"
+                              "0 = no (all layers)\n"
+                              "1 = yes (reference circle layer, or current layer if the diameter was entered)\n"
+                              "2 = yes (choose or enter a layer name)");
     if (!doc->getInt(&m, msg, title)) return false;
     if (m < 0 || m > 2) m = 0;
 

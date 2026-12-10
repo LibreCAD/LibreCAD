@@ -136,6 +136,17 @@ Use one of these methods:</source>
 HINWEIS: In dieser LibreCAD-Version ist die Mehrfachauswahl für Plugins unzuverlässig.
 Eine dieser Methoden verwenden:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Nach Ebene filtern?
+0 = nein (alle Ebenen)
+1 = ja (Ebene des Referenzkreises oder aktuelle Ebene bei eingegebenem Durchmesser)
+2 = ja (Ebenennamen auswählen oder eingeben)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

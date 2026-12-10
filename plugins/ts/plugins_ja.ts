@@ -136,6 +136,17 @@ Use one of these methods:</source>
 注：この LibreCAD 版では、プラグインによる複数選択は不安定です。
 次のいずれかの方法を使用してください：</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>画層で絞り込みますか？
+0 = いいえ（すべての画層）
+1 = はい（基準円の画層。直径を入力した場合は現在の画層）
+2 = はい（画層名を選択または入力）</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
