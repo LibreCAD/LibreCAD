@@ -13378,6 +13378,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>أسود / أبيض</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>نقطي</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>متقطع</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>شرطة منقطة</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13338,6 +13338,22 @@ Vil du overskrive den?</translation>
         <source>Black / White</source>
         <translation>Sort / Hvid</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Kontinuerlig</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Prik</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Streg</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Prik streg</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

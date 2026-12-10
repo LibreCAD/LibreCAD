@@ -13354,6 +13354,22 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Black / White</source>
         <translation>Hitam / Putih</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Kontinu</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Titik</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Garis putus</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Garis putus-titik</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

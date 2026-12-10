@@ -13375,6 +13375,22 @@ Přejete si ho přepsat?</translation>
         <source>Black / White</source>
         <translation>Černá / Bílá</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Plná</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Tečkovaná</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Čárkovaná</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Čerchovaná</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

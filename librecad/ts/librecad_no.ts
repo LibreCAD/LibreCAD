@@ -13325,6 +13325,22 @@ Vil du erstatte den?</translation>
         <source>Black / White</source>
         <translation>Svart / Hvit</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Kontinuerlig</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Strek</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Strek-punkt</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

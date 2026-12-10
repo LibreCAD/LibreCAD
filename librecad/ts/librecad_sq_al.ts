@@ -13359,6 +13359,18 @@ A doni ta zëvendësoni?</translation>
         <source>Black / White</source>
         <translation>E Zë / E Bardhë</translation>
     </message>
+    <message>
+        <source>Dot</source>
+        <translation>Pikë</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Vizë</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Vizë-pikë</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

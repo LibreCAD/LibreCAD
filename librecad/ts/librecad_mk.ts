@@ -13376,6 +13376,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>Црно / Бело</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Полна</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Цртичка</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Цртичка-точка</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13359,6 +13359,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>கருப்பு / வெள்ளை</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>தொடர்ச்சியான</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>புள்ளி</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>இடைவிட்ட கோடு</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>கோடு புள்ளி</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

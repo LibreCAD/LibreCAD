@@ -13333,6 +13333,22 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Black / White</source>
         <translation>Alb / Negru</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Continuă</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punctată</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Întreruptă</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Linie-punct</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

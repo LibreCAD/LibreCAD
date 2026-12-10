@@ -13345,6 +13345,22 @@ Wilt u het vervangen?</translation>
         <source>Black / White</source>
         <translation>Zwart / Wit</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Doorlopend</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Streep</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Streep Punt</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

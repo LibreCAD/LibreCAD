@@ -13388,6 +13388,18 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>ਕਾਲਾ / ਚਿੱਟਾ</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>ਲਗਾਤਾਰ</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ਬਿੰਦੀ</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ਡੈਸ਼</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13383,6 +13383,22 @@ Quere reemprazalo?</translation>
         <source>Black / White</source>
         <translation>Branco / Negro</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>A puntos</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>A trazos</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>A trazo e punto</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

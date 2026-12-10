@@ -13365,6 +13365,22 @@ Vuoi sovrascrivere?</translation>
         <source>Black / White</source>
         <translation>Bianco/nero</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punteggiata</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Tratteggiata</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Tratto punto</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

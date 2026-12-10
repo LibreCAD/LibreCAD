@@ -13348,6 +13348,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>ดำ / ขาว</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>ต่อเนื่อง</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>จุด</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>เส้นประ</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>เส้นประจุด</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

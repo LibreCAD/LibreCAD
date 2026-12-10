@@ -13323,6 +13323,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>Svart/vit</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Kontinuerlig</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Streck</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Streck-punkt</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

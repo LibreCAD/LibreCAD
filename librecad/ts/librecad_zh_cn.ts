@@ -13382,6 +13382,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>黑/白</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>连续</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>虚线</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>点划线</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

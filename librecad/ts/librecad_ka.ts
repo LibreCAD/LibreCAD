@@ -13348,6 +13348,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>შავი / თეთრი</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>უწყვეტი</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>წერტილი</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>შტრიხი</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>შტრიხ-პუნქტირი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

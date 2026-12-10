@@ -13359,6 +13359,22 @@ Ali ga želite nadomestiti?</translation>
         <source>Black / White</source>
         <translation>Črna / Bela</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Neprekinjena</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Pikčasta</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Črtkana</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Črta-pika</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

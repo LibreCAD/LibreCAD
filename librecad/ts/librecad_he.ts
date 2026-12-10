@@ -13357,6 +13357,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>שחור / לבן</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>רציף</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>נקודה</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>מקף</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>מקף עם נקודה</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

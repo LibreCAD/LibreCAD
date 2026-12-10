@@ -13359,6 +13359,22 @@ Ordeztu nahi duzu?</translation>
         <source>Black / White</source>
         <translation>Zuri / Beltza</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Jarraitua</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Puntua</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Marra</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Marra-puntua</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

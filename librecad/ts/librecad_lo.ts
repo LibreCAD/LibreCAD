@@ -13386,6 +13386,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>ສີດຳ / ສີຂາວ</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>ຕໍ່ເນື່ອງ</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ຈຸດ</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ຂີດ</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>ຂີດ ຈຸດ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13372,6 +13372,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>Siyah / Beyaz</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Düz çizgi</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Noktalı</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Kesikli çizgi</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Noktalı kesikli çizgi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

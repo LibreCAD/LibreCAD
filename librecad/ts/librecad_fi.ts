@@ -13373,6 +13373,18 @@ Haluatko korvata sen?</translation>
         <source>Black / White</source>
         <translation>Mustavalkoinen</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Jatkuva</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Piste</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Katkoviiva</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

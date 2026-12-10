@@ -13369,6 +13369,22 @@ Vai vēlaties to aizvietot?</translation>
         <source>Black / White</source>
         <translation>Melns / balts</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Nepārtraukts</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punkts</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Svītra</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Svītra, punkts</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

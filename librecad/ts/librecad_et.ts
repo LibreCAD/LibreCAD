@@ -13326,6 +13326,22 @@ Tahad sa seda asendada?</translation>
         <source>Black / White</source>
         <translation>Must / valge</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Pidev</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Kriips</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Kriipspunkt</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

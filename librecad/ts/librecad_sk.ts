@@ -13364,6 +13364,22 @@ Chcete ho nahradiť?</translation>
         <source>Black / White</source>
         <translation>Čierna / Biela</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Plná</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Bodkovaná</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Čiarkovaná</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Bodkočiarkovaná</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

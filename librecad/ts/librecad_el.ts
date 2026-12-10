@@ -13377,6 +13377,22 @@ Do you want to replace it?</source>
         <source>Black / White</source>
         <translation>Μαύρο / Άσπρο</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Συνεχής</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Τελεία</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Παύλα</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Παύλα Τελεία</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

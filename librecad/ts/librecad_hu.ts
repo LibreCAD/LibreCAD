@@ -13366,6 +13366,22 @@ Lecseréli?</translation>
         <source>Black / White</source>
         <translation>Fekete / Fehér</translation>
     </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Folytonos</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Pontozott</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Szaggatott</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Pontvonal</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
