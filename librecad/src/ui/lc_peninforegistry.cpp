@@ -352,13 +352,13 @@ void LC_PenInfoRegistry::registerColorNames(){
     registerLCColor(Qt::darkYellow, QT_TRANSLATE_NOOP("QObject", "Dark Yellow"));
     registerLCColor(Qt::green, QT_TRANSLATE_NOOP("QObject", "Green"));
     registerLCColor(Qt::darkGreen, QT_TRANSLATE_NOOP("QObject", "Dark Green"));
-    registerLCColor(Qt::cyan, "Cyan");
-    registerLCColor(Qt::darkCyan, "Dark Cyan");
+    registerLCColor(Qt::cyan, QT_TRANSLATE_NOOP("QObject", "Cyan"));
+    registerLCColor(Qt::darkCyan, QT_TRANSLATE_NOOP("QObject", "Dark Cyan"));
     registerLCColor(Qt::blue, QT_TRANSLATE_NOOP("QObject", "Blue"));
     registerLCColor(Qt::darkBlue, QT_TRANSLATE_NOOP("QObject", "Dark Blue"));
-    registerLCColor(Qt::magenta, "Magenta");
-    registerLCColor(Qt::darkMagenta, "Dark Magenta");
-    registerLCColor(Qt::black, "Black / White");
+    registerLCColor(Qt::magenta, QT_TRANSLATE_NOOP("QObject", "Magenta"));
+    registerLCColor(Qt::darkMagenta, QT_TRANSLATE_NOOP("QObject", "Dark Magenta"));
+    registerLCColor(Qt::black, QT_TRANSLATE_NOOP("QObject", "Black / White"));
     registerLCColor(Qt::gray, QT_TRANSLATE_NOOP("QObject", "Gray"));
     registerLCColor(Qt::darkGray, QT_TRANSLATE_NOOP("QObject", "Dark Gray"));
     registerLCColor(Qt::lightGray, QT_TRANSLATE_NOOP("QObject", "Light Gray"));

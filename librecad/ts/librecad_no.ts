@@ -13313,6 +13313,18 @@ Vil du erstatte den?</translation>
         <source>Light Gray</source>
         <translation>Lys grå</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Mørk cyan</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Mørk magenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Svart / Hvit</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

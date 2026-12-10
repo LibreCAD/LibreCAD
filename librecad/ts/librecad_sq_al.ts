@@ -13347,6 +13347,18 @@ A doni ta zëvendësoni?</translation>
         <source>Light Gray</source>
         <translation>Gri i Lehtë</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Cian e errët</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta e Errët</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>E Zë / E Bardhë</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13367,6 +13367,22 @@ Voleu substituir-ho?</translation>
         <source>Light Gray</source>
         <translation>Gris clar</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Cian</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Cian fosc</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta fosc</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Blanc i negre</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

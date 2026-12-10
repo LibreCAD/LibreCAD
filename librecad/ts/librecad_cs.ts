@@ -13363,6 +13363,18 @@ Přejete si ho přepsat?</translation>
         <source>Light Gray</source>
         <translation>Světle šedá</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Azurová</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Tmavě azurová</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Černá / Bílá</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13349,6 +13349,22 @@ Vuoi sovrascrivere?</translation>
         <source>Light Gray</source>
         <translation>Grigio chiaro</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Ciano</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Ciano scuro</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta scuro</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Bianco/nero</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

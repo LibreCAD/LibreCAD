@@ -13337,6 +13337,14 @@ Wilt u het vervangen?</translation>
         <source>Light Gray</source>
         <translation>Licht Grijs</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Donkerblauwgroen</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Zwart / Wit</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

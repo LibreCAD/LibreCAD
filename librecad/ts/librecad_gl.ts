@@ -13363,6 +13363,26 @@ Quere reemprazalo?</translation>
         <source>Light Gray</source>
         <translation>Gris claro</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Cian</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Ciano escuro</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Maxenta</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Maxenta escuro</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Branco / Negro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

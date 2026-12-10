@@ -13433,6 +13433,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>明灰色</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>シアン</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>濃シアン</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>マゼンタ</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>濃マゼンタ</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>黒 / 白</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

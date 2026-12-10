@@ -13357,6 +13357,22 @@ Haluatko korvata sen?</translation>
         <source>Light Gray</source>
         <translation>Vaaleanharmaa</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Syaani</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Tummansyaani</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Tummanmagenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Mustavalkoinen</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

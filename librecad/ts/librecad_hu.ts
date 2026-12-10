@@ -13350,6 +13350,22 @@ Lecseréli?</translation>
         <source>Light Gray</source>
         <translation>Világos szürke</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Cián</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Sötétcián</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Sötétmagenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Fekete / Fehér</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

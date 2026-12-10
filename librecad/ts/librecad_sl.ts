@@ -13343,6 +13343,22 @@ Ali ga želite nadomestiti?</translation>
         <source>Light Gray</source>
         <translation>Svetlo siva</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Temno cian</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Škrlatna (magenta)</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Temno magenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Črna / Bela</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

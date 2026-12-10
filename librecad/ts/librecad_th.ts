@@ -13328,6 +13328,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>เทาอ่อน</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>ฟ้าเขียว</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>ฟ้าเขียวเข้ม</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>ม่วงแดง</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>ม่วงแดงเข้ม</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>ดำ / ขาว</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13342,6 +13342,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Light Gray</source>
         <translation>Abu-abu Terang</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Cyan Gelap</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta Gelap</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Hitam / Putih</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

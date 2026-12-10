@@ -13326,6 +13326,18 @@ Vil du overskrive den?</translation>
         <source>Light Gray</source>
         <translation>Lyse grå</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Mørk cyan</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Mørk magenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Sort / Hvid</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

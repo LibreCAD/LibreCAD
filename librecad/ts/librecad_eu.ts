@@ -13351,6 +13351,14 @@ Ordeztu nahi duzu?</translation>
         <source>Light Gray</source>
         <translation>Gris argia</translation>
     </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta Iluna</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Zuri / Beltza</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13352,6 +13352,18 @@ Chcete ho nahradiť?</translation>
         <source>Light Gray</source>
         <translation>Svetlosivá</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Tmavá tyrkysová</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Purpurová</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Čierna / Biela</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

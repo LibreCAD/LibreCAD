@@ -13361,6 +13361,22 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>Ανοιχτό γκρι</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Κυανό</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Ματζέντα</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Σκούρο ματζέντα</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Μαύρο / Άσπρο</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

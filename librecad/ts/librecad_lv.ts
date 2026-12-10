@@ -13349,6 +13349,26 @@ Vai vēlaties to aizvietot?</translation>
         <source>Light Gray</source>
         <translation>Gaiši pelēks</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Ciāns</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Tumši ciāna</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Fuksīns</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Tumši fuksīns</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Melns / balts</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

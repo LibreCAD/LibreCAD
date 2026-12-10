@@ -13325,6 +13325,14 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Light Gray</source>
         <translation>Gri deschis</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Cian</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Alb / Negru</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

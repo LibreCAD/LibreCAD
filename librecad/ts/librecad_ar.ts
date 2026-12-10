@@ -13358,6 +13358,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>رمادي فاتح</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>سماوي</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>سماوي داكن</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>ماجنتا</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>ماجنتا داكن</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>أسود / أبيض</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

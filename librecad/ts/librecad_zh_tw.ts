@@ -13362,6 +13362,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>淺灰</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>青</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>深青</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>洋紅</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>深洋紅</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>黑/白</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

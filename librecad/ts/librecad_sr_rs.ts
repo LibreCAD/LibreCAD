@@ -13262,6 +13262,22 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>Светло сива</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Цијан</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Тамно цијан</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Магента</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Црна / Бела</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

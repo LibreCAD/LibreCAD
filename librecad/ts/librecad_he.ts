@@ -13341,6 +13341,22 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>אפור בהיר</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>ציאן</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>מגנטה</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>מגנטה כהה</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>שחור / לבן</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

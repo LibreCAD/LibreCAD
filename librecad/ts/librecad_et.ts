@@ -13318,6 +13318,14 @@ Tahad sa seda asendada?</translation>
         <source>Light Gray</source>
         <translation>Helehall</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Tsüaan</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Must / valge</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

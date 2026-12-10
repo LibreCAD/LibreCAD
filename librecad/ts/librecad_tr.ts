@@ -13360,6 +13360,18 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>Açık Gri</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Koyu Camgöbeği</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Koyu Macenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Siyah / Beyaz</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

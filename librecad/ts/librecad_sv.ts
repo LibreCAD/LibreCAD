@@ -13311,6 +13311,18 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>Ljusgrå</translation>
     </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Mörk cyan</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Mörk magenta</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Svart/vit</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

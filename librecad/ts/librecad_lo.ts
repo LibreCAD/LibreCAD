@@ -13366,6 +13366,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>ສີເທົາອ່ອນ</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>ສີຟ້າຂຽວ (Cyan)</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>ສີຟ້າຂຽວເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>ສີບົວເຂັ້ມ (Magenta)</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>ສີບົວເຂັ້ມຫຼາຍ</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>ສີດຳ / ສີຂາວ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

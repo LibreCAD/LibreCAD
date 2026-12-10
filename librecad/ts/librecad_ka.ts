@@ -13344,6 +13344,10 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>ღია ნაცრისფერი</translation>
     </message>
+    <message>
+        <source>Black / White</source>
+        <translation>შავი / თეთრი</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13368,6 +13368,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>ਹਲਕਾ ਸਲੇਟੀ</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>ਸਿਆਨ</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>ਗੂੜ੍ਹਾ ਸਿਆਨ</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>ਕਿਰਮਚੀ</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>ਗੂੜ੍ਹਾ ਕਿਰਮਚੀ</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>ਕਾਲਾ / ਚਿੱਟਾ</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13339,6 +13339,26 @@ Do you want to replace it?</source>
         <source>Light Gray</source>
         <translation>லேசான சாம்பல்</translation>
     </message>
+    <message>
+        <source>Cyan</source>
+        <translation>சியான்</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>அடர் சியான்</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>மெஜந்தா</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>அடர் மெஜந்தா</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>கருப்பு / வெள்ளை</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
