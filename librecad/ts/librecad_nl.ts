@@ -9423,6 +9423,31 @@ Zo ja: objecten met &quot;Per laag&quot;-pennen worden op de nieuwe laag weergeg
 
 Zo nee: de &quot;Per laag&quot;-waarden blijven behouden, en de pen van de doel-laag bepaalt de pen voor deze objecten.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>van het raster</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>van het gemarkeerde item</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>van de achtergrond van de virtuele laag</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>van de achtergrond van geselecteerde items</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>van de achtergrond van de actieve laag</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

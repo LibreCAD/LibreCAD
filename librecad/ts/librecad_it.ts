@@ -9435,6 +9435,31 @@ Se si, gli oggetti con penne &quot;Per livello&quot; avranno lo stesso aspetto n
 
 Se no, i valori &quot;Per livello&quot; rimarranno invariati e la penna del livello di destinazione definirà la penna per tali oggetti.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>della griglia</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>dell’elemento evidenziato</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>dello sfondo del livello virtuale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>dello sfondo degli elementi selezionati</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>dello sfondo del livello attivo</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
