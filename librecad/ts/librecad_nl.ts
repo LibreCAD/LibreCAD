@@ -30579,7 +30579,7 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="60"/>
         <source>X of the %1</source>
-        <translation type="unfinished"></translation>
+        <translation>X-component: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="64"/>
@@ -30589,7 +30589,7 @@ Let op: als u de pen opslaat via de editor zonder herstart, worden de huidige pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="68"/>
         <source>Y of the %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Y-component: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="72"/>
