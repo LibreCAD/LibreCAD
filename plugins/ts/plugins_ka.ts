@@ -1126,27 +1126,27 @@ anti-clockwise.</source>
     <message>
         <location filename="../sample/sample.cpp" line="53"/>
         <source>Draw line</source>
-        <translation type="unfinished"></translation>
+        <translation>ხაზის დახატვა</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="59"/>
         <source>Start X:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისი X:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="65"/>
         <source>Start Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისი Y:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="71"/>
         <source>End X:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრული X:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="77"/>
         <source>End Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრული Y:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="85"/>
@@ -1161,27 +1161,27 @@ anti-clockwise.</source>
     <message>
         <location filename="../sample/sample.cpp" line="105"/>
         <source>Start X is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისის X ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="106"/>
         <source>Start Y is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისის Y ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="107"/>
         <source>End X is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრულის X ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="108"/>
         <source>End Y is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრულის Y ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="128"/>
         <source>Sample plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>საჩვენებელი მოდული</translation>
     </message>
 </context>
 <context>
