@@ -9425,6 +9425,31 @@ Ak áno, objekty s perami „Podľa hladiny“ budú na novej hladine vyzerať p
 
 Ak nie, hodnoty „Podľa hladiny“ zostanú a pero cieľovej hladiny bude definovať pero pre dané objekty.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>mriežky</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>zvýraznenej položky</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>pozadia virtuálnej hladiny</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>pozadia vybraných položiek</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>pozadia aktívnej hladiny</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

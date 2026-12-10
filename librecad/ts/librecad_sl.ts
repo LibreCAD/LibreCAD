@@ -9416,6 +9416,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 Če izberete »Ne«, bodo vrednosti »Po plasti« ohranjene, zato bo pero ciljne plasti določalo pero teh entitet.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>mreže</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>poudarjenega elementa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>ozadja virtualne plasti</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>ozadja izbranih elementov</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>ozadja aktivne plasti</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

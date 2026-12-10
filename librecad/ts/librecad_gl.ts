@@ -9436,6 +9436,31 @@ Se di &quot;Si&quot;, as entidades con lapis &quot;Por capa&quot; veranse na nov
 
 Se di &quot;Non&quot;, os valores &quot;Por capa&quot; mantéñense e o lapis da capa de destino definirá o lapis desas entidades.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>da reixa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>do elemento resaltado</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>do fondo da capa virtual</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>do fondo dos elementos seleccionados</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>do fondo da capa activa</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
