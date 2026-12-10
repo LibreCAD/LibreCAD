@@ -9430,6 +9430,31 @@ Ja jā, tad objekti ar &quot;Pēc slāņa&quot; pildspalvām tiks attēloti jaun
 
 Ja nē, &quot;Pēc slāņa&quot; vērtības paliks nemainīgas, un tāpēc mērķa slāņa pildspalva noteiks pildspalvu šiem objektiem.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>„Režģis”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>„Izceltais elements”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>„Virtuālā slāņa fons”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>„Izvēlēto elementu fons”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>„Aktīvā slāņa fons”</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

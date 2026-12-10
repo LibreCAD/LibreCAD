@@ -9419,6 +9419,31 @@ Jah – „Kihi järgi“ pliiatsiga elemendid näevad uuel kihil välja täpsel
 
 Ei – väärtused „Kihi järgi“ jäävad alles ja selliste elementide pliiatsi määrab sihtkihi pliiats.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>võrgu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>esiletõstetud elemendi</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>virtuaalse kihi tausta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>valitud elementide tausta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>aktiivse kihi tausta</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

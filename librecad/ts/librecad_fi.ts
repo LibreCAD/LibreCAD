@@ -9430,6 +9430,31 @@ Please specify a different value.</source>
         <source>Please select only one entity to pick pen setting.</source>
         <translation>Valitse vain yksi entiteetti kynän asetusten valitsemiseksi.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>”Ruudukko”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>”Korostettu kohde”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>”Virtuaalitason tausta”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>”Valittujen kohteiden tausta”</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>”Aktiivisen tason tausta”</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
