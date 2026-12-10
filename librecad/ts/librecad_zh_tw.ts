@@ -17369,5 +17369,13 @@ This block cannot be inserted.</source>
         <source>Select Line</source>
         <translation>選擇線段</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>指定角度</translation>
+    </message>
+    <message>
+        <source>Specify corner radius</source>
+        <translation>指定角點半徑</translation>
+    </message>
 </context>
 </TS>

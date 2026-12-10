@@ -17351,5 +17351,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>ເລືອກອົງປະກອບທີ່ຈະສຳເນົາຊ້ຳ</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>ລະບຸມຸມ</translation>
+    </message>
 </context>
 </TS>

@@ -17452,5 +17452,13 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>線、円弧、または円を選択</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>角度を指定</translation>
+    </message>
+    <message>
+        <source>Specify corner radius</source>
+        <translation>角の半径を指定</translation>
+    </message>
 </context>
 </TS>

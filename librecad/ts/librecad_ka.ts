@@ -17338,5 +17338,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>აირჩიეთ ობიექტი, რომელიც უნდა გაკოპირდეს</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>კუთხის მითითება</translation>
+    </message>
 </context>
 </TS>

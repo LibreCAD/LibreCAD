@@ -17372,5 +17372,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select line, arc or circle</source>
         <translation>Valitse viiva, kaari tai ympyrä</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Määrittele kulma</translation>
+    </message>
 </context>
 </TS>

@@ -17362,5 +17362,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select line, arc or circle</source>
         <translation>Hautatu lerroa, arkua edo zirkulua</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Zehaztu angelua</translation>
+    </message>
 </context>
 </TS>

@@ -17372,5 +17372,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>حدد خطًا أو قوسًا أو دائرة</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>تحديد الزاوية</translation>
+    </message>
 </context>
 </TS>

@@ -17357,5 +17357,9 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select line, arc or circle</source>
         <translation>Selecciona una recta, arc o cercle</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Especifica l'angle</translation>
+    </message>
 </context>
 </TS>

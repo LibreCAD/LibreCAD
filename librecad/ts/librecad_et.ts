@@ -17337,5 +17337,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Select entity to duplicate</source>
         <translation>Vali dubleeritav element</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Määrake nurk</translation>
+    </message>
 </context>
 </TS>

@@ -17346,5 +17346,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Izvēlieties objektu, ko dublēt</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Norādīt leņķi</translation>
+    </message>
 </context>
 </TS>

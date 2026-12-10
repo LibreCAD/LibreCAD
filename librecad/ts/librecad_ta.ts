@@ -17328,5 +17328,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>கோடு, வளைவு அல்லது வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>கோணத்தை குறிப்பிடவும்</translation>
+    </message>
 </context>
 </TS>

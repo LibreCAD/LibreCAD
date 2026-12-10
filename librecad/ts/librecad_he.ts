@@ -17314,5 +17314,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>בחר ישות לשכפול</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>ציין זווית</translation>
+    </message>
 </context>
 </TS>

@@ -17346,5 +17346,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Select entity to duplicate</source>
         <translation>Az elem kiválasztása a duplikáláshoz</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Adja meg a szöget</translation>
+    </message>
 </context>
 </TS>

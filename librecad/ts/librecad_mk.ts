@@ -17349,5 +17349,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Изберете објект за дупликација</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Определете агол</translation>
+    </message>
 </context>
 </TS>

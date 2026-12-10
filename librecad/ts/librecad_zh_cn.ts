@@ -17377,5 +17377,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>选择直线、圆弧或圆</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>指定角度</translation>
+    </message>
 </context>
 </TS>

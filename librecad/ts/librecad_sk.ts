@@ -17356,5 +17356,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Vyberte čiaru, oblúk alebo kružnicu</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Uveďte uhol</translation>
+    </message>
 </context>
 </TS>

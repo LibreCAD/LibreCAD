@@ -17376,5 +17376,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Vyberte čáru, oblouk nebo kružnici</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Upřesněte úhel</translation>
+    </message>
 </context>
 </TS>

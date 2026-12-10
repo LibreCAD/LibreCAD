@@ -17367,5 +17367,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Виберіть лінію, дугу або коло</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Вкажіть кут</translation>
+    </message>
 </context>
 </TS>

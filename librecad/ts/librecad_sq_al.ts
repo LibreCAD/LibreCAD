@@ -17314,5 +17314,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select line, arc or circle</source>
         <translation>Zgjidh vijën, harkun ose rrethin</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Përcakto këndin</translation>
+    </message>
 </context>
 </TS>

@@ -17350,5 +17350,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Selecteer lijn, boog of cirkel</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Specificeer hoek</translation>
+    </message>
 </context>
 </TS>

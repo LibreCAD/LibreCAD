@@ -433,7 +433,7 @@ void LC_AbstractActionDrawRectangle::updateMouseButtonHints() {
             updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify insertion point"),"Cancel");
             break;
         case SetAngle:
-            updateMouseWidgetTR("Specify angle","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify angle"),"Back");
             break;
         case SetSize:
             updateMouseWidgetTR("Specify size (width, height)","Back");
@@ -445,7 +445,7 @@ void LC_AbstractActionDrawRectangle::updateMouseButtonHints() {
             updateMouseWidgetTR("Specify corner bevel length (x,y)","Back");
             break;
         case SetRadius:
-            updateMouseWidgetTR("Specify corner radius","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corner radius"),"Back");
             break;
         case SetEdges:
             updateMouseWidgetTR("Specify edges mode\n[both|hor|vert]","Back");

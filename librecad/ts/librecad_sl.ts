@@ -17333,5 +17333,9 @@ This block cannot be inserted.</source>
         <source>Select entity to duplicate</source>
         <translation>Izberite entiteto za podvajanje</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Določi kot</translation>
+    </message>
 </context>
 </TS>

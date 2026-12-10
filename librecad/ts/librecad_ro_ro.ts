@@ -17350,5 +17350,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Alegeți linia, arc sau cerc</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Specifică unghiul</translation>
+    </message>
 </context>
 </TS>

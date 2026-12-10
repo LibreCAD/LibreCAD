@@ -17366,5 +17366,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Επιλογή γραμμής, τόξου ή κύκλου</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Ορισμός γωνίας</translation>
+    </message>
 </context>
 </TS>

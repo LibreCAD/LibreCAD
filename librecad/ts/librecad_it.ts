@@ -17353,5 +17353,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Selezionare la linea, l'arco o il cerchio</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Specificare l'angolo</translation>
+    </message>
 </context>
 </TS>

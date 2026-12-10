@@ -17334,5 +17334,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Velg linje, bue eller sirkel</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Angi vinkel</translation>
+    </message>
 </context>
 </TS>

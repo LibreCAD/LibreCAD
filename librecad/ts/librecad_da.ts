@@ -17345,5 +17345,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select line, arc or circle</source>
         <translation>Vælg linje, bue eller cirkel</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Angiv vinkel</translation>
+    </message>
 </context>
 </TS>

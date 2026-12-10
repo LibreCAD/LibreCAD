@@ -17340,5 +17340,9 @@ This block cannot be inserted.</source>
         <source>Select line, arc or circle</source>
         <translation>Pilih garis, busur atau lingkaran</translation>
     </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Nyatakan sudut</translation>
+    </message>
 </context>
 </TS>
