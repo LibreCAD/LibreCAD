@@ -408,13 +408,13 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
     QPointF p1;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetPoint
-        if (!doc->getPoint(&p1, QStringLiteral("Window corner 1 (finish by clicking point)"))) return false;
+        if (!doc->getPoint(&p1, CircleToolsPlugin::tr("Window corner 1 (finish by clicking point)"))) return false;
     }
 
     QPointF p2;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetPoint
-        if (!doc->getPoint(&p2, QStringLiteral("Window corner 2 (finish by clicking point)"), &p1)) return false;
+        if (!doc->getPoint(&p2, CircleToolsPlugin::tr("Window corner 2 (finish by clicking point)"), &p1)) return false;
     }
 
     const double xmin = std::min(p1.x(), p2.x());
@@ -564,8 +564,8 @@ static bool collectCirclesForBatchOps(Document_Interface* doc,
                     .arg(purpose));
     box.setTextFormat(Qt::PlainText);
 
-    QPushButton* bWin = box.addButton(QStringLiteral("Window (2 points)"), QMessageBox::ActionRole);
-    QPushButton* bPick = box.addButton(QStringLiteral("Pick one-by-one"), QMessageBox::ActionRole);
+    QPushButton* bWin = box.addButton(CircleToolsPlugin::tr("Window (2 points)"), QMessageBox::ActionRole);
+    QPushButton* bPick = box.addButton(CircleToolsPlugin::tr("Pick one-by-one"), QMessageBox::ActionRole);
     box.addButton(QMessageBox::Cancel);
 
     box.exec();

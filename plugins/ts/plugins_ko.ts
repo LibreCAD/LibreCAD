@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>기준 원을 선택하세요 (마우스 왼쪽 클릭).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>창 (두 점)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>하나씩 선택</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>창의 첫 번째 모서리 (클릭하여 점 지정)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>창의 두 번째 모서리 (클릭하여 점 지정)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

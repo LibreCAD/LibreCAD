@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Referenzkreis auswählen (Linksklick).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Fenster (2 Punkte)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Einzeln auswählen</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Fensterecke 1 (Punkt anklicken)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Fensterecke 2 (Punkt anklicken)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

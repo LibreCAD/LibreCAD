@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>Kies een referentiecirkel (linkermuisklik).</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Venster (2 punten)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Eén voor één kiezen</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Vensterhoek 1 (klik om het punt te plaatsen)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Vensterhoek 2 (klik om het punt te plaatsen)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

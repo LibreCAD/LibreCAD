@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>选择参考圆（单击鼠标左键）。</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>窗口（两点）</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>逐个选择</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>窗口第一个角点（单击指定点）</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>窗口第二个角点（单击指定点）</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

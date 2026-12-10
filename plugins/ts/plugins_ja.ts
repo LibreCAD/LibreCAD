@@ -84,6 +84,23 @@
         <source>Pick a reference CIRCLE (left click).</source>
         <translation>基準円を選択してください（左クリック）。</translation>
     </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>窓（2点）</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>1つずつ選択</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>窓の1つ目の角（クリックして点を指定）</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>窓の2つ目の角（クリックして点を指定）</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
