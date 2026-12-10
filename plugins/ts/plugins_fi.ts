@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Löydettyjen ympyröiden uusi halkaisija (piirustuksen yksiköt):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Valitse toiminto (napsauta painiketta TAI kirjoita 1..3 ja paina Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Etsi halkaisijan perusteella -&gt; SIIRRÄ tasolle</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Muuta HALKAISIJA (valitse ympyrät)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Etsi halkaisijan perusteella -&gt; muuta HALKAISIJA</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Kirjoita 1..3 ja paina Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

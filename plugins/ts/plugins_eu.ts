@@ -42,6 +42,31 @@
         <source>New diameter for FOUND circles (drawing units):</source>
         <translation>Aurkitutako zirkuluen diametro berria (marrazkiaren unitateak):</translation>
     </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Aukeratu eragiketa (sakatu botoi bat EDO idatzi 1..3 eta sakatu Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Bilatu diametroaren arabera -&gt; ERAMAN geruzara</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Aldatu DIAMETROA (hautatu zirkuluak)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Bilatu diametroaren arabera -&gt; aldatu DIAMETROA</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Idatzi 1..3 eta sakatu Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Utzi</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
