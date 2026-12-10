@@ -22450,7 +22450,7 @@ Warnung: Diese Aktion kann NICHT rückgängig gemacht werden!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="109"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, wird ein fester Versatzabstand verwendet; andernfalls wird er mit der Maus festgelegt.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="112"/>

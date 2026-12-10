@@ -22452,7 +22452,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="109"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene usata una distanza di offset fissa; altrimenti viene definita con il mouse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="112"/>

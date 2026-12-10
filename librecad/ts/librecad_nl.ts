@@ -22449,7 +22449,7 @@ Waarschuwing: deze actie kan NIET ongedaan worden gemaakt!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="109"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien aangevinkt wordt een vaste offsetafstand gebruikt; anders wordt deze met de muis bepaald.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="112"/>
