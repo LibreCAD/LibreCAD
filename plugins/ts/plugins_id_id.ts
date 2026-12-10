@@ -157,6 +157,29 @@ Gunakan salah satu metode berikut:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Toleransi diameter (satuan gambar):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Selesai.
+Diameter acuan: %1
+Toleransi: %2
+Lingkaran diperiksa: %3
+Pembaruan diminta: %4
+Diameter baru: %5
+
+Catatan lingkaran: sebelum %6, sesudah %7
+Geometri lingkaran berulang (dibulatkan): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

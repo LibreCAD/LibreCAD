@@ -157,6 +157,29 @@ NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
         <source>Diameter tolerance (drawing units):</source>
         <translation>Çap toleransı (çizim birimleri):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Tamamlandı.
+Referans çapı: %1
+Tolerans: %2
+Kontrol edilen çemberler: %3
+İstenen güncellemeler: %4
+Yeni çap: %5
+
+Çember kayıtları: önce %6, sonra %7
+Tekrarlanan çember geometrisi (yuvarlanmış): %8
+Günlük: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

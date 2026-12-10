@@ -157,6 +157,29 @@ Uporabite enega od teh načinov:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Toleranca premera (risalne enote):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Končano.
+Referenčni premer: %1
+Toleranca: %2
+Preverjene krožnice: %3
+Zahtevane posodobitve: %4
+Novi premer: %5
+
+Zapisi krožnic: prej %6, potem %7
+Ponovljena geometrija krožnic (zaokrožena): %8
+Dnevnik: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

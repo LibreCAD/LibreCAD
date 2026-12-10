@@ -157,6 +157,29 @@ Use one of these methods:</source>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Ανοχή διαμέτρου (μονάδες σχεδίου):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Ολοκληρώθηκε.
+Διάμετρος αναφοράς: %1
+Ανοχή: %2
+Κύκλοι που ελέγχθηκαν: %3
+Ενημερώσεις που ζητήθηκαν: %4
+Νέα διάμετρος: %5
+
+Εγγραφές κύκλων: πριν %6, μετά %7
+Επαναλαμβανόμενη γεωμετρία κύκλων (στρογγυλοποιημένη): %8
+Καταγραφή: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

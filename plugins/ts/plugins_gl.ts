@@ -157,6 +157,29 @@ Use un destes métodos:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Tolerancia do diámetro (unidades de debuxo):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Rematado.
+Diámetro de referencia: %1
+Tolerancia: %2
+Círculos comprobados: %3
+Actualizacións solicitadas: %4
+Novo diámetro: %5
+
+Rexistros de círculos: antes %6, despois %7
+Xeometrías de círculos repetidas (arredondadas): %8
+Rexistro: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

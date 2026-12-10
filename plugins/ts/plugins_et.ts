@@ -157,6 +157,29 @@ Kasuta üht järgmistest viisidest:</translation>
         <source>Diameter tolerance (drawing units):</source>
         <translation>Läbimõõdu tolerants (joonise ühikutes):</translation>
     </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Võrdlusläbimõõt: %1
+Tolerants: %2
+Kontrollitud ringjooned: %3
+Taotletud uuendused: %4
+Uus läbimõõt: %5
+
+Ringjoone kirjed: enne %6, pärast %7
+Korduv ringjoone geomeetria (ümardatud): %8
+Logi: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
