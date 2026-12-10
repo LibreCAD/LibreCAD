@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ΣΗΜΕΙΩΣΗ: Σε αυτή την έκδοση LibreCAD, η πολλαπλή επιλογή στα πρόσθετα δεν είναι αξιόπιστη.
 Χρησιμοποιήστε μία από αυτές τις μεθόδους:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Φιλτράρισμα ανά επίπεδο;
+0 = όχι (όλα τα επίπεδα)
+1 = ναι (επίπεδο του κύκλου αναφοράς ή τρέχον επίπεδο αν εισήχθη διάμετρος)
+2 = ναι (επιλογή ή εισαγωγή ονόματος επιπέδου)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

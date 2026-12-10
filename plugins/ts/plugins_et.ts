@@ -136,6 +136,17 @@ Use one of these methods:</source>
 MÄRKUS: selles LibreCADi versioonis on mitmikvalik pluginates ebausaldusväärne.
 Kasuta üht järgmistest viisidest:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Kas filtreerida kihi järgi?
+0 = ei (kõik kihid)
+1 = jah (võrdlusringjoone kiht või aktiivne kiht, kui läbimõõt sisestati)
+2 = jah (vali või sisesta kihi nimi)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

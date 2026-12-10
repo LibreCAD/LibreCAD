@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ПРИМЕЧАНИЕ: в этой сборке LibreCAD множественный выбор в модулях ненадёжен.
 Используйте один из следующих способов:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Фильтровать по слою?
+0 = нет (все слои)
+1 = да (слой опорной окружности или текущий слой, если диаметр введён вручную)
+2 = да (выбрать или ввести имя слоя)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

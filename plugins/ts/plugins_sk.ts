@@ -136,6 +136,17 @@ Use one of these methods:</source>
 POZNÁMKA: V tejto verzii LibreCADu je viacnásobný výber v zásuvných moduloch nespoľahlivý.
 Použite jednu z týchto metód:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrovať podľa vrstvy?
+0 = nie (všetky vrstvy)
+1 = áno (vrstva referenčnej kružnice alebo aktuálna vrstva, ak bol zadaný priemer)
+2 = áno (vybrať alebo zadať názov vrstvy)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

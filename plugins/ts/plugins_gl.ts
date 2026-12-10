@@ -136,6 +136,17 @@ Use one of these methods:</source>
 NOTA: nesta versión de LibreCAD a selección múltiple dos complementos non é fiable.
 Use un destes métodos:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrar por capa?
+0 = non (todas as capas)
+1 = si (capa do círculo de referencia ou capa actual se se introduciu o diámetro)
+2 = si (escoller ou introducir un nome de capa)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

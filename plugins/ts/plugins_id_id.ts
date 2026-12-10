@@ -136,6 +136,17 @@ Use one of these methods:</source>
 CATATAN: Pada versi LibreCAD ini, pemilihan ganda oleh plugin tidak andal.
 Gunakan salah satu metode berikut:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filter berdasarkan lapisan?
+0 = tidak (semua lapisan)
+1 = ya (lapisan lingkaran acuan, atau lapisan aktif jika diameter dimasukkan)
+2 = ya (pilih atau masukkan nama lapisan)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

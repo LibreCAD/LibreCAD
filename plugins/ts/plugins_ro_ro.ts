@@ -136,6 +136,17 @@ Use one of these methods:</source>
 NOTĂ: în această versiune LibreCAD, selecția multiplă prin module nu este fiabilă.
 Folosiți una dintre metodele următoare:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrați după strat?
+0 = nu (toate straturile)
+1 = da (stratul cercului de referință sau stratul curent dacă diametrul a fost introdus)
+2 = da (alegeți sau introduceți numele unui strat)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

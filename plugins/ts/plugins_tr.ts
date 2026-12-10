@@ -136,6 +136,17 @@ Use one of these methods:</source>
 NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
 Şu yöntemlerden birini kullanın:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Katmana göre filtrelensin mi?
+0 = hayır (tüm katmanlar)
+1 = evet (referans çemberin katmanı veya çap girildiyse geçerli katman)
+2 = evet (katman adı seçin veya girin)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

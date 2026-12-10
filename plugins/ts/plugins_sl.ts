@@ -136,6 +136,17 @@ Use one of these methods:</source>
 OPOMBA: V tej različici LibreCAD-a večkratna izbira v vtičnikih ni zanesljiva.
 Uporabite enega od teh načinov:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtriram po plasti?
+0 = ne (vse plasti)
+1 = da (plast referenčne krožnice ali trenutna plast, če je bil premer vnesen)
+2 = da (izberite ali vnesite ime plasti)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

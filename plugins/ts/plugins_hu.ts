@@ -136,6 +136,17 @@ Use one of these methods:</source>
 MEGJEGYZÉS: Ebben a LibreCAD-verzióban a bővítményekben a többszörös kijelölés nem megbízható.
 Használja az alábbi módszerek egyikét:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Szűrés réteg szerint?
+0 = nem (minden réteg)
+1 = igen (a referenciakör rétege, illetve a jelenlegi réteg, ha az átmérőt adta meg)
+2 = igen (rétegnév kiválasztása vagy megadása)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
