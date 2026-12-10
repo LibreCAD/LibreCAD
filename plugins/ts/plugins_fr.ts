@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Deuxième coin de la fenêtre (cliquez pour placer le point)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Le nom du calque est vide.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Calque cible (choisissez un calque existant ou saisissez-en un nouveau) :</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nom du calque :</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

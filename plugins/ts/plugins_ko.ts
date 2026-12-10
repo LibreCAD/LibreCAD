@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>창의 두 번째 모서리 (클릭하여 점 지정)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>도면층 이름이 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>대상 도면층 (기존 도면층을 선택하거나 새 이름 입력):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>도면층 이름:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

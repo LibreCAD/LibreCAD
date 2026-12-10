@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>窓の2つ目の角（クリックして点を指定）</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>画層名が空です。</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>移動先の画層（既存の画層を選択するか、新しい名前を入力）：</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>画層名：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

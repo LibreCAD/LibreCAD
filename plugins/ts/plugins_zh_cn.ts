@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>窗口第二个角点（单击指定点）</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>图层名称为空。</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>目标图层（选择现有图层或输入新图层）：</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>图层名称：</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

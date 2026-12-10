@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Vensterhoek 2 (klik om het punt te plaatsen)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>De laagnaam is leeg.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Doellaag (kies een bestaande laag of typ een nieuwe):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Laagnaam:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

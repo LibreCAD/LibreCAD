@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Segunda esquina de la ventana (pulse para indicar el punto)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>El nombre de la capa está vacío.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Capa de destino (elija una existente o escriba una nueva):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nombre de la capa:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

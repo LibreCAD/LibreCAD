@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Fensterecke 2 (Punkt anklicken)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Der Ebenenname ist leer.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Zielebene (vorhandene Ebene wählen oder neue eingeben):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Ebenenname:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

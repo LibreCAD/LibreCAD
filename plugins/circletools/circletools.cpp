@@ -236,7 +236,7 @@ static bool promptLayerNameCombo(Document_Interface* doc,
 
     value = value.trimmed();
     if (value.isEmpty()) {
-        warn(parent, title, QStringLiteral("Layer name is empty."));
+        warn(parent, title, CircleToolsPlugin::tr("Layer name is empty."));
         return false;
     }
 
@@ -252,7 +252,7 @@ static bool promptTargetLayerCombo(Document_Interface* doc,
         doc,
         parent,
         title,
-        QStringLiteral("Target layer (choose existing or type a new one):"),
+        CircleToolsPlugin::tr("Target layer (choose existing or type a new one):"),
         outLayer,
         true // editable
     );
@@ -664,7 +664,7 @@ bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* pare
 
     if (m == 2) {
         QString s;
-        if (!promptLayerNameCombo(doc, parent, title, QStringLiteral("Layer name:"), s, true)) return false;
+        if (!promptLayerNameCombo(doc, parent, title, CircleToolsPlugin::tr("Layer name:"), s, true)) return false;
         outLayerName = s;
     }
     return true;

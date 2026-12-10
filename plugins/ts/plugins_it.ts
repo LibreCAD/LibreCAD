@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Secondo angolo della finestra (fare clic per indicare il punto)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Il nome del livello è vuoto.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Livello di destinazione (sceglierne uno esistente o digitarne uno nuovo):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nome del livello:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
