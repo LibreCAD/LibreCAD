@@ -312,6 +312,22 @@
         <source>to point</source>
         <translation>ke titik</translation>
     </message>
+    <message>
+        <source>center point</source>
+        <translation>titik pusat</translation>
+    </message>
+    <message>
+        <source>major axis</source>
+        <translation>sumbu utama</translation>
+    </message>
+    <message>
+        <source>TEXTCONTENT</source>
+        <translation>Isi teks</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -380,6 +396,24 @@
     <message>
         <source>second target point:</source>
         <translation>titik target kedua:</translation>
+    </message>
+    <message>
+        <source>Specify base points first</source>
+        <translation>Tentukan titik dasar terlebih dahulu</translation>
+    </message>
+    <message>
+        <source>If 'Keep original objects' is checked,
+Align will copy rather than move the selected objects.
+
+If 'Specify base points first' is checked,
+Align will prompt for the alignment points in the order
+first base, second base, first target, second target.</source>
+        <translation>Jika 'Pertahankan objek asli' dicentang,
+Perataan akan menyalin, bukan memindahkan, objek yang dipilih.
+
+Jika 'Tentukan titik dasar terlebih dahulu' dicentang,
+Perataan akan meminta titik perataan dalam urutan:
+titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua.</translation>
     </message>
 </context>
 <context>
@@ -558,6 +592,13 @@
         <source>Polyline</source>
         <comment>Plot Equation to generate RS_Polyline</comment>
         <translation>Polilin</translation>
+    </message>
+</context>
+<context>
+    <name>lc_Listdlg</name>
+    <message>
+        <source>List entities</source>
+        <translation>Daftar entitas</translation>
     </message>
 </context>
 </TS>

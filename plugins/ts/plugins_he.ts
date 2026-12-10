@@ -368,6 +368,30 @@
         <source>to point</source>
         <translation>לנקודה</translation>
     </message>
+    <message>
+        <source>center point</source>
+        <translation>נקודת מרכז</translation>
+    </message>
+    <message>
+        <source>major axis</source>
+        <translation>ציר ראשי</translation>
+    </message>
+    <message>
+        <source>TEXTCONTENT</source>
+        <translation>תוכן טקסט</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>שם</translation>
+    </message>
+    <message>
+        <source>ID</source>
+        <translation>מזהה</translation>
+    </message>
+    <message>
+        <source>CONSTRUCTIONLINE</source>
+        <translation>קו בנייה</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -636,6 +660,13 @@ first base, second base, first target, second target.</source>
         <source>Polyline</source>
         <comment>Plot Equation to generate RS_Polyline</comment>
         <translation>פוליליין</translation>
+    </message>
+</context>
+<context>
+    <name>lc_Listdlg</name>
+    <message>
+        <source>List entities</source>
+        <translation>רשימת ישויות</translation>
     </message>
 </context>
 </TS>
