@@ -124,7 +124,8 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="42"/>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกจุดศูนย์กลางของเฟืองด้วยปุ่มเมาส์ซ้าย
+จากนั้นกรอกข้อมูลและกดปุ่ม 'ยอมรับ'</translation>
     </message>
     <message>
         <source>Select gear center</source>
