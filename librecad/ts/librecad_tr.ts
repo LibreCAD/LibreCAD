@@ -17527,5 +17527,9 @@ Bu blok eklenemez.</translation>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Yuvarlatma yarıçaplarını ayarlayın (dış, iç)</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Işın sayısını ayarlayın</translation>
+    </message>
 </context>
 </TS>

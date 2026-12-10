@@ -17503,5 +17503,9 @@ This block cannot be inserted.</source>
         <source>Select circle or arc</source>
         <translation>เลือกวงกลมหรือส่วนโค้ง</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>กำหนดจำนวนแฉก</translation>
+    </message>
 </context>
 </TS>

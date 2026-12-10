@@ -17498,5 +17498,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>აირჩიეთ რკალი ან ელიფსის რკალი</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>მიუთითეთ სხივების რაოდენობა</translation>
+    </message>
 </context>
 </TS>

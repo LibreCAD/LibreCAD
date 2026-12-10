@@ -17564,5 +17564,9 @@ This block cannot be inserted.</source>
         <source>Select circle or arc</source>
         <translation>Pilih lingkaran atau busur</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Atur jumlah sinar</translation>
+    </message>
 </context>
 </TS>

@@ -17505,5 +17505,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Angiv afrundingsradier (ydre, indre)</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Angiv antal stråler</translation>
+    </message>
 </context>
 </TS>

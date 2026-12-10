@@ -17570,5 +17570,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Specify width</source>
         <translation>Zehaztu zabalera</translation>
     </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Ezarri izpi kopurua</translation>
+    </message>
 </context>
 </TS>
