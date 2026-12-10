@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Akna teine nurk (punkti määramiseks klõpsa)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Kihi nimi on tühi.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Sihtkiht (vali olemasolev või sisesta uus):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Kihi nimi:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

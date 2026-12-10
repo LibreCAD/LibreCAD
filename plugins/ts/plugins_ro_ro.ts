@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Al doilea colț al ferestrei (clic pentru a indica punctul)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Numele stratului este gol.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Strat destinație (alegeți unul existent sau introduceți unul nou):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Numele stratului:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Δεύτερη γωνία παραθύρου (κλικ για ορισμό σημείου)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Το όνομα επιπέδου είναι κενό.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Επίπεδο προορισμού (επιλέξτε υπάρχον ή πληκτρολογήστε νέο):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Όνομα επιπέδου:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

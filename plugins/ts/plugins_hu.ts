@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Az ablak második sarka (kattintson a pont megadásához)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>A réteg neve üres.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Célréteg (válasszon meglévő réteget vagy írjon be újat):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Réteg neve:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

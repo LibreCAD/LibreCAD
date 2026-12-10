@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Второй угол окна (щелкните, чтобы указать точку)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Имя слоя пусто.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Целевой слой (выберите существующий или введите новый):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Имя слоя:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Drugi kot okna (kliknite za določitev točke)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Ime plasti je prazno.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Ciljna plast (izberite obstoječo ali vnesite novo):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Ime plasti:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Sudut kedua jendela (klik untuk menentukan titik)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Nama lapisan kosong.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Lapisan tujuan (pilih yang ada atau ketik yang baru):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nama lapisan:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

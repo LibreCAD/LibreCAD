@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Druhý roh okna (kliknutím určte bod)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Názov vrstvy je prázdny.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Cieľová vrstva (vyberte existujúcu alebo zadajte novú):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Názov vrstvy:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

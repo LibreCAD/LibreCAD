@@ -101,6 +101,19 @@
         <source>Window corner 2 (finish by clicking point)</source>
         <translation>Pencerenin ikinci köşesi (noktayı belirtmek için tıklayın)</translation>
     </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Katman adı boş.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Hedef katman (mevcut bir katman seçin veya yeni bir ad yazın):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Katman adı:</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
