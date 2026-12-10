@@ -17620,12 +17620,12 @@ Bu, LibreCAD 2.2.1 ile kaydedilen çizimleri kurtarabilir, ancak bilerek gizlenm
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
         <source>Sagitta</source>
-        <translation type="unfinished"></translation>
+        <translation>Ok yüksekliği</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
         <source>Sagitta of the arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Yayın ok yüksekliği</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
