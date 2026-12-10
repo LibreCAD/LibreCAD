@@ -505,6 +505,21 @@ Use t or x in your equation as a variable/parameter.
         <source>Plot equation</source>
         <translation>方程式プロット</translation>
     </message>
+    <message>
+        <source>Line Segments</source>
+        <comment>Plot Equation to generate RS_Line segments</comment>
+        <translation>線分</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <comment>Plot Equation to generate RS_Polyline</comment>
+        <translation>ポリライン</translation>
+    </message>
+    <message>
+        <source>SplinePoints</source>
+        <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
+        <translation>スプライン (通過点)</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

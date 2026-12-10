@@ -1325,7 +1325,7 @@ Use t or x in your equation as a variable/parameter.
         <location filename="../plotequation/plotdialog.cpp" line="59"/>
         <source>Line Segments</source>
         <comment>Plot Equation to generate RS_Line segments</comment>
-        <translation type="unfinished"></translation>
+        <translation>ხაზის სეგმენტები</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="60"/>
