@@ -729,6 +729,10 @@ berlawanan arah jarum jam.</translation>
         <source>Divide - </source>
         <translation>Bagi - </translation>
     </message>
+    <message>
+        <source> (ticks)</source>
+        <translation> (Tanda)</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>

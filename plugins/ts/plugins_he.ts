@@ -732,6 +732,10 @@ anti-clockwise.</source>
         <source>Divide - </source>
         <translation>חלוקה - </translation>
     </message>
+    <message>
+        <source> (ticks)</source>
+        <translation> (סימונים)</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
