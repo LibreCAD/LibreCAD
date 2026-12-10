@@ -27779,32 +27779,32 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="50"/>
         <source>Print Paper</source>
-        <translation type="unfinished"></translation>
+        <translation>Papier do drukowania</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="50"/>
         <source>Print paper format and margins settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ustawienia formatu papieru i marginesów wydruku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="68"/>
         <source>Horizontal pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba stron w poziomie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="68"/>
         <source>Number of pages to print by horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba stron drukowanych obok siebie w poziomie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
         <source>Vertical pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba stron w pionie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
         <source>Number of pages to print by vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba stron drukowanych jedna nad drugą</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="102"/>
@@ -27814,37 +27814,37 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="102"/>
         <source>Margins for print page</source>
-        <translation type="unfinished"></translation>
+        <translation>Marginesy strony wydruku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="104"/>
         <source>Left page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Lewy margines strony</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="105"/>
         <source>Right page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Prawy margines strony</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="106"/>
         <source>Top page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Górny margines strony</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="107"/>
         <source>Bottom page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Dolny margines strony</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="126"/>
         <source>Landscape</source>
-        <translation type="unfinished"></translation>
+        <translation>Pozioma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="127"/>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>Pionowa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="147"/>
@@ -27854,17 +27854,17 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="147"/>
         <source>Orientation of page for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientacja strony wydruku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="158"/>
         <source>Page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozmiar strony</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="158"/>
         <source>Size of page used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozmiar strony używanej do drukowania</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="162"/>
@@ -27879,12 +27879,12 @@ Zauważ, że jeśli zapiszesz pióro przez edytor bez restartu, bieżące pióra
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="200"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Strona</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="200"/>
         <source>Page format used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Format strony używanej do drukowania</translation>
     </message>
 </context>
 <context>
