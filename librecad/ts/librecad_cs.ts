@@ -17344,5 +17344,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Vyberte oblouk nebo eliptický oblouk</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Vybrat základní čáru</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Upřesněte délku</translation>
+    </message>
 </context>
 </TS>

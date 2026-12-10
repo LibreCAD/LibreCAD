@@ -17324,5 +17324,13 @@ This block cannot be inserted.</source>
         <source>Select circle or arc</source>
         <translation>Vyberte kružnicu alebo oblúk</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Vybrať základnú čiaru</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Uveďte dĺžku</translation>
+    </message>
 </context>
 </TS>

@@ -17334,5 +17334,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>Επιλέξτε κύκλο, τόξο ή έλλειψη</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Επιλογή γραμμής βάσης</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Ορισμός μήκους</translation>
+    </message>
 </context>
 </TS>

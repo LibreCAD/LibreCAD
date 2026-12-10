@@ -17318,5 +17318,13 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify third point</source>
         <translation>Adja meg a harmadik pontot</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Alapvonal kiválasztása</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Adja meg a hosszt</translation>
+    </message>
 </context>
 </TS>

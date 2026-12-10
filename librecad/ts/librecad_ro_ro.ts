@@ -17322,5 +17322,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Alegeți arcul sau arcul elipsei</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Alegeți linia de bază</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Specifică lungimea</translation>
+    </message>
 </context>
 </TS>

@@ -17323,5 +17323,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Wybierz łuk lub łuk elipsy</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Wybierz linię bazową</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Określić długość</translation>
+    </message>
 </context>
 </TS>

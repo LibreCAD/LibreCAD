@@ -17297,5 +17297,9 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Välj båge eller ellipsbåge</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Välj baslinje</translation>
+    </message>
 </context>
 </TS>

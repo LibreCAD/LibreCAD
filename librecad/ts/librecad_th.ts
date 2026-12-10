@@ -17303,5 +17303,9 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>เลือกวงกลม ส่วนโค้ง หรือวงรี</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>เลือกเส้นฐาน</translation>
+    </message>
 </context>
 </TS>

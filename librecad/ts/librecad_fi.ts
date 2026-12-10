@@ -17340,5 +17340,13 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Valitse kaari tai ellipsikaari</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Valitse perusviiva</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Määrittele pituus</translation>
+    </message>
 </context>
 </TS>

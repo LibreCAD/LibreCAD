@@ -17323,5 +17323,13 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>ກຳນົດຈຸດທີສອງ</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>ເລືອກເສັ້ນຖານ</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>ລະບຸຄວາມຍາວ</translation>
+    </message>
 </context>
 </TS>

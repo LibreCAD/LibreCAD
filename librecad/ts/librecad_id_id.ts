@@ -17308,5 +17308,13 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Tentukan titik penyisipan</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Pilih garis dasar</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Nyatakan panjang</translation>
+    </message>
 </context>
 </TS>

@@ -17310,5 +17310,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>აირჩიეთ წრე, რკალი ან ელიფსი</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>აირჩიეთ საყრდენი ხაზი</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>მიუთითეთ სიგრძე</translation>
+    </message>
 </context>
 </TS>

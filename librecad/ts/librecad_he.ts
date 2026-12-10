@@ -17302,5 +17302,9 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>הגדר את הנקודה השנייה</translation>
     </message>
+    <message>
+        <source>Specify length</source>
+        <translation>ציין אורך</translation>
+    </message>
 </context>
 </TS>

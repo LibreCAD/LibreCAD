@@ -17318,5 +17318,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Selecteer boog of ellipsboog</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Basislijn selecteren</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Lengte specificeren</translation>
+    </message>
 </context>
 </TS>

@@ -417,10 +417,10 @@ RS2::CursorType LC_ActionDrawLineAngleRel::doGetMouseCursor(int status){
 void LC_ActionDrawLineAngleRel::updateMouseButtonHints() {
     switch (getStatus()) {
         case SetLine:
-            updateMouseWidgetTR("Select base line", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select base line"), "Cancel");
             break;
         case SetTickLength:
-            updateMouseWidgetTR("Specify length", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify length"), "Back");
             break;
         default:
             updateMouseWidget();

@@ -17331,5 +17331,9 @@ Bu blok eklenemez.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Yay veya elips yayı seçin</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Temel çizgi seçin</translation>
+    </message>
 </context>
 </TS>

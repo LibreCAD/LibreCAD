@@ -17302,5 +17302,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Velg bue eller ellipsebue</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Velg basislinje</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Angi lengde</translation>
+    </message>
 </context>
 </TS>

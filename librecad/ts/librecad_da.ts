@@ -17313,5 +17313,13 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Vælg bue eller ellipsebue</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Vælg basislinje</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Angiv længde</translation>
+    </message>
 </context>
 </TS>

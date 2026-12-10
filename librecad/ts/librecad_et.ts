@@ -17309,5 +17309,13 @@ Seda plokki ei saa lisada.</translation>
         <source>Specify insertion point</source>
         <translation>Määra sisestuspunkt</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Baasjoone valimine</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Määra pikkus</translation>
+    </message>
 </context>
 </TS>

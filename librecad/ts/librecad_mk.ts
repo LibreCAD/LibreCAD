@@ -17321,5 +17321,13 @@ This block cannot be inserted.</source>
         <source>Specify insertion point</source>
         <translation>Определете ја точката на вметнување</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Изберете основна линија</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Определете должина</translation>
+    </message>
 </context>
 </TS>

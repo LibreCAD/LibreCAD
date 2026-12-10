@@ -17296,5 +17296,13 @@ This block cannot be inserted.</source>
         <source>Specify second point</source>
         <translation>இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>அடிப்படை கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>நீளத்தை குறிப்பிடவும்</translation>
+    </message>
 </context>
 </TS>

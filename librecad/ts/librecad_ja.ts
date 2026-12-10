@@ -17420,5 +17420,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>円弧または楕円弧を選択</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>基準線を選択</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>長さを指定</translation>
+    </message>
 </context>
 </TS>

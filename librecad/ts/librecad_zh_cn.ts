@@ -17345,5 +17345,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>选择弧或椭圆弧</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>选择基准线</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>指定长度</translation>
+    </message>
 </context>
 </TS>

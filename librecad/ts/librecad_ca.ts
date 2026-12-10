@@ -17329,5 +17329,13 @@ Aquest bloc no es pot inserir.</translation>
         <source>Select circle, arc or ellipse</source>
         <translation>Seleccioneu la circumferència, arc o el·lipse</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Seleccioneu la línia base</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Especifica la longitud</translation>
+    </message>
 </context>
 </TS>

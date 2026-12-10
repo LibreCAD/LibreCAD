@@ -17322,5 +17322,13 @@ This block cannot be inserted.</source>
         <source>Select circle, arc or ellipse</source>
         <translation>Izvēlēties riņķi, loku vai elipsi</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Izvēlēties pamatlīniju</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Norādīt garumu</translation>
+    </message>
 </context>
 </TS>

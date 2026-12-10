@@ -17334,5 +17334,13 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select arc or ellipse arc</source>
         <translation>Hautatu arkua edo elipse arkua</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Hautatu oinarrizko lerroa</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Zehaztu luzera</translation>
+    </message>
 </context>
 </TS>

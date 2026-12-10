@@ -17302,5 +17302,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Specify second point</source>
         <translation>Specifikoni pikën e dytë</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Zgjidh vijën bazë</translation>
+    </message>
 </context>
 </TS>

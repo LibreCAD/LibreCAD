@@ -17335,5 +17335,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>Виберіть дугу або дугу еліпса</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Виберіть базову лінію</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Вкажіть довжину</translation>
+    </message>
 </context>
 </TS>

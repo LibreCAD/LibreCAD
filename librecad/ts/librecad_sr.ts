@@ -17330,5 +17330,13 @@ This block cannot be inserted.</source>
         <source>Specify first point</source>
         <translation>Одредите прву тачку</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Изаберите основну линију</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Одредите дужину</translation>
+    </message>
 </context>
 </TS>

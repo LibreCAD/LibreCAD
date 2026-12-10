@@ -17329,5 +17329,13 @@ This block cannot be inserted.</source>
         <source>Select circle or arc</source>
         <translation>Selezionare cerchio o arco</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Selezionare la linea di base</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Specificare la lunghezza</translation>
+    </message>
 </context>
 </TS>

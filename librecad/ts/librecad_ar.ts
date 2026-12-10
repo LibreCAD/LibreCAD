@@ -17340,5 +17340,13 @@ This block cannot be inserted.</source>
         <source>Select arc or ellipse arc</source>
         <translation>حدد قوسًا أو قوس قطع ناقص</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>حدد خط الأساس</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>حدد الطول</translation>
+    </message>
 </context>
 </TS>
