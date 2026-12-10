@@ -17460,5 +17460,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>تعيين عدد الأشعة</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>حدد نقطة نهاية الفجوة</translation>
+    </message>
 </context>
 </TS>

@@ -17416,5 +17416,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>கதிர்கள் எண்ணிக்கையை அமைக்கவும்</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>இடைவெளியின் முனைப்புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 </TS>

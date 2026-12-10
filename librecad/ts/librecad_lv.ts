@@ -17426,5 +17426,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Noteikt staru skaitu</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Izvēlieties atstarpes beigu punktu</translation>
+    </message>
 </context>
 </TS>

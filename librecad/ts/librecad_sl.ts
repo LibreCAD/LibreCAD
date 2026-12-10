@@ -17417,5 +17417,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Nastavi število žarkov</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Izberite končno točko vrzeli</translation>
+    </message>
 </context>
 </TS>

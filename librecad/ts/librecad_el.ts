@@ -17442,5 +17442,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Ορισμός αριθμού ακτίνων</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Επιλογή τελικού σημείου του κενού</translation>
+    </message>
 </context>
 </TS>

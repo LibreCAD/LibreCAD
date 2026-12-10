@@ -17398,5 +17398,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Setează numărul razelor</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Selectați capătul golului</translation>
+    </message>
 </context>
 </TS>

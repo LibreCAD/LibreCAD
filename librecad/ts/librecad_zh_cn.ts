@@ -17465,5 +17465,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>设置角数</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>选择间隙的终点</translation>
+    </message>
 </context>
 </TS>

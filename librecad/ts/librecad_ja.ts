@@ -17572,5 +17572,9 @@ or [x|y|p|number|edges|distance]</source>
         <translation>辺のモードを指定
 [both|hor|vert]</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>ギャップの端点を選択</translation>
+    </message>
 </context>
 </TS>

@@ -17414,5 +17414,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Aantal stralen instellen</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Selecteer eindpunt van de onderbreking</translation>
+    </message>
 </context>
 </TS>

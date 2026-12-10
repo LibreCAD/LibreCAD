@@ -405,7 +405,7 @@ LC_ActionModifyLineGap::GapData *LC_ActionModifyLineGap::prepareGapData(RS_Line 
             break;
         }
         case SetGapEndPoint:{
-            updateMouseWidgetTR("Select endpoint of gap", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select endpoint of gap"), "Back");
             break;
         }
     default:

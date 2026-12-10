@@ -17409,5 +17409,9 @@ Denne blok kan ikke indsættes.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Vælg del af første linje, der skal forblive efter trim</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Vælg endepunkt for mellemrum</translation>
+    </message>
 </context>
 </TS>

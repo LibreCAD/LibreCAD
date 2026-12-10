@@ -17403,5 +17403,9 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>กำหนดรัศมีมุมมน (นอก, ใน)</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>เลือกจุดสิ้นสุดของช่องว่าง</translation>
+    </message>
 </context>
 </TS>

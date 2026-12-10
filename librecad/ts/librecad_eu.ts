@@ -17430,5 +17430,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Hautatu moztu ondoren geratu behar den lehen lerroaren zatia</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Hautatu tartearen amaiera-puntua</translation>
+    </message>
 </context>
 </TS>

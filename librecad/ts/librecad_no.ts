@@ -17406,5 +17406,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Angi antall stråler</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Velg endepunkt for åpningen</translation>
+    </message>
 </context>
 </TS>

@@ -17385,5 +17385,9 @@ Seda plokki ei saa lisada.</translation>
         <source>Set rays number</source>
         <translation>Kiirte arv</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Vahe lõpp-punkti valimine</translation>
+    </message>
 </context>
 </TS>

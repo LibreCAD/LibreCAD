@@ -17436,5 +17436,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Nastaviť počet lúčov</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Vybrať koncový bod medzery</translation>
+    </message>
 </context>
 </TS>

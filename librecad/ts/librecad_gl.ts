@@ -17433,5 +17433,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Número de raios</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Seleccione o punto final do oco</translation>
+    </message>
 </context>
 </TS>

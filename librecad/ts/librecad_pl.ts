@@ -17439,5 +17439,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>Ustaw liczbę promieni</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Wybór punktu końcowego luki</translation>
+    </message>
 </context>
 </TS>

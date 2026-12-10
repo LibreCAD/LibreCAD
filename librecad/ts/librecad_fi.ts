@@ -17452,5 +17452,9 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Set rays number</source>
         <translation>Säteiden määrä</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Valitse välin päätepiste</translation>
+    </message>
 </context>
 </TS>

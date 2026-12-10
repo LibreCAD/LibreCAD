@@ -17390,5 +17390,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Set rays number</source>
         <translation>Cakto numrin e rrezeve</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Zgjidh pikën fundore të boshllëkut</translation>
+    </message>
 </context>
 </TS>

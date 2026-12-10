@@ -17439,5 +17439,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>ກຳນົດຈຳນວນແຂນດາວ (ລັງສີ)</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>ເລືອກຈຸດປາຍຂອງໄລຍະຫ່າງ</translation>
+    </message>
 </context>
 </TS>

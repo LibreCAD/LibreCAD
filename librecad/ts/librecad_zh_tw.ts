@@ -17495,5 +17495,9 @@ or [x|y|p|number|edges]</source>
         <translation>指定邊線模式
 [both|hor|vert]</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>選擇間隙端點</translation>
+    </message>
 </context>
 </TS>

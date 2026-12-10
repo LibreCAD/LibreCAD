@@ -17411,5 +17411,9 @@ Bu blok eklenemez.</translation>
         <source>Select part of first line that should remain after trim</source>
         <translation>Kırpmadan sonra kalacak ilk çizgi parçasını seçin</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Boşluk uç noktası seçin</translation>
+    </message>
 </context>
 </TS>

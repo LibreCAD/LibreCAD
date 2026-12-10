@@ -17416,5 +17416,9 @@ This block cannot be inserted.</source>
         <source>Set rounding radiuses (outer, inner)</source>
         <translation>Atur radius bulat (luar, dalam)</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Pilih titik akhir celah</translation>
+    </message>
 </context>
 </TS>

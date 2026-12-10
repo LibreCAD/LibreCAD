@@ -17422,5 +17422,9 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Set rays number</source>
         <translation>A sugarak számának beállítása</translation>
     </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Válassza ki a hézag végpontját</translation>
+    </message>
 </context>
 </TS>
