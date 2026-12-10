@@ -163,7 +163,7 @@ void LC_PenPaletteOptionsDialog::validate(){
     QString activeBgColorName = cbColorActiveBg->currentText();
     QColor activeBgColor = QColor(activeBgColorName);
     if (!activeBgColor.isValid()){
-        showInvalidColorMessage("active row background");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "active row background"));
         cbColorActiveBg ->setFocus();
         doAccept = false;
     }
@@ -179,7 +179,7 @@ void LC_PenPaletteOptionsDialog::validate(){
     QString matchedColorName = cbColorMatchedItem->currentText();
     QColor matchedItemColor = QColor(matchedColorName);
     if (!matchedItemColor.isValid()){
-        showInvalidColorMessage("filter matched item");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "filter matched item"));
         cbColorMatchedItem ->setFocus();
         doAccept = false;
     }

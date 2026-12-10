@@ -9532,6 +9532,14 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <source>active layer background</source>
         <translation>アクティブレイヤーの背景</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>アクティブ行の背景の</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>フィルターに一致する項目の</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

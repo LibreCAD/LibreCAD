@@ -9465,6 +9465,14 @@ Mohon tentukan nilai yang berbeda.</translation>
         <source>active layer background</source>
         <translation>latar belakang lapisan aktif</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>latar belakang baris aktif</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>item yang cocok dengan filter</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -9485,6 +9485,14 @@ Please specify a different value.</source>
         <source>active layer background</source>
         <translation>作用中圖層背景</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>作用中列背景的</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>符合篩選條件之項目的</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

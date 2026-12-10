@@ -9490,6 +9490,14 @@ Si es respon &quot;No&quot;, els valors &quot;Per capa&quot; es mantindran, i pe
         <source>active layer background</source>
         <translation>del fons de la capa activa</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>del fons de la fila activa</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>de l'element que coincideix amb el filtre</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -9469,6 +9469,14 @@ Jeśli nie – wartości „Zgodnie z warstwą” pozostaną, a pióro warstwy d
         <source>active layer background</source>
         <translation>tła aktywnej warstwy</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>tła aktywnego wiersza</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>elementu pasującego do filtra</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

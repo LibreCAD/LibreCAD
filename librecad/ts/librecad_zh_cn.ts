@@ -9485,6 +9485,14 @@ This action can NOT be undone.</source>
         <source>active layer background</source>
         <translation>活动图层背景</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>活动行背景的</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>与筛选条件匹配的项目的</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

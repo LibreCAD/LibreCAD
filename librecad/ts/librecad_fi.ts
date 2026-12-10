@@ -9480,6 +9480,14 @@ Please specify a different value.</source>
         <source>active layer background</source>
         <translation>”Aktiivisen tason tausta”</translation>
     </message>
+    <message>
+        <source>active row background</source>
+        <translation>aktiivisen rivin taustan</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>suodatinta vastaavan kohteen</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
