@@ -26056,7 +26056,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="575"/>
         <source>Text settings for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>标注文字设置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="577"/>
@@ -26071,27 +26071,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
         <source>Text color</source>
-        <translation type="unfinished"></translation>
+        <translation>文字颜色</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Text height</source>
-        <translation type="unfinished"></translation>
+        <translation>文字高度</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Specifies text height of dimension (DIMTXT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>指定标注文字的高度（DIMTXT 变量）</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="610"/>
         <source>Text offset</source>
-        <translation type="unfinished"></translation>
+        <translation>文字间距</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="611"/>
         <source>Specifies the distance around dimension text when dimension line breaks for dimension text (DIMGAP variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>指定尺寸线为标注文字断开时文字周围的间距（DIMGAP 变量）</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="621"/>
@@ -26182,12 +26182,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="688"/>
         <source>Text position</source>
-        <translation type="unfinished"></translation>
+        <translation>文字位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="688"/>
         <source>Specifies dimension text position</source>
-        <translation type="unfinished"></translation>
+        <translation>指定标注文字的位置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
@@ -26202,32 +26202,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
         <source>Text rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>文字旋转角度</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
         <source>Specifies the rotation angle for dimension text</source>
-        <translation type="unfinished"></translation>
+        <translation>指定标注文字的旋转角度</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="729"/>
         <source>Left-to-right</source>
-        <translation type="unfinished"></translation>
+        <translation>从左到右</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="729"/>
         <source>Right-to-left</source>
-        <translation type="unfinished"></translation>
+        <translation>从右到左</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="732"/>
         <source>Text view direction</source>
-        <translation type="unfinished"></translation>
+        <translation>文字阅读方向</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="732"/>
         <source>Specifies the text direction (DIMTXTDIRECTION variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>指定文字的阅读方向（DIMTXTDIRECTION 变量）</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
@@ -26318,7 +26318,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
         <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>指定标注文字的颜色（DIMCLRT 变量）</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>

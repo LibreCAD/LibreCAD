@@ -25765,22 +25765,22 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="139"/>
         <source>Flip Arrow 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Vend pil 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="139"/>
         <source>Flips direction of arrows 1, if any</source>
-        <translation type="unfinished"></translation>
+        <translation>Vender retningen af de første pile, hvis de findes</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="162"/>
         <source>Flip Arrow 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Vend pil 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="162"/>
         <source>Flips direction of arrows 2, if any</source>
-        <translation type="unfinished"></translation>
+        <translation>Vender retningen af pil 2, hvis den findes</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="221"/>
@@ -25800,7 +25800,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
         <source>Specifies type of the first dimension arrowhead (DIMBLK1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiver typen af den første målpil (variablen DIMBLK1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
@@ -25810,17 +25810,17 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
         <source>Specifies type of the second dimension arrowhead (DIMBLK2 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiver typen af den anden målpil (variablen DIMBLK2)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="317"/>
         <source>Arrow size</source>
-        <translation type="unfinished"></translation>
+        <translation>Pilstørrelse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="317"/>
         <source>Specifies size of the dimension arrowhead (DIMASZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiver størrelsen af målpilen (variablen DIMASZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="329"/>
@@ -25842,17 +25842,17 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Centermærke</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="360"/>
         <source>Center mark size</source>
-        <translation type="unfinished"></translation>
+        <translation>Centermærkets størrelse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="361"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiver størrelsen af målets centermærke (variablen DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="387"/>
@@ -26310,7 +26310,7 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiver typen af centermærke på målet (variablen DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
