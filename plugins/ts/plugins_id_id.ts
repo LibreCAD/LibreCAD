@@ -344,4 +344,42 @@
         <translation>Terpilih: %1</translation>
     </message>
 </context>
+<context>
+    <name>LC_SameProp</name>
+    <message>
+        <source>select original entity:</source>
+        <translation>pilih entitas asli:</translation>
+    </message>
+    <message>
+        <source>select entities to change</source>
+        <translation>pilih entitas yang akan diubah</translation>
+    </message>
+</context>
+<context>
+    <name>LC_Align</name>
+    <message>
+        <source>Keep original objects</source>
+        <translation>Pertahankan objek asli</translation>
+    </message>
+    <message>
+        <source>Align Settings</source>
+        <translation>Pengaturan Align</translation>
+    </message>
+    <message>
+        <source>first base point:</source>
+        <translation>titik dasar pertama:</translation>
+    </message>
+    <message>
+        <source>second base point:</source>
+        <translation>titik dasar kedua:</translation>
+    </message>
+    <message>
+        <source>first target point:</source>
+        <translation>titik target pertama:</translation>
+    </message>
+    <message>
+        <source>second target point:</source>
+        <translation>titik target kedua:</translation>
+    </message>
+</context>
 </TS>

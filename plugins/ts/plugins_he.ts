@@ -400,4 +400,60 @@
         <translation>בחירה: %1</translation>
     </message>
 </context>
+<context>
+    <name>LC_SameProp</name>
+    <message>
+        <source>select original entity:</source>
+        <translation>בחר ישות מקורית:</translation>
+    </message>
+    <message>
+        <source>select entities to change</source>
+        <translation>בחר ישויות לשינוי</translation>
+    </message>
+</context>
+<context>
+    <name>LC_Align</name>
+    <message>
+        <source>Keep original objects</source>
+        <translation>שמור עצמים מקוריים</translation>
+    </message>
+    <message>
+        <source>Align Settings</source>
+        <translation>הגדרות יישור</translation>
+    </message>
+    <message>
+        <source>first base point:</source>
+        <translation>נקודת בסיס ראשונה:</translation>
+    </message>
+    <message>
+        <source>second base point:</source>
+        <translation>נקודת בסיס שנייה:</translation>
+    </message>
+    <message>
+        <source>first target point:</source>
+        <translation>נקודת יעד ראשונה:</translation>
+    </message>
+    <message>
+        <source>second target point:</source>
+        <translation>נקודת יעד שנייה:</translation>
+    </message>
+    <message>
+        <source>Specify base points first</source>
+        <translation>ציין נקודות בסיס תחילה</translation>
+    </message>
+    <message>
+        <source>If 'Keep original objects' is checked,
+Align will copy rather than move the selected objects.
+
+If 'Specify base points first' is checked,
+Align will prompt for the alignment points in the order
+first base, second base, first target, second target.</source>
+        <translation>אם 'שמור עצמים מקוריים' מסומן,
+היישור יעתיק במקום להזיז את העצמים שנבחרו.
+
+אם 'ציין נקודות בסיס תחילה' מסומן,
+היישור ישאל על נקודות היישור בסדר
+בסיס ראשון, בסיס שני, יעד ראשון, יעד שני.</translation>
+    </message>
+</context>
 </TS>
