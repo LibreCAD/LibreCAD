@@ -196,7 +196,7 @@ first base, second base, first target, second target.</source>
         <location filename="../list/list.cpp" line="107"/>
         <location filename="../list/list.cpp" line="131"/>
         <source>length</source>
-        <translation>length</translation>
+        <translation>길이</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="112"/>
@@ -225,7 +225,7 @@ first base, second base, first target, second target.</source>
         <location filename="../list/list.cpp" line="139"/>
         <location filename="../list/list.cpp" line="226"/>
         <source>radius</source>
-        <translation>radius</translation>
+        <translation>반지름</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="126"/>
