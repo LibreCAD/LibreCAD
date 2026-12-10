@@ -17342,5 +17342,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Ορισμός μήκους</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Ορισμός κεντρικού σημείου</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Ορισμός εξωτερικού σημείου</translation>
+    </message>
 </context>
 </TS>

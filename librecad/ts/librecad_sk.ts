@@ -17332,5 +17332,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Uveďte dĺžku</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Nastaviť stredový bod</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Nastaviť vonkajší bod</translation>
+    </message>
 </context>
 </TS>

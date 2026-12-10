@@ -17330,5 +17330,9 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Specifică lungimea</translation>
     </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Setează punctul exterior</translation>
+    </message>
 </context>
 </TS>

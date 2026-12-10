@@ -17331,5 +17331,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Określić długość</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Ustaw punkt środkowy</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Ustaw punkt zewnętrzny</translation>
+    </message>
 </context>
 </TS>

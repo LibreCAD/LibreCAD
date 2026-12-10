@@ -17326,5 +17326,13 @@ Ez a blokk nem illeszthető be.</translation>
         <source>Specify length</source>
         <translation>Adja meg a hosszt</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Állítsa be a középpontot</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Külső pont beállítása</translation>
+    </message>
 </context>
 </TS>

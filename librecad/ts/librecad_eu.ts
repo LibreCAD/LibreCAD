@@ -17342,5 +17342,13 @@ Ezin da bloke hau txertatu.</translation>
         <source>Specify length</source>
         <translation>Zehaztu luzera</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Ezarri zentro-puntua</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Ezarri kanpoko puntua</translation>
+    </message>
 </context>
 </TS>

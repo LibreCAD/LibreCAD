@@ -17310,5 +17310,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Angi lengde</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Angi senterpunkt</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Angi ytre punkt</translation>
+    </message>
 </context>
 </TS>

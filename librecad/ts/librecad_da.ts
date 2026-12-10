@@ -17321,5 +17321,13 @@ Denne blok kan ikke indsættes.</translation>
         <source>Specify length</source>
         <translation>Angiv længde</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Sæt midtpunkt</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Sæt ydre punkt</translation>
+    </message>
 </context>
 </TS>

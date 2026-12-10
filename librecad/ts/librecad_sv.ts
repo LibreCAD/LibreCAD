@@ -17301,5 +17301,13 @@ This block cannot be inserted.</source>
         <source>Select base line</source>
         <translation>Välj baslinje</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Ange mittpunkt</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Ställ in yttre punkt</translation>
+    </message>
 </context>
 </TS>

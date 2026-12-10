@@ -17348,5 +17348,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>حدد الطول</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>تعيين نقطة المركز</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>تعيين النقطة الخارجية</translation>
+    </message>
 </context>
 </TS>

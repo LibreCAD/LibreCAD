@@ -17337,5 +17337,9 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Especificar a lonxitude</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Definir o punto central</translation>
+    </message>
 </context>
 </TS>

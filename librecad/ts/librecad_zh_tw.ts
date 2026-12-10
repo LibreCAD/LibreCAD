@@ -17353,5 +17353,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>指定長度</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>設定中心點</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>設定外點</translation>
+    </message>
 </context>
 </TS>

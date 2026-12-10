@@ -17330,5 +17330,9 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Norādīt garumu</translation>
     </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Iestatīt ārējo punktu</translation>
+    </message>
 </context>
 </TS>

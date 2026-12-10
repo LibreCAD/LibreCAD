@@ -17307,5 +17307,13 @@ This block cannot be inserted.</source>
         <source>Select base line</source>
         <translation>เลือกเส้นฐาน</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>กำหนดจุดศูนย์กลาง</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>ตั้งค่าจุดภายนอก</translation>
+    </message>
 </context>
 </TS>

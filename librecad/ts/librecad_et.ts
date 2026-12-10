@@ -17317,5 +17317,13 @@ Seda plokki ei saa lisada.</translation>
         <source>Specify length</source>
         <translation>Määra pikkus</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Keskpunkti määramine</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Välimise punkti määramine</translation>
+    </message>
 </context>
 </TS>

@@ -17338,5 +17338,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>Одредите дужину</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Поставите централну тачку</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Поставите спољашњу тачку</translation>
+    </message>
 </context>
 </TS>

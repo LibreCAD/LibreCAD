@@ -17348,5 +17348,13 @@ Tätä lohkoa ei voi lisätä.</translation>
         <source>Specify length</source>
         <translation>Määrittele pituus</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Aseta keskipiste</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Aseta ulkopiste</translation>
+    </message>
 </context>
 </TS>

@@ -17428,5 +17428,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>長さを指定</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>中心点を設定</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>外側点を設定</translation>
+    </message>
 </context>
 </TS>

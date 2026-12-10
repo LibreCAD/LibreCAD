@@ -17318,5 +17318,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>მიუთითეთ სიგრძე</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>ცენტრის წერტილის დანიშვნა</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>გარე წერტილის დანიშვნა</translation>
+    </message>
 </context>
 </TS>

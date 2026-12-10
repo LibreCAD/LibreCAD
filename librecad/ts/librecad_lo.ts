@@ -17331,5 +17331,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>ລະບຸຄວາມຍາວ</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>ກຳນົດຈຸດສູນກາງ</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>ກຳນົດຈຸດດ້ານນອກ</translation>
+    </message>
 </context>
 </TS>

@@ -614,10 +614,10 @@ QStringList LC_ActionDrawStar::getAvailableCommands(){
 void LC_ActionDrawStar::updateMouseButtonHints(){
     switch (getStatus()){
         case SetCenter:
-            updateMouseWidgetTR("Set center point", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set center point"), "Cancel");
             break;
         case SetOuterPoint:
-            updateMouseWidgetTR("Set outer point", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set outer point"), "Back");
             break;
         case SetInnerPoint:
             updateMouseWidgetTR("Set inner point", "Back");

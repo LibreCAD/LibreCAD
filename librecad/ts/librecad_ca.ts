@@ -17337,5 +17337,13 @@ Aquest bloc no es pot inserir.</translation>
         <source>Specify length</source>
         <translation>Especifica la longitud</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Estableix el punt central</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Estableix el punt exterior</translation>
+    </message>
 </context>
 </TS>

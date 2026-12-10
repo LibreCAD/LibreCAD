@@ -17304,5 +17304,13 @@ This block cannot be inserted.</source>
         <source>Specify length</source>
         <translation>நீளத்தை குறிப்பிடவும்</translation>
     </message>
+    <message>
+        <source>Set center point</source>
+        <translation>மையப் புள்ளியை அமைக்கவும்</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>வெளிப்புற புள்ளியை அமைக்கவும்</translation>
+    </message>
 </context>
 </TS>
