@@ -13394,6 +13394,18 @@ Lecseréli?</translation>
         <source>Border</source>
         <translation>Határ</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Pont (apró)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Pontozott (kicsi)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Pontozott (nagy)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

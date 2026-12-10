@@ -13397,6 +13397,18 @@ Vai vēlaties to aizvietot?</translation>
         <source>Border</source>
         <translation>Mala</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punkts (sīks)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punkts (mazs)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punkts (liels)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13387,6 +13387,18 @@ Ordeztu nahi duzu?</translation>
         <source>Border</source>
         <translation>Ertza</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Puntua (oso txikia)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Puntua (txikia)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Puntua (handia)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

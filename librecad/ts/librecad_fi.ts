@@ -13397,6 +13397,18 @@ Haluatko korvata sen?</translation>
         <source>Border</source>
         <translation>Reunus</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Piste (hyvin pieni)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Piste (pieni)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Piste (suuri)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

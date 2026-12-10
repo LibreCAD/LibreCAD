@@ -13387,6 +13387,18 @@ Ali ga želite nadomestiti?</translation>
         <source>Border</source>
         <translation>Obroba</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Pika (zelo majhna)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Pika (majhna)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Pika (velika)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

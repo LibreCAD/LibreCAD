@@ -13376,6 +13376,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>საზღვარი</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>წერტილი (ძალიან პატარა)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>წერტილი (პატარა)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>წერტილი (დიდი)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

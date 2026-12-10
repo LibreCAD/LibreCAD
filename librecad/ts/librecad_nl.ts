@@ -13373,6 +13373,18 @@ Wilt u het vervangen?</translation>
         <source>Border</source>
         <translation>Rand</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punt (zeer klein)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punt (klein)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punt (groot)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

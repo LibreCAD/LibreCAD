@@ -13362,6 +13362,10 @@ Vil du overskrive den?</translation>
         <source>Border</source>
         <translation>Ramme</translation>
     </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Prik (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13353,6 +13353,18 @@ Vil du erstatte den?</translation>
         <source>Border</source>
         <translation>Kantlinje</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Prikk (veldig liten)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punkt (liten)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punkt (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

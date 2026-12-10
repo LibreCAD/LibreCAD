@@ -13407,6 +13407,18 @@ Přejete si ho přepsat?</translation>
         <source>Border</source>
         <translation>Obrysová</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Tečkovaná (velmi krátká)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Tečkovaná (krátká)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Tečkovaná (dlouhá)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13412,6 +13412,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>ਹਾਸ਼ੀਆ</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>ਬਿੰਦੀ (ਨਿੱਕੀ)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>ਬਿੰਦੀ (ਛੋਟੀ)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>ਬਿੰਦੀ (ਵੱਡੀ)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13411,6 +13411,18 @@ Voleu substituir-ho?</translation>
         <source>Border</source>
         <translation>Vora</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punt (minúscul)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punt (petit)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punt (gran)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

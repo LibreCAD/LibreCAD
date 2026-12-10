@@ -13382,6 +13382,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Border</source>
         <translation>Batas</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Titik (sangat kecil)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Titik (kecil)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Titik (besar)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

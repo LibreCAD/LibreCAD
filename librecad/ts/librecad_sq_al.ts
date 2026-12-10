@@ -13383,6 +13383,10 @@ A doni ta zëvendësoni?</translation>
         <source>Border</source>
         <translation>Kufi</translation>
     </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Pikë (e madhe)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

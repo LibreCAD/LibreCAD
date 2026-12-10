@@ -13376,6 +13376,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>เส้นขอบ</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>จุด (เล็กมาก)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>จุด (เล็ก)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>จุด (ใหญ่)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

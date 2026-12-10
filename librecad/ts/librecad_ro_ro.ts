@@ -13365,6 +13365,18 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Border</source>
         <translation>Bordură</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punctată (foarte mică)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punctată (mică)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punctată (mare)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

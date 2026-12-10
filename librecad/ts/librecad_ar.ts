@@ -13402,6 +13402,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>إطار</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>نقطة (ضئيلة)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>نقطي (صغير)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>نقطي (كبير)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

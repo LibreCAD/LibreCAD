@@ -13385,6 +13385,10 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>גבול</translation>
     </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>נקודה (גדולה)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

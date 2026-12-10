@@ -13390,6 +13390,18 @@ Czy chcesz zastąpić?</translation>
         <source>Border</source>
         <translation>Obwódka</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Kropka (bardzo mała)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Kropka (mała)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Kropka (duża)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

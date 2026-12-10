@@ -13414,6 +13414,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>邊框線</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>點 (極小)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>點 (小)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>點(大)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

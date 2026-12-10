@@ -13392,6 +13392,10 @@ Chcete ho nahradiť?</translation>
         <source>Border</source>
         <translation>Okrajová</translation>
     </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Bodkovaná (veľká)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

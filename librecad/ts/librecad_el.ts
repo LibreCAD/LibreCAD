@@ -13401,6 +13401,18 @@ Do you want to replace it?</source>
         <source>Center</source>
         <translation>Αξονική</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Τελεία (μικροσκοπική)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Τελεία (μικρή)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Τελεία (μεγάλη)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13399,6 +13399,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>Гранична</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Пунктирна (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Пунктирна (мала)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Пунктирна (велика)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

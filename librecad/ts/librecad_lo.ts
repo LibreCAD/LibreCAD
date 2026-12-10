@@ -13414,6 +13414,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>ຂອບ</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>ຈຸດ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>ຈຸດ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>ຈຸດ (ໃຫຍ່)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

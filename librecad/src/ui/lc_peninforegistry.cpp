@@ -305,9 +305,9 @@ void LC_PenInfoRegistry::registerLineTypes(){
     doRegisterLineType(":ui/linetype00.png", QT_TRANSLATE_NOOP("QObject", "No Pen"), RS2::NoPen);
     doRegisterLineType(":ui/linetype01.png", QT_TRANSLATE_NOOP("QObject", "Continuous"), RS2::SolidLine);
     doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot"), RS2::DotLine);
-    doRegisterLineType(":ui/linetype02.png", "Dot (tiny)", RS2::DotLineTiny);
-    doRegisterLineType(":ui/linetype02.png", "Dot (small)", RS2::DotLine2);
-    doRegisterLineType(":ui/linetype02.png", "Dot (large)", RS2::DotLineX2);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (tiny)"), RS2::DotLineTiny);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (small)"), RS2::DotLine2);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (large)"), RS2::DotLineX2);
     doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash"), RS2::DashLine);
     doRegisterLineType(":ui/linetype03.png", "Dash (tiny)", RS2::DashLineTiny);
     doRegisterLineType(":ui/linetype03.png", "Dash (small)", RS2::DashLine2);

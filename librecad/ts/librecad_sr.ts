@@ -13407,6 +13407,10 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>бордура</translation>
     </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>тачка (велика)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

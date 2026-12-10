@@ -13387,6 +13387,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>எல்லை</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>புள்ளி (மிகச் சிறியது)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>புள்ளி (சிறியது)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>புள்ளி (பெரியது)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

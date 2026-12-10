@@ -13400,6 +13400,14 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>Sınır çizgisi</translation>
     </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Dar noktalamalı</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Geniş noktalamalı</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

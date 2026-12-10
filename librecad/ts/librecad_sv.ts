@@ -13351,6 +13351,18 @@ Do you want to replace it?</source>
         <source>Border</source>
         <translation>Kantlinje</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punkt (mycket liten)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punkt (liten)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punkt (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

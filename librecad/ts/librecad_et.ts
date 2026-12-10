@@ -13354,6 +13354,18 @@ Tahad sa seda asendada?</translation>
         <source>Border</source>
         <translation>Piirijoon</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punkt (pisike)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punkt (väike)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punkt (suur)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
