@@ -223,6 +223,14 @@
             <source>%1 objects imported</source>
             <translation>%1 objek diimpor</translation>
         </message>
+        <message>
+            <source>picPunto drawLine: first point is empty %1</source>
+            <translation>Koordinat X atau Y pada titik awal %1 kosong</translation>
+        </message>
+        <message>
+            <source>picPunto drawLine: next point is empty %1</source>
+            <translation>Koordinat X atau Y pada titik berikutnya %1 kosong</translation>
+        </message>
     </context>
     <context>
         <name>pointBox</name>

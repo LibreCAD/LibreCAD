@@ -235,6 +235,14 @@
             <source>File...</source>
             <translation>קובץ...</translation>
         </message>
+        <message>
+            <source>picPunto drawLine: first point is empty %1</source>
+            <translation>קואורדינטת X או Y חסרה בנקודת ההתחלה %1</translation>
+        </message>
+        <message>
+            <source>picPunto drawLine: next point is empty %1</source>
+            <translation>קואורדינטת X או Y חסרה בנקודה הבאה %1</translation>
+        </message>
     </context>
     <context>
         <name>pointBox</name>
