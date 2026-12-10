@@ -957,6 +957,30 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Impossible d&apos;ouvrir le fichier</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Type d’entité :</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Ligne</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polyligne</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Sélectionner les objets</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporter</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Sélection : %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

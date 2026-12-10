@@ -961,6 +961,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Nelze otevřít soubor</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ objektu:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Bod</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Úsečka</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Křivka</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vybrat objekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportovat</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Vybráno: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

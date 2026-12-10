@@ -956,6 +956,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Nuk mund të hapë skedarin</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Lloji i objektit:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pikë</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vijë</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinjë</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Zgjidhni objektet</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporto</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Përzgjedhja: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

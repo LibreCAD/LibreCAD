@@ -956,6 +956,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Tiedoston avaaminen epäonnistui</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Kohteen tyyppi:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Piste</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Viiva</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Murtoviiva</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Valitse objektit</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Vie</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valittu: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

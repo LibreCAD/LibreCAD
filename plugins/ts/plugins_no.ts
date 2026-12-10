@@ -956,6 +956,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Kunne ikke åpne filen</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttype:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linje</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinje</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Velg objekter</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporter</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Utvalg: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

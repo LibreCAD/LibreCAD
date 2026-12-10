@@ -868,6 +868,34 @@ OKをクリックして確定し、位置合わせを開始します。</transla
         <source>CSV (*.csv)</source>
         <translation>CSV (*.csv)</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>エンティティタイプ：</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>線</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ポリライン</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>オブジェクトを選択</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>選択数: %1</translation>
+    </message>
 </context>
 <context>
     <name>picPunto</name>

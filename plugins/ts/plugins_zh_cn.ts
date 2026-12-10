@@ -968,6 +968,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>无法打开文件</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>图元类型：</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>直线</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>多段线</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>选择对象</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>已选择：%1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

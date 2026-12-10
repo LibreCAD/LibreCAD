@@ -957,6 +957,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Datoteko ni mogoče odpreti</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Vrsta objekta:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Točka</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Črta</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinija</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Izberi objekte</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Izvoz</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Izbor: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

@@ -966,6 +966,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ประเภทวัตถุ:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>จุด</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>เส้น</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>โพลีไลน์</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>เลือกออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ส่งออก</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>เลือกแล้ว: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

@@ -956,6 +956,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ობიექტის ტიპი:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>წერტილი</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ხაზი</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>პოლიხაზი</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>აირჩიეთ ობიექტები</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>გატანა</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>მონიშნულია: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

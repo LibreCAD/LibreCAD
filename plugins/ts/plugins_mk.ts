@@ -956,6 +956,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Невозможно да се отвори датотека</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип на објект:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Линија</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полилинија</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Изберете објекти</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експортирај</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Избор: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

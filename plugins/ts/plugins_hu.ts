@@ -961,6 +961,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>A fájl nem nyitható meg</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objektumtípus:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pont</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vonal</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Vonallánc</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Válassza ki az objektumokat</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportálás</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Kijelölve: %1</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
