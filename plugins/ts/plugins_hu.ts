@@ -811,6 +811,14 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>Can&apos;t open the file %1</source>
         <translation>Nem sikerült megnyitni a(z) %1 fájlt.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pontok importálásának előkészítése.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

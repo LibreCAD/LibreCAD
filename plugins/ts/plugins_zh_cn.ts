@@ -815,6 +815,14 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>无法打开文件 %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>正在准备导入点。</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

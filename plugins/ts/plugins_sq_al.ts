@@ -815,6 +815,14 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Nuk mund të hapet skedari %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Po përgatitet importimi i pikave.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -815,6 +815,14 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Can&apos;t open the file %1</source>
         <translation>Tidak dapat membuka berkas %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informasi</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Menyiapkan impor titik.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

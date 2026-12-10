@@ -815,6 +815,14 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>Can&apos;t open the file %1</source>
         <translation>Nevar atvērt datni %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Tiek gatavota punktu importēšana.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

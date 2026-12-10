@@ -815,6 +815,14 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>Can&apos;t open the file %1</source>
         <translation>Ne morem odpreti datoteke %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Priprava uvoza točk.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

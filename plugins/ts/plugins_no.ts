@@ -814,6 +814,14 @@ først basis, andre basis, første mål, andre mål.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Kan ikke åpne filen %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informasjon</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Forbereder import av punkter.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

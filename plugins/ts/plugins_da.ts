@@ -811,6 +811,10 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>Can&apos;t open the file %1</source>
         <translation>Kan ikke åbne filen %1.</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Forbereder import af punkter.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

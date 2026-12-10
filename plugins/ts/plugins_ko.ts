@@ -815,6 +815,14 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 파일을 열 수 없습니다</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>점 가져오기를 준비하는 중입니다.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

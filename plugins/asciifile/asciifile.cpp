@@ -328,7 +328,7 @@ bool dibPunto::failGUI(QString *msg)
 void dibPunto::procesFile(Document_Interface *doc)
 {
     QString sep;
-    QMessageBox::information(this, "Info", "dibpunto procesFile");
+    QMessageBox::information(this, tr("Information"), tr("Preparing to import points."));
     currDoc = doc;
 
 //Warning, can change adding or reordering "formatedit"

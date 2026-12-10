@@ -815,6 +815,14 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>Can&apos;t open the file %1</source>
         <translation>Nelze otevřít soubor %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informace</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Připravuje se import bodů.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

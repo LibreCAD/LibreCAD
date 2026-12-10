@@ -815,6 +815,10 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>Can&apos;t open the file %1</source>
         <translation>Kan inte öppna filen %1</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Förbereder import av punkter.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

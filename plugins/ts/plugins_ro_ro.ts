@@ -815,6 +815,14 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>Can&apos;t open the file %1</source>
         <translation>Nu pot deschide fișierul %1.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informații</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Se pregătește importul punctelor.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

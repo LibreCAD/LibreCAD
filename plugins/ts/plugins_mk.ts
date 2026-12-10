@@ -814,6 +814,14 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Не може да ја отвори датотеката %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Информација</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Се подготвува увоз на точки.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

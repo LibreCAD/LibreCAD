@@ -815,6 +815,14 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>Can&apos;t open the file %1</source>
         <translation>Fitxategia ezin ireki daiteke %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntuak inportatzeko prestatzen.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -815,6 +815,10 @@ premier point de base, deuxième point de base, premier point cible, deuxième p
         <source>Can&apos;t open the file %1</source>
         <translation>Impossible d&apos;ouvrir le fichier %1</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Préparation de l’importation des points.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

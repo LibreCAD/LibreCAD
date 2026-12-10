@@ -814,6 +814,14 @@ pierwszy punkt bazowy, drugi punkt bazowy, pierwszy punkt docelowy, drugi punkt 
         <source>Can&apos;t open the file %1</source>
         <translation>Nie można otworzyć pliku %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacja</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Przygotowywanie importu punktów.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

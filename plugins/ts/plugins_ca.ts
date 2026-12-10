@@ -817,6 +817,14 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>No es pot obrir el fitxer %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>S’està preparant la importació de punts.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

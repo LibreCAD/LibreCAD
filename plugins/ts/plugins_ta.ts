@@ -815,6 +815,14 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 என்ற கோப்பை திறக்க முடியவில்லை</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>புள்ளிகளை இறக்குமதி செய்யத் தயாராகிறது.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

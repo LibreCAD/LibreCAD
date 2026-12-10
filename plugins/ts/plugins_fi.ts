@@ -815,6 +815,14 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>Can&apos;t open the file %1</source>
         <translation>Tiedostoa %1 ei voida avata</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Tiedot</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Valmistellaan pisteiden tuontia.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -815,6 +815,14 @@ Prvá méta, druhá méta, prvý cieľ, druhý cieľ.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Nemôžem otvoriť súbor %1.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informácia</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pripravuje sa import bodov.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

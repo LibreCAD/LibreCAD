@@ -815,6 +815,14 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>Can&apos;t open the file %1</source>
         <translation>Faili %1 avamine ebaõnnestus.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Punktide importimise ettevalmistamine.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -815,6 +815,10 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
         <source>Can&apos;t open the file %1</source>
         <translation>Kann Datei %1 nicht öffnen</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Punktimport wird vorbereitet.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

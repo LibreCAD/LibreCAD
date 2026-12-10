@@ -815,6 +815,14 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>მიმდინარეობს წერტილების იმპორტისთვის მზადება.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>

@@ -815,6 +815,14 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>Can&apos;t open the file %1</source>
         <translation>Kan het bestand %1 niet openen</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntenimport voorbereiden.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
