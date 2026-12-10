@@ -17755,4 +17755,11 @@ or [x|y|p|number|edges|distance]</source>
         <translation>無効な半径</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>線が選択されていません</translation>
+    </message>
+</context>
 </TS>

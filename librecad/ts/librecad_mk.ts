@@ -17569,4 +17569,11 @@ This block cannot be inserted.</source>
         <translation>Невалидна вредност</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Не е избрана линија</translation>
+    </message>
+</context>
 </TS>

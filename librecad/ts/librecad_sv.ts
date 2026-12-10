@@ -17517,4 +17517,11 @@ This block cannot be inserted.</source>
         <translation>Invalidt värde</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Ingen linje vald</translation>
+    </message>
+</context>
 </TS>

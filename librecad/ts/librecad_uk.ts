@@ -17610,4 +17610,11 @@ This block cannot be inserted.</source>
         <translation>Неприпустиме значення</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Не вибрано лінію</translation>
+    </message>
+</context>
 </TS>

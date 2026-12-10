@@ -17508,4 +17508,11 @@ This block cannot be inserted.</source>
         <translation>தவறான மதிப்பு</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>எந்த கோடும் தேர்ந்தெடுக்கப்படவில்லை</translation>
+    </message>
+</context>
 </TS>

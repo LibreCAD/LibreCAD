@@ -17682,4 +17682,11 @@ or [x|y|p|number|edges]</source>
         <translation>無效的半徑</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>未選擇線段</translation>
+    </message>
+</context>
 </TS>

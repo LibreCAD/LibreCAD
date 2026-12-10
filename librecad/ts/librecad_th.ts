@@ -17527,4 +17527,11 @@ This block cannot be inserted.</source>
         <translation>ค่าไม่ถูกต้อง</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>ยังไม่ได้เลือกเส้น</translation>
+    </message>
+</context>
 </TS>

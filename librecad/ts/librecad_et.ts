@@ -17545,4 +17545,11 @@ Seda plokki ei saa lisada.</translation>
         <translation>Vigane väärtus</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Joont pole valitud</translation>
+    </message>
+</context>
 </TS>

@@ -17582,4 +17582,11 @@ Ez a blokk nem illeszthető be.</translation>
         <translation>Érvénytelen érték</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Nincs kijelölve vonal</translation>
+    </message>
+</context>
 </TS>

@@ -17586,4 +17586,11 @@ Ezin da bloke hau txertatu.</translation>
         <translation>Balio baliogabea</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Ez da lerrorik hautatu</translation>
+    </message>
+</context>
 </TS>

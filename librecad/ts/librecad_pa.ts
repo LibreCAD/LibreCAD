@@ -17500,4 +17500,11 @@ This block cannot be inserted.</source>
         <translation>ਦੂਜਾ ਬਿੰਦੂ ਨਿਰਧਾਰਤ ਕਰੋ</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>ਕੋਈ ਰੇਖਾ ਨਹੀਂ ਚੁਣੀ ਗਈ</translation>
+    </message>
+</context>
 </TS>

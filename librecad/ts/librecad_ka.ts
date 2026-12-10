@@ -17534,4 +17534,11 @@ This block cannot be inserted.</source>
         <translation>არასწორი მნიშვნელობა</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>არცერთი ხაზი არ არის არჩეული</translation>
+    </message>
+</context>
 </TS>

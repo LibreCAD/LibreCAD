@@ -17475,4 +17475,11 @@ Ky bllok nuk mund të futet.</translation>
         <translation>Përcaktoni gjatësinë</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Nuk është zgjedhur asnjë vijë</translation>
+    </message>
+</context>
 </TS>

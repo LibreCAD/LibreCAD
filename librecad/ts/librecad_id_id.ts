@@ -17590,6 +17590,10 @@ This block cannot be inserted.</source>
         <source>Lines already intersects, can't merge</source>
         <translation>Garis sudah berpotongan, tidak dapat bergabung</translation>
     </message>
+    <message>
+        <source>No line selected</source>
+        <translation>Tidak ada garis yang dipilih</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawStar</name>

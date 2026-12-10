@@ -17556,4 +17556,11 @@ Bu blok eklenemez.</translation>
         <translation>Uzunluğu belirtin</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Hiçbir çizgi seçilmedi</translation>
+    </message>
+</context>
 </TS>

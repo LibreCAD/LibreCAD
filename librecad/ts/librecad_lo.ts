@@ -17559,4 +17559,11 @@ This block cannot be inserted.</source>
         <translation>ຄ່າບໍ່ຖືກຕ້ອງ</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>ບໍ່ມີເສັ້ນທີ່ຖືກເລືອກ</translation>
+    </message>
+</context>
 </TS>

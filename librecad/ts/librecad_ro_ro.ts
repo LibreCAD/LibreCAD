@@ -17534,4 +17534,11 @@ This block cannot be inserted.</source>
         <translation>Valoare nevalidă</translation>
     </message>
 </context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Nicio linie aleasă</translation>
+    </message>
+</context>
 </TS>
