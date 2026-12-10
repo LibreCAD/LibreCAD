@@ -11110,7 +11110,7 @@ Ordeztu nahi duzu?</translation>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="75"/>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="89"/>
         <source>Options</source>
-        <translation>Options</translation>
+        <translation>Aukerak</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="76"/>
