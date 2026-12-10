@@ -29316,12 +29316,12 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Vandret justering</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Vandret justering af tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="90"/>
@@ -29341,12 +29341,12 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Lodret justering</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Lodret justering af tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="107"/>
@@ -30360,22 +30360,22 @@ Bemærk at hvis du gemmer en pen via editor uden genstart, vil de aktuelle penne
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Vandret justering</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Vandret justering af tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Lodret justering</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Lodret justering af tekst</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="106"/>
