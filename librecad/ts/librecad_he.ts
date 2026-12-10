@@ -17486,5 +17486,9 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>בחרו קו</translation>
     </message>
+    <message>
+        <source>Select base line</source>
+        <translation>בחרו קו בסיס</translation>
+    </message>
 </context>
 </TS>

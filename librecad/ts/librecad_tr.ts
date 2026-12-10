@@ -17551,5 +17551,9 @@ Bu blok eklenemez.</translation>
         <source>Specify angle</source>
         <translation>Açıyı belirtin</translation>
     </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Uzunluğu belirtin</translation>
+    </message>
 </context>
 </TS>
