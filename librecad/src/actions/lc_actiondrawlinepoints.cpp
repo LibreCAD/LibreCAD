@@ -488,7 +488,7 @@ void LC_ActionDrawLinePoints::updateMouseButtonHints(){
     QString msg;
     switch (getStatus()) {
         case SetStartPoint:
-            updateMouseWidgetTR("Specify First Point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify first point"),"Cancel");
             break;
         case SetPoint:
             updateMouseWidgetTR("Specify Second Point\nor [number|x|y|angle|p|edges|distance]","Back");
