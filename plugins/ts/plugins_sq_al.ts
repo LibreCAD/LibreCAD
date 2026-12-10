@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Vegzat e rrethit</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nuk është zgjedhur asnjë rreth.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametri duhet të jetë më i madh se 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Objekti i zgjedhur nuk është rreth.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diametri i referencës (njësitë e vizatimit):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametri i ri (njësitë e vizatimit):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diametri i ri për rrathët e gjetur (njësitë e vizatimit):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

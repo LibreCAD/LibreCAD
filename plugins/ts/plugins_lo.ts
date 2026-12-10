@@ -17,6 +17,30 @@
         <source>CircleTools</source>
         <translation>ເຄື່ອງມືວົງມົນ</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ບໍ່ມີວົງມົນທີ່ເລືອກ.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>ເສັ້ນຜ່າກາງຕ້ອງຫຼາຍກວ່າ 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>ອົງປະກອບທີ່ເລືອກບໍ່ແມ່ນວົງມົນ.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງອ້າງອີງ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງໃໝ່ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງໃໝ່ຂອງວົງມົນທີ່ພົບ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

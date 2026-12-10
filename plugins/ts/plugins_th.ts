@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>เครื่องมือวงกลม</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ไม่ได้เลือกวงกลม</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>เส้นผ่านศูนย์กลางต้องมากกว่า 0</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>วัตถุที่เลือกไม่ใช่วงกลม</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางอ้างอิง (หน่วยของแบบร่าง):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางใหม่ (หน่วยของแบบร่าง):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางใหม่ของวงกลมที่พบ (หน่วยของแบบร่าง):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

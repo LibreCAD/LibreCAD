@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Apļu rīki</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nav atlasīta neviena riņķa līnija.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametram jābūt lielākam par 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Atlasītais objekts nav riņķa līnija.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Atsauces diametrs (rasējuma vienībās):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Jaunais diametrs (rasējuma vienībās):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Atrasto riņķa līniju jaunais diametrs (rasējuma vienībās):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

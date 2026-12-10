@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>Алатки за кругови</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Не е избран ниту еден круг.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Дијаметарот мора да биде поголем од 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Избраниот објект не е круг.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Референтен дијаметар (единици на цртежот):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Нов дијаметар (единици на цртежот):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Нов дијаметар на пронајдените кругови (единици на цртежот):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>வட்ட கருவிகள்</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>வட்டங்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>விட்டம் 0-ஐ விட அதிகமாக இருக்க வேண்டும்.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>தேர்ந்தெடுக்கப்பட்ட பொருள் வட்டம் அல்ல.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>குறிப்பு விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>புதிய விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>கண்டறியப்பட்ட வட்டங்களின் புதிய விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

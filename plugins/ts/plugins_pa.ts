@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>ਚੱਕਰ ਟੂਲ</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ਕੋਈ ਚੱਕਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ।</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>ਵਿਆਸ 0 ਤੋਂ ਵੱਡਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>ਚੁਣਿਆ ਆਬਜੈਕਟ ਚੱਕਰ ਨਹੀਂ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>ਹਵਾਲਾ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ਨਵਾਂ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ਲੱਭੇ ਚੱਕਰਾਂ ਲਈ ਨਵਾਂ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

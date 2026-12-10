@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>أدوات الدائرة</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>لم يتم تحديد أي دائرة.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>يجب أن يكون القطر أكبر من 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>العنصر المحدد ليس دائرة.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>القطر المرجعي (وحدات الرسم):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>القطر الجديد (وحدات الرسم):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>القطر الجديد للدوائر التي تم العثور عليها (وحدات الرسم):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>वृत्त उपकरण</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>कोई वृत्त चयनित नहीं है।</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>व्यास 0 से बड़ा होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>चयनित ऑब्जेक्ट वृत्त नहीं है।</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>संदर्भ व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>नया व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>पाए गए वृत्तों का नया व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

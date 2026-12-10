@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>כלי מעגלים</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>לא נבחרו מעגלים.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>הקוטר חייב להיות גדול מ־0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>הישות שנבחרה אינה מעגל.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>קוטר ייחוס (יחידות השרטוט):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>קוטר חדש (יחידות השרטוט):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>קוטר חדש למעגלים שנמצאו (יחידות השרטוט):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

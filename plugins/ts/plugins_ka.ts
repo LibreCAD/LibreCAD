@@ -18,6 +18,30 @@
         <source>CircleTools</source>
         <translation>წრის ხელსაწყოები</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>წრეები არ არის მონიშნული.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>დიამეტრი უნდა იყოს 0-ზე მეტი.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>მონიშნული ობიექტი წრე არ არის.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>საცნობარო დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ახალი დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ნაპოვნი წრეების ახალი დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
