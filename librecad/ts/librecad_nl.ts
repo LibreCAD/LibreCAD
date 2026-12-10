@@ -16888,22 +16888,22 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Radiant Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Index van het centrum</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation type="unfinished"></translation>
+        <translation>Selectie van het middelpunt waarheen wordt getekend</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Radiant Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Middelpunt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Specifies position of active radiant point</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt de positie van het actieve middelpunt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="47"/>
@@ -16923,7 +16923,7 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="50"/>
         <source>To Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Tot punt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="51"/>
@@ -16933,12 +16933,12 @@ Dit kan tekeningen herstellen die door LibreCAD 2.2.1 zijn opgeslagen, maar toon
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Lengtetype</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt hoe de lengteparameter wordt gebruikt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="63"/>
