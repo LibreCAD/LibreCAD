@@ -416,6 +416,46 @@
         <source>Inc.</source>
         <translation>selisih</translation>
     </message>
+    <message>
+        <source>CONSTRUCTIONLINE</source>
+        <translation>GARIS KONSTRUKSI</translation>
+    </message>
+    <message>
+        <source>MTEXT</source>
+        <translation>TEKS MULTIBARIS</translation>
+    </message>
+    <message>
+        <source>TEXT</source>
+        <translation>TEKS</translation>
+    </message>
+    <message>
+        <source>INSERT</source>
+        <translation>REFERENSI BLOK</translation>
+    </message>
+    <message>
+        <source>POLYLINE</source>
+        <translation>POLILIN</translation>
+    </message>
+    <message>
+        <source>SPLINEPOINTS</source>
+        <translation>SPLINE MELALUI TITIK</translation>
+    </message>
+    <message>
+        <source>DIMANGULAR</source>
+        <translation>DIMENSI SUDUT</translation>
+    </message>
+    <message>
+        <source>Vertices</source>
+        <translation>Titik simpul</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ya</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
