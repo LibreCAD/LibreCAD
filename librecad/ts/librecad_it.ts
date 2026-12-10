@@ -8391,12 +8391,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Mark Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di contrassegno</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Defines how to handle size of cross</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene determinata la dimensione della croce</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="51"/>
