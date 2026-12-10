@@ -38,8 +38,10 @@ void operator delete(void *p,std::size_t) noexcept { std::free(p); }
 void operator delete[](void *p,std::size_t) noexcept { std::free(p); }
 struct AtomicContainer : RS_EntityContainer {
     using RS_EntityContainer::RS_EntityContainer;
-    using RS_EntityContainer::RetiredDocumentPolicy;
     using RS_EntityContainer::replaceOwnedEntities;
+    auto replaceRetiringDocument(std::vector<std::unique_ptr<RS_Entity>>&& input) {
+        return replaceOwnedEntities(std::move(input), RetiredDocumentPolicy::Retire);
+    }
 };
 struct RetiredLine : RS_Line {
     using RS_Line::RS_Line;
@@ -138,8 +140,7 @@ int testRetiredDocumentFailures() {
         blockDestroyed = false; failAt = injection; allocations = commitAllocations = 0;
         committed = false; armed = true; bool threw = false;
         try {
-            auto notification = target.replaceOwnedEntities(std::move(input),
-                AtomicContainer::RetiredDocumentPolicy::Retire);
+            auto notification = target.replaceRetiringDocument(std::move(input));
             armed = false;
             if (blockDestroyed || target.first() != incoming || !graphic.getSelection()->isEmpty() ||
                 !old->getSelection()->isEmpty()) return 50;
