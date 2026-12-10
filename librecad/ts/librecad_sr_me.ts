@@ -13342,6 +13342,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>Центар (велики)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Оивичавање (врло мало)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Оивичавање (мало)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Оивичавање (велико)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

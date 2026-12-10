@@ -13462,6 +13462,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>ເສັ້ນໃຈກາງ (ໃຫຍ່)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>ຂອບ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>ຂອບ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>ຂອບ (ໃຫຍ່)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

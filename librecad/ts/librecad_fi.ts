@@ -13433,6 +13433,18 @@ Haluatko korvata sen?</translation>
         <source>Center (large)</source>
         <translation>Keskiviiva (suuri)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Reunus (hyvin pieni)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Reunus (pieni)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Reunus (suuri)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

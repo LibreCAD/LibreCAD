@@ -13408,6 +13408,10 @@ Chcete ho nahradiť?</translation>
         <source>Center (large)</source>
         <translation>Stredová (veľká)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Okrajová (veľká)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13403,6 +13403,10 @@ A doni ta zëvendësoni?</translation>
         <source>Center (large)</source>
         <translation>Qendër (e madhe)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Kufi (i madh)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

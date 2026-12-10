@@ -13432,6 +13432,14 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>Geniş kesikli eksen çizgisi</translation>
     </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Dar kesikli sınır çizgisi</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Geniş kesikli sınır çizgisi</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

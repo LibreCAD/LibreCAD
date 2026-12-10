@@ -13402,6 +13402,18 @@ Tahad sa seda asendada?</translation>
         <source>Center (large)</source>
         <translation>Tsentrijoon (suur)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Piirijoon (pisike)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Piirijoon (väike)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Piirijoon (suur)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

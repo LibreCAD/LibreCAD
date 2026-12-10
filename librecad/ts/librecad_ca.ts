@@ -13459,6 +13459,18 @@ Voleu substituir-ho?</translation>
         <source>Center (large)</source>
         <translation>Centre (gran)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Vora (minúscula)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Vora (petita)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Vora (gran)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

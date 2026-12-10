@@ -13529,6 +13529,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>中心線 (大)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>境界線 (極小)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>境界線 (小)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>境界線 (大)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

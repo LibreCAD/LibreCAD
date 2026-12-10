@@ -13433,6 +13433,18 @@ Vai vēlaties to aizvietot?</translation>
         <source>Dash Dot (large)</source>
         <translation>Svītra, punkts (liela)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Mala (sīka)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Mala (maza)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Mala (liela)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

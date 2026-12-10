@@ -13411,6 +13411,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>மையம் (பெரியது)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>எல்லை (மிகச் சிறியது)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>எல்லை (சிறியது)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>எல்லை (பெரியது)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

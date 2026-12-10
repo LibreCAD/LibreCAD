@@ -13385,6 +13385,10 @@ Vil du erstatte den?</translation>
         <source>Dash Dot (large)</source>
         <translation>Strek-punkt (stor)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Kantlinje (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13400,6 +13400,10 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>ცენტრი (დიდი)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>საზღვარი (დიდი)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

@@ -13455,6 +13455,18 @@ Přejete si ho přepsat?</translation>
         <source>Center (large)</source>
         <translation>Středová (dlouhá)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Obrysová (velmi krátká)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Obrysová (krátká)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Obrysová (dlouhá)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

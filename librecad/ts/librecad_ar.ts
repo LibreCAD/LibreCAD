@@ -13442,6 +13442,10 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>المركز (كبير)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>إطار (كبير)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

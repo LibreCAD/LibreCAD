@@ -13442,6 +13442,18 @@ Lecseréli?</translation>
         <source>Center (large)</source>
         <translation>Közép (nagy)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Szegély (apró)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Határ (kicsi)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Határ (nagy)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

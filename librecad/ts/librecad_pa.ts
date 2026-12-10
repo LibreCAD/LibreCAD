@@ -13460,6 +13460,18 @@ Do you want to replace it?</source>
         <source>Center (large)</source>
         <translation>ਕੇਂਦਰ (ਵੱਡਾ)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>ਹਾਸ਼ੀਆ (ਨਿੱਕਾ)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>ਹਾਸ਼ੀਆ (ਛੋਟਾ)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>ਹਾਸ਼ੀਆ (ਵੱਡਾ)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

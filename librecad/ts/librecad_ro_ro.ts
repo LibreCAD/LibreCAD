@@ -13413,6 +13413,18 @@ Doriti sa il inlocuiti cu acesta?</translation>
         <source>Center (large)</source>
         <translation>Axă (mare)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Bordură (foarte mică)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Bordură (mică)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Bordură (mare)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

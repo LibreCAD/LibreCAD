@@ -13430,6 +13430,18 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Center (large)</source>
         <translation>Tengah (besar)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Batas (mini)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Batas (kecil)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Batas (besar)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

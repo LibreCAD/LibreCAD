@@ -13421,6 +13421,18 @@ Wilt u het vervangen?</translation>
         <source>Center (large)</source>
         <translation>Hartlijn (groot)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Rand (zeer klein)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Rand (klein)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Rand (groot)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

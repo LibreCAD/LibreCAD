@@ -13438,6 +13438,18 @@ Czy chcesz zastąpić?</translation>
         <source>Center (large)</source>
         <translation>Osiowa (duża)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Obwódka (bardzo mała)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Obwódka (mała)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Obwódka (duża)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

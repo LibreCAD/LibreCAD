@@ -13435,6 +13435,18 @@ Ordeztu nahi duzu?</translation>
         <source>Center (large)</source>
         <translation>Zentroa (handia)</translation>
     </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Ertza (oso txikia)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Ertza (txikia)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Ertza (handia)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

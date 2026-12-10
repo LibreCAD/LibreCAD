@@ -13382,6 +13382,10 @@ Vil du overskrive den?</translation>
         <source>Dash Dot (large)</source>
         <translation>Prik streg (stor)</translation>
     </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Ramme (stor)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>

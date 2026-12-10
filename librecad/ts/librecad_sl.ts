@@ -13435,6 +13435,14 @@ Ali ga želite nadomestiti?</translation>
         <source>Center (large)</source>
         <translation>Sredina (velika)</translation>
     </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Obroba (majhna)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Obroba (velika)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
