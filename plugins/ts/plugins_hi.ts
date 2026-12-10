@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>रद्द करें</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>संदर्भ व्यास दें:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>ड्राइंग से चुनें</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>व्यास दर्ज करें</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>संदर्भ वृत्त चुनें (बायाँ क्लिक)।</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

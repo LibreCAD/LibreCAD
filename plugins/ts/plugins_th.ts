@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>ระบุเส้นผ่านศูนย์กลางอ้างอิง:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>เลือกจากแบบวาด</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>ป้อนเส้นผ่านศูนย์กลาง</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>เลือกวงกลมอ้างอิง (คลิกซ้าย)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

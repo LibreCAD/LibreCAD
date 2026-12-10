@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Atcelt</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Norādiet atsauces diametru:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Izvēlēties rasējumā</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ievadīt diametru</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Izvēlieties atsauces riņķa līniju (kreisais klikšķis).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

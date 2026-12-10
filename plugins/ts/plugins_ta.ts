@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>ரத்துசெய்</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>குறிப்பு விட்டத்தைக் குறிப்பிடவும்:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>வரைபடத்தில் தேர்ந்தெடு</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>விட்டத்தை உள்ளிடு</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>குறிப்பு வட்டத்தைத் தேர்ந்தெடுக்கவும் (இடது சொடுக்கு).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

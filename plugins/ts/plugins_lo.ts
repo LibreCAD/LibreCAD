@@ -66,6 +66,23 @@
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>ລະບຸເສັ້ນຜ່າກາງອ້າງອີງ:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>ເລືອກຈາກແບບແຕ້ມ</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>ປ້ອນເສັ້ນຜ່າກາງ</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>ເລືອກວົງມົນອ້າງອີງ (ຄລິກຊ້າຍ).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

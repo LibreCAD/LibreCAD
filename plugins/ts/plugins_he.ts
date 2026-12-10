@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>ביטול</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>יש לציין קוטר ייחוס:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>בחירה מהשרטוט</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>הזנת קוטר</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>יש לבחור מעגל ייחוס (לחיצה שמאלית).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

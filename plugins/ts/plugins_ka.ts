@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>გაუქმება</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>მიუთითეთ საცნობარო დიამეტრი:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>აირჩიეთ ნახაზიდან</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>შეიყვანეთ დიამეტრი</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>აირჩიეთ საცნობარო წრე (მარცხენა დაწკაპუნება).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

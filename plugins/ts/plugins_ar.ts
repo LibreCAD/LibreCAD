@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>حدّد القطر المرجعي:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>اختر من الرسم</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>أدخل القطر</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>اختر دائرة مرجعية (بالنقر بالزر الأيسر).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

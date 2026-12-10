@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Anulo</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Jepni diametrin e referencës:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Zgjidh nga vizatimi</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Jep diametrin</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Zgjidhni një rreth reference (klikim majtas).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

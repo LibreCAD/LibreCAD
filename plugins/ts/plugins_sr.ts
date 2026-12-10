@@ -67,6 +67,23 @@
         <source>Cancel</source>
         <translation>Откажи</translation>
     </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Наведите референтни пречник:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Изабери са цртежа</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Унеси пречник</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Изаберите референтну кружницу (леви клик).</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
