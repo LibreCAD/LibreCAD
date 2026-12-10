@@ -17574,5 +17574,9 @@ Ezin da bloke hau txertatu.</translation>
         <source>Set rays number</source>
         <translation>Ezarri izpi kopurua</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Ezarri biribiltze-erradioak (kanpokoa, barrukoa)</translation>
+    </message>
 </context>
 </TS>

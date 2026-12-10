@@ -17513,5 +17513,9 @@ This block cannot be inserted.</source>
         <source>Select line</source>
         <translation>Seleccione liña</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Definir os radios de arredondamento (exterior, interior)</translation>
+    </message>
 </context>
 </TS>

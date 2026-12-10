@@ -17458,5 +17458,9 @@ Ky bllok nuk mund të futet.</translation>
         <source>Select circle or arc</source>
         <translation>Zgjidh një rreth ose hark</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Vendos rrezet e rrumbullakimit (e jashtme, e brendshme)</translation>
+    </message>
 </context>
 </TS>

@@ -17502,5 +17502,9 @@ This block cannot be inserted.</source>
         <source>Set rays number</source>
         <translation>მიუთითეთ სხივების რაოდენობა</translation>
     </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>მიუთითეთ მომრგვალების რადიუსები (გარე, შიდა)</translation>
+    </message>
 </context>
 </TS>
