@@ -21792,22 +21792,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="31"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, původní entity se zachovají, jinak se odstraní</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Více kopií</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, vytvoří se více kopií</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
@@ -21817,22 +21817,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="54"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální atributy</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="55"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, vytvořené entity použijí aktuální atributy, jinak původní</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="64"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální vrstva</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="65"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto, vytvořené entity se umístí do aktuální vrstvy, jinak do původních vrstev</translation>
     </message>
 </context>
 <context>
