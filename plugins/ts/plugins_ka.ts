@@ -1235,17 +1235,17 @@ anti-clockwise.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="143"/>
         <source>%1 objects imported</source>
-        <translation type="unfinished"></translation>
+        <translation>იმპორტირებული ობიექტები: %1</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="164"/>
         <source>picPunto drawLine: first point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი წერტილის კოორდინატი ცარიელია (ინდექსი %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="177"/>
         <source>picPunto drawLine: next point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>შემდეგი წერტილის კოორდინატი ცარიელია (ინდექსი %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="260"/>
