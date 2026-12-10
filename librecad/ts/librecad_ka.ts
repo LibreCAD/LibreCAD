@@ -570,7 +570,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ წრე, რკალი ან ელიფსი</translation>
     </message>
 </context>
 <context>

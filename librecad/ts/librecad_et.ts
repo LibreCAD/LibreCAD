@@ -571,7 +571,7 @@ Seda plokki ei saa lisada.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Vali ringjoon, kaar või ellips</translation>
     </message>
 </context>
 <context>
