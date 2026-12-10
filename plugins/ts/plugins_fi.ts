@@ -136,6 +136,17 @@ Use one of these methods:</source>
 HUOMAUTUS: Tässä LibreCAD-versiossa liitännäisten monivalinta on epäluotettava.
 Käytä jotakin näistä tavoista:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Suodatetaanko tason mukaan?
+0 = ei (kaikki tasot)
+1 = kyllä (vertailuympyrän taso tai nykyinen taso, jos halkaisija syötettiin)
+2 = kyllä (valitse tai syötä tason nimi)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

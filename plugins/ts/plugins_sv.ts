@@ -136,6 +136,17 @@ Use one of these methods:</source>
 OBS: I denna version av LibreCAD är flerval via insticksmoduler opålitligt.
 Använd en av dessa metoder:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrera efter lager?
+0 = nej (alla lager)
+1 = ja (referenscirkelns lager eller aktuellt lager om diametern angavs)
+2 = ja (välj eller ange ett lagernamn)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

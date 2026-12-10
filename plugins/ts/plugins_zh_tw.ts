@@ -136,6 +136,17 @@ Use one of these methods:</source>
 注意：在此 LibreCAD 版本中，在外掛程式中進行多重選取並不可靠。
 請使用下列其中一種方法：</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>依圖層篩選？
+0 = 否（所有圖層）
+1 = 是（參考圓所在圖層；若手動輸入直徑則為目前圖層）
+2 = 是（選取或輸入圖層名稱）</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

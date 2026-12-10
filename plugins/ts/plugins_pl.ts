@@ -136,6 +136,17 @@ Use one of these methods:</source>
 UWAGA: w tej wersji LibreCAD wielokrotny wybór we wtyczkach jest zawodny.
 Użyj jednej z tych metod:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrować według warstwy?
+0 = nie (wszystkie warstwy)
+1 = tak (warstwa okręgu odniesienia lub bieżąca warstwa, jeśli podano średnicę)
+2 = tak (wybierz lub wpisz nazwę warstwy)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

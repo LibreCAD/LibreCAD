@@ -136,6 +136,17 @@ Use one of these methods:</source>
 OHARRA: LibreCADen bertsio honetan, pluginen hautapen anizkoitza ez da fidagarria.
 Erabili metodo hauetako bat:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Geruzaren arabera iragazi?
+0 = ez (geruza guztiak)
+1 = bai (erreferentziako zirkuluaren geruza, edo uneko geruza diametroa sartu bada)
+2 = bai (aukeratu edo sartu geruzaren izena)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

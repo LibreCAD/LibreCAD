@@ -138,6 +138,17 @@ Use one of these methods:</source>
 NOTA: en aquesta versió del LibreCAD, la selecció múltiple dels connectors no és fiable.
 Feu servir un d’aquests mètodes:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrar per capa?
+0 = no (totes les capes)
+1 = sí (capa del cercle de referència, o capa actual si s’ha introduït el diàmetre)
+2 = sí (triar o introduir un nom de capa)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

@@ -136,6 +136,17 @@ Use one of these methods:</source>
 ПРИМІТКА: у цій збірці LibreCAD множинний вибір у плагінах ненадійний.
 Скористайтеся одним із цих способів:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Фільтрувати за шаром?
+0 = ні (усі шари)
+1 = так (шар опорного кола або поточний шар, якщо діаметр введено вручну)
+2 = так (вибрати або ввести назву шару)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>

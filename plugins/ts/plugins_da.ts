@@ -136,6 +136,17 @@ Use one of these methods:</source>
 BEMÆRK: I denne LibreCAD-version er plugins’ flervalg upålideligt.
 Brug en af disse metoder:</translation>
     </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrer efter lag?
+0 = nej (alle lag)
+1 = ja (referencecirklens lag eller det aktuelle lag, hvis diameteren blev indtastet)
+2 = ja (vælg eller indtast et lagnavn)</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
