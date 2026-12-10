@@ -13204,17 +13204,17 @@ Jesteś pewien, że zamierzasz usunąć zmiany?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>Major Axis rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Obrócona oś wielka</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>If checked, angle for major axis may be specified</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeśli zaznaczono, można określić kąt osi wielkiej</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
         <source>Free Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Dowolny kąt</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
@@ -13239,7 +13239,7 @@ Jesteś pewien, że zamierzasz usunąć zmiany?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="60"/>
         <source>If selected, arc will be clockwise, otherwise - counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeśli zaznaczono, łuk będzie zgodny z ruchem wskazówek zegara; w przeciwnym razie przeciwny</translation>
     </message>
 </context>
 <context>
@@ -34621,7 +34621,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="33"/>
         <source>Use custom segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Własna liczba segmentów</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="34"/>
@@ -34631,7 +34631,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="43"/>
         <source>Segments number</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba segmentów</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="43"/>
@@ -34641,7 +34641,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="49"/>
         <source>To polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Jako polilinia</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="50"/>
@@ -34656,22 +34656,22 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="57"/>
         <source>If unchecked, original spline will be removed, otherwise it will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeśli nie zaznaczono, oryginalna krzywa sklejana zostanie usunięta; w przeciwnym razie zostanie zachowana</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="66"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Bieżące atrybuty</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="67"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeśli zaznaczono, utworzone obiekty otrzymają bieżące atrybuty; w przeciwnym razie zostaną użyte oryginalne</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="76"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Bieżąca warstwa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="77"/>
