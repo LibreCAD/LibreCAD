@@ -25157,7 +25157,7 @@ Bitte beachten Sie: Wenn Sie den Stift über den Editor ohne Neustart speichern,
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
         <source>Create circles by selected arcs</source>
-        <translation>Kreise aus ausgewählten Bögen erstellen</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="204"/>
