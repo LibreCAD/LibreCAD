@@ -101,6 +101,12 @@ namespace {
         return entity.getParent() && entity.getParent()->rtti() == RS2::EntityOffsetCurve;
     }
 
+    // An entity its document lists itself: not a clone staged under the document's name, nor one deleted by an edit.
+    bool isListedInDocument(const RS_Entity& entity) {
+        const RS_EntityContainer* parent = entity.getParent();
+        return parent && parent->isDocument() && !entity.isDeleted() && parent->findEntityIndex(&entity) >= 0;
+    }
+
     RS_VectorSolutions findIntersection(const RS_Entity& trimEntity, const RS_Entity& limitEntity, double tolerance = 1e-4) {
         RS_VectorSolutions sol;
         if (limitEntity.isAtomic()) {
@@ -1678,6 +1684,8 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
         result.stoppedBy = LC_OffsetSourceStatus::OffsetFailed;
         return true;
     };
+    // the synchronous adapter reads the drawing live; a prepared source carries what was frozen for it
+    const auto topLevel = [&]() { return sourceContext ? sourceContext->topLevel : isListedInDocument(e); };
     const auto adoptProduced = [&](LC_CurveOffsetMaterializationResult& copy, const int ordinal,
                                    const double magnitude, const LC_CurveOffsetSide side,
                                    const LC_OffsetSourceBudget& left,
@@ -1699,9 +1707,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
             entity->delFlag(RS2::FlagHatchChild);
             entity->calculateBorders();
         }
-        if (sourceContext ? !sourceContext->topLevel :
-            (!e.getParent() || !e.getParent()->isDocument() || e.isDeleted() ||
-                e.getParent()->findEntityIndex(&e) < 0)) {
+        if (!topLevel()) {
             kept(LC_OffsetPlainReason::NotTopLevel); return;
         }
         if (copy.entities.size() != 1) { kept(LC_OffsetPlainReason::SeveralPieces); return; }
@@ -1805,9 +1811,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
             if (nativeRequested) {
                 LC_OffsetRebaseOutcome attempt; attempt.copy = num;
                 plainReason = LC_OffsetPlainReason::RebaseRefused;
-                const auto* parent = sourceContext ? nullptr : e.getParent();
-                if (sourceContext ? !sourceContext->topLevel :
-                    (!parent || !parent->isDocument() || e.isDeleted() || parent->findEntityIndex(&e) < 0)) {
+                if (!topLevel()) {
                     plainReason = LC_OffsetPlainReason::NotTopLevel;
                 } else if (sourceContext ? !sourceContext->nativeDefinition.has_value() :
                     !nativeSource->hasEditableDefinition()) {
@@ -2109,8 +2113,7 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
     else {
         return {};
     }
-    auto* parent = source.getParent();
-    op.context.topLevel = parent && parent->isDocument() && !source.isDeleted() && parent->findEntityIndex(&source) >= 0;
+    op.context.topLevel = isListedInDocument(source);
     if (source.getMin().valid)
         op.minimum = source.getMin();
     if (source.getMax().valid)
