@@ -280,6 +280,9 @@ QMap<QString, bool> QC_ApplicationWindow::requestedDockVisibility() const {
     return m_requestedDockVisibility;
 }
 
+QVariantMap QC_ApplicationWindow::dockAreaSizes() const { return m_dockAreaSizes; }
+void QC_ApplicationWindow::setDockAreaSizes(const QVariantMap& sizes) { m_dockAreaSizes = sizes; }
+
 bool QC_ApplicationWindow::dockAreaRequested(Qt::DockWidgetArea area) const {
     return m_requestedDockAreas.value(int(area), true);
 }
@@ -324,6 +327,19 @@ void QC_ApplicationWindow::restoreDockLayout(const QMap<QString, bool>& requeste
 }
 
 void QC_ApplicationWindow::setDockAreaRequested(Qt::DockWidgetArea area, bool state) {
+    const QString areaKey = QString::number(int(area));
+    if (!state && dockAreaRequested(area) && !m_dockAreaSizes.contains(areaKey)) {
+        QVariantMap sizes;
+        for (QDockWidget* dock : findChildren<QDockWidget*>()) {
+            if (!dock->isFloating() && dockWidgetArea(dock) == area && !dock->isHidden()
+                && rect().intersects(dock->geometry()) && !dock->objectName().isEmpty())
+                sizes.insert(dock->objectName(), QVariantList{dock->width(), dock->height()});
+        }
+        if (!sizes.isEmpty()) {
+            m_dockAreaSizes.insert(areaKey, sizes);
+            m_dockAreaSizes.insert("window:" + areaKey, QVariantList{width(), height()});
+        }
+    }
     m_requestedDockAreas[int(area)] = state;
     if (!state && !m_priorityDockName.isEmpty()) {
         if (QDockWidget* priority = findChild<QDockWidget*>(m_priorityDockName);
@@ -339,6 +355,14 @@ void QC_ApplicationWindow::setDockAreaRequested(Qt::DockWidgetArea area, bool st
         }
     }
     applyRequestedDockVisibility();
+    if (state) {
+        const QVariantMap sizes = m_dockAreaSizes.value(areaKey).toMap();
+        for (auto it = sizes.cbegin(); it != sizes.cend(); ++it) {
+            QDockWidget* dock = findChild<QDockWidget*>(it.key());
+            if (dock && !dock->isFloating() && dockWidgetArea(dock) == area && !dock->isHidden())
+                dock->raise();
+        }
+    }
     updateDockAreaActions();
     scheduleDockFit();
 }
@@ -367,7 +391,10 @@ void QC_ApplicationWindow::requestDockVisible(QDockWidget* dock) {
     m_requestedDockVisibility[dock->objectName()] = true;
     m_priorityDockName = dock->objectName();
     if (dock->isFloating()) m_floatingDocksRequested = true;
-    else m_requestedDockAreas[int(dockWidgetArea(dock))] = true;
+    else if (!dockAreaRequested(dockWidgetArea(dock))) {
+        setDockAreaRequested(dockWidgetArea(dock), true);
+        m_priorityDockName = dock->objectName();
+    }
     restoreCollapsedGroup(dockGroupKey(dock));
     applyRequestedDockVisibility();
     dock->raise();
@@ -729,6 +756,65 @@ void QC_ApplicationWindow::fitDocksToWindow() {
         }
     }
 
+    // Keep the snapshot while a smaller window or a collapsed group prevents restoration.
+    QStringList eligibleAreas;
+    for (auto it = m_dockAreaSizes.cbegin(); it != m_dockAreaSizes.cend(); ++it) {
+        bool isArea = false;
+        const auto area = Qt::DockWidgetArea(it.key().toInt(&isArea));
+        if (!isArea || !dockAreaRequested(area)) continue;
+        const QVariantList savedWindow = m_dockAreaSizes.value("window:" + it.key()).toList();
+        if (savedWindow.size() == 2
+            && (width() < savedWindow[0].toInt() || height() < savedWindow[1].toInt())) continue;
+        QList<QDockWidget*> docks;
+        QList<int> widths, heights;
+        QSet<QString> groups;
+        const QVariantMap sizes = it.value().toMap();
+        for (auto entry = sizes.cbegin(); entry != sizes.cend(); ++entry) {
+            QDockWidget* dock = findChild<QDockWidget*>(entry.key());
+            const QVariantList size = entry.value().toList();
+            if (!dock || dock->isFloating() || dockWidgetArea(dock) != area
+                || size.size() != 2 || size[0].toInt() <= 0 || size[1].toInt() <= 0) continue;
+            const QString group = dockGroupKey(dock);
+            if (groups.contains(group)) continue;
+            QDockWidget* active = currentTab(dock);
+            if (active->isHidden() || !rect().intersects(active->geometry())) continue;
+            groups.insert(group);
+            docks.append(active);
+            int width = size[0].toInt();
+            int height = size[1].toInt();
+            // resizeDocks sizes the whole tab group, including its tab bar.
+            // The snapshot contains the active dock's size, so include the
+            // adjacent tab bar when calculating the group's requested size.
+            const QRect dockRect(active->mapTo(this, QPoint()), active->size());
+            for (QTabBar* bar : findChildren<QTabBar*>(QString(), Qt::FindDirectChildrenOnly)) {
+                if (!bar->isVisible() || bar->count() < 2) continue;
+                const QRect barRect(bar->mapTo(this, QPoint()), bar->size());
+                const bool horizontalOverlap = barRect.left() <= dockRect.right()
+                    && barRect.right() >= dockRect.left();
+                const bool verticalOverlap = barRect.top() <= dockRect.bottom()
+                    && barRect.bottom() >= dockRect.top();
+                if (horizontalOverlap && (qAbs(barRect.top() - dockRect.bottom() - 1) <= 1
+                                          || qAbs(dockRect.top() - barRect.bottom() - 1) <= 1)) {
+                    height += barRect.height();
+                    break;
+                }
+                if (verticalOverlap && (qAbs(barRect.left() - dockRect.right() - 1) <= 1
+                                        || qAbs(dockRect.left() - barRect.right() - 1) <= 1)) {
+                    width += barRect.width();
+                    break;
+                }
+            }
+            widths.append(width);
+            heights.append(height);
+        }
+        if (!docks.isEmpty()) {
+            resizeDocks(docks, widths, Qt::Horizontal);
+            resizeDocks(docks, heights, Qt::Vertical);
+            activateLayout();
+        }
+        eligibleAreas.append(it.key());
+    }
+
     const auto protectedGroup = [&priorityName](const Group& group) {
         return std::any_of(group.docks.cbegin(), group.docks.cend(), [&priorityName](QDockWidget* dock) {
             return dock->objectName() == priorityName;
@@ -802,6 +888,35 @@ void QC_ApplicationWindow::fitDocksToWindow() {
         }
     }
     clampWindowToScreen(this);
+    activateLayout();
+    for (const QString& areaKey : std::as_const(eligibleAreas)) {
+        const auto area = Qt::DockWidgetArea(areaKey.toInt());
+        const QVariantList savedWindow = m_dockAreaSizes.value("window:" + areaKey).toList();
+        const QVariantMap sizes = m_dockAreaSizes.value(areaKey).toMap();
+        bool restored = true;
+        for (auto it = sizes.cbegin(); it != sizes.cend(); ++it) {
+            QDockWidget* dock = findChild<QDockWidget*>(it.key());
+            const QVariantList target = it.value().toList();
+            if (!dock || dock->isFloating() || dockWidgetArea(dock) != area
+                || target.size() != 2 || target[0].toInt() <= 0 || target[1].toInt() <= 0) continue;
+            dock = currentTab(dock);
+            if (dock->isHidden() || !rect().intersects(dock->geometry())) {
+                restored = false;
+                continue;
+            }
+            // Split groups stretch along their area's long axis as the window grows.
+            const bool compareWidth = area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea
+                || savedWindow.size() != 2 || width() == savedWindow[0].toInt();
+            const bool compareHeight = area == Qt::TopDockWidgetArea || area == Qt::BottomDockWidgetArea
+                || savedWindow.size() != 2 || height() == savedWindow[1].toInt();
+            if ((compareWidth && qAbs(dock->width() - target[0].toInt()) > 2)
+                || (compareHeight && qAbs(dock->height() - target[1].toInt()) > 2)) restored = false;
+        }
+        if (restored) {
+            m_dockAreaSizes.remove(areaKey);
+            m_dockAreaSizes.remove("window:" + areaKey);
+        }
+    }
     updateDockAreaActions();
     setDockOptions(options);
     m_fittedDockState = saveState();
@@ -813,7 +928,6 @@ void QC_ApplicationWindow::fitDocksToWindow() {
 // The current tab of the dock's tab group: the other tabs are visible too, but parked outside the window
 QDockWidget* QC_ApplicationWindow::currentTab(QDockWidget* dock) const {
     const QList<QDockWidget*> peers = dock->isFloating() ? QList<QDockWidget*>() : tabifiedDockWidgets(dock);
-    if (peers.isEmpty()) return dock;
     for (QTabBar* bar : findChildren<QTabBar*>(QString(), Qt::FindDirectChildrenOnly)) {
         bool groupBar = false;
         for (int tab = 0; tab < bar->count(); ++tab) groupBar |= bar->tabText(tab) == dock->windowTitle();
@@ -822,6 +936,21 @@ QDockWidget* QC_ApplicationWindow::currentTab(QDockWidget* dock) const {
             if (peer->windowTitle() == bar->tabText(bar->currentIndex())) return peer;
         }
         break;
+    }
+    if (peers.isEmpty() && !dock->isFloating()) {
+        // Qt drops hidden docks from their tab group, but we retain the last group membership.
+        for (auto it = m_selectedTabs.cbegin(); it != m_selectedTabs.cend(); ++it) {
+            const QStringList members = it.key().split(QLatin1Char('|'));
+            if (!members.contains(dock->objectName())) continue;
+            const auto eligible = [this, dock](QDockWidget* candidate) {
+                return candidate && candidate != dock && !candidate->isHidden() && !candidate->isFloating()
+                    && dockWidgetArea(candidate) == dockWidgetArea(dock);
+            };
+            if (QDockWidget* selected = findChild<QDockWidget*>(it.value()); eligible(selected)) return selected;
+            for (const QString& name : members) {
+                if (QDockWidget* candidate = findChild<QDockWidget*>(name); eligible(candidate)) return candidate;
+            }
+        }
     }
     return dock;
 }
