@@ -419,10 +419,15 @@ if (-not (Test-Path -LiteralPath $IconPath -PathType Leaf)) {
 # which Set-Location does not change.
 $IconPath = (Resolve-Path -LiteralPath $IconPath).Path
 
-$libreCadExecutable = Join-Path $inputDirectory 'LibreCAD.exe'
-if (-not (Test-Path -LiteralPath $libreCadExecutable -PathType Leaf)) {
-    throw "Input directory does not contain LibreCAD.exe: $inputDirectory"
+# LibreCAD.exe starts LibreCADOffsetWorker.exe from its own folder for every
+# offset-curve job, so the package must carry both programs.
+$packagedPrograms = @('LibreCAD.exe', 'LibreCADOffsetWorker.exe')
+foreach ($program in $packagedPrograms) {
+    if (-not (Test-Path -LiteralPath (Join-Path $inputDirectory $program) -PathType Leaf)) {
+        throw "Input directory does not contain ${program}: $inputDirectory"
+    }
 }
+$libreCadExecutable = Join-Path $inputDirectory 'LibreCAD.exe'
 
 # windeployqt --compiler-runtime brings only vc_redist.<arch>.exe, which is left
 # out below; scripts\copy-vc-runtime.ps1 stages the runtime DLLs themselves.
@@ -486,10 +491,10 @@ Get-ChildItem -LiteralPath $layoutDirectory -Recurse -File |
     Remove-Item -Force
 
 # The build directory also holds test and developer programs such as
-# dwg_tarch_test.exe and libdxfrw_json_dump.exe.  LibreCAD.exe is the only
-# program the package runs.
+# dwg_tarch_test.exe and libdxfrw_json_dump.exe.  LibreCAD.exe and its offset
+# worker are the only programs the package runs.
 Get-ChildItem -LiteralPath $layoutDirectory -Recurse -File |
-    Where-Object { $_.Extension -eq '.exe' -and $_.Name -ne 'LibreCAD.exe' } |
+    Where-Object { $_.Extension -eq '.exe' -and $_.Name -notin $packagedPrograms } |
     ForEach-Object {
         Write-Host "Leaving $($_.Name) out of the package."
         Remove-Item -LiteralPath $_.FullName -Force
@@ -743,7 +748,7 @@ try {
 
     # Qt ships no PDF module for Windows ARM64, so only x64 carries the PDF image plugin.
     $pdfPaths = if ($Architecture -eq 'x64') { @('Qt6Pdf.dll', 'imageformats\qpdf.dll') } else { @() }
-    foreach ($requiredPath in @('AppxManifest.xml', 'LibreCAD.exe', 'resources.pri', 'Assets\Square150x150Logo.png', 'iconengines\lc_svgiconengine.dll', 'resources\fonts\standard.lff', 'licenses\gpl-2.0.txt', 'licenses\gpl-3.0.txt', 'licenses\qt-third-party.txt', 'licenses\OFL-noto-cjk.txt', 'licenses\readme.md', 'licenses\LICENSE', 'licenses\SOURCE.txt') + $pdfPaths) {
+    foreach ($requiredPath in @('AppxManifest.xml') + $packagedPrograms + @('resources.pri', 'Assets\Square150x150Logo.png', 'iconengines\lc_svgiconengine.dll', 'resources\fonts\standard.lff', 'licenses\gpl-2.0.txt', 'licenses\gpl-3.0.txt', 'licenses\qt-third-party.txt', 'licenses\OFL-noto-cjk.txt', 'licenses\readme.md', 'licenses\LICENSE', 'licenses\SOURCE.txt') + $pdfPaths) {
         if (-not (Test-Path -LiteralPath (Join-Path $validationDirectory $requiredPath) -PathType Leaf)) {
             throw "MSIX validation output is missing $requiredPath"
         }
