@@ -1939,8 +1939,15 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
             }
             std::vector<std::unique_ptr<RS_Entity>> copy;
             // First try the type-changing path (e.g. ellipse → spline).
-            for (RS_Entity* off : e.createOffset(coord, magnitude)) {
+            auto produced = e.createOffset(coord, magnitude);
+            struct UnclaimedOffsets {
+                std::vector<RS_Entity*>& entities;
+                ~UnclaimedOffsets() { for (auto* entity : entities) delete entity; }
+            } unclaimed{produced};
+            copy.reserve(produced.size());
+            for (RS_Entity*& off : produced) {
                 copy.emplace_back(off);
+                off = nullptr;
             }
             if (copy.empty()) {
                 // Fall back to the in-place clone+offset path.

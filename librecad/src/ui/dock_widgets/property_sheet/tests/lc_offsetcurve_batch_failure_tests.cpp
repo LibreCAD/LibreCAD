@@ -174,6 +174,52 @@ int testOffsetPreparationFailures() {
     }
     return error(72, "offset allocation census exceeded");
 }
+
+static int liveProduced = 0;
+struct ProducedLine final : RS_Line {
+    ProducedLine(const RS_Vector& a, const RS_Vector& b) : RS_Line(nullptr, a, b) { ++liveProduced; }
+    ~ProducedLine() override { --liveProduced; }
+};
+struct ProducingLine final : RS_Line {
+    using RS_Line::RS_Line;
+    std::vector<RS_Entity*> createOffset(const RS_Vector&, const double&) const override {
+        auto first = std::make_unique<ProducedLine>(RS_Vector{0, 1}, RS_Vector{2, 1});
+        auto second = std::make_unique<ProducedLine>(RS_Vector{0, 2}, RS_Vector{2, 2});
+        std::vector<RS_Entity*> result;
+        result.reserve(2);
+        result.push_back(first.get()); result.push_back(second.get());
+        first.release(); second.release();
+        return result;
+    }
+};
+int testProducedOffsetFailures() {
+    std::size_t failures = 0;
+    for (std::size_t ordinal = 1; ordinal < 1024; ++ordinal) {
+        Graphic graphic; graphic.initForNewDocument();
+        auto* source = new ProducingLine(&graphic, RS_Vector{0, 0}, RS_Vector{2, 0});
+        graphic.addEntity(source);
+        LC_DocumentModificationBatch batch;
+        RS_OffsetData data; data.coord = {0, 5}; data.distance = 1; data.keepOriginals = true;
+        bool threw = false;
+        arm(ordinal);
+        try { RS_Modification::offsetWithOutcome(data, {source}, true, {}, batch); }
+        catch (const std::bad_alloc&) { threw = true; }
+        armed = false;
+        const bool unchanged = batch.entitiesToAdd.isEmpty() && batch.entitiesToDelete.isEmpty() && !batch.success &&
+            batch.setActiveLayer && batch.setActivePen && graphic.count() == 1 && !source->isDeleted();
+        const bool completed = batch.entitiesToAdd.size() == 2 && batch.entitiesToDelete.isEmpty() && batch.success &&
+            graphic.count() == 1 && !source->isDeleted();
+        qDeleteAll(batch.entitiesToAdd); batch.entitiesToAdd.clear();
+        if (liveProduced != 0) return error(74, "offset producer leaked a returned entity");
+        if (threw) { ++failures; if (!hit || !unchanged) return error(75, "producer failure changed caller batch"); }
+        else if (!hit) {
+            if (!completed) return error(78, "producer success did not publish both outputs");
+            std::printf("offset_producer_std_new_failures=%zu\n", failures);
+            return failures ? 0 : error(76, "no producer allocation failures exercised");
+        }
+    }
+    return error(77, "offset producer allocation census exceeded");
+}
 }
 
 int main(int argc, char** argv) {
@@ -186,6 +232,7 @@ int main(int argc, char** argv) {
     RS_Settings::init("LibreCAD", "LibreCAD-tests");
     RS_DEBUG->setLevel(RS_Debug::D_WARNING);
     try {
+        if (const int result = testProducedOffsetFailures()) return result;
         if (const int result = testOffsetPreparationFailures()) return result;
         Fixture f;
         arm();
