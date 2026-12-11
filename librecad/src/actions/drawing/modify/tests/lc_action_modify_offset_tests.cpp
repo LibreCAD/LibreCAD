@@ -1936,6 +1936,7 @@ TEST_CASE("An elliptic segment is offset on its own, along its curve", "[offset]
 }
 
 TEST_CASE("Offset segments leave the selection, and their polyline stays", "[offset][action][polyline]") {
+    REQUIRE(lc::test::application() != nullptr);
     // a segment is never removed, so it was left selected unless originals were
     // kept; and the offset copied the selected segments' selection
     struct KeepModifiedSelected {
