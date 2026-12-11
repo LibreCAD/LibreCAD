@@ -1385,9 +1385,12 @@ TEST_CASE("R12 export refuses a spline with a sub-tolerance gap",
   }
   RS_FilterDXFRW writer;
   CHECK_FALSE(writer.fileExport(drawing, QString::fromStdString(path), RS2::FormatDXFRW12));
-  std::ifstream in(path, std::ios::binary);
-  const std::string actual((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-  CHECK(actual == existing);
+  {
+    std::ifstream in(path, std::ios::binary);
+    REQUIRE(in.is_open());
+    const std::string actual((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    CHECK(actual == existing);
+  }
   CHECK(drawing.count() == 1);
   CHECK(spline->getData().controlPoints[2].y == 5.0e-11);
   std::filesystem::remove(path);
