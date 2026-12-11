@@ -342,3 +342,26 @@ TEST_CASE("Deferred child retirement preserves document-domain refusal",
     CHECK_THROWS_AS(target.replaceDeferringEntities(std::move(input)), std::invalid_argument);
     CHECK(target.first()==block); CHECK(input.size()==1);
 }
+
+TEST_CASE("Entity lookup gives the same index whichever entity was found last", "[container][lookup]") {
+    initializeSettings();
+    RS_EntityContainer list;
+    std::vector<RS_Entity*> lines;
+    for (int i = 0; i < 64; ++i) {
+        lines.push_back(new RS_Line(&list, RS_LineData({double(i), 0}, {double(i), 1})));
+        list.addEntity(lines.back());
+    }
+    RS_Line stray(nullptr, RS_LineData({0, 0}, {1, 1}));
+    for (int i = 0; i < 64; ++i) CHECK(list.findEntityIndex(lines[i]) == i);       // in drawing order
+    for (int i = 63; i >= 0; --i) CHECK(list.findEntityIndex(lines[i]) == i);      // against it
+    CHECK(list.findEntityIndex(lines[40]) == 40);
+    CHECK(list.findEntityIndex(lines[40]) == 40);                                  // the same one again
+    CHECK(list.findEntityIndex(&stray) == -1);
+    CHECK(list.findEntityIndex(lines[3]) == 3);                                    // after a miss
+    CHECK(list.findEntityIndex(nullptr) == -1);
+    // the list shrinks below the place the last lookup ended
+    CHECK(list.findEntityIndex(lines[63]) == 63);
+    for (int i = 32; i < 64; ++i) list.removeEntity(lines[i]);
+    CHECK(list.findEntityIndex(lines[10]) == 10);
+    CHECK(list.findEntityIndex(lines[0]) == 0);
+}

@@ -189,7 +189,7 @@ bool LC_ActionModifyTrim::currentTrimContext() const {
         m_liveTrimView.data() == m_graphicView && m_actionContext->getDocument() == m_document &&
         m_actionContext->getGraphicView() == m_liveTrimView.data() &&
         m_liveTrimView->getViewPort() == m_viewport && m_liveTrimView->getDocument() == m_document &&
-        m_document->isOwner() && m_document->size() <= (std::size_t{1} << 20);
+        m_document->isOwner();
 }
 
 void LC_ActionModifyTrim::abandonTrimContext(const bool viewportMayBeAlive) {
@@ -307,7 +307,7 @@ void LC_ActionModifyTrim::init(const int status) {
 
 void LC_ActionModifyTrim::doInitWithContextEntity(RS_Entity* contextEntity, const RS_Vector& clickPos) {
     contextEntity = mappedTrimPick(contextEntity, false);
-    if (isTrimTarget(contextEntity, hasNativeTrimPartner())) {
+    if (isTrimTarget(contextEntity, hasNativeTrimPartner(contextEntity))) {
         m_trimEntity = contextEntity;
         m_actionData->trimId = contextEntity->getId();
         m_actionData->trimCoord = clickPos;
@@ -345,7 +345,7 @@ RS_Entity* LC_ActionModifyTrim::catchLimitEntity(const LC_MouseEvent* e) const {
         // like the second one it must be an atomic entity of the drawing itself: not a segment of a
         // polyline, nor a line of a spline, a block reference or a dimension
         RS_Entity* entity = nativeLimitOwner(catchEntityByEvent(e, RS2::ResolveNone));
-        return isTrimTarget(entity, hasNativeTrimPartner()) ? entity : nullptr;
+        return isTrimTarget(entity, hasNativeTrimPartner(entity)) ? entity : nullptr;
     }
     RS_Entity* entity = catchEntityByEvent(e, RS2::ResolveAllButTextImage);
     // the lines a spline is drawn with only approximate it: the curve is the limit, not the line clicked
@@ -363,7 +363,7 @@ RS_Entity* LC_ActionModifyTrim::catchLimitEntity(const LC_MouseEvent* e) const {
 void LC_ActionModifyTrim::setLimitEntity(RS_Entity* entity) {
     entity = mappedTrimPick(entity, !m_both);
     if (entity && entity->rtti() == RS2::EntityOffsetCurve && entity->getParent() != m_document) entity = nullptr;
-    if (m_both && !isTrimTarget(entity, hasNativeTrimPartner())) entity = nullptr;
+    if (m_both && !isTrimTarget(entity, hasNativeTrimPartner(entity))) entity = nullptr;
     if (entity == m_limitEntity) {
         return;
     }
@@ -1076,11 +1076,12 @@ RS2::CursorType LC_ActionModifyTrim::doGetMouseCursor([[maybe_unused]] int statu
 
 LC_StoredCacheTrimOptions LC_ActionModifyTrim::storedCacheTrimOptions() const { return {}; }
 
-bool LC_ActionModifyTrim::hasNativeTrimPartner() const {
+bool LC_ActionModifyTrim::hasNativeTrimPartner(const RS_Entity* const pick) const {
     // Enable a pending plain-cache first pick only in a native-capable drawing.
     // Final dispatch still REQUIRES a native operand; ordinary-only Trim retains
     // its existing atomic contract, including rejecting spline display children.
-    if (!currentTrimContext()) return false;
+    // Only a spline pick depends on the answer, so no other pick pays for a pass over the drawing.
+    if (!pick || pick->rtti() != RS2::EntitySpline || !currentTrimContext()) return false;
     for (const auto* entity : *m_document) if (entity && entity->getParent() == m_document &&
         entity->rtti() == RS2::EntityOffsetCurve && !entity->isDeleted() && entity->isVisible()) return true;
     return false;

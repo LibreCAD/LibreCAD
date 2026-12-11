@@ -1216,7 +1216,18 @@ int RS_EntityContainer::findEntity(const RS_Entity* const entity) {
 }
 
 int RS_EntityContainer::findEntityIndex(const RS_Entity* const entity) const {
-    return m_entities.indexOf(const_cast<RS_Entity*>(entity));
+    // Callers ask for one entity again and again, or for the entities of a selection in drawing order.
+    // Beginning where the last lookup ended makes that one pass over the list, not one pass per lookup;
+    // an entity occurs once in a list, so the answer is the same as from the front.
+    auto* const key = const_cast<RS_Entity*>(entity);
+    int index = m_entities.indexOf(key, m_lookupHint);
+    if (index < 0 && m_lookupHint > 0) {
+        index = m_entities.indexOf(key);
+    }
+    if (index >= 0) {
+        m_lookupHint = index;
+    }
+    return index;
 }
 
 bool  RS_EntityContainer::areNeighborsEntities(RS_Entity const *const  e1, RS_Entity const *const  e2) const {

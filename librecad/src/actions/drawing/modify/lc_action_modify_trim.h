@@ -70,7 +70,7 @@ protected:
     virtual LC_StoredCacheTrimOptions storedCacheTrimOptions() const;
     bool capturedTrimInputsLive() const;
     bool validateCapturedTrimInputs();
-    bool hasNativeTrimPartner() const;
+    bool hasNativeTrimPartner(const RS_Entity* pick) const;
     bool currentTrimContext() const;
     bool hasPendingNativeTrim() const noexcept;
     void cancelNativeTrim();

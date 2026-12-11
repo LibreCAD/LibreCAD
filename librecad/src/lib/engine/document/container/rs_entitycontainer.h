@@ -346,6 +346,8 @@ private:
      */
     bool m_autoUpdateBorders = true;
     mutable int m_entIdx = 0;
+    /** where findEntityIndex() looked last, see there */
+    mutable int m_lookupHint = 0;
     bool m_autoDelete = false;
 };
 
