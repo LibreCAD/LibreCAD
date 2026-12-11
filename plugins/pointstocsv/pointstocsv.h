@@ -62,6 +62,7 @@ class lc_Exptocsvdlg : public QDialog
         Document_Interface *d;
         QTextEdit edit;
         enum DPI::ETYPE selectedType = DPI::UNKNOWN;
+        void setSelectedTypeFromData(int type);
         void setSelectedObj(QList<Plug_Entity *> *selectedObj);
         void clearSelectedObj();
         void setSelectedLabelCounterText(int count) const;
