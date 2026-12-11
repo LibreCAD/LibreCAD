@@ -125,6 +125,10 @@ birinci kaynak, ikinci kaynak, birinci hedef, ikinci hedef.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Dişlinin merkezi için bir nokta seçin ve sol fare düğmesine basın. Ardından alanları doldurun ve &quot;Kabul Et&quot; düğmesine basın.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Dişlinin merkezini seçin</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -389,42 +393,42 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation type="unfinished"></translation>
+        <translation>Tarama</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation type="unfinished"></translation>
+        <translation>Açıklama Çizgisi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
         <source>DIMALIGNED</source>
-        <translation type="unfinished"></translation>
+        <translation>Hizalanmış Ölçü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="247"/>
         <source>DIMLINEAR</source>
-        <translation type="unfinished"></translation>
+        <translation>Doğrusal Ölçü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="250"/>
         <source>DIMRADIAL</source>
-        <translation type="unfinished"></translation>
+        <translation>Yarıçap Ölçüsü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="253"/>
         <source>DIMDIAMETRIC</source>
-        <translation type="unfinished"></translation>
+        <translation>Çap Ölçüsü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="256"/>
         <source>DIMANGULAR</source>
-        <translation type="unfinished"></translation>
+        <translation>Açısal Ölçü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="259"/>
         <source>UNKNOWN</source>
-        <translation type="unfinished"></translation>
+        <translation>Bilinmeyen</translation>
     </message>
 </context>
 <context>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 dosyasını açamıyor</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Bilgi</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Noktaların içe aktarımı hazırlanıyor.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUTLAKA bir çizgi, daire veya yay olmalıdır</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Yalnızca bir varlık seçin.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>İçinde</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>İşaretler - Açık</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Kesmeler - Açık</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Dosya açılamadı</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Nesne türü:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Nokta</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Çizgi</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Çoklu çizgi</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Nesne seç</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Dışa aktar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seçim: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dişli çiz</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>%1&apos;de biçim hatası</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Bilgi</translation>
     </message>
 </context>
 <context>

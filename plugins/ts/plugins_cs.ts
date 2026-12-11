@@ -125,6 +125,10 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Vyberte bod pro střed ozubeného kola a stiskněte levé tlačítko myši. Poté vyplňte pole a stiskněte tlačítko „Potvrdit“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte střed ozubeného kola</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nelze otevřít soubor %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informace</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Připravuje se import bodů.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSÍ to být přímka, kružnice nebo oblouk</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte pouze jeden prvek.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Uvnitř</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Značky - Zapnuto</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Přerušení - zapnuto</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Nelze otevřít soubor</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ objektu:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Bod</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Úsečka</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Křivka</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vybrat objekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportovat</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Vybráno: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakreslit ozubené kolo</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>chyba formátu u %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informace</translation>
     </message>
 </context>
 <context>

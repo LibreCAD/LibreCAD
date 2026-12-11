@@ -92,22 +92,22 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="278"/>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="291"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="373"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="376"/>
         <source>Enter angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire l’angolo:</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="379"/>
         <source>Enter factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire il fattore:</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="382"/>
@@ -141,22 +141,22 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="194"/>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="208"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="237"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="240"/>
         <source>Enter angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire l’angolo:</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="243"/>
         <source>Enter factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire il fattore:</translation>
     </message>
 </context>
 <context>
@@ -275,6 +275,11 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select and rebase</source>
         <translation>Seleziona e ribase</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
+        <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
+        <translation>Selezionare la quota coordinata da riferire all’UCS corrente (Invio per terminare)</translation>
     </message>
 </context>
 <context>
@@ -400,12 +405,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="236"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il terzo punto</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
+        <source>Second point was endpoint</source>
+        <translation>Il secondo punto era un estremo</translation>
     </message>
 </context>
 <context>
@@ -422,7 +432,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="487"/>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="514"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="510"/>
@@ -432,7 +442,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="535"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il centro</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="539"/>
@@ -486,7 +496,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="296"/>
         <source>Specify end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare l’angolo finale</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="296"/>
@@ -496,7 +506,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="299"/>
         <source>Specify end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto finale</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="299"/>
@@ -509,7 +519,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="162"/>
         <source>Select entities for bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità per il riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="163"/>
@@ -532,17 +542,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="275"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="295"/>
         <source>Select first entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la prima entità</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="299"/>
         <source>Select second entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la seconda entità</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="299"/>
@@ -560,7 +570,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la circonferenza, l'arco o l'ellisse</translation>
     </message>
 </context>
 <context>
@@ -573,12 +583,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="157"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="160"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
 </context>
 <context>
@@ -598,12 +608,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="213"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="216"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="219"/>
@@ -621,17 +631,17 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="176"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="179"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="182"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il terzo punto</translation>
     </message>
 </context>
 <context>
@@ -647,12 +657,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="118"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="131"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il centro</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
@@ -665,7 +675,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_radius.cpp" line="145"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_radius.cpp" line="161"/>
@@ -961,22 +971,22 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="195"/>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="210"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="279"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="282"/>
         <source>Enter angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire l’angolo:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="285"/>
         <source>Enter factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire il fattore:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="288"/>
@@ -989,17 +999,17 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="269"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="291"/>
         <source>Specify next point or [%1]</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare punto successivo o [%1]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="293"/>
         <source>Specify next point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare punto successivo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="325"/>
@@ -1022,12 +1032,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="359"/>
         <source>Not a valid expression for angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida per l’angolo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="373"/>
         <source>Not a valid expression for length</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida per la lunghezza</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="380"/>
@@ -1101,7 +1111,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="511"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="515"/>
@@ -1133,7 +1143,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="232"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="252"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="248"/>
@@ -1144,12 +1154,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="282"/>
         <source>Select first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la prima linea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="285"/>
         <source>Select second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la seconda linea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="288"/>
@@ -1168,19 +1178,19 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile creare l’apertura: disegnare prima almeno un segmento di muro.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile posizionare la finestra: disegnare prima almeno un segmento di muro.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile posizionare la porta: disegnare prima almeno un segmento di muro.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
@@ -1191,47 +1201,47 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto successivo o digitare una distanza</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>Digitare la larghezza dell’apertura</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per scegliere il lato del segno</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>Digitare la larghezza della finestra</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per scegliere la direzione della finestra</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>Digitare la larghezza della porta</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostarsi sul lato di apertura e sulla cerniera desiderata, quindi fare clic</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic vicino all’estremità sul lato della cerniera</translation>
     </message>
 </context>
 <context>
@@ -1270,13 +1280,13 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="159"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire il numero:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="190"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="211"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="207"/>
@@ -1294,7 +1304,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="193"/>
         <source>Select entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare un’entità</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="196"/>
@@ -1314,7 +1324,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="234"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
 </context>
 <context>
@@ -1338,12 +1348,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_corner_corner.cpp" line="90"/>
         <source>Specify first corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare Primo vertice</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_corner_corner.cpp" line="94"/>
         <source>Specify second corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare Secondo vertice</translation>
     </message>
 </context>
 <context>
@@ -1351,7 +1361,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="49"/>
         <source>Specify second corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare Secondo vertice</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="51"/>
@@ -1361,7 +1371,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="56"/>
         <source>Specify first corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare Primo vertice</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="58"/>
@@ -1374,7 +1384,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="74"/>
         <source>Resulting line is too short</source>
-        <translation type="unfinished"></translation>
+        <translation>La linea risultante è troppo corta</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="180"/>
@@ -1409,12 +1419,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="214"/>
         <source>Radiant point to use: </source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale da usare: </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="217"/>
         <source>Invalid radiant point number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero del punto centrale non valido.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="384"/>
@@ -1424,12 +1434,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="388"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="392"/>
         <source>Specify radiant point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la posizione del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="396"/>
@@ -1439,12 +1449,12 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="400"/>
         <source>Specify line length type </source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo di lunghezza della linea </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="404"/>
         <source>Specify number of radiant point to use [1-4]</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il numero del punto centrale da usare [1-4]</translation>
     </message>
 </context>
 <context>
@@ -1453,7 +1463,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_rel_angle.cpp" line="220"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_rel_angle.cpp" line="234"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_rel_angle.cpp" line="266"/>
@@ -1546,13 +1556,18 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>Impossibile ripetere: raggiunta la fine della cronologia</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Impossibile chiudere la sequenza di linee: entità insufficienti o sequenza già chiusa.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_mtext.cpp" line="194"/>
         <source>Specify insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di inserimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_mtext.cpp" line="198"/>
@@ -1771,12 +1786,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="224"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="256"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire il numero:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="259"/>
@@ -1786,7 +1801,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="267"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il centro</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="290"/>
@@ -1866,7 +1881,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="767"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="787"/>
@@ -1876,12 +1891,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="798"/>
         <source>Specify next point or [%1]</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare punto successivo o [%1]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="800"/>
         <source>Specify next point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare punto successivo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="821"/>
@@ -2019,7 +2034,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="193"/>
         <source>Width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="194"/>
@@ -2049,7 +2064,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="440"/>
         <source>Specify insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di inserimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="443"/>
@@ -2119,32 +2134,32 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
         <source>Cannot finalize spline: at least %1 control points required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile completare la spline: numero minimo di punti di controllo richiesto: %1.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il primo punto di controllo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="252"/>
         <source>Specify next control point or [%1]</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di controllo successivo o [%1]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="255"/>
         <source>Specify next control point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di controllo successivo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
         <source>Cannot close spline: at least %1 control points required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile chiudere la spline: numero minimo di punti di controllo richiesto: %1.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="309"/>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile annullare: non sono ancora stati definiti abbastanza punti.</translation>
     </message>
 </context>
 <context>
@@ -2229,12 +2244,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="246"/>
         <source>Specify insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di inserimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="249"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="253"/>
@@ -3215,7 +3230,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <source>Relative Point Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Assistente per l’immissione relativa dei punti</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="81"/>
@@ -3330,7 +3345,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>Disegno rapido</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
@@ -3345,22 +3360,22 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="229"/>
         <source>Radiant Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Linea radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="253"/>
         <source>Select Quick</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione rapida</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="254"/>
         <source>Additive/Exclusive Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione additiva/esclusiva</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="255"/>
         <source>Select Entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona entità</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="269"/>
@@ -3465,47 +3480,47 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="466"/>
         <source>Relative By Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo per distanza</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="467"/>
         <source>Relative By Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo per angolo</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="468"/>
         <source>Relative By X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo per scostamento X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="469"/>
         <source>Relative By Y Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo per scostamento Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="470"/>
         <source>Relative With X</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo con X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="471"/>
         <source>Relative With Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativo con Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="472"/>
         <source>Add Guiding Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi linea guida</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="473"/>
         <source>Add Guiding Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi cerchio guida</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="474"/>
         <source>Add Guiding Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi punto guida</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="525"/>
@@ -3580,7 +3595,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
         <source>Polar Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggancio polare</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="584"/>
@@ -3615,7 +3630,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="600"/>
         <source>&amp;Main Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Menu &amp;principale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="604"/>
@@ -3925,52 +3940,52 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="439"/>
         <source>Snap Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="440"/>
         <source>Toggle Snap Visual Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva o disattiva il blocco dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="441"/>
         <source>Show Dynamic Distance Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i cerchi di distanza dinamici</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"/>
         <source>Show Distance Tangentials</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le tangenti di distanza</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="443"/>
         <source>Show Angle Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le semirette angolari</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="444"/>
         <source>Show Angle Relative Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le semirette ad angolo relativo</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="445"/>
         <source>Add Snap Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi punti di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="446"/>
         <source>Add Last Snap Only</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi solo l’ultimo punto di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="447"/>
         <source>Show Far Guides</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra guide distanti</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggancia alla griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="572"/>
@@ -3995,52 +4010,52 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
         <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri DXF LibreCAD precedente (UTF-8)...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
         <source>Left Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di aggancio sinistra</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="694"/>
         <source>Right Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di aggancio destra</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="695"/>
         <source>Top Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di aggancio superiore</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
         <source>Bottom Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di aggancio inferiore</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="697"/>
         <source>Floating Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widget mobili</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="698"/>
         <source>Left Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area barre degli strumenti a sinistra</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="699"/>
         <source>Right Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area barre degli strumenti a destra</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="700"/>
         <source>Top Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area barre degli strumenti in alto</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="701"/>
         <source>Bottom Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area barre degli strumenti in basso</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="730"/>
@@ -4095,12 +4110,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="773"/>
         <source>Pick Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona la coordinata X di un punto</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="774"/>
         <source>Pick Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona la coordinata Y di un punto</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="775"/>
@@ -4933,6 +4948,16 @@ Punto: (%8 , %9)</translation>
         <source>Select second target point</source>
         <translation>Selezionare il secondo punto di destinazione</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Il secondo punto di riferimento è troppo vicino al primo</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Il secondo punto di destinazione è troppo vicino al primo</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyAlignSingle</name>
@@ -5020,7 +5045,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="182"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="183"/>
@@ -5061,7 +5086,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="261"/>
         <source>Both selected entities should be lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrambe le entità selezionate devono essere linee</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="265"/>
@@ -5072,17 +5097,17 @@ Punto: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="338"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="351"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="405"/>
         <source>Select first entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la prima entità</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="408"/>
         <source>Select second entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare la seconda entità</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="411"/>
@@ -5476,12 +5501,12 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="204"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="207"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di destinazione</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="207"/>
@@ -5533,7 +5558,7 @@ Punto: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="125"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="154"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostamento:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="155"/>
@@ -5543,17 +5568,17 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="319"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="355"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="358"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di destinazione</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="361"/>
@@ -5563,7 +5588,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="374"/>
         <source>Select to move and rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità da spostare e ruotare</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="375"/>
@@ -5581,131 +5606,131 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
         <source>hidden or locked</source>
-        <translation type="unfinished"></translation>
+        <translation>nascosta o bloccata</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
         <source>the current layer is missing, frozen or locked</source>
-        <translation type="unfinished"></translation>
+        <translation>il livello corrente è assente, congelato o bloccato</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
         <source>nothing is left at this distance</source>
-        <translation type="unfinished"></translation>
+        <translation>non rimane nulla a questa distanza</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
         <source>too complex to preview; a click offsets it in full</source>
-        <translation type="unfinished"></translation>
+        <translation>troppo complessa per l’anteprima; un clic esegue l’offset completo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
         <source>the offset is too complex</source>
-        <translation type="unfinished"></translation>
+        <translation>l’offset è troppo complesso</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
         <source>it cannot be offset</source>
-        <translation type="unfinished"></translation>
+        <translation>non è possibile eseguirne l’offset</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
         <source>it has no length</source>
-        <translation type="unfinished"></translation>
+        <translation>non ha lunghezza</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
         <source>it is unbounded</source>
-        <translation type="unfinished"></translation>
+        <translation>non è limitata</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
         <source>it has elliptic segments</source>
-        <translation type="unfinished"></translation>
+        <translation>contiene segmenti ellittici</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
         <source>its offset would cross itself, which polylines do not support yet</source>
-        <translation type="unfinished"></translation>
+        <translation>il suo offset si intersecherebbe, cosa non ancora supportata dalle polilinee</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>it runs over itself</source>
-        <translation type="unfinished"></translation>
+        <translation>si sovrappone a sé stessa</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
         <source>the distance is not valid</source>
-        <translation type="unfinished"></translation>
+        <translation>la distanza non è valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
         <source>the point does not show which side to offset to</source>
-        <translation type="unfinished"></translation>
+        <translation>il punto non indica da quale lato eseguire l’offset</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
         <source>it does not lie in the drawing plane</source>
-        <translation type="unfinished"></translation>
+        <translation>non si trova nel piano del disegno</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
         <source>the curve does not move, or has a point where its direction cannot be found</source>
-        <translation type="unfinished"></translation>
+        <translation>la curva non si sposta oppure ha un punto la cui direzione non può essere determinata</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
         <source>the curve has a gap or a corner the offset cannot join</source>
-        <translation type="unfinished"></translation>
+        <translation>la curva presenta una discontinuità o uno spigolo che l’offset non può raccordare</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
         <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>la distanza raggiunge il raggio di curvatura della curva in un punto che non può essere risolto</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
         <source>the offset touches itself where it cannot be trimmed reliably</source>
-        <translation type="unfinished"></translation>
+        <translation>l’offset tocca sé stesso in un punto in cui non può essere tagliato in modo affidabile</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
         <source>the offset cannot be fitted within the tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>l’offset non può essere approssimato entro la tolleranza</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
         <source>the offset could not be made</source>
-        <translation type="unfinished"></translation>
+        <translation>non è stato possibile eseguire l’offset</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
         <source>%1 of %2 selected entities could not be offset: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile eseguire l’offset di %1 entità selezionate su %2: %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
         <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
-        <translation type="unfinished"></translation>
+        <translation>Sono possibili solo %1 copie su %2, perché a una distanza maggiore non rimane nulla; l’originale è stato conservato</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
         <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 entità selezionate hanno ricevuto meno di %2 copie, perché a una distanza maggiore non rimane nulla; gli originali sono stati conservati</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
         <source>Only %1 of %2 copies were made: %3; the original was kept</source>
-        <translation type="unfinished"></translation>
+        <translation>Sono state create solo %1 copie su %2: %3; l’originale è stato conservato</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
         <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 entità selezionate hanno ricevuto meno di %2 copie: %3; gli originali sono stati conservati</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
@@ -5720,23 +5745,23 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Espressione non valida</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
         <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare la direzione dell’offset o inserire la distanza &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
         <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento per la direzione dell’offset o inserire la distanza &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
         <source>Select entities to offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità di cui eseguire l’offset</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="254"/>
@@ -5802,7 +5827,7 @@ Punto: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="289"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="323"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostamento:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="288"/>
@@ -5824,7 +5849,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="701"/>
         <source>Select to rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità da ruotare</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="702"/>
@@ -5839,7 +5864,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
@@ -5893,7 +5918,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="214"/>
         <source>Select for two axis rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità per la rotazione attorno a due centri</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="215"/>
@@ -5980,7 +6005,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="227"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostamento:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="230"/>
@@ -6010,7 +6035,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di destinazione</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
@@ -6020,7 +6045,7 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="429"/>
         <source>Select to scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare le entità da scalare</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="430"/>
@@ -6066,27 +6091,27 @@ Punto: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="147"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostamento:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="230"/>
         <source>Specify first corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo angolo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="233"/>
         <source>Specify second corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il secondo angolo</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="236"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di riferimento</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="239"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il punto di destinazione</translation>
     </message>
 </context>
 <context>
@@ -6834,6 +6859,11 @@ Punto: (%8 , %9)</translation>
         <source>Specify control point</source>
         <translation>Specificare il punto di controllo</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
+        <source>Append to alternative Endpoint</source>
+        <translation>Aggiungi all'altro estremo</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionSplineExplode</name>
@@ -7113,6 +7143,11 @@ Are you sure you are going to discard changes?</source>
         <translation>Alcune mappe sono modificate.
 Sei sicuro di voler scartare i cambiamenti?</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
+        <source>Confirmation</source>
+        <translation>Conferma</translation>
+    </message>
 </context>
 <context>
     <name>LC_AlignOptionsFiller</name>
@@ -7134,12 +7169,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="41"/>
         <source>Align To</source>
-        <translation type="unfinished"></translation>
+        <translation>Allinea a</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="41"/>
         <source>Defines the way of selected entities alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il riferimento di allineamento delle entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="51"/>
@@ -7161,27 +7196,27 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="54"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="58"/>
         <source>Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="58"/>
         <source>Mode of horizontal align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="69"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="71"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Basso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="75"/>
@@ -7191,7 +7226,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="75"/>
         <source>Mode of vertical align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di allineamento verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_filler.cpp" line="83"/>
@@ -7229,7 +7264,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="51"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="52"/>
@@ -7239,7 +7274,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="61"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="62"/>
@@ -7315,12 +7350,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="41"/>
         <source>Align To</source>
-        <translation type="unfinished"></translation>
+        <translation>Allinea a</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="41"/>
         <source>Defines the way of selected entities alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il riferimento di allineamento delle entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="53"/>
@@ -7342,27 +7377,27 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="56"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="60"/>
         <source>Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="60"/>
         <source>Mode of horizontal align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="71"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="73"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Basso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="77"/>
@@ -7372,7 +7407,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_filler.cpp" line="77"/>
         <source>Mode of vertical align</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di allineamento verticale</translation>
     </message>
 </context>
 <context>
@@ -7546,6 +7581,26 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
         <source>Export as</source>
         <translation>Esportazione</translation>
     </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
+        <source>Mouse</source>
+        <translation>Mouse</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
+        <source>Tablet</source>
+        <translation>Tavoletta grafica</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
+        <source>Trackpad</source>
+        <translation>Touchpad</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
+        <source>Touchscreen</source>
+        <translation>Schermo tattile</translation>
+    </message>
 </context>
 <context>
     <name>LC_Arc2PointsOptionsWidget</name>
@@ -7635,7 +7690,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="40"/>
         <source>Radius of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio dell’arco da creare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="41"/>
@@ -7645,7 +7700,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="45"/>
         <source>Height of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’arco da creare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="46"/>
@@ -7655,7 +7710,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="50"/>
         <source>Length (circumference) of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza dell’arco da creare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="51"/>
@@ -7665,7 +7720,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="55"/>
         <source>Central angle of arc to create</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo al centro dell’arco da creare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2_points_options_widget_filler.cpp" line="56"/>
@@ -7868,22 +7923,22 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="32"/>
         <source>Fixed Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="32"/>
         <source>Fixed Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="34"/>
         <source>Draw mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="34"/>
         <source>Specifies whether arc should be created with fixed radius or fixed central angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se l’arco viene creato con raggio fisso o con angolo al centro fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="43"/>
@@ -7898,7 +7953,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="50"/>
         <source>Central Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo al centro</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_tangential_options_filler.cpp" line="50"/>
@@ -7961,7 +8016,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_filler.cpp" line="31"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_filler.cpp" line="31"/>
@@ -8004,7 +8059,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="85"/>
@@ -8062,22 +8117,22 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="42"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="42"/>
         <source>Number of columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="49"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="49"/>
         <source>Number of rows</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="56"/>
@@ -8087,7 +8142,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="56"/>
         <source>Column spacing for block array</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra le colonne della matrice di blocchi</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="62"/>
@@ -8097,7 +8152,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/insert/lc_block_insert_options_filler.cpp" line="62"/>
         <source>Row spacing for block array</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra le righe della matrice di blocchi</translation>
     </message>
 </context>
 <context>
@@ -8234,7 +8289,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_break_divide_options_filler.cpp" line="33"/>
         <source>Remove segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi segmenti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_break_divide_options_filler.cpp" line="34"/>
@@ -8244,12 +8299,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_break_divide_options_filler.cpp" line="43"/>
         <source>Remove selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi il segmento selezionato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_break_divide_options_filler.cpp" line="44"/>
         <source>If checked, selected segment will be removed. Otherwise, selected segment will survive and remaining segments will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il segmento selezionato viene rimosso. Altrimenti viene mantenuto e gli altri segmenti vengono rimossi</translation>
     </message>
 </context>
 <context>
@@ -8336,12 +8391,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Mark Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di contrassegno</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="44"/>
         <source>Defines how to handle size of cross</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene determinata la dimensione della croce</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_filler.cpp" line="51"/>
@@ -8467,7 +8522,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="39"/>
         <source>Radius Shift</source>
-        <translation type="unfinished"></translation>
+        <translation>Variazione del raggio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="39"/>
@@ -8494,7 +8549,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="52"/>
         <source>Pen to apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Penna da applicare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="52"/>
@@ -8577,7 +8632,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="124"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="131"/>
@@ -10423,17 +10478,17 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
         <source>Measured value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Valore misurato:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Non disponibile</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Misurazione geometrica in unità di disegno o, per gli angoli, in gradi decimali; esclude il fattore di scala della quota.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -11387,7 +11442,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="108"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="115"/>
@@ -11754,68 +11809,78 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
         <source>Name is not unique. Please enter unique name.</source>
         <translation>Il nome non è unico. Si prega di inserire il nome unico.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="38"/>
+        <source>New Menu</source>
+        <translation>Nuovo menu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="44"/>
+        <source>New Toolbar</source>
+        <translation>Nuova barra degli strumenti</translation>
+    </message>
 </context>
 <context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="14"/>
         <source>Property Sheet Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà della scheda delle proprietà</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="20"/>
         <source>Entities View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista delle entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="26"/>
         <source>If enabled, calculated properties for entities will be also shown (if any exists)</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, mostra anche le proprietà calcolate delle entità, se presenti.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="29"/>
         <source>Show calculated properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le proprietà calcolate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="36"/>
         <source>If selected, if there is one or more entities selected, the list of entity set modification commands will be shown (if any applicable).</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, quando sono selezionate una o più entità viene mostrato l'elenco dei comandi di modifica dell'insieme di entità, se applicabili.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="39"/>
         <source>Show multiple entities modification commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i comandi di modifica per più entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="46"/>
         <source>If selected, in case there is only on entity in sheet, the list for commands that are relevant for entity will be shown (if any applicable).</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, quando la scheda contiene una sola entità viene mostrato l'elenco dei comandi applicabili a tale entità, se presenti.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="49"/>
         <source>Show single entity commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i comandi per una singola entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="59"/>
         <source>No Selection View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista senza selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="65"/>
         <source>Settings for generic rendering of drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni di visualizzazione generale del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="68"/>
         <source>Graphic View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista grafica</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="75"/>
         <source>Named view selection and operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione e operazioni sulle viste con nome</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="78"/>
@@ -11825,37 +11890,37 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="85"/>
         <source>Linear and angular units settings for the drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni delle unità lineari e angolari del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="88"/>
         <source>Drawing Units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="95"/>
         <source>Workspace selection and saving section</source>
-        <translation type="unfinished"></translation>
+        <translation>Sezione per selezionare e salvare l'area di lavoro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="98"/>
         <source>Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di lavoro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="105"/>
         <source>User coordinates system sleection and related operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione del sistema di coordinate utente e operazioni correlate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="108"/>
         <source>User Coordinate system (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sistema di coordinate utente (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="115"/>
         <source>Active layer selection, properties and commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione, proprietà e comandi del livello attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="118"/>
@@ -11865,7 +11930,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="125"/>
         <source>Grid settings for drawing view</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni della griglia per la vista del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="128"/>
@@ -11875,7 +11940,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="135"/>
         <source>Active pen settings section</source>
-        <translation type="unfinished"></translation>
+        <translation>Sezione delle impostazioni della penna attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="138"/>
@@ -11885,12 +11950,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="145"/>
         <source>Sections that should be visible if there are no selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Sezioni da mostrare quando non sono selezionate entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="148"/>
         <source>Visible sections:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sezioni visibili:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="168"/>
@@ -11900,7 +11965,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="174"/>
         <source>points</source>
-        <translation type="unfinished"></translation>
+        <translation>punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="194"/>
@@ -11910,37 +11975,37 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="201"/>
         <source>Size of the font, in points, that is used by properties sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del carattere della scheda delle proprietà, in punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="217"/>
         <source>If enabled, property sheet will include links to command actions, that are relevant to specific properties or sections</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, la scheda delle proprietà include collegamenti ai comandi relativi a specifiche proprietà o sezioni.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="220"/>
         <source>Include command links</source>
-        <translation type="unfinished"></translation>
+        <translation>Includi i collegamenti ai comandi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="227"/>
         <source>If enabled, generic selection-related actions will be included into the widget toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, la barra degli strumenti del pannello include le azioni generali relative alla selezione.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="230"/>
         <source>Show generic selection actions button in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il pulsante delle azioni generali di selezione nella barra degli strumenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="237"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, fields for current tool options (usually shown in &lt;span style=&quot; font-style:italic;&quot;&gt;Tool Options&lt;/span&gt; toolbar) will also be shown in property sheet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata, i campi delle opzioni dello strumento corrente (di solito mostrati nella barra &lt;span style=" font-style:italic;"&gt;Opzioni strumento&lt;/span&gt;) vengono mostrati anche nella scheda delle proprietà.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="240"/>
         <source>Show tool options</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le opzioni dello strumento</translation>
     </message>
 </context>
 <context>
@@ -11948,62 +12013,62 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione rapida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, le entità corrispondenti vengono aggiunte alla selezione corrente. Altrimenti, la nuova selezione sostituisce quella corrente.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
         <source>Append to current selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi alla selezione corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazione logica applicata al valore della proprietà</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di entità:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
         <source>Layer of entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello dell’entità da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="146"/>
         <source>Color of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della linea da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="178"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="207"/>
         <source>Type of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="236"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="265"/>
         <source>Width of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="294"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Valore da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
@@ -12028,67 +12093,67 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="451"/>
         <source>Pick X coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli la coordinata X di un punto dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="477"/>
         <source>Pick Y coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli la coordinata Y di un punto dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolleranza:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>Intervallo di tolleranza per il confronto di valori in virgola mobile. I valori sono considerati uguali se la loro differenza assoluta rientra in questo intervallo.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiorna la tolleranza in base alla precisione delle unità del documento.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
         <source>Operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Operatore:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="578"/>
         <source>How to Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di applicazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, gli oggetti con valore corrispondente vengono inclusi nella nuova selezione.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
         <source>Include in new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Includi nella nuova selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, gli oggetti che non soddisfano la condizione vengono inclusi nella selezione.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
         <source>Exclude from new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Escludi dalla nuova selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="607"/>
         <source>Manual selection of entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione manuale delle entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce a quali oggetti applicare le condizioni di selezione.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
@@ -12098,12 +12163,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="671"/>
         <source>Type of the entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di entità da confrontare</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="678"/>
         <source>Apply To:</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica a:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="688"/>
@@ -12113,58 +12178,63 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Intero disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
         <source>Please provide non empty value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire un valore non vuoto da confrontare.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="169"/>
         <source>Please provide non empty value of precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserire un valore di precisione non vuoto.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="190"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="195"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Multipli</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= Uguale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; Diverso</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; Maggiore di</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; Minore di</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* Corrispondenza con caratteri jolly</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona tutto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
+        <source>Error</source>
+        <translation>Errore</translation>
     </message>
 </context>
 <context>
@@ -12371,7 +12441,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="69"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="95"/>
@@ -12613,7 +12683,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="261"/>
         <source>Separator &gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Separatore &gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="344"/>
@@ -12633,7 +12703,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="428"/>
         <source>Import from file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa da file...</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="439"/>
@@ -12643,7 +12713,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="442"/>
         <source>Export to file...</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta su file...</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.ui" line="275"/>
@@ -12723,12 +12793,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="69"/>
         <source>Export custom menus setup to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta la configurazione dei menu personalizzati in un file</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="70"/>
         <source>Import custom  menus setup from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa la configurazione dei menu personalizzati da un file</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="73"/>
@@ -12763,12 +12833,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="87"/>
         <source>Export custom toolbars setup to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta la configurazione delle barre degli strumenti personalizzate in un file</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="88"/>
         <source>Import custom  toolbars setup from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa la configurazione delle barre degli strumenti personalizzate da un file</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="224"/>
@@ -12814,12 +12884,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
         <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file DXF originale di vecchio formato è protetto. Scegli un altro nome per il disegno recuperato.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
         <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD non può salvare «%1» nel suo formato originale. Scegli un nome con cui salvare il disegno.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
@@ -12830,12 +12900,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
         <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file DXF originale di vecchio formato è protetto. Salva il disegno recuperato in un altro file.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
         <source>Skipped a backup that would replace the protected original legacy DXF.</source>
-        <translation type="unfinished"></translation>
+        <translation>È stata saltata una copia di sicurezza che avrebbe sostituito il file DXF originale protetto di vecchio formato.</translation>
     </message>
 </context>
 <context>
@@ -12848,7 +12918,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="30"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento del riquadro creato rispetto al riquadro di delimitazione effettivo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
@@ -12858,7 +12928,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="36"/>
         <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, vengono disegnati solo i vertici del riquadro di delimitazione; altrimenti viene disegnato il contorno</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
@@ -12878,7 +12948,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="48"/>
         <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, viene creato un riquadro di delimitazione per l’intera selezione; altrimenti ne viene creato uno per ogni entità</translation>
     </message>
 </context>
 <context>
@@ -12891,7 +12961,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="32"/>
         <source>Offset of created box from actual bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento del riquadro creato rispetto al riquadro di delimitazione effettivo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="46"/>
@@ -12906,7 +12976,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="56"/>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="63"/>
@@ -12939,7 +13009,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
         <source>In place</source>
-        <translation type="unfinished"></translation>
+        <translation>Nella stessa posizione</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
@@ -12949,7 +13019,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="40"/>
         <source>Offset X</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="40"/>
@@ -12959,7 +13029,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="48"/>
         <source>Offset Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="48"/>
@@ -12979,12 +13049,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="61"/>
         <source>Original (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Originale (valori effettivi)</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="65"/>
         <source>Pen mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità della penna</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="65"/>
@@ -13006,7 +13076,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="82"/>
         <source>Layer mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità del livello</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="82"/>
@@ -13094,7 +13164,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="164"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="171"/>
@@ -13137,17 +13207,17 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>Major Axis rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Asse maggiore ruotato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="43"/>
         <source>If checked, angle for major axis may be specified</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, è possibile specificare l’angolo dell’asse maggiore</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
         <source>Free Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo libero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="50"/>
@@ -13172,7 +13242,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="60"/>
         <source>If selected, arc will be clockwise, otherwise - counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, l’arco viene disegnato in senso orario; altrimenti in senso antiorario</translation>
     </message>
 </context>
 <context>
@@ -13419,12 +13489,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="40"/>
         <source>No Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessuna selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="55"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="79"/>
@@ -13474,7 +13544,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="88"/>
         <source>Hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="89"/>
@@ -13484,7 +13554,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="90"/>
         <source>MText</source>
-        <translation type="unfinished"></translation>
+        <translation>Testo multilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="91"/>
@@ -13504,7 +13574,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="94"/>
         <source>Dimension Angular</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota angolare</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="95"/>
@@ -13544,7 +13614,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="102"/>
         <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Riferimento a blocco</translation>
     </message>
 </context>
 <context>
@@ -13557,7 +13627,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="60"/>
         <source>Geometrical properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà geometriche</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="65"/>
@@ -13567,67 +13637,67 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="65"/>
         <source>Text properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="70"/>
         <source>Calculated</source>
-        <translation type="unfinished"></translation>
+        <translation>Calcolato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="70"/>
         <source>Calculated properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà calcolate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="75"/>
         <source>Single Entity Actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Azioni per singola entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="75"/>
         <source>Action commands applicable to single edited entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Azioni applicabili alla singola entità modificata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="80"/>
         <source>Selected Set Actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Azioni sulla selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="80"/>
         <source>Action commands applicable for ALL selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi applicabili a tutte le entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="88"/>
         <source>Moving or rotating operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Spostamento o rotazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="89"/>
         <source>Move / Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposta / Copia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="89"/>
         <source>Move selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposta le entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="90"/>
         <source>Rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="90"/>
         <source>Rotate of selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruota le entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="93"/>
         <source>Duplicating or mirroring</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicazione o riflessione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="94"/>
@@ -13637,7 +13707,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="94"/>
         <source>Duplicate selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplica la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="95"/>
@@ -13647,12 +13717,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="95"/>
         <source>Mirror selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Rifletti la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="98"/>
         <source>Scaling and stretching</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala e stiramento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="99"/>
@@ -13662,7 +13732,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="99"/>
         <source>Selection scaling</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
@@ -13672,7 +13742,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
         <source>Stretch selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Stira la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="103"/>
@@ -13688,27 +13758,27 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="104"/>
         <source>Align selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Allinea la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="105"/>
         <source>Align ref</source>
-        <translation type="unfinished"></translation>
+        <translation>Allinea per riferimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="105"/>
         <source>Align selection by reference points</source>
-        <translation type="unfinished"></translation>
+        <translation>Allinea la selezione mediante punti di riferimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="109"/>
         <source>Move rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposta e ruota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="109"/>
         <source>Move and rotate selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposta e ruota la selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="110"/>
@@ -13728,7 +13798,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="161"/>
         <source>General properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà generali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="168"/>
@@ -13743,27 +13813,27 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="204"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona tutto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="205"/>
         <source>Select all entities in layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona tutte le entità del livello</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="205"/>
         <source>Unselect All</source>
-        <translation type="unfinished"></translation>
+        <translation>Deseleziona tutto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="206"/>
         <source>Unselect all entities in layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Deseleziona tutte le entità del livello</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="207"/>
         <source>Selection of layer&apos;s entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione delle entità del livello</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="210"/>
@@ -13773,7 +13843,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="210"/>
         <source>Color of entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore dell’entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="227"/>
@@ -13783,7 +13853,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="227"/>
         <source>Type of entity pen line</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea della penna dell’entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="245"/>
@@ -13793,12 +13863,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="245"/>
         <source>Width of entity pen line</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea della penna dell’entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Non disponibile</translation>
     </message>
 </context>
 <context>
@@ -13845,6 +13915,31 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>generate</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>non generate (contorno troppo complesso)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>non generate (~ %1 &gt; limite %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="54"/>
+        <source>Hatch boundary too complex for its pattern; shown as a fill. Use a larger scale.</source>
+        <translation>Il contorno del tratteggio è troppo complesso per il motivo; il tratteggio viene mostrato come riempimento. Usare una scala maggiore.</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="58"/>
+        <source>Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. Use scale &gt;= %3.</source>
+        <translation>Il motivo del tratteggio è troppo fitto: circa %1 segmenti (limite %2); il tratteggio viene mostrato come riempimento. Usare una scala &gt;= %3.</translation>
     </message>
 </context>
 <context>
@@ -14257,7 +14352,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="70"/>
         <source>Height of image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="98"/>
@@ -14267,7 +14362,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="121"/>
         <source>Dots per inch for width and height directions of image</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti per pollice nelle direzioni di larghezza e altezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="124"/>
@@ -14278,17 +14373,17 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="131"/>
         <source>Scaling factor for image heigth</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala per l’altezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="165"/>
         <source>Angle of image rotation over insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione dell’immagine attorno al punto di inserimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="178"/>
         <source>Width of image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="191"/>
@@ -14298,12 +14393,12 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="212"/>
         <source>Picture Size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni dell’immagine:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="266"/>
         <source>Scaling factor for image width</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala per la larghezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="273"/>
@@ -14369,7 +14464,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="319"/>
         <source>Size of the image, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="329"/>
@@ -15012,7 +15107,7 @@ Sei sicuro di voler scartare i cambiamenti?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="591"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="599"/>
@@ -15265,7 +15360,7 @@ Si prega di specificare un valore diverso.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
         <source>Restore Model/Paper Space Entity Visibility...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina la visibilità delle entità nello spazio modello/carta...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15352,12 +15447,14 @@ Si prega di specificare un valore diverso.</translation>
         <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
 
 This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rendere visibili %1 entità nascoste individualmente nello spazio modello/carta sul livello «%2»?
+
+Questo può recuperare i disegni salvati da LibreCAD 2.2.1, ma renderà visibili anche entità nascoste intenzionalmente.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
         <source>Restore Entity Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina la visibilità delle entità</translation>
     </message>
 </context>
 <context>
@@ -15381,12 +15478,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="45"/>
         <source>By X</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="46"/>
         <source>By Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="47"/>
@@ -15397,12 +15494,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="60"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene usato il parametro della lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="68"/>
@@ -15658,6 +15755,11 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <source>If checked, original entity will be divided by intersection point.</source>
         <translation type="unfinished">Se controllato, l&apos;entità originale sarà divisa per punto di intersezione.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
+        <source>Distance of intersection point from specified line snap point</source>
+        <translation>Distanza del punto di intersezione dal punto di aggancio specificato sulla linea</translation>
+    </message>
 </context>
 <context>
     <name>LC_LineAngleRelOptionsWidget</name>
@@ -15816,7 +15918,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
@@ -15892,7 +15994,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="55"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="56"/>
@@ -15902,7 +16004,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="66"/>
         <source>End Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento finale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="66"/>
@@ -16058,7 +16160,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
         <source>Free size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione libera</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="32"/>
@@ -16068,7 +16170,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
@@ -16249,7 +16351,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="36"/>
         <source>Add Segment</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi segmento</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="37"/>
@@ -16286,12 +16388,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="61"/>
         <source>Both Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrambe le linee</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="65"/>
         <source>Pen mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità della penna</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="65"/>
@@ -16425,37 +16527,37 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="31"/>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Forma un contorno chiuso dalle linee disegnate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="36"/>
         <source>Generic commands for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi generali per le linee</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="38"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="38"/>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="38"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="38"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="46"/>
         <source>Undo/redo commands for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi Annulla e Ripeti per le linee</translation>
     </message>
 </context>
 <context>
@@ -16468,7 +16570,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="53"/>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Forma un contorno chiuso dalle linee disegnate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="56"/>
@@ -16478,22 +16580,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="72"/>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="75"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="82"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="85"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti</translation>
     </message>
 </context>
 <context>
@@ -16511,7 +16613,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_filler.cpp" line="37"/>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_filler.cpp" line="37"/>
@@ -16557,7 +16659,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="31"/>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="31"/>
@@ -16567,7 +16669,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="39"/>
         <source>Within</source>
-        <translation type="unfinished"></translation>
+        <translation>Tra</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="40"/>
@@ -16620,7 +16722,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
-        <translation type="unfinished"></translation>
+        <translation>Tra</translation>
     </message>
 </context>
 <context>
@@ -16789,22 +16891,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Radiant Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del centro</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione del punto centrale verso cui disegnare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Radiant Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Specifies position of active radiant point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la posizione del punto centrale attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="47"/>
@@ -16824,7 +16926,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="50"/>
         <source>To Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Fino al punto</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="51"/>
@@ -16834,12 +16936,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Length type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="55"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene usato il parametro della lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="63"/>
@@ -16867,7 +16969,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="46"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione del punto centrale verso cui disegnare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="50"/>
@@ -16928,7 +17030,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="139"/>
         <source>Defines how to handle length parameter</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce come viene usato il parametro della lunghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="143"/>
@@ -16938,17 +17040,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="148"/>
         <source>By X</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su X</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="153"/>
         <source>By Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiezione su Y</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="158"/>
         <source>To Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Fino al punto</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="163"/>
@@ -17058,7 +17160,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="42"/>
         <source>Direction mode for line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità della direzione per il disegno di linee</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="50"/>
@@ -17083,7 +17185,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="64"/>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Forma un contorno chiuso dalle linee disegnate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="64"/>
@@ -17099,27 +17201,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="72"/>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="82"/>
         <source>Generic commands for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi generali per le linee</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="74"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="74"/>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="74"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="74"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti l’ultimo tracciamento di linea</translation>
     </message>
 </context>
 <context>
@@ -17182,27 +17284,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="247"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="250"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="257"/>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla l’ultimo tracciamento di linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="260"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="267"/>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Forma un contorno chiuso dalle linee disegnate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="270"/>
@@ -17400,22 +17502,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="42"/>
@@ -17430,12 +17532,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="46"/>
         <source>Is Reversed</source>
-        <translation type="unfinished"></translation>
+        <translation>Invertito</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="46"/>
         <source>Clockwise direction if reversed, counterclockwise otherwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Senso orario se invertito, antiorario altrimenti</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="50"/>
@@ -17450,42 +17552,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
@@ -17495,7 +17597,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Ampiezza angolare dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17506,27 +17608,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
         <source>Circumference of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord</source>
-        <translation type="unfinished"></translation>
+        <translation>Corda</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della corda (distanza tra il punto iniziale e quello finale)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
         <source>Sagitta</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
         <source>Sagitta of the arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
@@ -17536,7 +17638,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17569,7 +17671,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="39"/>
         <source>Layer of the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello dell’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="45"/>
@@ -17579,17 +17681,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="45"/>
         <source>Color attribute as it is stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributo del colore memorizzato nell’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="51"/>
         <source>Color (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore effettivo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="51"/>
         <source>Resolved color that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore effettivo usato per disegnare l’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
@@ -17599,17 +17701,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
         <source>Width of line attribute that is stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore di linea memorizzato nell’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="63"/>
         <source>Line Width (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore di linea effettivo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="63"/>
         <source>Resolved width of line that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore di linea effettivo usato per disegnare l’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="69"/>
@@ -17619,17 +17721,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="69"/>
         <source>Type of line attribute stored in the entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea memorizzato nell’entità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="75"/>
         <source>Line Type (Resolved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea effettivo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="75"/>
         <source>Resolved type of line that is used when entity is drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea effettivo usato per disegnare l’entità</translation>
     </message>
 </context>
 <context>
@@ -17642,22 +17744,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="41"/>
@@ -17688,7 +17790,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Circonferenza del cerchio</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="54"/>
@@ -17698,7 +17800,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="54"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Area del cerchio</translation>
     </message>
 </context>
 <context>
@@ -17711,62 +17813,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="35"/>
         <source>Definition Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="35"/>
         <source>X coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="39"/>
         <source>Definition Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="39"/>
         <source>Y coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="43"/>
         <source>First Extension Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Primo punto di estensione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="43"/>
         <source>X coordinate for first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="47"/>
         <source>First Extension Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Primo punto di estensione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="47"/>
         <source>Y coordinate for first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="51"/>
         <source>Second Extension Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo punto di estensione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="51"/>
         <source>X coordinate for second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="55"/>
         <source>Second Extension Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo punto di estensione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="55"/>
         <source>Y coordinate for second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="59"/>
@@ -17812,27 +17914,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
         <source>Center Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
         <source>X coordinate for dimension center</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del centro della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="42"/>
         <source>Center Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="42"/>
         <source>Y coordinate for dimension center</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del centro della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
@@ -17842,7 +17944,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17852,7 +17954,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo finale della quota</translation>
     </message>
 </context>
 <context>
@@ -17865,47 +17967,47 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="117"/>
         <source>Style of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Stile della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="138"/>
         <source>Has style override</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha una sostituzione dello stile</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="138"/>
         <source>Whether dimension has dimension style override or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la quota ha una sostituzione dello stile</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="193"/>
         <source>Flip Arrow 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia 1 invertita</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="193"/>
         <source>Indicates whether first arrow of the dimension is flipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la prima freccia della quota è invertita</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="198"/>
         <source>Flip Arrow 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia 2 invertita</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="198"/>
         <source>Indicates whether second arrow of the dimension is flipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la seconda freccia della quota è invertita</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="203"/>
         <source>Arrow size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione della freccia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="203"/>
         <source>Specifies size of the dimension arrowhead (DIMASZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la dimensione delle punte della quota (variabile DIMASZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
@@ -17930,36 +18032,36 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Center mark size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la dimensione del contrassegno centrale della quota (variabile DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="224"/>
         <source>Dim line lineweight</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="224"/>
         <source>Specifies lineweight for dimension lines (DIMLWD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spessore delle linee di quota (variabile DIMLWD)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="229"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="263"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="290"/>
         <source>Ext line lineweight</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="229"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="263"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="290"/>
         <source>Specifies lineweight for extension line (DIMLWE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spessore delle linee di estensione (variabile DIMLWE)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="234"/>
@@ -17984,22 +18086,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="243"/>
         <source>Dim line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="243"/>
         <source>Specifies color of the dimension line (DIMCLRD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore della linea di quota (variabile DIMCLRD)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="247"/>
         <source>Dim line linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="247"/>
         <source>Specifies the linetype of the dimension line (DIMLTYPE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di quota (variabile DIMLTYPE)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="253"/>
@@ -18025,32 +18127,32 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="267"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="294"/>
         <source>Ext line linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="267"/>
         <source>Specifies the linetype of the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="272"/>
         <source>Ext line 1 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della prima linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="272"/>
         <source>Specifies the linetype of the first extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della prima linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="276"/>
         <source>Ext line 2 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della seconda linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="276"/>
         <source>Specifies the linetype of the second extension line (DIMLTEX2 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della seconda linea di estensione (variabile DIMLTEX2)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="280"/>
@@ -18075,7 +18177,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="294"/>
         <source>Specifies the linetype for the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="299"/>
@@ -18090,42 +18192,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="303"/>
         <source>Ext line fixed length</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza fissa della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="303"/>
         <source>Sets extension line fixed length (DIMFXL variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la lunghezza fissa della linea di estensione (variabile DIMFXL)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="309"/>
         <source>Ext line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="309"/>
         <source>Specifies color of the extension line (DIMCLRE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore della linea di estensione (variabile DIMCLRE)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="314"/>
         <source>Ext line ext</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensione della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="314"/>
         <source>Specifies amount to extend extension line beyond the dimension line  (DIMEXE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica quanto la linea di estensione supera la linea di quota (variabile DIMEXE)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="319"/>
         <source>Ext line offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="319"/>
         <source>Specifies offset of extension lines from the origin points (DIMEXO variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la distanza delle linee di estensione dai punti di origine (variabile DIMEXO)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="327"/>
@@ -18140,27 +18242,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
         <source>Text color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
         <source>Text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
         <source>Specifies text height of dimension (DIMTXT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’altezza del testo di quota (variabile DIMTXT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="340"/>
         <source>Text offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="341"/>
         <source>Specifies the distance around dimension text when dimension line breaks for dimension text (DIMGAP variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spazio attorno al testo quando la linea di quota viene interrotta (variabile DIMGAP)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="347"/>
@@ -18297,22 +18399,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
         <source>Text view direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione di lettura del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
         <source>Specifies the text direction (DIMTXTDIRECTION variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la direzione di lettura del testo (variabile DIMTXTDIRECTION)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="414"/>
         <source>Left-to-right</source>
-        <translation type="unfinished"></translation>
+        <translation>Da sinistra a destra</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="415"/>
         <source>Right-to-left</source>
-        <translation type="unfinished"></translation>
+        <translation>Da destra a sinistra</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
@@ -18402,7 +18504,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
         <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore del testo di quota (variabile DIMCLRT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
@@ -18487,52 +18589,52 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Dim prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefisso della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="540"/>
         <source>Specifies the text prefix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il prefisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Dim suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Suffisso della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="546"/>
         <source>Specifies the text suffix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il suffisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Dim roundoff</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotondamento della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="552"/>
         <source>Specifies the distance rounding value (DIMRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il valore di arrotondamento delle distanze (variabile DIMRND)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Dim scale linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala lineare delle quote</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di scala globale delle quote lineari (variabile DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Dim units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato delle unità delle quote lineari (variabile DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="574"/>
@@ -18573,22 +18675,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="585"/>
         <source>Sets suppression of leading zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="589"/>
         <source>Sets suppression of trailing zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="606"/>
@@ -18762,22 +18864,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="668"/>
         <source>Alt enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità alternative attivate</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="668"/>
         <source>Sets units format for alternate units dimensions On or Off except angular (DIMALT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva o disattiva le unità alternative delle quote, escluse quelle angolari (variabile DIMALT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="674"/>
         <source>Alt format</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato alternativo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="674"/>
         <source>Specifies units format for alternate units dimensions except angular (DIMALTU variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato delle unità alternative delle quote, escluse quelle angolari (variabile DIMALTU)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="687"/>
@@ -18792,42 +18894,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="702"/>
         <source>Alt round</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotondamento alternativo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="702"/>
         <source>Specifies distances rounding value for alternate units (DIMALTRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il valore di arrotondamento delle distanze nelle unità alternative (variabile DIMALTRND)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="707"/>
         <source>Alt scale factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala alternativo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="707"/>
         <source>Specifies scale factor for alternative units (DIMALTF variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di scala delle unità alternative (variabile DIMALTF)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="711"/>
         <source>Alt suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali delle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="711"/>
         <source>Sets suppression of leading zeros for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="715"/>
         <source>Alt suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali delle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="715"/>
         <source>Sets suppression of trailing zeros for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="731"/>
@@ -18852,42 +18954,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="744"/>
         <source>Alt prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefisso alternativo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="744"/>
         <source>Specifies text prefix to alternate dimensions except angular (DIMAPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il prefisso testuale delle unità alternative, escluse le quote angolari (variabile DIMAPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="750"/>
         <source>Alt suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Suffisso alternativo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="750"/>
         <source>Specifies text suffix to alternate dimensions except angular (DIMAPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il suffisso testuale delle unità alternative, escluse le quote angolari (variabile DIMAPOST)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="776"/>
         <source>Tolerance alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="776"/>
         <source>Specifies alignment for stacked numbers (DIMTALN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento dei numeri sovrapposti (variabile DIMTALN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="777"/>
         <source>Operational symbols</source>
-        <translation type="unfinished"></translation>
+        <translation>Simboli operativi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="778"/>
         <source>Decimal separators</source>
-        <translation type="unfinished"></translation>
+        <translation>Separatori decimali</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="787"/>
@@ -18942,17 +19044,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="810"/>
         <source>Tolerance pos vert</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione verticale delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="811"/>
         <source>Specifies vertical justification for tolerance values relative to nominal dimension text (DIMTOLJ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento verticale dei valori di tolleranza rispetto al testo nominale della quota (variabile DIMTOLJ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="814"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>In basso</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="815"/>
@@ -18962,7 +19064,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="816"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>In alto</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="825"/>
@@ -18979,22 +19081,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="858"/>
         <source>Tolerance suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeri iniziali delle tolleranze soppressi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="859"/>
         <source>Sets suppression of leading zeros for tolerance values in dimension (DIMTZIN value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nei valori di tolleranza della quota (valore DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="864"/>
         <source>Tolerance suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeri finali delle tolleranze soppressi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="865"/>
         <source>Sets suppression of trailing zeros for tolerance values in dimension (DIMTZIN value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nei valori di tolleranza della quota (valore DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="885"/>
@@ -19019,12 +19121,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="901"/>
         <source>Tolerance text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di altezza del testo di tolleranza</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="902"/>
         <source>Specifies scale factor for text height of tolerance values relative to dimension text height as set by DIMTXT (DIMTFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di altezza del testo di tolleranza rispetto all’altezza del testo di quota impostata da DIMTXT (variabile DIMTFAC)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="910"/>
@@ -19039,22 +19141,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="927"/>
         <source>Alt tolerance suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeri iniziali delle tolleranze alternative soppressi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="928"/>
         <source>Sets suppression of leading zeros for alternate units tolerance values in dimension (DIMALTTZ value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle tolleranze delle unità alternative della quota (valore DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="934"/>
         <source>Alt tolerance suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeri finali delle tolleranze alternative soppressi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="935"/>
         <source>Sets suppression of trailing zeros for alternate units tolerance values in dimension (DIMALTTZ value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle tolleranze delle unità alternative della quota (valore DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="955"/>
@@ -19087,22 +19189,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="34"/>
         <source>Definition Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="34"/>
         <source>X coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="38"/>
         <source>Definition Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="38"/>
         <source>Y coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di definizione</translation>
     </message>
 </context>
 <context>
@@ -19115,82 +19217,82 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="36"/>
         <source>Definition Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="36"/>
         <source>X coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="40"/>
         <source>Definition Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="40"/>
         <source>Y coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="44"/>
         <source>First Extension Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Primo punto di estensione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="44"/>
         <source>X coordinate for first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="48"/>
         <source>First Extension Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Primo punto di estensione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="48"/>
         <source>Y coordinate for first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="52"/>
         <source>Second Extension Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo punto di estensione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="52"/>
         <source>X coordinate for second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="56"/>
         <source>Second Extension Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo punto di estensione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="56"/>
         <source>Y coordinate for second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="60"/>
         <source>Text middle point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale del testo X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="60"/>
         <source>X coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="64"/>
         <source>Text middle point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale del testo Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="64"/>
         <source>Y coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
@@ -19200,7 +19302,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19210,7 +19312,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo obliquo della quota</translation>
     </message>
 </context>
 <context>
@@ -19223,22 +19325,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="35"/>
         <source>Origin Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Origine X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="35"/>
         <source>X coordinate for dimension origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X dell’origine della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="39"/>
         <source>Origin Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Origine Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="39"/>
         <source>Y coordinate for dimension origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y dell’origine della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
@@ -19248,7 +19350,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
         <source>Direction of ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione della quota di coordinate</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
@@ -19263,62 +19365,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="47"/>
         <source>Feature Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto caratteristico X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="47"/>
         <source>X coordinate for dimension feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto caratteristico della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="51"/>
         <source>Feature Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto caratteristico Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="51"/>
         <source>Y coordinate for dimension feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto caratteristico della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="55"/>
         <source>Leader End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Estremità della linea di richiamo X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="55"/>
         <source>X coordinate for dimension leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X dell’estremità della linea di richiamo della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="59"/>
         <source>Leader End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Estremità della linea di richiamo Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="59"/>
         <source>Y coordinate for dimension leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y dell’estremità della linea di richiamo della quota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="63"/>
         <source>Text middle point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale del testo X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="63"/>
         <source>X coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="67"/>
         <source>Text middle point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale del testo Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="67"/>
         <source>Y coordinate for text middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
@@ -19328,7 +19430,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
         <source>Angle of horizontal direction for this dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo della direzione orizzontale di questa quota</translation>
     </message>
 </context>
 <context>
@@ -19341,22 +19443,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="34"/>
         <source>Definition Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="34"/>
         <source>X coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="38"/>
         <source>Definition Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="38"/>
         <source>Y coordinate for definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di definizione</translation>
     </message>
 </context>
 <context>
@@ -19369,22 +19471,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
@@ -19394,7 +19496,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio maggiore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19404,7 +19506,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio minore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19414,7 +19516,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
         <source>Ratio of ellipse axes</source>
-        <translation type="unfinished"></translation>
+        <translation>Rapporto tra gli assi dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
@@ -19424,7 +19526,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’asse maggiore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19435,7 +19537,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
         <source>Circumference of the ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Perimetro dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="61"/>
@@ -19446,77 +19548,77 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="65"/>
         <source>Is Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>È un arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="65"/>
         <source>Whether ellipse is elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se l’ellisse è un arco ellittico</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="69"/>
         <source>Arc Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio arco X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="69"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
         <source>Arc Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio arco Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
         <source>Arc End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine arco X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
         <source>Arc End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine arco Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Arc Angle Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Ampiezza angolare dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Ampiezza angolare dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Arc Start Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
         <source>Arc End Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo finale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19534,12 +19636,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
         <source>Is Solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Riempimento pieno</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
         <source>Determines whether hatch is solid or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il riempimento è pieno</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="38"/>
@@ -19559,7 +19661,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="42"/>
         <source>Hatch scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
@@ -19569,7 +19671,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del motivo di tratteggio</translation>
     </message>
 </context>
 <context>
@@ -19577,68 +19679,68 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="29"/>
         <source>Hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto centrale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>Focus 1 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 1 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
         <source>X coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del primo fuoco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Focus 1 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 1 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Y coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del secondo fuoco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 2 X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
         <source>Y coordinate for first focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del primo fuoco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>X coordinate for second focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del secondo fuoco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="50"/>
         <source>Focus 2 Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 2 Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
@@ -19648,7 +19750,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza del semiasse trasverso dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19658,7 +19760,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza del semiasse coniugato dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19678,47 +19780,47 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’asse maggiore dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
@@ -19728,7 +19830,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
         <source>Start point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
@@ -19738,18 +19840,18 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="90"/>
         <source>End point angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity</source>
         <comment>hyperbola</comment>
-        <translation type="unfinished"></translation>
+        <translation>Eccentricità</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
         <source>Eccentricity of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Eccentricità dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
@@ -19760,7 +19862,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="98"/>
         <source>Circumference of the hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza dell’arco di iperbole</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="102"/>
@@ -19784,27 +19886,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="35"/>
         <source>Name of the image file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del file immagine</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="39"/>
         <source>X coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di inserimento dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="43"/>
         <source>Y coordinate for image insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di inserimento dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
@@ -19814,7 +19916,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="47"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
@@ -19824,27 +19926,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza in pixel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
         <source>Width of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza in pixel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="59"/>
         <source>Height of image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="63"/>
@@ -19874,7 +19976,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="72"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti per pollice dell’immagine</translation>
     </message>
 </context>
 <context>
@@ -19882,37 +19984,37 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="35"/>
         <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Riferimento blocco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="40"/>
         <source>Block name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del blocco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="40"/>
         <source>Name of the inserted block</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del blocco inserito</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="54"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="54"/>
         <source>X coordinate for block&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di inserimento del blocco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="58"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="58"/>
         <source>Y coordinate for block&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di inserimento del blocco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
@@ -19922,7 +20024,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del blocco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -19932,7 +20034,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
         <source>Block X scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del blocco lungo X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="70"/>
@@ -19942,17 +20044,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="70"/>
         <source>Block Y scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del blocco lungo Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="74"/>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Colonne</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="74"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="78"/>
@@ -19962,7 +20064,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="78"/>
         <source>Block columns spacing (by  X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura delle colonne della matrice di blocchi lungo X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="82"/>
@@ -19972,7 +20074,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="82"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="86"/>
@@ -19982,7 +20084,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="86"/>
         <source>Block rows spacing (by  Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura delle righe della matrice di blocchi lungo Y</translation>
     </message>
 </context>
 <context>
@@ -20013,62 +20115,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>Middle X</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto medio X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>X coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto medio</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Middle Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto medio Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Y coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto medio</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -20083,7 +20185,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="61"/>
         <source>Angle 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo 1</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="61"/>
@@ -20103,12 +20205,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="69"/>
         <source>Incline Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo d’inclinazione</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="69"/>
         <source>Angle of the line inclination to x-axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di inclinazione della linea rispetto all’asse X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="74"/>
@@ -20118,7 +20220,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="74"/>
         <source>Horizontal distance between endpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza orizzontale tra gli estremi</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="79"/>
@@ -20128,7 +20230,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="79"/>
         <source>Vertical distance between endpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza verticale tra gli estremi</translation>
     </message>
 </context>
 <context>
@@ -20141,22 +20243,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="35"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="35"/>
         <source>X coordinate for text&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="39"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="39"/>
         <source>Y coordinate for text&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
@@ -20166,7 +20268,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20176,7 +20278,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
         <source>Name of the text style</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome dello stile di testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="51"/>
@@ -20186,7 +20288,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="51"/>
         <source>Height of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="55"/>
@@ -20196,27 +20298,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="55"/>
         <source>Width of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="59"/>
         <source>Lines Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="59"/>
         <source>Number of lines in multiline text</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe del testo multilinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="63"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="63"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="64"/>
@@ -20236,12 +20338,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="71"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="71"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="72"/>
@@ -20291,12 +20393,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="88"/>
         <source>Line spacing style</source>
-        <translation type="unfinished"></translation>
+        <translation>Stile dell’interlinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="88"/>
         <source>Style of linespacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Stile dell’interlinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="89"/>
@@ -20311,12 +20413,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="95"/>
         <source>Linespacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Interlinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="95"/>
         <source>Linespacing factor for the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di interlinea del testo</translation>
     </message>
 </context>
 <context>
@@ -20337,42 +20439,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="34"/>
         <source>Focus X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="34"/>
         <source>X coordinate for parabola focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del fuoco della parabola</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="38"/>
         <source>Focus Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="38"/>
         <source>Y coordinate for parabola focus point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del fuoco della parabola</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="42"/>
         <source>Vertex X</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="42"/>
         <source>X coordinate for parabola vertex point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del vertice della parabola</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="46"/>
         <source>Vertex Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="46"/>
         <source>Y coordinate for parabola vertex point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del vertice della parabola</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
@@ -20382,7 +20484,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’asse della parabola</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20392,7 +20494,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della parabola</translation>
     </message>
 </context>
 <context>
@@ -20433,62 +20535,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inizio Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fine Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto finale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="49"/>
         <source>Vertex X</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="49"/>
         <source>X coordinate for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X di uno dei vertici</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="53"/>
         <source>Vertex Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="53"/>
         <source>Y coordinate  for one of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y di uno dei vertici</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
@@ -20498,37 +20600,37 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della polilinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
         <source>Is Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>È chiusa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
         <source>Determines whether polyline is closed or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la polilinea è chiusa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="65"/>
         <source>Segments Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="65"/>
         <source>Amount of polyline&apos;s segment</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti della polilinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="69"/>
         <source>Contains Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Contiene un arco</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="69"/>
         <source>Defines whether polyline include arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la polilinea contiene un arco</translation>
     </message>
 </context>
 <context>
@@ -20697,22 +20799,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="34"/>
         <source>Insert X</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="34"/>
         <source>X coordinate for text&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata X del punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="38"/>
         <source>Insert Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserimento Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="38"/>
         <source>Y coordinate for text&apos;s insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinata Y del punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="42"/>
@@ -20742,7 +20844,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>
@@ -20762,7 +20864,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="58"/>
         <source>Height of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
@@ -20772,17 +20874,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
         <source>Name of the text style</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome dello stile di testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="66"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="66"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="67"/>
@@ -20818,12 +20920,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="77"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="77"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale del testo</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="78"/>
@@ -21040,12 +21142,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
         <source>Copy value</source>
-        <translation type="unfinished"></translation>
+        <translation>Copia valore</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
         <source>Copy formatted</source>
-        <translation type="unfinished"></translation>
+        <translation>Copia valore formattato</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -21202,7 +21304,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="152"/>
         <source>&amp;Dev Snapshot Release</source>
-        <translation type="unfinished"></translation>
+        <translation>Vers&amp;ione snapshot di sviluppo</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="158"/>
@@ -21261,7 +21363,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="221"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="258"/>
         <source>&amp;Polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="206"/>
@@ -21300,7 +21402,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="234"/>
         <source>&amp;Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Quotature</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="238"/>
@@ -21376,7 +21478,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>
         <source>Toolbar Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>Aree barre degli strumenti</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="458"/>
@@ -21504,12 +21606,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>By line</source>
-        <translation type="unfinished"></translation>
+        <translation>Per linea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>If checked, mirror will be performed by selected line entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, la simmetria viene eseguita rispetto a una linea selezionata.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="38"/>
@@ -21519,27 +21621,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="38"/>
         <source>If unchecked, original entities will be removed, otherwise they will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Se deselezionata, le entità originali vengono rimosse; altrimenti vengono mantenute.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="47"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="48"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità specchiate usano gli attributi correnti; altrimenti quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="57"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="58"/>
         <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità specchiate vengono collocate sul livello corrente; altrimenti sui livelli originali.</translation>
     </message>
 </context>
 <context>
@@ -21693,22 +21795,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="31"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità originali vengono mantenute; altrimenti vengono rimosse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="38"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="44"/>
@@ -21718,22 +21820,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="54"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="55"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, alle entità create vengono applicati gli attributi correnti; altrimenti vengono usati quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="64"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="65"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità create vengono collocate sul livello corrente; altrimenti restano nei livelli originali.</translation>
     </message>
 </context>
 <context>
@@ -21794,12 +21896,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="32"/>
         <source>Free Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo libero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="32"/>
         <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, l’angolo di rotazione è definito con il mouse; altrimenti viene usato il valore specificato.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="39"/>
@@ -21819,22 +21921,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="48"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità originali vengono mantenute; altrimenti vengono rimosse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="55"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="55"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="61"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="61"/>
@@ -21844,27 +21946,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="71"/>
         <source>Same angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Stesso angolo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="72"/>
         <source>If checked, all copies will be rotated by the same agle. Otherwise, angle will be proportional to number of each copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, tutte le copie vengono ruotate dello stesso angolo; altrimenti l’angolo è proporzionale al numero di ciascuna copia.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="84"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="85"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, alle entità create vengono applicati gli attributi correnti; altrimenti vengono usati quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="94"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="95"/>
@@ -22252,7 +22354,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="34"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene usata una distanza di offset fissa; altrimenti viene definita con il mouse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="41"/>
@@ -22277,17 +22379,17 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="56"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="56"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="62"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="62"/>
@@ -22297,7 +22399,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="72"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="73"/>
@@ -22307,7 +22409,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="82"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="83"/>
@@ -22350,7 +22452,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="109"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene usata una distanza di offset fissa; altrimenti viene definita con il mouse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="112"/>
@@ -22533,32 +22635,32 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>Paste As Array</source>
-        <translation type="unfinished"></translation>
+        <translation>Incolla come matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
         <source>If checked, arrays of copies will be created on paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene creata una matrice di copie all’incollaggio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="49"/>
         <source>Array columns number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="54"/>
         <source>Array rows number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="59"/>
@@ -22583,12 +22685,12 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Array Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="69"/>
         <source>Rotation angle for array</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="74"/>
@@ -22902,22 +23004,22 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
         <source>Hidden (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (molto piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
         <source>Hidden (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
         <source>Hidden (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (grande)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
@@ -22982,22 +23084,22 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
         <source>Phantom</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
         <source>Phantom (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (molto piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
         <source>Phantom (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
         <source>Phantom (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (grande)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -23240,7 +23342,7 @@ Attenzione: questa azione non può essere annullata!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="120"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="133"/>
@@ -23641,7 +23743,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="35"/>
         <source>Fixed Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="35"/>
@@ -23662,13 +23764,13 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="55"/>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="99"/>
         <source>Points number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="55"/>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="99"/>
         <source>Number of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="61"/>
@@ -23688,7 +23790,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="70"/>
         <source>Distance between points</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra i punti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="75"/>
@@ -23698,7 +23800,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="76"/>
         <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se tutti i punti devono rientrare tra gli estremi della linea o se la lunghezza viene calcolata dal numero di punti e dalla loro distanza.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="84"/>
@@ -23723,12 +23825,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="91"/>
         <source>Edge Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti alle estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="91"/>
         <source>Controls how points on the edges (start/end points) should be created. </source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica come creare i punti alle estremità (inizio e fine).</translation>
     </message>
 </context>
 <context>
@@ -23736,7 +23838,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
         <source>Edges number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di lati</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="31"/>
@@ -23751,7 +23853,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="37"/>
         <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il poligono viene disegnato come polilinea; altrimenti vengono create entità separate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
@@ -23761,7 +23863,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="43"/>
         <source>If checked, vertexes of polygon will be rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i vertici del poligono vengono arrotondati</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
@@ -23771,7 +23873,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="50"/>
         <source>Rounding radius for vertex fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio di raccordo dei vertici</translation>
     </message>
 </context>
 <context>
@@ -23911,17 +24013,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="36"/>
         <source>Arc tangental</source>
-        <translation type="unfinished"></translation>
+        <translation>Arco tangente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="37"/>
         <source>Arc radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Arco tangente: raggio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="38"/>
         <source>Arc angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Arco tangente: angolo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="39"/>
@@ -23931,12 +24033,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="43"/>
         <source>Segment type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di segmento</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="43"/>
         <source>Defines type of polyline&apos;s segment to be created)</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il tipo di segmento di polilinea da creare</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="51"/>
@@ -23966,7 +24068,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="69"/>
         <source>If selected, arc will be clockwise, otherwise - counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, l’arco viene disegnato in senso orario; altrimenti in senso antiorario</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
@@ -23976,12 +24078,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
         <source>Connects endpoints of the polyline so closed contour is created</source>
-        <translation type="unfinished"></translation>
+        <translation>Collega gli estremi della polilinea formando un contorno chiuso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="79"/>
@@ -23991,7 +24093,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="86"/>
         <source>Generic commands for polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi generali per le polilinee</translation>
     </message>
 </context>
 <context>
@@ -24120,12 +24222,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="36"/>
         <source>Fixed scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala fissa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="36"/>
         <source>Print Scale is locked to the current value</source>
-        <translation type="unfinished"></translation>
+        <translation>La scala di stampa è bloccata al valore corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="44"/>
@@ -24135,12 +24237,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="44"/>
         <source>Scale factor for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala per la stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="50"/>
         <source>Center page</source>
-        <translation type="unfinished"></translation>
+        <translation>Centra pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="50"/>
@@ -24150,7 +24252,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="50"/>
         <source>Zoom to print</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra area di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="51"/>
@@ -24160,22 +24262,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="60"/>
         <source>Positioning commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di posizionamento</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="62"/>
         <source>Fit to 1 page</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatta a una pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="62"/>
         <source>Fit the content to be printed on one page</source>
-        <translation type="unfinished"></translation>
+        <translation>Adatta il contenuto da stampare a una pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="62"/>
         <source>Calc pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Calcola pagine</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="63"/>
@@ -24185,12 +24287,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="70"/>
         <source>Content fit command</source>
-        <translation type="unfinished"></translation>
+        <translation>Comando di adattamento del contenuto</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="72"/>
         <source>Scaled line width</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore di linea in scala</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="72"/>
@@ -24200,7 +24302,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="78"/>
         <source>Black&amp;White</source>
-        <translation type="unfinished"></translation>
+        <translation>Bianco e nero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="78"/>
@@ -24210,22 +24312,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="84"/>
         <source>Horizontal pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagine in larghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="84"/>
         <source>Number of pages to print by horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di pagine da stampare affiancate</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="93"/>
         <source>Vertical pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagine in altezza</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="93"/>
         <source>Number of pages to print by vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di pagine da stampare una sopra l’altra</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="130"/>
@@ -24235,37 +24337,37 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="130"/>
         <source>Margins for print page</source>
-        <translation type="unfinished"></translation>
+        <translation>Margini della pagina di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="132"/>
         <source>Left page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine sinistro della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="133"/>
         <source>Right page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine destro della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="134"/>
         <source>Top page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine superiore della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="135"/>
         <source>Bottom page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine inferiore della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="161"/>
         <source>Page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="161"/>
         <source>Size of page used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione della pagina usata per la stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="165"/>
@@ -24280,22 +24382,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="225"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="225"/>
         <source>Page format used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato pagina usato per la stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="230"/>
         <source>Landscape</source>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="230"/>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="243"/>
@@ -24305,7 +24407,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="243"/>
         <source>Orientation of page for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientamento della pagina di stampa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>Impostazioni della carta di stampa</translation>
     </message>
 </context>
 <context>
@@ -24358,7 +24470,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="214"/>
         <source>Print Scale is locked to the current value</source>
-        <translation type="unfinished"></translation>
+        <translation>La scala di stampa è bloccata al valore corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="217"/>
@@ -24507,7 +24619,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="44"/>
         <source>Pen that will be assigned to newly created entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Penna assegnata alle nuove entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="60"/>
@@ -24517,7 +24629,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="60"/>
         <source>Color of active pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della penna attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="80"/>
@@ -24527,7 +24639,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="80"/>
         <source>Line width for active pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della penna attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="101"/>
@@ -24537,57 +24649,57 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="101"/>
         <source>Type of line for active pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea della penna attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="133"/>
         <source>Pick</source>
-        <translation type="unfinished"></translation>
+        <translation>Preleva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="133"/>
         <source>Pick pen from entity and make it active one</source>
-        <translation type="unfinished"></translation>
+        <translation>Preleva la penna di un’entità e rendila attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="134"/>
         <source>Pick resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>Preleva la penna effettiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="134"/>
         <source>Pick resolved pen from entity and make it active</source>
-        <translation type="unfinished"></translation>
+        <translation>Preleva la penna effettivamente usata per l’entità e rendila attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="135"/>
         <source>Pen pick commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi per prelevare la penna</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="151"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="151"/>
         <source>Applies active pen to selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica la penna attiva alle entità selezionate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="152"/>
         <source>From layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Dal livello</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="152"/>
         <source>Pen of active layer becomes active pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Usa la penna del livello attivo come penna attiva</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="153"/>
         <source>Pen applying commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi per applicare la penna</translation>
     </message>
 </context>
 <context>
@@ -24595,12 +24707,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="40"/>
@@ -24625,12 +24737,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="52"/>
         <source>Is Reversed</source>
-        <translation type="unfinished"></translation>
+        <translation>Invertito</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="52"/>
         <source>Clockwise direction if reversed, counterclockwise otherwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Senso orario se invertito, antiorario altrimenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="59"/>
@@ -24640,7 +24752,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="59"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="65"/>
@@ -24655,22 +24767,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
         <source>Start Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
         <source>Start point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>End Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>End point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
@@ -24685,12 +24797,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Total angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo totale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
         <source>Total linear length of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza totale dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
@@ -24700,17 +24812,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
         <source>Distance between end points of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra gli estremi dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="100"/>
         <source>Sagitta</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="100"/>
         <source>Height of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="106"/>
@@ -24780,22 +24892,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="143"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="143"/>
         <source>Divide arc in specified point</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi l’arco nel punto indicato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim the arc by other entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia l’arco con un’altra entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="147"/>
@@ -24835,32 +24947,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
         <source>Create diametric dimension for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota diametrale per l’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
         <source>Create radial dimension for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota radiale per l’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
         <source>Creation of dimension, ordinate or arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota di coordinate o di lunghezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
         <source>Create ordinate dimension for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota di coordinate per l’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="193"/>
         <source>Create arc dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota di lunghezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="152"/>
@@ -24952,7 +25064,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="169"/>
         <source>Fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Raccordo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="169"/>
@@ -24982,67 +25094,67 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse o un riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Create bounding box for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un riquadro di delimitazione per l’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
         <source>Creation of dimension, diametric or radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota diametrale o radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
         <source>Dim Diametric</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota diametrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota di lunghezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="199"/>
         <source>Center marks and circle creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di contrassegni centrali e cerchi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
         <source>Create center mark for selected circles and arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un contrassegno centrale per cerchi e archi selezionati</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
         <source>Circle by arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerchio da arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
@@ -25057,12 +25169,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Change direction of arcs by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia la direzione degli archi scambiando i punti iniziale e finale</translation>
     </message>
 </context>
 <context>
@@ -25075,7 +25187,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="34"/>
         <source>Block settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="44"/>
@@ -25090,7 +25202,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto base</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
@@ -25103,12 +25215,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center point of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro del cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="37"/>
@@ -25139,7 +25251,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Circonferenza del cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
@@ -25149,7 +25261,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Area del cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="72"/>
@@ -25184,22 +25296,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="78"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="78"/>
         <source>Divide circle in specified point</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi il cerchio nel punto indicato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim circle by other entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia il cerchio con un’altra entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="82"/>
@@ -25239,12 +25351,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
         <source>Creation of ordinate dimension or leader</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota di coordinate o linea di richiamo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
@@ -25356,7 +25468,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="109"/>
         <source>Fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Raccordo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="109"/>
@@ -25366,57 +25478,57 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="112"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse o un riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Create bounding box for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un riquadro di delimitazione per il cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="117"/>
         <source>Creation of dimension, diametric or radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota diametrale o radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="118"/>
         <source>Dim Diametric</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota diametrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="118"/>
         <source>Create diametric dimension for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota diametrale per il cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Create radial dimension for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota radiale per il cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
         <source>Create ordinate dimension for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota di coordinate per il cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="124"/>
@@ -25431,17 +25543,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="135"/>
         <source>Center marks creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di contrassegni centrali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
         <source>Create center mark for selected circles, ellipses and arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un contrassegno centrale per cerchi, ellissi e archi selezionati</translation>
     </message>
 </context>
 <context>
@@ -25449,32 +25561,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di estensione 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di estensione 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="54"/>
@@ -25504,17 +25616,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="64"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="65"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="65"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -25522,67 +25634,67 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Line 1 start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della linea 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Start point of first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della prima linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>Line 1 end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della linea 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>End point of first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della prima linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Line 2 start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della linea 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Start point of second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della seconda linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>Line 2 end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della linea 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>End point of second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della seconda linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="57"/>
         <source>Dim arc radius point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto del raggio dell’arco di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="57"/>
         <source>Point that defines dimension arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto che definisce l’arco di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="69"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="70"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="70"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -25590,27 +25702,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="29"/>
         <source>Center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="29"/>
         <source>Center point of arc dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale della quota di lunghezza dell’arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="42"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="43"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="43"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -25618,12 +25730,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="62"/>
         <source>Misc</source>
-        <translation type="unfinished"></translation>
+        <translation>Varie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="62"/>
         <source>Misc dimension data</source>
-        <translation type="unfinished"></translation>
+        <translation>Altri dati della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="63"/>
@@ -25633,47 +25745,47 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="63"/>
         <source>Specifies current dimension style by name</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il nome dello stile di quota corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="99"/>
         <source>Clear dim style override</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella la sostituzione dello stile di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="100"/>
         <source>Clears dimension style override, if one is present for dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella l’eventuale sostituzione dello stile della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Apre la gestione degli stili di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="130"/>
         <source>Dimension styles management</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestione degli stili di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="139"/>
         <source>Flip Arrow 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti freccia 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="139"/>
         <source>Flips direction of arrows 1, if any</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverte la direzione delle prime frecce, se presenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="162"/>
         <source>Flip Arrow 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti freccia 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="162"/>
         <source>Flips direction of arrows 2, if any</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverte la direzione delle seconde frecce, se presenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="221"/>
@@ -25683,7 +25795,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="235"/>
         <source>Lines and Arrows</source>
-        <translation type="unfinished"></translation>
+        <translation>Linee e frecce</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
@@ -25693,7 +25805,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
         <source>Specifies type of the first dimension arrowhead (DIMBLK1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della prima punta della quota (variabile DIMBLK1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
@@ -25703,17 +25815,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
         <source>Specifies type of the second dimension arrowhead (DIMBLK2 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della seconda punta della quota (variabile DIMBLK2)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="317"/>
         <source>Arrow size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione della freccia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="317"/>
         <source>Specifies size of the dimension arrowhead (DIMASZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la dimensione delle punte della quota (variabile DIMASZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="329"/>
@@ -25735,41 +25847,41 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="360"/>
         <source>Center mark size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="361"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la dimensione del contrassegno centrale della quota (variabile DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="387"/>
         <source>Dim line lineweight</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="387"/>
         <source>Specifies lineweight for dimension lines (DIMLWD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spessore delle linee di quota (variabile DIMLWD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="396"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="457"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="514"/>
         <source>Ext line lineweight</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="396"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="457"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="514"/>
         <source>Specifies lineweight for extension line (DIMLWE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spessore delle linee di estensione (variabile DIMLWE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="404"/>
@@ -25794,22 +25906,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="418"/>
         <source>Dim line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="418"/>
         <source>Specifies color of the dimension line (DIMCLRD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore della linea di quota (variabile DIMCLRD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="427"/>
         <source>Dim line linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della linea di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="427"/>
         <source>Specifies the linetype of the dimension line (DIMLTYPE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di quota (variabile DIMLTYPE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="439"/>
@@ -25835,32 +25947,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="466"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="520"/>
         <source>Ext line linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="467"/>
         <source>Specifies the linetype of the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="478"/>
         <source>Ext line 1 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della prima linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="479"/>
         <source>Specifies the linetype of the first extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della prima linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="489"/>
         <source>Ext line 2 linetype</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo della seconda linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="490"/>
         <source>Specifies the linetype of the second extension line (DIMLTEX2 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della seconda linea di estensione (variabile DIMLTEX2)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="498"/>
@@ -25885,7 +25997,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="520"/>
         <source>Specifies the linetype for the extension line (DIMLTEX1 variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo della linea di estensione (variabile DIMLTEX1)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="529"/>
@@ -25900,42 +26012,42 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="536"/>
         <source>Ext line fixed length</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza fissa della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="536"/>
         <source>Sets extension line fixed length (DIMFXL variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la lunghezza fissa della linea di estensione (variabile DIMFXL)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="544"/>
         <source>Ext line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="544"/>
         <source>Specifies color of the extension line (DIMCLRE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore della linea di estensione (variabile DIMCLRE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="556"/>
         <source>Ext line ext</source>
-        <translation type="unfinished"></translation>
+        <translation>Estensione della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="557"/>
         <source>Specifies amount to extend extension line beyond the dimension line  (DIMEXE variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica quanto la linea di estensione supera la linea di quota (variabile DIMEXE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="566"/>
         <source>Ext line offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset della linea di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="566"/>
         <source>Specifies offset of extension lines from the origin points (DIMEXO variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la distanza delle linee di estensione dai punti di origine (variabile DIMEXO)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="575"/>
@@ -25946,7 +26058,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="575"/>
         <source>Text settings for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni del testo delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="577"/>
@@ -25961,27 +26073,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
         <source>Text color</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Specifies text height of dimension (DIMTXT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’altezza del testo di quota (variabile DIMTXT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="610"/>
         <source>Text offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="611"/>
         <source>Specifies the distance around dimension text when dimension line breaks for dimension text (DIMGAP variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica lo spazio attorno al testo quando la linea di quota viene interrotta (variabile DIMGAP)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="621"/>
@@ -26072,12 +26184,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="688"/>
         <source>Text position</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="688"/>
         <source>Specifies dimension text position</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la posizione del testo di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
@@ -26092,32 +26204,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
         <source>Text rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotazione del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
         <source>Specifies the rotation angle for dimension text</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’angolo di rotazione del testo di quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="729"/>
         <source>Left-to-right</source>
-        <translation type="unfinished"></translation>
+        <translation>Da sinistra a destra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="729"/>
         <source>Right-to-left</source>
-        <translation type="unfinished"></translation>
+        <translation>Da destra a sinistra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="732"/>
         <source>Text view direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione di lettura del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="732"/>
         <source>Specifies the text direction (DIMTXTDIRECTION variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la direzione di lettura del testo (variabile DIMTXTDIRECTION)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
@@ -26193,22 +26305,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
         <source>Manage styles...</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestisci stili...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
         <source>Dimension lines and arrows setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni delle linee di quota e delle frecce</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo di contrassegno centrale della quota (variabile DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
         <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il colore del testo di quota (variabile DIMCLRT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
@@ -26233,12 +26345,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
         <source>Measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>Valore misurato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Misurazione geometrica in unità di disegno o, per gli angoli, in gradi decimali; esclude il fattore di scala della quota.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
@@ -26298,7 +26410,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="968"/>
         <source>Primary units for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità principali delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="971"/>
@@ -26323,42 +26435,42 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="988"/>
         <source>Dim prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefisso della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="988"/>
         <source>Specifies the text prefix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il prefisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="999"/>
         <source>Dim suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Suffisso della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="999"/>
         <source>Specifies the text suffix for the dimensions (DIMPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il suffisso testuale delle quote (variabile DIMPOST)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1034"/>
         <source>Dim roundoff</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotondamento della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1034"/>
         <source>Specifies the distance rounding value (DIMRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il valore di arrotondamento delle distanze (variabile DIMRND)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1045"/>
         <source>Dim scale linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala lineare delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1046"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di scala globale delle quote lineari (variabile DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1057"/>
@@ -26373,82 +26485,82 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1070"/>
         <source>Dim units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1070"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato delle unità delle quote lineari (variabile DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1096"/>
         <source>Suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1097"/>
         <source>Sets suppression of leading zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1106"/>
         <source>Suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1107"/>
         <source>Sets suppression of trailing zeros for dimensions (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1117"/>
         <source>Suppress zero feet</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i piedi nulli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1118"/>
         <source>Sets suppression of zero feet in dimension (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei piedi nulli nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1129"/>
         <source>Suppress zero inches</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i pollici nulli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1130"/>
         <source>Sets suppression of zero inches for dimension (DIMZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei pollici nulli nelle quote (variabile DIMZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1140"/>
         <source>Precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1140"/>
         <source>Specifies precision for primary units dimensions (DIMDEC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la precisione delle unità principali delle quote (variabile DIMDEC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1153"/>
         <source>Angle precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione angolare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1154"/>
         <source>Specifies number of precision decimal places displayed for angular dimension text (DIMADEC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il numero di decimali visualizzati nel testo delle quote angolari (variabile DIMADEC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1165"/>
         <source>Angle format</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato angolare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1165"/>
         <source>Specifies the angle format (DIMAUNIT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato angolare (variabile DIMAUNIT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1179"/>
@@ -26458,117 +26570,117 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1179"/>
         <source>Alternate units for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità alternative delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1183"/>
         <source>Alt enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva unità alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1184"/>
         <source>Sets units format for alternate units dimensions On or Off except angular (DIMALT variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva o disattiva le unità alternative delle quote, escluse quelle angolari (variabile DIMALT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1199"/>
         <source>Alt format</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato alternativo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1200"/>
         <source>Specifies units format for alternate units dimensions except angular (DIMALTU variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il formato delle unità alternative delle quote, escluse quelle angolari (variabile DIMALTU)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1213"/>
         <source>Alt precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione alternativa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1214"/>
         <source>Specifies precision for alternate units dimensions (DIMALTD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica la precisione delle unità alternative delle quote (variabile DIMALTD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1224"/>
         <source>Alt round</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotondamento alternativo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1224"/>
         <source>Specifies distances rounding value for alternate units (DIMALTRND variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il valore di arrotondamento delle distanze nelle unità alternative (variabile DIMALTRND)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1240"/>
         <source>Alt scale factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala alternativo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1240"/>
         <source>Specifies scale factor for alternative units (DIMALTF variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di scala delle unità alternative (variabile DIMALTF)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1267"/>
         <source>Alt suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali delle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1268"/>
         <source>Sets suppression of leading zeros for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1277"/>
         <source>Alt suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali delle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1278"/>
         <source>Sets suppression of trailing zeros for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1287"/>
         <source>Alt suppress zero feet</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i piedi nulli nelle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1288"/>
         <source>Sets suppression of zero feet for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei piedi nulli nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1298"/>
         <source>Alt suppress zero inches</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i pollici nulli nelle unità alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1299"/>
         <source>Sets suppression of zero inches for alternate units in dimension (DIMALTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei pollici nulli nelle unità alternative della quota (variabile DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1307"/>
         <source>Alt prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefisso alternativo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1307"/>
         <source>Specifies text prefix to alternate dimensions except angular (DIMAPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il prefisso testuale delle unità alternative, escluse le quote angolari (variabile DIMAPOST)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1318"/>
         <source>Alt suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Suffisso alternativo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1318"/>
         <source>Specifies text suffix to alternate dimensions except angular (DIMAPOST variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il suffisso testuale delle unità alternative, escluse le quote angolari (variabile DIMAPOST)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
@@ -26578,27 +26690,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
         <source>Tolerance settings for dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni delle tolleranze delle quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1355"/>
         <source>Operational symbols</source>
-        <translation type="unfinished"></translation>
+        <translation>Simboli operativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1356"/>
         <source>Decimal separators</source>
-        <translation type="unfinished"></translation>
+        <translation>Separatori decimali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1360"/>
         <source>Tolerance alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1360"/>
         <source>Specifies alignment for stacked numbers (DIMTALN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento dei numeri sovrapposti (variabile DIMTALN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1369"/>
@@ -26653,7 +26765,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1435"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>In basso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1436"/>
@@ -26663,139 +26775,139 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1437"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>In alto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1443"/>
         <source>Tolerance pos vert</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione verticale delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1444"/>
         <source>Specifies vertical justification for tolerance values relative to nominal dimension text (DIMTOLJ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica l’allineamento verticale dei valori di tolleranza rispetto al testo nominale della quota (variabile DIMTOLJ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1457"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1472"/>
         <source>Tolerance precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1458"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1473"/>
         <source>Specifies number of decimal places for tolerance values of a dimension (DIMTDEC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il numero di decimali dei valori di tolleranza di una quota (variabile DIMTDEC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1498"/>
         <source>Tolerance suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1499"/>
         <source>Sets suppression of leading zeros for tolerance values in dimension (DIMTZIN value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nei valori di tolleranza della quota (valore DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1508"/>
         <source>Tolerance suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1509"/>
         <source>Sets suppression of trailing zeros for tolerance values in dimension (DIMTZIN value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nei valori di tolleranza della quota (valore DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1519"/>
         <source>Tolerance suppress zero feet</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i piedi nulli delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1520"/>
         <source>Sets suppression of zero feet for tolerance values in dimension (DIMTZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei piedi nulli nei valori di tolleranza della quota (variabile DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1530"/>
         <source>Tolerance suppress zero inches</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i pollici nulli delle tolleranze</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1531"/>
         <source>Sets suppression of zero inches for tolerance values in dimension (DIMTZIN variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei pollici nulli nei valori di tolleranza della quota (variabile DIMTZIN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1542"/>
         <source>Tolerance text height</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di altezza del testo di tolleranza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1543"/>
         <source>Specifies scale factor for text height of tolerance values relative to dimension text height as set by DIMTXT (DIMTFAC variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il fattore di altezza del testo di tolleranza rispetto all’altezza del testo di quota impostata da DIMTXT (variabile DIMTFAC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1570"/>
         <source>Alt tolerance precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione delle tolleranze alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1571"/>
         <source>Specifies number of decimal places for tolerance values of an alternate units dimension (DIMALTTD variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il numero di decimali delle tolleranze nelle unità alternative della quota (variabile DIMALTTD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1588"/>
         <source>Alt tolerance suppress leading zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri iniziali delle tolleranze alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1589"/>
         <source>Sets suppression of leading zeros for alternate units tolerance values in dimension (DIMALTTZ value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri iniziali nelle tolleranze delle unità alternative della quota (valore DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1598"/>
         <source>Alt tolerance suppress trailing zeros</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi gli zeri finali delle tolleranze alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1599"/>
         <source>Sets suppression of trailing zeros for alternate units tolerance values in dimension (DIMALTTZ value)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione degli zeri finali nelle tolleranze delle unità alternative della quota (valore DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1608"/>
         <source>Alt tolerance suppress zero feet</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i piedi nulli delle tolleranze alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1609"/>
         <source>Sets suppression of zero feet for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei piedi nulli nelle tolleranze delle unità alternative della quota (variabile DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1619"/>
         <source>Alt tolerance suppress zero inches</source>
-        <translation type="unfinished"></translation>
+        <translation>Sopprimi i pollici nulli delle tolleranze alternative</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1593"/>
         <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la soppressione dei pollici nulli nelle tolleranze delle unità alternative della quota (variabile DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
         <source>Dim geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometria della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
         <source>Dimension&apos;s geometry properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà geometriche della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1789"/>
@@ -26884,7 +26996,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="36"/>
         <source>Definition point of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="43"/>
@@ -26899,17 +27011,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="54"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="55"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="55"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -26917,32 +27029,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di estensione 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del primo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di estensione 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del secondo punto di estensione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di definizione </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del punto di definizione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="51"/>
@@ -26988,17 +27100,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="79"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="80"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="80"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -27006,57 +27118,57 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
         <source>Feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto caratteristico</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
         <source>Position of feature point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del punto caratteristico</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="42"/>
         <source>Leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Estremità della linea di richiamo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="42"/>
         <source>Position of leader end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione dell’estremità della linea di richiamo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="49"/>
         <source>Is for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Per l’asse X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="49"/>
         <source>Defines whether ordinate dimension is for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce se la quota di coordinate riguarda l’asse X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="99"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="100"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="101"/>
         <source>Select by base</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona per base</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="102"/>
         <source>Selects all ordinate dimensions with the same base</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona tutte le quote di coordinate con la stessa base</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="103"/>
         <source>Ordinate dimension operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazioni sulle quote di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="122"/>
@@ -27066,12 +27178,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="128"/>
         <source>Re-Base to current UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>Riferisci all’UCS corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="129"/>
         <source>Rebase selected ordinate dimensions to current UCS - </source>
-        <translation type="unfinished"></translation>
+        <translation>Riferisci le quote di coordinate selezionate all’UCS corrente - </translation>
     </message>
 </context>
 <context>
@@ -27079,12 +27191,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="29"/>
         <source>Center Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="29"/>
         <source>Center point of dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto centrale della quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="36"/>
@@ -27109,17 +27221,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="54"/>
         <source>Apply dimension style to other dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota a un’altra quota</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="55"/>
         <source>Apply style</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica stile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="55"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica lo stile di quota ad altre quote</translation>
     </message>
 </context>
 <context>
@@ -27127,22 +27239,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_document.cpp" line="81"/>
         <source>Snap Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di snap</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_document.cpp" line="81"/>
         <source>Options for snap settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni per le impostazioni di snap</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_document.cpp" line="86"/>
         <source>Action Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni dell’azione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_document.cpp" line="86"/>
         <source>Options for currently active tool action</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni dell’azione dello strumento attualmente attivo</translation>
     </message>
 </context>
 <context>
@@ -27150,12 +27262,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="33"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="33"/>
         <source>Center point of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="39"/>
@@ -27165,27 +27277,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="39"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’asse maggiore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="50"/>
         <source>Radius Major</source>
-        <translation type="unfinished"></translation>
+        <translation>Semiasse maggiore</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="50"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza del semiasse maggiore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
         <source>Radius Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Semiasse minore</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza del semiasse minore dell’ellisse</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="74"/>
@@ -27246,7 +27358,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="107"/>
         <source>Start point of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale dell’arco ellittico</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="111"/>
@@ -27256,7 +27368,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="111"/>
         <source>End point of elliptic arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale dell’arco ellittico</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
@@ -27362,17 +27474,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="148"/>
         <source>Center marks creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di contrassegni centrali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="149"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Contrassegno centrale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="149"/>
         <source>Create center mark for selected circles, ellipses and arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un contrassegno centrale per cerchi, ellissi e archi selezionati</translation>
     </message>
 </context>
 <context>
@@ -27385,17 +27497,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="39"/>
         <source>Grid settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni della griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Defines whether grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la griglia viene mostrata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="69"/>
@@ -27420,12 +27532,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Grid Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Defines which type of grid should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica il tipo di griglia da disegnare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -27435,7 +27547,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
         <source>Spacing of grid by X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura della griglia lungo l’asse X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="140"/>
@@ -27451,27 +27563,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="151"/>
         <source>Spacing of grid by Y axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura della griglia lungo l’asse Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Show meta-grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la meta-griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Defines whether meta-grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la meta-griglia viene mostrata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="220"/>
         <source>Meta grid every</source>
-        <translation type="unfinished"></translation>
+        <translation>Intervallo della meta-griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="221"/>
         <source>Frequency of major grid lines compared to minor grid lines (amount of minor cells in major one).</source>
-        <translation type="unfinished"></translation>
+        <translation>Intervallo tra le linee principali rispetto alle linee secondarie (numero di celle piccole in una cella grande).</translation>
     </message>
 </context>
 <context>
@@ -27484,7 +27596,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="60"/>
         <source>Active layer properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà del livello attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="78"/>
@@ -27494,7 +27606,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="78"/>
         <source>Currently active layer of the document</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello attualmente attivo nel documento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="101"/>
@@ -27504,7 +27616,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="101"/>
         <source>Color of active layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore del livello attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="122"/>
@@ -27514,7 +27626,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="122"/>
         <source>Line width for active layer&apos;s pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della penna del livello attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="144"/>
@@ -27524,7 +27636,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="144"/>
         <source>Type of line for active layer&apos;s pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea della penna del livello attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="167"/>
@@ -27540,7 +27652,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="175"/>
         <source>Alternative position</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione alternativa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="179"/>
@@ -27555,72 +27667,72 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="186"/>
         <source>Type of the currently active layer of the document</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo del livello attualmente attivo nel documento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="200"/>
         <source>Visible layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello visibile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="200"/>
         <source>Defines whether active layer is visible or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il livello attivo è visibile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="214"/>
         <source>Locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloccato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="214"/>
         <source>Defines whether active layer is locked or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il livello attivo è bloccato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="228"/>
         <source>Printable layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello stampabile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="228"/>
         <source>Defines whether active layer is printable or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il livello attivo è stampabile</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="243"/>
         <source>Construction layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello di costruzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="243"/>
         <source>Defines whether active layer is construction or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il livello attivo è un livello di costruzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="265"/>
         <source>Add layer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi livello...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="265"/>
         <source>Invokes creation of the layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia la creazione di un livello</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="266"/>
         <source>Remove layer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi livello...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="267"/>
         <source>Invokes removal of the layer from the drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia la rimozione del livello dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="268"/>
         <source>Layers list commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi dell’elenco dei livelli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="303"/>
@@ -27630,22 +27742,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="303"/>
         <source>All layers will be unlocked</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti i livelli saranno sbloccati</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="304"/>
         <source>Lock other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Blocca gli altri livelli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="304"/>
         <source>All layers except active one will be locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti i livelli tranne quello attivo saranno bloccati</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="305"/>
         <source>Layers locking commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di blocco dei livelli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="341"/>
@@ -27655,22 +27767,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="341"/>
         <source>All layers become visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti i livelli diventano visibili</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="342"/>
         <source>Hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascondi gli altri livelli</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="342"/>
         <source>All layers except active one will be hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutti i livelli tranne quello attivo saranno nascosti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="343"/>
         <source>Layers visibility commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di visibilità dei livelli</translation>
     </message>
 </context>
 <context>
@@ -27678,32 +27790,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="50"/>
         <source>Print Paper</source>
-        <translation type="unfinished"></translation>
+        <translation>Carta di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="50"/>
         <source>Print paper format and margins settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni del formato e dei margini della carta di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="68"/>
         <source>Horizontal pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagine in larghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="68"/>
         <source>Number of pages to print by horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di pagine da stampare affiancate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
         <source>Vertical pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagine in altezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
         <source>Number of pages to print by vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di pagine da stampare una sopra l’altra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="102"/>
@@ -27713,37 +27825,37 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="102"/>
         <source>Margins for print page</source>
-        <translation type="unfinished"></translation>
+        <translation>Margini della pagina di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="104"/>
         <source>Left page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine sinistro della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="105"/>
         <source>Right page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine destro della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="106"/>
         <source>Top page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine superiore della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="107"/>
         <source>Bottom page margin</source>
-        <translation type="unfinished"></translation>
+        <translation>Margine inferiore della pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="126"/>
         <source>Landscape</source>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="127"/>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>Verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="147"/>
@@ -27753,17 +27865,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="147"/>
         <source>Orientation of page for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientamento della pagina di stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="158"/>
         <source>Page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="158"/>
         <source>Size of page used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione della pagina usata per la stampa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="162"/>
@@ -27778,12 +27890,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="200"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="200"/>
         <source>Page format used for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato pagina usato per la stampa</translation>
     </message>
 </context>
 <context>
@@ -27791,12 +27903,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="37"/>
         <source>User Coordinate System (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sistema di coordinate utente (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="37"/>
         <source>Active user coordinate system properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Proprietà del sistema di coordinate utente attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="71"/>
@@ -27806,12 +27918,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="94"/>
         <source>Active UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>UCS attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="94"/>
         <source>UCS switch to</source>
-        <translation type="unfinished"></translation>
+        <translation>Sistema di coordinate utente da attivare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="104"/>
@@ -27837,32 +27949,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="125"/>
         <source>Grid type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di griglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="125"/>
         <source>Type of grid used by coordinate system</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di griglia usato dal sistema di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="150"/>
         <source>Add UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="150"/>
         <source>New UCS creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di un nuovo sistema di coordinate utente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="151"/>
         <source>Remove UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="151"/>
         <source>Invokes removal of current UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia la rimozione del sistema di coordinate utente corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="152"/>
@@ -27872,47 +27984,47 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="175"/>
         <source>By ordinate dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Da quota di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
         <source>Set UCS that corresponds to selected ordinate dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta il sistema di coordinate utente corrispondente alla quota di coordinate selezionata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="177"/>
         <source>Rename UCS...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rinomina UCS...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="178"/>
         <source>Renames UCS (ones with empty names are temporary and are not saved)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rinomina il sistema di coordinate utente (quelli senza nome sono temporanei e non vengono salvati)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="179"/>
         <source>UCS-related commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi relativi all’UCS</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
         <source>Origin</source>
-        <translation type="unfinished"></translation>
+        <translation>Origine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
         <source>Point of coordinates system origin (0,0) in world coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di origine (0,0) del sistema di coordinate, espresso in coordinate globali</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="198"/>
         <source>X Axis direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione dell’asse X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="199"/>
         <source>Direction of X axis of coordinate system in world coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione dell’asse X del sistema di coordinate, espressa in coordinate globali</translation>
     </message>
 </context>
 <context>
@@ -27920,12 +28032,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="48"/>
         <source>Drawing Units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="48"/>
         <source>Units and precisions for current drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità e precisioni del disegno corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="70"/>
@@ -27935,17 +28047,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="70"/>
         <source>Format of angle units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato delle unità angolari del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="84"/>
         <source>Angle precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione angolare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="84"/>
         <source>Precision of angular units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione delle unità angolari del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
@@ -27955,27 +28067,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
         <source>Format of linear units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato delle unità lineari del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="114"/>
         <source>Linear precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione lineare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
         <source>Precision of linear units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione delle unità lineari del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
         <source>Angles clockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Angoli in senso orario</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
         <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione degli angoli: in senso antiorario 90 gradi indica il nord, in senso orario il sud.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
@@ -27985,17 +28097,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità lineari principali usate nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="155"/>
         <source>Base angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di base</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="156"/>
         <source>Direction of zero angle (in degrees). 0 degrees there is 3 pm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Direzione dell’angolo zero in gradi. 0 gradi corrisponde alla direzione delle tre.</translation>
     </message>
 </context>
 <context>
@@ -28003,17 +28115,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="41"/>
         <source>Named View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista con nome</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="41"/>
         <source>Saved named views</source>
-        <translation type="unfinished"></translation>
+        <translation>Viste con nome salvate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="56"/>
         <source>&lt;Select View&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;Seleziona vista&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="63"/>
@@ -28023,17 +28135,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="85"/>
         <source>View to restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista da ripristinare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="85"/>
         <source>Restoring one of previously saved named views</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina una vista con nome salvata in precedenza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="95"/>
         <source>Save current view...</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva la vista corrente...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="96"/>
@@ -28044,27 +28156,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="115"/>
         <source>Auto zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom automatico</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="116"/>
         <source>Adjusts drawing zoom and view to ensure that all content of drawing is visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Regola lo zoom e la vista per rendere visibile l’intero disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="117"/>
         <source>Previous View...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista precedente...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="117"/>
         <source>Positions drawing to previous view</source>
-        <translation type="unfinished"></translation>
+        <translation>Riporta il disegno alla vista precedente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_views.cpp" line="118"/>
         <source>Zoom related commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di zoom</translation>
     </message>
 </context>
 <context>
@@ -28072,48 +28184,48 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="36"/>
         <source>Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di lavoro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="36"/>
         <source>Generic UI settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni generali dell’interfaccia utente</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="56"/>
         <source>&lt;Select Workspace&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;Seleziona area di lavoro&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="77"/>
         <source>Workspace to use</source>
-        <translation type="unfinished"></translation>
+        <translation>Area di lavoro da usare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="77"/>
         <source>Restores one of previously saved workspaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina un’area di lavoro salvata in precedenza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="98"/>
         <source>Fullscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Schermo intero</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="98"/>
         <source>Defines whether main window is shown in fullscreen window or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la finestra principale viene mostrata a schermo intero</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="103"/>
         <source>Main menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Menu principale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="103"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
         <source>Defines whether main menu is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il menu principale viene mostrato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
@@ -28123,22 +28235,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
         <source>Defines whether status bar is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la barra di stato viene mostrata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="118"/>
         <source>Save workspace...</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva area di lavoro...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="119"/>
         <source>Save current workspace for later use</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva l’area di lavoro corrente per usarla in seguito</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="120"/>
         <source>Saving current workspace for later use</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva l’area di lavoro corrente per usarla in seguito</translation>
     </message>
 </context>
 <context>
@@ -28146,12 +28258,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="33"/>
         <source>Is Solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Riempimento pieno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="33"/>
         <source>Determines whether hatch is solid or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se il riempimento è pieno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="39"/>
@@ -28171,7 +28283,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="53"/>
         <source>Hatch scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="59"/>
@@ -28181,7 +28293,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="59"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del motivo di tratteggio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
@@ -28191,17 +28303,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
-        <translation type="unfinished"></translation>
+        <translation>Area del riempimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Linee del motivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se le linee del motivo sono state generate</translation>
     </message>
 </context>
 <context>
@@ -28209,32 +28321,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="31"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="31"/>
         <source>Center point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Centro dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="37"/>
         <source>Focus 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="37"/>
         <source>First focus point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Primo fuoco dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="43"/>
         <source>Focus 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="43"/>
         <source>Second focus point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo fuoco dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="49"/>
@@ -28345,7 +28457,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="123"/>
         <source>Start point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
@@ -28355,7 +28467,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
         <source>End point of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale dell’iperbole</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="136"/>
@@ -28393,7 +28505,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="37"/>
         <source>Name of image file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del file immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
@@ -28403,7 +28515,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
         <source>Point of image insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di inserimento dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
@@ -28413,17 +28525,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size, pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="112"/>
@@ -28440,32 +28552,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="114"/>
         <source>Width of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="115"/>
         <source>Height of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in pixel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
         <source>Size in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="149"/>
         <source>Width of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="150"/>
         <source>Height of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza dell’immagine in unità di disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
@@ -28475,27 +28587,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti per pollice dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="173"/>
         <source>By width</source>
-        <translation type="unfinished"></translation>
+        <translation>In larghezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="174"/>
         <source>By height</source>
-        <translation type="unfinished"></translation>
+        <translation>In altezza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="175"/>
         <source>DPI by width direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI nella direzione della larghezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="176"/>
         <source>DPI by height direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI nella direzione dell’altezza dell’immagine</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
@@ -28505,7 +28617,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione dell’immagine</translation>
     </message>
 </context>
 <context>
@@ -28518,7 +28630,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="35"/>
         <source>Block name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
@@ -28528,7 +28640,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
         <source>Point of block insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di inserimento del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
@@ -28538,7 +28650,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
         <source>Scale factor of block by X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala del blocco lungo X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
@@ -28548,7 +28660,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
         <source>Scale factor of block by Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fattore di scala del blocco lungo Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
@@ -28558,17 +28670,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Colonne</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Amount of array columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di colonne della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
@@ -28578,7 +28690,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
         <source>Amount of array rows</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di righe della matrice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
@@ -28588,7 +28700,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
         <source>Spacing between columns of array (by X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura tra le colonne della matrice lungo X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
@@ -28598,32 +28710,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
         <source>Spacing between rows of array (by Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura tra le righe della matrice lungo Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="127"/>
         <source>Block exploding and editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Esplosione e modifica del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Esplodi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explodes insert to individual entities of the block</source>
-        <translation type="unfinished"></translation>
+        <translation>Esplode l’inserimento nelle singole entità del blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Edit block</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica blocco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Performs editing of insert&apos;s block</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia la modifica del blocco dell’inserimento</translation>
     </message>
 </context>
 <context>
@@ -28631,32 +28743,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Has arrowhead</source>
-        <translation type="unfinished"></translation>
+        <translation>Con punta di freccia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="31"/>
         <source>Determines whether leader has arrowhead or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Determina se la direttrice ha una punta di freccia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Vertexes count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di vertici</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="38"/>
         <source>Amount of vertexes</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di vertici</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="62"/>
         <source>Vertex index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del vertice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="63"/>
         <source>Index of current vertex of leader</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del vertice corrente della direttrice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
@@ -28666,7 +28778,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
         <source>Vertex of leader with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice della direttrice con l’indice specificato</translation>
     </message>
 </context>
 <context>
@@ -28679,7 +28791,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="35"/>
         <source>Start point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
@@ -28689,7 +28801,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
         <source>End point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
@@ -28729,17 +28841,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="77"/>
         <source>Distance between start and end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra il punto iniziale e quello finale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto medio</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto medio della linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="98"/>
@@ -28780,12 +28892,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim line by limiting entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia la linea con l’entità limite</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
@@ -28805,12 +28917,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="109"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="109"/>
         <source>Divide line</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="110"/>
@@ -28905,12 +29017,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Create bounding box for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un riquadro di delimitazione per la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
@@ -28981,17 +29093,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="164"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un’ellisse o un riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellisse inscritta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="169"/>
@@ -29066,52 +29178,52 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="183"/>
         <source>Creation of dimension, aligned or linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota allineata o lineare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
         <source>Dim Aligned</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota allineata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
         <source>Create aligned dimension for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota allineata per la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Dim Linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota lineare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Create linear dimension for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota lineare per la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="188"/>
         <source>Creation of dimension, angular or ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione di quota angolare o di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="189"/>
         <source>Dim Angular</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota angolare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="189"/>
         <source>Create angular dimension for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota angolare per la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="190"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota di coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="190"/>
         <source>Create ordinate dimension for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea una quota di coordinate per la linea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="202"/>
@@ -29121,12 +29233,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Change direction of line by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia la direzione della linea scambiando i punti iniziale e finale</translation>
     </message>
 </context>
 <context>
@@ -29139,7 +29251,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="31"/>
         <source>Point of text insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="37"/>
@@ -29149,7 +29261,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="37"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="45"/>
@@ -29159,7 +29271,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="45"/>
         <source>Content text of MText</source>
-        <translation type="unfinished"></translation>
+        <translation>Contenuto del testo multilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="52"/>
@@ -29179,7 +29291,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="58"/>
         <source>Width of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="64"/>
@@ -29189,7 +29301,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="64"/>
         <source>Height of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="73"/>
@@ -29199,27 +29311,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="74"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centrato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="75"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="79"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="90"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Basso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="91"/>
@@ -29229,17 +29341,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="92"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="96"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="107"/>
@@ -29304,17 +29416,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="150"/>
         <source>Explode operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazioni di esplosione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="151"/>
         <source>Explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>Scomponi testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="151"/>
         <source>Explodes text into individual letters</source>
-        <translation type="unfinished"></translation>
+        <translation>Scompone il testo in singoli caratteri</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="152"/>
@@ -29329,17 +29441,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="155"/>
         <source>Other text operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Altre operazioni sul testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Rettangolo di ingombro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
         <source>Creation of bounding box for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un rettangolo di ingombro per il testo</translation>
     </message>
 </context>
 <context>
@@ -29352,7 +29464,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="33"/>
         <source>Focus of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco della parabola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
@@ -29362,7 +29474,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
         <source>Vertex of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice della parabola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="45"/>
@@ -29372,7 +29484,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="45"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’asse della parabola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="51"/>
@@ -29382,32 +29494,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="51"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della parabola</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="65"/>
         <source>Dividing parabola or creation of bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Divisione della parabola o creazione del rettangolo d’ingombro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="66"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="66"/>
         <source>Divide parabola in given point</source>
-        <translation type="unfinished"></translation>
+        <translation>Divide la parabola nel punto indicato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Rettangolo d’ingombro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
         <source>Creation of bounding box for parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea il rettangolo d’ingombro della parabola</translation>
     </message>
 </context>
 <context>
@@ -29420,72 +29532,72 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="31"/>
         <source>Position of point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione del punto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="47"/>
         <source>Selection operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazioni di selezione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="48"/>
         <source>Select points</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="48"/>
         <source>Selecting points within selected area</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona i punti nell’area scelta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="49"/>
         <source>Middle points</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti medi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="49"/>
         <source>Draw points in the middle of line between two points</source>
-        <translation type="unfinished"></translation>
+        <translation>Disegna punti al centro della linea tra due punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="52"/>
         <source>Other point operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Altre operazioni sui punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
         <source>Line of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Linea di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
         <source>Creation of several points along specified direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea più punti lungo una direzione specificata</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="54"/>
         <source>Lattice of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Reticolo di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="54"/>
         <source>Creation of lattice of points</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un reticolo di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="66"/>
         <source>Point operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazioni sui punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="69"/>
         <source>Paste to points</source>
-        <translation type="unfinished"></translation>
+        <translation>Incolla sui punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="70"/>
         <source>Perform paste from clipboard, inserting copied content into positions of selected points</source>
-        <translation type="unfinished"></translation>
+        <translation>Incolla il contenuto degli appunti nelle posizioni dei punti selezionati</translation>
     </message>
 </context>
 <context>
@@ -29493,33 +29605,33 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Is Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>È chiusa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Determines whether polyline is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la polilinea è chiusa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Segments Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Amount of polyline segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <source>Vertex Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del vertice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Index of current vertex of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del vertice corrente della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
@@ -29529,7 +29641,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Vertex of polyline with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertice della polilinea con l’indice indicato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
@@ -29539,17 +29651,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Has Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Contiene archi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Determines whether polyline includes arc segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se la polilinea contiene segmenti ad arco</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="80"/>
@@ -29569,7 +29681,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="85"/>
         <source>Start point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
@@ -29579,7 +29691,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
         <source>End point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="99"/>
@@ -29589,22 +29701,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi nodo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Inserts node of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisce un nodo nella polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="101"/>
         <source>Append node</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi nodo a un’estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="101"/>
         <source>Append nodes to start or end points of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi nodi all’inizio o alla fine della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="104"/>
@@ -29615,17 +29727,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <source>Delete node</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina nodo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="106"/>
         <source>Delete between 2 nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina tra 2 nodi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="106"/>
         <source>Delete segments between two nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina i segmenti tra due nodi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="109"/>
@@ -29635,22 +29747,22 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia segmenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia i segmenti della polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmenti ad arco in linee</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Change arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Converti i segmenti ad arco in linee</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="114"/>
@@ -29660,12 +29772,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Esplodi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explodes polyline to individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Scompone la polilinea in singoli segmenti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
@@ -29695,12 +29807,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction of polyline, swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti la direzione della polilinea scambiando i punti iniziale e finale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -29710,12 +29822,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Riquadro di delimitazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
         <source>Creation of bounding box for polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un riquadro di delimitazione per la polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="126"/>
@@ -29733,32 +29845,32 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="36"/>
         <source>Graphic View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista grafica</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="36"/>
         <source>Setting that affects drawing appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazione che influisce sull’aspetto del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="58"/>
         <source>Draft mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità bozza</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="58"/>
         <source>Defines whether draft mode is enabled for drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce se la modalità bozza è attiva per il disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="75"/>
         <source>Draft lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Linee di abbozzo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="76"/>
         <source>Defines whether draft or actual line width is rendered in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce se il disegno mostra lo spessore di linea della bozza o quello effettivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="106"/>
@@ -29768,7 +29880,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_render_options.cpp" line="107"/>
         <source>Defines whether antialiased rendering is used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce se il disegno viene visualizzato con antialiasing</translation>
     </message>
 </context>
 <context>
@@ -29776,12 +29888,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="31"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiuso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="31"/>
         <source>Determines whether spline is closed or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la spline è chiusa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="38"/>
@@ -29791,27 +29903,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="38"/>
         <source>Degree of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Grado della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="52"/>
         <source>Points Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="52"/>
         <source>Amount of control points</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti di controllo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="85"/>
         <source>Control Point Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del punto di controllo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="86"/>
         <source>Index of current point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del punto corrente della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="90"/>
@@ -29821,7 +29933,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="90"/>
         <source>Control point of spline with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di controllo della spline con l’indice indicato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="103"/>
@@ -29831,7 +29943,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="103"/>
         <source>Weight of spline control point</source>
-        <translation type="unfinished"></translation>
+        <translation>Peso del punto di controllo della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="114"/>
@@ -29841,7 +29953,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="114"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="121"/>
@@ -29851,7 +29963,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="121"/>
         <source>Start point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="125"/>
@@ -29861,37 +29973,37 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="125"/>
         <source>End point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="135"/>
         <source>Spline points adding</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunta di punti alla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="136"/>
         <source>Insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci punto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="136"/>
         <source>Insert point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisce un punto nella spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="137"/>
         <source>Append point</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi punto a un’estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="137"/>
         <source>Append point to start or end points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunge un punto all’inizio o alla fine della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="140"/>
         <source>Spline points removal</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimozione di punti dalla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="141"/>
@@ -29901,17 +30013,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="141"/>
         <source>Remove point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuove un punto dalla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="142"/>
         <source>Delete between 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina tra due punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="142"/>
         <source>Delete points between two points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina i punti tra due punti della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
@@ -29941,17 +30053,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="158"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inversione della direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="159"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="159"/>
         <source>Changes direction of spline by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia la direzione della spline scambiando il punto iniziale con quello finale</translation>
     </message>
 </context>
 <context>
@@ -29959,37 +30071,37 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="31"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiuso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="31"/>
         <source>Determines whether spline is closed or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica se la spline è chiusa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="38"/>
         <source>Points Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="38"/>
         <source>Amount of spline points</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punti della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="64"/>
         <source>Control Point Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del punto di controllo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="64"/>
         <source>Fit Point Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del punto di interpolazione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="65"/>
         <source>Index of current point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Indice del punto corrente della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="66"/>
@@ -30009,7 +30121,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="78"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="85"/>
@@ -30019,7 +30131,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="85"/>
         <source>Start point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto iniziale della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="89"/>
@@ -30029,37 +30141,37 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="89"/>
         <source>End point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto finale della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="99"/>
         <source>Spline points adding</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunta di punti alla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="100"/>
         <source>Insert point</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci punto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="100"/>
         <source>Insert point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisce un punto nella spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="101"/>
         <source>Append point</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi punto a un’estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="101"/>
         <source>Append point to start or end points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunge un punto all’inizio o alla fine della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="104"/>
         <source>Spline points removal</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimozione di punti dalla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="105"/>
@@ -30069,17 +30181,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="105"/>
         <source>Remove point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuove un punto dalla spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="106"/>
         <source>Delete between 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina tra due punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="106"/>
         <source>Delete points between two points of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina i punti tra due punti della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="109"/>
@@ -30134,17 +30246,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="127"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inversione della direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Change direction of spline by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia la direzione della spline scambiando il punto iniziale con quello finale</translation>
     </message>
 </context>
 <context>
@@ -30157,7 +30269,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="32"/>
         <source>Point of text insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di inserimento del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="38"/>
@@ -30167,7 +30279,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="38"/>
         <source>Second point of text</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondo punto del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="44"/>
@@ -30177,7 +30289,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="44"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di rotazione del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="53"/>
@@ -30187,12 +30299,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="54"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Centrato</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="55"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="56"/>
@@ -30218,12 +30330,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="66"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Basso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="68"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="75"/>
@@ -30248,27 +30360,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
         <source>Content of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Contenuto del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
         <source>Horizontal align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento orizzontale del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="97"/>
         <source>Vertical align for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento verticale del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="106"/>
@@ -30298,7 +30410,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="120"/>
         <source>Height of the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Altezza del testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="126"/>
@@ -30313,17 +30425,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="140"/>
         <source>Explode operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Operazioni di esplosione</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="141"/>
         <source>Explode text </source>
-        <translation type="unfinished"></translation>
+        <translation>Scomponi testo </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="141"/>
         <source>Explodes text into individual letters</source>
-        <translation type="unfinished"></translation>
+        <translation>Scompone il testo in singoli caratteri</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="142"/>
@@ -30338,17 +30450,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Other text operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Altre operazioni sul testo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Rettangolo di ingombro</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Creation of bounding box for text</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea un rettangolo di ingombro per il testo</translation>
     </message>
 </context>
 <context>
@@ -30403,27 +30515,27 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="173"/>
         <source>Pick X component of position from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli la coordinata X di una posizione nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="175"/>
         <source>Pick Y component of position from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli la coordinata Y di una posizione nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="177"/>
         <source>Pick coordinates of point from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli le coordinate di un punto nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="179"/>
         <source>Pick angle value from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli un angolo nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="181"/>
         <source>Pick value as distance from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli una distanza nel disegno</translation>
     </message>
 </context>
 <context>
@@ -30431,17 +30543,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="40"/>
         <source>(Empty)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Vuoto)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="45"/>
         <source>(Multiline Text)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Testo multilinea)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="56"/>
         <source>%1 (Read only)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (sola lettura)</translation>
     </message>
 </context>
 <context>
@@ -30470,7 +30582,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="60"/>
         <source>X of the %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Componente X: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="64"/>
@@ -30480,7 +30592,7 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="68"/>
         <source>Y of the %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Componente Y: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rsvector/lc_property_rsvector.cpp" line="72"/>
@@ -30506,17 +30618,17 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rect/lc_property_rect.cpp" line="60"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rect/lc_property_rect.cpp" line="64"/>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Alto</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rect/lc_property_rect.cpp" line="68"/>
         <source>Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Basso</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/rect/lc_property_rect.cpp" line="88"/>
@@ -30562,12 +30674,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="228"/>
         <source>Selects which type of selected entities will be shown in property sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona il tipo di entità selezionate da mostrare nel pannello delle proprietà</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="292"/>
         <source>Action:</source>
-        <translation type="unfinished"></translation>
+        <translation>Azione:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_propertysheetwidget.ui" line="299"/>
@@ -31098,12 +31210,12 @@ Si noti che se si salva la penna tramite l&apos;editor senza riavvio, le penne a
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="59"/>
         <source>[Automatic]</source>
-        <translation type="unfinished"></translation>
+        <translation>[Automatico]</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="62"/>
         <source>[Suppressed]</source>
-        <translation type="unfinished"></translation>
+        <translation>[Soppresso]</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="101"/>
@@ -31158,7 +31270,7 @@ Livello: </translation>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="697"/>
         <source>Sagitta</source>
-        <translation type="unfinished"></translation>
+        <translation>Freccia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="721"/>
@@ -31171,24 +31283,24 @@ Livello: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="790"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="821"/>
         <source>HYPERBOLA</source>
-        <translation type="unfinished"></translation>
+        <translation>IPERBOLE</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="804"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="824"/>
         <source>Focus 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="805"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="825"/>
         <source>Focus 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuoco 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="812"/>
         <source>Eccentricity</source>
-        <translation type="unfinished"></translation>
+        <translation>Eccentricità</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="816"/>
@@ -31409,7 +31521,7 @@ Livello: </translation>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Linee del motivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
@@ -31420,7 +31532,7 @@ Livello: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1511"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1515"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichetta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1555"/>
@@ -32001,22 +32113,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="59"/>
         <source>Point of rectangle wich will be placed to insertion point. </source>
-        <translation type="unfinished"></translation>
+        <translation>Punto del rettangolo da collocare nel punto di inserimento. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruotato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="66"/>
         <source>If checked, rectangle will be rotated on specified angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il rettangolo viene ruotato dell’angolo specificato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="73"/>
         <source>Angle is Free</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo libero</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="74"/>
@@ -32041,7 +32153,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="83"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il rettangolo viene creato come polilinea anziché come segmenti separati</translation>
     </message>
 </context>
 <context>
@@ -32244,7 +32356,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="374"/>
         <source>Width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="381"/>
@@ -32302,12 +32414,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="37"/>
         <source>Mid-vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Metà del lato verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="38"/>
         <source>Mid-horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Metà del lato orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="39"/>
@@ -32317,27 +32429,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Start Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di aggancio iniziale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="43"/>
         <source>Defines which point of rectangle should be placed into start point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce quale punto del rettangolo viene collocato nella posizione iniziale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>End Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di aggancio finale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="50"/>
         <source>Defines which point of rectangle should be placed into end point position</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce quale punto del rettangolo viene collocato nella posizione finale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
         <source>Rotated</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruotato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="57"/>
@@ -32362,7 +32474,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il rettangolo viene creato come polilinea anziché come segmenti separati</translation>
     </message>
 </context>
 <context>
@@ -32562,7 +32674,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="31"/>
         <source>If checked, quadrangle will be created instead of rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene creato un quadrilatero anziché un rettangolo</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="40"/>
@@ -32587,7 +32699,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="53"/>
         <source>Fixed base angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di base fisso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="53"/>
@@ -32803,12 +32915,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="35"/>
         <source>Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="41"/>
         <source>Edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Lati</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="42"/>
@@ -32833,12 +32945,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="62"/>
         <source>Corners</source>
-        <translation type="unfinished"></translation>
+        <translation>Angoli</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="62"/>
         <source>Controls how corners of rectangle should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica come disegnare gli angoli del rettangolo.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="77"/>
@@ -32848,12 +32960,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="77"/>
         <source>Radius of rounded corners</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio degli angoli arrotondati</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="85"/>
         <source>Snap Shift</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposta punto di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="86"/>
@@ -32868,7 +32980,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="98"/>
         <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, altezza e larghezza indicate definiscono la distanza tra i centri degli archi di raccordo; altrimenti definiscono le dimensioni esterne del rettangolo.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="109"/>
@@ -32919,23 +33031,23 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="38"/>
         <source>Projected position of the point</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione proiettata del punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="41"/>
         <source>Projected:</source>
-        <translation type="unfinished"></translation>
+        <translation>Proiettato:</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="48"/>
         <source>&lt;p&gt;Base point coordinates. &lt;/p&gt;&lt;p&gt;Relative coordinates will be calculated based on this point&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Coordinate del punto base. &lt;/p&gt;&lt;p&gt;Le coordinate relative saranno calcolate a partire da questo punto&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="51"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="328"/>
         <source>Base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto base:</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="71"/>
@@ -32947,7 +33059,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="109"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="966"/>
         <source>Offset by X from base to new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento X dal punto base al nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="112"/>
@@ -32958,12 +33070,12 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="119"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="278"/>
         <source>Absolute Y for new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Y assoluta del nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="154"/>
         <source>Pick Y from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli Y dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="177"/>
@@ -32973,7 +33085,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="836"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1005"/>
         <source>Apply data</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica dati</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="180"/>
@@ -32993,12 +33105,12 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="859"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1028"/>
         <source>Manually specify point on drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica manualmente il punto nel disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="239"/>
         <source>Click to edit absolute Y coordinate for new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare la coordinata Y assoluta del nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="242"/>
@@ -33019,7 +33131,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="294"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="797"/>
         <source>Absolute X for new point</source>
-        <translation type="unfinished"></translation>
+        <translation>X assoluta del nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="297"/>
@@ -33030,7 +33142,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="342"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="937"/>
         <source>Distance between base and new points</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra il punto base e il nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="361"/>
@@ -33040,7 +33152,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="446"/>
         <source>Click to edit distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare la distanza</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="460"/>
@@ -33051,7 +33163,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="485"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1128"/>
         <source>Angle from base to new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dal punto base al nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="501"/>
@@ -33061,13 +33173,13 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="586"/>
         <source>Click to edit angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare l’angolo</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="606"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="638"/>
         <source>Offset by Y from base to new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento Y dal punto base al nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="609"/>
@@ -33077,22 +33189,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="654"/>
         <source>Pick offset Y from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Misura una distanza nel disegno per lo scostamento Y</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="742"/>
         <source>Click to edit offset by Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare lo scostamento Y</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="813"/>
         <source>Pick X from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli X dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="898"/>
         <source>Click to edit absolute X coordinate for new point</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare la coordinata X assoluta del nuovo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="940"/>
@@ -33102,12 +33214,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="982"/>
         <source>Pick offset X from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Misura una distanza nel disegno per lo scostamento X</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1067"/>
         <source>Click to edit offset by X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fare clic per modificare lo scostamento X</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1131"/>
@@ -33137,17 +33249,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1231"/>
         <source>&lt;p&gt;If checked, activates relative coordinates mode that calculates point position using offset from the base point. &lt;/p&gt;&lt;p&gt;Otherwise - absolute coordinates mode.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Se selezionato, calcola la posizione del punto in coordinate relative usando lo scostamento dal punto base. &lt;/p&gt;&lt;p&gt;Altrimenti usa le coordinate assolute.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1234"/>
         <source>By Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Per scostamento</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="91"/>
         <source>Relative point assistant. Use keys to activate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Assistente punto relativo. Tasti di attivazione:</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="92"/>
@@ -33162,27 +33274,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="93"/>
         <source>Offset/Abs X</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento/assoluta X</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="94"/>
         <source>Offset/Abs Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento/assoluta Y</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="95"/>
         <source>Toggle delta/absolute mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Alterna tra modalità scostamento e assoluta</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="95"/>
         <source>Pick input value from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegli il valore da inserire dal disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="96"/>
         <source>Select manually with entered parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona manualmente con i parametri inseriti</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="97"/>
@@ -33192,12 +33304,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="98"/>
         <source>Cancel assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla assistente</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="328"/>
         <source>Relative zero:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zero relativo:</translation>
     </message>
 </context>
 <context>
@@ -33240,22 +33352,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="61"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità originali vengono mantenute; altrimenti vengono rimosse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="68"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="68"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="74"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="74"/>
@@ -33265,22 +33377,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="84"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="85"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, alle entità create vengono applicati gli attributi correnti; altrimenti vengono usati quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="94"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="95"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità create vengono collocate sul livello corrente; altrimenti restano nei livelli originali.</translation>
     </message>
 </context>
 <context>
@@ -33476,22 +33588,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="107"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità originali vengono mantenute; altrimenti vengono rimosse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="114"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="114"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="120"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="120"/>
@@ -33501,22 +33613,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="130"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="131"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, alle entità create vengono applicati gli attributi correnti; altrimenti vengono usati quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="140"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="141"/>
         <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità create vengono collocate sul livello corrente; altrimenti restano nei livelli originali.</translation>
     </message>
 </context>
 <context>
@@ -33663,7 +33775,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
@@ -33696,7 +33808,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="85"/>
@@ -33764,22 +33876,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="64"/>
         <source>If checked, original entities will survive, otherwise they will be removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità originali vengono mantenute; altrimenti vengono rimosse.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie multiple</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="71"/>
         <source>If checked, multiple copies will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, vengono create più copie.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>
         <source>Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>Copie</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="77"/>
@@ -33789,7 +33901,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="87"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="88"/>
@@ -33799,7 +33911,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="97"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="98"/>
@@ -34029,32 +34141,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Import custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa menu personalizzati</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="52"/>
         <source>Export custom menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta menu personalizzati</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="53"/>
         <source>LibreCAD custom menus file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>File dei menu personalizzati LibreCAD (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Import custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa barre degli strumenti personalizzate</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="56"/>
         <source>Export custom toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta barre degli strumenti personalizzate</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="57"/>
         <source>LibreCAD custom toolbars file (*.%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>File delle barre degli strumenti personalizzate LibreCAD (*.%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="132"/>
@@ -34084,33 +34196,33 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="197"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="202"/>
         <source>Configurations Import Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore di importazione delle configurazioni</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="191"/>
         <source>Can&apos;t open provided file for reading. Configurations were not imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile aprire il file indicato in lettura. Le configurazioni non sono state importate.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="198"/>
         <source>Unexpected error during configurations file parsing. Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore imprevisto durante l’analisi del file delle configurazioni. Messaggio: </translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="203"/>
         <source>Unexpected format of file, it does not contains proper LibreCAD data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato del file inatteso: il file non contiene dati LibreCAD validi.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
         <source>Configurations Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importazione delle configurazioni</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="208"/>
         <source>No items to import.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun elemento da importare.</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/settings/lc_settingsexporter.cpp" line="237"/>
@@ -34197,7 +34309,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="60"/>
         <source>Ticks Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di tacche</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="43"/>
@@ -34217,17 +34329,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="53"/>
         <source>Distance between ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra le tacche</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Tick length</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della tacca</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="68"/>
         <source>Length of tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza della tacca</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="74"/>
@@ -34274,12 +34386,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Tick Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto di aggancio della tacca</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="100"/>
         <source>Defines which point of tick should be placed to intersection point with selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica quale punto della tacca collocare nell’intersezione con l’entità selezionata.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
@@ -34289,7 +34401,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="107"/>
         <source>Offset of tick snap point to intersection point</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento del punto di aggancio della tacca rispetto all’intersezione</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="116"/>
@@ -34304,32 +34416,37 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Edge Tick</source>
-        <translation type="unfinished"></translation>
+        <translation>Tacche alle estremità</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="123"/>
         <source>Defines how ticks on entity edges should be placed. </source>
-        <translation type="unfinished"></translation>
+        <translation>Specifica come posizionare le tacche alle estremità dell’entità.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start Circle Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale sul cerchio</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="131"/>
         <source>Start angle for circle from which ticks will start</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo iniziale sul cerchio da cui iniziano le tacche</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
         <source>Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Dividi</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="138"/>
         <source>If checked, selected entity will be divided by tick intersection points</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
+        <source>Count of ticks between edges of selected entity</source>
+        <translation>Numero di tacche tra le estremità dell’entità selezionata</translation>
     </message>
 </context>
 <context>
@@ -34515,7 +34632,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="33"/>
         <source>Use custom segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti personalizzato</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="34"/>
@@ -34525,7 +34642,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="43"/>
         <source>Segments number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di segmenti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="43"/>
@@ -34535,7 +34652,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="49"/>
         <source>To polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Come polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="50"/>
@@ -34550,22 +34667,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="57"/>
         <source>If unchecked, original spline will be removed, otherwise it will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Se non selezionata, la spline originale viene rimossa; altrimenti viene mantenuta.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="66"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="67"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, per le entità create vengono usati gli attributi correnti; altrimenti vengono usati quelli originali.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="76"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="77"/>
@@ -34641,7 +34758,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="31"/>
         <source>Spline degree</source>
-        <translation type="unfinished"></translation>
+        <translation>Grado della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="31"/>
@@ -34651,12 +34768,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="38"/>
         <source>Fit points</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti di adattamento</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="39"/>
         <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and ordinary spline will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i vertici della polilinea sono usati come punti di adattamento per creare una spline per punti. Altrimenti sono usati come punti di controllo per una spline ordinaria</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="44"/>
@@ -34676,22 +34793,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="51"/>
         <source>If unchecked, original polyline will be removed, otherwise it will survive</source>
-        <translation type="unfinished"></translation>
+        <translation>Se non selezionata, la polilinea originale viene rimossa; altrimenti viene mantenuta</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="60"/>
         <source>Current attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributi correnti</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="61"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, per le entità create vengono usati gli attributi correnti; altrimenti vengono usati quelli originali</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="70"/>
         <source>Current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello corrente</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="71"/>
@@ -34754,7 +34871,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="95"/>
         <source>Degree:</source>
-        <translation type="unfinished"></translation>
+        <translation>Grado:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="102"/>
@@ -34772,7 +34889,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="33"/>
         <source>Spline degree</source>
-        <translation type="unfinished"></translation>
+        <translation>Grado della spline</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="33"/>
@@ -34782,7 +34899,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="40"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiuso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="40"/>
@@ -34792,7 +34909,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="46"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="46"/>
@@ -34802,7 +34919,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="51"/>
         <source>Generic commands for spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi generali per la spline</translation>
     </message>
 </context>
 <context>
@@ -34815,7 +34932,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="56"/>
         <source>Degree:</source>
-        <translation type="unfinished"></translation>
+        <translation>Grado:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="72"/>
@@ -34830,7 +34947,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="97"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiuso</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="110"/>
@@ -34840,7 +34957,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="113"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
 </context>
 <context>
@@ -35049,27 +35166,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="31"/>
         <source>If checked, symmetric star will be created</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, viene creata una stella simmetrica.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="37"/>
         <source>Rays number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punte</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="37"/>
         <source>Number of rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di punte della stella</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="43"/>
         <source>Round outer</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotonda i vertici esterni</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="43"/>
         <source>If checked, outer edges will be rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i vertici esterni vengono arrotondati.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="50"/>
@@ -35079,17 +35196,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="50"/>
         <source>Radius for outer rays (edges)</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio di arrotondamento dei vertici esterni</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="54"/>
         <source>Round inner</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrotonda i vertici interni</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="54"/>
         <source>If checked, inner edges will be rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i vertici interni vengono arrotondati.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="61"/>
@@ -35099,17 +35216,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="61"/>
         <source>Radius for inner edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio di arrotondamento dei vertici interni</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="65"/>
         <source>As polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Come polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="65"/>
         <source>If checked, the star will be drawn as polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, la stella viene disegnata come polilinea.</translation>
     </message>
 </context>
 <context>
@@ -36887,12 +37004,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Barra spaziatrice: ripristina la modalità di aggancio normale</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Barra spaziatrice: imposta temporaneamente la modalità di aggancio su aggancio libero</translation>
     </message>
 </context>
 <context>
@@ -41483,22 +41600,22 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>Segna su ogni barra di scorrimento l’estensione del disegno che si trova fuori dalla vista e ne indica gli intervalli e la distanza nel suggerimento della barra di scorrimento, così da poter ritrovare il disegno dopo un ampio spostamento.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i limiti del disegno nelle barre di scorrimento</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea del bordo del riquadro di selezione sovrapposto (modalità normale)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea invertito:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41508,227 +41625,227 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo di linea del bordo del riquadro di selezione sovrapposto (modalità invertita)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Comportamento dell’aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata e «Aggancia alla griglia» è attivo, l’aggancio avviene all’intersezione più vicina tra il raggio angolare e le linee della griglia. Altrimenti il passo angolare è di 90 gradi.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> Aggancia alle linee della griglia se «Aggancia alla griglia» è attivo</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionato, l’aggancio angolare della barra degli strumenti si applica solo quando il cursore è vicino al passo angolare impostato.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggancio angolare morbido</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sensibilità dell’aggancio morbido:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza angolare massima dal passo angolare entro cui si applica l’aggancio della barra degli strumenti.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento di base delle etichette delle entità guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Entità guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Se selezionata, vengono mostrate anche le entità guida lontane dal cursore e fuori dalla portata di aggancio. Questo può offrire una visione migliore di tutti i punti di aggancio possibili, ma in alcuni casi può affollare la vista con entità guida. &lt;br/&gt;Altrimenti sono visibili solo le entità guida entro la portata di aggancio.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le entità guida fuori dalla portata di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione in punti del carattere usato per le etichette delle entità guida.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Possibile punto di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore del punto di aggancio possibile</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del carattere delle etichette delle entità guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore dei punti guida dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore delle entità guida usate nell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punto guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Scostamento in pixel dell’etichetta guida dal punto di aggancio possibile</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, vengono mostrate le etichette delle entità guida dell’aggancio visuale. Altrimenti le etichette non vengono mostrate.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le etichette sulle entità guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Entità del documento coinvolta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore delle entità del documento aggiunte esplicitamente all’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del possibile punto di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione in pixel del marcatore di un possibile punto di aggancio (ad esempio un’intersezione)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del punto evidenziato</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2282"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del marcatore usato per un punto guida aggiunto al sistema di aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione del punto guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2302"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza di cattura dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione in pixel del marcatore dei punti guida dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza in coordinate dello schermo usata per catturare le entità guida dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2350"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Comportamento dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il punto di aggancio richiesto dal comando e specificato dall’utente viene aggiunto automaticamente all’aggancio visuale. Altrimenti deve essere aggiunto manualmente.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2359"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi automaticamente il punto agganciato all’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La soluzione di aggancio visuale viene cancellata facendo clic con &lt;span style=" font-weight:700;"&gt;Ctrl+pulsante centrale del mouse&lt;/span&gt;. &lt;br/&gt;Se selezionata, può essere cancellata anche con un clic del &lt;span style=" font-weight:700;"&gt;pulsante destro del mouse&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>Consenti di cancellare la soluzione di aggancio visuale con il pulsante destro del mouse</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2376"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, le entità guida vengono aggiunte solo per l’ultimo punto agganciato.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2379"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi guide solo per l’ultimo punto</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i punti vengono aggiunti manualmente come punti guida quando il cursore è sopra di essi e il tasto Ctrl è premuto. Altrimenti è sufficiente posarvi il cursore.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunta manuale dei punti con il tasto Ctrl</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempi dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritardo di aggiunta o rimozione del punto</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il tempo in millisecondi durante il quale il mouse deve rimanere su un punto di aggancio prima che venga aggiunto come punto guida al sistema di aggancio visuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41740,117 +41857,117 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Definisce il tempo durante il quale il mouse deve rimanere su un punto di aggancio proiettato prima che venga aggiunto come punto guida al sistema di aggancio visuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritardo di aggiunta di un possibile punto di aggancio</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritardo di aggiunta o rimozione dell’entità</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2473"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo durante il quale il puntatore deve rimanere su un’entità del documento prima che venga aggiunta all’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Contenuto dell’aggancio visuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata, l’aggancio visuale considera anche i raggi dai punti guida a intervalli angolari, analogamente all’aggancio angolare.&lt;/p&gt;&lt;p&gt;Altrimenti, per i vertici vengono considerati solo i raggi verticali e orizzontali.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggi a intervalli angolari per i punti guida</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, i cerchi guida per le distanze tra i punti guida vengono inclusi nell’aggancio visuale. Altrimenti vengono ignorati.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerchi di distanza dinamici per i punti</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata, l’aggancio visuale crea anche raggi guida alle estremità delle linee del documento aggiunte all’aggancio visuale, a intervalli angolari relativi all’angolo della linea stessa.&lt;/p&gt;&lt;p&gt;Altrimenti, per i vertici vengono considerati solo i raggi tangenti e normali.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggi a intervalli angolari relativi per le linee</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata e se sono attive entrambe le modalità «Distanza di aggancio» e «Aggancia al centro», vengono creati raggi guida tangenti tra i cerchi di distanza creati per i punti guida.&lt;/p&gt;&lt;p&gt;Altrimenti non vengono creati raggi tangenti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggi tangenti per i cerchi di distanza</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Assistente per l’inserimento di punti relativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2580"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore di sfondo della finestra dell’assistente per l’inserimento di punti relativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2603"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione in punti del carattere dell’assistente per l’inserimento di punti relativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Se selezionata, la modalità di inserimento delle coordinate utilizzata viene salvata e riproposta dall’assistente al successivo utilizzo.&lt;/p&gt;&lt;p&gt;Altrimenti viene usata la modalità specificata esplicitamente.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ricorda l’ultima modalità di coordinate utilizzata</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2632"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>Colore del carattere dell’assistente per l’inserimento di punti relativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2702"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Carattere della finestra dell’assistente per l’inserimento di punti relativi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Se selezionata, all’avvio l’assistente usa la modalità a coordinate relative (scostamento). &lt;br/&gt;Altrimenti richiede coordinate assolute.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia in modalità scostamento delle coordinate</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sfondo:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4928"/>
@@ -41870,122 +41987,122 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascondi i file di backup e salvataggio automatico</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, il rilascio del pulsante del mouse termina le operazioni di spostamento occasionale, per cui basta un solo clic. Altrimenti il primo clic avvia lo spostamento e il secondo lo conclude.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>Termina lo spostamento occasionale di entità o punti di riferimento al rilascio del pulsante del mouse</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, la finestra di selezione delle entità viene definita tenendo premuto il pulsante sinistro del mouse. Altrimenti si usano due clic per gli angoli (modalità classica di LibreCAD).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona gli oggetti nella finestra con il pulsante del mouse premuto</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>Informazioni sui comandi della riga di comando</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, gli alias dei comandi vengono mostrati accanto alle voci di menu.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i comandi nelle voci di menu</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, richiamare dall’interfaccia azioni associate a comandi mostra il comando nel pannello dei comandi.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il comando nel pannello dei comandi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni predefinite del disegno rapido</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Profondità del segno di apertura:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza dei segni perpendicolari disegnati ai lati di un’apertura nel muro (comando 'o' / 'opening' di Disegno rapido).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza di scostamento della finestra:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tra la linea del muro e la linea interna della finestra nella modalità finestra di Disegno rapido (comando 'w' / 'window').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore dell’anta:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore dell’anta nella modalità porta di Disegno rapido. Impostare 0 per rappresentare l’anta con una sola linea.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo di apertura della porta:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Angolo dell’arco di apertura nella modalità porta di Disegno rapido. 90 gradi disegnano un quarto di cerchio; 45 gradi un arco più piccolo.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rappresentazione della porta:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stile del simbolo della porta. 'Solo anta e arco di apertura' disegna l’anta e l’arco. 'Anta, arco e linea di apertura' aggiunge una linea retta lungo tutta l’apertura.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo anta e arco di apertura</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>Anta, arco e linea di apertura</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>Strumenti CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -41995,17 +42112,17 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se selezionata, tutti gli strumenti vengono mostrati in un unico gruppo per usare più efficacemente lo spazio sullo schermo.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra tutti gli strumenti in un unico pannello</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Interfaccia utente</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42020,12 +42137,12 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se attivata, il titolo della finestra principale include anche la versione dell’applicazione.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la versione nel titolo della finestra principale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
@@ -43351,7 +43468,7 @@ così il valore di passaggio predefinito richiesto per la cottura</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="138"/>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Scambio Disegno %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="146"/>
@@ -43431,88 +43548,88 @@ così il valore di passaggio predefinito richiesto per la cottura</translation>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1352"/>
         <source>View X %1..%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista X %1..%2</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1353"/>
         <source>View Y %1..%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista Y %1..%2</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1358"/>
         <source>The drawing is empty · %1</source>
         <comment>scrollbar tooltip: %1 is the view&apos;s range</comment>
-        <translation type="unfinished"></translation>
+        <translation>Il disegno è vuoto · %1</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1365"/>
         <source>Drawing X %1..%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Disegno X %1..%2</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1366"/>
         <source>Drawing Y %1..%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Disegno Y %1..%2</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
         <source>less than 0.1 view widths</source>
-        <translation type="unfinished"></translation>
+        <translation>meno di 0,1 larghezze della vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
         <source>less than 0.1 view heights</source>
-        <translation type="unfinished"></translation>
+        <translation>meno di 0,1 altezze della vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
         <source>≈%1 view widths</source>
-        <translation type="unfinished"></translation>
+        <translation>≈%1 larghezze della vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
         <source>≈%1 view heights</source>
-        <translation type="unfinished"></translation>
+        <translation>≈%1 altezze della vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
         <source>view spans the drawing&apos;s X range</source>
-        <translation type="unfinished"></translation>
+        <translation>la vista copre l’intervallo X del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
         <source>view spans the drawing&apos;s Y range</source>
-        <translation type="unfinished"></translation>
+        <translation>la vista copre l’intervallo Y del disegno</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
         <source>drawing&apos;s X range is in view</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo X del disegno interseca la vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
         <source>drawing&apos;s Y range is in view</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo Y del disegno interseca la vista</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1388"/>
         <source>drawing&apos;s X range is %1 to the left (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo X del disegno si trova %1 a sinistra (%2)</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1389"/>
         <source>drawing&apos;s Y range is %1 down (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo Y del disegno si trova %1 in basso (%2)</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1394"/>
         <source>drawing&apos;s X range is %1 to the right (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo X del disegno si trova %1 a destra (%2)</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1395"/>
         <source>drawing&apos;s Y range is %1 up (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>l’intervallo Y del disegno si trova %1 in alto (%2)</translation>
     </message>
     <message>
         <location filename="../src/ui/view/qg_graphicview.cpp" line="1399"/>
@@ -43734,22 +43851,22 @@ Il contenuto di un livello di costruzione non dovrebbe apparire in stampa.</tran
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
         <source>Hidden (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (molto piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
         <source>Hidden (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
         <source>Hidden (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nascosta (grande)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
@@ -43799,22 +43916,22 @@ Il contenuto di un livello di costruzione non dovrebbe apparire in stampa.</tran
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
         <source>Phantom</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
         <source>Phantom (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (molto piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
         <source>Phantom (small)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (piccola)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
         <source>Phantom (large)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fantasma (grande)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
@@ -44445,7 +44562,7 @@ Vuoi sovrascrivere?</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="468"/>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Scambio Disegno %1</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="473"/>
@@ -44783,7 +44900,7 @@ Vuoi sovrascrivere?</translation>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
         <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file DXF originale di vecchio formato è protetto. Salva il disegno recuperato in un altro file.</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="12453"/>
@@ -48901,6 +49018,40 @@ Please check the filename and permissions.</source>
         <source>mtrim</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
+        <source>Paper settings</source>
+        <translation>Impostazioni carta</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Il formato della carta e/o i margini sono stati modificati!</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Applicare le modifiche al disegno corrente?</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Impostazioni disegno:
+	dimensioni: %1 x %2 (%3)
+	margini: %4, %5, %6, %7
+
+Impostazioni stampante:
+	dimensioni: %8 x %9 (%10)
+	margini: %11, %12, %13, %14
+</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -50067,7 +50218,7 @@ Fine: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1361"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Visuale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1365"/>
@@ -50084,17 +50235,17 @@ Fine: (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1377"/>
         <source>Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Orizzontale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1380"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Semiretta angolare</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1391"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Semiretta ad angolo relativo</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1402"/>
@@ -50105,37 +50256,37 @@ Fine: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1405"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Semiretta</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1408"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Da punto a punto</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1411"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Da punto a punto ortogonale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1414"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente all’estremità</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1417"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normale all’estremità</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1420"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente 1</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1423"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente 2</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
@@ -50152,17 +50303,17 @@ Fine: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza (specificata)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1435"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza tangenziale (specificata)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1438"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza (punto)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1441"/>
@@ -50174,43 +50325,43 @@ Fine: (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1444"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Normale relativa</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1447"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Distanza relativa</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1450"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>X relativa</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1453"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Y relativa</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1456"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Angolo relativo</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1459"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Vincolo orizzontale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1462"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Vincolo verticale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1647"/>
@@ -50419,4 +50570,155 @@ Fine: (%8 , %9)</translation>
     </message>
 </context>
 
+<context>
+    <name>LC_PropertiesEditingWidgetSpline</name>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Invalid Input</source>
+        <translation>Valore non valido</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Please enter a valid number.</source>
+        <translation>Inserire un numero valido.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot Vector Adjusted</source>
+        <translation>Vettore dei nodi modificato</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
+        <translation>La dimensione del vettore dei nodi non corrisponde. È stato rigenerato un vettore dei nodi uniforme.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Invalid Knot</source>
+        <translation>Nodo non valido</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Knot vector must be non-decreasing</source>
+        <translation>Il vettore dei nodi deve essere non decrescente</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot Remove</source>
+        <translation>Impossibile rimuovere</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot remove control point: minimum number required.</source>
+        <translation>Impossibile rimuovere il punto di controllo: è richiesto un numero minimo di punti.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
+        <source>Add before</source>
+        <translation>Aggiungi prima</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
+        <source>Add after</source>
+        <translation>Aggiungi dopo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
+        <source>Delete</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
+        <source>Degree must be 1-6</source>
+        <translation>Il grado deve essere compreso tra 1 e 6.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
+        <source>The spline operation could not be completed.</source>
+        <translation>Impossibile completare l’operazione sulla spline.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_LayoutTabBar</name>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
+        <source>Model</source>
+        <translation>Modello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
+        <source>(unnamed)</source>
+        <translation>(senza nome)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Errore di sintassi nell’espressione</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Il fattore di zoom richiesto è fuori intervallo. Lo zoom non è stato modificato</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawGDTFeatureControlFrame</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
+        <source>Specify features data</source>
+        <translation>Specificare i dati delle caratteristiche</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
+        <source>Specify feature control frame insertion point</source>
+        <translation>Specificare il punto di inserimento del riquadro di tolleranza</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionUCSCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
+        <source>Specify origin point</source>
+        <translation>Specificare il punto di origine</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
+        <source>Specify direction point for X axis</source>
+        <translation>Specificare il punto che definisce la direzione dell'asse X</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayerToggle</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
+        <source>Select entity to activate layer</source>
+        <translation>Selezionare un'entità per attivarne il livello</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
+        <source>Select entity to toggle layer lock</source>
+        <translation>Selezionare un'entità per bloccare o sbloccare il suo livello</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
+        <source>Select entity to hide other layers</source>
+        <translation>Selezionare un'entità per nascondere gli altri livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
+        <source>Select entity to toggle layer visibility</source>
+        <translation>Selezionare un'entità per mostrare o nascondere il suo livello</translation>
+    </message>
+</context>
 </TS>

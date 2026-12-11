@@ -125,6 +125,10 @@ primera base, segunda base, primer objetivo, segundo objetivo.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleccione el punto para el centro del engranaje y presione el botón izquierdo del ratón. A continuación, complete los campos y presione el botón &apos;Aceptar&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione el centro del engranaje</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>No se puede abrir el archivo %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Preparando la importación de puntos.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +850,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>DEBE ser una línea, un círculo o un arco</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccione solo una entidad.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Interior</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Activadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupciones - Activadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +972,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>No se pudo abrir el archivo</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidad:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línea</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilínea</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Seleccionar objetos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selección: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1108,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibujar un engranaje</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Error de formato en %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
     </message>
 </context>
 <context>

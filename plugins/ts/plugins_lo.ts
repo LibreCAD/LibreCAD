@@ -127,6 +127,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>ເລືອກຈຸດໃຈກາງຂອງເຟືອງ ແລະ ກົດປຸ່ມເມົ້າຊ້າຍ.
 ຈາກນັ້ນ ປ້ອນຂໍ້ມູນໃສ່ຊ່ອງຕ່າງໆ ແລະ ກົດປຸ່ມ &apos;ຍອມຮັບ&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ເລືອກຈຸດສູນກາງຂອງເຟືອງ</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -662,6 +666,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ບໍ່ສາມາດເປີດໄຟລ໌ %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ຂໍ້ມູນ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>ກຳລັງກະກຽມນຳເຂົ້າຈຸດ.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -840,6 +856,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ຕ້ອງເປັນ ເສັ້ນຊື່, ວົງມົນ ຫຼື ເສັ້ນໂຄ້ງ</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ເລືອກພຽງໜຶ່ງວັດຖຸເທົ່ານັ້ນ.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -936,6 +956,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ທາງໃນ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ຂີດໝາຍ - ເປີດ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ການຕັດ - ເປີດ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -953,6 +981,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>ບໍ່ສາມາດເປີດໄຟລ໌ໄດ້</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ປະເພດອົງປະກອບ:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ຈຸດ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ເສັ້ນ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ເສັ້ນຕໍ່ເນື່ອງ</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ເລືອກອົງປະກອບ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ສົ່ງອອກ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ເລືອກແລ້ວ: %1</translation>
     </message>
 </context>
 <context>
@@ -1061,6 +1117,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ແຕ້ມເຟືອງ</translation>
     </message>
 </context>
 <context>
@@ -1196,6 +1256,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>ຮູບແບບຜິດພາດໃນ %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ຂໍ້ມູນ</translation>
     </message>
 </context>
 <context>

@@ -21279,9 +21279,9 @@ DRW_LType lineTypeToDrw(const std::string &name, const std::string &description,
   return record;
 }
 
-// The table holds the drawing's definition; the archived record stands in
-// for it only while the two agree, so a definition changed in the program
-// is the one saved. A twin spelling is another record, not this entry's.
+// The archived record is reused while it agrees with the drawing's table.
+// An explicit replacement also discards segments the drawing cannot model.
+// Twin spellings keep their own records.
 const LC_LineType *changedLineTypeDefinition(const RS_Graphic *graphic,
                                              const DRW_LType &archived) {
   if (graphic == nullptr)
@@ -21292,7 +21292,8 @@ const LC_LineType *changedLineTypeDefinition(const RS_Graphic *graphic,
       normalizeDwgTableName(entry->name.toStdString()) !=
           normalizeDwgTableName(archived.name))
     return nullptr;
-  if (entry->description.toStdString() != archived.desc)
+  if (entry->definitionReplaced ||
+      entry->description != QString::fromUtf8(archived.desc.c_str()))
     return entry;
   if (entry->pattern.size() != archived.path.size())
     return entry;
@@ -21400,32 +21401,37 @@ void RS_FilterDXFRW::writeLTypes() {
     if (!emittedNames.insert(normalizeDwgTableName(entry.first)).second)
       continue;
     DRW_LType ltype = entry.second;
-    if (ltype.path.empty() && ltype.segments.empty()) {
+    if (const auto *changed = changedLineTypeDefinition(m_graphic, ltype);
+        changed != nullptr && !changed->definitionReplaced &&
+        changed->pattern == ltype.path) {
+      ltype.desc = changed->description.toStdString();
+    } else if (ltype.path.empty() && ltype.segments.empty()) {
       // A record that only names a line type takes the dashes an insert or
-      // a paste gave its entry: the entry is spelt as the record and no
-      // record gave it those dashes. It is rebuilt around its own table
-      // entry part, because a parsed group 73 pins the size.
-      const LC_LineType *lineType =
-          m_graphic->findLineType(QString::fromUtf8(entry.first.c_str()));
-      if (lineType != nullptr && !lineType->pattern.empty() &&
-          normalizeDwgTableName(lineType->name.toStdString()) ==
-              normalizeDwgTableName(entry.first) &&
-          dashedNames.count(lineType->name.toStdString()) == 0) {
+      // a paste or a reload gave its entry: the entry is spelt as the
+      // record and no record gave it those dashes. It is rebuilt around
+      // its own table entry part, because a parsed group 73 pins the size.
+      if (changed != nullptr && !changed->pattern.empty() &&
+          dashedNames.count(changed->name.toStdString()) == 0) {
+        const auto description =
+            changed->description == QString::fromUtf8(ltype.desc.c_str())
+                ? ltype.desc
+                : changed->description.toStdString();
         DRW_LType dashed =
-            lineTypeToDrw(ltype.name, ltype.desc, lineType->pattern);
+            lineTypeToDrw(ltype.name, description, changed->pattern);
         static_cast<DRW_TableEntry &>(dashed) = ltype;
         dashed.alignment = ltype.alignment;
         dashed.xrefBlockHandle = ltype.xrefBlockHandle;
         ltype = dashed;
       }
-    } else if (const LC_LineType *changed =
-                   changedLineTypeDefinition(m_graphic, ltype)) {
+    } else if (changed != nullptr) {
       // The table's definition replaced the record's; the record's table
       // entry part still names the object the file references.
       DRW_LType rewritten =
           lineTypeToDrw(changed->name.toStdString(),
                         changed->description.toStdString(), changed->pattern);
       static_cast<DRW_TableEntry &>(rewritten) = ltype;
+      rewritten.alignment = ltype.alignment;
+      rewritten.xrefBlockHandle = ltype.xrefBlockHandle;
       ltype = rewritten;
     }
     (void)writeLTypeRecord(ltype);

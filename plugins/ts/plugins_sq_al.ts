@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse është zgjedhur 'Ruaj objektet origjinale',
+Rreshtimi do t'i kopjojë objektet e zgjedhura në vend që t'i lëvizë.
+
+Nëse është zgjedhur 'Specifiko pikët bazë së pari',
+Rreshtimi do të kërkojë pikat e rreshtimit në këtë rend:
+pika e parë bazë, pika e dytë bazë, pika e parë e synimit, pika e dytë e synimit.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Zgjidhni pikën për qendrën e ingranazhit dhe shtypni butonin e majtë të miut. Pastaj plotësoni fushët dhe shtypni butonin &apos;Prano&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zgjidhni qendrën e ingranazhit</translation>
     </message>
 </context>
 <context>
@@ -384,42 +393,42 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation type="unfinished"></translation>
+        <translation>VIJËZIM</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation type="unfinished"></translation>
+        <translation>VIJË TREGUESE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
         <source>DIMALIGNED</source>
-        <translation type="unfinished"></translation>
+        <translation>KUOTË E RRESHTUAR</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="247"/>
         <source>DIMLINEAR</source>
-        <translation type="unfinished"></translation>
+        <translation>KUOTË LINEARE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="250"/>
         <source>DIMRADIAL</source>
-        <translation type="unfinished"></translation>
+        <translation>KUOTË RREZEJE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="253"/>
         <source>DIMDIAMETRIC</source>
-        <translation type="unfinished"></translation>
+        <translation>KUOTË DIAMETRI</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="256"/>
         <source>DIMANGULAR</source>
-        <translation type="unfinished"></translation>
+        <translation>KUOTË KËNDORE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="259"/>
         <source>UNKNOWN</source>
-        <translation type="unfinished"></translation>
+        <translation>PANJOHUR</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nuk mund të hapet skeda %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Po përgatitet importimi i pikave.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>DUHET të jetë vijë, rreth ose hark</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Zgjidhni vetëm një objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Brenda</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Shenjat - Ndezur</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Ndërprerjet - Ndezur</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Nuk mund të hapë skedarin</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Lloji i objektit:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pikë</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vijë</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinjë</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Zgjidhni objektet</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporto</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Përzgjedhja: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Anulo</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Vizato një ingranazh</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Format i gabuar në %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
     </message>
 </context>
 <context>

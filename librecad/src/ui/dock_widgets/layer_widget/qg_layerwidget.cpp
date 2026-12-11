@@ -285,7 +285,7 @@ QG_LayerWidget::QG_LayerWidget(LC_ActionGroupManager* actionGroupManager, const 
     m_layerView->setShowGrid(false); // fixme - sand - add to options!*/
 
 #ifndef DONT_FORCE_WIDGETS_CSS
-    m_layerView->setStyleSheet("QWidget {background-color: white;}  QScrollBar{ background-color: none }");
+    m_layerView->setStyleSheet("QScrollBar{ background-color: none }");
 #endif
 
     auto* lay = new QVBoxLayout(this);

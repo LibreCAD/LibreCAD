@@ -1727,6 +1727,12 @@ set (SHARED_SOURCES
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.h
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.h
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.cpp
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.h
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.cpp
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.h
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.cpp
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.h
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.h
      librecad/src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp
@@ -2418,6 +2424,7 @@ target_compile_definitions(librecad_filter_compile_check PRIVATE
 )
 
 if (WIN32)
+    target_link_libraries(librecad_lib PRIVATE dwmapi)
     target_compile_definitions (librecad_lib PRIVATE _USE_MATH_DEFINES)
     target_compile_definitions(librecad_filter_compile_check PRIVATE
         _USE_MATH_DEFINES)
@@ -2637,7 +2644,7 @@ install(FILES ${QM_FILES}
     DESTINATION "${LIBRECAD_DATA_INSTALL_DIR}/qm" COMPONENT Resources
 )
 
-foreach(resource_dir fonts patterns library)
+foreach(resource_dir fonts patterns library stylesheets styling)
     install(DIRECTORY "librecad/support/${resource_dir}/"
         DESTINATION "${LIBRECAD_DATA_INSTALL_DIR}/${resource_dir}" COMPONENT Resources)
 endforeach()
@@ -3039,6 +3046,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp
@@ -3048,6 +3056,10 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_propertieseditingwidgetinserttests.cpp
         librecad/src/ui/dock_widgets/block_widget/tests/lc_blockwidget_filter_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgoptionsdrawingtests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgloadlinetypes_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlglinetypeeditor_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgexportlinetypes_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         librecad/src/ui/dialogs/settings/options_widget/tests/lc_stylesheetoptiontests.cpp
         librecad/src/ui/dock_widgets/layers_tree/tests/lc_layertreewidget_tests.cpp
         librecad/src/ui/dock_widgets/layers_tree/tests/lc_layertreemodel_tests.cpp
@@ -4133,7 +4145,12 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgloadlinetypes_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlglinetypeeditor_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgexportlinetypes_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)
     # Later rungs test widgets whose headers include their uic output.
@@ -4172,6 +4189,17 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
+    target_sources(librecad_translation_fallback_tests PRIVATE
+        librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
+        librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
+        librecad/src/ui/dialogs/file/export/image/tests/qg_imageoptions_translation_tests.cpp)
+    target_include_directories(librecad_translation_fallback_tests PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
+    target_compile_definitions(librecad_translation_fallback_tests PRIVATE
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+        LIBRECAD_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp
@@ -4482,6 +4510,10 @@ if (BUILD_TESTS)
                 "[lc-offsetcurve][import-session][snapshot][identity]" --reporter compact)
         set_tests_properties(librecad_offset_import_identity_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_translation_fallback_tests
+            COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)
+        set_tests_properties(librecad_translation_fallback_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_hatch_tests
             COMMAND $<TARGET_FILE:librecad_hatch_tests>

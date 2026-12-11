@@ -85,10 +85,11 @@ QString bracketedField(const QString& line) {
 }
 
 void appendIssue(LC_LinFile::ReadResult& result, LC_LinFile::Issue::Kind kind,
-                 int line, const QString& text) {
+                 int line, const QString& name, const QString& text) {
     LC_LinFile::Issue issue;
     issue.kind = kind;
     issue.line = line;
+    issue.name = name;
     issue.text = text;
     result.issues.push_back(issue);
 }
@@ -145,7 +146,7 @@ LC_LinFile::ReadResult LC_LinFile::read(const QByteArray& data, double scale) {
         if (!pending.valid) {
             return;
         }
-        appendIssue(result, Issue::Kind::MissingPattern, pending.line, pending.name);
+        appendIssue(result, Issue::Kind::MissingPattern, pending.line, pending.name, pending.name);
         pending.valid = false;
     };
 
@@ -179,11 +180,11 @@ LC_LinFile::ReadResult LC_LinFile::read(const QByteArray& data, double scale) {
             continue;
         }
         if (!isPatternLine(line)) {
-            appendIssue(result, Issue::Kind::UnknownLine, lineNumber, line);
+            appendIssue(result, Issue::Kind::UnknownLine, lineNumber, QString(), line);
             continue;
         }
         if (!pending.valid) {
-            appendIssue(result, Issue::Kind::OrphanPattern, lineNumber, line);
+            appendIssue(result, Issue::Kind::OrphanPattern, lineNumber, QString(), line);
             continue;
         }
 
@@ -193,23 +194,23 @@ LC_LinFile::ReadResult LC_LinFile::read(const QByteArray& data, double scale) {
         pending.valid = false;
 
         if (LC_LineType::checkName(record.name) != LC_LineType::NameCheck::Ok) {
-            appendIssue(result, Issue::Kind::InvalidName, record.line, record.name);
+            appendIssue(result, Issue::Kind::InvalidName, record.line, record.name, record.name);
             continue;
         }
         if (LC_LineTypeList::isBuiltInName(record.name)) {
-            appendIssue(result, Issue::Kind::BuiltInName, record.line, record.name);
+            appendIssue(result, Issue::Kind::BuiltInName, record.line, record.name, record.name);
             continue;
         }
         const QString key = LC_LineTypeNames::foldName(record.name);
         if (keys.find(key) != keys.end()) {
-            appendIssue(result, Issue::Kind::DuplicateName, record.line, record.name);
+            appendIssue(result, Issue::Kind::DuplicateName, record.line, record.name, record.name);
             continue;
         }
 
         // A bracketed element is a text or a shape this engine cannot draw,
         // and it is not a number whatever the rest of the line holds.
         if (line.contains(QLatin1Char('['))) {
-            appendIssue(result, Issue::Kind::ComplexElement, lineNumber,
+            appendIssue(result, Issue::Kind::ComplexElement, lineNumber, record.name,
                         bracketedField(line));
             continue;
         }
@@ -217,7 +218,7 @@ LC_LinFile::ReadResult LC_LinFile::read(const QByteArray& data, double scale) {
         // before it allocates a field list.
         const qsizetype elementCount = line.count(QLatin1Char(','));
         if (elementCount > kMaxElements) {
-            appendIssue(result, Issue::Kind::TooManyElements, record.line, record.name);
+            appendIssue(result, Issue::Kind::TooManyElements, record.line, record.name, record.name);
             continue;
         }
         const QStringList fields = line.split(QLatin1Char(','), Qt::KeepEmptyParts);
@@ -246,16 +247,16 @@ LC_LinFile::ReadResult LC_LinFile::read(const QByteArray& data, double scale) {
             pattern.push_back(value);
         }
         if (badNumber) {
-            appendIssue(result, Issue::Kind::BadNumber, lineNumber, badText);
+            appendIssue(result, Issue::Kind::BadNumber, lineNumber, record.name, badText);
             continue;
         }
         if (!pattern.empty() && pattern.front() < 0.0) {
-            appendIssue(result, Issue::Kind::FirstElementNotDash, lineNumber,
+            appendIssue(result, Issue::Kind::FirstElementNotDash, lineNumber, record.name,
                         fields.at(1).trimmed());
             continue;
         }
         if (LC_LineTypeNames::canonicalDashes(pattern).empty()) {
-            appendIssue(result, Issue::Kind::CannotDraw, record.line, record.name);
+            appendIssue(result, Issue::Kind::CannotDraw, record.line, record.name, record.name);
             continue;
         }
 
@@ -279,13 +280,14 @@ QByteArray LC_LinFile::write(const std::vector<LC_LineType>& entries,
     std::set<QString> keys;
     for (std::size_t i = 0; i < entries.size(); ++i) {
         const LC_LineType& entry = entries[i];
-        const auto report = [issues, i](Issue::Kind kind, const QString& text) {
+        const auto report = [issues, i, &entry](Issue::Kind kind, const QString& text) {
             if (issues == nullptr) {
                 return;
             }
             Issue issue;
             issue.kind = kind;
             issue.line = static_cast<int>(i) + 1;
+            issue.name = entry.name.trimmed();
             issue.text = text;
             issues->push_back(issue);
         };

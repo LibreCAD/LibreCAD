@@ -55,7 +55,8 @@ void QG_ImageOptionsDialog::init() {
     LC_GROUP_GUARD("Export");
     {
         if (LC_GET_BOOL("UseResolution", true)) {
-            cbResolution->setCurrentIndex(cbResolution->findText(QString("%1").arg(LC_GET_STR("Resolution", "1"))));
+            const QString resolution = LC_GET_STR("Resolution", "1");
+            cbResolution->setCurrentIndex(resolution == "auto" ? 0 : cbResolution->findText(resolution));
         } else {
             leWidth->setText(LC_GET_STR("Width", "640"));
             leHeight->setText(LC_GET_STR("Height", "480"));
@@ -99,7 +100,8 @@ void QG_ImageOptionsDialog::ok() {
     LC_GROUP_GUARD("Export");
     {
         LC_SET("UseResolution", m_useResolution);
-        LC_SET("Resolution", cbResolution->currentText());
+        const QString resolution = cbResolution->currentText();
+        LC_SET("Resolution", resolution == cbResolution->itemText(0) ? QStringLiteral("auto") : resolution);
         LC_SET("Width", leWidth->text());
         LC_SET("Height", leHeight->text());
         LC_SET("BorderLeftRight", leLeftRight->text());
@@ -131,7 +133,7 @@ void QG_ImageOptionsDialog::sizeChanged() {
     if (m_updateEnabled) {
         m_updateEnabled = false;
         m_useResolution = false;
-        cbResolution->setCurrentIndex(cbResolution->findText("auto"));
+        cbResolution->setCurrentIndex(0);
         m_updateEnabled = true;
     }
 }

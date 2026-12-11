@@ -40,6 +40,7 @@ struct LC_LineType {
     enum class Origin : unsigned char { BuiltIn, Imported };
     Origin origin = Origin::Imported;
     bool hasImportedRecord = false; // an archived DRW_LType backs this entry
+    bool definitionReplaced = false; // supersedes the archived definition in full
 
     /// Why an application may not give a line type a name.
     enum class NameCheck : unsigned char {

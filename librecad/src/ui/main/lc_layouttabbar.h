@@ -70,6 +70,9 @@ signals:
      *  to hook custom behavior alongside the handle setter. */
     void tabClicked(std::uint32_t handle);
 
+protected:
+    void changeEvent(QEvent* event) override;
+
 private slots:
     void onTabBarClicked(int index);
     void refreshFromGraphic();

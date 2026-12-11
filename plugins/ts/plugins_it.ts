@@ -125,6 +125,10 @@ primo iniziale, secondo iniziale, primo finale, secondo finale.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleziona il punto centrale dell&apos;ingranaggio e premi il pulsante sinistro del mouse. Quindi, compila i campi e premi il pulsante &apos;Accetta&apos;.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleziona il centro dell’ingranaggio</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Non posso aprire il file %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazione</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Preparazione dell’importazione dei punti.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>DEVE essere una linea, un cerchio o un arco</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleziona una sola entità.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -889,7 +909,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;Nuovo&lt;/i&gt;</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -904,7 +924,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;"Nuovo"&lt;/i&gt;&lt;br&gt;Inserisci il nome&lt;br&gt;per un nuovo livello&lt;br&gt;(se necessario)&lt;br&gt;su cui disegnare le tacche.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="250"/>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Interno</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tacche - Attivate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interruzioni - Attivate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Impossibile aprire il file</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo di entità:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linea</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinea</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Seleziona oggetti</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esporta</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selezione: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Disegna un ingranaggio</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Errore formato in %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazione</translation>
     </message>
 </context>
 <context>

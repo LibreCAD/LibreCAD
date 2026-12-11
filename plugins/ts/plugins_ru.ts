@@ -125,6 +125,10 @@ Align будет копировать, а не перемещать выбран
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Выберите точку для центра шестерни и нажмите левую кнопку мыши. Затем заполните поля и нажмите кнопку «Принять».</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Выберите центр зубчатого колеса</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Невозможно открыть файл %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Ошибка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Информация</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Подготовка к импорту точек.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ДОЛЖНА быть линией, окружностью или дугой</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Выберите только один объект.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Внутри</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Отметки - Вкл.</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Разрывы — Вкл.</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Не удалось открыть файл</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип объекта:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Линия</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полилиния</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Выделить объекты</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Экспорт</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Выбрано: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нарисовать зубчатое колесо</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>ошибка формата в %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Ошибка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Информация</translation>
     </message>
 </context>
 <context>

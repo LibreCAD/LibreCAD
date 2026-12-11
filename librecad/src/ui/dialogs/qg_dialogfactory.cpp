@@ -694,6 +694,11 @@ int QG_DialogFactory::requestOptionsDrawingDialog(RS_Graphic& graphic, const int
     dlg.setGraphic(&graphic);
     dlg.showInitialTab(tabIndex);
     const int result = dlg.exec();
+    if (result == QDialog::Accepted) {
+        if (auto* appWindow = qobject_cast<QC_ApplicationWindow*>(parent)) {
+            appWindow->refreshDrawingLineTypes(graphic);
+        }
+    }
     return result;
 }
 

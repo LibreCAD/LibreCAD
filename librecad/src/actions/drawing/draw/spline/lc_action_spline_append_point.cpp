@@ -263,7 +263,7 @@ void LC_ActionSplineAppendPoint::updateActionPrompt() {
             break;
         }
         case SetControlPoint: {
-            updatePromptTRCancel(tr("Specify control point"), MOD_SHIFT_LC("Append to alternative Endpoint"));
+            updatePromptTRCancel(tr("Specify control point"), MOD_SHIFT_LC(tr("Append to alternative Endpoint")));
             break;
         }
         default:

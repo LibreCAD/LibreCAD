@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>'원래 객체 유지'가 선택된 경우,
+정렬은 선택한 객체를 이동하는 대신 복사합니다.
+
+'기준점 먼저 지정'이 선택된 경우,
+정렬은 다음 순서로 정렬 지점을 묻습니다.
+첫 번째 기준점, 두 번째 기준점, 첫 번째 대상점, 두 번째 대상점.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>기어의 중심점을 선택하고 왼쪽 마우스 버튼을 누릅니다. 그런 다음 필드를 입력하고 &apos;확인&apos; 버튼을 누릅니다.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>기어 중심 선택</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>파일 %1을 열 수 없습니다.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>점 가져오기를 준비하는 중입니다.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>반드시 선, 원 또는 호여야 합니다.</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>객체를 하나만 선택하세요.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -884,7 +909,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;새로 만들기&lt;/i&gt;</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>안쪽</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>틱 - 켬</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>끊기 - 켬</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>파일을 열 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>객체 유형:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>점</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>선</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>폴리라인</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>객체 선택</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>내보내기</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>선택 수: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>취소</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>기어 그리기</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>%1에서 형식 오류가 발생했습니다.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>정보</translation>
     </message>
 </context>
 <context>

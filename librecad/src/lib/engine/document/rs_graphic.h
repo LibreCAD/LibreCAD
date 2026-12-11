@@ -202,6 +202,11 @@ public:
         return m_lineTypeList.isRemoved(name);
     }
     LC_LineType* findLineType(const QString& name) const {return m_lineTypeList.find(name);}
+    /// Replaces an existing entry's definition, keeping its spelling and flags.
+    bool redefineLineType(const QString& name, const std::vector<double>& pattern,
+                          const QString& description, bool replacePattern = true) {
+        return m_lineTypeList.redefine(name, pattern, description, replacePattern);
+    }
     /// Takes the definition of a line type that arrives with a pen, as a paste
     /// takes those of the entities it brings: a copy when the table has no
     /// entry of that name, the dashes when its entry has none. The drawing is

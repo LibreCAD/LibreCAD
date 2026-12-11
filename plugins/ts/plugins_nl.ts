@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Als 'Behoud originele objecten' is aangevinkt,
+kopieert Uitlijnen de geselecteerde objecten in plaats van ze te verplaatsen.
+
+Als 'Geef eerst de basispunten op' is aangevinkt,
+vraagt Uitlijnen om de uitlijnpunten in deze volgorde:
+eerste basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Selecteer het punt voor het middelpunt van het tandwiel en druk op de linker muisknop. Vul vervolgens de velden in en druk op de knop &apos;Accepteren&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecteer het middelpunt van het tandwiel</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Kan het bestand %1 niet openen</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntenimport voorbereiden.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MOET een lijn, cirkel of boog zijn</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selecteer slechts één object.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -934,6 +959,14 @@ markeringen op te tekenen.</translation>
         <source>Inside</source>
         <translation>Binnen</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringen - aan</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Onderbrekingen - aan</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -951,6 +984,34 @@ markeringen op te tekenen.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Kan het bestand niet openen</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objecttype:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lijn</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylijn</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Objecten selecteren</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporteren</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selectie: %1</translation>
     </message>
 </context>
 <context>
@@ -1059,6 +1120,10 @@ markeringen op te tekenen.</translation>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tandwiel tekenen</translation>
     </message>
 </context>
 <context>
@@ -1194,6 +1259,14 @@ markeringen op te tekenen.</translation>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Fout in de opmaak van %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
     </message>
 </context>
 <context>

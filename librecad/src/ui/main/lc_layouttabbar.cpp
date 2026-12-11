@@ -25,6 +25,7 @@
 
 #include <algorithm>
 
+#include <QEvent>
 #include <QHBoxLayout>
 #include <QString>
 #include <QTabBar>
@@ -66,6 +67,13 @@ LC_LayoutTabBar::LC_LayoutTabBar(QWidget* parent)
 }
 
 LC_LayoutTabBar::~LC_LayoutTabBar() = default;
+
+void LC_LayoutTabBar::changeEvent(QEvent* event) {
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange) {
+        rebuildTabs();
+    }
+}
 
 void LC_LayoutTabBar::setGraphic(RS_Graphic* graphic) {
     if (m_graphic == graphic) {
@@ -125,7 +133,7 @@ void LC_LayoutTabBar::rebuildTabs() {
     // so synthesize a fixed first tab with handle == 0 — clicking it
     // calls setActiveLayoutHandle(0) which falls back to legacy margins
     // via activeLayoutMargins().
-    m_tabBar->addTab(QStringLiteral("Model"));
+    m_tabBar->addTab(tr("Model"));
     m_handlesByIndex.push_back(0);
 
     // Sort paper-space layouts by tabOrder (AutoCAD convention).  The
@@ -144,7 +152,7 @@ void LC_LayoutTabBar::rebuildTabs() {
 
     for (const LC_Layout* layout : sorted) {
         const QString name = layout->name.empty()
-            ? QStringLiteral("(unnamed)")
+            ? tr("(unnamed)")
             : QString::fromStdString(layout->name);
         m_tabBar->addTab(name);
         m_handlesByIndex.push_back(layout->handle);

@@ -125,6 +125,10 @@ pierwszy punkt bazowy, drugi punku bazowy, pierwszy punkt docelowy, drugi punkt 
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Wybierz punkt dla środka koła zębatego i naciśnij lewy przycisk myszy. Następnie wypełnij pola i naciśnij przycisk „Akceptuj”.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Wybierz środek koła zębatego</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nie można otworzyć pliku %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Błąd</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacja</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Przygotowywanie importu punktów.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Musi to być linia, okrąg lub łuk</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Wybierz tylko jeden obiekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Wewnątrz</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Podział - Włączony</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Przerwy - Włączone</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Nie można otworzyć pliku</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ obiektu:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linia</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinia</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Wybierz obiekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportuj</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Zaznaczono: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rysuj koło zębate</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>błąd formatu w %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Błąd</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacja</translation>
     </message>
 </context>
 <context>

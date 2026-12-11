@@ -125,6 +125,10 @@ első bázis, második bázis, első cél, második cél.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Válassza ki a fogaskerék közepontjának megfelelő pontot, majd nyomja meg a bal egérgombot. Ezután töltse ki a mezőket, és nyomja meg az „Elfogad” gombot.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Válassza ki a fogaskerék középpontját</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nem lehet megnyitni a(z) %1 fájlt</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pontok importálásának előkészítése.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Vonalnak, körnek vagy ívnek kell lennie</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Csak egy elemet válasszon ki.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Belül</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Jelölők - be</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Törések - bekapcsolva</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>A fájl nem nyitható meg</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objektumtípus:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pont</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vonal</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Vonallánc</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Válassza ki az objektumokat</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportálás</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Kijelölve: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Fogaskerék rajzolása</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Formázási hiba a(z) %1 fájlban.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
     </message>
 </context>
 <context>

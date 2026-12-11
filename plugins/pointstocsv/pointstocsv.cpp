@@ -17,6 +17,7 @@
 #include <QTextEdit>
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
+#include <QGridLayout>
 #include <QPushButton>
 #include <QComboBox>
 #include <QLabel>
@@ -72,26 +73,28 @@ lc_Exptocsvdlg::lc_Exptocsvdlg(QWidget *parent, Document_Interface *doc) :  QDia
         ExpTo_Csv expToCsvInstance; 
         setWindowTitle(expToCsvInstance.name());
         
-        QLabel *label = new QLabel("Entity type:", this);
-        label->setGeometry(10,5,100,30);
+        QLabel *label = new QLabel(tr("Entity type:"), this);
         
         QComboBox *comboBox = new QComboBox(this);
         comboBox->setParent(this);
-        comboBox->addItem(strPoint);
-        comboBox->addItem(strLine);
-        comboBox->addItem(strPolyline);
-        comboBox->setGeometry(120,5,150,30);
+        comboBox->addItem(tr("Point"), int(DPI::POINT));
+        comboBox->addItem(tr("Line"), int(DPI::LINE));
+        comboBox->addItem(tr("Polyline"), int(DPI::POLYLINE));
         
-        QPushButton *selectButton = new QPushButton("Select objects", this);
-        selectButton->setGeometry(300,5, 120, 30);
+        QPushButton *selectButton = new QPushButton(tr("Select objects"), this);
         
 
-        QPushButton *exportButton = new QPushButton("Export", this);
-        exportButton->setGeometry(300,40, 120, 30);
+        QPushButton *exportButton = new QPushButton(tr("Export"), this);
         
-        selectedEntitiesLabel = new QLabel("0 entities selected", this);
+        selectedEntitiesLabel = new QLabel(this);
+        setSelectedLabelCounterText(0);
 
-        selectedEntitiesLabel->setGeometry(10,40,150,30);
+        auto* layout = new QGridLayout(this);
+        layout->addWidget(label, 0, 0);
+        layout->addWidget(comboBox, 0, 1);
+        layout->addWidget(selectButton, 0, 2);
+        layout->addWidget(selectedEntitiesLabel, 1, 0, 1, 2);
+        layout->addWidget(exportButton, 1, 2);
         
         this->resize ( 450, 80 );
         //A signal is a message sent by the object. 
@@ -101,7 +104,8 @@ lc_Exptocsvdlg::lc_Exptocsvdlg(QWidget *parent, Document_Interface *doc) :  QDia
         // Connect signals and slots
         connect(comboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), [=]() {
             // Handle the combo box selection change here
-            setSelectedType(comboBox->currentText());
+            if (comboBox->currentIndex() >= 0)
+                setSelectedType(static_cast<enum DPI::ETYPE>(comboBox->currentData().toInt()));
         });
 
         connect(selectButton, &QPushButton::clicked, [=]() {
@@ -193,41 +197,20 @@ QString lc_Exptocsvdlg::getPolylineFormatedText(Plug_Entity* entity) const {
     return response;
 }
 
-void lc_Exptocsvdlg::setSelectedType(QString typeAsString){
-    //If the selected Type is -1 then do nothing
-    if(selectedType==DPI::POINT || selectedType==DPI::LINE || selectedType==DPI::POLYLINE){
-        //TODO
-        //If there are selected entities compare the selected vs the new
-        if(selectedType != DPI::UNKNOWN){
-            //If they are different then unselect all the selected entities.
-            //Reset the selected count to 0
-            if (selectedType == DPI::POINT && typeAsString!=strPoint){
-                d->unselectEntities();
-                clearSelectedObj();
-            } else if (selectedType == DPI::LINE && typeAsString!=strLine) {
-                d->unselectEntities();
-                clearSelectedObj();
-            } else if (selectedType == DPI::POLYLINE && typeAsString!=strPolyline){
-                d->unselectEntities();
-                clearSelectedObj();
-            } //Otherwise the selected type should be equal to the typeAsString
-        }
+void lc_Exptocsvdlg::setSelectedType(enum DPI::ETYPE type){
+    if (type != DPI::POINT && type != DPI::LINE && type != DPI::POLYLINE)
+        return;
+    if (selectedType != DPI::UNKNOWN && selectedType != type) {
+        d->unselectEntities();
+        clearSelectedObj();
     }
-
-    if(typeAsString==strPoint){
-         selectedType=DPI::POINT;
-    } else if (typeAsString==strLine){
-        selectedType=DPI::LINE;
-    } else if (typeAsString==strPolyline){
-        selectedType=DPI::POLYLINE;
-    } else {
-        //unhandled case
-    }   
+    selectedType = type;
 }
 
 void lc_Exptocsvdlg::selectEntities(QComboBox *comboBox, Document_Interface *doc){
     if(selectedType==DPI::UNKNOWN){
-        setSelectedType(comboBox->currentText());
+        if (comboBox->currentIndex() >= 0)
+            setSelectedType(static_cast<enum DPI::ETYPE>(comboBox->currentData().toInt()));
     }
 
     //Hide the dialog
@@ -259,15 +242,7 @@ void lc_Exptocsvdlg::setSelectedObj(QList<Plug_Entity *> *obj){
     
 }
 void lc_Exptocsvdlg::setSelectedLabelCounterText(int count) const {
-    if(count==1){
-        selectedEntitiesLabel->setText(" 1 element selected ");
-    } else if( count==0 || count >1 ){
-        QString text = " %1 elements selected ";
-        selectedEntitiesLabel->setText(text.arg(selectedObj.size()) );
-    } else {
-
-        selectedEntitiesLabel->setText("Invalid selection" );
-    }
+    selectedEntitiesLabel->setText(tr("Selected: %1").arg(count));
 }
 void lc_Exptocsvdlg::clearSelectedObj(){
     selectedObj.clear();

@@ -96,7 +96,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si està marcada l'opció 'Mantingueu els objectes originals',
+la funció Alinea copiarà els objectes seleccionats en lloc de moure'ls.
+
+Si està marcada l'opció 'Especifiqueu els punts base primer',
+la funció Alinea demanarà els punts d'alineació en aquest ordre:
+primer punt base, segon punt base, primer punt de destinació, segon punt de destinació.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -121,6 +126,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleccioneu el punt per al centre de l&apos;engranatge i feu clic amb el botó esquerra del ratolí. A continuació, ompliu els camps i feu clic al botó &apos;Accepta&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccioneu el centre de l’engranatge</translation>
     </message>
 </context>
 <context>
@@ -657,6 +666,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>No es pot obrir el fitxer %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>S’està preparant la importació de punts.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -835,6 +852,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>HA de ser una línia, un cercle o un arc</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccioneu només una entitat.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -928,6 +949,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>A l&apos;interior</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcadors - Activats</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupcions - Activades</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -945,6 +974,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>No s&apos;ha pogut obrir el fitxer</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipus d’entitat:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línia</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Línia poligonal</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selecciona els objectes</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporta</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selecció: %1</translation>
     </message>
 </context>
 <context>
@@ -1053,6 +1110,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibuixa un engranatge</translation>
     </message>
 </context>
 <context>
@@ -1188,6 +1249,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>error de format en %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
     </message>
 </context>
 <context>

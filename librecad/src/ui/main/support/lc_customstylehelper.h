@@ -23,6 +23,7 @@
 #define LC_CUSTOMSTYLEHELPER_H
 
 #include <QString>
+#include <QStringList>
 
 #include "lc_appwindowaware.h"
 
@@ -35,7 +36,11 @@ public:
     void loadFromSettings();
     bool loadStyleSheet(const QString& path);
     void reloadStyleSheet();
+    QStringList getBundledStyleSheets() const;
+    QString resolveBundledPath(const QString& name) const;
 private:
+    static bool detectDarkStyleSheet(const QByteArray& contents);
+    static void updateTitleBarTheme(bool dark);
     QString m_styleSheetPath;
 };
 

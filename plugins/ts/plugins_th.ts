@@ -6,7 +6,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="35"/>
         <source>Read ASCII points</source>
-        <translation type="unfinished"></translation>
+        <translation>อ่านจุดจากไฟล์ ASCII</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="36"/>
@@ -24,7 +24,7 @@
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="34"/>
         <source>Export points to csv</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกจุดเป็น csv</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="41"/>
@@ -124,7 +124,12 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="42"/>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกจุดศูนย์กลางของเฟืองด้วยปุ่มเมาส์ซ้าย
+จากนั้นกรอกข้อมูลและกดปุ่ม 'ยอมรับ'</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>เลือกจุดศูนย์กลางของเฟือง</translation>
     </message>
 </context>
 <context>
@@ -661,6 +666,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ไม่สามารถเปิดแฟ้ม %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ข้อมูล</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>กำลังเตรียมนำเข้าจุด</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -839,6 +856,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ต้องเป็นเส้นตรง, วงกลม หรือส่วนโค้ง</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>เลือกวัตถุเพียงรายการเดียว</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -936,13 +957,21 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ด้านใน</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ขีด - เปิด</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>การตัด - เปิด</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="120"/>
         <source>Export to file</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่งออกเป็นไฟล์</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="120"/>
@@ -952,7 +981,35 @@ anti-clockwise.</source>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
-        <translation type="unfinished"></translation>
+        <translation>ไม่สามารถเปิดไฟล์</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ประเภทวัตถุ:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>จุด</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>เส้น</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>โพลีไลน์</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>เลือกออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ส่งออก</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>เลือกแล้ว: %1</translation>
     </message>
 </context>
 <context>
@@ -1061,6 +1118,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>วาดเฟือง</translation>
     </message>
 </context>
 <context>
@@ -1196,6 +1257,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>รูปแบบข้อมูลผิดพลาดที่บรรทัด %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ข้อมูล</translation>
     </message>
 </context>
 <context>

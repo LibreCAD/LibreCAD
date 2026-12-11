@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Če je možnost »Ohrani prvotne objekte« obkljukana,
+bo funkcija Poravnaj kopirala namesto premaknila izbrane objekte.
+
+Če je možnost »Najprej določite osnovne točke« obkljukana,
+bo funkcija Poravnaj zahtevala vnos točk za poravnavo v naslednjem vrstnem redu:
+prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna točka.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -120,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Izberite točko za središče zobnika in pritisnite levi gumb miške.
 Nato izpolnite polja in pritisnite gumb &apos;Sprejmi&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izberite središče zobnika</translation>
     </message>
 </context>
 <context>
@@ -656,6 +665,18 @@ Nato izpolnite polja in pritisnite gumb &apos;Sprejmi&apos;.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Ne morem odpreti datoteke %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Priprava uvoza točk.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -834,6 +855,10 @@ Nato izpolnite polja in pritisnite gumb &apos;Sprejmi&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MORA biti črta, krog ali lok</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Izberite samo en objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -927,6 +952,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Znotraj</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Oznake - vklopljeno</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prekinitve - vklopljeno</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -944,6 +977,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Datoteko ni mogoče odpreti</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Vrsta objekta:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Točka</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Črta</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinija</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Izberi objekte</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Izvoz</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Izbor: %1</translation>
     </message>
 </context>
 <context>
@@ -1052,6 +1113,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nariši zobnik</translation>
     </message>
 </context>
 <context>
@@ -1187,6 +1252,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Napaka formata v %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
     </message>
 </context>
 <context>

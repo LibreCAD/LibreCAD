@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо встановлено прапорець «Зберегти оригінальні об'єкти»,
+функція «Вирівняти» скопіює, а не перемістить вибрані об’єкти.
+
+Якщо встановлено прапорець «Спочатку вкажіть базові точки»,
+функція «Вирівняти» запропонує вказати точки вирівнювання в порядку:
+перша базова точка, друга базова точка, перша цільова точка, друга цільова точка.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Виберіть точку для центру шестерні та натисніть ліву кнопку миші. Потім заповніть поля та натисніть кнопку «Прийняти».</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Виберіть центр зубчастого колеса</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Неможливо відкрити файл %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Інформація</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Підготовка до імпорту точок.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ОБОВ&apos;ЯЗКОВО має бути лінія, коло або дуга</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Виберіть лише один об’єкт.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Всередині</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Засічки - Увімк.</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Розриви - Увімк.</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Не вдалося відкрити файл</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип об’єкта:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Лінія</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полілінія</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Виберіть об’єкти</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експортувати</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Вибрано: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Намалювати зубчасте колесо</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Помилка формату у %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Інформація</translation>
     </message>
 </context>
 <context>

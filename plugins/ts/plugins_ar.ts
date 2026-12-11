@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>إذا تم تحديد 'الاحتفاظ بالكائنات الأصلية'،
+فستنسخ المحاذاة الكائنات المحددة بدلاً من نقلها.
+
+إذا تم تحديد 'حدد النقاط الأساسية أولاً'،
+فستطلب المحاذاة نقاط المحاذاة بالترتيب
+الأساس الأول، الأساس الثاني، الهدف الأول، الهدف الثاني.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>حدد نقطة لمركز الترس واضغط على زر الماوس الأيسر. ثم املأ الحقول واضغط على زر &quot;موافق&quot;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>حدد مركز الترس</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>لا يمكن فتح الملف %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>جارٍ التحضير لاستيراد النقاط.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>يجب أن يكون خطًا أو دائرة أو قوسًا</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>حدد كيانًا واحدًا فقط.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>داخل</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>علامات - مفعّلة</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>فواصل - مفعّلة</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>تعذر فتح الملف</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>نوع العنصر:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>نقطة</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>خط</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>خط متعدد</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>تحديد الكائنات</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>التحديد: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>رسم ترس</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>خطأ في التنسيق في %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>معلومات</translation>
     </message>
 </context>
 <context>

@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ако е одберено „Зачувајте ги оригиналните објекти“,
+функцијата „Порамни“ ќе копира наместо да ги премести избраните објекти.
+
+Ако е одберено „Прво одредете ги основните точки“,
+функцијата „Порамни“ ќе ги побара точките за порамнување во следниот редослед:
+прва основна точка, втора основна точка, прва целна точка, втора целна точка.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Изберете точка за центар на забник и притиснете лево копче на глушецот. Потоа пополнете ги полињата и притиснете го копчето „Прифати“.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Изберете го центарот на запчаникот</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Не може да ја отвори датотеката %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Грешка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Информација</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Се подготвува увоз на точки.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Мора да биде линија, круг или лак</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Изберете само еден објект.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Внатре</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Ознаки - Вклучено</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Прекини - Вклучено</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Невозможно да се отвори датотека</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип на објект:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Линија</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полилинија</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Изберете објекти</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експортирај</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Избор: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>откажи</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нацртај запчаник</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>форматирај грешки %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Грешка</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Информација</translation>
     </message>
 </context>
 <context>

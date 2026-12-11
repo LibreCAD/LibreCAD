@@ -275,6 +275,11 @@ This block cannot be inserted.</source>
         <source>Select and rebase</source>
         <translation>ເລືອກ ແລະ ກຳນົດຖານໃໝ່</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
+        <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
+        <translation>ເລືອກ ແລະ ກຳນົດຖານໃໝ່: ການບອກຂະໜາດອໍດິເນດ ຕາມ UCS ປັດຈຸບັນ (ກົດ Enter ເພື່ອສຳເລັດ)</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDimStyleApply</name>
@@ -399,12 +404,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="236"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
         <translation type="unfinished">ລະບຸຈຸດທີສາມ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
+        <source>Second point was endpoint</source>
+        <translation>ຈຸດທີສອງ: ຈຸດປາຍ</translation>
     </message>
 </context>
 <context>
@@ -572,12 +582,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="157"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="160"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
 </context>
 <context>
@@ -596,12 +606,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="229"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="232"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="235"/>
@@ -619,12 +629,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="176"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="179"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="182"/>
@@ -987,7 +997,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="269"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="291"/>
@@ -1099,7 +1109,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="511"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="515"/>
@@ -1166,19 +1176,19 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດສ້າງຊ່ອງເປີດໄດ້: ໃຫ້ແຕ້ມຝາຢ່າງໜ້ອຍໜຶ່ງສ່ວນກ່ອນ.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດວາງປ່ອງຢ້ຽມໄດ້: ໃຫ້ແຕ້ມຝາຢ່າງໜ້ອຍໜຶ່ງສ່ວນກ່ອນ.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດວາງປະຕູໄດ້: ໃຫ້ແຕ້ມຝາຢ່າງໜ້ອຍໜຶ່ງສ່ວນກ່ອນ.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
@@ -1189,47 +1199,47 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດຕໍ່ໄປ ຫຼືພິມໄລຍະຫ່າງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມຄວາມກວ້າງຂອງຊ່ອງເປີດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄລິກເພື່ອເລືອກດ້ານຂອງເຄື່ອງໝາຍ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມຄວາມກວ້າງຂອງປ່ອງຢ້ຽມ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄລິກເພື່ອເລືອກທິດທາງຂອງປ່ອງຢ້ຽມ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິມຄວາມກວ້າງຂອງປະຕູ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລື່ອນເຄີເຊີໄປທາງດ້ານເປີດ ແລະບານພັບທີ່ຕ້ອງການ ແລ້ວຄລິກ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄລິກໃກ້ປາຍດ້ານບານພັບ</translation>
     </message>
 </context>
 <context>
@@ -1422,7 +1432,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="388"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="392"/>
@@ -1543,6 +1553,11 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinesnake.cpp" line="614"></location>
         <source>Cannot redo: End of history reached</source>
         <translation>ບໍ່ສາມາດເຮັດຄືນໄດ້: ຮອດຈຸດສິ້ນສຸດຂອງປະຫວັດແລ້ວ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>ບໍ່ສາມາດປິດລຳດັບເສັ້ນໄດ້: ຍັງບໍ່ມີອົງປະກອບພຽງພໍ ຫຼື ລຳດັບຖືກປິດແລ້ວ.</translation>
     </message>
 </context>
 <context>
@@ -1861,7 +1876,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="778"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="798"/>
@@ -2117,7 +2132,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດຄວບຄຸມທຳອິດ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="252"/>
@@ -2227,7 +2242,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="249"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="253"/>
@@ -2738,52 +2753,52 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
         <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດ DXF LibreCAD ຮຸ່ນເກົ່າ (UTF-8)...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
         <source>Left Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="697"/>
         <source>Right Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="698"/>
         <source>Top Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="699"/>
         <source>Bottom Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="700"/>
         <source>Floating Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດລອຍຕົວ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="701"/>
         <source>Left Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="702"/>
         <source>Right Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="703"/>
         <source>Top Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="704"/>
         <source>Bottom Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="619"></location>
@@ -2933,12 +2948,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="776"/>
         <source>Pick Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກພິກັດ X ຂອງຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="777"/>
         <source>Pick Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກພິກັດ Y ຂອງຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="684"></location>
@@ -3381,7 +3396,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <source>Relative Point Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="76"></location>
@@ -3496,7 +3511,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>ການແຕ້ມໄວ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="219"></location>
@@ -3511,22 +3526,22 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="230"/>
         <source>Radiant Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັດສະໝີ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="254"/>
         <source>Select Quick</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກດ່ວນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="255"/>
         <source>Additive/Exclusive Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກແບບເພີ່ມ/ແທນທີ່</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="256"/>
         <source>Select Entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="259"></location>
@@ -3596,52 +3611,52 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="440"/>
         <source>Snap Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="441"/>
         <source>Toggle Snap Visual Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະຫຼັບການລັອກການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"/>
         <source>Show Dynamic Distance Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງວົງມົນໄລຍະຫ່າງແບບໄດນາມິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="443"/>
         <source>Show Distance Tangentials</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງເສັ້ນສຳຜັດຂອງວົງມົນໄລຍະຫ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="444"/>
         <source>Show Angle Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງລັງສີມຸມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="445"/>
         <source>Show Angle Relative Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງລັງສີມຸມສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="446"/>
         <source>Add Snap Points</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="447"/>
         <source>Add Last Snap Only</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມສະເພາະຈຸດເກາະຈັບລ່າສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
         <source>Show Far Guides</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງອົງປະກອບອ້າງອີງທີ່ຢູ່ໄກ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເກາະຈັບຕາຕະລາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="430"></location>
@@ -3681,47 +3696,47 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="467"/>
         <source>Relative By Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນຕາມໄລຍະຫ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="468"/>
         <source>Relative By Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນຕາມມຸມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="469"/>
         <source>Relative By X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນຕາມຄ່າເລື່ອນ X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="470"/>
         <source>Relative By Y Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນຕາມຄ່າເລື່ອນ Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="471"/>
         <source>Relative With X</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນດ້ວຍພິກັດ X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="472"/>
         <source>Relative With Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳແໜ່ງສຳພັນດ້ວຍພິກັດ Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="473"/>
         <source>Add Guiding Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມເສັ້ນອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="474"/>
         <source>Add Guiding Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມວົງມົນອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="475"/>
         <source>Add Guiding Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"></location>
@@ -3796,7 +3811,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
         <source>Polar Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບພິກັດມຸມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="499"></location>
@@ -3836,7 +3851,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="602"/>
         <source>&amp;Main Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູຫຼັກ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="520"></location>
@@ -4919,6 +4934,16 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_actionmodifyalignref.cpp" line="223"></location>
         <source>Select second target point</source>
         <translation>ເລືອກຈຸດເປົ້າໝາຍທີສອງ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>ຈຸດອ້າງອີງທີສອງຢູ່ໃກ້ຈຸດທຳອິດເກີນໄປ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>ຈຸດເປົ້າໝາຍທີສອງຢູ່ໃກ້ຈຸດທຳອິດເກີນໄປ</translation>
     </message>
 </context>
 <context>
@@ -6824,6 +6849,11 @@ Point: (%8 , %9)</source>
         <source>Specify control point</source>
         <translation>ລະບຸຈຸດຄວບຄຸມ</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
+        <source>Append to alternative Endpoint</source>
+        <translation>ເພີ່ມຈຸດສະປຼາຍ: ຈຸດປາຍທາງເລືອກ</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionSplineExplode</name>
@@ -7102,6 +7132,11 @@ Some error occurred during XML generation.</source>
 Are you sure you are going to discard changes?</source>
         <translation>ການກຳນົດຄ່າບາງຢ່າງຖືກແກ້ໄຂ.
 ທ່ານແນ່ໃຈບໍ່ວ່າຈະຍົກເລີກການປ່ຽນແປງ?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
+        <source>Confirmation</source>
+        <translation>ການຢືນຢັນ</translation>
     </message>
 </context>
 <context>
@@ -7536,6 +7571,26 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="185"></location>
         <source>Export as</source>
         <translation>ສົ່ງອອກເປັນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
+        <source>Mouse</source>
+        <translation>ເມົາສ໌</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
+        <source>Tablet</source>
+        <translation>ແທັບເລັດສຳລັບວາດຮູບ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
+        <source>Trackpad</source>
+        <translation>ແຜ່ນຮອງສຳຜັດ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
+        <source>Touchscreen</source>
+        <translation>ໜ້າຈໍສຳຜັດ</translation>
     </message>
 </context>
 <context>
@@ -11745,6 +11800,16 @@ Are you sure you are going to discard changes?</source>
         <source>Name is not unique. Please enter unique name.</source>
         <translation>ຊື່ນີ້ມີແລ້ວ. ກະລຸນາປ້ອນຊື່ໃໝ່ທີ່ບໍ່ຊ້ຳກັນ.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="38"/>
+        <source>New Menu</source>
+        <translation>ເມນູໃໝ່</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="44"/>
+        <source>New Toolbar</source>
+        <translation>ແຖບເຄື່ອງມືໃໝ່</translation>
+    </message>
 </context>
 <context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
@@ -11939,7 +12004,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກແບບໄວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
@@ -11954,7 +12019,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຸນສົມບັດ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
@@ -11964,7 +12029,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດວັດຖຸ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
@@ -11994,7 +12059,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄ່າທີ່ຈະປຽບທຽບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
@@ -12029,7 +12094,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄ່າຄວາມຄາດເຄື່ອນທີ່ຍອມຮັບ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
@@ -12104,12 +12169,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ແບບແຕ້ມທັງໝົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເລືອກປັດຈຸບັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
@@ -12130,32 +12195,37 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= ເທົ່າກັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; ບໍ່ເທົ່າກັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; ຫຼາຍກວ່າ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; ໜ້ອຍກວ່າ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* ກົງກັບອັກຂະລະແທນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກທັງໝົດ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
     </message>
 </context>
 <context>
@@ -13836,6 +13906,21 @@ Are you sure you are going to discard changes?</source>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>ສ້າງແລ້ວ</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>ບໍ່ໄດ້ສ້າງ (ຂອບເຂດຊັບຊ້ອນເກີນໄປ)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>ບໍ່ໄດ້ສ້າງ (~ %1 &gt; ຂີດຈຳກັດ %2)</translation>
     </message>
 </context>
 <context>
@@ -15647,6 +15732,11 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <source>If checked, original entity will be divided by intersection point.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
+        <source>Distance of intersection point from specified line snap point</source>
+        <translation>ໄລຍະຫ່າງຈາກຈຸດຕັດເຖິງຈຸດເກາະຈັບທີ່ກຳນົດເທິງເສັ້ນ</translation>
+    </message>
 </context>
 <context>
     <name>LC_LineAngleRelOptionsWidget</name>
@@ -15747,7 +15837,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="205"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="212"/>
@@ -17008,7 +17098,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="115"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="122"/>
@@ -17389,22 +17479,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="42"/>
@@ -17439,42 +17529,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
@@ -17484,7 +17574,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດມຸມຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17525,7 +17615,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເລີ່ມຕົ້ນຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17631,22 +17721,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="41"/>
@@ -17687,7 +17777,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="54"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ຂອງວົງມົນ</translation>
     </message>
 </context>
 <context>
@@ -19358,22 +19448,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
@@ -19383,7 +19473,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີໃຫຍ່ຂອງວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19393,7 +19483,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີນ້ອຍຂອງວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19413,7 +19503,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມຂອງແກນໃຫຍ່ຂອງວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19450,7 +19540,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="69"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
@@ -19460,7 +19550,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
@@ -19470,7 +19560,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
@@ -19480,32 +19570,32 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Arc Angle Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດມຸມຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດມຸມຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Arc Start Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເລີ່ມຕົ້ນຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເລີ່ມຕົ້ນຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
         <source>Arc End Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມສິ້ນສຸດຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19571,22 +19661,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູນກາງ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
@@ -19671,42 +19761,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
@@ -20001,62 +20091,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>Middle X</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດກາງ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>X coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Middle Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດກາງ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Y coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດກາງ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -20066,7 +20156,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
         <source>Length of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="61"/>
@@ -20421,42 +20511,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ X ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ພິກັດ Y ຂອງຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="49"/>
@@ -21119,104 +21209,104 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="95"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="265"/>
         <source>&amp;Select</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກ (&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="123"/>
         <source>&amp;Help</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊ່ວຍເຫຼືອ (&amp;H)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="126"/>
         <source>On&amp;line Docs</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອກະສານອອນລາຍ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="127"/>
         <source>&amp;Wiki</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິກິ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="128"/>
         <source>User&apos;s &amp;Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄູ່ມືຜູ້ໃຊ້ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="129"/>
         <source>&amp;Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຳສັ່ງ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="130"/>
         <source>&amp;Style Sheets</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະໄຕລ໌ຊີດ (&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="132"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="436"/>
         <source>Wid&amp;gets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດ (&amp;G)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="136"/>
         <source>About</source>
-        <translation type="unfinished"></translation>
+        <translation>ກ່ຽວກັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="143"/>
         <source>&amp;Forum</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວທີສົນທະນາ (&amp;F)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="144"/>
         <source>Zulip &amp;Chat</source>
-        <translation type="unfinished"></translation>
+        <translation>ສົນທະນາ Zulip (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="146"/>
         <source>&amp;Submit Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍງານຂໍ້ຜິດພາດ (&amp;E)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="147"/>
         <source>&amp;Request Feature</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍຄຸນສົມບັດໃໝ່ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="151"/>
         <source>&amp;Releases Page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າເວີຊັນທີ່ປ່ອຍ (&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="157"/>
         <source>&amp;Dev Snapshot Release</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຸ້ນສະແນັບຊອດການພັດທະນາ (&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="163"/>
         <source>&amp;Donate</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍລິຈາກ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="179"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="217"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="251"/>
         <source>&amp;Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="183"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="218"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="252"/>
         <source>Poin&amp;t</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="187"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="219"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="253"/>
         <source>&amp;Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງມົນ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="191"/>
@@ -21230,19 +21320,19 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="222"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="257"/>
         <source>Poly&amp;gon</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບຫຼາຍແຈ (&amp;G)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="199"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="224"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="259"/>
         <source>Splin&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນໂຄ້ງສະປຼາຍ (&amp;N)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="203"/>
         <source>Ellip&amp;se</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງຮີ (&amp;J)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="207"/>
@@ -21254,36 +21344,36 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="211"/>
         <source>&amp;Other</source>
-        <translation type="unfinished"></translation>
+        <translation>ອື່ນໆ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="216"/>
         <source>&amp;Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຕ້ມ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="225"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="261"/>
         <source>&amp;Ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງຮີ (&amp;J)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="228"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="270"/>
         <source>Ot&amp;her</source>
-        <translation type="unfinished"></translation>
+        <translation>ອື່ນໆ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="233"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="272"/>
         <source>&amp;Modify</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບປ່ຽນ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="235"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="275"/>
         <source>&amp;Order</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຳດັບ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="239"/>
@@ -21294,27 +21384,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="243"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="274"/>
         <source>&amp;Info</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນ (&amp;I)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="249"/>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="268"/>
         <source>Dime&amp;nsion</source>
-        <translation type="unfinished"></translation>
+        <translation>ການບອກຂະໜາດ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="281"/>
         <source>&amp;File</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄຟລ໌ (&amp;F)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="290"/>
         <source>Recent Files</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຟ້ມທີ່ໃຊ້ລ່າສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="302"/>
@@ -21329,32 +21419,32 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="328"/>
         <source>&amp;Options</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວເລືອກ (&amp;O)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="342"/>
         <source>&amp;Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂ (&amp;E)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="363"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມມອງ (&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="392"/>
         <source>&amp;Views Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄືນຄ່າມຸມມອງ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="405"/>
         <source>Pl&amp;ugins</source>
-        <translation type="unfinished"></translation>
+        <translation>ປລັກອິນ (&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="411"/>
         <source>&amp;Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ເຮັດວຽກ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="421"/>
@@ -21364,112 +21454,112 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="429"/>
         <source>Toolbar Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="464"/>
         <source>CAD Wid&amp;gets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດ CAD (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="489"/>
         <source>&amp;Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="510"/>
         <source>&amp;CAD Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື CAD (&amp;K)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="587"/>
         <source>&amp;Drawings</source>
-        <translation type="unfinished"></translation>
+        <translation>ແບບແຕ້ມ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="595"/>
         <source>Ta&amp;b mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂໝດແທັບ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="599"/>
         <source>&amp;Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂໝດໜ້າຕ່າງ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="604"/>
         <source>&amp;Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຈັດວາງ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="608"/>
         <source>Rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>ມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="614"/>
         <source>Triangular</source>
-        <translation type="unfinished"></translation>
+        <translation>ສາມຫຼ່ຽມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="621"/>
         <source>North</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="625"/>
         <source>South</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="629"/>
         <source>East</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="633"/>
         <source>West</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="638"/>
         <source>&amp;Arrange</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງ (&amp;A)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="642"/>
         <source>&amp;Maximized</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະຫຍາຍເຕັມ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="646"/>
         <source>&amp;Cascade</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊ້ອນຫຼັ່ນ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="647"/>
         <source>&amp;Tile</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງເປັນຕາຕະລາງ (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="648"/>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງຕາມແນວຕັ້ງ (&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="649"/>
         <source>Tile &amp;Horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງຕາມແນວນອນ (&amp;H)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="696"/>
         <source>Context</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍລິບົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="714"/>
         <source>Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="719"/>
@@ -21484,7 +21574,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="735"/>
         <source>CAD Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື CAD</translation>
     </message>
 </context>
 <context>
@@ -24107,6 +24197,16 @@ Please note that if you'll save pen via editor without restart, current pens fro
 <context>
     <name>LC_PrintPreviewOptionsFiller</name>
     <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>ເຈ້ຍ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>ການຕັ້ງຄ່າເຈ້ຍສຳລັບການພິມ</translation>
+    </message>
+    <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="36"/>
         <source>Fixed scale</source>
         <translation type="unfinished"></translation>
@@ -24337,7 +24437,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="164"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>ມາດຕາສ່ວນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="183"/>
@@ -24589,7 +24689,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສູນກາງຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="40"/>
@@ -24629,7 +24729,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="63"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເລີ່ມຕົ້ນຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="69"/>
@@ -24644,22 +24744,22 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>Start Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>Start point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເລີ່ມຕົ້ນຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>End Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>End point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສິ້ນສຸດຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
@@ -24669,7 +24769,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
         <source>Total angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມລວມຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="91"/>
@@ -24679,7 +24779,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="91"/>
         <source>Total linear length of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວລວມຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="98"/>
@@ -24689,7 +24789,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="98"/>
         <source>Distance between end points of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງລະຫວ່າງຈຸດປາຍຂອງສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="104"/>
@@ -25039,17 +25139,17 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="208"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ການປີ້ນທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="209"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ປີ້ນທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="209"/>
         <source>Change direction of arcs by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນທິດທາງຂອງສ່ວນໂຄ້ງໂດຍສະຫຼັບຈຸດເລີ່ມຕົ້ນແລະຈຸດສິ້ນສຸດ</translation>
     </message>
 </context>
 <context>
@@ -25095,7 +25195,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center point of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສູນກາງຂອງວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="37"/>
@@ -25126,7 +25226,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຮອບວົງຂອງວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
@@ -25136,7 +25236,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ຂອງວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="72"/>
@@ -28179,12 +28279,12 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລວດລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄດ້ສ້າງເສັ້ນລວດລາຍແລ້ວຫຼືບໍ່</translation>
     </message>
 </context>
 <context>
@@ -28662,7 +28762,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="35"/>
         <source>Start point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເລີ່ມຕົ້ນຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
@@ -28672,7 +28772,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
         <source>End point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສິ້ນສຸດຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
@@ -28712,17 +28812,17 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="77"/>
         <source>Distance between start and end point</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງລະຫວ່າງຈຸດເລີ່ມຕົ້ນແລະຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດກາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດກາງຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="98"/>
@@ -28732,12 +28832,12 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
         <source>Lengthen</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະຫຍາຍຄວາມຍາວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
         <source>Lengthen or shorten the line by a given distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະຫຍາຍຫຼືຫຍໍ້ເສັ້ນຕາມໄລຍະທີ່ກຳນົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
@@ -28747,7 +28847,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Join two lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອມສອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="103"/>
@@ -29098,17 +29198,17 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="202"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ການປີ້ນທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ປີ້ນທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Change direction of line by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນທິດທາງຂອງເສັ້ນໂດຍສະຫຼັບຈຸດເລີ່ມຕົ້ນແລະຈຸດສິ້ນສຸດ</translation>
     </message>
 </context>
 <context>
@@ -29475,32 +29575,32 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Is Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>ປິດແລ້ວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Determines whether polyline is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດວ່າເສັ້ນຕໍ່ເນື່ອງປິດຫຼືບໍ່</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Segments Count</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນທ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Amount of polyline segments</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນທ່ອນຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <source>Vertex Index</source>
-        <translation type="unfinished"></translation>
+        <translation>ດັດຊະນີຈຸດຍອດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <source>Index of current vertex of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ດັດຊະນີຈຸດຍອດປັດຈຸບັນຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
@@ -29520,17 +29620,17 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Has Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>ມີສ່ວນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Determines whether polyline includes arc segments</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດວ່າເສັ້ນຕໍ່ເນື່ອງມີທ່ອນໂຄ້ງຫຼືບໍ່</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="80"/>
@@ -29550,7 +29650,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="85"/>
         <source>Start point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເລີ່ມຕົ້ນຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
@@ -29560,7 +29660,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
         <source>End point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດສິ້ນສຸດຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="99"/>
@@ -29570,12 +29670,12 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດຕໍ່</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Inserts node of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຊກຈຸດຕໍ່ໃນເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="101"/>
@@ -29596,7 +29696,7 @@ Please note that if you'll save pen via editor without restart, current pens fro
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <source>Delete node</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຶບຈຸດຕໍ່</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="106"/>
@@ -29616,22 +29716,22 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕັດທ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕັດທ່ອນຂອງເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນທ່ອນໂຄ້ງເປັນເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Change arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນທ່ອນໂຄ້ງເປັນເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="114"/>
@@ -29641,22 +29741,22 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຍກອອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explodes polyline to individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຍກເສັ້ນຕໍ່ເນື່ອງເປັນແຕ່ລະທ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
         <source>Change segment type</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນປະເພດທ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
         <source>Changes type of selected segment</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນປະເພດຂອງທ່ອນທີ່ເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="119"/>
@@ -29676,12 +29776,12 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ປີ້ນທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction of polyline, swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>ປີ້ນທິດທາງເສັ້ນຕໍ່ເນື່ອງໂດຍສະຫຼັບຈຸດເລີ່ມຕົ້ນແລະຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -31363,7 +31463,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລວດລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1406"></location>
@@ -34284,6 +34384,11 @@ p, li { white-space: pre-wrap; }
         <source>If checked, selected entity will be divided by tick intersection points</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
+        <source>Count of ticks between edges of selected entity</source>
+        <translation>ຈຳນວນຂີດໝາຍລະຫວ່າງປາຍຂອງອົງປະກອບທີ່ເລືອກ</translation>
+    </message>
 </context>
 <context>
     <name>LC_SliceDivideOptionsWidget</name>
@@ -36834,12 +36939,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມ Space: ຄືນໂໝດການເກາະຈັບເປັນປົກກະຕິ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມ Space: ປ່ຽນໂໝດເກາະຈັບເປັນແບບອິດສະຫຼະຊົ່ວຄາວ</translation>
     </message>
 </context>
 <context>
@@ -41412,22 +41517,22 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>ໝາຍຂອບເຂດຂອງແບບແຕ້ມທີ່ຢູ່ນອກມຸມມອງໃນແຕ່ລະແຖບເລື່ອນ ແລະ ສະແດງຂອບເຂດແລະໄລຍະຫ່າງຂອງແບບແຕ້ມໃນຄຳແນະນຳຂອງແຖບເລື່ອນ ເພື່ອຊ່ວຍຊອກຫາແບບແຕ້ມຫຼັງຈາກເລື່ອນມຸມມອງອອກໄປໄກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຂອບເຂດແບບແຕ້ມໃນແຖບເລື່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="392"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນຂອບຂອງກ່ອງເລືອກແບບທັບຊ້ອນ (ໂໝດປົກກະຕິ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="399"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນແບບປີ້ນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="450"/>
@@ -41437,227 +41542,227 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="520"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນຂອບຂອງກ່ອງເລືອກແບບທັບຊ້ອນ (ໂໝດປີ້ນ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1817"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເຮັດວຽກຂອງການເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2047"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ ແລະ ເປີດ «ເກາະຈັບຕາຕະລາງ», ຈະເກາະຈັບຈຸດຕັດທີ່ໃກ້ທີ່ສຸດຂອງເສັ້ນລັງສີມຸມກັບເສັ້ນຕາຕະລາງ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຂັ້ນມຸມຈະເປັນ 90 ອົງສາ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> ເກາະຈັບເສັ້ນຕາຕະລາງເມື່ອເປີດ «ເກາະຈັບຕາຕະລາງ»</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມື່ອເລືອກ ການເກາະຈັບມຸມໃນແຖບເຄື່ອງມືຈະເຮັດວຽກສະເພາະເມື່ອເຄີເຊີຢູ່ໃກ້ຂັ້ນມຸມທີ່ກຳນົດໄວ້.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບມຸມແບບອ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມອ່ອນໄຫວຂອງການເກາະຈັບແບບອ່ອນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງເປັນມຸມສູງສຸດຈາກຂັ້ນມຸມທີ່ຍັງໃຊ້ການເກາະຈັບມຸມໃນແຖບເຄື່ອງມື.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2106"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2112"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເລື່ອນພື້ນຖານຂອງປ້າຍຊື່ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2119"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2126"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ອົງປະກອບອ້າງອີງທີ່ຢູ່ໄກຈາກເຄີເຊີ ແລະ ຢູ່ນອກໄລຍະເກາະຈັບຈະສະແດງນຳ ແມ້ວ່າຈະເກາະຈັບບໍ່ໄດ້. ນີ້ອາດຊ່ວຍໃຫ້ເຫັນຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ທັງໝົດໄດ້ດີຂຶ້ນ ແຕ່ບາງຄັ້ງອາດເຮັດໃຫ້ການສະແດງແອອັດ. &lt;br/&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະເຫັນພຽງອົງປະກອບອ້າງອີງທີ່ຢູ່ໃນໄລຍະເກາະຈັບເທົ່ານັ້ນ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2129"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງອົງປະກອບອ້າງອີງທີ່ຢູ່ນອກໄລຍະການເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2150"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຕົວອັກສອນເປັນພອຍ ທີ່ໃຊ້ສະແດງປ້າຍຊື່ອົງປະກອບອ້າງອີງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2183"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2190"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2200"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຕົວອັກສອນຂອງປ້າຍຊື່ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2227"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງຈຸດອ້າງອີງໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2237"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງອົງປະກອບອ້າງອີງທີ່ໃຊ້ໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2247"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2254"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເລື່ອນຂອງປ້າຍຊື່ອ້າງອີງຈາກຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ ເປັນພິກເຊວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2270"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້ ຈະສະແດງປ້າຍຊື່ອົງປະກອບອ້າງອີງຂອງການເກາະຈັບແບບເບິ່ງເຫັນ. ຖ້າບໍ່ເປີດ ຈະບໍ່ສະແດງປ້າຍຊື່.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2273"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງປ້າຍຊື່ເທິງອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2280"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບເອກະສານທີ່ກ່ຽວຂ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2287"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງອົງປະກອບເອກະສານທີ່ເພີ່ມໂດຍກົງໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2311"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2318"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ (ເຊັ່ນ ຈຸດຕັດ) ເປັນພິກເຊລ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2337"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດທີ່ເນັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2344"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດອ້າງອີງທີ່ເພີ່ມໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2357"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2364"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ: ໄລຍະຫ່າງເກາະຈັບເພື່ອຈັບອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2371"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດອ້າງອີງສຳລັບການເກາະຈັບແບບເບິ່ງເຫັນ ເປັນພິກເຊລ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2390"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງໃນພິກັດໜ້າຈໍທີ່ໃຊ້ຈັບອົງປະກອບອ້າງອີງຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2412"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເຮັດວຽກຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈຸດເກາະຈັບທີ່ຄຳສັ່ງຮ້ອງຂໍ ແລະ ຜູ້ໃຊ້ລະບຸຈະຖືກເພີ່ມໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນໂດຍອັດຕະໂນມັດ. ຖ້າບໍ່, ຕ້ອງເພີ່ມດ້ວຍຕົນເອງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2421"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດເກາະຈັບໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນໂດຍອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2428"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຜົນການເກາະຈັບແບບເບິ່ງເຫັນຈະຖືກລ້າງເມື່ອຄລິກ &lt;span style=" font-weight:700;"&gt;Ctrl+ປຸ່ມກາງຂອງເມົາສ໌&lt;/span&gt;. &lt;br/&gt;ຖ້າໝາຍເລືອກ, ຍັງສາມາດລ້າງໄດ້ໂດຍຄລິກ &lt;span style=" font-weight:700;"&gt;ປຸ່ມຂວາຂອງເມົາສ໌&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2431"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>ອະນຸຍາດໃຫ້ລ້າງຜົນການເກາະຈັບແບບເບິ່ງເຫັນດ້ວຍປຸ່ມຂວາຂອງເມົາ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2438"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເລືອກ ຈະເພີ່ມອົງປະກອບອ້າງອີງສຳລັບຈຸດທີ່ເກາະຈັບລ່າສຸດເທົ່ານັ້ນ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2441"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມອົງປະກອບອ້າງອີງສຳລັບຈຸດລ່າສຸດເທົ່ານັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2448"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈຸດຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງດ້ວຍຕົນເອງເມື່ອວາງເຄີເຊີເທິງຈຸດ ແລະ ກົດ Ctrl ຄ້າງໄວ້. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ພຽງແຕ່ວາງເຄີເຊີເທິງຈຸດກໍຈະເພີ່ມຈຸດ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2454"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດດ້ວຍຕົນເອງໂດຍໃຊ້ປຸ່ມ Ctrl</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2464"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2470"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຫຼືລຶບຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2477"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດເວລາເປັນມິນລິວິນາທີທີ່ເມົາສ໌ຕ້ອງຢູ່ເທິງຈຸດເກາະຈັບ ກ່ອນທີ່ຈຸດນັ້ນຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2480"/>
@@ -41669,117 +41774,117 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2499"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດເວລາທີ່ເມົາສ໌ຕ້ອງຢູ່ເທິງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ ກ່ອນທີ່ຈຸດນັ້ນຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2521"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2528"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຫຼືລຶບອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2535"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາທີ່ຕົວຊີ້ເມົາຕ້ອງຢູ່ເທິງອົງປະກອບໃນເອກະສານ ກ່ອນທີ່ອົງປະກອບນັ້ນຈະຖືກເພີ່ມໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2560"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>ເນື້ອຫາຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2566"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ, ການເກາະຈັບແບບເບິ່ງເຫັນຈະພິຈາລະນາເສັ້ນລັງສີຈາກຈຸດອ້າງອີງເປັນຂັ້ນມຸມນຳ ຄ້າຍກັບການເກາະຈັບມຸມ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະພິຈາລະນາພຽງເສັ້ນລັງສີແນວຕັ້ງ ແລະ ແນວນອນສຳລັບຈຸດຍອດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2569"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີເປັນຂັ້ນມຸມສຳລັບຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2576"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ວົງມົນອ້າງອີງສຳລັບໄລຍະຫ່າງລະຫວ່າງຈຸດອ້າງອີງຈະຖືກລວມໃນການເກາະຈັບແບບເບິ່ງເຫັນ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະບໍ່ນຳມາພິຈາລະນາ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2579"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງມົນໄລຍະຫ່າງແບບໄດນາມິກສຳລັບຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ, ການເກາະຈັບແບບເບິ່ງເຫັນຈະສ້າງເສັ້ນລັງສີອ້າງອີງຈາກຈຸດປາຍຂອງເສັ້ນໃນເອກະສານທີ່ເພີ່ມໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນ ເປັນຂັ້ນມຸມຄ້າຍກັບການເກາະຈັບມຸມ ແຕ່ສຳພັນກັບມຸມຂອງເສັ້ນນັ້ນ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະພິຈາລະນາພຽງເສັ້ນລັງສີສຳຜັດ ແລະ ເສັ້ນລັງສີຕັ້ງສາກສຳລັບຈຸດຍອດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2589"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີເປັນຂັ້ນມຸມສຳພັນສຳລັບເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2596"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ ແລະ ເປີດທັງໂໝດ «ເກາະຈັບຕາມໄລຍະຫ່າງ» ແລະ «ເກາະຈັບຈຸດສູນກາງ», ຈະສ້າງເສັ້ນລັງສີອ້າງອີງສຳຜັດລະຫວ່າງວົງມົນໄລຍະຫ່າງຂອງຈຸດອ້າງອີງ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະບໍ່ສ້າງເສັ້ນລັງສີສຳຜັດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2599"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີສຳຜັດວົງມົນໄລຍະຫ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2629"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2642"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີພື້ນຫຼັງຂອງໜ້າຕ່າງຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2665"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຕົວອັກສອນຂອງຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ ເປັນພອຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2684"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ໂໝດປ້ອນພິກັດທີ່ໃຊ້ຈະຖືກບັນທຶກ ແລະ ໃນຄັ້ງຕໍ່ໄປຕົວຊ່ວຍຈະຂໍໃຫ້ປ້ອນພິກັດໃນໂໝດນັ້ນ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຄັ້ງຕໍ່ໄປຈະໃຊ້ໂໝດທີ່ກຳນົດໄວ້ໂດຍກົງ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2687"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈື່ຈຳໂໝດພິກັດທີ່ໃຊ້ລ່າສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2694"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຕົວອັກສອນຂອງຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2764"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>ແບບຕົວອັກສອນຂອງໜ້າຕ່າງຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2771"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ເມື່ອເປີດໃຊ້ຕົວຊ່ວຍຈະຢູ່ໃນໂໝດພິກັດສຳພັນ (ອອຟເຊັດ). &lt;br/&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະຂໍໃຫ້ປ້ອນພິກັດສົມບູນ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2774"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມໃນໂໝດຄ່າເລື່ອນພິກັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2781"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນຫຼັງ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4706"></location>
@@ -41799,122 +41904,122 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອງໄຟລ໌ສຳຮອງ ແລະໄຟລ໌ທີ່ບັນທຶກອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5180"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ການປ່ອຍປຸ່ມເມົາສ໌ຈະສິ້ນສຸດການຍ້າຍແບບທັນທີ ໂດຍໃຊ້ພຽງຄລິກດຽວ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຄລິກທຳອິດເລີ່ມການຍ້າຍ ແລະ ຄລິກທີສອງສິ້ນສຸດການຍ້າຍ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5183"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດການຍ້າຍອົງປະກອບ ຫຼື ຈຸດອ້າງອີງແບບທັນທີເມື່ອປ່ອຍປຸ່ມເມົາສ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5190"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈະກຳນົດກ່ອງເລືອກອົງປະກອບໂດຍກົດປຸ່ມຊ້າຍຂອງເມົາສ໌ຄ້າງໄວ້. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະໃຊ້ສອງຄລິກເພື່ອກຳນົດມຸມຂອງກ່ອງ (ແບບຄລາສສິກຂອງ LibreCAD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5193"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບໃນກ່ອງໂດຍກົດປຸ່ມເມົາສ໌ຄ້າງໄວ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5606"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>ການແຈ້ງຄຳສັ່ງໃນແຖວຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5612"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້, ຈະສະແດງນາມແຝງຂອງຄຳສັ່ງຂ້າງລາຍການເມນູ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5615"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄຳສັ່ງໃນລາຍການເມນູ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5622"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ການເອີ້ນໃຊ້ການກະທຳທີ່ມີຄຳສັ່ງຜ່ານສ່ວນຕິດຕໍ່ ຈະສະແດງຄຳສັ່ງໃນວິດເຈັດຄຳສັ່ງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5625"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄຳສັ່ງໃນວິດເຈັດຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄ່າເລີ່ມຕົ້ນຂອງການແຕ້ມໄວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມເລິກຂອງເຄື່ອງໝາຍຊ່ອງເປີດ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງຂີດໝາຍຕັ້ງສາກທີ່ແຕ້ມຢູ່ແຕ່ລະຂ້າງຂອງຊ່ອງເປີດໃນຝາ (ຄຳສັ່ງວາດໄວ 'o' / 'opening').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມກວ້າງການເລື່ອນຂອງປ່ອງຢ້ຽມ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງລະຫວ່າງເສັ້ນຝາ ແລະເສັ້ນດ້ານໃນຂອງປ່ອງຢ້ຽມໃນໂໝດປ່ອງຢ້ຽມຂອງການແຕ້ມໄວ (ຄຳສັ່ງ 'w' / 'window').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໜາຂອງບານປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໜາຂອງບານປະຕູໃນໂໝດປະຕູຂອງການແຕ້ມໄວ. ກຳນົດເປັນ 0 ເພື່ອແຕ້ມບານປະຕູດ້ວຍເສັ້ນດຽວ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເປີດປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມຂອງເສັ້ນໂຄ້ງເປີດປະຕູໃນໂໝດປະຕູຂອງການແຕ້ມໄວ. 90 ອົງສາແຕ້ມໜຶ່ງໃນສີ່ຂອງວົງມົນ; 45 ອົງສາແຕ້ມເສັ້ນໂຄ້ງທີ່ນ້ອຍກວ່າ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບສັນຍາລັກປະຕູ. 'ສະເພາະບານປະຕູ ແລະເສັ້ນໂຄ້ງເປີດ' ແຕ້ມບານປະຕູ ແລະເສັ້ນໂຄ້ງ. 'ບານປະຕູ, ເສັ້ນໂຄ້ງ ແລະເສັ້ນຊ່ອງເປີດ' ແຕ້ມເສັ້ນຊື່ຕະຫຼອດຊ່ອງເປີດປະຕູເພີ່ມອີກ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະເພາະບານປະຕູ ແລະເສັ້ນໂຄ້ງເປີດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>ບານປະຕູ, ເສັ້ນໂຄ້ງ ແລະເສັ້ນຊ່ອງເປີດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5799"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4846"></location>
@@ -41924,17 +42029,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5825"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ເຄື່ອງມືທັງໝົດຈະສະແດງໃນກຸ່ມດຽວ ເພື່ອໃຊ້ພື້ນທີ່ໜ້າຈໍໄດ້ດີຂຶ້ນ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງເຄື່ອງມືທັງໝົດໃນວິດເຈັດດຽວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6005"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ່ວນຕິດຕໍ່ຜູ້ໃຊ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4939"></location>
@@ -41949,12 +42054,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6054"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້, ຫົວຂໍ້ໜ້າຕ່າງຫຼັກຈະລວມເວີຊັນຂອງໂປຣແກຣມ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6057"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງເວີຊັນໃນຫົວຂໍ້ໜ້າຕ່າງຫຼັກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5119"></location>
@@ -48825,6 +48930,40 @@ Please check the filename and permissions.</source>
         <source>mtrim</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
+        <source>Paper settings</source>
+        <translation>ການຕັ້ງຄ່າເຈ້ຍ</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>ຂະໜາດເຈ້ຍ ແລະ/ຫຼື ຂອບເຈ້ຍຖືກປ່ຽນແປງແລ້ວ!</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>ທ່ານຕ້ອງການນຳການປ່ຽນແປງໄປໃຊ້ກັບແບບແຕ້ມປັດຈຸບັນບໍ?</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>ການຕັ້ງຄ່າແບບແຕ້ມ:
+	ຂະໜາດ: %1 x %2 (%3)
+	ຂອບເຈ້ຍ: %4, %5, %6, %7
+
+ການຕັ້ງຄ່າເຄື່ອງພິມ:
+	ຂະໜາດ: %8 x %9 (%10)
+	ຂອບເຈ້ຍ: %11, %12, %13, %14
+</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -49992,7 +50131,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1363"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>ເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1367"/>
@@ -50014,12 +50153,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1382"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີມຸມ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1393"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີມຸມສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1404"/>
@@ -50030,37 +50169,37 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1407"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1410"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ–ຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1413"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ–ຈຸດ ຕັ້ງສາກ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1416"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ຈຸດປາຍ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1419"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຕັ້ງສາກທີ່ຈຸດປາຍ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1422"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ໜຶ່ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1425"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ສອງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1428"/>
@@ -50072,22 +50211,22 @@ End: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1431"/>
         <source>Orthogonal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຕັ້ງສາກ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1434"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ (ລະບຸ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1437"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງສຳຜັດ (ລະບຸ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1440"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ (ຈຸດ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1443"/>
@@ -50099,43 +50238,43 @@ End: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1446"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຕັ້ງສາກສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1449"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1452"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>X ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1455"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Y ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1458"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1461"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຈຳກັດແນວນອນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1464"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຈຳກັດແນວຕັ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1183"></location>
@@ -50344,4 +50483,155 @@ End: (%8 , %9)</source>
     </message>
 </context>
 
+<context>
+    <name>LC_PropertiesEditingWidgetSpline</name>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Invalid Input</source>
+        <translation>ຂໍ້ມູນປ້ອນບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Please enter a valid number.</source>
+        <translation>ກະລຸນາປ້ອນຕົວເລກທີ່ຖືກຕ້ອງ.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot Vector Adjusted</source>
+        <translation>ປັບ Knot Vector ແລ້ວ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
+        <translation>ຂະໜາດຂອງ Knot Vector ບໍ່ກົງກັນ. ໄດ້ສ້າງ Knot Vector ແບບສະໝ່ຳສະເໝີຂຶ້ນໃໝ່.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Invalid Knot</source>
+        <translation>ຄ່າ Knot ບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Knot vector must be non-decreasing</source>
+        <translation>Knot Vector ຕ້ອງເປັນລຳດັບທີ່ບໍ່ຫຼຸດລົງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot Remove</source>
+        <translation>ບໍ່ສາມາດລຶບໄດ້</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot remove control point: minimum number required.</source>
+        <translation>ບໍ່ສາມາດລຶບຈຸດຄວບຄຸມໄດ້: ຕ້ອງມີຈຳນວນຈຸດຂັ້ນຕ່ຳ.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
+        <source>Add before</source>
+        <translation>ເພີ່ມກ່ອນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
+        <source>Add after</source>
+        <translation>ເພີ່ມຫຼັງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
+        <source>Delete</source>
+        <translation>ລຶບ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
+        <source>Degree must be 1-6</source>
+        <translation>ລະດັບຂອງເສັ້ນໂຄ້ງສະປຼາຍຕ້ອງຢູ່ລະຫວ່າງ 1 ແລະ 6.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
+        <source>The spline operation could not be completed.</source>
+        <translation>ບໍ່ສາມາດດຳເນີນການກັບເສັ້ນໂຄ້ງສະປຼາຍໃຫ້ສຳເລັດໄດ້.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_LayoutTabBar</name>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
+        <source>Model</source>
+        <translation>ແບບຈຳລອງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
+        <source>(unnamed)</source>
+        <translation>(ບໍ່ມີຊື່)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>ຂໍ້ຜິດພາດໄວຍາກອນຂອງນິພົດ</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>ຕົວຄູນການຊູມທີ່ຮ້ອງຂໍຢູ່ນອກຂອບເຂດ. ການຊູມບໍ່ໄດ້ປ່ຽນ</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawGDTFeatureControlFrame</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
+        <source>Specify features data</source>
+        <translation>ລະບຸຂໍ້ມູນຂອງຂອບຄວບຄຸມຄຸນລັກສະນະ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
+        <source>Specify feature control frame insertion point</source>
+        <translation>ລະບຸຈຸດແຊກຂອງຂອບຄວບຄຸມຄຸນລັກສະນະ</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionUCSCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
+        <source>Specify origin point</source>
+        <translation>ກຳນົດຈຸດ: ຈຸດກຳເນີດ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
+        <source>Specify direction point for X axis</source>
+        <translation>ລະບຸຈຸດທີ່ກຳນົດທິດທາງແກນ X</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayerToggle</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
+        <source>Select entity to activate layer</source>
+        <translation>ເລືອກອົງປະກອບ: ເປີດໃຊ້ເລເຢີຂອງອົງປະກອບ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
+        <source>Select entity to toggle layer lock</source>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການລັອກເລເຢີ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
+        <source>Select entity to hide other layers</source>
+        <translation>ເລືອກອົງປະກອບ: ເຊື່ອງເລເຢີອື່ນທີ່ບໍ່ແມ່ນຂອງອົງປະກອບ</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
+        <source>Select entity to toggle layer visibility</source>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການເບິ່ງເຫັນເລເຢີ</translation>
+    </message>
+</context>
 </TS>

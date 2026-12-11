@@ -88,6 +88,20 @@ public:
                              const QPalette& palette, qreal devicePixelRatio, const QFont& font);
     /// The icon size of a combo that has a drawing's list.
     static QSize listIconSize();
+    /// The icon size of a full-size sample, shared with the line type lists.
+    static QSize sampleIconSize();
+    /// The pixels per drawing unit of the full-size sample: a unit of
+    /// RS2::None counts as millimeters.
+    static double samplePixelsPerUnit(RS2::Unit unit);
+    /// A picture of a dash list at pixelsPerUnit pixels per drawing unit across
+    /// the whole width. A long period is fitted when the minimum widths for
+    /// visible dots and gaps allow it; otherwise the start of the pattern shows.
+    static QIcon patternIcon(const std::vector<double>& pattern, double pixelsPerUnit,
+                             const QSize& logicalSize, qreal devicePixelRatio,
+                             const QPalette& palette);
+    /// A line type the drawing defines: a spelling of its own, or a built-in it
+    /// redefines.
+    static bool isDrawingEntry(const LC_LineType& entry);
 
     bool isUnchanged() const {
         return m_unchanged;

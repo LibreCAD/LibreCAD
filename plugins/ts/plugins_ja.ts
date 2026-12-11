@@ -366,6 +366,10 @@
         <source>Line thickness</source>
         <translation>線幅</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>要素を 1 つだけ選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -446,6 +450,14 @@ anti-clockwise.</source>
         <source>Divide at</source>
         <translation>分割位置</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>目盛 - オン</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>分割 - オン</translation>
+    </message>
 </context>
 <context>
     <name>plotDialog</name>
@@ -492,6 +504,21 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <source>Plot equation</source>
         <translation>方程式プロット</translation>
+    </message>
+    <message>
+        <source>Line Segments</source>
+        <comment>Plot Equation to generate RS_Line segments</comment>
+        <translation>線分</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <comment>Plot Equation to generate RS_Polyline</comment>
+        <translation>ポリライン</translation>
+    </message>
+    <message>
+        <source>SplinePoints</source>
+        <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
+        <translation>スプライン (通過点)</translation>
     </message>
 </context>
 <context>
@@ -579,6 +606,10 @@ Use t or x in your equation as a variable/parameter.
     <message>
         <source>Draw root circle?</source>
         <translation>歯底円を描画しますか？</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>歯車を描画</translation>
     </message>
 </context>
 <context>
@@ -834,6 +865,18 @@ OKをクリックして確定し、位置合わせを開始します。</transla
         <source>Point number layer is empty</source>
         <translation>点番号レイヤーが空です</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>点の読み込みを準備しています。</translation>
+    </message>
 </context>
 <context>
     <name>AsciiFile</name>
@@ -855,6 +898,34 @@ OKをクリックして確定し、位置合わせを開始します。</transla
     <message>
         <source>CSV (*.csv)</source>
         <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>エンティティタイプ：</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>線</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ポリライン</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>オブジェクトを選択</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>選択数: %1</translation>
     </message>
 </context>
 <context>
@@ -906,6 +977,14 @@ OKをクリックして確定し、位置合わせを開始します。</transla
     <message>
         <source>File...</source>
         <translation>ファイル...</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
     </message>
 </context>
 <context>
@@ -972,6 +1051,10 @@ OKをクリックして確定し、位置合わせを開始します。</transla
     <message>
         <source>Gear creation plugin</source>
         <translation>歯車作成プラグイン</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>歯車の中心を選択</translation>
     </message>
 </context>
 <context>

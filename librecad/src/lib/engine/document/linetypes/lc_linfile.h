@@ -56,7 +56,10 @@ struct Issue {
                               // missing pattern, a list that draws nothing or
                               // too many elements; the offending line
                               // otherwise; the entry's index + 1 for the writer
-    QString text;             // the name, the element or the line the issue is about
+    /// The record the issue is about; empty for a line outside a record.
+    QString name;
+    /// The name, the element or the line the issue is about.
+    QString text;
 };
 
 struct ReadResult {

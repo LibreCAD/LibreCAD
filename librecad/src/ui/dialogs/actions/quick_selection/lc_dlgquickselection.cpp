@@ -168,12 +168,12 @@ void LC_DlgQuickSelection::accept() {
         }
         if (checkValue) {
             if (ui->leValue->text().isEmpty()) {
-                QMessageBox::warning(this, "Error", tr("Please provide non empty value to match"), QMessageBox::Ok);
+                QMessageBox::warning(this, tr("Error"), tr("Please provide non empty value to match"), QMessageBox::Ok);
                 return;
             }
             if (checkPrecision) {
                 if (ui->lePrecision->text().isEmpty()) {
-                    QMessageBox::warning(this, "Error", tr("Please provide non empty value of precision"), QMessageBox::Ok);
+                    QMessageBox::warning(this, tr("Error"), tr("Please provide non empty value of precision"), QMessageBox::Ok);
                     return;
                 }
             }

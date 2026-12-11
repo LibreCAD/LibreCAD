@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>'Mantendu jatorrizko objektuak' aukeratuta badago,
+Lerrokatzeak aukeratutako objektuak kopiatuko ditu, mugitu ordez.
+
+'Lehenik, zehaztu oinarrizko puntuak' aukeratuta badago,
+Lerrokatzeak lerrokatzeko puntuak eskatuko ditu honako ordena honetan:
+lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Sakatu ezkerreko botoia engranajearen erdigunea adierazteko. Ondoren, bete eremuak eta sakatu &apos;Onartu&apos; botoia.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Hautatu engranajearen zentroa</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Fitxategia ezin ireki daiteke %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntuak inportatzeko prestatzen.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>LERRO, ZIRKULU edo ARKU bat IZAN BEHAR DU</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Hautatu entitate bakarra.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Barruan</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markak - Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Etenak - Aktibatuta</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Ezin da fitxategia ireki</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Entitate mota:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Puntua</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lerroa</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinea</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Hautatu objektuak</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Hautapena: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Marraztu engranajea</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>formato okerra %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
     </message>
 </context>
 <context>

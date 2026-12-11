@@ -125,6 +125,10 @@ première base, deuxième base, première cible, deuxième cible.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Sélectionnez le point central de l&apos;engrenage et appuyez sur le bouton gauche de la souris. Ensuite, remplissez les champs et appuyez sur le bouton «&#xa0;Accepter&#xa0;».</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Sélectionner le centre de l’engrenage</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Impossible d&apos;ouvrir le fichier %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erreur</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Préparation de l’importation des points.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +850,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>DOIT être une ligne, un cercle ou un arc</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Sélectionnez une seule entité.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -889,7 +905,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;Nouveau&lt;/i&gt;</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -931,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>À l&apos;intérieur</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Graduations - Activées</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Coupures - Activées</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +972,30 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Impossible d&apos;ouvrir le fichier</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Type d’entité :</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Ligne</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polyligne</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Sélectionner les objets</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporter</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Sélection : %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1104,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dessiner un engrenage</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1243,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>erreur de format dans %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Erreur</translation>
     </message>
 </context>
 <context>

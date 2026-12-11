@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Om "Behåll ursprungliga objekt" är markerat,
+kommer Justera att kopiera snarare än att flytta de valda objekten.
+
+Om "Ange baspunkter först" är markerat,
+kommer Justera att fråga efter justeringspunkterna i följande ordning:
+första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Välj en punkt för kugghjulets mitt och tryck på vänster musknapp. Fyll sedan i fälten och tryck på knappen &quot;Acceptera&quot;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Välj kugghjulets centrum</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Kan inte öppna filen %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Förbereder import av punkter.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +850,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MÅSTE vara en linje, cirkel eller båge</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Välj endast ett objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Inuti</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringar - På</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Avbrott - På</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +972,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Kunde inte öppna filen</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttyp:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linje</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinje</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Välj objekt</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportera</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Urval: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1108,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rita ett kugghjul</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Formatfel i %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
     </message>
 </context>
 <context>

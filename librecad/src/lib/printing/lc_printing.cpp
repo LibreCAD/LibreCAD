@@ -288,10 +288,9 @@ void LC_Printing::print(QC_MDIWindow &mdiWindow, PrinterType printerType) {
         if (bStartPrinting && (!equalPaperSize(printerSizeMm, paperSizeMm) || !equalMargins(paperMargins))) {
             QMarginsF printerMargins = printer.pageLayout().margins();
             QMessageBox msgBox(&mdiWindow);
-            // FIXME - SAND - localization
-            msgBox.setWindowTitle("Paper settings");
-            msgBox.setText("Paper size and/or margins have been changed!");
-            msgBox.setInformativeText("Do you want to apply changes to current drawing?");
+            msgBox.setWindowTitle(QObject::tr("Paper settings"));
+            msgBox.setText(QObject::tr("Paper size and/or margins have been changed!"));
+            msgBox.setInformativeText(QObject::tr("Do you want to apply changes to current drawing?"));
             msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
             msgBox.setDefaultButton(QMessageBox::Cancel);
             qreal printMarginsLeft = printerMargins.left();
@@ -299,7 +298,7 @@ void LC_Printing::print(QC_MDIWindow &mdiWindow, PrinterType printerType) {
             qreal printMarginsRight = printerMargins.right();
             qreal printMarginsBottom = printerMargins.bottom();
             QString detailedText =
-                QString(
+                QObject::tr(
                     "Drawing settings:\n" "\tsize: %1 x %2 (%3)\n" "\tmargins: %4, %5, %6, %7\n" "\n" "Printer settings:\n"
                     "\tsize: %8 x %9 (%10)\n" "\tmargins: %11, %12, %13, %14\n").arg(paperSize.x).arg(paperSize.y).
                                                                                  arg(RS_Units::paperFormatToString(paperFormat)).

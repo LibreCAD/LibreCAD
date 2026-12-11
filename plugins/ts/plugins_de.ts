@@ -125,6 +125,10 @@ erste Basis, zweite Basis, erstes Ziel, zweites Ziel.</translation>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Wählen Sie den Punkt für die Mitte des Zahnrads aus und drücken Sie die linke Maustaste. Füllen Sie dann die Felder aus und drücken Sie die Schaltfläche „Akzeptieren“.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zahnradmittelpunkt wählen</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Kann Datei %1 nicht öffnen</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Punktimport wird vorbereitet.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +850,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSS eine Linie, ein Kreis oder ein Bogen sein</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Wählen Sie nur ein Objekt aus.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +947,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Innerhalb</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Teilstriche - Ein</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Unterbrechungen - Ein</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +972,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Datei konnte nicht geöffnet werden</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttyp:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinie</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Objekte auswählen</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Ausgewählt: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1108,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zahnrad zeichnen</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1247,10 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Formatfehler in %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fehler</translation>
     </message>
 </context>
 <context>

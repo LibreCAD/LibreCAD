@@ -28,18 +28,21 @@
 
 #include <tuple>
 
+#include <QEvent>
+#include <QSignalBlocker>
+
 #include "rs_debug.h"
 
 namespace {
     std::vector<std::tuple<QString, QString, RS2::LineWidth>> g_boxItems = {};
 
     void initItems() {
-        // using lazy initialization to ensure that properly translated strings are used, with default init tr() is not aplied
+        // Keep source text here; translate when a box is populated or retranslated.
         if (g_boxItems.empty()) {
             g_boxItems.push_back({
                 // ":linetypes/width00.lci",
                 ":/icons/point_cross.lci",
-                QObject::tr("-Unchanged-"),
+                QT_TRANSLATE_NOOP("QObject", "-Unchanged-"),
                 RS2::WidthUnchanged
             });
 
@@ -47,44 +50,44 @@ namespace {
             g_boxItems.push_back({
                 // ":linetypes/width00.lci",
                 ":/icons/item_by_layer.lci",
-                QObject::tr("By Layer"),
+                QT_TRANSLATE_NOOP("QObject", "By Layer"),
                 RS2::WidthByLayer
             });
             g_boxItems.push_back({
                 ":/icons/point_plus_square.lci",
                 // ":linetypes/width00.lci",
-                QObject::tr("By Block"),
+                QT_TRANSLATE_NOOP("QObject", "By Block"),
                 RS2::WidthByBlock
             });
             g_boxItems.push_back({
                 ":linetypes/width01.lci",
-                QObject::tr("Default"),
+                QT_TRANSLATE_NOOP("QObject", "Default"),
                 RS2::WidthDefault
             });
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.00mm"), RS2::Width00 /**<Width1.(0.00mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.05mm"), RS2::Width01 /**<Width2.(0.05mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.09mm"), RS2::Width02 /**<Width3.(0.09mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.13mmISO"), RS2::Width03 /**<Width4.(0.13mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.15mm"), RS2::Width04 /**<Width5.(0.15mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.18mmISO"), RS2::Width05 /**<Width6.(0.18mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.20mm"), RS2::Width06 /**<Width7.(0.20mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.25mmISO"), RS2::Width07 /**<Width8.(0.25mm)*/});
-            g_boxItems.push_back({":linetypes/width01.lci", QObject::tr("0.30mm"), RS2::Width08 /**<Width9.(0.30mm)*/});
-            g_boxItems.push_back({":linetypes/width03.lci", QObject::tr("0.35mmISO"), RS2::Width09 /**<Width10.(0.35mm)*/});
-            g_boxItems.push_back({":linetypes/width03.lci", QObject::tr("0.40mm"), RS2::Width10 /**<Width11.(0.40mm)*/});
-            g_boxItems.push_back({":linetypes/width04.lci", QObject::tr("0.50mmISO"), RS2::Width11 /**<Width12.(0.50mm)*/});
-            g_boxItems.push_back({":linetypes/width05.lci", QObject::tr("0.53mm"), RS2::Width12 /**<Width13.(0.53mm)*/});
-            g_boxItems.push_back({":linetypes/width05.lci", QObject::tr("0.60mm"), RS2::Width13 /**<Width14.(0.60mm)*/});
-            g_boxItems.push_back({":linetypes/width06.lci", QObject::tr("0.70mmISO"), RS2::Width14 /**<Width15.(0.70mm)*/});
-            g_boxItems.push_back({":linetypes/width07.lci", QObject::tr("0.80mm"), RS2::Width15 /**<Width16.(0.80mm)*/});
-            g_boxItems.push_back({":linetypes/width08.lci", QObject::tr("0.90mm"), RS2::Width16 /**<Width17.(0.90mm)*/});
-            g_boxItems.push_back({":linetypes/width09.lci", QObject::tr("1.00mmISO"), RS2::Width17 /**<Width18.(1.00mm)*/});
-            g_boxItems.push_back({":linetypes/width10.lci", QObject::tr("1.06mm"), RS2::Width18 /**<Width19.(1.06mm)*/});
-            g_boxItems.push_back({":linetypes/width10.lci", QObject::tr("1.20mm"), RS2::Width19 /**<Width20.(1.20mm)*/});
-            g_boxItems.push_back({":linetypes/width12.lci", QObject::tr("1.40mmISO"), RS2::Width20 /**<Width21.(1.40mm)*/});
-            g_boxItems.push_back({":linetypes/width12.lci", QObject::tr("1.58mm"), RS2::Width21 /**<Width22.(1.58mm)*/});
-            g_boxItems.push_back({":linetypes/width12.lci", QObject::tr("2.00mmISO"), RS2::Width22 /**<Width23.(2.00mm)*/});
-            g_boxItems.push_back({":linetypes/width12.lci", QObject::tr("2.11mm"), RS2::Width23 /**<Width24.(2.11mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.00mm"), RS2::Width00 /**<Width1.(0.00mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.05mm"), RS2::Width01 /**<Width2.(0.05mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.09mm"), RS2::Width02 /**<Width3.(0.09mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.13mmISO"), RS2::Width03 /**<Width4.(0.13mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.15mm"), RS2::Width04 /**<Width5.(0.15mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.18mmISO"), RS2::Width05 /**<Width6.(0.18mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.20mm"), RS2::Width06 /**<Width7.(0.20mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.25mmISO"), RS2::Width07 /**<Width8.(0.25mm)*/});
+            g_boxItems.push_back({":linetypes/width01.lci", QT_TRANSLATE_NOOP("QObject", "0.30mm"), RS2::Width08 /**<Width9.(0.30mm)*/});
+            g_boxItems.push_back({":linetypes/width03.lci", QT_TRANSLATE_NOOP("QObject", "0.35mmISO"), RS2::Width09 /**<Width10.(0.35mm)*/});
+            g_boxItems.push_back({":linetypes/width03.lci", QT_TRANSLATE_NOOP("QObject", "0.40mm"), RS2::Width10 /**<Width11.(0.40mm)*/});
+            g_boxItems.push_back({":linetypes/width04.lci", QT_TRANSLATE_NOOP("QObject", "0.50mmISO"), RS2::Width11 /**<Width12.(0.50mm)*/});
+            g_boxItems.push_back({":linetypes/width05.lci", QT_TRANSLATE_NOOP("QObject", "0.53mm"), RS2::Width12 /**<Width13.(0.53mm)*/});
+            g_boxItems.push_back({":linetypes/width05.lci", QT_TRANSLATE_NOOP("QObject", "0.60mm"), RS2::Width13 /**<Width14.(0.60mm)*/});
+            g_boxItems.push_back({":linetypes/width06.lci", QT_TRANSLATE_NOOP("QObject", "0.70mmISO"), RS2::Width14 /**<Width15.(0.70mm)*/});
+            g_boxItems.push_back({":linetypes/width07.lci", QT_TRANSLATE_NOOP("QObject", "0.80mm"), RS2::Width15 /**<Width16.(0.80mm)*/});
+            g_boxItems.push_back({":linetypes/width08.lci", QT_TRANSLATE_NOOP("QObject", "0.90mm"), RS2::Width16 /**<Width17.(0.90mm)*/});
+            g_boxItems.push_back({":linetypes/width09.lci", QT_TRANSLATE_NOOP("QObject", "1.00mmISO"), RS2::Width17 /**<Width18.(1.00mm)*/});
+            g_boxItems.push_back({":linetypes/width10.lci", QT_TRANSLATE_NOOP("QObject", "1.06mm"), RS2::Width18 /**<Width19.(1.06mm)*/});
+            g_boxItems.push_back({":linetypes/width10.lci", QT_TRANSLATE_NOOP("QObject", "1.20mm"), RS2::Width19 /**<Width20.(1.20mm)*/});
+            g_boxItems.push_back({":linetypes/width12.lci", QT_TRANSLATE_NOOP("QObject", "1.40mmISO"), RS2::Width20 /**<Width21.(1.40mm)*/});
+            g_boxItems.push_back({":linetypes/width12.lci", QT_TRANSLATE_NOOP("QObject", "1.58mm"), RS2::Width21 /**<Width22.(1.58mm)*/});
+            g_boxItems.push_back({":linetypes/width12.lci", QT_TRANSLATE_NOOP("QObject", "2.00mmISO"), RS2::Width22 /**<Width23.(2.00mm)*/});
+            g_boxItems.push_back({":linetypes/width12.lci", QT_TRANSLATE_NOOP("QObject", "2.11mm"), RS2::Width23 /**<Width24.(2.11mm)*/});
         }
     }
 }
@@ -148,13 +151,28 @@ void QG_WidthBox::init(const bool showByLayer, const bool showUnchanged) {
             default:
                 break;
         }
-        addItem(QIcon(icon), text, lineWidth);
+        addItem(QIcon(icon), QObject::tr(text.toUtf8().constData()), lineWidth);
         m_width2Index.emplace(lineWidth, count() - 1);
     }
 
     connect(this, &QG_WidthBox::activated, this, &QG_WidthBox::slotWidthChanged);
     setCurrentIndex(0);
     slotWidthChanged(currentIndex());
+}
+
+void QG_WidthBox::changeEvent(QEvent* event) {
+    QComboBox::changeEvent(event);
+    if (event->type() != QEvent::LanguageChange) {
+        return;
+    }
+
+    const QSignalBlocker blocker(this);
+    for (const auto& [icon, text, lineWidth] : g_boxItems) {
+        const auto it = m_width2Index.find(lineWidth);
+        if (it != m_width2Index.end()) {
+            setItemText(it->second, QObject::tr(text.toUtf8().constData()));
+        }
+    }
 }
 
 /**

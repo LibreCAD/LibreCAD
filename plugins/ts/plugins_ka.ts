@@ -6,7 +6,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="35"/>
         <source>Read ASCII points</source>
-        <translation type="unfinished"></translation>
+        <translation>ASCII წერტილების წაკითხვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="36"/>
@@ -24,7 +24,7 @@
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="34"/>
         <source>Export points to csv</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილების CSV-ში ექსპორტი</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="41"/>
@@ -42,7 +42,7 @@
     <message>
         <location filename="../align/align.cpp" line="31"/>
         <source>Align settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>სწორების პარამეტრები...</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="32"/>
@@ -52,23 +52,24 @@
     <message>
         <location filename="../align/align.cpp" line="47"/>
         <source>Keep original objects</source>
-        <translation type="unfinished"></translation>
+        <translation>ორიგინალი ობიექტების შენარჩუნება</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="48"/>
         <source>Specify base points first</source>
-        <translation type="unfinished"></translation>
+        <translation>ჯერ მიუთითეთ ბაზის წერტილები</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="52"/>
         <source>Align Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>სწორების პარამეტრები</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="55"/>
         <source>Click on options to set/unset,
 Ok to accept and start alignment.</source>
-        <translation type="unfinished"></translation>
+        <translation>დააწკაპუნეთ პარამეტრებზე ჩასართავად ან გამოსართავად.
+დააჭირეთ OK-ს დასადასტურებლად და გასასწორებლად.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="58"/>
@@ -78,28 +79,33 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>თუ 'ორიგინალი ობიექტების შენარჩუნება' მონიშნულია,
+გასწორება არჩეულ ობიექტებს გადაადგილების ნაცვლად დააკოპირებს.
+
+თუ 'ჯერ მიუთითეთ ბაზის წერტილები' მონიშნულია,
+გასწორების წერტილები მოითხოვება შემდეგი რიგით:
+პირველი საბაზო, მეორე საბაზო, პირველი სამიზნე, მეორე სამიზნე.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი საბაზო წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="84"/>
         <source>first target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი სამიზნე წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="82"/>
         <location filename="../align/align.cpp" line="87"/>
         <source>second base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>მეორე საბაზო წერტილი:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
         <source>second target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>მეორე სამიზნე წერტილი:</translation>
     </message>
 </context>
 <context>
@@ -112,13 +118,18 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../gear/gear.cpp" line="41"/>
         <source>Gear plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილანას შექმნა</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="42"/>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ კბილანას ცენტრი მაუსის მარცხენა ღილაკით.
+შემდეგ შეავსეთ ველები და დააჭირეთ ღილაკს 'დასტური'.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>აირჩიეთ კბილანას ცენტრი</translation>
     </message>
 </context>
 <context>
@@ -127,7 +138,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="22"/>
         <location filename="../list/list.cpp" line="29"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ობიექტების ჩამონათვალი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="30"/>
@@ -189,7 +200,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="178"/>
         <location filename="../list/list.cpp" line="220"/>
         <source>in point</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="92"/>
@@ -199,12 +210,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="97"/>
         <source>from point</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="100"/>
         <source>to point</source>
-        <translation type="unfinished"></translation>
+        <translation>ბოლო წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="105"/>
@@ -215,7 +226,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="110"/>
         <source>Angle in XY plane</source>
-        <translation type="unfinished"></translation>
+        <translation>კუთხე XY სიბრტყეში</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="111"/>
@@ -232,7 +243,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="133"/>
         <location filename="../list/list.cpp" line="143"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>ცენტრის წერტილი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
@@ -244,12 +255,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="124"/>
         <source>initial angle</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი კუთხე</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="125"/>
         <source>final angle</source>
-        <translation type="unfinished"></translation>
+        <translation>საბოლოო კუთხე</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="132"/>
@@ -294,7 +305,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="174"/>
         <source>MTEXT</source>
-        <translation type="unfinished"></translation>
+        <translation>მრავალსტრიქონიანი ტექსტი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="177"/>
@@ -304,7 +315,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="181"/>
         <source>TEXTCONTENT</source>
-        <translation type="unfinished"></translation>
+        <translation>ტექსტის შინაარსი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="184"/>
@@ -384,42 +395,42 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation type="unfinished"></translation>
+        <translation>დაშტრიხვა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation type="unfinished"></translation>
+        <translation>მიმთითებელი ხაზი</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
         <source>DIMALIGNED</source>
-        <translation type="unfinished"></translation>
+        <translation>გასწორებული ზომა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="247"/>
         <source>DIMLINEAR</source>
-        <translation type="unfinished"></translation>
+        <translation>ხაზოვანი ზომა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="250"/>
         <source>DIMRADIAL</source>
-        <translation type="unfinished"></translation>
+        <translation>რადიალური ზომა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="253"/>
         <source>DIMDIAMETRIC</source>
-        <translation type="unfinished"></translation>
+        <translation>დიამეტრული ზომა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="256"/>
         <source>DIMANGULAR</source>
-        <translation type="unfinished"></translation>
+        <translation>კუთხოვანი ზომა</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="259"/>
         <source>UNKNOWN</source>
-        <translation type="unfinished"></translation>
+        <translation>უცნობი</translation>
     </message>
 </context>
 <context>
@@ -428,7 +439,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../sameprop/sameprop.cpp" line="21"/>
         <location filename="../sameprop/sameprop.cpp" line="28"/>
         <source>Same properties</source>
-        <translation type="unfinished"></translation>
+        <translation>იგივე თვისებები</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="29"/>
@@ -438,12 +449,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="40"/>
         <source>select original entity:</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ საწყისი ობიექტი:</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="42"/>
         <source>select entities to change</source>
-        <translation type="unfinished"></translation>
+        <translation>აირჩიეთ შესაცვლელი ობიექტები</translation>
     </message>
 </context>
 <context>
@@ -452,7 +463,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../sample/sample.cpp" line="26"/>
         <location filename="../sample/sample.cpp" line="33"/>
         <source>Sample plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>საჩვენებელი მოდული</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="34"/>
@@ -465,7 +476,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="36"/>
         <source>Read PIC file</source>
-        <translation type="unfinished"></translation>
+        <translation>PIC ფაილის წაკითხვა</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="37"/>
@@ -483,7 +494,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="220"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation>ASCII წერტილების კითხვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="226"/>
@@ -503,37 +514,37 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Tab Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>ტაბულაციით გამოყოფილი</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Comma Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>მძიმით გამოყოფილი</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Space in Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>სივრცეებით, სვეტებში</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>*.odb for Psion 2</source>
-        <translation type="unfinished"></translation>
+        <translation>*.odb Psion 2-ისთვის</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="237"/>
         <source>Connect points</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილების შეერთება</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="245"/>
         <source>2D Point</source>
-        <translation type="unfinished"></translation>
+        <translation>2D წერტილი</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="245"/>
         <source>Draw 2D Point</source>
-        <translation type="unfinished"></translation>
+        <translation>2D წერტილის დახაზვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="246"/>
@@ -548,32 +559,32 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="247"/>
         <source>Point Number</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომერი</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="247"/>
         <source>Draw point number</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის დახაზვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="248"/>
         <source>Point Elevation</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლე</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="248"/>
         <source>Draw point elevation</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის დახაზვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="249"/>
         <source>Point Code</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდი</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="249"/>
         <source>Draw point code</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის დახაზვა</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
@@ -593,7 +604,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="304"/>
         <source>Point 2D layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>2D წერტილების ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="307"/>
@@ -603,57 +614,69 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="310"/>
         <source>Point elevation layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="311"/>
         <source>Point elevation height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="312"/>
         <source>Point elevation separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის სიმაღლის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="315"/>
         <source>Point number layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="316"/>
         <source>Point number height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="317"/>
         <source>Point number separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის ნომრის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="320"/>
         <source>Point code layer is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის ფენის სახელი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="321"/>
         <source>Point code height is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის სიმაღლის ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="322"/>
         <source>Point code separation is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>წერტილის კოდის ტექსტის დაშორების ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილი %1 არ არსებობს</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="363"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>მიმდინარეობს წერტილების იმპორტისთვის მზადება.</translation>
     </message>
 </context>
 <context>
@@ -672,7 +695,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="53"/>
         <source>Select a line, circle or arc and press return</source>
-        <translation type="unfinished"></translation>
+        <translation>მონიშნეთ ხაზი, წრეწირი ან რკალი და დააჭირეთ Enter</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="64"/>
@@ -833,13 +856,17 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>მონიშნეთ მხოლოდ ერთი ობიექტი.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
     <message>
         <location filename="../divide/dividedlg.cpp" line="47"/>
         <source>Divide - </source>
-        <translation type="unfinished"></translation>
+        <translation>გაყოფა - </translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="68"/>
@@ -859,7 +886,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="84"/>
         <source>Divide at</source>
-        <translation type="unfinished"></translation>
+        <translation>გაყოფა:</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="91"/>
@@ -874,17 +901,17 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="125"/>
         <source>Ticks - Off</source>
-        <translation type="unfinished"></translation>
+        <translation>ტიკები - გამორთული</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="133"/>
         <source>Breaks - Off</source>
-        <translation type="unfinished"></translation>
+        <translation>გაწყვეტები - გამორთული</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;ახალი&lt;/i&gt;</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -894,12 +921,17 @@ decimal degrees
 0° at 3 o&apos;clock
 goes
 anti-clockwise.</source>
-        <translation type="unfinished"></translation>
+        <translation>შეიყვანეთ საწყისი
+კუთხე ათობით
+გრადუსებში.
+0° 3 საათზეა,
+ზრდა საათის ისრის
+საწინააღმდეგოდ.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;i&gt;"ახალი"&lt;/i&gt;&lt;br&gt;შეიყვანეთ სახელი&lt;br&gt;ახალი ფენისთვის&lt;br&gt;(საჭიროების შემთხვევაში?)&lt;br&gt;ნიშნების დასახაზად.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="250"/>
@@ -926,13 +958,21 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>შიგნიდან</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ტიკები - ჩართული</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>გაწყვეტები - ჩართული</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="120"/>
         <source>Export to file</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილში ექსპორტი</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="120"/>
@@ -942,7 +982,35 @@ anti-clockwise.</source>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილის გახსნა შეუძლებელია</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ობიექტის ტიპი:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>წერტილი</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ხაზი</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>პოლიხაზი</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>აირჩიეთ ობიექტები</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>გატანა</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>მონიშნულია: %1</translation>
     </message>
 </context>
 <context>
@@ -950,82 +1018,82 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="113"/>
         <source>Number of teeth</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილების რაოდენობა</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="115"/>
         <source>Pressure angle (deg)</source>
-        <translation type="unfinished"></translation>
+        <translation>მოდების კუთხე (გრად.)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="112"/>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ბრუნვის კუთხე</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="114"/>
         <source>Modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>მოდული</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="116"/>
         <source>Addendum (rel. to modulus)</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის თავის სიმაღლე (მოდულის მიმართ)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="117"/>
         <source>Dedendum (rel. to modulus)</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის ფეხის სიმაღლე (მოდულის მიმართ)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="118"/>
         <source>Number of segments to draw (dedendum)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (კბილის ფეხი)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="119"/>
         <source>Number of segments to draw (addendum)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (კბილის თავი)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="120"/>
         <source>Draw all teeth?</source>
-        <translation type="unfinished"></translation>
+        <translation>ყველა კბილის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="121"/>
         <source>Draw symmetric face?</source>
-        <translation type="unfinished"></translation>
+        <translation>კბილის მეორე სიმეტრიული მხარის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="123"/>
         <source>Use layers?</source>
-        <translation type="unfinished"></translation>
+        <translation>ფენების გამოყენება?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
         <source>Draw addendum circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>შვერების წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
         <source>Draw pitch circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="126"/>
         <source>Draw base circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>საბაზო წრის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="127"/>
         <source>Draw root circle?</source>
-        <translation type="unfinished"></translation>
+        <translation>ძირების წრეწირის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="128"/>
         <source>Draw pressure line?</source>
-        <translation type="unfinished"></translation>
+        <translation>მოდების ხაზის დახაზვა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="129"/>
@@ -1035,12 +1103,12 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="131"/>
         <source>Calculate interference?</source>
-        <translation type="unfinished"></translation>
+        <translation>ინტერფერენციის გამოთვლა?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="132"/>
         <source>Number of segments to draw (interference)</source>
-        <translation type="unfinished"></translation>
+        <translation>სეგმენტების რაოდენობა (ინტერფერენცია)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="134"/>
@@ -1052,13 +1120,17 @@ anti-clockwise.</source>
         <source>Cancel</source>
         <translation>გაუქმება</translation>
     </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>კბილანას დახაზვა</translation>
+    </message>
 </context>
 <context>
     <name>lc_Listdlg</name>
     <message>
         <location filename="../list/list.cpp" line="276"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ობიექტების ჩამონათვალი</translation>
     </message>
 </context>
 <context>
@@ -1066,27 +1138,27 @@ anti-clockwise.</source>
     <message>
         <location filename="../sample/sample.cpp" line="53"/>
         <source>Draw line</source>
-        <translation type="unfinished"></translation>
+        <translation>ხაზის დახატვა</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="59"/>
         <source>Start X:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისი X:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="65"/>
         <source>Start Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისი Y:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="71"/>
         <source>End X:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრული X:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="77"/>
         <source>End Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრული Y:</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="85"/>
@@ -1101,27 +1173,27 @@ anti-clockwise.</source>
     <message>
         <location filename="../sample/sample.cpp" line="105"/>
         <source>Start X is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისის X ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="106"/>
         <source>Start Y is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასაწყისის Y ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="107"/>
         <source>End X is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრულის X ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="108"/>
         <source>End Y is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>დასასრულის Y ველი ცარიელია</translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="128"/>
         <source>Sample plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>საჩვენებელი მოდული</translation>
     </message>
 </context>
 <context>
@@ -1154,38 +1226,46 @@ anti-clockwise.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="118"/>
         <source>Scale Factor is empty or invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>მასშტაბის კოეფიციენტი ცარიელია ან არასწორია</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="131"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილი %1 არ არსებობს</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="136"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="143"/>
         <source>%1 objects imported</source>
-        <translation type="unfinished"></translation>
+        <translation>იმპორტირებული ობიექტები: %1</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="164"/>
         <source>picPunto drawLine: first point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>პირველი წერტილის კოორდინატი ცარიელია (ინდექსი %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="177"/>
         <source>picPunto drawLine: next point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>შემდეგი წერტილის კოორდინატი ცარიელია (ინდექსი %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="260"/>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ფორმატის შეცდომა %1-ში</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
     </message>
 </context>
 <context>
@@ -1194,7 +1274,7 @@ anti-clockwise.</source>
         <location filename="../plotequation/plot.cpp" line="30"/>
         <location filename="../plotequation/plot.cpp" line="37"/>
         <source>Plot plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>განტოლების გრაფიკი</translation>
     </message>
     <message>
         <location filename="../plotequation/plot.cpp" line="38"/>
@@ -1207,7 +1287,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="15"/>
         <source>Plot equation</source>
-        <translation type="unfinished"></translation>
+        <translation>განტოლების გრაფიკი</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="18"/>
@@ -1216,32 +1296,36 @@ If you don&apos;t want to use the parametric form, just leave out &quot;Equation
 You can use pi when you need the value of pi (i.e. (3*pi)).
 Use t or x in your equation as a variable/parameter.
 </source>
-        <translation type="unfinished"></translation>
+        <translation>ეს დამატება საშუალებას გაძლევთ დახაზოთ მათემატიკური განტოლებების გრაფიკები.
+თუ პარამეტრული ფორმის გამოყენება არ გსურთ, დატოვეთ „განტოლება 2“ ცარიელი.
+pi-ს მნიშვნელობისთვის შეგიძლიათ გამოიყენოთ pi (მაგ. (3*pi)).
+გამოიყენეთ t ან x განტოლებაში როგორც ცვლადი ან პარამეტრი.
+</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="22"/>
         <source>Equation 1:</source>
-        <translation type="unfinished"></translation>
+        <translation>განტოლება 1:</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="23"/>
         <source>Equation 2:</source>
-        <translation type="unfinished"></translation>
+        <translation>განტოლება 2:</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="26"/>
         <source>start value:</source>
-        <translation type="unfinished"></translation>
+        <translation>საწყისი მნიშვნელობა:</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="27"/>
         <source>end value:</source>
-        <translation type="unfinished"></translation>
+        <translation>საბოლოო მნიშვნელობა:</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="28"/>
         <source>step size:</source>
-        <translation type="unfinished"></translation>
+        <translation>ნაბიჯის ზომა:</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="32"/>
@@ -1257,7 +1341,7 @@ Use t or x in your equation as a variable/parameter.
         <location filename="../plotequation/plotdialog.cpp" line="59"/>
         <source>Line Segments</source>
         <comment>Plot Equation to generate RS_Line segments</comment>
-        <translation type="unfinished"></translation>
+        <translation>ხაზის სეგმენტები</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="60"/>

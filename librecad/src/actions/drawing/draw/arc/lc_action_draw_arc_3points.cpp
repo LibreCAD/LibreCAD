@@ -236,7 +236,7 @@ void LC_ActionDrawArc3Points::updateActionPrompt() {
         updatePromptTRBack(tr("Specify second point"), MOD_SHIFT_ANGLE_SNAP);
         break;
     case SetPoint3:
-        updatePromptTRBack(tr("Specify third point"), MOD_SHIFT_AND_CTRL_ANGLE("Second point was endpoint"));
+        updatePromptTRBack(tr("Specify third point"), MOD_SHIFT_AND_CTRL_ANGLE(tr("Second point was endpoint")));
         break;
     default:
         updatePrompt();

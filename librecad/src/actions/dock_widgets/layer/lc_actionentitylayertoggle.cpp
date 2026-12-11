@@ -23,6 +23,7 @@
 
 #include "lc_actionentitylayertoggle.h"
 
+#include <QCoreApplication>
 #include <QList>
 
 #include "rs_graphic.h"
@@ -76,19 +77,19 @@ void LC_ActionLayerToggle::doWithLayer(RS_Graphic* graphic, RS_Layer* layer) {
 void LC_ActionLayerToggle::updateActionPromptForSelection() {
     switch (m_actionType) {
         case RS2::ActionLayerEntityActivate: {
-            updatePromptTRCancel("Select entity to activate layer");
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to activate layer"));
             break;
         }
         case RS2::ActionLayerEntityToggleLock: {
-            updatePromptTRCancel("Select entity to toggle layer lock");
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer lock"));
             break;
         }
         case RS2::ActionLayerEntityHideOthers: {
-            updatePromptTRCancel("Select entity to hide other layers");
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to hide other layers"));
             break;
         }
         case RS2::ActionLayerEntityToggleView: {
-            updatePromptTRCancel("Select entity to toggle layer visibility");
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer visibility"));
             break;
         }
         case RS2::ActionLayerEntityToggleConstruction: {

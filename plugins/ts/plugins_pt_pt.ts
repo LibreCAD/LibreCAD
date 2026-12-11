@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se a opção 'Manter os objetos originais' estiver selecionada,
+a função Alinhar copiará em vez de mover os objetos selecionados.
+
+Se a opção 'Especifique os pontos base primeiro' estiver selecionada,
+a função Alinhar solicitará os pontos de alinhamento nesta ordem:
+primeiro ponto base, segundo ponto base, primeiro ponto alvo, segundo ponto alvo.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -120,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Selecione o ponto para o centro da engrenagem e prima o botão esquerdo do rato.
 Em seguida, preencha os campos e prima o botão &apos;Aceitar&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecione o centro da engrenagem</translation>
     </message>
 </context>
 <context>
@@ -656,6 +665,18 @@ Em seguida, preencha os campos e prima o botão &apos;Aceitar&apos;.</translatio
         <source>Can&apos;t open the file %1</source>
         <translation>Não foi possível abrir o ficheiro %1.</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informação</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>A preparar a importação de pontos.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -834,6 +855,10 @@ Em seguida, preencha os campos e prima o botão &apos;Aceitar&apos;.</translatio
         <source>MUST be a line, circle or arc</source>
         <translation>DEVE ser uma linha, círculo ou arco</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selecione apenas uma entidade.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -934,6 +959,14 @@ desenhar as marcas.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Ligadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Quebras - Ligadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -951,6 +984,34 @@ desenhar as marcas.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Não foi possível abrir o ficheiro</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidade:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Ponto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linha</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinha</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selecionar objetos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seleção: %1</translation>
     </message>
 </context>
 <context>
@@ -1059,6 +1120,10 @@ desenhar as marcas.</translation>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Desenhar uma engrenagem</translation>
     </message>
 </context>
 <context>
@@ -1194,6 +1259,14 @@ desenhar as marcas.</translation>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>erro de formato em %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informação</translation>
     </message>
 </context>
 <context>

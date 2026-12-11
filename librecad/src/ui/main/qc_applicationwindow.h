@@ -125,6 +125,7 @@ class QC_ApplicationWindow : public LC_MDIApplicationWindow {
     void setUndoEnable(bool enable);
     void setSaveEnable(bool enable) const;
     bool loadStyleSheet(const QString& path) const;
+    QStringList getBundledStyleSheets() const;
 
     bool eventFilter(QObject* obj, QEvent* event) override;
     void onViewCurrentActionChanged(RS2::ActionType actionType);
@@ -156,6 +157,8 @@ class QC_ApplicationWindow : public LC_MDIApplicationWindow {
     void restoreDockLayout(const QMap<QString, bool>& requested, bool hasRequested,
                            const QHash<int, bool>& areas, const QByteArray& state);
     QMap<QString, bool> requestedDockVisibility() const;
+    QVariantMap dockAreaSizes() const;
+    void setDockAreaSizes(const QVariantMap& sizes);
     QByteArray dockLayoutStateForSaving();
     bool dockAreaRequested(Qt::DockWidgetArea area) const;
     bool floatingDocksRequested() const;
@@ -338,6 +341,7 @@ public:
     void restoreActiveFileAfterPendingImports(const QString& fileName);
     void notifyCurrentDrawingOptionsChanged();
     void changeDrawingOptions(int tabToShowIndex);
+    void refreshDrawingLineTypes(const RS_Graphic& graphic) const;
     void closeWindow(QC_MDIWindow* win) override;
 
     // todo - think about more generic way of obtainin widgets!
@@ -475,6 +479,7 @@ protected:
     QMap<QString, bool> m_requestedDockVisibility;
     QMap<QString, bool> m_factoryDockVisibility;
     QHash<int, bool> m_requestedDockAreas;
+    QVariantMap m_dockAreaSizes;
     QStringList m_autoCollapsedGroups;
     QHash<QString, QString> m_collapsedSelectedTabs;
     QHash<QString, QStringList> m_collapsedGroupMembers;
