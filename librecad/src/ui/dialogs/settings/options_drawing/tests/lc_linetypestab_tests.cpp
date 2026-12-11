@@ -37,6 +37,7 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPixmap>
+#include <QSet>
 #include <QSize>
 #include <QString>
 #include <QStringList>
@@ -59,8 +60,11 @@
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_linetypebox.h"
 #include "rs.h"
+#include "rs_color.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
+#include "rs_line.h"
+#include "rs_pen.h"
 #include "rs_settings.h"
 #include "rs_system.h"
 
@@ -126,6 +130,16 @@ std::vector<LitRun> entryRuns(const QTreeWidget& tree, int group, const QString&
 
 QImage iconImage(const QIcon& icon, const QSize& size) {
     return icon.pixmap(size).toImage().convertToFormat(QImage::Format_ARGB32);
+}
+
+QTreeWidgetItem* groupByText(QTreeWidget* tree, const QString& text) {
+    for (int i = 0; i < tree->topLevelItemCount(); ++i) {
+        QTreeWidgetItem* item = tree->topLevelItem(i);
+        if (item->text(0) == text) {
+            return item;
+        }
+    }
+    return nullptr;
 }
 
 QTreeWidgetItem* childByText(QTreeWidgetItem* parent, const QString& text) {
@@ -1142,9 +1156,340 @@ TEST_CASE("Export detects archived complex line type elements that remain in the
         current->pattern = {10.0, -5.0};
         CHECK_FALSE(isComplex());
     }
+    SECTION("a renamed entry keeps the complex segment") {
+        const QString renamed = QStringLiteral("VENDOR_FUEL");
+        REQUIRE(dialog.renameLineType(name, renamed, nullptr));
+        const auto rows = dialog.drawingLineTypes();
+        const auto row = std::find_if(rows.begin(), rows.end(),
+                                      [&renamed](const LC_LineType& entry) { return entry.name == renamed; });
+        REQUIRE(row != rows.end());
+        CHECK(dialog.drawingLineTypeHasComplexElements(*row));
+    }
     SECTION("ordinary archived dash segments are not complex") {
         archived.segments[1].shapeFlags = 0;
         graphic.dwgAdvancedMetadata().addLineTypeName(archived);
         CHECK_FALSE(isComplex());
     }
+}
+
+namespace {
+void addUsedLineType(RS_Graphic& graphic, const QString& name) {
+    RS_Pen pen(RS_Color(Qt::red), RS2::Width00, RS2::SolidLine);
+    pen.setLineTypeName(name);
+    auto* line = new RS_Line(&graphic, RS_LineData(RS_Vector{0.0, 0.0}, RS_Vector{1.0, 0.0}));
+    line->setPen(pen);
+    graphic.addEntity(line);
+}
+
+void saveAndReload(RS_Graphic& graphic, const QString& path, RS_Graphic& reloaded) {
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, path, RS2::FormatDXFRW));
+    reloaded.initForNewDocument();
+    REQUIRE(filter.fileImport(reloaded, path, RS2::FormatDXFRW));
+}
+} // namespace
+
+TEST_CASE("Remove and Rename are enabled only for an unused drawing entry",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+    addLineType(graphic, QStringLiteral("VENDOR_DOT"), {0.0, -5.0});
+    addLineType(graphic, QStringLiteral("DASHED"), {25.0, -10.0});
+    addUsedLineType(graphic, QStringLiteral("VENDOR_DOT"));
+
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    auto* removeButton = dialog.findChild<QToolButton*>(QStringLiteral("tbRemove"));
+    auto* renameButton = dialog.findChild<QToolButton*>(QStringLiteral("tbRename"));
+    REQUIRE(tree != nullptr);
+    REQUIRE(removeButton != nullptr);
+    REQUIRE(renameButton != nullptr);
+    CHECK_FALSE(removeButton->isEnabled());
+    CHECK_FALSE(renameButton->isEnabled());
+
+    QTreeWidgetItem* drawingGroup = tree->topLevelItem(0);
+    QTreeWidgetItem* builtInGroup = tree->topLevelItem(1);
+    REQUIRE(drawingGroup != nullptr);
+    REQUIRE(builtInGroup != nullptr);
+    tree->setCurrentItem(drawingGroup);
+    CHECK_FALSE(removeButton->isEnabled());
+    tree->setCurrentItem(builtInGroup);
+    CHECK_FALSE(removeButton->isEnabled());
+
+    QTreeWidgetItem* continuous = childByText(builtInGroup, QStringLiteral("CONTINUOUS"));
+    REQUIRE(continuous != nullptr);
+    tree->setCurrentItem(continuous);
+    CHECK_FALSE(removeButton->isEnabled());
+
+    QTreeWidgetItem* redefined = childByText(drawingGroup, QStringLiteral("DASHED"));
+    REQUIRE(redefined != nullptr);
+    tree->setCurrentItem(redefined);
+    CHECK_FALSE(removeButton->isEnabled());
+
+    QTreeWidgetItem* used = childByText(drawingGroup, QStringLiteral("VENDOR_DOT"));
+    REQUIRE(used != nullptr);
+    tree->setCurrentItem(used);
+    CHECK_FALSE(removeButton->isEnabled());
+    CHECK_FALSE(renameButton->isEnabled());
+    CHECK(used->toolTip(0) ==
+          QStringLiteral("In use in the drawing, so it cannot be renamed or removed."));
+
+    QTreeWidgetItem* unused = childByText(drawingGroup, QStringLiteral("VENDOR_TAB"));
+    REQUIRE(unused != nullptr);
+    tree->setCurrentItem(unused);
+    CHECK(removeButton->isEnabled());
+    CHECK(renameButton->isEnabled());
+
+    dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_NEW"), {20.0, -10.0})});
+    drawingGroup = tree->topLevelItem(0);
+    QTreeWidgetItem* created = childByText(drawingGroup, QStringLiteral("VENDOR_NEW"));
+    REQUIRE(created != nullptr);
+    tree->setCurrentItem(created);
+    CHECK(removeButton->isEnabled());
+    CHECK(renameButton->isEnabled());
+}
+
+TEST_CASE("Remove drops a pending entry or marks a table entry for removal",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    SECTION("a table entry disappears and stays out of a saved DXF") {
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        CHECK(dialog.removeLineType(QStringLiteral("VENDOR_TAB")));
+        auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+        REQUIRE(tree != nullptr);
+        CHECK(childByText(tree->topLevelItem(0), QStringLiteral("VENDOR_TAB")) == nullptr);
+        pressOk(dialog);
+        CHECK(graphic.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+
+        QTemporaryDir dir;
+        REQUIRE(dir.isValid());
+        RS_Graphic reloaded;
+        saveAndReload(graphic, dir.filePath(QStringLiteral("removed.dxf")), reloaded);
+        CHECK(reloaded.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+    }
+    SECTION("a pending new entry is dropped") {
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_NEW"), {20.0, -10.0})});
+        CHECK(dialog.removeLineType(QStringLiteral("VENDOR_NEW")));
+        CHECK_FALSE(dialog.hasPendingLineTypes());
+        pressOk(dialog);
+        CHECK(graphic.findLineType(QStringLiteral("VENDOR_NEW")) == nullptr);
+    }
+    SECTION("a removed name can be created again") {
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        REQUIRE(dialog.removeLineType(QStringLiteral("VENDOR_TAB")));
+        pressOk(dialog);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {30.0, -15.0},
+                                                 QStringLiteral("Back again"))});
+        pressOk(dialog);
+        const LC_LineType* added = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
+        REQUIRE(added != nullptr);
+        CHECK(added->pattern == std::vector<double>{30.0, -15.0});
+    }
+}
+
+TEST_CASE("Rename refuses bad, built-in, held, spelling-only and used names",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+    addLineType(graphic, QStringLiteral("VENDOR_DOT"), {0.0, -5.0});
+    addLineType(graphic, QStringLiteral("VENDOR_USED"), {5.0, -5.0});
+    addUsedLineType(graphic, QStringLiteral("VENDOR_USED"));
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+
+    QString error;
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QString(), &error));
+    CHECK(error == QStringLiteral("Enter a name."));
+    error.clear();
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("DASHED"), &error));
+    CHECK(error == QStringLiteral("LibreCAD has a built-in line type of that name."));
+    error.clear();
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_DOT"), &error));
+    CHECK(error == QStringLiteral("The drawing already has a line type of that name."));
+    error.clear();
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("vendor_tab"), &error));
+    CHECK(error == QStringLiteral("The drawing already has a line type of that name."));
+    error.clear();
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("BAD:NAME"), &error));
+    CHECK(error == QStringLiteral("A name cannot hold any of these characters: <>/\\\":;?*|,=`"));
+    CHECK_FALSE(dialog.renameLineType(QStringLiteral("VENDOR_USED"), QStringLiteral("VENDOR_MOVED"), &error));
+}
+
+TEST_CASE("Rename moves a table entry and it survives a saved DXF",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+                QStringLiteral("Tab marks"));
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_MOVED"),
+                                  nullptr));
+    const std::vector<LC_LineType> rows = dialog.drawingLineTypes();
+    REQUIRE(rows.size() == 1);
+    CHECK(rows.front().name == QStringLiteral("VENDOR_MOVED"));
+    pressOk(dialog);
+    const LC_LineType* moved = graphic.findLineType(QStringLiteral("VENDOR_MOVED"));
+    REQUIRE(moved != nullptr);
+    CHECK(moved->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(graphic.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic reloaded;
+    saveAndReload(graphic, dir.filePath(QStringLiteral("renamed.dxf")), reloaded);
+    const LC_LineType* saved = reloaded.findLineType(QStringLiteral("VENDOR_MOVED"));
+    REQUIRE(saved != nullptr);
+    CHECK(saved->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(reloaded.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+}
+
+TEST_CASE("Rename works on a pending entry and through a chain",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_NEW"), {20.0, -10.0})});
+    REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_NEW"), QStringLiteral("VENDOR_MOVED"),
+                                  nullptr));
+    pressOk(dialog);
+    CHECK(graphic.findLineType(QStringLiteral("VENDOR_NEW")) == nullptr);
+    const LC_LineType* moved = graphic.findLineType(QStringLiteral("VENDOR_MOVED"));
+    REQUIRE(moved != nullptr);
+    CHECK(moved->pattern == std::vector<double>{20.0, -10.0});
+
+    RS_Graphic chainGraphic;
+    chainGraphic.initForNewDocument();
+    addLineType(chainGraphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+    QG_DlgOptionsDrawing chain;
+    chain.setGraphic(&chainGraphic);
+    REQUIRE(chain.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_B"),
+                                 nullptr));
+    REQUIRE(chain.renameLineType(QStringLiteral("VENDOR_B"), QStringLiteral("VENDOR_C"),
+                                 nullptr));
+    pressOk(chain);
+    CHECK(chainGraphic.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+    CHECK(chainGraphic.findLineType(QStringLiteral("VENDOR_C")) != nullptr);
+}
+
+TEST_CASE("Edit and Rename keep the new name and the edited definition",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    SECTION("rename then edit") {
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_B"),
+                                      nullptr));
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_B"), {40.0, -20.0},
+                                                 QStringLiteral("Edited after rename"))});
+        pressOk(dialog);
+        const LC_LineType* entry = graphic.findLineType(QStringLiteral("VENDOR_B"));
+        REQUIRE(entry != nullptr);
+        CHECK(entry->pattern == std::vector<double>{40.0, -20.0});
+        CHECK(entry->description == QStringLiteral("Edited after rename"));
+    }
+    SECTION("edit then rename") {
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {50.0, -25.0},
+                                                 QStringLiteral("Edited before rename"))});
+        REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_C"),
+                                      nullptr));
+        pressOk(dialog);
+        CHECK(graphic.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+        const LC_LineType* entry = graphic.findLineType(QStringLiteral("VENDOR_C"));
+        REQUIRE(entry != nullptr);
+        CHECK(entry->pattern == std::vector<double>{50.0, -25.0});
+        CHECK(entry->description == QStringLiteral("Edited before rename"));
+    }
+}
+
+TEST_CASE("The export and load views follow removals and renames",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+    addLineType(graphic, QStringLiteral("VENDOR_OLD"), {20.0, -10.0});
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    REQUIRE(dialog.removeLineType(QStringLiteral("VENDOR_TAB")));
+    REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_OLD"), QStringLiteral("VENDOR_NEW"),
+                                  nullptr));
+    const std::vector<LC_LineType> rows = dialog.drawingLineTypes();
+    REQUIRE(rows.size() == 1);
+    CHECK(rows.front().name == QStringLiteral("VENDOR_NEW"));
+
+    LC_DlgExportLineTypes exportDialog(nullptr, rows, RS2::Millimeter);
+    auto* exportTree = exportDialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    REQUIRE(exportTree != nullptr);
+    REQUIRE(exportTree->topLevelItemCount() == 1);
+    CHECK(exportTree->topLevelItem(0)->text(0) == QStringLiteral("VENDOR_NEW"));
+
+    QSet<QString> keys;
+    for (const LC_LineType& row : rows) {
+        keys.insert(row.key());
+    }
+    const QByteArray data("*VENDOR_TAB\nA,10,-5\n*VENDOR_OLD\nA,20,-10\n*VENDOR_NEW\nA,30,-15\n");
+    LC_DlgLoadLineTypes loadDialog(nullptr, QStringLiteral("/tmp/vendor.lin"), data, nullptr,
+                                   keys, RS2::Millimeter);
+    auto* loadTree = loadDialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    REQUIRE(loadTree != nullptr);
+    QTreeWidgetItem* newGroup = groupByText(loadTree, QStringLiteral("New"));
+    QTreeWidgetItem* knownGroup = groupByText(loadTree, QStringLiteral("Already in this drawing"));
+    REQUIRE(newGroup != nullptr);
+    REQUIRE(knownGroup != nullptr);
+    CHECK(childByText(newGroup, QStringLiteral("VENDOR_TAB")) != nullptr);
+    CHECK(childByText(newGroup, QStringLiteral("VENDOR_OLD")) != nullptr);
+    CHECK(childByText(knownGroup, QStringLiteral("VENDOR_NEW")) != nullptr);
+    CHECK(childByText(knownGroup, QStringLiteral("VENDOR_OLD")) == nullptr);
+}
+
+TEST_CASE("Renames that hand a name on apply whatever their order", "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_A"), {10.0, -5.0}, QStringLiteral("First"));
+    addLineType(graphic, QStringLiteral("VENDOR_B"), {20.0, -10.0}, QStringLiteral("Second"));
+
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    QString error;
+    REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_B"), QStringLiteral("VENDOR_C"), &error));
+    REQUIRE(dialog.renameLineType(QStringLiteral("VENDOR_A"), QStringLiteral("VENDOR_B"), &error));
+    pressOk(dialog);
+
+    const LC_LineType* b = graphic.findLineType(QStringLiteral("VENDOR_B"));
+    const LC_LineType* c = graphic.findLineType(QStringLiteral("VENDOR_C"));
+    REQUIRE(b != nullptr);
+    REQUIRE(c != nullptr);
+    CHECK(b->description == QStringLiteral("First"));
+    CHECK(c->description == QStringLiteral("Second"));
+    CHECK(graphic.findLineType(QStringLiteral("VENDOR_A")) == nullptr);
 }

@@ -27,6 +27,8 @@
 #define QG_DLGOPTIONSDRAWING_H
 
 #include <QByteArray>
+#include <QHash>
+#include <QSet>
 #include <QString>
 
 #include <vector>
@@ -58,13 +60,17 @@ public:
     static bool writeLineTypeFile(const QString& path,
                                   const std::vector<LC_LineType>& entries,
                                   std::vector<LC_LinFile::Issue>* issues);
-    /// The drawing's own line types, with pending definitions applied.
+    /// The drawing's own line types, with pending removals, renames and definitions applied.
     std::vector<LC_LineType> drawingLineTypes() const;
     /// Whether the definition still contains archived text or shape segments.
     bool drawingLineTypeHasComplexElements(const LC_LineType& entry) const;
     /// Stages new entries and replacements, with patterns expressed in the unit currently
     /// selected; the latest wins.
     void loadLineTypeEntries(const std::vector<LC_LineType>& entries, bool descriptionOnly = false);
+    /// Drops a pending new entry or marks a table entry for removal.
+    bool removeLineType(const QString& name);
+    /// Renames a pending new entry or marks a table entry for renaming.
+    bool renameLineType(const QString& oldName, const QString& newName, QString* error);
     /// Whether entries wait for OK to join the drawing.
     bool hasPendingLineTypes() const;
     static void fillLinearUnitsCombobox(QComboBox* combobox);
@@ -151,15 +157,25 @@ private:
         bool descriptionOnly = false;
     };
     std::vector<PendingLineType> m_pendingLineTypes;
+    QSet<QString> m_usedKeys;
+    QSet<QString> m_pendingRemovals;
+    QHash<QString, QString> m_pendingRenames;
+    QSet<QString> m_pendingNewKeys;
 
     void init();
     void loadLineTypesFromFile();
     void exportLineTypes();
     void updateExportEnabled() const;
+    void removeCurrentLineType();
+    void renameCurrentLineType();
+    void updateRowActions() const;
     void newLineType();
     void editLineType(const QTreeWidgetItem* item);
     void updateEditEnabled() const;
     bool isEditableItem(const QTreeWidgetItem* item) const;
+    bool isUnusedDrawingItem(const QTreeWidgetItem* item) const;
+    QString tableKeyForDisplayed(const QString& name) const;
+    QString nameError(const QString& name, const QString& oldKey) const;
     int pendingIndex(const QString& name) const;
     RS2::Unit selectedDrawingUnit() const;
     std::vector<LC_LineType> pendingLineTypesInUnit(RS2::Unit unit) const;
