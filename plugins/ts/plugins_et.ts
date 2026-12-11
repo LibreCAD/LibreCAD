@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Ringi tööriistad</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Ühtegi ringjoont pole valitud.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Läbimõõt peab olema suurem kui 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Valitud objekt ei ole ringjoon.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Võrdlusläbimõõt (joonise ühikud):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Uus läbimõõt (joonise ühikud):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Leitud ringjoonte uus läbimõõt (joonise ühikud):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Vali toiming (klõpsa nuppu VÕI sisesta 1..3 ja vajuta Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Otsi läbimõõdu järgi -&gt; TEISALDA kihile</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Muuda LÄBIMÕÕTU (vali ringjooned)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Otsi läbimõõdu järgi -&gt; muuda LÄBIMÕÕTU</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Sisesta 1..3 ja vajuta Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Loobu</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Määra võrdlusläbimõõt:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Vali jooniselt</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Sisesta läbimõõt</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Vali võrdlusringjoon (vasakklõps).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Aken (2 punkti)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Vali ükshaaval</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Akna esimene nurk (punkti määramiseks klõpsa)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Akna teine nurk (punkti määramiseks klõpsa)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Kihi nimi on tühi.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Sihtkiht (vali olemasolev või sisesta uus):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Kihi nimi:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Kas valida veel üks ringjoon?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klõpsa ringjoont, mille läbimõõtu soovid muuta.
+Valimise lõpetamiseks vajuta Esc.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Vali ringjooned, mille läbimõõtu muuta:
+
+MÄRKUS: selles LibreCADi versioonis on mitmikvalik pluginates ebausaldusväärne.
+Kasuta üht järgmistest viisidest:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Kas filtreerida kihi järgi?
+0 = ei (kõik kihid)
+1 = jah (võrdlusringjoone kiht või aktiivne kiht, kui läbimõõt sisestati)
+2 = jah (vali või sisesta kihi nimi)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ühegi nähtava ringjoone keskpunkt ei asu aknas.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Läbimõõdu tolerants (joonise ühikutes):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Võrdlusläbimõõt: %1
+Tolerants: %2
+Kontrollitud ringjooned: %3
+Taotletud uuendused: %4
+Uus läbimõõt: %5
+
+Ringjoone kirjed: enne %6, pärast %7
+Korduv ringjoone geomeetria (ümardatud): %8
+Logi: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Taotletud uuendused: %1
+Muutmata ringjooned: %2
+Eiratud (pole ringjoon või raadius on vigane): %3
+Vahele jäetud nähtamatud ringjooned: %4
+Vahele jäetud korduva tunnuse või ümardamise järel korduva geomeetria tõttu: %5
+
+Ringjoone kirjed: enne %6, pärast %7
+Korduv ringjoone geomeetria (ümardatud): %8
+Logi: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Käiguplugin</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vali hammasratta keskpunkt</translation>
     </message>
 </context>
 <context>
@@ -255,7 +444,7 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -285,7 +474,7 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Tekst</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nimi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -365,7 +554,7 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>Splainipunktid</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
@@ -626,6 +815,18 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>Can&apos;t open the file %1</source>
         <translation>Faili %1 avamine ebaõnnestus.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Punktide importimise ettevalmistamine.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</transla
         <source>MUST be a line, circle or arc</source>
         <translation>Peab olema joon, ring või kaar</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Valige joon, ringjoon või kaar ja vajutage Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valige ainult üks element.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ vastupäeva.</translation>
         <source>Inside</source>
         <translation>Sisse</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Märgid - sees</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Katkestused - sees</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ vastupäeva.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Faili avamine nurjus</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekti tüüp:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Valige objektid</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspordi</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valitud: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Joon</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polüjoon</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ vastupäeva.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Joonista hammasratas</translation>
     </message>
 </context>
 <context>
@@ -1158,6 +1407,14 @@ vastupäeva.</translation>
         <source>format error in %1</source>
         <translation>vormingu viga: %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
@@ -1238,7 +1495,7 @@ Kasuta oma võrrandis t või x muutuja/parameetrina.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Splain läbi punktide</translation>
     </message>
 </context>
 <context>

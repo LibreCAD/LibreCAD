@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Ympyrätyökalut</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Yhtään ympyrää ei ole valittu.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Halkaisijan on oltava suurempi kuin 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Valittu kohde ei ole ympyrä.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Viitehalkaisija (piirustuksen yksiköt):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Uusi halkaisija (piirustuksen yksiköt):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Löydettyjen ympyröiden uusi halkaisija (piirustuksen yksiköt):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Valitse toiminto (napsauta painiketta TAI kirjoita 1..3 ja paina Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Etsi halkaisijan perusteella -&gt; SIIRRÄ tasolle</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Muuta HALKAISIJA (valitse ympyrät)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Etsi halkaisijan perusteella -&gt; muuta HALKAISIJA</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Kirjoita 1..3 ja paina Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Anna vertailuhalkaisija:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Valitse piirustuksesta</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Anna halkaisija</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Valitse vertailuympyrä (napsauta vasemmalla).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Ikkuna (2 pistettä)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Valitse yksi kerrallaan</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Ikkunan ensimmäinen kulma (osoita piste napsauttamalla)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Ikkunan toinen kulma (osoita piste napsauttamalla)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Tason nimi on tyhjä.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Kohdetaso (valitse olemassa oleva taso tai kirjoita uusi):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Tason nimi:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Valitaanko toinen ympyrä?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Napsauta ympyrää muuttaaksesi sen halkaisijaa.
+Lopeta valinta painamalla Esc.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Valitse ympyrät, joiden halkaisijaa muutetaan:
+
+HUOMAUTUS: Tässä LibreCAD-versiossa liitännäisten monivalinta on epäluotettava.
+Käytä jotakin näistä tavoista:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Suodatetaanko tason mukaan?
+0 = ei (kaikki tasot)
+1 = kyllä (vertailuympyrän taso tai nykyinen taso, jos halkaisija syötettiin)
+2 = kyllä (valitse tai syötä tason nimi)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Yhdenkään näkyvän ympyrän keskipiste ei ole ikkunassa.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Halkaisijan toleranssi (piirustusyksikköinä):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Vertailuhalkaisija: %1
+Toleranssi: %2
+Tarkistetut ympyrät: %3
+Pyydetyt päivitykset: %4
+Uusi halkaisija: %5
+
+Ympyrätietueet: ennen %6, jälkeen %7
+Toistuva ympyrägeometria (pyöristetty): %8
+Loki: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Valmis.
+Pyydetyt päivitykset: %1
+Muuttumattomat ympyrät: %2
+Ohitetut (eivät ole ympyröitä tai säde on virheellinen): %3
+Ohitetut näkymättömät ympyrät: %4
+Ohitettu toistuva tunniste tai toistuva pyöristetty geometria: %5
+
+Ympyrätietueet: ennen %6, jälkeen %7
+Toistuva ympyrägeometria (pyöristetty): %8
+Loki: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>Gear plugin</source>
         <translation>Vaihdeliitännäinen</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Valitse hammaspyörän keskipiste</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Viiva</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -255,7 +444,7 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Ellipsi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -285,7 +474,7 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Teksti</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nimi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>Can&apos;t open the file %1</source>
         <translation>Tiedostoa %1 ei voida avata</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Tiedot</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Valmistellaan pisteiden tuontia.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Virhe</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ ensimmäinen tukipiste, toinen tukipiste, ensimmäinen kohdepiste, toinen kohdep
         <source>MUST be a line, circle or arc</source>
         <translation>PITÄÄ olla viiva, ympyrä tai kaari</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Valitse viiva, ympyrä tai kaari ja paina Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valitse vain yksi kohde.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ Vastapäivään.</translation>
         <source>Inside</source>
         <translation>Sisällä</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Merkit - päällä</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Katkot - päällä</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ Vastapäivään.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Tiedostoa ei voi avata</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Kohteen tyyppi:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Valitse objektit</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Vie</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valittu: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Piste</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Viiva</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Murtoviiva</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ Vastapäivään.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Piirrä hammaspyörä</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ Vastapäivään.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>muotovirhe kohteessa %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Tiedot</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Virhe</translation>
     </message>
 </context>
 <context>

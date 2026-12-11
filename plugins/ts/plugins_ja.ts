@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>円ツール</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>円が選択されていません。</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>直径は 0 より大きくなければなりません。</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>選択された要素は円ではありません。</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>基準直径（図面単位）：</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>新しい直径（図面単位）：</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>検出された円の新しい直径（図面単位）：</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>操作を選択してください（ボタンをクリックするか、1..3 を入力して Enter キーを押します）：</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. 直径で検索 -&gt; 画層に移動</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. 直径を変更（円を選択）</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. 直径で検索 -&gt; 直径を変更</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 を入力して Enter キーを押す</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>基準直径を指定してください：</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>図面から選択</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>直径を入力</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>基準円を選択してください（左クリック）。</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>窓（2点）</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>1つずつ選択</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>窓の1つ目の角（クリックして点を指定）</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>窓の2つ目の角（クリックして点を指定）</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>画層名が空です。</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>移動先の画層（既存の画層を選択するか、新しい名前を入力）：</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>画層名：</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>別の円を選択しますか？</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>直径を変更する円をクリックしてください。
+Esc キーで選択を終了します。</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>直径を変更する円を選択してください：
+
+注：この LibreCAD 版では、プラグインによる複数選択は不安定です。
+次のいずれかの方法を使用してください：</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>画層で絞り込みますか？
+0 = いいえ（すべての画層）
+1 = はい（基準円の画層。直径を入力した場合は現在の画層）
+2 = はい（画層名を選択または入力）</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>表示されている円の中心は窓内にありません。</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>直径の許容差（図面単位）：</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>完了しました。
+基準直径：%1
+許容差：%2
+確認した円：%3
+更新を要求した数：%4
+新しい直径：%5
+
+円のレコード：変更前 %6、変更後 %7
+重複する円の形状（丸め後）：%8
+ログ：%9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>完了しました。
+更新を要求した数：%1
+変更なしの円：%2
+無視（円ではない、または半径が無効）：%3
+非表示のため省略した円：%4
+同一識別子または丸め後の形状の重複により省略：%5
+
+円のレコード：変更前 %6、変更後 %7
+重複する円の形状（丸め後）：%8
+ログ：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>歯車プラグイン</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>歯車の中心を選択</translation>
     </message>
 </context>
 <context>
@@ -627,6 +816,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ファイル %1 を開けません</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>点の読み込みを準備しています。</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -800,6 +1001,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>線、円、または円弧である必要があります</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>線、円、または円弧を選択して Enter キーを押してください</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>要素を 1 つだけ選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>内側</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>目盛 - オン</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>分割 - オン</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>ファイルを開くことができない場合</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>エンティティタイプ：</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>オブジェクトを選択</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>選択数: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>線</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ポリライン</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>歯車を描画</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1 で形式エラーが発生しました</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
     </message>
 </context>
 <context>

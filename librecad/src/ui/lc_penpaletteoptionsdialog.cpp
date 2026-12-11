@@ -23,6 +23,7 @@
 **********************************************************************/
 #include <QColorDialog>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QLineEdit>
 #include <QMessageBox>
 #include "lc_penpaletteoptionsdialog.h"
@@ -125,7 +126,9 @@ void LC_PenPaletteOptionsDialog::set_color(QComboBox* combo, QColor &custom)
 
     QColorDialog::setCustomColor(0, custom.rgb());
 
-    QColor color = QColorDialog::getColor(current, this, "Select Color", QColorDialog::DontUseNativeDialog);
+    QColor color = QColorDialog::getColor(current, this,
+                                         QCoreApplication::translate("LC_LayerTreeOptionsDialog", "Select Color"),
+                                         QColorDialog::DontUseNativeDialog);
     if (color.isValid()){
         combo->lineEdit()->setText(color.name());
     }
@@ -163,7 +166,7 @@ void LC_PenPaletteOptionsDialog::validate(){
     QString activeBgColorName = cbColorActiveBg->currentText();
     QColor activeBgColor = QColor(activeBgColorName);
     if (!activeBgColor.isValid()){
-        showInvalidColorMessage("active row background");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "active row background"));
         cbColorActiveBg ->setFocus();
         doAccept = false;
     }
@@ -179,7 +182,7 @@ void LC_PenPaletteOptionsDialog::validate(){
     QString matchedColorName = cbColorMatchedItem->currentText();
     QColor matchedItemColor = QColor(matchedColorName);
     if (!matchedItemColor.isValid()){
-        showInvalidColorMessage("filter matched item");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "filter matched item"));
         cbColorMatchedItem ->setFocus();
         doAccept = false;
     }

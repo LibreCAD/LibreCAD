@@ -532,7 +532,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify first point first");
+            commandMessage(tr("Specify first point first"));
         }
     }
     else if (checkCommand("height", command)){ // starts entering height value
@@ -541,7 +541,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify width or second point first");
+            commandMessage(tr("Specify width or second point first"));
         }
     }
     else if (checkCommand("size", command)){ // starts entering size as (width, height)
@@ -550,7 +550,7 @@ bool LC_ActionDrawRectangle3Points::processCustomCommand([[maybe_unused]]RS_Comm
             toMainStatus = false;
         }
         else{
-            commandMessageTR("Specify first point first");
+            commandMessage(tr("Specify first point first"));
         }
     }
     else{
@@ -570,22 +570,23 @@ void LC_ActionDrawRectangle3Points::calculateCorner4() const{
 void LC_ActionDrawRectangle3Points::doUpdateMouseButtonHints(int status){
     switch (status) {
         case SetWidth:
-            updateMouseWidgetTR("Specify width","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify width"),"Cancel");
             break;
         case SetHeight:
             updateMouseWidgetTR("Specify height","Back");
             break;
         case SetPoint1:
-            updateMouseWidgetTR("Specify start point","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify start point"),"Back");
             break;
         case SetPoint2:
-            updateMouseWidgetTR("Specify second point","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify second point"),
+                                QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Back"));
             break;
         case SetPoint3:
-            updateMouseWidgetTR("Specify third point","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify third point"),"Back");
             break;
         case SetAngle:
-            updateMouseWidgetTR("Specify angle","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify angle"),"Back");
             break;
         case SetInnerAngle:
             updateMouseWidgetTR("Specify inner angle","Back");

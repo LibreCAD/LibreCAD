@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Cirkelverktyg</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Inga cirklar är valda.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametern måste vara större än 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Det valda objektet är inte en cirkel.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referensdiameter (ritningsenheter):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Ny diameter (ritningsenheter):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Ny diameter för hittade cirklar (ritningsenheter):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Välj åtgärd (klicka på en knapp ELLER skriv 1..3 och tryck på Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Sök efter diameter -&gt; FLYTTA till lager</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Ändra DIAMETER (välj cirklar)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Sök efter diameter -&gt; ändra DIAMETER</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Skriv 1..3 och tryck på Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Ange referensdiameter:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Välj från ritningen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ange diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Välj en referenscirkel (vänsterklick).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Fönster (2 punkter)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Välj en i taget</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Fönstrets första hörn (klicka för att ange punkten)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Fönstrets andra hörn (klicka för att ange punkten)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Lagernamnet är tomt.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mållager (välj ett befintligt lager eller skriv ett nytt):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Lagernamn:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Välj ytterligare en cirkel?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klicka på en cirkel för att ändra dess diameter.
+Tryck på Esc för att avsluta valet.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Välj cirklar vars diameter ska ändras:
+
+OBS: I denna version av LibreCAD är flerval via insticksmoduler opålitligt.
+Använd en av dessa metoder:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrera efter lager?
+0 = nej (alla lager)
+1 = ja (referenscirkelns lager eller aktuellt lager om diametern angavs)
+2 = ja (välj eller ange ett lagernamn)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ingen synlig cirkel har sitt centrum i fönstret.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametertolerans (ritningsenheter):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Klart.
+Referensdiameter: %1
+Tolerans: %2
+Kontrollerade cirklar: %3
+Begärda uppdateringar: %4
+Ny diameter: %5
+
+Cirkelposter: före %6, efter %7
+Upprepad cirkelgeometri (avrundad): %8
+Logg: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Klart.
+Begärda uppdateringar: %1
+Oförändrade cirklar: %2
+Ignorerade (inte cirklar eller ogiltig radie): %3
+Osynliga cirklar överhoppade: %4
+Upprepad identitet eller upprepad avrundad geometri överhoppad: %5
+
+Cirkelposter: före %6, efter %7
+Upprepad cirkelgeometri (avrundad): %8
+Logg: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Växelplugin</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Välj kugghjulets centrum</translation>
     </message>
 </context>
 <context>
@@ -255,7 +444,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Ellips</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -290,7 +479,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Textinnehåll</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -300,7 +489,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -355,7 +544,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="231"/>
         <source>IMAGE</source>
-        <translation>IMAGE</translation>
+        <translation>Bild</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="234"/>
@@ -365,7 +554,7 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>Spline-punkter</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
@@ -626,6 +815,14 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>Can&apos;t open the file %1</source>
         <translation>Kan inte öppna filen %1</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Förbereder import av punkter.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +996,14 @@ första baspunkten, andra baspunkten, första målpunkten, andra målpunkten.</t
         <source>MUST be a line, circle or arc</source>
         <translation>Måste vara en linje, cirkel eller båge</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Välj en linje, cirkel eller båge och tryck på Retur</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Välj endast ett objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1102,14 @@ moturs.</translation>
         <source>Inside</source>
         <translation>Inuti</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringar - På</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Avbrott - På</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1127,34 @@ moturs.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Kan inte öppna filen</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttyp:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Välj objekt</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportera</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Urval: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linje</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinje</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1263,10 @@ moturs.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Avbokning</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Rita ett kugghjul</translation>
     </message>
 </context>
 <context>
@@ -1158,6 +1403,10 @@ moturs.</translation>
         <source>format error in %1</source>
         <translation>formatfel i %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
@@ -1238,7 +1487,7 @@ Använd t eller x i din ekvation som en variabel/parameter.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline genom punkter</translation>
     </message>
 </context>
 <context>

@@ -48,7 +48,7 @@ void LC_Gear::execComm(Document_Interface *doc,
     Q_UNUSED(cmd);
 
     QPointF center;
-    if (!doc->getPoint(&center, QString("select center"))) {
+    if (!doc->getPoint(&center, tr("Select gear center"))) {
         return;
     }
 
@@ -70,9 +70,7 @@ lc_Geardlg::lc_Geardlg(QWidget *parent) :
     QDialog(parent),
     settings(QSettings::IniFormat, QSettings::UserScope, "LibreCAD", "gear_plugin")
 {
-    const char *windowTitle = "Draw a gear";
-
-    setWindowTitle(tr(windowTitle));
+    setWindowTitle(tr("Draw a gear"));
 
     QLabel *label;
     QGridLayout *mainLayout = new QGridLayout(this);

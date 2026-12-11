@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Instrumente de cerc</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nu a fost selectat niciun cerc.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametrul trebuie să fie mai mare decât 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Entitatea selectată nu este un cerc.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diametru de referință (unități de desen):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametru nou (unități de desen):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diametru nou pentru cercurile găsite (unități de desen):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Alegeți operația (apăsați un buton SAU tastați 1..3 și apăsați Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Caută după diametru -&gt; MUTĂ pe strat</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Modifică DIAMETRUL (selectează cercurile)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Caută după diametru -&gt; modifică DIAMETRUL</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Tastați 1..3 și apăsați Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Specificați diametrul de referință:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Alege din desen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Introdu diametrul</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Alegeți un cerc de referință (clic stânga).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Fereastră (2 puncte)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Selectează unul câte unul</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primul colț al ferestrei (clic pentru a indica punctul)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Al doilea colț al ferestrei (clic pentru a indica punctul)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Numele stratului este gol.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Strat destinație (alegeți unul existent sau introduceți unul nou):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Numele stratului:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Selectați încă un cerc?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Faceți clic pe un cerc pentru a-i modifica diametrul.
+Apăsați Esc pentru a încheia selecția.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Selectați cercurile al căror diametru va fi modificat:
+
+NOTĂ: în această versiune LibreCAD, selecția multiplă prin module nu este fiabilă.
+Folosiți una dintre metodele următoare:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrați după strat?
+0 = nu (toate straturile)
+1 = da (stratul cercului de referință sau stratul curent dacă diametrul a fost introdus)
+2 = da (alegeți sau introduceți numele unui strat)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Niciun cerc vizibil nu are centrul în fereastră.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleranța diametrului (unități de desen):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalizat.
+Diametru de referință: %1
+Toleranță: %2
+Cercuri verificate: %3
+Actualizări solicitate: %4
+Diametru nou: %5
+
+Înregistrări de cercuri: înainte %6, după %7
+Geometrii de cerc repetate (rotunjite): %8
+Jurnal: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalizat.
+Actualizări solicitate: %1
+Cercuri neschimbate: %2
+Ignorate (nu sunt cercuri sau au rază nevalidă): %3
+Cercuri invizibile omise: %4
+Omise din cauza identității repetate sau geometriei repetate după rotunjire: %5
+
+Înregistrări de cercuri: înainte %6, după %7
+Geometrii de cerc repetate (rotunjite): %8
+Jurnal: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Modul de unelte</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selectați centrul roții dințate</translation>
     </message>
 </context>
 <context>
@@ -290,7 +479,7 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Conținutul textului</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -300,7 +489,7 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nume</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>Can&apos;t open the file %1</source>
         <translation>Nu pot deschide fișierul %1.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informații</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Se pregătește importul punctelor.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Eroare</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ prima bază, a doua bază, primul punct țintă, al doilea punct țintă.</trans
         <source>MUST be a line, circle or arc</source>
         <translation>TREBUIE să fie o linie, cerc sau arc</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Selectați o linie, un cerc sau un arc și apăsați Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selectați o singură entitate.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ merge
         <source>Inside</source>
         <translation>Înăuntru</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcaje - Activate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Întreruperi - Activate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ merge
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Nu s-a putut deschide fișierul</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tip de entitate:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selectați obiecte</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Export</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selecție: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punct</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinie</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ merge
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Desenează o roată dințată</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ merge
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>eroare de format în %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informații</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Eroare</translation>
     </message>
 </context>
 <context>

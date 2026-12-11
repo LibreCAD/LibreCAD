@@ -60,7 +60,8 @@ void QG_ImageOptionsDialog::init() {
 
     RS_SETTINGS->beginGroup("/Export");
     if (RS_SETTINGS->readEntry("/UseResolution", "1")=="1") {
-        cbResolution->setCurrentIndex(cbResolution->findText(QString("%1").arg(RS_SETTINGS->readEntry("/Resolution","1"))));
+        const QString resolution = RS_SETTINGS->readEntry("/Resolution", "1");
+        cbResolution->setCurrentIndex(resolution == QLatin1String("auto") ? 0 : cbResolution->findText(resolution));
 	}
     else {
 		leWidth->setText(RS_SETTINGS->readEntry("/Width", "640"));
@@ -106,7 +107,8 @@ void QG_ImageOptionsDialog::setGraphicSize(const RS_Vector& s) {
 void QG_ImageOptionsDialog::ok() {
     RS_SETTINGS->beginGroup("/Export");
     RS_SETTINGS->writeEntry("/UseResolution", (int)useResolution);
-    RS_SETTINGS->writeEntry("/Resolution", cbResolution->currentText());
+    const QString resolution = cbResolution->currentText();
+    RS_SETTINGS->writeEntry("/Resolution", resolution == cbResolution->itemText(0) ? QStringLiteral("auto") : resolution);
     RS_SETTINGS->writeEntry("/Width", leWidth->text());
     RS_SETTINGS->writeEntry("/Height", leHeight->text());
     RS_SETTINGS->writeEntry("/BorderLeftRight", leLeftRight->text());
@@ -139,7 +141,7 @@ void QG_ImageOptionsDialog::sizeChanged() {
     if (updateEnabled) {
 		updateEnabled = false;
         useResolution = false;
-		cbResolution->setCurrentIndex(cbResolution->findText("auto"));
+		cbResolution->setCurrentIndex(0);
 		updateEnabled = true;
     }
 }

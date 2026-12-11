@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>圆工具</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>未选择任何圆。</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>直径必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>所选对象不是圆。</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>参考直径（图形单位）：</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>新直径（图形单位）：</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>找到的圆的新直径（图形单位）：</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>选择操作（点击按钮，或输入 1..3 并按回车键）：</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. 按直径查找 -&gt; 移动到图层</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. 更改直径（选择圆）</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. 按直径查找 -&gt; 更改直径</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>输入 1..3 并按回车键</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>指定参考直径：</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>从图形中选择</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>输入直径</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>选择参考圆（单击鼠标左键）。</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>窗口（两点）</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>逐个选择</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>窗口第一个角点（单击指定点）</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>窗口第二个角点（单击指定点）</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>图层名称为空。</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>目标图层（选择现有图层或输入新图层）：</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>图层名称：</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>再选择一个圆吗？</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>单击圆以更改其直径。
+按 Esc 完成选择。</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>选择要更改直径的圆：
+
+注意：在此 LibreCAD 版本中，在插件中进行多选不可靠。
+请使用以下方法之一：</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>按图层筛选？
+0 = 否（所有图层）
+1 = 是（参考圆所在图层；若手动输入直径则为当前图层）
+2 = 是（选择或输入图层名称）</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>窗口内没有可见圆的圆心。</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>直径公差（绘图单位）：</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>已完成。
+参考直径：%1
+公差：%2
+检查的圆：%3
+请求更新的圆：%4
+新直径：%5
+
+圆记录：更新前 %6，更新后 %7
+重复的圆几何（经舍入）：%8
+日志：%9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>已完成。
+请求更新的圆：%1
+未更改的圆：%2
+忽略（非圆或半径无效）：%3
+跳过的不可见圆：%4
+跳过的重复标识或舍入后重复的几何：%5
+
+圆记录：更新前 %6，更新后 %7
+重复的圆几何（经舍入）：%8
+日志：%9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>齿轮插件</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>选择齿轮中心</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>无法打开文件 %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>正在准备导入点。</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>必须是直线、圆或圆弧</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>选择直线、圆或圆弧，然后按回车键</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>请仅选择一个实体。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>内部</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>刻度线 - 开启</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>打断 - 开启</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>无法打开文件</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>图元类型：</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>选择对象</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>已选择：%1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>直线</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>多段线</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>绘制齿轮</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1 中的格式错误</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
     </message>
 </context>
 <context>

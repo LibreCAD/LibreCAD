@@ -401,11 +401,11 @@ LC_ActionModifyLineGap::GapData *LC_ActionModifyLineGap::prepareGapData(RS_Line 
  void LC_ActionModifyLineGap::updateMouseButtonHints(){
     switch (getStatus()){
         case SetEntity:{
-            updateMouseWidgetTR("Select line", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select line"), "Cancel");
             break;
         }
         case SetGapEndPoint:{
-            updateMouseWidgetTR("Select endpoint of gap", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select endpoint of gap"), "Back");
             break;
         }
     default:

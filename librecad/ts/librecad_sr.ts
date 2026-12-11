@@ -292,6 +292,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Није могуће затворити низ линија: нема довољно дефинисаних објеката или је низ већ затворен.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Наведи смер (x или y) или [%1]</translation>
@@ -336,6 +341,10 @@ or [%2]</source>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="486"/>
         <source>Specify point or [%1]</source>
         <translation>Наведи тачку или [%1]</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Не може да се поништи: Достигнут је почетак историје</translation>
     </message>
 </context>
 <context>
@@ -4236,6 +4245,80 @@ Please check its existence and permissions.</source>
         <source>Layer Tree</source>
         <translation>Стабло слојева</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>Подешавања папира</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Величина папира и/или маргине су промењене!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Да ли желите да примените измене на тренутни цртеж?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Подешавања цртежа:
+	величина: %1 x %2 (%3)
+	маргине: %4, %5, %6, %7
+
+Подешавања штампача:
+	величина: %8 x %9 (%10)
+	маргине: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>Двоструки клик</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>Десни клик</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+Десни клик</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Shift+Десни клик</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Миш</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Графичка табла</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Додирна табла</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Екран осетљив на додир</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>
@@ -7052,6 +7135,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>Привремено укључи/искључи слободно хватање када се притисне тастер за размак и прозор са командама је активиран</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Изабери</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>
@@ -9380,6 +9468,39 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 Ако одговорите потврдно, ентитети са оловкама „По слоју“ ће изгледати на новом слоју исто као и на претходним слојевима, а вредност „По слоју“ биће замењена разрешеним оловкама.
 
 Ако одговорите одрично, вредности „По слоју“ ће остати, па ће оловка циљног слоја дефинисати оловку за такве ентитете.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>мреже</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>истакнуте ставке</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>позадине виртуелног слоја</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>позадине изабраних елемената</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>позадине активног слоја</translation>
+    </message>
+    <message>
+        <source>active row background</source>
+        <translation>позадине активног реда</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>ставке која одговара филтеру</translation>
     </message>
 </context>
 <context>
@@ -13206,6 +13327,174 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Црвено</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Тамно црвено</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Жуто</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Тамно жуто</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелено</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Тамно зелено</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Плаво</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Тамно плаво</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Сиво</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Тамно сиво</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Светло сиво</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Цијан</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Тамно Цијан</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Црно / Бело</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>пуна линија</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>тачка</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>повлака</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>црта тачка</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>без оловке</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>центар</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>бордура</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>тачка (велика)</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>повлака (малецка)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>повлака (мала)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>повлака (велика)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>црта тачка (малецка)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>црта тачка (мала)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>центар (мали)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>центар (велики)</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>бордура (малецка)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>бордура (мала)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>бордура (велика)</translation>
+    </message>
+    <message>
+        <source>gold</source>
+        <translation>златна</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>наранџаста</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>роза</translation>
+    </message>
+    <message>
+        <source>lightblue</source>
+        <translation>светлоплава</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>светлозелена</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>светложута</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation>бела</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>небоплава</translation>
+    </message>
+    <message>
+        <source>brown</source>
+        <translation>Браон</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Тамнонаранџаста</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -16249,6 +16538,11 @@ This block cannot be inserted.</source>
 <context>
     <name>RS_GraphicView</name>
     <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Тражени фактор увећања је ван опсега. Увећање није промењено</translation>
+    </message>
+    <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
         <translation>Скица</translation>
@@ -16699,7 +16993,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="141"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Угао</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="160"/>
@@ -16714,7 +17008,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="224"/>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Опозови последње цртање линије</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="227"/>
@@ -16724,17 +17018,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="234"/>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Направити затворену контуру од нацртаних линија</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="237"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Затвори</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="253"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Понови последње цртање линије</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="256"/>
@@ -17176,6 +17470,131 @@ This block cannot be inserted.</source>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
         <translation>Обнови</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Одредите другу тачку</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Наведи почетну тачку</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Одредите трећу тачку</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Одредите тачку уметања</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Изаберите круг, лук или елипсу</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Одаберите прву линију</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Одаберите другу линију</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Одредите прву тачку</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Изаберите основну линију</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Одредите дужину</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Поставите централну тачку</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Поставите спољашњу тачку</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Изаберите почетну тачку</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Изаберите линију</translation>
+    </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Изаберите објекат за дупликацију</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Одредите угао</translation>
+    </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Изаберите део прве линије који треба да остане након одсецања</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Подесите радијусе за заобљавање (спољашњи, унутрашњи)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Подесите број зрака</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Изаберите крајњу тачку размака</translation>
+    </message>
+    <message>
+        <source>Select line</source>
+        <translation>Изаберите линију</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Изаберите кружни или елиптични лук</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Изаберите кружницу или лук</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Изаберите линију, лук или кружницу</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Одредите ширину</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Неисправна вредност</translation>
+    </message>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Неисправан број зрака, треба да буде у опсегу [3..99]</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Није изабрана ниједна линија</translation>
     </message>
 </context>
 </TS>

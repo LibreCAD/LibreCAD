@@ -178,7 +178,7 @@ bool LC_ActionDrawStar::doProcessCommand([[maybe_unused]]RS_CommandEvent *e, con
                         restoreMainStatus();
                     }
                     else{
-                        commandMessageTR("Invalid rays number, should be in range [3..99]");
+                        commandMessage(tr("Invalid rays number, should be in range [3..99]"));
                     }
                     break;
                 }
@@ -186,7 +186,7 @@ bool LC_ActionDrawStar::doProcessCommand([[maybe_unused]]RS_CommandEvent *e, con
         }
         else {
             processed = false;
-            commandMessageTR("Invalid value");
+            commandMessage(tr("Invalid value"));
         }
     }
     return processed;
@@ -614,19 +614,19 @@ QStringList LC_ActionDrawStar::getAvailableCommands(){
 void LC_ActionDrawStar::updateMouseButtonHints(){
     switch (getStatus()){
         case SetCenter:
-            updateMouseWidgetTR("Set center point", "Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set center point"), "Cancel");
             break;
         case SetOuterPoint:
-            updateMouseWidgetTR("Set outer point", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set outer point"), "Back");
             break;
         case SetInnerPoint:
             updateMouseWidgetTR("Set inner point", "Back");
             break;
         case SetRadiuses:
-            updateMouseWidgetTR("Set rounding radiuses (outer, inner)", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set rounding radiuses (outer, inner)"), "Back");
             break;
         case SetRays:
-            updateMouseWidgetTR("Set rays number", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Set rays number"), "Back");
             break;
         default:
             LC_AbstractActionWithPreview::updateMouseButtonHints();

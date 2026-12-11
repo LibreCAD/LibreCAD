@@ -196,7 +196,7 @@ void LC_AbstractActionDrawRectangle::onCoordinateEvent(const RS_Vector &coord, b
                 updateOptions();
                 restoreMainStatus();
             } else {
-                commandMessageTR("Invalid Angle");
+                commandMessage(tr("Invalid Angle"));
                 updateMouseButtonHints();
             }
             break;
@@ -207,7 +207,7 @@ void LC_AbstractActionDrawRectangle::onCoordinateEvent(const RS_Vector &coord, b
                 restoreMainStatus();
             }
             else{
-                commandMessageTR("Invalid radius");
+                commandMessage(tr("Invalid radius"));
                 updateMouseButtonHints();
             }
             break;
@@ -355,7 +355,7 @@ bool LC_AbstractActionDrawRectangle::doProcessCommand(RS_CommandEvent *e, const 
         }
         else {
             processed = false;
-            commandMessageTR("Invalid value");
+            commandMessage(tr("Invalid value"));
         }
     }
     if (processed){
@@ -430,25 +430,25 @@ void LC_AbstractActionDrawRectangle::updateMouseButtonHints() {
     int status = getStatus();
     switch (status) {
         case SetPoint1:
-            updateMouseWidgetTR("Specify insertion point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify insertion point"),"Cancel");
             break;
         case SetAngle:
-            updateMouseWidgetTR("Specify angle","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify angle"),"Back");
             break;
         case SetSize:
             updateMouseWidgetTR("Specify size (width, height)","Back");
             break;
         case SetCorners:
-            updateMouseWidgetTR("Specify corners type\n[str|round|bevels]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corners type\n[str|round|bevels]"),"Back");
             break;
         case SetBevels:
-            updateMouseWidgetTR("Specify corner bevel length (x,y)","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corner bevel length (x,y)"),"Back");
             break;
         case SetRadius:
-            updateMouseWidgetTR("Specify corner radius","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify corner radius"),"Back");
             break;
         case SetEdges:
-            updateMouseWidgetTR("Specify edges mode\n[both|hor|vert]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify edges mode\n[both|hor|vert]"),"Back");
             break;
         default:
             doUpdateMouseButtonHints(status); // delegate to inherited classes to process additional statuses

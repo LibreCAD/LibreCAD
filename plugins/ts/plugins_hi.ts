@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>वृत्त उपकरण</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>कोई वृत्त चयनित नहीं है।</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>व्यास 0 से बड़ा होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>चयनित ऑब्जेक्ट वृत्त नहीं है।</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>संदर्भ व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>नया व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>पाए गए वृत्तों का नया व्यास (ड्राइंग इकाइयाँ):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>कार्रवाई चुनें (बटन पर क्लिक करें या 1..3 टाइप करके Enter दबाएँ):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. व्यास से खोजें -&gt; परत में ले जाएँ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. व्यास बदलें (वृत्त चुनें)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. व्यास से खोजें -&gt; व्यास बदलें</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 टाइप करके Enter दबाएँ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>संदर्भ व्यास दें:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>ड्राइंग से चुनें</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>व्यास दर्ज करें</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>संदर्भ वृत्त चुनें (बायाँ क्लिक)।</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>विंडो (2 बिंदु)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>एक-एक करके चुनें</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>विंडो का पहला कोना (बिंदु तय करने के लिए क्लिक करें)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>विंडो का दूसरा कोना (बिंदु तय करने के लिए क्लिक करें)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>परत का नाम खाली है।</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>लक्ष्य परत (मौजूदा परत चुनें या नई परत का नाम टाइप करें):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>परत का नाम:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>एक और वृत्त चुनें?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>व्यास बदलने के लिए किसी वृत्त पर क्लिक करें।
+चयन पूरा करने के लिए Esc दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>जिन वृत्तों का व्यास बदलना है उन्हें चुनें:
+
+ध्यान दें: LibreCAD के इस संस्करण में प्लगइन में बहु-चयन विश्वसनीय नहीं है।
+इनमें से कोई एक तरीका अपनाएँ:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>परत के अनुसार छाँटें?
+0 = नहीं (सभी परतें)
+1 = हाँ (संदर्भ वृत्त की परत, या व्यास दर्ज किया हो तो वर्तमान परत)
+2 = हाँ (परत का नाम चुनें या दर्ज करें)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>किसी भी दिखने वाले वृत्त का केंद्र विंडो में नहीं है।</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>व्यास सहनशीलता (ड्राइंग इकाइयाँ):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>पूर्ण।
+संदर्भ व्यास: %1
+सहनशीलता: %2
+जाँचे गए वृत्त: %3
+अनुरोधित अद्यतन: %4
+नया व्यास: %5
+
+वृत्त रिकॉर्ड: पहले %6, बाद में %7
+दोहराई गई वृत्त ज्यामिति (गोल करने के बाद): %8
+लॉग: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>पूर्ण।
+अनुरोधित अद्यतन: %1
+अपरिवर्तित वृत्त: %2
+अनदेखा किया गया (वृत्त नहीं या त्रिज्या अमान्य): %3
+छोड़े गए अदृश्य वृत्त: %4
+दोहराए गए पहचानकर्ता या गोल करने के बाद दोहराई गई ज्यामिति के कारण छोड़ा गया: %5
+
+वृत्त रिकॉर्ड: पहले %6, बाद में %7
+दोहराई गई वृत्त ज्यामिति (गोल करने के बाद): %8
+लॉग: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>गियर प्लगइन</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>गियर का केंद्र चुनें</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>रेखा</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -240,7 +429,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="134"/>
         <source>CIRCLE</source>
-        <translation>CIRCLE</translation>
+        <translation>वृत्त</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="140"/>
@@ -250,12 +439,12 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>क्षेत्रफल</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>दीर्घवृत्त</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -285,7 +474,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>पाठ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>नाम</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -350,7 +539,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="217"/>
         <source>Vertices</source>
-        <translation>Vertices</translation>
+        <translation>शीर्ष बिंदु</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="231"/>
@@ -365,7 +554,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>स्प्लाइन बिंदु</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>फ़ाइल नहीं खोल सकता %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>जानकारी</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>बिंदु आयात करने की तैयारी की जा रही है।</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>रेखा, वृत्त या चाप होना अनिवार्य है</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>एक रेखा, वृत्त या चाप चुनें और एंटर दबाएं</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>केवल एक ऑब्जेक्ट चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>अंदर</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>टिक - चालू</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ब्रेक - चालू</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>फाइल खोलने में असमर्थ</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>इकाई प्रकार:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ऑब्जेक्ट चुनें</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>चयनित: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>बिंदु</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>रेखा</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>पॉलीलाइन</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>रद्द करना</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>गियर बनाएँ</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1 में प्रारूप त्रुटि</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>जानकारी</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
     </message>
 </context>
 <context>

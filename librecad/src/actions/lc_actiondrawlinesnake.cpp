@@ -426,7 +426,8 @@ void LC_ActionDrawLineSnake::updateMouseButtonHints(){
 
     switch (getStatus()) {
         case SetStartPoint:
-            updateMouseWidgetTR("Specify first point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify first point"),
+                                QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Cancel"));
             break;
         case SetDirection:
             msg += "/";
@@ -537,7 +538,7 @@ void LC_ActionDrawLineSnake::undo(){
         h = pPoints->history.at(pPoints->index());
         pPoints->startOffset = h.startOffset;
     } else {
-        commandMessageTR("Cannot undo: Begin of history reached");
+        commandMessage(tr("Cannot undo: Begin of history reached"));
     }
 }
 
@@ -597,7 +598,7 @@ void LC_ActionDrawLineSnake::close(){
             completeLineSegment(true);
         }
     } else {
-        commandMessage("Cannot close sequence of lines: Not enough entities defined yet, or already closed.");
+        commandMessage(tr("Cannot close sequence of lines: Not enough entities defined yet, or already closed."));
     }
 }
 

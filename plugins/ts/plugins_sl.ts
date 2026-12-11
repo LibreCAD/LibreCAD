@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Orodja za kroge</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nobena krožnica ni izbrana.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Premer mora biti večji od 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Izbrani objekt ni krožnica.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenčni premer (enote risbe):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Novi premer (enote risbe):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Novi premer najdenih krožnic (enote risbe):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Izberite opravilo (kliknite gumb ALI vnesite 1..3 in pritisnite Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Poišči po premeru -&gt; PREMAKNI na plast</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Spremeni PREMER (izberite krožnice)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Poišči po premeru -&gt; spremeni PREMER</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Vnesite 1..3 in pritisnite Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Določite referenčni premer:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Izberi iz risbe</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Vnesi premer</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Izberite referenčno krožnico (levi klik).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Okno (2 točki)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Izberi posamezno</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Prvi kot okna (kliknite za določitev točke)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Drugi kot okna (kliknite za določitev točke)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Ime plasti je prazno.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Ciljna plast (izberite obstoječo ali vnesite novo):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Ime plasti:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Izberem še eno krožnico?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Kliknite krožnico, da spremenite njen premer.
+Pritisnite Esc za konec izbire.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Izberite krožnice, katerih premer želite spremeniti:
+
+OPOMBA: V tej različici LibreCAD-a večkratna izbira v vtičnikih ni zanesljiva.
+Uporabite enega od teh načinov:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtriram po plasti?
+0 = ne (vse plasti)
+1 = da (plast referenčne krožnice ali trenutna plast, če je bil premer vnesen)
+2 = da (izberite ali vnesite ime plasti)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nobena vidna krožnica nima središča v oknu.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleranca premera (risalne enote):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Končano.
+Referenčni premer: %1
+Toleranca: %2
+Preverjene krožnice: %3
+Zahtevane posodobitve: %4
+Novi premer: %5
+
+Zapisi krožnic: prej %6, potem %7
+Ponovljena geometrija krožnic (zaokrožena): %8
+Dnevnik: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Končano.
+Zahtevane posodobitve: %1
+Nespremenjene krožnice: %2
+Prezrto (niso krožnice ali imajo neveljaven polmer): %3
+Preskočene nevidne krožnice: %4
+Preskočeno zaradi ponovljene identitete ali ponovljene geometrije po zaokrožitvi: %5
+
+Zapisi krožnic: prej %6, potem %7
+Ponovljena geometrija krožnic (zaokrožena): %8
+Dnevnik: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Vstavek za orodja</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izberite središče zobnika</translation>
     </message>
 </context>
 <context>
@@ -300,7 +489,7 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Ime</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>Can&apos;t open the file %1</source>
         <translation>Ne morem odpreti datoteke %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Priprava uvoza točk.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ prva osnovna točka, druga osnovna točka, prva ciljna točka, druga ciljna toč
         <source>MUST be a line, circle or arc</source>
         <translation>MORA biti črta, krog ali lok</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Izberite črto, krožnico ali lok in pritisnite Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Izberite samo en objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ v nasprotni smeri urinega kazalca.</translation>
         <source>Inside</source>
         <translation>Notranjost</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Oznake - vklopljeno</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prekinitve - vklopljeno</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ v nasprotni smeri urinega kazalca.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Ni moč odpreti datoteke</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Vrsta objekta:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Izberi objekte</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Izvoz</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Izbor: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Točka</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Črta</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinija</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ v nasprotni smeri urinega kazalca.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nariši zobnik</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ v nasprotni smeri urinega kazalca.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>napaka v obliki v %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacije</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
     </message>
 </context>
 <context>

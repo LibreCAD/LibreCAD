@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>வட்ட கருவிகள்</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>வட்டங்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>விட்டம் 0-ஐ விட அதிகமாக இருக்க வேண்டும்.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>தேர்ந்தெடுக்கப்பட்ட பொருள் வட்டம் அல்ல.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>குறிப்பு விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>புதிய விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>கண்டறியப்பட்ட வட்டங்களின் புதிய விட்டம் (வரைபட அலகுகள்):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>செயலைத் தேர்ந்தெடுக்கவும் (பொத்தானைச் சொடுக்கவும் அல்லது 1..3 உள்ளிட்டு Enter அழுத்தவும்):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. விட்டத்தால் தேடு -&gt; அடுக்குக்கு நகர்த்து</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. விட்டத்தை மாற்று (வட்டங்களைத் தேர்ந்தெடு)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. விட்டத்தால் தேடு -&gt; விட்டத்தை மாற்று</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 உள்ளிட்டு Enter அழுத்தவும்</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ரத்துசெய்</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>குறிப்பு விட்டத்தைக் குறிப்பிடவும்:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>வரைபடத்தில் தேர்ந்தெடு</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>விட்டத்தை உள்ளிடு</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>குறிப்பு வட்டத்தைத் தேர்ந்தெடுக்கவும் (இடது சொடுக்கு).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>சாளரம் (2 புள்ளிகள்)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ஒவ்வொன்றாகத் தேர்ந்தெடு</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>சாளரத்தின் முதல் மூலை (புள்ளியைக் குறிப்பிட சொடுக்கவும்)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>சாளரத்தின் இரண்டாவது மூலை (புள்ளியைக் குறிப்பிட சொடுக்கவும்)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>அடுக்கின் பெயர் காலியாக உள்ளது.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>இலக்கு அடுக்கு (ஏற்கனவே உள்ளதைத் தேர்ந்தெடுக்கவும் அல்லது புதிய பெயரை உள்ளிடவும்):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>அடுக்கின் பெயர்:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>மற்றொரு வட்டத்தைத் தேர்ந்தெடுக்கவா?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>விட்டத்தை மாற்ற ஒரு வட்டத்தைச் சொடுக்கவும்.
+தேர்வை முடிக்க Esc அழுத்தவும்.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>விட்டத்தை மாற்ற வேண்டிய வட்டங்களைத் தேர்ந்தெடுக்கவும்:
+
+குறிப்பு: இந்த LibreCAD பதிப்பில் செருகுநிரல்களில் பல்தேர்வு நம்பகமாக இயங்காது.
+பின்வரும் முறைகளில் ஒன்றைப் பயன்படுத்தவும்:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>அடுக்கின்படி வடிகட்டவா?
+0 = இல்லை (அனைத்து அடுக்குகளும்)
+1 = ஆம் (குறிப்பு வட்டத்தின் அடுக்கு; விட்டம் உள்ளிடப்பட்டிருந்தால் தற்போதைய அடுக்கு)
+2 = ஆம் (அடுக்கின் பெயரைத் தேர்ந்தெடுக்கவும் அல்லது உள்ளிடவும்)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>காணக்கூடிய எந்த வட்டத்தின் மையமும் சாளரத்தில் இல்லை.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>விட்ட அனுமதி வேறுபாடு (வரைபட அலகுகள்):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>முடிந்தது.
+குறிப்பு விட்டம்: %1
+அனுமதி வேறுபாடு: %2
+சரிபார்த்த வட்டங்கள்: %3
+கோரிய புதுப்பிப்புகள்: %4
+புதிய விட்டம்: %5
+
+வட்டப் பதிவுகள்: முன் %6, பின் %7
+மீண்டும் வரும் வட்ட வடிவியல் (எண்களை வட்டமாக்கிய பின்): %8
+பதிவு: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>முடிந்தது.
+கோரிய புதுப்பிப்புகள்: %1
+மாறாத வட்டங்கள்: %2
+புறக்கணிக்கப்பட்டவை (வட்டங்கள் அல்ல அல்லது தவறான ஆரம்): %3
+தவிர்க்கப்பட்ட கண்ணுக்குத் தெரியாத வட்டங்கள்: %4
+மீண்டும் வரும் அடையாளம் அல்லது எண்களை வட்டமாக்கிய பின் மீண்டும் வரும் வடிவியல் காரணமாகத் தவிர்க்கப்பட்டது: %5
+
+வட்டப் பதிவுகள்: முன் %6, பின் %7
+மீண்டும் வரும் வட்ட வடிவியல் (எண்களை வட்டமாக்கிய பின்): %8
+பதிவு: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>கியர் செருகு நிரல்</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>பற்சக்கரத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>கோடு</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -250,7 +439,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>பரப்பளவு</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -285,7 +474,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>உரை</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>பெயர்</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 என்ற கோப்பை திறக்க முடியவில்லை</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>புள்ளிகளை இறக்குமதி செய்யத் தயாராகிறது.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>பிழை</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>இது ஒரு கோடு, வட்டம் அல்லது வளைவாக இருக்க வேண்டும்</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ஒரு கோடு, வட்டம் அல்லது வளைவுப் பகுதியைத் தேர்ந்தெடுத்து, எண்டர் விசையை அழுத்தவும்</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ஒரே ஒரு பொருளை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -892,6 +1101,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>உள்ளே</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>குறிகள் - இயக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>இடைவெளிகள் - இயக்கப்பட்டது</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -909,6 +1126,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>கோப்பைத் திறக்க முடியவில்லை</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>பொருள் வகை:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ஏற்றுமதி</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>தேர்வு: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>புள்ளி</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>கோடு</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>பாலிலைன்</translation>
     </message>
 </context>
 <context>
@@ -1017,6 +1262,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>ரத்து செய்</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>பற்சக்கரத்தை வரை</translation>
     </message>
 </context>
 <context>
@@ -1152,6 +1401,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1 இல் வடிவமைப்பு பிழை</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>பிழை</translation>
     </message>
 </context>
 <context>

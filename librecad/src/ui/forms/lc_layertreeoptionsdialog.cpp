@@ -102,7 +102,7 @@ void LC_LayerTreeOptionsDialog::validate(){
 
     QColor itemsGridColor = QColor(itemsGridColorName);
     if (!itemsGridColor.isValid()){
-        showInvalidColorMessage("grid");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "grid"));
         cbGridColor ->setFocus();
         doAccept = false;
     }
@@ -110,14 +110,14 @@ void LC_LayerTreeOptionsDialog::validate(){
 
     QColor highlightedColor = QColor(higlightedColorName);
     if (!highlightedColor.isValid()){
-        showInvalidColorMessage("highlighted item");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "highlighted item"));
         cbHighlightedColor ->setFocus();
         doAccept = false;
     }
     QString virtualLayerBgColorName = cbVirtualLayerBackgroundColor->currentText();
     QColor virtualLayerBgColor = QColor(virtualLayerBgColorName);
     if (!virtualLayerBgColor.isValid()){
-        showInvalidColorMessage("virtual layer background");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "virtual layer background"));
         cbVirtualLayerBackgroundColor ->setFocus();
         doAccept = false;
     }
@@ -125,7 +125,7 @@ void LC_LayerTreeOptionsDialog::validate(){
     QString selectedItemBgColorName = cbSelectedItemBgColor->currentText();
     QColor selectedItemBgColor = QColor(selectedItemBgColorName);
     if (!selectedItemBgColor.isValid()){
-        showInvalidColorMessage("selected item background");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "selected item background"));
         cbSelectedItemBgColor->setFocus();
         doAccept = false;
     }
@@ -133,7 +133,7 @@ void LC_LayerTreeOptionsDialog::validate(){
     QString activeLayerBgColorName = cbActiveLayerBgColor->currentText();
     QColor activeLayerBgColor = QColor(activeLayerBgColorName);
     if (!activeLayerBgColor.isValid()){
-        showInvalidColorMessage("active layer background");
+        showInvalidColorMessage(QT_TRANSLATE_NOOP("QMessageBox", "active layer background"));
         cbActiveLayerBgColor->setFocus();
         doAccept = false;
     }

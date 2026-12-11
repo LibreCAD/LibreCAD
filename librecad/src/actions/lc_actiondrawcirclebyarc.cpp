@@ -218,7 +218,7 @@ void LC_ActionDrawCircleByArc::coordinateEvent([[maybe_unused]]RS_CoordinateEven
 void LC_ActionDrawCircleByArc::updateMouseButtonHints(){
     switch (getStatus()) {
         case SetArc:
-            updateMouseWidgetTR("Select arc or ellipse arc","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select arc or ellipse arc"),"Back");
             break;
         default:
             updateMouseWidget();

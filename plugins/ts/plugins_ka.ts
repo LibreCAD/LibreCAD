@@ -16,7 +16,192 @@
         <location filename="../circletools/circletools.cpp" line="50"/>
         <location filename="../circletools/circletools.cpp" line="56"/>
         <source>CircleTools</source>
-        <translation type="unfinished"></translation>
+        <translation>წრის ხელსაწყოები</translation>
+    </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>წრეები არ არის მონიშნული.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>დიამეტრი უნდა იყოს 0-ზე მეტი.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>მონიშნული ობიექტი წრე არ არის.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>საცნობარო დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ახალი დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ნაპოვნი წრეების ახალი დიამეტრი (ნახაზის ერთეულები):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>აირჩიეთ მოქმედება (დააწკაპუნეთ ღილაკზე ან შეიყვანეთ 1..3 და დააჭირეთ Enter-ს):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ძიება დიამეტრით -&gt; ფენაზე გადატანა</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. დიამეტრის შეცვლა (წრეების არჩევა)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ძიება დიამეტრით -&gt; დიამეტრის შეცვლა</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>შეიყვანეთ 1..3 და დააჭირეთ Enter-ს</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>გაუქმება</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>მიუთითეთ საცნობარო დიამეტრი:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>აირჩიეთ ნახაზიდან</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>შეიყვანეთ დიამეტრი</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>აირჩიეთ საცნობარო წრე (მარცხენა დაწკაპუნება).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ფანჯარა (2 წერტილი)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>სათითაოდ არჩევა</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ფანჯრის პირველი კუთხე (წერტილის მისათითებლად დააწკაპუნეთ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ფანჯრის მეორე კუთხე (წერტილის მისათითებლად დააწკაპუნეთ)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ფენის სახელი ცარიელია.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>სამიზნე ფენა (აირჩიეთ არსებული ან შეიყვანეთ ახალი):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ფენის სახელი:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>აირჩეს კიდევ ერთი წრე?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>დიამეტრის შესაცვლელად დააწკაპუნეთ წრეზე.
+არჩევის დასასრულებლად დააჭირეთ Esc-ს.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>აირჩიეთ წრეები, რომელთა დიამეტრიც უნდა შეიცვალოს:
+
+შენიშვნა: LibreCAD-ის ამ ვერსიაში მოდულებში მრავალჯერადი არჩევა საიმედო არ არის.
+გამოიყენეთ ერთ-ერთი მეთოდი:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>გაიფილტროს ფენის მიხედვით?
+0 = არა (ყველა ფენა)
+1 = დიახ (საცნობარო წრის ფენა, ან მიმდინარე ფენა, თუ დიამეტრი შეიყვანეთ)
+2 = დიახ (აირჩიეთ ან შეიყვანეთ ფენის სახელი)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ფანჯარაში არცერთი ხილული წრის ცენტრი არ არის.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>დიამეტრის დასაშვები გადახრა (ნახაზის ერთეულები):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>დასრულდა.
+საცნობარო დიამეტრი: %1
+დასაშვები გადახრა: %2
+შემოწმებული წრეები: %3
+მოთხოვნილი განახლებები: %4
+ახალი დიამეტრი: %5
+
+წრის ჩანაწერები: მანამდე %6, შემდეგ %7
+განმეორებული წრის გეომეტრია (დამრგვალებული): %8
+ჟურნალი: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>დასრულდა.
+მოთხოვნილი განახლებები: %1
+უცვლელი წრეები: %2
+უგულებელყოფილია (არ არის წრე ან რადიუსი არასწორია): %3
+გამოტოვებული უხილავი წრეები: %4
+გამოტოვებულია განმეორებული იდენტიფიკატორის ან დამრგვალების შემდეგ განმეორებული გეომეტრიის გამო: %5
+
+წრის ჩანაწერები: მანამდე %6, შემდეგ %7
+განმეორებული წრის გეომეტრია (დამრგვალებული): %8
+ჟურნალი: %9</translation>
     </message>
 </context>
 <context>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>კბილანას დამატება</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>აირჩიეთ კბილანას ცენტრი</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ფაილის გახსნა შეუძლებელია: %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>მიმდინარეობს წერტილების იმპორტისთვის მზადება.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>უნდა იყოს ხაზი, წრე ან რკალი</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>მონიშნეთ ხაზი, წრეწირი ან რკალი და დააჭირეთ Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>მონიშნეთ მხოლოდ ერთი ობიექტი.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>შიგნიდან</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ტიკები - ჩართული</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>გაწყვეტები - ჩართული</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>ფაილის გახსნა შეუძლებელია</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ობიექტის ტიპი:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>აირჩიეთ ობიექტები</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>გატანა</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>მონიშნულია: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>წერტილი</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ხაზი</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>პოლიხაზი</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>კბილანას დახაზვა</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>ფორმატის შეცდომა %1-ში</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
     </message>
 </context>
 <context>

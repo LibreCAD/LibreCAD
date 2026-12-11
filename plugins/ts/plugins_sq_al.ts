@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Vegzat e rrethit</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nuk është zgjedhur asnjë rreth.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametri duhet të jetë më i madh se 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Objekti i zgjedhur nuk është rreth.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diametri i referencës (njësitë e vizatimit):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametri i ri (njësitë e vizatimit):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diametri i ri për rrathët e gjetur (njësitë e vizatimit):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Zgjidhni veprimin (klikoni një buton OSE shkruani 1..3 dhe shtypni Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Gjej sipas diametrit -&gt; KALO në shtresë</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Ndrysho DIAMETRIN (zgjidh rrathët)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Gjej sipas diametrit -&gt; ndrysho DIAMETRIN</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Shkruani 1..3 dhe shtypni Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulo</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Jepni diametrin e referencës:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Zgjidh nga vizatimi</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Jep diametrin</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Zgjidhni një rreth reference (klikim majtas).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Dritare (2 pika)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Zgjidh një nga një</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Këndi i parë i dritares (klikoni për të caktuar pikën)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Këndi i dytë i dritares (klikoni për të caktuar pikën)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Emri i shtresës është bosh.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Shtresa e synuar (zgjidhni një ekzistuese ose shkruani një të re):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Emri i shtresës:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Të zgjidhet një rreth tjetër?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klikoni një rreth për t’i ndryshuar diametrin.
+Shtypni Esc për të përfunduar zgjedhjen.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Zgjidhni rrathët të cilëve do t’u ndryshohet diametri:
+
+SHËNIM: Në këtë version të LibreCAD, përzgjedhja e shumëfishtë në shtojca nuk është e besueshme.
+Përdorni një nga këto mënyra:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Të filtrohet sipas shtresës?
+0 = jo (të gjitha shtresat)
+1 = po (shtresa e rrethit të referencës, ose shtresa aktuale nëse u dha diametri)
+2 = po (zgjidhni ose jepni emrin e një shtrese)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Asnjë rreth i dukshëm nuk e ka qendrën brenda dritares.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleranca e diametrit (njësitë e vizatimit):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Përfundoi.
+Diametri i referencës: %1
+Toleranca: %2
+Rrathë të kontrolluar: %3
+Përditësime të kërkuara: %4
+Diametri i ri: %5
+
+Regjistrime rrathësh: para %6, pas %7
+Gjeometri rrethore të përsëritura (të rrumbullakosura): %8
+Regjistri: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Përfundoi.
+Përditësime të kërkuara: %1
+Rrathë të pandryshuar: %2
+Të shpërfillur (nuk janë rrathë ose kanë rreze të pavlefshme): %3
+Rrathë të padukshëm të anashkaluar: %4
+Të anashkaluar për identifikues të përsëritur ose gjeometri të përsëritur pas rrumbullakosjes: %5
+
+Regjistrime rrathësh: para %6, pas %7
+Gjeometri rrethore të përsëritura (të rrumbullakosura): %8
+Regjistri: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Përmbushës i mekanizmit</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Zgjidhni qendrën e ingranazhit</translation>
     </message>
 </context>
 <context>
@@ -300,7 +489,7 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Emri</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Nuk mund të hapet skedari %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Po përgatitet importimi i pikave.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ Baza e parë, baza e dytë, objektivi i parë, objektivi i dytë.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MUST të jetë një vijë, rreth ose hark</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Zgjidhni një vijë, rreth ose hark dhe shtypni Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Zgjidhni vetëm një objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ Kundër orës.</translation>
         <source>Inside</source>
         <translation>Brenda</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Shenjat - Ndezur</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Ndërprerjet - Ndezur</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ Kundër orës.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>E pamundur hapja e file</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Lloji i objektit:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Zgjidhni objektet</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporto</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Përzgjedhja: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pikë</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vijë</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinjë</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ Kundër orës.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Anullo</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Vizato një ingranazh</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ Kundër orës.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>gabim formati në %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informacion</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
     </message>
 </context>
 <context>

@@ -2,7 +2,9 @@
 #define COMBOBOXOPTION_H
 
 #include <QFrame>
-#include <QStringList>
+#include <QList>
+#include <QPair>
+#include <QString>
 
 namespace Ui {
 class ComboBoxOption;
@@ -17,7 +19,7 @@ public:
     ~ComboBoxOption();
 
     void setTitle(const QString& title);
-    void setOptionsList(const QStringList& options);
+    void setOptionsList(const QList<QPair<QString, QString>>& options);
     void setCurrentOption(const QString& option);
 
 protected:

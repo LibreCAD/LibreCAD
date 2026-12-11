@@ -16,7 +16,192 @@
         <location filename="../circletools/circletools.cpp" line="50"/>
         <location filename="../circletools/circletools.cpp" line="56"/>
         <source>CircleTools</source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องมือวงกลม</translation>
+    </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ไม่ได้เลือกวงกลม</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>เส้นผ่านศูนย์กลางต้องมากกว่า 0</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>วัตถุที่เลือกไม่ใช่วงกลม</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางอ้างอิง (หน่วยของแบบร่าง):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางใหม่ (หน่วยของแบบร่าง):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>เส้นผ่านศูนย์กลางใหม่ของวงกลมที่พบ (หน่วยของแบบร่าง):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>เลือกการดำเนินการ (คลิกปุ่ม หรือพิมพ์ 1..3 แล้วกด Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ค้นหาตามเส้นผ่านศูนย์กลาง -&gt; ย้ายไปยังเลเยอร์</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. เปลี่ยนเส้นผ่านศูนย์กลาง (เลือกวงกลม)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ค้นหาตามเส้นผ่านศูนย์กลาง -&gt; เปลี่ยนเส้นผ่านศูนย์กลาง</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>พิมพ์ 1..3 แล้วกด Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>ระบุเส้นผ่านศูนย์กลางอ้างอิง:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>เลือกจากแบบวาด</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>ป้อนเส้นผ่านศูนย์กลาง</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>เลือกวงกลมอ้างอิง (คลิกซ้าย)</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>หน้าต่าง (2 จุด)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>เลือกทีละรายการ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>มุมแรกของหน้าต่าง (คลิกเพื่อระบุจุด)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>มุมที่สองของหน้าต่าง (คลิกเพื่อระบุจุด)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ชื่อเลเยอร์ว่างเปล่า</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>เลเยอร์ปลายทาง (เลือกเลเยอร์ที่มีอยู่หรือพิมพ์ชื่อใหม่):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ชื่อเลเยอร์:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>เลือกวงกลมอีกวงหรือไม่?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>คลิกวงกลมเพื่อเปลี่ยนเส้นผ่านศูนย์กลาง
+กด Esc เพื่อสิ้นสุดการเลือก</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>เลือกวงกลมที่ต้องการเปลี่ยนเส้นผ่านศูนย์กลาง:
+
+หมายเหตุ: ใน LibreCAD รุ่นนี้ การเลือกหลายรายการในปลั๊กอินไม่น่าเชื่อถือ
+ใช้วิธีใดวิธีหนึ่งต่อไปนี้:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>กรองตามเลเยอร์หรือไม่?
+0 = ไม่ (ทุกเลเยอร์)
+1 = ใช่ (เลเยอร์ของวงกลมอ้างอิง หรือเลเยอร์ปัจจุบันหากป้อนเส้นผ่านศูนย์กลาง)
+2 = ใช่ (เลือกหรือป้อนชื่อเลเยอร์)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ไม่มีวงกลมที่มองเห็นได้ซึ่งมีจุดศูนย์กลางอยู่ในหน้าต่าง</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ค่าคลาดเคลื่อนของเส้นผ่านศูนย์กลาง (หน่วยแบบวาด):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>เสร็จสิ้น
+เส้นผ่านศูนย์กลางอ้างอิง: %1
+ค่าคลาดเคลื่อน: %2
+วงกลมที่ตรวจสอบ: %3
+การอัปเดตที่ร้องขอ: %4
+เส้นผ่านศูนย์กลางใหม่: %5
+
+รายการวงกลม: ก่อน %6, หลัง %7
+เรขาคณิตวงกลมที่ซ้ำกัน (หลังปัดเศษ): %8
+บันทึก: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>เสร็จสิ้น
+การอัปเดตที่ร้องขอ: %1
+วงกลมที่ไม่เปลี่ยนแปลง: %2
+ละเว้น (ไม่ใช่วงกลมหรือรัศมีไม่ถูกต้อง): %3
+ข้ามวงกลมที่มองไม่เห็น: %4
+ข้ามเนื่องจากตัวระบุซ้ำหรือเรขาคณิตซ้ำหลังปัดเศษ: %5
+
+รายการวงกลม: ก่อน %6, หลัง %7
+เรขาคณิตวงกลมที่ซ้ำกัน (หลังปัดเศษ): %8
+บันทึก: %9</translation>
     </message>
 </context>
 <context>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>ปลั๊กอินเฟือง</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>เลือกจุดศูนย์กลางของเฟือง</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ไม่สามารถเปิดไฟล์ %1 ได้</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ข้อมูล</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>กำลังเตรียมนำเข้าจุด</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ต้องเป็นเส้น วงกลม หรือส่วนโค้ง</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>เลือกเส้นตรง, วงกลม หรือส่วนโค้ง แล้วกด Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>เลือกวัตถุเพียงรายการเดียว</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -896,6 +1105,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ด้านใน</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ขีด - เปิด</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>การตัด - เปิด</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -913,6 +1130,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>ไม่สามารถเปิดไฟล์</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ประเภทวัตถุ:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>เลือกออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ส่งออก</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>เลือกแล้ว: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>จุด</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>เส้น</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>โพลีไลน์</translation>
     </message>
 </context>
 <context>
@@ -1021,6 +1266,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>วาดเฟือง</translation>
     </message>
 </context>
 <context>
@@ -1156,6 +1405,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>ข้อผิดพลาดรูปแบบใน %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ข้อมูล</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
     </message>
 </context>
 <context>

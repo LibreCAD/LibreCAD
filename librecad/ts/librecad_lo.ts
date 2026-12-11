@@ -158,7 +158,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/lc_actiondrawcircle2pr.cpp" line="243"/>
         <location filename="../src/actions/lc_actiondrawcircle2pr.cpp" line="247"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawcircle2pr.cpp" line="246"/>
@@ -265,7 +265,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="140"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="145"/>
@@ -275,7 +275,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="149"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຈຳນວນ:</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="199"/>
@@ -291,6 +291,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>ບໍ່ສາມາດປິດລຳດັບເສັ້ນໄດ້: ຍັງບໍ່ມີອົງປະກອບພຽງພໍ ຫຼື ລຳດັບຖືກປິດແລ້ວ.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>ລະບຸທິດທາງ (x ຫຼື y) ຫຼື [%1]</translation>
@@ -303,7 +308,7 @@ or [%2]</source>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="474"/>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="486"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="448"/>
@@ -336,6 +341,10 @@ or [%2]</source>
         <source>Specify point or [%1]</source>
         <translation>ລະບຸຈຸດ ຫຼື [%1]</translation>
     </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>ບໍ່ສາມາດເລີກທຳໄດ້: ຮອດຈຸດເລີ່ມຕົ້ນຂອງປະຫວັດແລ້ວ</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawParabola4Points</name>
@@ -360,7 +369,7 @@ or [%2]</source>
         <location filename="../src/actions/lc_actiondrawparabola4points.cpp" line="284"/>
         <location filename="../src/actions/lc_actiondrawparabola4points.cpp" line="289"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawparabola4points.cpp" line="278"/>
@@ -393,14 +402,14 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="295"/>
         <source>Specify the directrix of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸໄດເຣັກທຣິກຊ໌ຂອງພາຣາໂບລາ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="296"/>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="301"/>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="306"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="300"/>
@@ -617,7 +626,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="258"/>
         <source>Cross</source>
-        <translation type="unfinished"></translation>
+        <translation>ກາກບາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="264"/>
@@ -729,17 +738,17 @@ or [%2]</source>
         <location filename="../src/ui/lc_actionfactory.cpp" line="404"/>
         <source>Tangential 2 Circles, Radius</source>
         <comment>circle tangential with two circles, and given radius</comment>
-        <translation type="unfinished"></translation>
+        <translation>ສຳຜັດ 2 ວົງມົນ, ລັດສະໝີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="411"/>
         <source>Tangential 2 Circles, 1 Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ສຳຜັດ 2 ວົງມົນ, 1 ຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="418"/>
         <source>Tangential &amp;3 Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>ສຳຜັດ &amp;3 ວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="425"/>
@@ -904,7 +913,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="723"/>
         <source>Delete Freehand</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຶບແບບລາກອິດສະຫຼະ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="730"/>
@@ -989,7 +998,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="922"/>
         <source>Point inside contour</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດຢູ່ພາຍໃນເສັ້ນຂອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="928"/>
@@ -999,7 +1008,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="935"/>
         <source>&amp;Distance Entity to Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງຈາກ&amp;ອົງປະກອບຫາຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="942"/>
@@ -1009,7 +1018,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="949"/>
         <source>&amp;Total length of selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຄວາມຍາວທັງໝົດຂອງອົງປະກອບທີ່ເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="956"/>
@@ -1019,42 +1028,42 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="975"/>
         <source>move to bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍໄປລຸ່ມສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="983"/>
         <source>lower after entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍລົງຫຼັງອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="991"/>
         <source>raise over entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍຂຶ້ນໜ້າອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="999"/>
         <source>move to top</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ້າຍໄປເທິງສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1201"/>
         <source>&amp;Delete selected</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ລຶບສິ່ງທີ່ເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1395"/>
         <source>Menu Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວສ້າງເມນູເອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1402"/>
         <source>Toolbar Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວສ້າງແຖບເຄື່ອງມືເອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1418"/>
         <source>&amp;Selection pointer</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຕົວຊີ້ການເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1428"/>
@@ -1427,7 +1436,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="605"/>
         <source>Create Polyline from Existing &amp;Segments</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ້າງເສັ້ນຕໍ່ເນື່ອງຈາກ&amp;ສ່ວນເສັ້ນທີ່ມີຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="692"/>
@@ -1518,7 +1527,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actionlayersexport.cpp" line="281"/>
         <source>Saving layer &quot;%1&quot; as &quot;%2&quot; </source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງບັນທຶກເລເຢີ "%1" ເປັນ "%2" </translation>
     </message>
 </context>
 <context>
@@ -1579,7 +1588,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actionsnapmiddlemanual.cpp" line="306"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -1593,7 +1602,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="27"/>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="73"/>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="32"/>
@@ -1604,7 +1613,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="37"/>
         <source>Original Resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົ້ນສະບັບ (ຄ່າຈິງ)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="102"/>
@@ -1707,7 +1716,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="48"/>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="62"/>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="53"/>
@@ -1718,7 +1727,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="72"/>
         <source>Original Resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົ້ນສະບັບ (ຄ່າຈິງ)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="103"/>
@@ -2076,7 +2085,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_layertreewidget.cpp" line="656"/>
         <source>Layer Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_layertreewidget.cpp" line="675"/>
@@ -2815,7 +2824,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="245"/>
         <source>Pens Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູປາກກາ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="265"/>
@@ -3347,7 +3356,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="393"/>
         <source>Command line</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທັດຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="417"/>
@@ -3372,7 +3381,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="615"/>
         <source>Freehand</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາກອິດສະຫຼະ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="622"/>
@@ -3420,7 +3429,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="44"/>
         <source>Use themed icons</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ໄອຄອນຕາມຊຸດຮູບແບບ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="57"/>
@@ -3430,12 +3439,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="70"/>
         <source>side length in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວດ້ານຂ້າງເປັນພິກເຊວ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="86"/>
         <source>Left toolbar columns:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນຖັນແຖບເຄື່ອງມືດ້ານຊ້າຍ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="109"/>
@@ -3747,7 +3756,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2431"/>
         <source>Please adjust scaling and positioning in print preview first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ກະລຸນາປັບອັດຕາສ່ວນ ແລະ ຕຳແໜ່ງໃນຕົວຢ່າງກ່ອນພິມກ່ອນ.</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2470"/>
@@ -3769,7 +3778,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3063"/>
         <source>Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວີຊັນ: %1</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3065"/>
@@ -3814,7 +3823,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3092"/>
         <source>License</source>
-        <translation type="unfinished"></translation>
+        <translation>ສັນຍາອະນຸຍາດ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3093"/>
@@ -3834,7 +3843,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3312"/>
         <source>Dockwidgets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດແບບຈັດວາງ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3461"/>
@@ -3844,18 +3853,18 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3461"/>
         <source>Command line</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທັດຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3462"/>
         <source>Float</source>
-        <translation type="unfinished"></translation>
+        <translation>ລອຍ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3462"/>
         <source>Dock</source>
         <comment>Dock the command widget to the main window</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຕິດແຖບ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3520"/>
@@ -3870,17 +3879,17 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3558"/>
         <source>Toolbar Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວສ້າງແຖບເຄື່ອງມືເອງ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3624"/>
         <source>Menu Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວສ້າງເມນູເອງ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3649"/>
         <source>Menu Assigner</source>
-        <translation type="unfinished"></translation>
+        <translation>ການກຳນົດເມນູ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="538"/>
@@ -3971,7 +3980,7 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="268"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="535"/>
         <source>Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="273"/>
@@ -4023,17 +4032,17 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="347"/>
         <source>Layer List</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍຊື່ເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="359"/>
         <source>Layer Tree</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂຄງສ້າງເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="371"/>
         <source>Block List</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍຊື່ບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="424"/>
@@ -4068,7 +4077,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="486"/>
         <source>Dock Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດ (Dock)</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="592"/>
@@ -4128,7 +4137,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="778"/>
         <source>&amp;Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ເສັ້ນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="785"/>
@@ -4213,12 +4222,12 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="893"/>
         <source>&amp;Release Information</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຂໍ້ມູນການອອກລຸ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="919"/>
         <source>On&amp;line</source>
-        <translation type="unfinished"></translation>
+        <translation>ອອນ&amp;ລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="941"/>
@@ -4228,12 +4237,86 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="964"/>
         <source>Dock Wid&amp;gets</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ວິດເຈັດແບບຈັດວາງ (Dock)</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="991"/>
         <source>&amp;Toolbars</source>
         <translation type="unfinished">&amp;ແຖບເຄື່ອງມື</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>ການຕັ້ງຄ່າເຈ້ຍ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>ຂະໜາດເຈ້ຍ ແລະ/ຫຼື ຂອບເຈ້ຍຖືກປ່ຽນແປງແລ້ວ!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>ທ່ານຕ້ອງການນຳການປ່ຽນແປງໄປໃຊ້ກັບແບບແຕ້ມປັດຈຸບັນບໍ?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>ການຕັ້ງຄ່າແບບແຕ້ມ:
+	ຂະໜາດ: %1 x %2 (%3)
+	ຂອບເຈ້ຍ: %4, %5, %6, %7
+
+ການຕັ້ງຄ່າເຄື່ອງພິມ:
+	ຂະໜາດ: %8 x %9 (%10)
+	ຂອບເຈ້ຍ: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>ຄລິກສອງຄັ້ງ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>ຄລິກຂວາ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+ຄລິກຂວາ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Shift+ຄລິກຂວາ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>ເມົາສ໌</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>ແທັບເລັດສຳລັບວາດຮູບ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>ແຜ່ນຮອງສຳຜັດ</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>ໜ້າຈໍສຳຜັດ</translation>
     </message>
 </context>
 <context>
@@ -4241,12 +4324,12 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="1275"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມຍະຫວ່າງ: ກັບຄືນໂໝດເກາະຈັບປົກກະຕິ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="1276"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມຍະຫວ່າງ: ປ່ຽນເປັນໂໝດເກາະຈັບອິດສະຫຼະຊົ່ວຄາວ</translation>
     </message>
 </context>
 <context>
@@ -4268,7 +4351,11 @@ Please check its existence and permissions.</source>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຊື່ເລເຢີທີ່ໃຊ້ງານປັດຈຸບັນ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_activelayername.ui" line="80"/>
@@ -4304,48 +4391,49 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="166"/>
         <source>Show all blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="173"/>
         <source>Hide all blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="180"/>
         <source>Create Block</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ້າງບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="187"/>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມບລັອກວ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="194"/>
         <source>Remove block</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຶບບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="201"/>
         <source>Rename the active block</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນຊື່ບລັອກທີ່ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="208"/>
         <source>Edit the active block
 in a separate window</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂບລັອກທີ່ໃຊ້ງານຢູ່
+ໃນໜ້າຕ່າງແຍກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="216"/>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກບລັອກທີ່ໃຊ້ງານຢູ່ເປັນໄຟລ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="223"/>
         <source>Insert the active block</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຊກບລັອກທີ່ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="230"/>
@@ -4360,22 +4448,22 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="387"/>
         <source>Block Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="394"/>
         <source>&amp;Defreeze all Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສະແດງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="396"/>
         <source>&amp;Freeze all Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ເຊື່ອງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="401"/>
         <source>&amp;Toggle Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະຫຼັບການ&amp;ເບິ່ງເຫັນບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="403"/>
@@ -4405,7 +4493,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="415"/>
         <source>&amp;Create New Block</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສ້າງບລັອກໃໝ່</translation>
     </message>
 </context>
 <context>
@@ -4597,7 +4685,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="345"/>
         <source>Command line</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທັດຄຳສັ່ງ</translation>
     </message>
 </context>
 <context>
@@ -4671,7 +4759,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dimensionlabeleditor.ui" line="93"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Format of the dimension text, &amp;lt;&amp;gt; can be used as a placeholder for the dimension measurement value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຮູບແບບຂໍ້ຄວາມບອກຂະໜາດ, ສາມາດໃຊ້ &amp;lt;&amp;gt; ເພື່ອແທນຄ່າທີ່ວັດແທກໄດ້&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dimensionlabeleditor.ui" line="165"/>
@@ -4859,7 +4947,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="196"/>
         <source>Rotation:</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໝູນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="78"/>
@@ -5017,7 +5105,11 @@ This recursively modifies all entities of the Block itself.</source>
 &lt;br&gt;
 Please choose the unit you want to use for new drawings and your preferred language.&lt;br&gt;
 (You can changes these settings later.)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;font size="+1"&gt;&lt;b&gt;ຍິນດີຕ້ອນຮັບສູ່ LibreCAD&lt;/b&gt;
+&lt;/font&gt;
+&lt;br&gt;
+ກະລຸນາເລືອກຫົວໜ່ວຍທີ່ທ່ານຕ້ອງການໃຊ້ສຳລັບການແຕ້ມໃໝ່ ແລະ ພາສາທີ່ທ່ານຕ້ອງການ.&lt;br&gt;
+(ທ່ານສາມາດປ່ຽນແປງການຕັ້ງຄ່ານີ້ໄດ້ໃນພາຍຫຼັງ.)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginitial.ui" line="104"/>
@@ -5982,7 +6074,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="95"/>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນສຳເນົາ. ສູງສຸດ 100</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="121"/>
@@ -6045,7 +6137,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="169"/>
         <source>&amp;Multiple Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຫຼາຍສຳເນົາ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="41"/>
@@ -6262,7 +6354,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="552"/>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="557"/>
         <source>auto</source>
-        <translation>auto</translation>
+        <translation>ອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="570"/>
@@ -6522,27 +6614,27 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="608"/>
         <source>Use isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="611"/>
         <source>Isometric Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="654"/>
         <source>Left crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານຊ້າຍພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="676"/>
         <source>Top crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານເທິງພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="698"/>
         <source>Right crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານຂວາພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="720"/>
@@ -6557,7 +6649,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1609"/>
         <source>&amp;Splines</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ເສັ້ນໂຄ້ງສະປຼາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1683"/>
@@ -6685,7 +6777,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="46"/>
         <source>&amp;Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຮູບລັກສະນະ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="80"/>
@@ -6695,67 +6787,67 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Graphic View</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມມອງກຣາຟິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="131"/>
         <source>Snap indicator shape</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບຮ່າງຕົວຊີ້ບອກການຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="265"/>
         <source>Hide the relative-&amp;zero marker</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອງເຄື່ອງໝາຍຈຸດສູນ&amp;ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="275"/>
         <source>Snap indicator lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຕົວຊີ້ບອກການຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="335"/>
         <source>Visualize the entity under the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງໃຫ້ເຫັນອົງປະກອບທີ່ຢູ່ໃຕ້ເຄີເຊີ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="338"/>
         <source>Mouse-over effects</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອັຟເຟັກເມື່ອເລື່ອນເມົາສ໌ຜ່ານ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="354"/>
         <source>Graphic Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງພາບກຣາຟິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="388"/>
         <source>&amp;Relative-Zero Marker Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສີເຄື່ອງໝາຍຈຸດສູນສຳພັນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="599"/>
         <source>&amp;Highlighted Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສີເນັ້ນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="627"/>
         <source>&amp;Meta Grid Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີ &amp;Meta-grid:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="655"/>
         <source>S&amp;elected Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີທີ່&amp;ເລືອກ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="693"/>
         <source>Backgr&amp;ound:</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນ&amp;ຫຼັງ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="777"/>
         <source>Snap indicator:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຊີ້ບອກການຈັບ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="828"/>
@@ -6770,22 +6862,22 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1005"/>
         <source>Auto backup</source>
-        <translation type="unfinished"></translation>
+        <translation>ສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1014"/>
         <source>Auto save time (minutes):</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເວລາບັນທຶກອັດຕະໂນມັດ (ນາທີ):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1101"/>
         <source>restores program geometry/layout to original state</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄືນຄ່າຮູບຮ່າງ/ໂຄງຮ່າງຂອງໂປຣແກຣມກັບສູ່ສະຖານະເດີມ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1117"/>
         <source>restores the program to its original state</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄືນຄ່າການຕັ້ງຄ່າໂປຣແກຣມກັບສູ່ສະຖານະເດີມ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1205"/>
@@ -6795,7 +6887,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1218"/>
         <source>Drawing unit.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຫົວໜ່ວຍການແຕ້ມ.</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="398"/>
@@ -7035,12 +7127,17 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1263"/>
         <source>Modify layer of selected entities, at  layer activation</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂເລເຢີຂອງອົງປະກອບທີ່ເລືອກ ເມື່ອມີການເປີດໃຊ້ເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1270"/>
         <source>Automatically zoom drawing when opening</source>
         <translation>ຊູມການແຕ້ມໂດຍອັດຕະໂນມັດເມື່ອເປີດໄຟລ໌</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>ເລືອກ</translation>
     </message>
 </context>
 <context>
@@ -8240,12 +8337,12 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/forms/qg_exitdialog.cpp" line="116"/>
         <source>Discard All</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກການປ່ຽນແປງທັງໝົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_exitdialog.cpp" line="116"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກການປ່ຽນແປງ</translation>
     </message>
 </context>
 <context>
@@ -8386,7 +8483,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="43"/>
         <source>auto</source>
-        <translation>auto</translation>
+        <translation>ອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="258"/>
@@ -8512,12 +8609,12 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="552"/>
         <source>Layer Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="559"/>
         <source>&amp;Defreeze all Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສະແດງທຸກເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="561"/>
@@ -8527,17 +8624,17 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="563"/>
         <source>&amp;Unlock all Layers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;ປົດລັອກທຸກເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="565"/>
         <source>&amp;Lock all Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ລັອກທຸກເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="570"/>
         <source>Toggle Layer &amp;Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ&amp;ະຫຼັບການເບິ່ງເຫັນເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="572"/>
@@ -8547,7 +8644,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="574"/>
         <source>Toggle Layer &amp;Printing</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະຫຼັບການພິ&amp;ມເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="576"/>
@@ -8567,7 +8664,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="584"/>
         <source>Edit Layer &amp;Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄ&amp;ຂຄຸນສົມບັດເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="589"/>
@@ -8846,7 +8943,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Number of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຈຳນວນອົງປະກອບທີ່ຖືກເລືອກ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_selectionwidget.ui" line="177"/>
@@ -8855,7 +8956,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Total length of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຄວາມຍາວທັງໝົດຂອງອົງປະກອບທີ່ເລືອກ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -8948,12 +9053,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="224"/>
         <source>locked</source>
-        <translation>locked</translation>
+        <translation>ລັອກແລ້ວ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="224"/>
         <source>unlocked</source>
-        <translation>unlocked</translation>
+        <translation>ປົດລັອກແລ້ວ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.ui" line="26"/>
@@ -9362,6 +9467,39 @@ Please specify a different value.</source>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="1349"/>
         <source>Please select only one entity to pick pen setting.</source>
         <translation>ກະລຸນາເລືອກອົງປະກອບພຽງອັນດຽວເພື່ອດຶງຄ່າການຕັ້ງຄ່າປາກກາ.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>ຕາຕະລາງ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>ລາຍການທີ່ເນັ້ນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>ພື້ນຫຼັງຂອງເລເຢີສະເໝືອນ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>ພື້ນຫຼັງຂອງລາຍການທີ່ຖືກເລືອກ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>ພື້ນຫຼັງຂອງເລເຢີທີ່ກຳລັງໃຊ້ງານ</translation>
+    </message>
+    <message>
+        <source>active row background</source>
+        <translation>ພື້ນຫຼັງຂອງແຖວທີ່ໃຊ້ງານ</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>ລາຍການທີ່ກົງກັບຕົວກອງ</translation>
     </message>
 </context>
 <context>
@@ -12944,12 +13082,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/qg_widthbox.cpp" line="37"/>
         <source>ByLayer</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕາມເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_widthbox.cpp" line="39"/>
         <source>ByBlock</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕາມບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_widthbox.cpp" line="41"/>
@@ -13084,7 +13222,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="66"/>
         <source>Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="67"/>
@@ -13187,6 +13325,158 @@ Do you want to replace it?</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="498"/>
         <source>Creators</source>
         <translation type="unfinished">ຜູ້ສ້າງ</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>ສີແດງ</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>ສີແດງເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>ສີເຫຼືອງ</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>ສີເຫຼືອງເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>ສີຂຽວ</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>ສີຂຽວເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>ສີນ້ຳເງິນ</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>ສີນ້ຳເງິນເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>ສີເທົາ</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>ສີເທົາເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>ສີເທົາອ່ອນ</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>ສີຟ້າຂຽວ (Cyan)</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>ສີຟ້າຂຽວເຂັ້ມ</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>ສີບົວເຂັ້ມ (Magenta)</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>ສີບົວເຂັ້ມຫຼາຍ</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>ສີດຳ / ສີຂາວ</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>ຕໍ່ເນື່ອງ</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ຈຸດ</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ຂີດ</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>ຂີດ ຈຸດ</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>ບໍ່ມີປາກກາ</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>ໃຈກາງ</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>ຂອບ</translation>
+    </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>ຈຸດ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>ຈຸດ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>ຈຸດ (ໃຫຍ່)</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>ຂີດ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>ຂີດ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>ຂີດ (ໃຫຍ່)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>ຂີດ ຈຸດ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>ຂີດ ຈຸດ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>ຂີດ ຈຸດ (ໃຫຍ່)</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>ສູນກາງ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>ເສັ້ນໃຈກາງ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>ເສັ້ນໃຈກາງ (ໃຫຍ່)</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>ຂອບ (ນ້ອຍທີ່ສຸດ)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>ຂອບ (ນ້ອຍ)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>ຂອບ (ໃຫຍ່)</translation>
     </message>
 </context>
 <context>
@@ -13292,7 +13582,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondefault.cpp" line="501"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -13310,23 +13600,23 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="257"/>
         <source>Specify second extension line origin</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດກຳເນີດຂອງເສັ້ນຊ່ວຍບອກຂະໜາດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="258"/>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="263"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="262"/>
         <source>Specify dimension line location</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຕຳແໜ່ງເສັ້ນບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="266"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -13385,12 +13675,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimdiametric.cpp" line="291"/>
         <source>Specify dimension line location</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຕຳແໜ່ງເສັ້ນບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimdiametric.cpp" line="294"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -13442,12 +13732,12 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="289"/>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="294"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="297"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="301"/>
@@ -13491,7 +13781,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimradial.cpp" line="287"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -13532,7 +13822,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="352"/>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="356"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="347"/>
@@ -13542,7 +13832,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="355"/>
         <source>Specify chord length:</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຄວາມຍາວຄອດ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="343"/>
@@ -13576,12 +13866,12 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="238"/>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="242"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="242"/>
         <source>Specify endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="233"/>
@@ -13610,7 +13900,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="232"/>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="235"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="235"/>
@@ -13643,7 +13933,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircle.cpp" line="176"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircle.cpp" line="215"/>
@@ -13681,7 +13971,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircle2p.cpp" line="188"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -13710,7 +14000,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawcircle3p.cpp" line="191"/>
         <location filename="../src/actions/rs_actiondrawcircle3p.cpp" line="195"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircle3p.cpp" line="194"/>
@@ -13743,7 +14033,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="228"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="106"/>
@@ -13782,7 +14072,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawcircleinscribe.cpp" line="275"/>
         <location filename="../src/actions/rs_actiondrawcircleinscribe.cpp" line="280"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircleinscribe.cpp" line="279"/>
@@ -13807,7 +14097,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="436"/>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="440"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="435"/>
@@ -13830,22 +14120,22 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="154"/>
         <source>Invalid expression &apos;%1&apos; for radius</source>
-        <translation type="unfinished"></translation>
+        <translation>ນິພົດ '%1' ສຳລັບລັດສະໝີບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="156"/>
         <source>Invalid negative radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີຕິດລົບ '%1' ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="159"/>
         <source>Invalid zero radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີເປັນສູນ '%1' ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="167"/>
         <source>No tangent circle possible for radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດສ້າງວົງມົນສຳຜັດດ້ວຍລັດສະໝີ '%1' ໄດ້</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="326"/>
@@ -13866,7 +14156,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="332"/>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="337"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="336"/>
@@ -13894,14 +14184,14 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="338"/>
         <source>Specify the another arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸສ່ວນໂຄ້ງ/ວົງມົນອີກອັນໜຶ່ງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="339"/>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="344"/>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="348"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="343"/>
@@ -13941,7 +14231,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="473"/>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="478"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="472"/>
@@ -13971,7 +14261,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="295"/>
         <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="300"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="294"/>
@@ -14019,7 +14309,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="367"/>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="372"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="361"/>
@@ -14064,7 +14354,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawellipsecenter3points.cpp" line="292"/>
         <location filename="../src/actions/rs_actiondrawellipsecenter3points.cpp" line="297"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipsecenter3points.cpp" line="296"/>
@@ -14098,7 +14388,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawellipsefocipoint.cpp" line="244"/>
         <location filename="../src/actions/rs_actiondrawellipsefocipoint.cpp" line="250"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipsefocipoint.cpp" line="249"/>
@@ -14138,7 +14428,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawellipseinscribe.cpp" line="290"/>
         <location filename="../src/actions/rs_actiondrawellipseinscribe.cpp" line="295"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipseinscribe.cpp" line="289"/>
@@ -14255,7 +14545,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawline.cpp" line="338"/>
         <location filename="../src/actions/rs_actiondrawline.cpp" line="342"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawline.cpp" line="341"/>
@@ -14305,7 +14595,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="305"/>
         <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="309"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="309"/>
@@ -14341,7 +14631,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="297"/>
         <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="301"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="296"/>
@@ -14393,7 +14683,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinehorvert.cpp" line="162"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -14411,7 +14701,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlineorthtan.cpp" line="190"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlineorthtan.cpp" line="189"/>
@@ -14469,7 +14759,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="181"/>
         <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="185"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="185"/>
@@ -14492,7 +14782,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="138"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="143"/>
@@ -14502,7 +14792,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="147"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຈຳນວນ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="197"/>
@@ -14536,7 +14826,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="150"/>
         <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="154"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="154"/>
@@ -14551,7 +14841,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="211"/>
         <source>Not a valid expression.</source>
-        <translation type="unfinished"></translation>
+        <translation>ນິພົດບໍ່ຖືກຕ້ອງ.</translation>
     </message>
 </context>
 <context>
@@ -14574,7 +14864,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinerectangle.cpp" line="160"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -14603,7 +14893,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="279"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -14621,7 +14911,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinetangent1.cpp" line="187"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinetangent1.cpp" line="186"/>
@@ -14650,7 +14940,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawlinetangent2.cpp" line="287"/>
         <location filename="../src/actions/rs_actiondrawlinetangent2.cpp" line="291"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinetangent2.cpp" line="290"/>
@@ -14678,7 +14968,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="261"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -14710,7 +15000,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="695"/>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="699"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="698"/>
@@ -14801,7 +15091,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actiondrawspline.cpp" line="291"/>
         <location filename="../src/actions/rs_actiondrawspline.cpp" line="295"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawspline.cpp" line="294"/>
@@ -14840,7 +15130,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawtext.cpp" line="291"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawtext.cpp" line="285"/>
@@ -14866,7 +15156,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioneditpaste.cpp" line="120"/>
         <source>Set reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioneditpaste.cpp" line="121"/>
@@ -14892,7 +15182,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="94"/>
         <source>Angle: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມ: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="97"/>
@@ -14912,7 +15202,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="145"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="144"/>
@@ -14964,7 +15254,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="80"/>
         <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ: %1 ພິກັດສາກ: (%2 , %3), ພິກັດຂົ້ວ: (%4&lt;%5)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="169"/>
@@ -14979,7 +15269,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="175"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="174"/>
@@ -14992,7 +15282,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="73"/>
         <source>Distance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="155"/>
@@ -15007,7 +15297,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="161"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="160"/>
@@ -15056,7 +15346,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionlibraryinsert.cpp" line="60"/>
         <source>Insert Library Object</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຊກວັດຖຸຈາກຫ້ອງສະໝຸດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionlibraryinsert.cpp" line="187"/>
@@ -15095,7 +15385,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionlockrelativezero.cpp" line="43"/>
         <source>(Un-)&amp;Lock Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ລັອກ/ປົດລັອກຈຸດສູນສຳພັນ</translation>
     </message>
 </context>
 <context>
@@ -15126,7 +15416,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifybevel.cpp" line="281"/>
         <location filename="../src/actions/rs_actionmodifybevel.cpp" line="285"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifybevel.cpp" line="280"/>
@@ -15150,12 +15440,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="118"/>
         <source>Cutting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດຕັດບໍ່ຖືກຕ້ອງ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="121"/>
         <source>Cutting point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດຕັດບໍ່ໄດ້ຢູ່ເທິງອົງປະກອບ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="145"/>
@@ -15175,7 +15465,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="150"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="110"/>
@@ -15243,7 +15533,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifydeletefree.cpp" line="177"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15292,7 +15582,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifymirror.cpp" line="167"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15300,7 +15590,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="150"/>
         <source>Invalid number of copies, use %1 </source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນສຳເນົາບໍ່ຖືກຕ້ອງ, ໃຊ້ %1 </translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="170"/>
@@ -15315,7 +15605,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="175"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="174"/>
@@ -15344,7 +15634,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="240"/>
         <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="244"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="239"/>
@@ -15367,7 +15657,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifyoffset.cpp" line="101"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15387,7 +15677,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifyrotate.cpp" line="150"/>
         <location filename="../src/actions/rs_actionmodifyrotate.cpp" line="154"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyrotate.cpp" line="153"/>
@@ -15415,7 +15705,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifyrotate2.cpp" line="153"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15430,7 +15720,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifyround.cpp" line="420"/>
         <location filename="../src/actions/rs_actionmodifyround.cpp" line="424"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyround.cpp" line="423"/>
@@ -15500,7 +15790,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifystretch.cpp" line="184"/>
         <location filename="../src/actions/rs_actionmodifystretch.cpp" line="188"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifystretch.cpp" line="183"/>
@@ -15535,7 +15825,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionmodifytrim.cpp" line="181"/>
         <location filename="../src/actions/rs_actionmodifytrim.cpp" line="190"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrim.cpp" line="186"/>
@@ -15553,12 +15843,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="101"/>
         <source>No entity found. </source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ພົບອົງປະກອບ. </translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="104"/>
         <source>The chosen Entity is in a block. Please edit the block.</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບທີ່ເລືອກຢູ່ໃນບລັອກ. ກະລຸນາແກ້ໄຂບລັອກ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="108"/>
@@ -15573,12 +15863,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="186"/>
         <source>Select entity to trim or enter distance:</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບທີ່ຈະຕັດ ຫຼື ປ້ອນໄລຍະຫ່າງ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="187"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15640,7 +15930,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionpolylineadd.cpp" line="162"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
@@ -15684,7 +15974,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionpolylineappend.cpp" line="208"/>
         <location filename="../src/actions/rs_actionpolylineappend.cpp" line="212"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylineappend.cpp" line="211"/>
@@ -15728,7 +16018,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="163"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="129"/>
@@ -15780,7 +16070,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="194"/>
         <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="198"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="197"/>
@@ -15864,13 +16154,13 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="126"/>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="145"/>
         <source>Specifying point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດທີ່ລະບຸບໍ່ຖືກຕ້ອງ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="129"/>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="148"/>
         <source>No Segment found on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ພົບສ່ວນເສັ້ນໃນອົງປະກອບ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="181"/>
@@ -15891,7 +16181,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="186"/>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="190"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="189"/>
@@ -15939,7 +16229,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionprintpreview.cpp" line="365"/>
         <source>RS_ActionPrintPreview::calcPagesNum(): Limit of pages has been exceeded.</source>
-        <translation type="unfinished"></translation>
+        <translation>RS_ActionPrintPreview::calcPagesNum(): ເກີນຂີດຈຳກັດຂອງໜ້າແລ້ວ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionprintpreview.cpp" line="193"/>
@@ -15967,7 +16257,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="83"/>
         <source>Select to modify attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແກ້ໄຂຄຸນສົມບັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="83"/>
@@ -15993,82 +16283,82 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="86"/>
         <source>Select entities to order</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບເພື່ອຈັດລຳດັບ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="89"/>
         <source>Select to delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອລຶບ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="92"/>
         <source>Select to delete immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອລຶບທັນທີ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="95"/>
         <source>Select to move</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຍ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="98"/>
         <source>Select to copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຄັດລອກ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="101"/>
         <source>Select to cut</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຕັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="104"/>
         <source>Select to revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອກັບທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="107"/>
         <source>Select to rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອໝູນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="110"/>
         <source>Select to scale</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອປັບມາດຕາສ່ວນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="113"/>
         <source>Select to mirror</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສະທ້ອນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="116"/>
         <source>Select to move and rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຍ້າຍ ແລະ ໝູນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="119"/>
         <source>Select to create offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສ້າງອອບເຊັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="122"/>
         <source>Select for two axis rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອໝູນຮອບສອງແກນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="125"/>
         <source>Select to explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແຍກຂໍ້ຄວາມ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="128"/>
         <source>Select to explode block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແຍກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="131"/>
         <source>Select to create block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສ້າງບລັອກ</translation>
     </message>
 </context>
 <context>
@@ -16094,7 +16384,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselectintersected.cpp" line="143"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselectintersected.cpp" line="143"/>
@@ -16117,7 +16407,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="184"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="181"/>
@@ -16130,7 +16420,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionsetrelativezero.cpp" line="50"/>
         <source>Set &amp;Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຕັ້ງຄ່າຈຸດສູນສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionsetrelativezero.cpp" line="99"/>
@@ -16148,7 +16438,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="58"/>
         <source>I&amp;ntersection Manually</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັບຈຸດ&amp;ຕັດດ້ວຍຕົນເອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="182"/>
@@ -16159,7 +16449,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="183"/>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="187"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="186"/>
@@ -16219,11 +16509,16 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="154"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>ກັບຄືນ</translation>
     </message>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>ຕົວຄູນການຊູມທີ່ຮ້ອງຂໍຢູ່ນອກຂອບເຂດ. ການຊູມບໍ່ໄດ້ປ່ຽນ</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
@@ -16866,7 +17161,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_modifyoffsetoptions.ui" line="72"/>
         <source>Offset from original entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງຈາກອົງປະກອບເດີມ</translation>
     </message>
 </context>
 <context>
@@ -16960,7 +17255,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="90"/>
         <source>fixed</source>
-        <translation>fixed</translation>
+        <translation>ຄົງທີ່</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="145"/>
@@ -16970,12 +17265,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="174"/>
         <source>Center to page</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດໃຫ້ຢູ່ກາງໜ້າເຈ້ຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="200"/>
         <source>Fit to page</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບໃຫ້ພໍດີກັບໜ້າເຈ້ຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="116"/>
@@ -17034,7 +17329,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_snapmiddleoptions.ui" line="47"/>
         <source>Middle Points:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັບຈຸດເຄິ່ງກາງ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snapmiddleoptions.ui" line="63"/>
@@ -17136,7 +17431,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="196"/>
         <source>Create</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ້າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="209"/>
@@ -17151,7 +17446,132 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັບເດດ</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>ຍົກເລີກ</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>ລະບຸຈຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>ກຳນົດຈຸດທີສາມ</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>ເລືອກເສັ້ນທຳອິດ</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>ເລືອກເສັ້ນທີສອງ</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>ກຳນົດຈຸດແຊກ</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>ເລືອກວົງມົນ, ເສັ້ນໂຄ້ງ ຫຼື ວົງຮີ</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>ກຳນົດຈຸດທຳອິດ</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>ກຳນົດຈຸດທີສອງ</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>ເລືອກເສັ້ນຖານ</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>ລະບຸຄວາມຍາວ</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>ກຳນົດຈຸດສູນກາງ</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>ກຳນົດຈຸດດ້ານນອກ</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>ເລືອກຈຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>ເລືອກເສັ້ນ</translation>
+    </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>ເລືອກອົງປະກອບທີ່ຈະສຳເນົາຊ້ຳ</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>ລະບຸມຸມ</translation>
+    </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>ເລືອກສ່ວນຂອງເສັ້ນທຳອິດທີ່ຕ້ອງການໃຫ້ເຫຼືອໄວ້ຫຼັງຈາກຕັດ</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>ກຳນົດລັດສະໝີມຸມມົນ (ນອກ, ໃນ)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>ກຳນົດຈຳນວນແຂນດາວ (ລັງສີ)</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>ເລືອກຈຸດປາຍຂອງໄລຍະຫ່າງ</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>ລະບຸຄວາມກວ້າງ</translation>
+    </message>
+    <message>
+        <source>Select line</source>
+        <translation>ເລືອກເສັ້ນ</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>ເລືອກສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງຮີ</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>ເລືອກວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງມົນ</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>ເລືອກເສັ້ນຊື່, ສ່ວນໂຄ້ງຂອງວົງມົນ ຫຼື ວົງມົນ</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>ຄ່າບໍ່ຖືກຕ້ອງ</translation>
+    </message>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>ຈຳນວນແຂນດາວ (ລັງສີ) ບໍ່ຖືກຕ້ອງ, ຄວນຢູ່ໃນຊ່ວງ [3..99]</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>ບໍ່ມີເສັ້ນທີ່ຖືກເລືອກ</translation>
     </message>
 </context>
 </TS>

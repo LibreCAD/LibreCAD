@@ -292,6 +292,11 @@ ou [%2]</translation>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Non se pode pechar a secuencia de liñas: non hai entidades abondo definidas ou xa está pechada.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Especificar dirección (x ou y) ou [%1]</translation>
@@ -1247,7 +1252,7 @@ ou [%2]</translation>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1355"/>
         <source>Top</source>
-        <translation>Top</translation>
+        <translation>Arriba</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1364"/>
@@ -2267,7 +2272,7 @@ ou [%2]</translation>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="65"/>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="120"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="73"/>
@@ -2355,7 +2360,7 @@ ou [%2]</translation>
     <message>
         <location filename="../src/ui/forms/lc_linefrompointtolineoptions.ui" line="227"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_linefrompointtolineoptions.ui" line="241"/>
@@ -2474,7 +2479,7 @@ ou [%2]</translation>
     <message>
         <location filename="../src/ui/forms/lc_linepointsoptions.ui" line="143"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_linepointsoptions.ui" line="183"/>
@@ -2554,7 +2559,7 @@ ou [%2]</translation>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="102"/>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="121"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="129"/>
@@ -2919,7 +2924,7 @@ ou [%2]</translation>
     <message>
         <location filename="../src/ui/forms/lc_rectangle1pointoptions.ui" line="175"/>
         <source>Top</source>
-        <translation>Top</translation>
+        <translation>Arriba</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_rectangle1pointoptions.ui" line="180"/>
@@ -3242,7 +3247,7 @@ ou [%2]</translation>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="63"/>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="276"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="71"/>
@@ -4236,6 +4241,80 @@ Por favor comprobe se existe e mais se ten permiso.</translation>
         <source>Layer Tree</source>
         <translation>Árbore de capas</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>Configuración do papel</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Modificouse o tamaño do papel e/ou as marxes!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Quere aplicar os cambios ao debuxo actual?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Configuración do debuxo:
+	tamaño: %1 x %2 (%3)
+	marxes: %4, %5, %6, %7
+
+Configuración da impresora:
+	tamaño: %8 x %9 (%10)
+	marxes: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>Dobre clic</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>Clic dereito</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+Clic dereito</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Maiús+Clic dereito</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Rato</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tableta gráfica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Panel táctil</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Pantalla táctil</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>
@@ -4430,7 +4509,7 @@ nunha fiestra nova</translation>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="115"/>
         <source>Red</source>
-        <translation>Red</translation>
+        <translation>Encarnado</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="120"/>
@@ -5256,7 +5335,7 @@ Por favor, escolla as unidades preferidas para usar nos debuxos novos e mais a s
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="759"/>
         <source>Cut</source>
-        <translation>Cut</translation>
+        <translation>Cortar</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="773"/>
@@ -6311,7 +6390,7 @@ Por favor, escolla as unidades preferidas para usar nos debuxos novos e mais a s
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="228"/>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="679"/>
         <source>Top</source>
-        <translation>Top</translation>
+        <translation>Superior</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="698"/>
@@ -6855,7 +6934,7 @@ Por favor, escolla as unidades preferidas para usar nos debuxos novos e mais a s
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Todo</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>
@@ -7051,6 +7130,11 @@ Por favor, escolla as unidades preferidas para usar nos debuxos novos e mais a s
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1241"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alternar temporalmente o forzado libre ao premer a barra de espazo coa liña de comandos activa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Seleccionar</translation>
     </message>
 </context>
 <context>
@@ -7467,7 +7551,7 @@ polo que se precisa un valor de paso predeterminado para o cálculo</translation
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="101"/>
         <source>Cut</source>
-        <translation>Cut</translation>
+        <translation>Cortar</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="115"/>
@@ -8214,7 +8298,7 @@ polo que se precisa un valor de paso predeterminado para o cálculo</translation
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="774"/>
         <source>Fit</source>
-        <translation>Fit</translation>
+        <translation>Axustar</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="838"/>
@@ -8641,7 +8725,7 @@ Os contidos dunha Capa de Construción non deberan aparecer na impresión.</tran
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="84"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>A puntos</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="86"/>
@@ -9376,6 +9460,39 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 Se di &quot;Si&quot;, as entidades con lapis &quot;Por capa&quot; veranse na nova capa exactamente igual que nas capas anteriores e o valor &quot;Por capa&quot; substituirase polos lapis resoltos.
 
 Se di &quot;Non&quot;, os valores &quot;Por capa&quot; mantéñense e o lapis da capa de destino definirá o lapis desas entidades.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>da reixa</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>do elemento resaltado</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>do fondo da capa virtual</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>do fondo dos elementos seleccionados</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>do fondo da capa activa</translation>
+    </message>
+    <message>
+        <source>active row background</source>
+        <translation>do fondo da fila activa</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>do elemento que coincide co filtro</translation>
     </message>
 </context>
 <context>
@@ -11065,7 +11182,7 @@ Quere reemprazalo?</translation>
         <location filename="../src/ui/generic/widgetcreator.cpp" line="170"/>
         <location filename="../src/ui/generic/widgetcreator.cpp" line="224"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Todo</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1983"/>
@@ -13201,6 +13318,138 @@ Quere reemprazalo?</translation>
         <location filename="../src/ui/qg_widthbox.cpp" line="89"/>
         <source>2.11mm</source>
         <translation>2,11 mm</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>Encarnado</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Encarnado escuro</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Marelo</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Marelo escuro</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Verde escuro</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Azul escuro</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Gris</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Gris escuro</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Gris claro</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Cian</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Ciano escuro</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Maxenta</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Maxenta escuro</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Branco / Negro</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>A puntos</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>A trazos</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>A trazo e punto</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Sen trazo</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>A trazo e dobre punto</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>A trazo curto e longo</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>A dobre trazo e punto</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>laranxa</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
+    <message>
+        <source>lightblue</source>
+        <translation>azul claro</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>cian claro</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>verde claro</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>amarelo claro</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation>branco</translation>
+    </message>
+    <message>
+        <source>brown</source>
+        <translation>Marrón</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Laranxa escuro</translation>
     </message>
 </context>
 <context>
@@ -16244,6 +16493,11 @@ This block cannot be inserted.</source>
 <context>
     <name>RS_GraphicView</name>
     <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>O factor de zoom solicitado está fóra do intervalo. Non se cambiou o zoom</translation>
+    </message>
+    <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
         <translation>Bosquexo</translation>
@@ -16600,7 +16854,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_lineangleoptions.ui" line="180"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Fin</translation>
     </message>
 </context>
 <context>
@@ -17171,6 +17425,123 @@ This block cannot be inserted.</source>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
         <translation>Actualizar</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Especifique o primeiro punto</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Especifique o segundo punto</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Especificar punto de inicio</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Especifique o terceiro punto</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Escolla a primeira liña</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Escolla a segunda liña</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Especifique o punto de inserción</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>Escolla un círculo, arco ou elipse</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Seleccione a liña base</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Especificar a lonxitude</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Definir o punto central</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Seleccione punto inicial</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Seleccione liña</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Seleccione liña, arco ou círculo</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Especificar o ángulo</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Número de raios</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Seleccione o punto final do oco</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Especificar o ancho</translation>
+    </message>
+    <message>
+        <source>Select line</source>
+        <translation>Seleccione liña</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Definir os radios de arredondamento (exterior, interior)</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Indicar o punto exterior</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Seleccione un arco circular ou elíptico</translation>
+    </message>
+    <message>
+        <source>Select circle or arc</source>
+        <translation>Seleccione unha circunferencia ou un arco</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Valor inválido</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Ningunha liña seleccionada</translation>
     </message>
 </context>
 </TS>

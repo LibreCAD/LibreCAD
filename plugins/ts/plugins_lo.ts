@@ -10,6 +10,200 @@
     </message>
 </context>
 <context>
+    <name>CircleToolsPlugin</name>
+    <message>
+        <location filename="../circletools/circletools.cpp" line="50"/>
+        <location filename="../circletools/circletools.cpp" line="56"/>
+        <source>CircleTools</source>
+        <translation>ເຄື່ອງມືວົງມົນ</translation>
+    </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ບໍ່ມີວົງມົນທີ່ເລືອກ.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>ເສັ້ນຜ່າກາງຕ້ອງຫຼາຍກວ່າ 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>ອົງປະກອບທີ່ເລືອກບໍ່ແມ່ນວົງມົນ.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງອ້າງອີງ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງໃໝ່ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ເສັ້ນຜ່າກາງໃໝ່ຂອງວົງມົນທີ່ພົບ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>ເລືອກການດຳເນີນການ (ກົດປຸ່ມ ຫຼື ພິມ 1..3 ແລ້ວກົດ Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ຊອກຫາຕາມເສັ້ນຜ່າກາງ -&gt; ຍ້າຍໄປຊັ້ນ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ປ່ຽນເສັ້ນຜ່າກາງ (ເລືອກວົງມົນ)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ຊອກຫາຕາມເສັ້ນຜ່າກາງ -&gt; ປ່ຽນເສັ້ນຜ່າກາງ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>ພິມ 1..3 ແລ້ວກົດ Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ຍົກເລີກ</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>ລະບຸເສັ້ນຜ່າກາງອ້າງອີງ:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>ເລືອກຈາກແບບແຕ້ມ</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>ປ້ອນເສັ້ນຜ່າກາງ</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>ເລືອກວົງມົນອ້າງອີງ (ຄລິກຊ້າຍ).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ກອບ (2 ຈຸດ)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ເລືອກເທື່ອລະອັນ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ມຸມທຳອິດຂອງກອບ (ຄລິກເພື່ອກຳນົດຈຸດ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ມຸມທີສອງຂອງກອບ (ຄລິກເພື່ອກຳນົດຈຸດ)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ຊື່ຊັ້ນຫວ່າງເປົ່າ.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>ຊັ້ນປາຍທາງ (ເລືອກຊັ້ນທີ່ມີຢູ່ ຫຼື ພິມຊື່ໃໝ່):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ຊື່ຊັ້ນ:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>ເລືອກວົງມົນອີກອັນບໍ?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>ຄລິກວົງມົນເພື່ອປ່ຽນເສັ້ນຜ່າກາງ.
+ກົດ Esc ເພື່ອສິ້ນສຸດການເລືອກ.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>ເລືອກວົງມົນທີ່ຕ້ອງການປ່ຽນເສັ້ນຜ່າກາງ:
+
+ໝາຍເຫດ: ໃນ LibreCAD ລຸ້ນນີ້ ການເລືອກຫຼາຍອັນໃນປລັກອິນບໍ່ໜ້າເຊື່ອຖື.
+ໃຊ້ວິທີໃດວິທີໜຶ່ງຕໍ່ໄປນີ້:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>ກັ່ນຕອງຕາມຊັ້ນບໍ?
+0 = ບໍ່ (ທຸກຊັ້ນ)
+1 = ແມ່ນ (ຊັ້ນຂອງວົງມົນອ້າງອີງ ຫຼື ຊັ້ນປັດຈຸບັນຖ້າປ້ອນເສັ້ນຜ່າກາງ)
+2 = ແມ່ນ (ເລືອກ ຫຼື ປ້ອນຊື່ຊັ້ນ)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ບໍ່ມີວົງມົນທີ່ເຫັນໄດ້ທີ່ມີຈຸດສູນກາງຢູ່ໃນກອບ.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ຄ່າຄວາມຄາດເຄື່ອນເສັ້ນຜ່າກາງ (ຫົວໜ່ວຍຂອງແບບແຕ້ມ):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ສຳເລັດແລ້ວ.
+ເສັ້ນຜ່າກາງອ້າງອີງ: %1
+ຄ່າຄວາມຄາດເຄື່ອນ: %2
+ວົງມົນທີ່ກວດສອບ: %3
+ການອັບເດດທີ່ຮ້ອງຂໍ: %4
+ເສັ້ນຜ່າກາງໃໝ່: %5
+
+ລາຍການວົງມົນ: ກ່ອນ %6, ຫຼັງ %7
+ຮູບຊົງວົງມົນທີ່ຊ້ຳກັນ (ປັດເລກແລ້ວ): %8
+ບັນທຶກ: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ສຳເລັດແລ້ວ.
+ການອັບເດດທີ່ຮ້ອງຂໍ: %1
+ວົງມົນທີ່ບໍ່ປ່ຽນແປງ: %2
+ບໍ່ສົນໃຈ (ບໍ່ແມ່ນວົງມົນ ຫຼື ລັດສະໝີບໍ່ຖືກຕ້ອງ): %3
+ຂ້າມວົງມົນທີ່ມອງບໍ່ເຫັນ: %4
+ຂ້າມເພາະລະຫັດຊ້ຳ ຫຼື ຮູບຊົງຊ້ຳຫຼັງຈາກປັດເລກ: %5
+
+ລາຍການວົງມົນ: ກ່ອນ %6, ຫຼັງ %7
+ຮູບຊົງວົງມົນທີ່ຊ້ຳກັນ (ປັດເລກແລ້ວ): %8
+ບັນທຶກ: %9</translation>
+    </message>
+</context>
+<context>
     <name>ExpTo_Csv</name>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="34"/>
@@ -99,6 +293,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="41"/>
         <source>Gear plugin</source>
         <translation>ປລັກອິນເຟືອງ</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ເລືອກຈຸດສູນກາງຂອງເຟືອງ</translation>
     </message>
 </context>
 <context>
@@ -615,6 +813,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ບໍ່ສາມາດເປີດໄຟລ໌ %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ຂໍ້ມູນ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>ກຳລັງກະກຽມນຳເຂົ້າຈຸດ.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -788,6 +998,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ຕ້ອງເປັນ ເສັ້ນຊື່, ວົງມົນ ຫຼື ເສັ້ນໂຄ້ງ</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ເລືອກເສັ້ນຊື່, ວົງມົນ ຫຼື ສ່ວນໂຄ້ງຂອງວົງມົນ ແລ້ວກົດ return</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ເລືອກພຽງໜຶ່ງວັດຖຸເທົ່ານັ້ນ.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -884,6 +1102,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ທາງໃນ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ຂີດໝາຍ - ເປີດ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ການຕັດ - ເປີດ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -901,6 +1127,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>ບໍ່ສາມາດເປີດໄຟລ໌ໄດ້</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ປະເພດອົງປະກອບ:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ເລືອກອົງປະກອບ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ສົ່ງອອກ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ເລືອກແລ້ວ: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ຈຸດ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ເສັ້ນ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
 </context>
 <context>
@@ -1009,6 +1263,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ຍົກເລີກ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ແຕ້ມເຟືອງ</translation>
     </message>
 </context>
 <context>
@@ -1144,6 +1402,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>ຮູບແບບຜິດພາດໃນ %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ຂໍ້ມູນ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
     </message>
 </context>
 <context>

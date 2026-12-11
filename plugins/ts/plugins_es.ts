@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Herramientas de círculo</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>No hay círculos seleccionados.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>El diámetro debe ser mayor que 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>La entidad seleccionada no es un círculo.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diámetro de referencia (unidades del dibujo):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diámetro nuevo (unidades del dibujo):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diámetro nuevo para los círculos encontrados (unidades del dibujo):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Elija una operación (pulse un botón O escriba 1..3 y pulse Intro):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Buscar por diámetro -&gt; MOVER a una capa</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Cambiar DIÁMETRO (seleccionar círculos)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Buscar por diámetro -&gt; cambiar DIÁMETRO</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Escriba 1..3 y pulse Intro</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Indique el diámetro de referencia:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Elegir del dibujo</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Introducir diámetro</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Elija un círculo de referencia (clic izquierdo).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Ventana (2 puntos)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Elegir uno por uno</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primera esquina de la ventana (pulse para indicar el punto)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Segunda esquina de la ventana (pulse para indicar el punto)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>El nombre de la capa está vacío.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Capa de destino (elija una existente o escriba una nueva):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nombre de la capa:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>¿Seleccionar otro círculo?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Pulse un círculo para cambiar su diámetro.
+Pulse Esc para terminar la selección.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Seleccione los círculos cuyo diámetro desea cambiar:
+
+NOTA: en esta versión de LibreCAD, la selección múltiple de complementos no es fiable.
+Use uno de estos métodos:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>¿Filtrar por capa?
+0 = no (todas las capas)
+1 = sí (capa del círculo de referencia, o capa actual si se introdujo el diámetro)
+2 = sí (elegir o introducir un nombre de capa)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ningún círculo visible tiene su centro en la ventana.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerancia del diámetro (unidades de dibujo):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalizado.
+Diámetro de referencia: %1
+Tolerancia: %2
+Círculos comprobados: %3
+Actualizaciones solicitadas: %4
+Nuevo diámetro: %5
+
+Registros de círculos: antes %6, después %7
+Geometrías de círculos repetidas (redondeadas): %8
+Registro: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalizado.
+Actualizaciones solicitadas: %1
+Círculos sin cambios: %2
+Ignorados (no son círculos o tienen radio no válido): %3
+Círculos invisibles omitidos: %4
+Omitidos por identidad repetida o geometría repetida tras redondeo: %5
+
+Registros de círculos: antes %6, después %7
+Geometrías de círculos repetidas (redondeadas): %8
+Registro: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Plugin de engranaje</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione el centro del engranaje</translation>
     </message>
 </context>
 <context>
@@ -290,7 +479,7 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Contenido del texto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -300,7 +489,7 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nombre</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -345,7 +534,7 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
     <message>
         <location filename="../list/list.cpp" line="216"/>
         <source>Yes</source>
-        <translation>Yes</translation>
+        <translation>Sí</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="217"/>
@@ -626,6 +815,14 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
         <source>Can&apos;t open the file %1</source>
         <translation>No se puede abrir el archivo %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Preparando la importación de puntos.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +996,14 @@ primer punto base, segundo punto base, primer punto de destino, segundo punto de
         <source>MUST be a line, circle or arc</source>
         <translation>DEBE ser una línea, círculo o arco</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Seleccione una línea, círculo o arco y presione Intro</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccione solo una entidad.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1102,14 @@ anti-auricular.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Activadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupciones - Activadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1127,34 @@ anti-auricular.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Incapaz de abrir archivo</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidad:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Seleccionar objetos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selección: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línea</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilínea</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1263,10 @@ anti-auricular.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibujar un engranaje</translation>
     </message>
 </context>
 <context>
@@ -1158,6 +1403,10 @@ anti-auricular.</translation>
         <source>format error in %1</source>
         <translation>error de formato en %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
@@ -1239,7 +1488,7 @@ Use t o x en su ecuación como una variable/parámetro.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline por puntos</translation>
     </message>
 </context>
 <context>

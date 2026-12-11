@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>أدوات الدائرة</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>لم يتم تحديد أي دائرة.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>يجب أن يكون القطر أكبر من 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>العنصر المحدد ليس دائرة.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>القطر المرجعي (وحدات الرسم):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>القطر الجديد (وحدات الرسم):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>القطر الجديد للدوائر التي تم العثور عليها (وحدات الرسم):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>اختر عملية (انقر زرًا أو اكتب 1..3 واضغط Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. البحث حسب القطر -&gt; نقل إلى طبقة</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. تغيير القطر (اختيار الدوائر)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. البحث حسب القطر -&gt; تغيير القطر</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>اكتب 1..3 واضغط Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>حدّد القطر المرجعي:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>اختر من الرسم</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>أدخل القطر</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>اختر دائرة مرجعية (بالنقر بالزر الأيسر).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>نافذة (نقطتان)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>اختر واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>الزاوية الأولى للنافذة (انقر لتحديد النقطة)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>الزاوية الثانية للنافذة (انقر لتحديد النقطة)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>اسم الطبقة فارغ.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>الطبقة المستهدفة (اختر طبقة موجودة أو اكتب اسمًا جديدًا):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>اسم الطبقة:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>هل تريد اختيار دائرة أخرى؟</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>انقر دائرة لتغيير قطرها.
+اضغط Esc لإنهاء التحديد.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>حدد الدوائر التي تريد تغيير قطرها:
+
+ملاحظة: في نسخة LibreCAD هذه، التحديد المتعدد في الإضافات غير موثوق.
+استخدم إحدى هذه الطرق:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>التصفية حسب الطبقة؟
+0 = لا (كل الطبقات)
+1 = نعم (طبقة الدائرة المرجعية، أو الطبقة الحالية إذا أُدخل القطر)
+2 = نعم (اختر اسم طبقة أو أدخله)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>لا توجد دوائر مرئية تقع مراكزها داخل النافذة.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>سماحية القطر (وحدات الرسم):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>اكتمل.
+القطر المرجعي: %1
+السماحية: %2
+الدوائر المفحوصة: %3
+التحديثات المطلوبة: %4
+القطر الجديد: %5
+
+سجلات الدوائر: قبل %6، بعد %7
+هندسة الدوائر المتكررة (بعد التقريب): %8
+السجل: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>اكتمل.
+التحديثات المطلوبة: %1
+الدوائر دون تغيير: %2
+تم التجاهل (ليست دوائر أو نصف القطر غير صالح): %3
+الدوائر غير المرئية المتخطاة: %4
+تم التخطي لتكرار المعرّف أو تكرار الهندسة بعد التقريب: %5
+
+سجلات الدوائر: قبل %6، بعد %7
+هندسة الدوائر المتكررة (بعد التقريب): %8
+السجل: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>مكوّن التروس</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>حدد مركز الترس</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>لا يمكن فتح الملف %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>جارٍ التحضير لاستيراد النقاط.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUST يَكُونُ خطاً، دائرة أَو قوس</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>حدد خطًا أو دائرة أو قوس واضغط على مفتاح الإدخال</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>حدد كيانًا واحدًا فقط.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -885,7 +1094,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="259"/>
         <source>Below</source>
-        <translation>Below</translation>
+        <translation>أسفل</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="263"/>
@@ -896,6 +1105,14 @@ anti-clockwise.</source>
         <location filename="../divide/dividedlg.cpp" line="264"/>
         <source>Inside</source>
         <translation>داخل</translation>
+    </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>علامات - مفعّلة</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>فواصل - مفعّلة</translation>
     </message>
 </context>
 <context>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>غير قادر على فتح ملف</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>نوع العنصر:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>تحديد الكائنات</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>التحديد: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>نقطة</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>خط</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>خط متعدد</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>رسم ترس</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>خطأ في تنسيق %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
     </message>
 </context>
 <context>

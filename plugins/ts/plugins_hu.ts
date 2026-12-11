@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Kör eszközök</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nincs kijelölt kör.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Az átmérőnek nagyobbnak kell lennie 0-nál.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>A kijelölt objektum nem kör.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenciaátmérő (rajzi egységek):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Új átmérő (rajzi egységek):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>A megtalált körök új átmérője (rajzi egységek):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Válasszon műveletet (kattintson egy gombra VAGY írjon be 1..3 értéket és nyomja meg az Entert):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Keresés átmérő alapján -&gt; ÁTHELYEZÉS rétegre</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ÁTMÉRŐ módosítása (körök kijelölése)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Keresés átmérő alapján -&gt; ÁTMÉRŐ módosítása</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Írjon be 1..3 értéket és nyomja meg az Entert</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Adja meg a referenciaátmérőt:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Kiválasztás a rajzon</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Átmérő megadása</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Válasszon referenciakört (bal kattintás).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Ablak (2 pont)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Kijelölés egyenként</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Az ablak első sarka (kattintson a pont megadásához)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Az ablak második sarka (kattintson a pont megadásához)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>A réteg neve üres.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Célréteg (válasszon meglévő réteget vagy írjon be újat):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Réteg neve:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Kijelöl még egy kört?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Kattintson egy körre az átmérője módosításához.
+A kijelölés befejezéséhez nyomja meg az Esc billentyűt.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Jelölje ki azokat a köröket, amelyek átmérőjét módosítja:
+
+MEGJEGYZÉS: Ebben a LibreCAD-verzióban a bővítményekben a többszörös kijelölés nem megbízható.
+Használja az alábbi módszerek egyikét:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Szűrés réteg szerint?
+0 = nem (minden réteg)
+1 = igen (a referenciakör rétege, illetve a jelenlegi réteg, ha az átmérőt adta meg)
+2 = igen (rétegnév kiválasztása vagy megadása)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Egyetlen látható kör középpontja sincs az ablakban.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Átmérőtűrés (rajzi egységek):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Kész.
+Referenciaátmérő: %1
+Tűrés: %2
+Ellenőrzött körök: %3
+Kért frissítések: %4
+Új átmérő: %5
+
+Körbejegyzések: előtte %6, utána %7
+Ismétlődő körgeometria (kerekítve): %8
+Napló: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Kész.
+Kért frissítések: %1
+Változatlan körök: %2
+Kihagyva (nem kör vagy érvénytelen sugár): %3
+Kihagyott nem látható körök: %4
+Ismétlődő azonosító vagy kerekítés után ismétlődő geometria miatt kihagyva: %5
+
+Körbejegyzések: előtte %6, utána %7
+Ismétlődő körgeometria (kerekítve): %8
+Napló: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -106,6 +291,10 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Fogaskerék beépülő modul</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Válassza ki a fogaskerék középpontját</translation>
     </message>
 </context>
 <context>
@@ -296,7 +485,7 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Név</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -622,6 +811,18 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>Can&apos;t open the file %1</source>
         <translation>Nem sikerült megnyitni a(z) %1 fájlt.</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pontok importálásának előkészítése.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -795,6 +996,14 @@ Ha a „Először adja meg az alap pontokat” be van jelölve, az igazítás a 
         <source>MUST be a line, circle or arc</source>
         <translation>Kell lennie egy vonalnak, körnek vagy ívnek</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Válasszon ki egy vonalat, kört vagy ívet, majd nyomja meg az Entert</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Csak egy elemet válasszon ki.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -893,6 +1102,14 @@ ellentétes irányban.</translation>
         <source>Inside</source>
         <translation>Belül</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Jelölők - be</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Törések - bekapcsolva</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -910,6 +1127,34 @@ ellentétes irányban.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Nem sikerült megnyitni a fájlt</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objektumtípus:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Válassza ki az objektumokat</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportálás</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Kijelölve: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Pont</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Vonal</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Vonallánc</translation>
     </message>
 </context>
 <context>
@@ -1018,6 +1263,10 @@ ellentétes irányban.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Fogaskerék rajzolása</translation>
     </message>
 </context>
 <context>
@@ -1154,6 +1403,14 @@ ellentétes irányban.</translation>
         <source>format error in %1</source>
         <translation>%1 formátumhiba</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Információ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
@@ -1235,7 +1492,7 @@ Az egyenletben a t vagy az x használható változóként/paraméterként.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline pontokon át</translation>
     </message>
 </context>
 <context>

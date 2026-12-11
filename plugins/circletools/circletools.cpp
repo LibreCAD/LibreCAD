@@ -118,16 +118,15 @@ struct EscBlockerGuard {
 // Main operation chooser dialog:
 // - Buttons are stacked vertically
 // - Numeric input is available (focused by default)
-// - ASCII-only labels (avoids garbled diacritics on some Windows builds)
 static bool promptOperationDialog(QWidget* parent, int& outOp) {
     outOp = 0; // safety default
     QDialog dlg(parent);
-    dlg.setWindowTitle(QStringLiteral("CircleTools"));
+    dlg.setWindowTitle(CircleToolsPlugin::tr("CircleTools"));
 
     QVBoxLayout* lay = new QVBoxLayout(&dlg);
 
     QLabel* label = new QLabel(
-        QStringLiteral("Choose operation (click a button OR type 1..3 and press Enter):"),
+        CircleToolsPlugin::tr("Choose operation (click a button OR type 1..3 and press Enter):"),
         &dlg);
     label->setWordWrap(true);
     lay->addWidget(label);
@@ -148,17 +147,17 @@ static bool promptOperationDialog(QWidget* parent, int& outOp) {
         });
     };
 
-    addOpButton(1, QStringLiteral("1. Find by diameter -> MOVE to layer"));
-    addOpButton(2, QStringLiteral("2. Change DIAMETER (select circles)"));
-    addOpButton(3, QStringLiteral("3. Find by diameter -> change DIAMETER"));
+    addOpButton(1, CircleToolsPlugin::tr("1. Find by diameter -> MOVE to layer"));
+    addOpButton(2, CircleToolsPlugin::tr("2. Change DIAMETER (select circles)"));
+    addOpButton(3, CircleToolsPlugin::tr("3. Find by diameter -> change DIAMETER"));
 
     QLineEdit* edit = new QLineEdit(&dlg);
-    edit->setPlaceholderText(QStringLiteral("Type 1..3 and press Enter"));
+    edit->setPlaceholderText(CircleToolsPlugin::tr("Type 1..3 and press Enter"));
     edit->setMaxLength(1);
     edit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     lay->addWidget(edit);
 
-    QPushButton* cancel = new QPushButton(QStringLiteral("Cancel"), &dlg);
+    QPushButton* cancel = new QPushButton(CircleToolsPlugin::tr("Cancel"), &dlg);
     cancel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     lay->addWidget(cancel);
 
@@ -237,7 +236,7 @@ static bool promptLayerNameCombo(Document_Interface* doc,
 
     value = value.trimmed();
     if (value.isEmpty()) {
-        warn(parent, title, QStringLiteral("Layer name is empty."));
+        warn(parent, title, CircleToolsPlugin::tr("Layer name is empty."));
         return false;
     }
 
@@ -253,7 +252,7 @@ static bool promptTargetLayerCombo(Document_Interface* doc,
         doc,
         parent,
         title,
-        QStringLiteral("Target layer (choose existing or type a new one):"),
+        CircleToolsPlugin::tr("Target layer (choose existing or type a new one):"),
         outLayer,
         true // editable
     );
@@ -409,13 +408,13 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
     QPointF p1;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetPoint
-        if (!doc->getPoint(&p1, QStringLiteral("Window corner 1 (finish by clicking point)"))) return false;
+        if (!doc->getPoint(&p1, CircleToolsPlugin::tr("Window corner 1 (finish by clicking point)"))) return false;
     }
 
     QPointF p2;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetPoint
-        if (!doc->getPoint(&p2, QStringLiteral("Window corner 2 (finish by clicking point)"), &p1)) return false;
+        if (!doc->getPoint(&p2, CircleToolsPlugin::tr("Window corner 2 (finish by clicking point)"), &p1)) return false;
     }
 
     const double xmin = std::min(p1.x(), p2.x());
@@ -475,18 +474,18 @@ static bool windowSelectCirclesBy2Points(Document_Interface* doc, QWidget* paren
 
     if (outSel.isEmpty()) {
         QMessageBox::information(parent,
-                                 QStringLiteral("CircleTools"),
-                                 QStringLiteral("No circles found inside the window."));
+                                 CircleToolsPlugin::tr("CircleTools"),
+                                 CircleToolsPlugin::tr("No visible circles have centers in the window."));
         return false;
     }
 
     return true;
 }
-static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<Plug_Entity*>& outSel, const QString& purpose) {
+static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<Plug_Entity*>& outSel) {
     outSel.clear();
     if (!doc) return false;
 
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     QSet<qulonglong> seenIds;
     QSet<QString> seenGeom;
@@ -496,8 +495,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
         // Right-click behavior is inconsistent across builds (can crash in some setups),
         // therefore we finish picking with ESC / cancel, or with the dialog below.
         Plug_Entity* ent = doc->getEnt(
-            QStringLiteral("Click a CIRCLE to %1.\nPress ESC to finish picking.")
-                .arg(purpose)
+            CircleToolsPlugin::tr("Click a circle to change its diameter.\nPress Esc to finish selecting.")
         );
 
         if (!ent) break; // ESC / cancel => finish
@@ -531,7 +529,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
         const auto ret = QMessageBox::question(
             parent,
             title,
-            QStringLiteral("Add another circle?\n\nYes = pick more\nNo = finish"),
+            CircleToolsPlugin::tr("Select another circle?"),
             QMessageBox::Yes | QMessageBox::No,
             QMessageBox::Yes
         );
@@ -541,7 +539,7 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
     if (outSel.isEmpty()) {
         QMessageBox::information(parent,
                                  title,
-                                 QStringLiteral("No circles selected."));
+                                 CircleToolsPlugin::tr("No circles selected."));
         return false;
     }
 
@@ -552,21 +550,19 @@ static bool pickCirclesByClick(Document_Interface* doc, QWidget* parent, QList<P
 
 static bool collectCirclesForBatchOps(Document_Interface* doc,
                                       QWidget* parent,
-                                      QList<Plug_Entity*>& outSel,
-                                      const QString& purpose) {
+                                      QList<Plug_Entity*>& outSel) {
     outSel.clear();
     if (!doc) return false;
 
     QMessageBox box(parent);
-    box.setWindowTitle(QStringLiteral("CircleTools"));
-    box.setText(QStringLiteral("Select circles to %1:\n\n"
-                               "NOTE: In your LibreCAD build, plugin multi-select is unreliable.\n"
-                               "Use one of these methods:")
-                    .arg(purpose));
+    box.setWindowTitle(CircleToolsPlugin::tr("CircleTools"));
+    box.setText(CircleToolsPlugin::tr("Select circles to change their diameter:\n\n"
+                                   "NOTE: In your LibreCAD build, plugin multi-select is unreliable.\n"
+                                   "Use one of these methods:"));
     box.setTextFormat(Qt::PlainText);
 
-    QPushButton* bWin = box.addButton(QStringLiteral("Window (2 points)"), QMessageBox::ActionRole);
-    QPushButton* bPick = box.addButton(QStringLiteral("Pick one-by-one"), QMessageBox::ActionRole);
+    QPushButton* bWin = box.addButton(CircleToolsPlugin::tr("Window (2 points)"), QMessageBox::ActionRole);
+    QPushButton* bPick = box.addButton(CircleToolsPlugin::tr("Pick one-by-one"), QMessageBox::ActionRole);
     box.addButton(QMessageBox::Cancel);
 
     box.exec();
@@ -575,7 +571,7 @@ static bool collectCirclesForBatchOps(Document_Interface* doc,
         return windowSelectCirclesBy2Points(doc, parent, outSel);
     }
     if (box.clickedButton() == bPick) {
-        return pickCirclesByClick(doc, parent, outSel, purpose);
+        return pickCirclesByClick(doc, parent, outSel);
     }
     return false;
 }
@@ -603,22 +599,22 @@ void CircleToolsPlugin::ensureLayerExists(Document_Interface* doc, const QString
 bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* parent, RefCircle& outRef) {
     if (!doc) return false;
 
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     // Give user a cancel-safe option (no CAD action needed).
     QMessageBox box(parent);
     box.setWindowTitle(title);
-    box.setText(QStringLiteral("Provide reference diameter:"));
-    QPushButton* bPick  = box.addButton(QStringLiteral("Pick from drawing"), QMessageBox::ActionRole);
-    QPushButton* bEnter = box.addButton(QStringLiteral("Enter diameter"),   QMessageBox::ActionRole);
+    box.setText(CircleToolsPlugin::tr("Provide reference diameter:"));
+    QPushButton* bPick  = box.addButton(CircleToolsPlugin::tr("Pick from drawing"), QMessageBox::ActionRole);
+    QPushButton* bEnter = box.addButton(CircleToolsPlugin::tr("Enter diameter"),   QMessageBox::ActionRole);
     box.addButton(QMessageBox::Cancel);
     box.exec();
 
     if (box.clickedButton() == bEnter) {
         qreal dia = 0.0;
-        if (!doc->getReal(&dia, QStringLiteral("Reference diameter (drawing units):"), title)) return false;
+        if (!doc->getReal(&dia, CircleToolsPlugin::tr("Reference diameter (drawing units):"), title)) return false;
         if (dia <= 0.0) {
-            warn(parent, title, QStringLiteral("Diameter must be > 0."));
+            warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
             return false;
         }
         outRef.diameter = static_cast<double>(dia);
@@ -631,7 +627,7 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
     Plug_Entity* ent = nullptr;
     {
         EscBlockerGuard escGuard; // prevents ESC-crash during QC_ActionGetEnt
-        ent = doc->getEnt(QStringLiteral("Pick a reference CIRCLE (left click)."));
+        ent = doc->getEnt(CircleToolsPlugin::tr("Pick a reference CIRCLE (left click)."));
     }
     if (!ent) return false;
 
@@ -640,7 +636,7 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
     delete ent;
 
     if (!isCircle(data)) {
-        warn(parent, title, QStringLiteral("Selected entity is not a CIRCLE."));
+        warn(parent, title, CircleToolsPlugin::tr("Selected entity is not a CIRCLE."));
         return false;
     }
 
@@ -651,12 +647,12 @@ bool CircleToolsPlugin::promptReferenceCircle(Document_Interface* doc, QWidget* 
 
 bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* parent, int& outMode, QString& outLayerName) {
     int m = 0;
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
     const QString msg =
-        QStringLiteral("Filter by layer?\n"
-                       "0 = no (all layers)\n"
-                       "1 = yes (only the reference circle layer)\n"
-                       "2 = yes (choose / enter a layer name)");
+        CircleToolsPlugin::tr("Filter by layer?\n"
+                              "0 = no (all layers)\n"
+                              "1 = yes (reference circle layer, or current layer if the diameter was entered)\n"
+                              "2 = yes (choose or enter a layer name)");
     if (!doc->getInt(&m, msg, title)) return false;
     if (m < 0 || m > 2) m = 0;
 
@@ -665,7 +661,7 @@ bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* pare
 
     if (m == 2) {
         QString s;
-        if (!promptLayerNameCombo(doc, parent, title, QStringLiteral("Layer name:"), s, true)) return false;
+        if (!promptLayerNameCombo(doc, parent, title, CircleToolsPlugin::tr("Layer name:"), s, true)) return false;
         outLayerName = s;
     }
     return true;
@@ -675,12 +671,12 @@ bool CircleToolsPlugin::promptLayerFilter(Document_Interface* doc, QWidget* pare
 bool CircleToolsPlugin::promptTolerance(Document_Interface* doc, QWidget* parent, double& outTol) {
     Q_UNUSED(doc);
 
-    // Recommended default tolerance: 0.001 mm
+    // Default tolerance: 0.001 drawing units
     bool ok = false;
     const double tol = QInputDialog::getDouble(
         parent,
-        QStringLiteral("CircleTools"),
-        QStringLiteral("Diameter tolerance [mm]:"),
+        CircleToolsPlugin::tr("CircleTools"),
+        CircleToolsPlugin::tr("Diameter tolerance (drawing units):"),
         0.001,   // default
         0.0,     // min
         1e9,     // max
@@ -695,7 +691,7 @@ bool CircleToolsPlugin::promptTolerance(Document_Interface* doc, QWidget* parent
 
 
 void CircleToolsPlugin::opFindMoveToLayer(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     RefCircle ref;
     if (!promptReferenceCircle(doc, parent, ref)) return;
@@ -829,7 +825,7 @@ void CircleToolsPlugin::opFindMoveToLayer(Document_Interface* doc, QWidget* pare
 
 
 void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
     const CircleStats statsBefore = scanCircleStats(doc);
     logSep();
@@ -837,16 +833,16 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
     logLine(QStringLiteral("BEFORE %1").arg(statsText(statsBefore)));
 
 	QList<Plug_Entity*> sel;
-	if (!collectCirclesForBatchOps(doc, parent, sel, QStringLiteral("change DIAMETER"))) return;
+	if (!collectCirclesForBatchOps(doc, parent, sel)) return;
 
     qreal newDia = 0.0;
-    if (!doc->getReal(&newDia, QStringLiteral("New diameter (drawing units):"), title)) {
+    if (!doc->getReal(&newDia, CircleToolsPlugin::tr("New diameter (drawing units):"), title)) {
         qDeleteAll(sel);
         return;
     }
     if (newDia <= 0.0) {
         qDeleteAll(sel);
-        warn(parent, title, QStringLiteral("Diameter must be > 0."));
+        warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
         return;
     }
     const double newR = static_cast<double>(newDia) / 2.0;
@@ -904,15 +900,15 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
     logLine(QStringLiteral("AFTER  %1").arg(statsText(statsAfter)));
 
     info(parent, title,
-         QStringLiteral("Done (this run).\n"
-                        "Circles changed: %1\n"
-                        "Circles unchanged: %2\n"
-                        "Ignored (not circles / invalid): %3\n"
-                        "Skipped invisible (undo/history): %4\n"
-                        "Skipped duplicates (wrappers): %5\n\n"
-                        "Circles in drawing: before %6, after %7\n"
-                        "Geometry-duplicates after: %8\n"
-                        "Log: %9")
+         CircleToolsPlugin::tr("Finished.\n"
+                              "Updates requested: %1\n"
+                              "Circles unchanged: %2\n"
+                              "Ignored (not circles or invalid radius): %3\n"
+                              "Invisible circles skipped: %4\n"
+                              "Repeated identity or rounded geometry skipped: %5\n\n"
+                              "Circle records: before %6, after %7\n"
+                              "Repeated circle geometry (rounded): %8\n"
+                              "Log: %9")
              .arg(changed)
              .arg(unchanged)
              .arg(ignored)
@@ -926,7 +922,7 @@ void CircleToolsPlugin::opResizeSelected(Document_Interface* doc, QWidget* paren
 }
 
 void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
-    const QString title = QStringLiteral("CircleTools");
+    const QString title = CircleToolsPlugin::tr("CircleTools");
 
 	const CircleStats statsBefore = scanCircleStats(doc);
     logSep();
@@ -944,9 +940,9 @@ void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
     if (!promptLayerFilter(doc, parent, layerMode, layerName)) return;
 
     qreal newDia = 0.0;
-    if (!doc->getReal(&newDia, QStringLiteral("New diameter for FOUND circles (drawing units):"), title)) return;
+    if (!doc->getReal(&newDia, CircleToolsPlugin::tr("New diameter for FOUND circles (drawing units):"), title)) return;
     if (newDia <= 0.0) {
-        warn(parent, title, QStringLiteral("Diameter must be > 0."));
+        warn(parent, title, CircleToolsPlugin::tr("Diameter must be > 0."));
         return;
     }
     const double newR = static_cast<double>(newDia) / 2.0;
@@ -1010,15 +1006,15 @@ void CircleToolsPlugin::opFindResize(Document_Interface* doc, QWidget* parent) {
     logLine(QStringLiteral("AFTER  %1").arg(statsText(statsAfter)));
 
     info(parent, title,
-         QStringLiteral("Done (this run).\n"
-                        "Reference diameter: %1\n"
-                        "Tolerance: %2\n"
-                        "Checked circles: %3\n"
-                        "Circles changed: %4\n"
-                        "New diameter: %5\n\n"
-                        "Circles in drawing: before %6, after %7\n"
-                        "Geometry-duplicates after: %8\n"
-                        "Log: %9")
+         CircleToolsPlugin::tr("Finished.\n"
+                              "Reference diameter: %1\n"
+                              "Tolerance: %2\n"
+                              "Circles checked: %3\n"
+                              "Updates requested: %4\n"
+                              "New diameter: %5\n\n"
+                              "Circle records: before %6, after %7\n"
+                              "Repeated circle geometry (rounded): %8\n"
+                              "Log: %9")
              .arg(ref.diameter)
              .arg(tol)
              .arg(checked)
@@ -1044,7 +1040,7 @@ void CircleToolsPlugin::execComm(Document_Interface* doc, QWidget* parent, QStri
         case 2: opResizeSelected(doc, parent); break;
         case 3: opFindResize(doc, parent); break;
         default:
-            warn(parent, QStringLiteral("CircleTools"), QStringLiteral("Invalid choice."));
+            warn(parent, CircleToolsPlugin::tr("CircleTools"), QStringLiteral("Invalid choice."));
             break;
     }
 }

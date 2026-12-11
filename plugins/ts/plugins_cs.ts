@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Nástroje pro kružnice</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nebyly vybrány žádné kružnice.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Průměr musí být větší než 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Vybraný objekt není kružnice.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referenční průměr (jednotky výkresu):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Nový průměr (jednotky výkresu):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Nový průměr nalezených kružnic (jednotky výkresu):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Vyberte operaci (klepněte na tlačítko NEBO zadejte 1..3 a stiskněte Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Najít podle průměru -&gt; PŘESUNOUT do vrstvy</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Změnit PRŮMĚR (vybrat kružnice)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Najít podle průměru -&gt; změnit PRŮMĚR</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Zadejte 1..3 a stiskněte Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Zadejte referenční průměr:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Vybrat z výkresu</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Zadat průměr</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Vyberte referenční kružnici (levým tlačítkem myši).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Okno (2 body)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Vybrat po jednom</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>První roh okna (klepnutím určete bod)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Druhý roh okna (klepnutím určete bod)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Název vrstvy je prázdný.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Cílová vrstva (vyberte existující nebo zadejte novou):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Název vrstvy:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Vybrat další kružnici?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klepnutím na kružnici změňte její průměr.
+Stisknutím Esc ukončete výběr.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Vyberte kružnice, jejichž průměr se má změnit:
+
+POZNÁMKA: V této verzi LibreCADu je vícenásobný výběr v zásuvných modulech nespolehlivý.
+Použijte jednu z těchto metod:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrovat podle vrstvy?
+0 = ne (všechny vrstvy)
+1 = ano (vrstva referenční kružnice nebo aktuální vrstva, pokud byl zadán průměr)
+2 = ano (vybrat nebo zadat název vrstvy)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Žádná viditelná kružnice nemá střed v okně.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerance průměru (jednotky výkresu):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Hotovo.
+Referenční průměr: %1
+Tolerance: %2
+Zkontrolované kružnice: %3
+Požadované aktualizace: %4
+Nový průměr: %5
+
+Záznamy kružnic: před %6, po %7
+Opakovaná geometrie kružnic (zaokrouhlená): %8
+Protokol: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Hotovo.
+Požadované aktualizace: %1
+Nezměněné kružnice: %2
+Ignorováno (nejsou kružnice nebo mají neplatný poloměr): %3
+Přeskočené neviditelné kružnice: %4
+Přeskočena opakovaná identita nebo opakovaná zaokrouhlená geometrie: %5
+
+Záznamy kružnic: před %6, po %7
+Opakovaná geometrie kružnic (zaokrouhlená): %8
+Protokol: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Comment</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte střed ozubeného kola</translation>
     </message>
 </context>
 <context>
@@ -300,7 +489,7 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Název</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>Can&apos;t open the file %1</source>
         <translation>Nelze otevřít soubor %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informace</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Připravuje se import bodů.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ první základní bod, druhý základní bod, první cílový bod, druhý cílov
         <source>MUST be a line, circle or arc</source>
         <translation>Musí to být čára, kružnice nebo oblouk</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Vyberte čáru, kružnici nebo oblouk a stiskněte klávesu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte pouze jeden prvek.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ proti směru hodinových ručiček.</translation>
         <source>Inside</source>
         <translation>Uvnitř</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Značky - Zapnuto</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Přerušení - zapnuto</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ proti směru hodinových ručiček.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Nelze otevřít soubor</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ objektu:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vybrat objekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportovat</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Vybráno: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Bod</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Úsečka</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Křivka</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ proti směru hodinových ručiček.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakreslit ozubené kolo</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ proti směru hodinových ručiček.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>chyba formátu u %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informace</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
     </message>
 </context>
 <context>

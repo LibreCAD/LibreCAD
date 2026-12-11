@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Zirkulu-tresnak</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Ez da zirkulurik hautatu.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametroak 0 baino handiagoa izan behar du.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Hautatutako entitatea ez da zirkulua.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Erreferentzia-diametroa (marrazkiaren unitateak):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diametro berria (marrazkiaren unitateak):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Aurkitutako zirkuluen diametro berria (marrazkiaren unitateak):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Aukeratu eragiketa (sakatu botoi bat EDO idatzi 1..3 eta sakatu Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Bilatu diametroaren arabera -&gt; ERAMAN geruzara</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Aldatu DIAMETROA (hautatu zirkuluak)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Bilatu diametroaren arabera -&gt; aldatu DIAMETROA</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Idatzi 1..3 eta sakatu Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Utzi</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Zehaztu erreferentziako diametroa:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Hautatu marrazkian</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Sartu diametroa</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Hautatu erreferentziako zirkulua (ezkerreko klikaz).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Leihoa (2 puntu)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Hautatu banan-banan</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Leihoaren lehen izkina (egin klik puntua zehazteko)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Leihoaren bigarren izkina (egin klik puntua zehazteko)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Geruzaren izena hutsik dago.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Helburuko geruza (aukeratu lehendik dagoen bat edo idatzi berri bat):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Geruzaren izena:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Beste zirkulu bat hautatu?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Egin klik zirkulu batean haren diametroa aldatzeko.
+Sakatu Esc hautaketa amaitzeko.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Hautatu diametroa aldatu nahi diezun zirkuluak:
+
+OHARRA: LibreCADen bertsio honetan, pluginen hautapen anizkoitza ez da fidagarria.
+Erabili metodo hauetako bat:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Geruzaren arabera iragazi?
+0 = ez (geruza guztiak)
+1 = bai (erreferentziako zirkuluaren geruza, edo uneko geruza diametroa sartu bada)
+2 = bai (aukeratu edo sartu geruzaren izena)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ez dago zentroa leihoan duen zirkulu ikusgarririk.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametroaren tolerantzia (marrazki-unitateak):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Amaituta.
+Erreferentziako diametroa: %1
+Tolerantzia: %2
+Egiaztatutako zirkuluak: %3
+Eskatutako eguneratzeak: %4
+Diametro berria: %5
+
+Zirkulu-erregistroak: lehen %6, ondoren %7
+Errepikatutako zirkulu-geometria (biribildua): %8
+Egunkaria: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Amaituta.
+Eskatutako eguneratzeak: %1
+Aldatu gabeko zirkuluak: %2
+Ez ikusiak (ez dira zirkuluak edo erradio baliogabea dute): %3
+Saltatutako zirkulu ikusezinak: %4
+Saltatutako identitate errepikatua edo geometria biribildu errepikatua: %5
+
+Zirkulu-erregistroak: lehen %6, ondoren %7
+Errepikatutako zirkulu-geometria (biribildua): %8
+Egunkaria: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Gear plugin-a</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Hautatu engranajearen zentroa</translation>
     </message>
 </context>
 <context>
@@ -290,7 +479,7 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>Testuaren edukia</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -300,7 +489,7 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Izena</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>Can&apos;t open the file %1</source>
         <translation>Fitxategia ezin ireki daiteke %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntuak inportatzeko prestatzen.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ lehenengo oinarria, bigarren oinarria, lehenengo helburua, bigarren helburua.</t
         <source>MUST be a line, circle or arc</source>
         <translation>Lerroa, zirkulua edo arkua izan behar du</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Hautatu lerro, zirkulu edo arku bat eta sakatu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Hautatu entitate bakarra.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -875,7 +1084,7 @@ erloju-orratzen kontra.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Ticks</translation>
+        <translation>Markak</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -897,6 +1106,14 @@ erloju-orratzen kontra.</translation>
         <source>Inside</source>
         <translation>Barruan</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markak - Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Etenak - Aktibatuta</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ erloju-orratzen kontra.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Ezin da fitxategia ireki</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Entitate mota:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Hautatu objektuak</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esportatu</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Hautapena: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Puntua</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lerroa</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinea</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ erloju-orratzen kontra.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Marraztu engranajea</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ erloju-orratzen kontra.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>formato okerra %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazioa</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
     </message>
 </context>
 <context>

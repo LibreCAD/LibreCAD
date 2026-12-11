@@ -121,7 +121,7 @@ void LC_ActionModifyLineJoin::doOnLeftMouseButtonRelease(QMouseEvent *e, int sta
                 line1 = snappedLine;
                 setStatus(SetLine2);
             } else {
-                commandMessageTR("No line selected");
+                commandMessage(tr("No line selected"));
             }
             break;
         case SetLine2:
@@ -146,7 +146,7 @@ void LC_ActionModifyLineJoin::doOnLeftMouseButtonRelease(QMouseEvent *e, int sta
                     } else { // lines may merge with angle
                         if (joinData->areLinesAlreadyIntersected()){
                             // both lines are already crossed, do nothing
-                            commandMessageTR("Lines already intersects, can't merge");
+                            commandMessage(tr("Lines already intersects, can't merge"));
                         } else {
                             // check whether intersection is on the first line.
                             // if it so, and mode for line is EXTEND/TRIM, we need to ask the user
@@ -756,13 +756,13 @@ LC_ActionModifyLineJoin::LC_PointsDisposition LC_ActionModifyLineJoin::determine
 void LC_ActionModifyLineJoin::updateMouseButtonHints(){
     switch (getStatus()) {
         case SetLine1:
-            updateMouseWidgetTR("Select first line", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select first line"), "Back");
             break;
         case SetLine2:
-            updateMouseWidgetTR("Select second line", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select second line"), "Back");
             break;
         case ResolveFirstLineTrim:
-            updateMouseWidgetTR("Select part of first line that should remain after trim", "Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select part of first line that should remain after trim"), "Back");
             break;
         default:
             updateMouseWidget();

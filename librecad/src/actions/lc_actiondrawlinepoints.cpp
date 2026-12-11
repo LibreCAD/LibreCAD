@@ -488,7 +488,7 @@ void LC_ActionDrawLinePoints::updateMouseButtonHints(){
     QString msg;
     switch (getStatus()) {
         case SetStartPoint:
-            updateMouseWidgetTR("Specify First Point","Cancel");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify first point"),"Cancel");
             break;
         case SetPoint:
             updateMouseWidgetTR("Specify Second Point\nor [number|x|y|angle|p|edges|distance]","Back");
@@ -497,13 +497,13 @@ void LC_ActionDrawLinePoints::updateMouseButtonHints(){
             updateMouseWidgetTR("Specify line direction\n[x|y|angle|p|distance]","Back");
             break;
         case SetAngle:
-            updateMouseWidgetTR("Specify line direction angle\nor [x|y|p|number|edges|distance]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify line direction angle\nor [x|y|p|number|edges|distance]"),"Back");
             break;
         case SetEdge:
-            updateMouseWidgetTR("Specify edge points mode\n[none|start|end|both|distance]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify edge points mode\n[none|start|end|both|distance]"),"Back");
             break;
         case SetFixDistance:
-            updateMouseWidgetTR("Specify fixed distance between points\nor [x|y|p|number|edges]","Back");
+            updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Specify fixed distance between points\nor [x|y|p|number|edges]"),"Back");
             break;
         case SetDistance: {
             bool toX = direction == DIRECTION_X;

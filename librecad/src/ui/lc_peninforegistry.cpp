@@ -302,32 +302,32 @@ void LC_PenInfoRegistry::registerLineTypes(){
 //    registerLineType(":ui/linetype00.png", "By Layer", RS2::LineByLayer);
     doRegisterLineType(":/icons/point_plus_square.svg", "By Block", RS2::LineByBlock);
 //    registerLineType(":ui/linetype00.png", "By Block", RS2::LineByBlock);
-    doRegisterLineType(":ui/linetype00.png", "No Pen", RS2::NoPen);
-    doRegisterLineType(":ui/linetype01.png", "Continuous", RS2::SolidLine);
-    doRegisterLineType(":ui/linetype02.png", "Dot", RS2::DotLine);
-    doRegisterLineType(":ui/linetype02.png", "Dot (tiny)", RS2::DotLineTiny);
-    doRegisterLineType(":ui/linetype02.png", "Dot (small)", RS2::DotLine2);
-    doRegisterLineType(":ui/linetype02.png", "Dot (large)", RS2::DotLineX2);
-    doRegisterLineType(":ui/linetype03.png", "Dash", RS2::DashLine);
-    doRegisterLineType(":ui/linetype03.png", "Dash (tiny)", RS2::DashLineTiny);
-    doRegisterLineType(":ui/linetype03.png", "Dash (small)", RS2::DashLine2);
-    doRegisterLineType(":ui/linetype03.png", "Dash (large)", RS2::DashLineX2);
-    doRegisterLineType(":ui/linetype04.png", "Dash Dot", RS2::DashDotLine);
-    doRegisterLineType(":ui/linetype04.png", "Dash Dot (tiny)", RS2::DashDotLineTiny);
-    doRegisterLineType(":ui/linetype04.png", "Dash Dot (small)", RS2::DashDotLine2);
-    doRegisterLineType(":ui/linetype04.png", "Dash Dot (large)", RS2::DashDotLineX2);
-    doRegisterLineType(":ui/linetype05.png", "Divide", RS2::DivideLine);
-    doRegisterLineType(":ui/linetype05.png", "Divide (tiny)", RS2::DivideLineTiny);
-    doRegisterLineType(":ui/linetype05.png", "Divide (small)", RS2::DivideLine2);
-    doRegisterLineType(":ui/linetype05.png", "Divide (large)", RS2::DivideLineX2);
-    doRegisterLineType(":ui/linetype06.png", "Center", RS2::CenterLine);
-    doRegisterLineType(":ui/linetype06.png", "Center (tiny)", RS2::CenterLineTiny);
-    doRegisterLineType(":ui/linetype06.png", "Center (small)", RS2::CenterLine2);
-    doRegisterLineType(":ui/linetype06.png", "Center (large)", RS2::CenterLineX2);
-    doRegisterLineType(":ui/linetype07.png", "Border", RS2::BorderLine);
-    doRegisterLineType(":ui/linetype07.png", "Border (tiny)", RS2::BorderLineTiny);
-    doRegisterLineType(":ui/linetype07.png", "Border (small)", RS2::BorderLine2);
-    doRegisterLineType(":ui/linetype07.png", "Border (large)", RS2::BorderLineX2);
+    doRegisterLineType(":ui/linetype00.png", QT_TRANSLATE_NOOP("QObject", "No Pen"), RS2::NoPen);
+    doRegisterLineType(":ui/linetype01.png", QT_TRANSLATE_NOOP("QObject", "Continuous"), RS2::SolidLine);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot"), RS2::DotLine);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (tiny)"), RS2::DotLineTiny);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (small)"), RS2::DotLine2);
+    doRegisterLineType(":ui/linetype02.png", QT_TRANSLATE_NOOP("QObject", "Dot (large)"), RS2::DotLineX2);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash"), RS2::DashLine);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (tiny)"), RS2::DashLineTiny);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (small)"), RS2::DashLine2);
+    doRegisterLineType(":ui/linetype03.png", QT_TRANSLATE_NOOP("QObject", "Dash (large)"), RS2::DashLineX2);
+    doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot"), RS2::DashDotLine);
+    doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot (tiny)"), RS2::DashDotLineTiny);
+    doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot (small)"), RS2::DashDotLine2);
+    doRegisterLineType(":ui/linetype04.png", QT_TRANSLATE_NOOP("QObject", "Dash Dot (large)"), RS2::DashDotLineX2);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide"), RS2::DivideLine);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (tiny)"), RS2::DivideLineTiny);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (small)"), RS2::DivideLine2);
+    doRegisterLineType(":ui/linetype05.png", QT_TRANSLATE_NOOP("QObject", "Divide (large)"), RS2::DivideLineX2);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center"), RS2::CenterLine);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (tiny)"), RS2::CenterLineTiny);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (small)"), RS2::CenterLine2);
+    doRegisterLineType(":ui/linetype06.png", QT_TRANSLATE_NOOP("QObject", "Center (large)"), RS2::CenterLineX2);
+    doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border"), RS2::BorderLine);
+    doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border (tiny)"), RS2::BorderLineTiny);
+    doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border (small)"), RS2::BorderLine2);
+    doRegisterLineType(":ui/linetype07.png", QT_TRANSLATE_NOOP("QObject", "Border (large)"), RS2::BorderLineX2);
 }
 
 /**
@@ -335,6 +335,19 @@ void LC_PenInfoRegistry::registerLineTypes(){
  * Also, we register names for standard colors as they are used in LibreCAD
  */
 void LC_PenInfoRegistry::registerColorNames(){
+    // QColor supplies these names dynamically, so mark them for translation extraction.
+    (void)QT_TRANSLATE_NOOP("QObject", "gold");
+    (void)QT_TRANSLATE_NOOP("QObject", "orange");
+    (void)QT_TRANSLATE_NOOP("QObject", "pink");
+    (void)QT_TRANSLATE_NOOP("QObject", "lightblue");
+    (void)QT_TRANSLATE_NOOP("QObject", "lightcyan");
+    (void)QT_TRANSLATE_NOOP("QObject", "lightgreen");
+    (void)QT_TRANSLATE_NOOP("QObject", "lightyellow");
+    (void)QT_TRANSLATE_NOOP("QObject", "white");
+    (void)QT_TRANSLATE_NOOP("QObject", "skyblue");
+    (void)QT_TRANSLATE_NOOP("QObject", "brown");
+    (void)QT_TRANSLATE_NOOP("QObject", "darkorange");
+
     // register QT colors
     const QStringList &colorNamesList = QColor::colorNames();
     int count = colorNamesList.count();
@@ -346,22 +359,22 @@ void LC_PenInfoRegistry::registerColorNames(){
     }
 
     // register standard LibreCAD Colors
-    registerLCColor(Qt::red,"Red");
-    registerLCColor(Qt::darkRed, "Dark Red");
-    registerLCColor(Qt::yellow, "Yellow");
-    registerLCColor(Qt::darkYellow, "Dark Yellow");
-    registerLCColor(Qt::green, "Green");
-    registerLCColor(Qt::darkGreen, "Dark Green");
-    registerLCColor(Qt::cyan, "Cyan");
-    registerLCColor(Qt::darkCyan, "Dark Cyan");
-    registerLCColor(Qt::blue, "Blue");
-    registerLCColor(Qt::darkBlue, "Dark Blue");
-    registerLCColor(Qt::magenta, "Magenta");
-    registerLCColor(Qt::darkMagenta, "Dark Magenta");
-    registerLCColor(Qt::black, "Black / White");
-    registerLCColor(Qt::gray,"Gray");
-    registerLCColor(Qt::darkGray,"Dark Gray");
-    registerLCColor(Qt::lightGray,"Light Gray");
+    registerLCColor(Qt::red, QT_TRANSLATE_NOOP("QObject", "Red"));
+    registerLCColor(Qt::darkRed, QT_TRANSLATE_NOOP("QObject", "Dark Red"));
+    registerLCColor(Qt::yellow, QT_TRANSLATE_NOOP("QObject", "Yellow"));
+    registerLCColor(Qt::darkYellow, QT_TRANSLATE_NOOP("QObject", "Dark Yellow"));
+    registerLCColor(Qt::green, QT_TRANSLATE_NOOP("QObject", "Green"));
+    registerLCColor(Qt::darkGreen, QT_TRANSLATE_NOOP("QObject", "Dark Green"));
+    registerLCColor(Qt::cyan, QT_TRANSLATE_NOOP("QObject", "Cyan"));
+    registerLCColor(Qt::darkCyan, QT_TRANSLATE_NOOP("QObject", "Dark Cyan"));
+    registerLCColor(Qt::blue, QT_TRANSLATE_NOOP("QObject", "Blue"));
+    registerLCColor(Qt::darkBlue, QT_TRANSLATE_NOOP("QObject", "Dark Blue"));
+    registerLCColor(Qt::magenta, QT_TRANSLATE_NOOP("QObject", "Magenta"));
+    registerLCColor(Qt::darkMagenta, QT_TRANSLATE_NOOP("QObject", "Dark Magenta"));
+    registerLCColor(Qt::black, QT_TRANSLATE_NOOP("QObject", "Black / White"));
+    registerLCColor(Qt::gray, QT_TRANSLATE_NOOP("QObject", "Gray"));
+    registerLCColor(Qt::darkGray, QT_TRANSLATE_NOOP("QObject", "Dark Gray"));
+    registerLCColor(Qt::lightGray, QT_TRANSLATE_NOOP("QObject", "Light Gray"));
 
 }
 

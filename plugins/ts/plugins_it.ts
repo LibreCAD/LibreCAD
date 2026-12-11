@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Strumenti cerchio</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nessun cerchio selezionato.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Il diametro deve essere maggiore di 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>L’entità selezionata non è un cerchio.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diametro di riferimento (unità del disegno):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Nuovo diametro (unità del disegno):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Nuovo diametro per i cerchi trovati (unità del disegno):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Scegliere un’operazione (fare clic su un pulsante OPPURE digitare 1..3 e premere Invio):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Cerca per diametro -&gt; SPOSTA sul livello</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Modifica DIAMETRO (seleziona i cerchi)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Cerca per diametro -&gt; modifica DIAMETRO</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Digitare 1..3 e premere Invio</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Indicare il diametro di riferimento:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Scegli dal disegno</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Inserisci diametro</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Selezionare un cerchio di riferimento (clic sinistro).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Finestra (2 punti)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Seleziona uno alla volta</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primo angolo della finestra (fare clic per indicare il punto)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Secondo angolo della finestra (fare clic per indicare il punto)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Il nome del livello è vuoto.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Livello di destinazione (sceglierne uno esistente o digitarne uno nuovo):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nome del livello:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Selezionare un altro cerchio?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Fare clic su un cerchio per modificarne il diametro.
+Premere Esc per terminare la selezione.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Selezionare i cerchi di cui modificare il diametro:
+
+NOTA: in questa versione di LibreCAD la selezione multipla dei plugin non è affidabile.
+Usare uno di questi metodi:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrare per livello?
+0 = no (tutti i livelli)
+1 = sì (livello del cerchio di riferimento oppure livello corrente se il diametro è stato inserito)
+2 = sì (scegliere o inserire un nome di livello)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nessun cerchio visibile ha il centro nella finestra.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolleranza del diametro (unità del disegno):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Completato.
+Diametro di riferimento: %1
+Tolleranza: %2
+Cerchi controllati: %3
+Aggiornamenti richiesti: %4
+Nuovo diametro: %5
+
+Record dei cerchi: prima %6, dopo %7
+Geometrie di cerchi ripetute (arrotondate): %8
+Registro: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Completato.
+Aggiornamenti richiesti: %1
+Cerchi invariati: %2
+Ignorati (non cerchi o raggio non valido): %3
+Cerchi invisibili saltati: %4
+Saltati per identità ripetuta o geometria ripetuta dopo l’arrotondamento: %5
+
+Record dei cerchi: prima %6, dopo %7
+Geometrie di cerchi ripetute (arrotondate): %8
+Registro: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ primo punto base, secondo punto base, primo punto di riferimento, secondo punto 
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Plugin ruota dentata</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleziona il centro dell’ingranaggio</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ primo punto base, secondo punto base, primo punto di riferimento, secondo punto 
         <source>Can&apos;t open the file %1</source>
         <translation>Non posso aprire il file %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazione</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Preparazione dell’importazione dei punti.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ primo punto base, secondo punto base, primo punto di riferimento, secondo punto 
         <source>MUST be a line, circle or arc</source>
         <translation>DEVE essere una linea, cerchio o arco</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Seleziona una linea, un cerchio o un arco e premi Invio</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleziona una sola entità.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ in senso antiorario.</translation>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tacche - Attivate</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interruzioni - Attivate</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ in senso antiorario.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Incapace di aprire il file</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo di entità:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Seleziona oggetti</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Esporta</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selezione: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linea</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinea</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ in senso antiorario.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Disegna un ingranaggio</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ in senso antiorario.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>Errore formato in %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informazione</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
     </message>
 </context>
 <context>

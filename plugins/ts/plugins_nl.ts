@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Circelgereedschappen</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Geen cirkels geselecteerd.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>De diameter moet groter zijn dan 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Het geselecteerde object is geen cirkel.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referentiediameter (tekeneenheden):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Nieuwe diameter (tekeneenheden):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Nieuwe diameter voor gevonden cirkels (tekeneenheden):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Kies een bewerking (klik op een knop OF typ 1..3 en druk op Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Zoeken op diameter -&gt; VERPLAATSEN naar laag</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. DIAMETER wijzigen (cirkels selecteren)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Zoeken op diameter -&gt; DIAMETER wijzigen</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Typ 1..3 en druk op Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Geef de referentiediameter op:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Kies uit tekening</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Diameter invoeren</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Kies een referentiecirkel (linkermuisklik).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Venster (2 punten)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Eén voor één kiezen</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Vensterhoek 1 (klik om het punt te plaatsen)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Vensterhoek 2 (klik om het punt te plaatsen)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>De laagnaam is leeg.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Doellaag (kies een bestaande laag of typ een nieuwe):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Laagnaam:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Nog een cirkel selecteren?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klik op een cirkel om de diameter te wijzigen.
+Druk op Esc om de selectie te beëindigen.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Selecteer cirkels waarvan de diameter moet worden gewijzigd:
+
+LET OP: in deze LibreCAD-versie is meervoudige selectie door plug-ins onbetrouwbaar.
+Gebruik een van deze methoden:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filteren op laag?
+0 = nee (alle lagen)
+1 = ja (laag van de referentiecirkel, of huidige laag als de diameter is ingevoerd)
+2 = ja (een laagnaam kiezen of invoeren)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Geen zichtbare cirkels hebben hun middelpunt in het venster.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametertolerantie (tekeneenheden):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Voltooid.
+Referentiediameter: %1
+Tolerantie: %2
+Gecontroleerde cirkels: %3
+Aangevraagde updates: %4
+Nieuwe diameter: %5
+
+Cirkelrecords: voor %6, na %7
+Herhaalde cirkelgeometrie (afgerond): %8
+Logboek: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Voltooid.
+Aangevraagde updates: %1
+Ongewijzigde cirkels: %2
+Genegeerd (geen cirkels of ongeldige straal): %3
+Onzichtbare cirkels overgeslagen: %4
+Herhaalde identiteit of herhaalde afgeronde geometrie overgeslagen: %5
+
+Cirkelrecords: voor %6, na %7
+Herhaalde cirkelgeometrie (afgerond): %8
+Logboek: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Versnellingsplugin</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Selecteer het middelpunt van het tandwiel</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>Can&apos;t open the file %1</source>
         <translation>Kan het bestand %1 niet openen</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Puntenimport voorbereiden.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <source>MUST be a line, circle or arc</source>
         <translation>MOETEN een lijn, cirkel of boog zijn</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Selecteer een lijn, cirkel of boog en druk op Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selecteer slechts één object.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ tegen de klok in.</translation>
         <source>Inside</source>
         <translation>Binnen</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringen - aan</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Onderbrekingen - aan</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ tegen de klok in.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Kan bestand niet openen</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objecttype:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Objecten selecteren</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporteren</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selectie: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lijn</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylijn</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ tegen de klok in.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tandwiel tekenen</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ tegen de klok in.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>formaatfout in %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informatie</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
     </message>
 </context>
 <context>

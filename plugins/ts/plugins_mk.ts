@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Алатки за кругови</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Не е избран ниту еден круг.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Дијаметарот мора да биде поголем од 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Избраниот објект не е круг.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Референтен дијаметар (единици на цртежот):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Нов дијаметар (единици на цртежот):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Нов дијаметар на пронајдените кругови (единици на цртежот):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Изберете дејство (кликнете копче ИЛИ внесете 1..3 и притиснете Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Најди според дијаметар -&gt; ПРЕМЕСТИ на слој</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Смени ДИЈАМЕТАР (избери кружници)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Најди според дијаметар -&gt; смени ДИЈАМЕТАР</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Внесете 1..3 и притиснете Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Откажи</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Наведете референтен дијаметар:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Избери од цртежот</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Внеси дијаметар</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Изберете референтна кружница (лев клик).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Прозорец (2 точки)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Избери една по една</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Прв агол на прозорецот (кликнете за да ја зададете точката)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Втор агол на прозорецот (кликнете за да ја зададете точката)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Името на слојот е празно.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Целен слој (изберете постоен или внесете нов):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Име на слојот:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Да се избере уште една кружница?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Кликнете кружница за да го смените нејзиниот дијаметар.
+Притиснете Esc за да го завршите изборот.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Изберете ги кружниците чиј дијаметар треба да се смени:
+
+ЗАБЕЛЕШКА: Во оваа верзија на LibreCAD, повеќекратниот избор во приклучоците не е сигурен.
+Користете еден од овие начини:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Филтрирање по слој?
+0 = не (сите слоеви)
+1 = да (слојот на референтната кружница или тековниот слој ако е внесен дијаметар)
+2 = да (изберете или внесете име на слој)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ниту една видлива кружница нема центар во прозорецот.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Толеранција на дијаметарот (единици на цртежот):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Завршено.
+Референтен дијаметар: %1
+Толеранција: %2
+Проверени кружници: %3
+Побарани ажурирања: %4
+Нов дијаметар: %5
+
+Записи на кружници: пред %6, потоа %7
+Повторена геометрија на кружници (заокружена): %8
+Дневник: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Завршено.
+Побарани ажурирања: %1
+Непроменети кружници: %2
+Игнорирано (не се кружници или радиусот е невалиден): %3
+Прескокнати невидливи кружници: %4
+Прескокнато поради повторен идентификатор или повторена геометрија по заокружување: %5
+
+Записи на кружници: пред %6, потоа %7
+Повторена геометрија на кружници (заокружена): %8
+Дневник: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>Додаток за запчаници</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Изберете го центарот на запчаникот</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -179,7 +368,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Линија</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -249,7 +438,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>Површина</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -284,7 +473,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Текст</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -299,7 +488,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Име</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -625,6 +814,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Не може да ја отвори датотеката %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Информација</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Се подготвува увоз на точки.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Грешка</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -798,6 +999,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Мора да биде линија, круг или лак</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Изберете линија, кружница или лак и притиснете Enter.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Изберете само еден објект.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -891,6 +1100,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Внатре</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Ознаки - Вклучено</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Прекини - Вклучено</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -908,6 +1125,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Невозможно да се отвори датотека</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип на објект:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Изберете објекти</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експортирај</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Избор: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Линија</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полилинија</translation>
     </message>
 </context>
 <context>
@@ -1016,6 +1261,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>откажи</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Нацртај запчаник</translation>
     </message>
 </context>
 <context>
@@ -1151,6 +1400,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>форматирај грешки %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Информација</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Грешка</translation>
     </message>
 </context>
 <context>

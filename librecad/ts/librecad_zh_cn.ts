@@ -292,6 +292,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>无法闭合线段序列：定义的实体不足，或序列已闭合。</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>指定方向（x 或 y）或 [%1]</translation>
@@ -336,6 +341,10 @@ or [%2]</source>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="486"/>
         <source>Specify point or [%1]</source>
         <translation>指定点或 [%1]</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>无法撤销：已到达历史起点</translation>
     </message>
 </context>
 <context>
@@ -4236,6 +4245,80 @@ Auto-save disabled.</source>
         <source>&amp;Toolbars</source>
         <translation>工具栏(&amp;T)</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>纸张设置</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>纸张大小和/或页边距已更改！</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>是否将更改应用到当前图纸？</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>图纸设置：
+	大小：%1 x %2（%3）
+	页边距：%4、%5、%6、%7
+
+打印机设置：
+	大小：%8 x %9（%10）
+	页边距：%11、%12、%13、%14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>双击</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>右键单击</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+右键单击</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Shift+右键单击</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>鼠标</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>数位板</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>触控板</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>触摸屏</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>
@@ -7048,6 +7131,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <source>This will also include custom menus and toolbars. Continue?</source>
         <translation>这也将包括自定义菜单和工具栏。是否继续？</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>选择</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>
@@ -9375,6 +9463,39 @@ This action can NOT be undone.</source>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="648"/>
         <source>Blocks for removal:</source>
         <translation>要移除的块：</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>高亮项</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>虚拟图层背景</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>选中项背景</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>活动图层背景</translation>
+    </message>
+    <message>
+        <source>active row background</source>
+        <translation>活动行背景的</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>与筛选条件匹配的项目的</translation>
     </message>
 </context>
 <context>
@@ -13201,6 +13322,202 @@ Do you want to replace it?</source>
         <source>2.11mm</source>
         <translation>2.11 毫米</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>红色</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>深红色</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>黄色</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>深黄色</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>绿色</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>深绿色</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>蓝色</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>深蓝色</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>灰色</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>深灰色</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>浅灰色</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>青色</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>深青色</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>洋红色</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>深洋红色</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>黑/白</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>连续</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>点</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>虚线</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>点划线</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>无画笔</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>中心线</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>边界线</translation>
+    </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>点（极小）</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>点（小）</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>点（大）</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>虚线（极小）</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>虚线（小）</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>虚线（大）</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>点划线（极小）</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>点划线（小）</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>点划线（大）</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>中心线（极小）</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>中心线（小）</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>中心线（大）</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>边界线（极小）</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>边界线（小）</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>边界线（大）</translation>
+    </message>
+    <message>
+        <source>gold</source>
+        <translation>金色</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>橙色</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>粉色</translation>
+    </message>
+    <message>
+        <source>lightblue</source>
+        <translation>浅蓝</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>浅青</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>浅绿</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>浅黄</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation>白色</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>天蓝色</translation>
+    </message>
+    <message>
+        <source>brown</source>
+        <translation>棕色</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>深橙色</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -16244,6 +16561,11 @@ This block cannot be inserted.</source>
 <context>
     <name>RS_GraphicView</name>
     <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>请求的缩放系数超出范围，缩放未更改</translation>
+    </message>
+    <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
         <translation>草稿</translation>
@@ -17171,6 +17493,139 @@ This block cannot be inserted.</source>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
         <translation>更新</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>指定第一点</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>指定第二点</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>指定起点</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>指定第三点</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>选择第一条直线</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>选择第二条直线</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>指定插入点</translation>
+    </message>
+    <message>
+        <source>Select circle, arc or ellipse</source>
+        <translation>选择圆、圆弧或椭圆</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>选择直线</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>选择圆或弧</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>选择弧或椭圆弧</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>选择基准线</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>指定长度</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>设置中心点</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>设置外部点</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>选择初始点</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>选择直线</translation>
+    </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>选择要复制的实体</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>选择直线、圆弧或圆</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>指定角度</translation>
+    </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>选择第一条直线修剪后应保留的部分</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>设置圆角半径（外部，内部）</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>设置角数</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>选择间隙的终点</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>指定宽度</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>角数无效，应在 [3..99] 范围内</translation>
+    </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>无效的值</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>未选择直线</translation>
     </message>
 </context>
 </TS>

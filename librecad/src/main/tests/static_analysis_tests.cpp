@@ -5,12 +5,19 @@
 #include <memory>
 #include <utility>
 
+#include <QFileInfo>
+#include <QLibraryInfo>
+#include <QProcess>
+#include <QProcessEnvironment>
 #include <QScopeGuard>
+#include <QTranslator>
 #include <QtTest>
 #include <QtWidgets>
 
 #include "doc_plugin_interface.h"
 #include "dwgreader.h"
+#include "lc_actiongroupmanager.h"
+#include "widgetcreator.h"
 #include "lc_actiondrawrectangle2points.h"
 #include "lc_actiondrawrectangle3points.h"
 #include "lc_actionmodifylinejoin.h"
@@ -19,6 +26,7 @@
 #include "lc_layertreeview.h"
 #include "lc_layertreewidget.h"
 #include "lc_storepackage.h"
+#include "lc_widgetfactory.h"
 #include "lc_widgetoptionsdialog.h"
 #include "picfile.h"
 #include "qc_applicationwindow.h"
@@ -26,8 +34,12 @@
 #include "qg_actionhandler.h"
 #include "qg_commandedit.h"
 #include "qg_commandwidget.h"
+#include "qg_colorbox.h"
+#include "qg_widthbox.h"
 #include "qg_dlghatch.h"
+#include "qg_dlgimageoptions.h"
 #include "qg_dlgoptionsdrawing.h"
+#include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
 #include "rs_block.h"
 #include "rs_circle.h"
@@ -53,6 +65,19 @@
 #include "rs_system.h"
 
 namespace {
+
+class ImageAutoTranslator : public QTranslator {
+public:
+    explicit ImageAutoTranslator(QString value) : value(std::move(value)) {}
+    bool isEmpty() const override { return false; }
+    QString translate(const char* context, const char* source, const char*, int) const override
+    {
+        return qstrcmp(context, "QG_ImageOptionsDialog") == 0 && qstrcmp(source, "auto") == 0
+            ? value : QString();
+    }
+private:
+    QString value;
+};
 
 class LoopContainer : public RS_EntityContainer {
 public:
@@ -236,6 +261,390 @@ class LC_StaticAnalysisTests : public QObject {
     }
 
 private slots:
+    void imageExportAutoRespectsTranslation()
+    {
+        // RS_Settings caches by bare key across groups. A separate test process
+        // keeps its cache and settings changes out of the rest of this suite.
+        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") != 1) {
+            QProcess process;
+            auto environment = QProcessEnvironment::systemEnvironment();
+            environment.insert("LIBRECAD_TEST_IMAGE_AUTO_CHILD", "1");
+            process.setProcessEnvironment(environment);
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.start(QCoreApplication::applicationFilePath(), {"imageExportAutoRespectsTranslation"});
+            QVERIFY2(process.waitForFinished(60000), qPrintable(process.errorString()));
+            const QByteArray output = process.readAll();
+            QVERIFY2(process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0, output.constData());
+            return;
+        }
+
+        ImageAutoTranslator first(QString::fromUtf8("تلقائي"));
+        ImageAutoTranslator second(QString::fromUtf8("αυτόματο"));
+        const auto cleanup = qScopeGuard([&] {
+            QCoreApplication::removeTranslator(&first);
+            QCoreApplication::removeTranslator(&second);
+        });
+        const auto setResolution = [](const QString& value) {
+            RS_SETTINGS->beginGroup("/Export");
+            RS_SETTINGS->writeEntry("/UseResolution", 1);
+            RS_SETTINGS->writeEntry("/Resolution", value);
+            RS_SETTINGS->endGroup();
+        };
+        const auto savedResolution = [] {
+            RS_SETTINGS->beginGroup("/Export");
+            const QString value = RS_SETTINGS->readEntry("/Resolution");
+            RS_SETTINGS->endGroup();
+            return value;
+        };
+
+        // The original English interface continues to select and save auto.
+        setResolution("1");
+        {
+            QG_ImageOptionsDialog dialog;
+            dialog.setGraphicSize(RS_Vector(100, 50));
+            QCOMPARE(dialog.cbResolution->itemText(0), QString("auto"));
+            dialog.leWidth->setText("321");
+            QCOMPARE(dialog.cbResolution->currentText(), QString("auto"));
+            QCOMPARE(dialog.getSize(), QSize(321, 50));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        QVERIFY(QCoreApplication::installTranslator(&first));
+        setResolution("1");
+        {
+            QG_ImageOptionsDialog dialog;
+            dialog.setGraphicSize(RS_Vector(100, 50));
+            QCOMPARE(dialog.cbResolution->itemText(0), QString::fromUtf8("تلقائي"));
+            dialog.leWidth->setText("321");
+            QCOMPARE(dialog.cbResolution->currentText(), dialog.cbResolution->itemText(0));
+            QCOMPARE(dialog.getSize(), QSize(321, 50));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        // Stored English auto is locale-independent when a dialog is reopened.
+        QVERIFY(QCoreApplication::removeTranslator(&first));
+        QVERIFY(QCoreApplication::installTranslator(&second));
+        setResolution("auto");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->currentText(), QString::fromUtf8("αυτόματο"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        // An editable value is not auto merely because the combo's index was auto.
+        setResolution("auto");
+        {
+            QG_ImageOptionsDialog dialog;
+            dialog.cbResolution->setEditText("2+3");
+            QCOMPARE(dialog.cbResolution->currentText(), QString("2+3"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("2+3"));
+        }
+        setResolution("2");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->currentText(), QString("2"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("2"));
+        }
+    }
+
+    void translatedActionCategoriesRetainTheirActions()
+    {
+        const QString lrelease = QLibraryInfo::location(QLibraryInfo::BinariesPath) + "/lrelease";
+        if (!QFileInfo::exists(lrelease) && !QFileInfo::exists(lrelease + ".exe")) {
+            QSKIP("Qt lrelease is not installed");
+        }
+        for (const QString& locale : {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("es_do")}) {
+            const QString ts = QFINDTESTDATA("../../../ts/librecad_" + locale + ".ts");
+            QVERIFY2(!ts.isEmpty(), "Could not find translation catalog");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("category_" + locale + ".qm")});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+        }
+
+        QTranslator french, spanishBase, spanishRegional;
+        QVERIFY(french.load(directory.filePath("category_fr.qm")));
+        QVERIFY(spanishBase.load(directory.filePath("category_es.qm")));
+        QVERIFY(spanishRegional.load(directory.filePath("category_es_do.qm")));
+        const auto removeTranslators = qScopeGuard([&] {
+            qApp->removeTranslator(&spanishRegional);
+            qApp->removeTranslator(&spanishBase);
+            qApp->removeTranslator(&french);
+        });
+        const QString settingsGroup = QStringLiteral("CategoryTranslationTest");
+        QSettings settings;
+        settings.remove(settingsGroup);
+        const auto removeSettings = qScopeGuard([&] { settings.remove(settingsGroup); });
+        auto* window = QC_ApplicationWindow::getAppWindow().get();
+        QVERIFY(window != nullptr);
+        const QStringList ids{"category-file-action", "category-edit-action", "category-view-action", "category-line-action"};
+
+        const auto exercise = [&](const QStringList& expected, bool create) {
+            LC_ActionGroupManager manager(window);
+            const QList<QActionGroup*> groups{manager.file, manager.edit, manager.view, manager.line};
+            QMap<QString, QAction*> actions;
+            for (int i = 0; i < groups.size(); ++i) {
+                QCOMPARE(groups.at(i)->objectName(), expected.at(i));
+                auto* action = new QAction(ids.at(i), &manager);
+                action->setObjectName(ids.at(i));
+                groups.at(i)->addAction(action);
+                actions.insert(ids.at(i), action);
+            }
+            const auto categories = manager.allGroups();
+            QCOMPARE(categories.size(), 21);
+            QVERIFY(!categories.contains(QCoreApplication::translate("QObject", "All")));
+            WidgetCreator creator(nullptr, actions, categories);
+            creator.addCustomWidgets(settingsGroup);
+            auto* list = creator.findChild<QListWidget*>("offered_actions");
+            auto* combo = creator.findChild<QComboBox*>("combo");
+            QVERIFY(list != nullptr);
+            QVERIFY(combo != nullptr);
+            if (create) {
+                for (int i = 0; i < groups.size(); ++i) {
+                    QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(i))));
+                    QCOMPARE(list->count(), 1);
+                    QCOMPARE(list->item(0)->whatsThis(), ids.at(i));
+                }
+                const QString all = QCoreApplication::translate("QObject", "All");
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, all)));
+                QCOMPARE(list->count(), 4);
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(0))));
+                list->setCurrentRow(0);
+                QVERIFY(QMetaObject::invokeMethod(&creator, "addChosenAction"));
+                combo->setEditText("sample");
+                QVERIFY(QMetaObject::invokeMethod(&creator, "createWidget"));
+                QCOMPARE(settings.value(settingsGroup + "/sample").toStringList(), QStringList{ids.at(0)});
+            } else {
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setLists", Q_ARG(QString, QStringLiteral("sample"))));
+                QCOMPARE(creator.getChosenActions(), QStringList{ids.at(0)});
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(1))));
+                QCOMPARE(list->count(), 1);
+                QCOMPARE(list->item(0)->whatsThis(), ids.at(1));
+            }
+        };
+
+        QVERIFY(qApp->installTranslator(&french));
+        exercise({QString::fromUtf8("Fichier"), QString::fromUtf8("Édition"), QString::fromUtf8("Vue"), QString::fromUtf8("Ligne")}, true);
+        QVERIFY(qApp->removeTranslator(&french));
+        QVERIFY(qApp->installTranslator(&spanishBase));
+        QVERIFY(qApp->installTranslator(&spanishRegional));
+        exercise({QString::fromUtf8("Archivo"), QString::fromUtf8("Editar"), QString::fromUtf8("Ver"), QString::fromUtf8("Línea")}, false);
+    }
+
+    void regionalTranslationsUseBaseAndRegionalCatalogs()
+    {
+        const QString lrelease = QLibraryInfo::location(QLibraryInfo::BinariesPath) + "/lrelease";
+        if (!QFileInfo::exists(lrelease) && !QFileInfo::exists(lrelease + ".exe")) {
+            QSKIP("Qt lrelease is not installed");
+        }
+
+        const auto compile = [&](const QString& locale, const QByteArray& messages) {
+            const QString ts = directory.filePath("librecad_" + locale + ".ts");
+            QFile file(ts);
+            if (!file.open(QIODevice::WriteOnly)) return false;
+            const QByteArray xml = QByteArray("<?xml version=\"1.0\"?><TS version=\"2.1\" language=\"") +
+                locale.toUtf8() + "\"><context><name>QG_SnapToolBar</name>" + messages + "</context></TS>";
+            if (file.write(xml) != xml.size()) return false;
+            file.close();
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("librecad_" + locale + ".qm")});
+            return process.waitForFinished(30000) && process.exitStatus() == QProcess::NormalExit &&
+                   process.exitCode() == 0;
+        };
+        QVERIFY(compile("zz", "<message><source>Snap on grid</source><translation>base grid</translation></message>"
+                              "<message><source>Snap Center</source><translation>base center</translation></message>"
+                              "<message><source>Free Snap</source><translation>base free</translation></message>"
+                              "</context><context><name>QObject</name>"
+                              "<message><source>Widgets</source><translation>translated widgets</translation></message>"
+                              "<message><source>Information</source><translation>translated information</translation></message>"
+                              "<message><source>- Unchanged -</source><translation>translated unchanged</translation></message>"
+                              "<message><source>By Block</source><translation>translated by block</translation></message>"
+                              "<message><source>Default</source><translation>translated default</translation></message>"
+                              "<message><source>0.00mm</source><translation>translated numerical width</translation></message>"
+                              "</context><context><name>QG_WidthBox</name>"
+                              "<message><source>By Layer</source><translation>translated by layer</translation></message>"
+                              "</context><context><name>QC_ApplicationWindow</name>"
+                              "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"
+                              "</context><context><name>QG_DlgOptionsGeneral</name>"
+                              "<message><source>Please restart the application to apply all changes.</source><translation>translated restart</translation></message>"));
+        QVERIFY(compile("zz_xx", "<message><source>Snap on grid</source><translation>regional grid</translation></message>"));
+
+        RS_SETTINGS->beginGroup("/Paths");
+        RS_SETTINGS->writeEntry("/Translations", directory.path());
+        RS_SETTINGS->endGroup();
+        const auto cleanup = qScopeGuard([] {
+            RS_SYSTEM->loadTranslation("en", "en");
+            RS_SETTINGS->beginGroup("/Paths");
+            RS_SETTINGS->writeEntry("/Translations", QString());
+            RS_SETTINGS->endGroup();
+        });
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("regional grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("base center"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
+        // Command translations retain their existing regional-only behavior.
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("Snap Center"));
+        // When the regional command file is absent, QTranslator retains its
+        // existing filename fallback to the base catalog.
+        RS_SYSTEM->loadTranslation("zz_YY", "zz_YY");
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
+        // Width labels must be translated after installation, not during static initialization.
+        QG_WidthBox translatedWidth(true, true);
+        const auto widthText = [](const QG_WidthBox& box, RS2::LineWidth width) {
+            return box.itemText(box.findData(static_cast<int>(width)));
+        };
+        QCOMPARE(widthText(translatedWidth, RS2::WidthUnchanged), QString("translated unchanged"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthByLayer), QString("translated by layer"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthByBlock), QString("translated by block"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthDefault), QString("translated default"));
+        QCOMPARE(widthText(translatedWidth, RS2::Width00), QString("translated numerical width"));
+        translatedWidth.setWidth(RS2::WidthByBlock);
+        QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
+        RS_SYSTEM->loadTranslation("en", "en");
+        QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
+        QCOMPARE(translatedWidth.currentData().toInt(), static_cast<int>(RS2::WidthByBlock));
+        QG_WidthBox englishWidth(true, true);
+        QCOMPARE(widthText(englishWidth, RS2::WidthByLayer), QString("By Layer"));
+        englishWidth.setWidth(RS2::WidthByLayer);
+        QCOMPARE(englishWidth.getWidth(), RS2::WidthByLayer);
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
+        // Real catalogs contain compact English aliases as well as translated labels.
+        const QStringList realCatalogs{
+            QFINDTESTDATA("../../../ts/librecad_it.ts"),
+            QFINDTESTDATA("../../../ts/librecad_ko.ts")
+        };
+        for (const QString& ts : realCatalogs) {
+            QVERIFY2(!ts.isEmpty(), "Could not find real translation catalog");
+            const QString qm = directory.filePath(QFileInfo(ts).completeBaseName() + "-real.qm");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", qm});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+            QTranslator translator;
+            QVERIFY(translator.load(qm));
+            QVERIFY(qApp->installTranslator(&translator));
+            const auto removeTranslator = qScopeGuard([&] { qApp->removeTranslator(&translator); });
+
+            QG_ColorBox realColors(true, true);
+            for (const auto& color : {std::make_pair("Red", Qt::red), std::make_pair("Gray", Qt::gray), std::make_pair("Blue", Qt::blue)}) {
+                const QString label = translator.translate("QG_ColorBox", color.first);
+                QVERIFY(!label.isEmpty());
+                QVERIFY(label != QString::fromLatin1(color.first));
+                const int index = realColors.findText(label);
+                QVERIFY(index >= 0);
+                QCOMPARE(realColors.itemData(index).value<QColor>(), QColor(color.second));
+            }
+
+            QG_WidthBox realWidth(true, true);
+            const QString byLayer = translator.translate("QG_WidthBox", "By Layer");
+            const QString byBlock = translator.translate("QObject", "By Block");
+            const QString unchanged = translator.translate("QObject", "- Unchanged -");
+            QVERIFY(!byLayer.isEmpty());
+            QVERIFY(!byBlock.isEmpty());
+            QVERIFY(!unchanged.isEmpty());
+            QVERIFY(byLayer != QStringLiteral("By Layer"));
+            QVERIFY(byBlock != QStringLiteral("By Block"));
+            QVERIFY(unchanged != QStringLiteral("- Unchanged -"));
+            QCOMPARE(widthText(realWidth, RS2::WidthByLayer), byLayer);
+            QCOMPARE(widthText(realWidth, RS2::WidthByBlock), byBlock);
+            QCOMPARE(widthText(realWidth, RS2::WidthUnchanged), unchanged);
+
+            const char* closeError = "Cannot close sequence of lines: Not enough entities defined yet, or already closed.";
+            const char* zoomError = "Requested zooming factor out of range. Zooming not changed";
+            for (const auto& message : {std::make_pair("LC_ActionDrawLineSnake", closeError),
+                                        std::make_pair("RS_GraphicView", zoomError)}) {
+                const QString translated = translator.translate(message.first, message.second);
+                QVERIFY(!translated.isEmpty());
+                QVERIFY(translated != QString::fromUtf8(message.second));
+                QCOMPARE(QCoreApplication::translate(message.first, message.second), translated);
+            }
+        }
+
+        // Production lrelease includes existing unfinished Lao drafts.
+        const QString laoTs = QFINDTESTDATA("../../../ts/librecad_lo.ts");
+        QVERIFY2(!laoTs.isEmpty(), "Could not find Lao translation catalog");
+        const QString laoQm = directory.filePath("librecad_lo-finished.qm");
+        QProcess laoCompile;
+        laoCompile.start(lrelease, {laoTs, "-qm", laoQm});
+        QVERIFY(laoCompile.waitForFinished(30000));
+        QCOMPARE(laoCompile.exitStatus(), QProcess::NormalExit);
+        QCOMPARE(laoCompile.exitCode(), 0);
+        QTranslator lao;
+        QVERIFY(lao.load(laoQm));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&File"), QString::fromUtf8(u8"&ໄຟລ໌"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&Edit"), QString::fromUtf8(u8"&ແກ້ໄຂ"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&View"), QString::fromUtf8(u8"&ມຸມມອງ"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&ເສັ້ນຕໍ່ເນື່ອງ"));
+        QCOMPARE(lao.translate("LC_WidgetFactory", "Dimensions"), QString::fromUtf8(u8"ການບອກຂະໜາດ"));
+
+        // Production lrelease keeps unfinished entries. Check the real regional
+        // catalog alongside the base catalog so English regional values cannot
+        // shadow these translated menus and missing entries still fall back.
+        for (const QString& locale : {QStringLiteral("es"), QStringLiteral("es_do")}) {
+            const QString ts = QFINDTESTDATA("../../../ts/librecad_" + locale + ".ts");
+            QVERIFY2(!ts.isEmpty(), "Could not find Spanish translation catalog");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("librecad_" + locale + ".qm")});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+        }
+        QTranslator spanishBase;
+        QVERIFY(spanishBase.load(directory.filePath("librecad_es.qm")));
+        const char* closeSequence = "Cannot close sequence of lines: Not enough entities defined yet, or already closed.";
+        const QString baseCloseSequence = spanishBase.translate("LC_ActionDrawLineSnake", closeSequence);
+        QVERIFY(!baseCloseSequence.isEmpty());
+        RS_SYSTEM->loadTranslation("es_DO", "es_DO");
+        QG_ColorBox spanishColors(true, true);
+        for (const auto& color : {std::make_pair("Rojo", Qt::red), std::make_pair("Gris", Qt::gray), std::make_pair("Azul", Qt::blue)}) {
+            const int index = spanishColors.findText(QString::fromUtf8(color.first));
+            QVERIFY(index >= 0);
+            QCOMPARE(spanishColors.itemData(index).value<QColor>(), QColor(color.second));
+        }
+        QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&Polilínea"));
+        QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Commands"), QString::fromUtf8(u8"&Comandos"));
+        QCOMPARE(QCoreApplication::translate("LC_ActionDrawLineSnake", closeSequence), baseCloseSequence);
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
+        // Menu titles must use their catalog contexts, not hard-coded English.
+        auto* window = QC_ApplicationWindow::getAppWindow().get();
+        QMap<QString, QAction*> actions;
+        for (auto* action : window->findChildren<QAction*>()) {
+            if (!action->objectName().isEmpty()) actions.insert(action->objectName(), action);
+        }
+        QMenuBar menuBar;
+        LC_WidgetFactory factory(window, actions, nullptr);
+        factory.createMenus(&menuBar);
+        auto* widgets = [&]() -> QMenu* {
+            for (auto* action : menuBar.actions()) {
+                if (action->text() == "translated widgets") return action->menu();
+            }
+            return nullptr;
+        }();
+        QVERIFY(widgets);
+        bool foundDockAreas = false;
+        for (auto* action : widgets->actions()) {
+            if (action->text() == "translated dock areas") foundDockAreas = true;
+        }
+        QVERIFY(foundDockAreas);
+
+        QCOMPARE(QCoreApplication::translate("QG_DlgOptionsGeneral", "Please restart the application to apply all changes."),
+                 QString("translated restart"));
+        QCOMPARE(QCoreApplication::translate("QObject", "Information"), QString("translated information"));
+
+
+    }
+
     void initTestCase()
     {
         QVERIFY(directory.isValid());
@@ -259,6 +668,10 @@ private slots:
     void cleanupTestCase()
     {
         QC_ApplicationWindow::getAppWindow().reset();
+        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") == 1) {
+            QSettings settings(qApp->organizationName(), qApp->applicationName());
+            settings.clear();
+        }
     }
 
     void selectionWithoutView()

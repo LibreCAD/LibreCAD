@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Alat Lingkaran</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Tidak ada lingkaran yang dipilih.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diameter harus lebih besar dari 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Entitas yang dipilih bukan lingkaran.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diameter acuan (satuan gambar):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diameter baru (satuan gambar):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diameter baru untuk lingkaran yang ditemukan (satuan gambar):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Pilih operasi (klik tombol ATAU ketik 1..3 dan tekan Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Cari berdasarkan diameter -&gt; PINDAHKAN ke lapisan</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Ubah DIAMETER (pilih lingkaran)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Cari berdasarkan diameter -&gt; ubah DIAMETER</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Ketik 1..3 dan tekan Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Tentukan diameter acuan:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Pilih dari gambar</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Masukkan diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Pilih lingkaran acuan (klik kiri).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Jendela (2 titik)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Pilih satu per satu</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Sudut pertama jendela (klik untuk menentukan titik)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Sudut kedua jendela (klik untuk menentukan titik)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Nama lapisan kosong.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Lapisan tujuan (pilih yang ada atau ketik yang baru):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nama lapisan:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Pilih lingkaran lain?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klik lingkaran untuk mengubah diameternya.
+Tekan Esc untuk menyelesaikan pemilihan.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Pilih lingkaran yang diameternya akan diubah:
+
+CATATAN: Pada versi LibreCAD ini, pemilihan ganda oleh plugin tidak andal.
+Gunakan salah satu metode berikut:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filter berdasarkan lapisan?
+0 = tidak (semua lapisan)
+1 = ya (lapisan lingkaran acuan, atau lapisan aktif jika diameter dimasukkan)
+2 = ya (pilih atau masukkan nama lapisan)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Tidak ada lingkaran terlihat yang pusatnya berada di dalam jendela.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Toleransi diameter (satuan gambar):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Selesai.
+Diameter acuan: %1
+Toleransi: %2
+Lingkaran diperiksa: %3
+Pembaruan diminta: %4
+Diameter baru: %5
+
+Catatan lingkaran: sebelum %6, sesudah %7
+Geometri lingkaran berulang (dibulatkan): %8
+Log: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Selesai.
+Pembaruan diminta: %1
+Lingkaran tidak berubah: %2
+Diabaikan (bukan lingkaran atau jari-jari tidak valid): %3
+Lingkaran tak terlihat dilewati: %4
+Dilewati karena identitas berulang atau geometri berulang setelah pembulatan: %5
+
+Catatan lingkaran: sebelum %6, sesudah %7
+Geometri lingkaran berulang (dibulatkan): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -110,6 +295,10 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Pengaya gear</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Pilih pusat roda gigi</translation>
     </message>
 </context>
 <context>
@@ -300,7 +489,7 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nama</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Can&apos;t open the file %1</source>
         <translation>Tidak dapat membuka berkas %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informasi</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Menyiapkan impor titik.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>MUST be a line, circle or arc</source>
         <translation>HARUS berupa garis, lingkaran, atau busur</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Pilih garis, lingkaran, atau busur dan tekan Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Pilih hanya satu entitas.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -896,6 +1105,14 @@ berlawanan arah jarum jam.</translation>
         <source>Inside</source>
         <translation>Di dalam</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Tanda - Hidup</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pemisah - Hidup</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -913,6 +1130,34 @@ berlawanan arah jarum jam.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Tidak dapat membuka file</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Jenis entitas:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Pilih objek</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspor</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Terpilih: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Titik</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Garis</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Poli Garis</translation>
     </message>
 </context>
 <context>
@@ -1021,6 +1266,10 @@ berlawanan arah jarum jam.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Gambar roda gigi</translation>
     </message>
 </context>
 <context>
@@ -1156,6 +1405,14 @@ berlawanan arah jarum jam.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>terjadi kesalahan format di %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informasi</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
     </message>
 </context>
 <context>

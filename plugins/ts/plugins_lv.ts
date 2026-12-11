@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Apļu rīki</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Nav atlasīta neviena riņķa līnija.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diametram jābūt lielākam par 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Atlasītais objekts nav riņķa līnija.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Atsauces diametrs (rasējuma vienībās):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Jaunais diametrs (rasējuma vienībās):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Atrasto riņķa līniju jaunais diametrs (rasējuma vienībās):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Izvēlieties darbību (noklikšķiniet uz pogas VAI ievadiet 1..3 un nospiediet Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Meklēt pēc diametra -&gt; PĀRVIETOT uz slāni</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Mainīt DIAMETRU (atlasīt riņķa līnijas)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Meklēt pēc diametra -&gt; mainīt DIAMETRU</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Ievadiet 1..3 un nospiediet Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Norādiet atsauces diametru:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Izvēlēties rasējumā</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Ievadīt diametru</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Izvēlieties atsauces riņķa līniju (kreisais klikšķis).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Logs (2 punkti)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Izvēlēties pa vienam</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Loga pirmais stūris (noklikšķiniet, lai norādītu punktu)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Loga otrais stūris (noklikšķiniet, lai norādītu punktu)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Slāņa nosaukums ir tukšs.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mērķa slānis (izvēlieties esošu vai ierakstiet jaunu):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Slāņa nosaukums:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Vai atlasīt vēl vienu riņķa līniju?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Noklikšķiniet uz riņķa līnijas, lai mainītu tās diametru.
+Nospiediet Esc, lai beigtu atlasi.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Atlasiet riņķa līnijas, kuru diametrs jāmaina:
+
+PIEZĪME: šajā LibreCAD versijā vairākatlase spraudņos nav uzticama.
+Izmantojiet kādu no šīm metodēm:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrēt pēc slāņa?
+0 = nē (visi slāņi)
+1 = jā (atsauces riņķa līnijas slānis vai pašreizējais slānis, ja diametrs tika ievadīts)
+2 = jā (izvēlēties vai ievadīt slāņa nosaukumu)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Nevienas redzamas riņķa līnijas centrs neatrodas logā.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametra pielaide (rasējuma vienībās):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Pabeigts.
+Atsauces diametrs: %1
+Pielaide: %2
+Pārbaudītās riņķa līnijas: %3
+Pieprasītie atjauninājumi: %4
+Jaunais diametrs: %5
+
+Riņķa līniju ieraksti: pirms %6, pēc %7
+Atkārtota riņķa līniju ģeometrija (noapaļota): %8
+Žurnāls: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Pabeigts.
+Pieprasītie atjauninājumi: %1
+Nemainītas riņķa līnijas: %2
+Ignorēts (nav riņķa līnija vai nederīgs rādiuss): %3
+Izlaistas neredzamas riņķa līnijas: %4
+Izlaists atkārtota identifikatora vai pēc noapaļošanas atkārtotas ģeometrijas dēļ: %5
+
+Riņķa līniju ieraksti: pirms %6, pēc %7
+Atkārtota riņķa līniju ģeometrija (noapaļota): %8
+Žurnāls: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>Gear plugin</source>
         <translation>Zobratu spraudnis</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izvēlieties zobrata centru</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Līnija</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -285,7 +474,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Teksts</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="186"/>
@@ -295,7 +484,7 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nosaukums</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>Can&apos;t open the file %1</source>
         <translation>Nevar atvērt datni %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Tiek gatavota punktu importēšana.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mēr
         <source>MUST be a line, circle or arc</source>
         <translation>Jābūt līnijai, aplim vai lokam</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Atlasiet līniju, riņķa līniju vai loku un nospiediet taustiņu Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Atlasiet tikai vienu objektu.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <source>Inside</source>
         <translation>Iekšā</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Atzīmes - ieslēgtas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pārtraukumi - ieslēgti</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Neizdevās atvērt failu</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekta tips:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Atlasiet objektus</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportēt</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Atlase: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkts</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Līnija</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilīnija</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <location filename="../gear/gear.cpp" line="133"/>
         <source>Number of segments to draw (interference)</source>
         <translation>Uzzīmējamo segmentu skaits (traucējumi)</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zīmēt zobratu</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>formāta kļūda %1.</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
     </message>
 </context>
 <context>

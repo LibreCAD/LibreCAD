@@ -16,7 +16,192 @@
         <location filename="../circletools/circletools.cpp" line="50"/>
         <location filename="../circletools/circletools.cpp" line="56"/>
         <source>CircleTools</source>
-        <translation type="unfinished"></translation>
+        <translation>כלי מעגלים</translation>
+    </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>לא נבחרו מעגלים.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>הקוטר חייב להיות גדול מ־0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>הישות שנבחרה אינה מעגל.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>קוטר ייחוס (יחידות השרטוט):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>קוטר חדש (יחידות השרטוט):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>קוטר חדש למעגלים שנמצאו (יחידות השרטוט):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>בחרו פעולה (לחצו על כפתור או הקלידו 1..3 והקישו Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. חיפוש לפי קוטר -&gt; העברה לשכבה</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. שינוי קוטר (בחירת מעגלים)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. חיפוש לפי קוטר -&gt; שינוי קוטר</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>הקלידו 1..3 והקישו Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ביטול</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>יש לציין קוטר ייחוס:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>בחירה מהשרטוט</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>הזנת קוטר</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>יש לבחור מעגל ייחוס (לחיצה שמאלית).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>חלון (2 נקודות)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>בחירה אחת אחת</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>פינה ראשונה של החלון (לחצו לקביעת הנקודה)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>פינה שנייה של החלון (לחצו לקביעת הנקודה)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>שם השכבה ריק.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>שכבת יעד (בחרו שכבה קיימת או הקלידו שם חדש):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>שם השכבה:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>לבחור מעגל נוסף?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>לחצו על מעגל כדי לשנות את קוטרו.
+הקישו Esc לסיום הבחירה.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>בחרו מעגלים שקוטרם ישתנה:
+
+הערה: בגרסה זו של LibreCAD, בחירה מרובה בתוספים אינה אמינה.
+השתמשו באחת מהשיטות הבאות:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>לסנן לפי שכבה?
+0 = לא (כל השכבות)
+1 = כן (שכבת מעגל הייחוס, או השכבה הנוכחית אם הקוטר הוזן ידנית)
+2 = כן (בחירה או הזנה של שם שכבה)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>לא נמצאו מעגלים גלויים שמרכזם בתוך החלון.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>סבולת הקוטר (יחידות שרטוט):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>הסתיים.
+קוטר ייחוס: %1
+סבולת: %2
+מעגלים שנבדקו: %3
+עדכונים שהתבקשו: %4
+קוטר חדש: %5
+
+רשומות מעגלים: לפני %6, אחרי %7
+גאומטריית מעגלים חוזרת (מעוגלת): %8
+יומן: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>הסתיים.
+עדכונים שהתבקשו: %1
+מעגלים שלא השתנו: %2
+התעלמות (לא מעגלים או רדיוס לא תקין): %3
+מעגלים בלתי נראים שדולגו: %4
+דולגו עקב מזהה חוזר או גאומטריה חוזרת לאחר עיגול: %5
+
+רשומות מעגלים: לפני %6, אחרי %7
+גאומטריית מעגלים חוזרת (מעוגלת): %8
+יומן: %9</translation>
     </message>
 </context>
 <context>
@@ -110,6 +295,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>פלאגין גלגל שיניים</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>בחרו את מרכז גלגל השיניים</translation>
     </message>
 </context>
 <context>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>לא ניתן לפתוח את הקובץ %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>מידע</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>הכנה לייבוא נקודות.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>שגיאה</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>חייב להיות קו, מעגל או קשת</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>בחר קו, מעגל או קשת ולחץ Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>בחר ישות אחת בלבד.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>פנימי</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>סימונים - מופעלים</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>שבירה - מופעלת</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>לא ניתן לפתוח קובץ</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>סוג ישות:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>בחר אובייקטים</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ייצוא</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>בחירה: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>נקודה</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>קו</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>פוליליין</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>בטל</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ציור גלגל שיניים</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>שגיאת פורמט ב-%1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>מידע</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>שגיאה</translation>
     </message>
 </context>
 <context>

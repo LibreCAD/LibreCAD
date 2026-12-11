@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Cirkelværktøjer</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Ingen cirkler er valgt.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Diameteren skal være større end 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Det valgte objekt er ikke en cirkel.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referencediameter (tegneenheder):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Ny diameter (tegneenheder):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Ny diameter for fundne cirkler (tegneenheder):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Vælg handling (klik på en knap ELLER skriv 1..3 og tryk på Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Find efter diameter -&gt; FLYT til lag</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Skift DIAMETER (vælg cirkler)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Find efter diameter -&gt; skift DIAMETER</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Skriv 1..3 og tryk på Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Angiv referencediameter:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Vælg fra tegningen</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Indtast diameter</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Vælg en referencecirkel (venstreklik).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Vindue (2 punkter)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Vælg én ad gangen</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Vinduets første hjørne (klik for at angive punktet)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Vinduets andet hjørne (klik for at angive punktet)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Lagnavnet er tomt.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Mållag (vælg et eksisterende lag eller skriv et nyt):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Lagnavn:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Vælg endnu en cirkel?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Klik på en cirkel for at ændre dens diameter.
+Tryk på Esc for at afslutte valget.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Vælg de cirkler, hvis diameter skal ændres:
+
+BEMÆRK: I denne LibreCAD-version er plugins’ flervalg upålideligt.
+Brug en af disse metoder:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrer efter lag?
+0 = nej (alle lag)
+1 = ja (referencecirklens lag eller det aktuelle lag, hvis diameteren blev indtastet)
+2 = ja (vælg eller indtast et lagnavn)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Ingen synlige cirkler har centrum i vinduet.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Diametertolerance (tegneenheder):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Færdig.
+Referencediameter: %1
+Tolerance: %2
+Kontrollerede cirkler: %3
+Anmodede opdateringer: %4
+Ny diameter: %5
+
+Cirkelposter: før %6, efter %7
+Gentaget cirkelgeometri (afrundet): %8
+Log: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Færdig.
+Anmodede opdateringer: %1
+Uændrede cirkler: %2
+Ignoreret (ikke cirkler eller ugyldig radius): %3
+Usynlige cirkler sprunget over: %4
+Gentaget identitet eller gentaget afrundet geometri sprunget over: %5
+
+Cirkelposter: før %6, efter %7
+Gentaget cirkelgeometri (afrundet): %8
+Log: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -106,6 +291,10 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Tandhjulsplugin</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vælg tandhjulets centrum</translation>
     </message>
 </context>
 <context>
@@ -281,7 +470,7 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Tekst</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -296,7 +485,7 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -622,6 +811,14 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>Can&apos;t open the file %1</source>
         <translation>Kan ikke åbne filen %1.</translation>
     </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Forbereder import af punkter.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -795,6 +992,14 @@ Hvis &apos;Angiv først basispunkterne&apos; er markeret, vil Justér bede om ju
         <source>MUST be a line, circle or arc</source>
         <translation>SKAL være en linje, cirkel eller bue</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Vælg en linje, cirkel eller bue, og tryk på Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vælg kun ét objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -871,7 +1076,7 @@ mod uret.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Ticks</translation>
+        <translation>Markeringer</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -893,6 +1098,14 @@ mod uret.</translation>
         <source>Inside</source>
         <translation>Indenfor</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Markeringer - Slået til</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Afbrydelser - Slået til</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -910,6 +1123,34 @@ mod uret.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Kan ikke åbne fil</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttype:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vælg objekter</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporter</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Udvalg: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linje</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinje</translation>
     </message>
 </context>
 <context>
@@ -1018,6 +1259,10 @@ mod uret.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Tegn et tandhjul</translation>
     </message>
 </context>
 <context>
@@ -1154,6 +1399,10 @@ mod uret.</translation>
         <source>format error in %1</source>
         <translation>formatfejl i %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
@@ -1234,7 +1483,7 @@ Brug t eller x i din ligning som en variabel / parameter.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>SplinePoints</translation>
+        <translation>Spline gennem punkter</translation>
     </message>
 </context>
 <context>

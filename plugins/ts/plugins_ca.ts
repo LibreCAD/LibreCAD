@@ -20,6 +20,191 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
         <source>CircleTools</source>
         <translation>Eines de cercle</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>No s’ha seleccionat cap circumferència.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>El diàmetre ha de ser superior a 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>L’entitat seleccionada no és una circumferència.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Diàmetre de referència (unitats del dibuix):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Diàmetre nou (unitats del dibuix):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Diàmetre nou de les circumferències trobades (unitats del dibuix):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Trieu una operació (feu clic en un botó O escriviu 1..3 i premeu Retorn):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Cerca per diàmetre -&gt; MOU a una capa</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Canvia el DIÀMETRE (selecciona cercles)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Cerca per diàmetre -&gt; canvia el DIÀMETRE</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Escriviu 1..3 i premeu Retorn</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Indiqueu el diàmetre de referència:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Tria del dibuix</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Introdueix el diàmetre</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Trieu un cercle de referència (clic esquerre).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Finestra (2 punts)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Tria d’un en un</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Primer cantó de la finestra (feu clic per indicar el punt)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Segon cantó de la finestra (feu clic per indicar el punt)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>El nom de la capa és buit.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Capa de destinació (trieu-ne una d’existent o escriviu-ne una de nova):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Nom de la capa:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Voleu seleccionar un altre cercle?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Feu clic en un cercle per canviar-ne el diàmetre.
+Premeu Esc per acabar la selecció.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Seleccioneu els cercles dels quals voleu canviar el diàmetre:
+
+NOTA: en aquesta versió del LibreCAD, la selecció múltiple dels connectors no és fiable.
+Feu servir un d’aquests mètodes:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Filtrar per capa?
+0 = no (totes les capes)
+1 = sí (capa del cercle de referència, o capa actual si s’ha introduït el diàmetre)
+2 = sí (triar o introduir un nom de capa)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Cap cercle visible no té el centre dins de la finestra.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Tolerància del diàmetre (unitats del dibuix):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalitzat.
+Diàmetre de referència: %1
+Tolerància: %2
+Cercles comprovats: %3
+Actualitzacions sol·licitades: %4
+Diàmetre nou: %5
+
+Registres de cercles: abans %6, després %7
+Geometries de cercles repetides (arrodonides): %8
+Registre: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Finalitzat.
+Actualitzacions sol·licitades: %1
+Cercles sense canvis: %2
+Ignorats (no són cercles o tenen radi no vàlid): %3
+Cercles invisibles omesos: %4
+Identitat o geometria arrodonida repetida omesa: %5
+
+Registres de cercles: abans %6, després %7
+Geometries de cercles repetides (arrodonides): %8
+Registre: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -112,6 +297,10 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>Connector d&apos; engranatgesName</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccioneu el centre de l’engranatge</translation>
     </message>
 </context>
 <context>
@@ -302,7 +491,7 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Nom</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -628,6 +817,14 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>No es pot obrir el fitxer %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>S’està preparant la importació de punts.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -801,6 +998,14 @@ Primera base, segona base, primer objectiu, segona objectiu.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSAR ser una recta, cercle o arc</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Seleccioneu una línia, un cercle o un arc i premeu Retorn</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccioneu només una entitat.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -899,6 +1104,14 @@ En sentit antihorari.</translation>
         <source>Inside</source>
         <translation>Dins</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcadors - Activats</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupcions - Activades</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -916,6 +1129,34 @@ En sentit antihorari.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>No s&apos; ha pogut obrir el fitxer</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipus d’entitat:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selecciona els objectes</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporta</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selecció: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línia</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Línia poligonal</translation>
     </message>
 </context>
 <context>
@@ -1024,6 +1265,10 @@ En sentit antihorari.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dibuixa un engranatge</translation>
     </message>
 </context>
 <context>
@@ -1159,6 +1404,10 @@ En sentit antihorari.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>error de format en %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informació</translation>
     </message>
 </context>
 <context>

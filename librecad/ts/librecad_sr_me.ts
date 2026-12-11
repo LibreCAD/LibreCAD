@@ -4217,6 +4217,53 @@ Auto-save disabled.</source>
         <source>&amp;Toolbars</source>
         <translation>&amp;Траке са алаткама</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>
@@ -13171,6 +13218,142 @@ Do you want to replace it?</source>
         <source>Creators</source>
         <translation>Креатори</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Црвена</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Тамноцрвена</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Жута</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Тамно жута</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелена</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Тамно зелена</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Плава</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Тамно плава</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Сива</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Тамно сива</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Светло сива</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Цијан</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Тамно цијан</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Магента</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Црна / Бела</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Континуално</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Тачка</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Цртица</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Прекидана тачаста линија</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Без линије</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Центар</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Оивичавање</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Тачка (велика)</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Прекидана линија (врло мала)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Прекидана линија (мала)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Прекидана линија (велика)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Прекидана тачаста линија (врло мала)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Прекидана тачаста линија (мала)</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Центар (врло мали)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Центар (мали)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Центар (велики)</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Оивичавање (врло мало)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Оивичавање (мало)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Оивичавање (велико)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -15689,7 +15872,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="132"/>
         <source>Deleting point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Тачка коју бришете није на ентитету.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="129"/>

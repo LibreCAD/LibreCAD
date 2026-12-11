@@ -389,25 +389,26 @@ void RS_System::initAllLanguagesList() {
 }
 
 
-QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
+namespace {
+QStringList localeFallbacks(const QString& lang, bool gui) {
     QString normalized = lang.trimmed();
     normalized.replace('-', '_');
-    if (normalized.isEmpty()) {
-        return {};
-    }
+    if (normalized.isEmpty()) return {};
 
     const int separator = normalized.indexOf('_');
     const QString language = (separator < 0 ? normalized : normalized.left(separator)).toLower();
-    if (separator < 0) {
-        return {language};
-    }
+    if (separator < 0) return {language};
 
     QString territory = normalized.mid(separator + 1);
-    if (territory.size() == 2) {
-        territory = territory.toUpper();
-    }
+    if (territory.size() == 2) territory = territory.toUpper();
     const QString exactLocale = language + '_' + territory;
-    return language == "es" ? QStringList{language, exactLocale} : QStringList{exactLocale};
+    return language == "es" || (gui && territory.size() == 2)
+        ? QStringList{language, exactLocale} : QStringList{exactLocale};
+}
+}
+
+QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
+    return localeFallbacks(lang, true);
 }
 
 /**
@@ -437,7 +438,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
     paths.removeDuplicates();
 
     const auto loadCatalog = [&paths](const QString& prefix, const QString& locale,
-                                      QObject* parent) -> QTranslator* {
+                                      QObject* parent, bool exactFile) -> QTranslator* {
         QStringList fileNames;
         const int separator = locale.indexOf('_');
         if (separator >= 2 && locale.size() - separator >= 2) {
@@ -454,6 +455,11 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
 
         for (const QString& path : std::as_const(paths)) {
             for (const QString& fileName : std::as_const(fileNames)) {
+                // For GUI catalogs, check both regional filename casings before
+                // allowing a language-only catalog to provide missing strings.
+                if (exactFile && !QFileInfo::exists(QDir(path).filePath(fileName))) {
+                    continue;
+                }
                 auto* translator = new QTranslator(parent);
                 if (translator->load(fileName, path)) {
                     return translator;
@@ -466,10 +472,14 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
 
     bool loadedAny = false;
     const QStringList guiLocales = translationLocaleFallbacks(lang);
+    QString normalizedGui = lang.trimmed();
+    normalizedGui.replace('-', '_');
+    const int guiSeparator = normalizedGui.indexOf('_');
+    const bool exactGuiCatalog = guiSeparator >= 0 && normalizedGui.size() - guiSeparator == 3;
     const QStringList prefixes{QStringLiteral("librecad"), QStringLiteral("plugins"), QStringLiteral("qt")};
     for (const QString& prefix : prefixes) {
         for (const QString& locale : guiLocales) {
-            if (QTranslator* translator = loadCatalog(prefix, locale, qApp)) {
+            if (QTranslator* translator = loadCatalog(prefix, locale, qApp, exactGuiCatalog)) {
                 // Qt checks the last installed translator first; install fallback before regional.
                 qApp->installTranslator(translator);
                 m_translationTranslators.append(translator);
@@ -481,9 +491,9 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
         LC_ERR << "No matching .qm files for language: " << lang;
     }
 
-    const QStringList commandLocales = translationLocaleFallbacks(langCmd);
+    const QStringList commandLocales = localeFallbacks(langCmd, false);
     for (const QString& locale : commandLocales) {
-        if (QTranslator* translator = loadCatalog(QStringLiteral("librecad"), locale, nullptr)) {
+        if (QTranslator* translator = loadCatalog(QStringLiteral("librecad"), locale, nullptr, false)) {
             m_commandTranslators.append(translator);
         }
     }

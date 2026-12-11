@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Daire Araçları</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Hiç daire seçilmedi.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Çap 0’dan büyük olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Seçilen nesne bir daire değil.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Referans çapı (çizim birimleri):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Yeni çap (çizim birimleri):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Bulunan daireler için yeni çap (çizim birimleri):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>İşlem seçin (bir düğmeye tıklayın VEYA 1..3 yazıp Enter tuşuna basın):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Çapa göre bul -&gt; katmana TAŞI</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ÇAPI değiştir (çemberleri seç)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Çapa göre bul -&gt; ÇAPI değiştir</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 yazıp Enter tuşuna basın</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Referans çapını belirtin:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Çizimden seç</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Çapı gir</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Bir referans çember seçin (sol tıklama).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Pencere (2 nokta)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Tek tek seç</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Pencerenin ilk köşesi (noktayı belirtmek için tıklayın)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Pencerenin ikinci köşesi (noktayı belirtmek için tıklayın)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Katman adı boş.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Hedef katman (mevcut bir katman seçin veya yeni bir ad yazın):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Katman adı:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Başka bir çember seçilsin mi?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Çapını değiştirmek için bir çembere tıklayın.
+Seçimi bitirmek için Esc tuşuna basın.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Çapı değiştirilecek çemberleri seçin:
+
+NOT: Bu LibreCAD sürümünde eklentilerde çoklu seçim güvenilir değildir.
+Şu yöntemlerden birini kullanın:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Katmana göre filtrelensin mi?
+0 = hayır (tüm katmanlar)
+1 = evet (referans çemberin katmanı veya çap girildiyse geçerli katman)
+2 = evet (katman adı seçin veya girin)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Görünür çemberlerin hiçbirinin merkezi pencere içinde değil.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Çap toleransı (çizim birimleri):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Tamamlandı.
+Referans çapı: %1
+Tolerans: %2
+Kontrol edilen çemberler: %3
+İstenen güncellemeler: %4
+Yeni çap: %5
+
+Çember kayıtları: önce %6, sonra %7
+Tekrarlanan çember geometrisi (yuvarlanmış): %8
+Günlük: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Tamamlandı.
+İstenen güncellemeler: %1
+Değişmeyen çemberler: %2
+Yok sayılanlar (çember değil veya geçersiz yarıçap): %3
+Atlanan görünmez çemberler: %4
+Yinelenen kimlik veya yuvarlama sonrası yinelenen geometri nedeniyle atlananlar: %5
+
+Çember kayıtları: önce %6, sonra %7
+Tekrarlanan çember geometrisi (yuvarlanmış): %8
+Günlük: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>Gear plugin</source>
         <translation>Gear eklentisi</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Dişlinin merkezini seçin</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Çizgi</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -255,7 +444,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="144"/>
         <source>ELLIPSE</source>
-        <translation>ELLIPSE</translation>
+        <translation>Elips</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="148"/>
@@ -285,7 +474,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Metin</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Ad</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -315,7 +504,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="197"/>
         <source>Rotation</source>
-        <translation>Rotation</translation>
+        <translation>Dönüş</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
@@ -355,7 +544,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="231"/>
         <source>IMAGE</source>
-        <translation>IMAGE</translation>
+        <translation>Görüntü</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="234"/>
@@ -365,7 +554,7 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
     <message>
         <location filename="../list/list.cpp" line="237"/>
         <source>SPLINEPOINTS</source>
-        <translation>SPLINEPOINTS</translation>
+        <translation>Spline Noktaları</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="240"/>
@@ -626,6 +815,18 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>Can&apos;t open the file %1</source>
         <translation>Dosyayı açamaz %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Bilgi</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Noktaların içe aktarımı hazırlanıyor.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ Hizalama, hizalama noktalarını şu sırayla isteyecektir:
         <source>MUST be a line, circle or arc</source>
         <translation>Bir çizgi, çember veya yay OLMALIDIR</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Bir çizgi, çember veya yay seçin ve Enter tuşuna basın</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Yalnızca bir varlık seçin.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ Gündelik bir şekilde.</translation>
         <source>Inside</source>
         <translation>Içeride</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>İşaretler - Açık</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Kesmeler - Açık</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ Gündelik bir şekilde.</translation>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Open file</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Nesne türü:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Nesne seç</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Dışa aktar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seçim: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Nokta</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Çizgi</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Çoklu çizgi</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ Gündelik bir şekilde.</translation>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Dişli çiz</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ Gündelik bir şekilde.</translation>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>format hatası %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Bilgi</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
     </message>
 </context>
 <context>

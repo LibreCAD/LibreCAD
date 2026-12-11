@@ -559,10 +559,10 @@ void LC_ActionDrawSliceDivide::prepareTickData(RS_Vector &tickSnapPosition, RS_E
 
 void LC_ActionDrawSliceDivide::updateMouseButtonHints(){
     if (actionType == RS2::ActionDrawSliceDivideLine){
-        updateMouseWidgetTR("Select line", "Cancel");
+        updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select line"), "Cancel");
     }
     else{
-        updateMouseWidgetTR("Select circle or arc", "Cancel");
+        updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select circle or arc"), "Cancel");
     }
 }
 

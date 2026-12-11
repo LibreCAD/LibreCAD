@@ -16,7 +16,192 @@
         <location filename="../circletools/circletools.cpp" line="50"/>
         <location filename="../circletools/circletools.cpp" line="56"/>
         <source>CircleTools</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੱਕਰ ਟੂਲ</translation>
+    </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>ਕੋਈ ਚੱਕਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ।</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>ਵਿਆਸ 0 ਤੋਂ ਵੱਡਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>ਚੁਣਿਆ ਆਬਜੈਕਟ ਚੱਕਰ ਨਹੀਂ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>ਹਵਾਲਾ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>ਨਵਾਂ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>ਲੱਭੇ ਚੱਕਰਾਂ ਲਈ ਨਵਾਂ ਵਿਆਸ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>ਕਾਰਵਾਈ ਚੁਣੋ (ਬਟਨ ਦਬਾਓ ਜਾਂ 1..3 ਲਿਖ ਕੇ Enter ਦਬਾਓ):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. ਵਿਆਸ ਨਾਲ ਲੱਭੋ -&gt; ਲੇਅਰ ਉੱਤੇ ਭੇਜੋ</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. ਵਿਆਸ ਬਦਲੋ (ਚੱਕਰ ਚੁਣੋ)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. ਵਿਆਸ ਨਾਲ ਲੱਭੋ -&gt; ਵਿਆਸ ਬਦਲੋ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3 ਲਿਖ ਕੇ Enter ਦਬਾਓ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>ਹਵਾਲਾ ਵਿਆਸ ਦਿਓ:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>ਡਰਾਇੰਗ ਤੋਂ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>ਵਿਆਸ ਦਰਜ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>ਹਵਾਲਾ ਚੱਕਰ ਚੁਣੋ (ਖੱਬਾ ਕਲਿੱਕ)।</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>ਵਿੰਡੋ (2 ਬਿੰਦੂ)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>ਇੱਕ-ਇੱਕ ਕਰਕੇ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>ਵਿੰਡੋ ਦਾ ਪਹਿਲਾ ਕੋਨਾ (ਬਿੰਦੂ ਦੱਸਣ ਲਈ ਕਲਿੱਕ ਕਰੋ)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>ਵਿੰਡੋ ਦਾ ਦੂਜਾ ਕੋਨਾ (ਬਿੰਦੂ ਦੱਸਣ ਲਈ ਕਲਿੱਕ ਕਰੋ)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>ਲੇਅਰ ਦਾ ਨਾਂ ਖਾਲੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>ਟਿਕਾਣਾ ਲੇਅਰ (ਮੌਜੂਦਾ ਚੁਣੋ ਜਾਂ ਨਵਾਂ ਨਾਂ ਲਿਖੋ):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>ਲੇਅਰ ਦਾ ਨਾਂ:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>ਕੀ ਇੱਕ ਹੋਰ ਚੱਕਰ ਚੁਣਨਾ ਹੈ?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>ਵਿਆਸ ਬਦਲਣ ਲਈ ਚੱਕਰ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।
+ਚੋਣ ਮੁਕਾਉਣ ਲਈ Esc ਦਬਾਓ।</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>ਉਹ ਚੱਕਰ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਦਾ ਵਿਆਸ ਬਦਲਣਾ ਹੈ:
+
+ਨੋਟ: LibreCAD ਦੇ ਇਸ ਸੰਸਕਰਣ ਵਿੱਚ ਪਲੱਗਇਨ ਵਿੱਚ ਬਹੁ-ਚੋਣ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਹੈ।
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਢੰਗ ਵਰਤੋ:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>ਲੇਅਰ ਮੁਤਾਬਕ ਛਾਂਟਣਾ ਹੈ?
+0 = ਨਹੀਂ (ਸਾਰੀਆਂ ਲੇਅਰਾਂ)
+1 = ਹਾਂ (ਹਵਾਲਾ ਚੱਕਰ ਦੀ ਲੇਅਰ, ਜਾਂ ਵਿਆਸ ਦਰਜ ਕੀਤਾ ਹੋਵੇ ਤਾਂ ਮੌਜੂਦਾ ਲੇਅਰ)
+2 = ਹਾਂ (ਲੇਅਰ ਦਾ ਨਾਂ ਚੁਣੋ ਜਾਂ ਦਰਜ ਕਰੋ)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>ਕਿਸੇ ਵੀ ਦਿੱਸਦੇ ਚੱਕਰ ਦਾ ਕੇਂਦਰ ਵਿੰਡੋ ਵਿੱਚ ਨਹੀਂ ਹੈ।</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>ਵਿਆਸ ਸਹਿਣਸ਼ੀਲਤਾ (ਡਰਾਇੰਗ ਇਕਾਈਆਂ):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ਮੁਕੰਮਲ।
+ਹਵਾਲਾ ਵਿਆਸ: %1
+ਸਹਿਣਸ਼ੀਲਤਾ: %2
+ਜਾਂਚੇ ਚੱਕਰ: %3
+ਮੰਗੇ ਗਏ ਅੱਪਡੇਟ: %4
+ਨਵਾਂ ਵਿਆਸ: %5
+
+ਚੱਕਰ ਰਿਕਾਰਡ: ਪਹਿਲਾਂ %6, ਬਾਅਦ %7
+ਦੁਹਰਾਈ ਚੱਕਰ ਜਿਓਮੈਟਰੀ (ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ): %8
+ਲਾਗ: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>ਮੁਕੰਮਲ।
+ਮੰਗੇ ਗਏ ਅੱਪਡੇਟ: %1
+ਨਾ ਬਦਲੇ ਚੱਕਰ: %2
+ਅਣਡਿੱਠੇ (ਚੱਕਰ ਨਹੀਂ ਜਾਂ ਅਵੈਧ ਅਰਧ-ਵਿਆਸ): %3
+ਛੱਡੇ ਗਏ ਅਦਿੱਖ ਚੱਕਰ: %4
+ਦੁਹਰਾਏ ਪਛਾਣਕਰਤਾ ਜਾਂ ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦੁਹਰਾਈ ਜਿਓਮੈਟਰੀ ਕਾਰਨ ਛੱਡੇ: %5
+
+ਚੱਕਰ ਰਿਕਾਰਡ: ਪਹਿਲਾਂ %6, ਬਾਅਦ %7
+ਦੁਹਰਾਈ ਚੱਕਰ ਜਿਓਮੈਟਰੀ (ਗੋਲ ਕਰਨ ਤੋਂ ਬਾਅਦ): %8
+ਲਾਗ: %9</translation>
     </message>
 </context>
 <context>
@@ -85,7 +270,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ 'ਮੂਲ ਆਬਜੈਕਟ ਰੱਖੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਚੁਣੇ ਆਬਜੈਕਟਾਂ ਨੂੰ ਹਿਲਾਉਣ ਦੀ ਬਜਾਏ ਉਹਨਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਬਣਾਏਗੀ।
+
+ਜੇ 'ਪਹਿਲਾਂ ਬੇਸ ਬਿੰਦੂ ਦੱਸੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨਮੈਂਟ ਬਿੰਦੂ ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਪੁੱਛੇ ਜਾਣਗੇ:
+ਪਹਿਲਾ ਬੇਸ, ਦੂਜਾ ਬੇਸ, ਪਹਿਲਾ ਟੀਚਾ, ਦੂਜਾ ਟੀਚਾ।</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="91"/>
@@ -104,6 +294,10 @@ first base, second base, first target, second target.</source>
         <location filename="../gear/gear.cpp" line="40"/>
         <source>Gear plugin</source>
         <translation>ਗੀਅਰ ਪਲੱਗਇਨ</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ਗੇਅਰ ਦਾ ਕੇਂਦਰ ਚੁਣੋ</translation>
     </message>
 </context>
 <context>
@@ -174,7 +368,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>ਰੇਖਾ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -244,7 +438,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>ਖੇਤਰਫਲ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -279,7 +473,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>ਪਾਠ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -294,7 +488,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>ਨਾਮ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -620,6 +814,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ਫਾਈਲ %1 ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>ਬਿੰਦੂ ਦਰਾਮਦ ਕਰਨ ਦੀ ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -793,6 +999,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ਇਹ ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਚੁਣੋ ਅਤੇ ਐਂਟਰ ਦਬਾਓ</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ਸਿਰਫ਼ ਇੱਕ ਇਕਾਈ ਚੁਣੋ।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -891,6 +1105,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ਅੰਦਰ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ਟਿਕਸ - ਚਾਲੂ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ਬ੍ਰੇਕ - ਚਾਲੂ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -908,6 +1130,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>ਫਾਈਲ ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ਇਕਾਈ ਦੀ ਕਿਸਮ:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ਆਬਜੈਕਟ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ਐਕਸਪੋਰਟ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ਚੋਣ: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ਬਿੰਦੂ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ਰੇਖਾ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ਪੌਲੀਲਾਈਨ</translation>
     </message>
 </context>
 <context>
@@ -1016,6 +1266,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ਗੇਅਰ ਬਣਾਓ</translation>
     </message>
 </context>
 <context>
@@ -1151,6 +1405,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1 ਵਿੱਚ ਫਾਰਮੈਟ ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
     </message>
 </context>
 <context>

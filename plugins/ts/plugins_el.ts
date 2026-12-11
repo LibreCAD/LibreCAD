@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>Εργαλεία Κύκλου</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>Δεν επιλέχθηκε κανένας κύκλος.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>Η διάμετρος πρέπει να είναι μεγαλύτερη από 0.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>Η επιλεγμένη οντότητα δεν είναι κύκλος.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>Διάμετρος αναφοράς (μονάδες σχεδίου):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>Νέα διάμετρος (μονάδες σχεδίου):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>Νέα διάμετρος για τους κύκλους που βρέθηκαν (μονάδες σχεδίου):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>Επιλέξτε ενέργεια (πατήστε ένα κουμπί Ή πληκτρολογήστε 1..3 και πατήστε Enter):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. Εύρεση βάσει διαμέτρου -&gt; ΜΕΤΑΚΙΝΗΣΗ σε επίπεδο</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. Αλλαγή ΔΙΑΜΕΤΡΟΥ (επιλογή κύκλων)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. Εύρεση βάσει διαμέτρου -&gt; αλλαγή ΔΙΑΜΕΤΡΟΥ</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>Πληκτρολογήστε 1..3 και πατήστε Enter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>Καθορίστε τη διάμετρο αναφοράς:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>Επιλογή από το σχέδιο</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>Εισαγωγή διαμέτρου</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>Επιλέξτε κύκλο αναφοράς (αριστερό κλικ).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>Παράθυρο (2 σημεία)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>Επιλογή ένα προς ένα</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>Πρώτη γωνία παραθύρου (κλικ για ορισμό σημείου)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>Δεύτερη γωνία παραθύρου (κλικ για ορισμό σημείου)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>Το όνομα επιπέδου είναι κενό.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>Επίπεδο προορισμού (επιλέξτε υπάρχον ή πληκτρολογήστε νέο):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>Όνομα επιπέδου:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>Να επιλεγεί άλλος ένας κύκλος;</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>Κάντε κλικ σε κύκλο για να αλλάξετε τη διάμετρό του.
+Πατήστε Esc για να ολοκληρώσετε την επιλογή.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>Επιλέξτε τους κύκλους των οποίων θα αλλάξει η διάμετρος:
+
+ΣΗΜΕΙΩΣΗ: Σε αυτή την έκδοση LibreCAD, η πολλαπλή επιλογή στα πρόσθετα δεν είναι αξιόπιστη.
+Χρησιμοποιήστε μία από αυτές τις μεθόδους:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>Φιλτράρισμα ανά επίπεδο;
+0 = όχι (όλα τα επίπεδα)
+1 = ναι (επίπεδο του κύκλου αναφοράς ή τρέχον επίπεδο αν εισήχθη διάμετρος)
+2 = ναι (επιλογή ή εισαγωγή ονόματος επιπέδου)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>Κανένας ορατός κύκλος δεν έχει το κέντρο του μέσα στο παράθυρο.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>Ανοχή διαμέτρου (μονάδες σχεδίου):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Ολοκληρώθηκε.
+Διάμετρος αναφοράς: %1
+Ανοχή: %2
+Κύκλοι που ελέγχθηκαν: %3
+Ενημερώσεις που ζητήθηκαν: %4
+Νέα διάμετρος: %5
+
+Εγγραφές κύκλων: πριν %6, μετά %7
+Επαναλαμβανόμενη γεωμετρία κύκλων (στρογγυλοποιημένη): %8
+Καταγραφή: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>Ολοκληρώθηκε.
+Ενημερώσεις που ζητήθηκαν: %1
+Κύκλοι χωρίς αλλαγή: %2
+Αγνοήθηκαν (όχι κύκλοι ή μη έγκυρη ακτίνα): %3
+Μη ορατοί κύκλοι που παραλείφθηκαν: %4
+Παραλείφθηκαν λόγω επαναλαμβανόμενου αναγνωριστικού ή επαναλαμβανόμενης γεωμετρίας μετά τη στρογγυλοποίηση: %5
+
+Εγγραφές κύκλων: πριν %6, μετά %7
+Επαναλαμβανόμενη γεωμετρία κύκλων (στρογγυλοποιημένη): %8
+Καταγραφή: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>Πρόσθετο εργαλείων</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Επιλέξτε το κέντρο του γραναζιού</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -181,7 +370,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>Γραμμή</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -252,7 +441,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>Εμβαδό</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -288,7 +477,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>Κείμενο</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -303,7 +492,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -631,6 +820,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Δεν είναι δυνατό το άνοιγμα του αρχείου %1</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>Πληροφορίες</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Προετοιμασία εισαγωγής σημείων.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -804,6 +1005,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ΠΡΕΠΕΙ να είναι μια γραμμή, κύκλος ή τόξο</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>Επιλέξτε μια γραμμή, έναν κύκλο ή ένα τόξο και πατήστε Enter</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Επιλέξτε μόνο μία οντότητα.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -902,6 +1111,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Μέσα</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Σημάδια - ενεργά</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Διακοπές - ενεργές</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -919,6 +1136,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>Αδυναμία ανοίγματος του αρχείου</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Τύπος οντότητας:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Επιλογή αντικειμένων</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Επιλογή: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Σημείο</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Γραμμή</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Πολυγραμμή</translation>
     </message>
 </context>
 <context>
@@ -1027,6 +1272,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Σχεδίαση γραναζιού</translation>
     </message>
 </context>
 <context>
@@ -1162,6 +1411,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>σφάλμα μορφής στο %1</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Πληροφορίες</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
     </message>
 </context>
 <context>

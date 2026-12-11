@@ -292,6 +292,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Не вдалося замкнути послідовність ліній: задано недостатньо об’єктів або її вже замкнуто.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Вкажіть напрямок (x або y) або [%1]</translation>
@@ -336,6 +341,10 @@ or [%2]</source>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="486"/>
         <source>Specify point or [%1]</source>
         <translation>Вкажіть точку або [%1]</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Неможливо скасувати: досягнуто початку історії</translation>
     </message>
 </context>
 <context>
@@ -1237,7 +1246,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1337"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Ліворуч</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1346"/>
@@ -2249,7 +2258,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="50"/>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="181"/>
         <source>Free</source>
-        <translation>Free</translation>
+        <translation>Вільно</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="55"/>
@@ -2267,7 +2276,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="65"/>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="120"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="73"/>
@@ -2277,7 +2286,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="80"/>
         <source>Rel</source>
-        <translation>Rel</translation>
+        <translation>Відн.</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineanglereloptions.ui" line="144"/>
@@ -2355,7 +2364,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_linefrompointtolineoptions.ui" line="227"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_linefrompointtolineoptions.ui" line="241"/>
@@ -2474,7 +2483,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_linepointsoptions.ui" line="143"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_linepointsoptions.ui" line="183"/>
@@ -2531,7 +2540,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="56"/>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="87"/>
         <source>Free</source>
-        <translation>Free</translation>
+        <translation>Вільно</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="79"/>
@@ -2554,7 +2563,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="102"/>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="121"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_modifygapoptions.ui" line="129"/>
@@ -2929,7 +2938,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_rectangle1pointoptions.ui" line="185"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Лівий</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_rectangle1pointoptions.ui" line="190"/>
@@ -3242,7 +3251,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="63"/>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="276"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="71"/>
@@ -3252,7 +3261,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="113"/>
         <source>Rel</source>
-        <translation>Rel</translation>
+        <translation>Відн.</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_slicedivideoptions.ui" line="120"/>
@@ -3353,7 +3362,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="417"/>
         <source>Dock</source>
-        <translation>Dock</translation>
+        <translation>Прикріпити</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="417"/>
@@ -3787,7 +3796,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="431"/>
         <source>Edit</source>
-        <translation>Edit</translation>
+        <translation>Редагувати</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="452"/>
@@ -3930,7 +3939,7 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="298"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="571"/>
         <source>Info</source>
-        <translation>Info</translation>
+        <translation>Інформація</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="474"/>
@@ -4169,7 +4178,7 @@ Please check its existence and permissions.</source>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3462"/>
         <source>Dock</source>
         <comment>Dock the command widget to the main window</comment>
-        <translation>Dock</translation>
+        <translation>Прикріпити</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="886"/>
@@ -4235,6 +4244,80 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="359"/>
         <source>Layer Tree</source>
         <translation>Дерево шарів</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>Налаштування паперу</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Розмір паперу та/або поля змінено!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Застосувати зміни до поточного креслення?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Налаштування креслення:
+	розмір: %1 x %2 (%3)
+	поля: %4, %5, %6, %7
+
+Налаштування принтера:
+	розмір: %8 x %9 (%10)
+	поля: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>Подвійне клацання</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>Клацання правою кнопкою</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+клацання правою кнопкою</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Shift+клацання правою кнопкою</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4298"/>
+        <source>Mouse</source>
+        <translation>Миша</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Графічний планшет</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Сенсорна панель</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Сенсорний екран</translation>
     </message>
 </context>
 <context>
@@ -4465,7 +4548,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="137"/>
         <source>Gray</source>
-        <translation>Gray</translation>
+        <translation>Сірий</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="139"/>
@@ -4588,7 +4671,7 @@ in a separate window</source>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="94"/>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="344"/>
         <source>Dock</source>
-        <translation>Dock</translation>
+        <translation>Прикріпити</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="344"/>
@@ -6300,7 +6383,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="212"/>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="657"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Ліве</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="676"/>
@@ -6384,12 +6467,12 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="893"/>
         <source>&apos;.&apos; (Period)</source>
-        <translation type="unfinished"></translation>
+        <translation>'.' (Крапка)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="898"/>
         <source>&apos;,&apos; (Comma)</source>
-        <translation type="unfinished"></translation>
+        <translation>',' (Кома)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="906"/>
@@ -7052,6 +7135,11 @@ Please choose the unit you want to use for new drawings and your preferred langu
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1241"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Тимчасово перемикати вільну прив’язку натисканням клавіші пробіл, коли вікно команд активоване&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Вибрати</translation>
     </message>
 </context>
 <context>
@@ -8389,7 +8477,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="43"/>
         <source>auto</source>
-        <translation>auto</translation>
+        <translation>авто</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="258"/>
@@ -8775,7 +8863,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Ліва</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>
@@ -9372,6 +9460,39 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 Якщо &quot;Так&quot; - об’єкти з пером &quot;За шаром&quot; на новому шарі виглядатимуть так само, як і на попередніх шарах, а значення &quot;За шаром&quot; буде замінено визначеними перами.
 
 Якщо &quot;Ні&quot; - значення &quot;За шаром&quot; залишиться, і перо шару-призначення визначатиме перо таких об’єктів.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>сітки</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>виділеного елемента</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>тла віртуального шару</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>тла вибраних елементів</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>тла активного шару</translation>
+    </message>
+    <message>
+        <source>active row background</source>
+        <translation>тла активного рядка</translation>
+    </message>
+    <message>
+        <source>filter matched item</source>
+        <translation>елемента, що відповідає фільтру</translation>
     </message>
 </context>
 <context>
@@ -10967,7 +11088,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="67"/>
         <source>Edit</source>
-        <translation>Edit</translation>
+        <translation>Редагувати</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="68"/>
@@ -10978,7 +11099,7 @@ Do you want to replace it?</source>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="69"/>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="88"/>
         <source>File</source>
-        <translation>File</translation>
+        <translation>Файл</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="70"/>
@@ -10998,7 +11119,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="73"/>
         <source>Line</source>
-        <translation>Line</translation>
+        <translation>Лінія</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="74"/>
@@ -11044,7 +11165,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="82"/>
         <source>View</source>
-        <translation>View</translation>
+        <translation>Вигляд</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actiongroupmanager.cpp" line="83"/>
@@ -13197,6 +13318,190 @@ Do you want to replace it?</source>
         <location filename="../src/ui/qg_widthbox.cpp" line="89"/>
         <source>2.11mm</source>
         <translation>2,11 мм</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>Червоний</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Темно-червоний</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Жовтий</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Темно-жовтий</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелений</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Темно-зелений</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Синій</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Темно-синій</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Сірий</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Темно-сірий</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Світло-сірий</translation>
+    </message>
+    <message>
+        <source>Magenta</source>
+        <translation>Пурпурний</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Темно-пурпурний</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Чорний/білий</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Суцільна</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Пунктирна</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Штрихова</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Штрихпунктирна</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Без пера</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Осьова</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Гранична</translation>
+    </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Пунктирна (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Пунктирна (мала)</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Пунктирна (велика)</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Штрихова (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Штрихова (мала)</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Штрихова (велика)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Штрихпунктирна (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Штрихпунктирна (мала)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Штрихпунктирна (велика)</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Осьова (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Осьова (мала)</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Осьова (велика)</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Гранична (мініатюрна)</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Гранична (мала)</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Гранична (велика)</translation>
+    </message>
+    <message>
+        <source>gold</source>
+        <translation>золотий</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>помаранчевий</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>рожевий</translation>
+    </message>
+    <message>
+        <source>lightblue</source>
+        <translation>світло-синій</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>світло-зелений</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>світло-жовтий</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation>білий</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>небесно-блакитний</translation>
+    </message>
+    <message>
+        <source>brown</source>
+        <translation>Коричневий</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Темно-жовтогарячий</translation>
     </message>
 </context>
 <context>
@@ -16242,6 +16547,11 @@ This block cannot be inserted.</source>
 <context>
     <name>RS_GraphicView</name>
     <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Запитаний коефіцієнт масштабування поза допустимим діапазоном. Масштаб не змінено</translation>
+    </message>
+    <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
         <translation>Чорновий режим</translation>
@@ -16598,7 +16908,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_lineangleoptions.ui" line="180"/>
         <source>End</source>
-        <translation>End</translation>
+        <translation>Закінчення</translation>
     </message>
 </context>
 <context>
@@ -16702,7 +17012,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="195"/>
         <source>Rel</source>
-        <translation>Rel</translation>
+        <translation>Відн.</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_lineoptions.ui" line="224"/>
@@ -17148,7 +17458,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="155"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>Назва</translation>
     </message>
     <message>
         <location filename="../src/ui/generic/widgetcreator.ui" line="196"/>
@@ -17169,6 +17479,142 @@ This block cannot be inserted.</source>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
         <translation>Оновити</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Вкажіть першу точку</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Вкажіть другу точку</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Вкажіть початкову точку</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Вкажіть третю точку</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Виділіть першу лінію</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Виділіть другу лінію</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Вкажіть точку вставки</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Виберіть лінію</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Виберіть коло або дугу</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawcirclebyarc.cpp" line="221"/>
+        <source>Select arc or ellipse arc</source>
+        <translation>Виберіть дугу або дугу еліпса</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Виберіть базову лінію</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Вкажіть довжину</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Встановити точку центру</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Вкажіть зовнішню точку</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Виберіть початкову точку</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Виберіть лінію</translation>
+    </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Виберіть об'єкт для дублювання</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Виберіть лінію, дугу або коло</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Вкажіть кут</translation>
+    </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Виберіть частину першої лінії, яка має залишитися після обрізання</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Задати радіуси заокруглення (зовнішній, внутрішній)</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Задати кількість променів</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Виберіть кінцеву точку розриву</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Вкажіть ширину</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawRectangle3Points</name>
+    <message>
+        <source>Specify first point first</source>
+        <translation>Спочатку вкажіть першу точку</translation>
+    </message>
+    <message>
+        <source>Specify width or second point first</source>
+        <translation>Спочатку вкажіть ширину або другу точку</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid rays number, should be in range [3..99]</source>
+        <translation>Неприпустима кількість променів, має бути в діапазоні [3..99]</translation>
+    </message>
+    <message>
+        <source>Invalid value</source>
+        <translation>Неприпустиме значення</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Не вибрано лінію</translation>
     </message>
 </context>
 </TS>

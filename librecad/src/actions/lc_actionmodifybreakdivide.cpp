@@ -897,7 +897,7 @@ RS2::CursorType LC_ActionModifyBreakDivide::doGetMouseCursor([[maybe_unused]]int
 }
 
 void LC_ActionModifyBreakDivide::updateMouseButtonHints(){
-    updateMouseWidgetTR("Select line, arc or circle", "Cancel");
+    updateMouseWidgetTR(QT_TRANSLATE_NOOP("LC_AbstractActionWithPreview", "Select line, arc or circle"), "Cancel");
 }
 
 void LC_ActionModifyBreakDivide::createOptionsWidget(){

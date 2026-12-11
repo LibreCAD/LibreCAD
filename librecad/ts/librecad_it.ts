@@ -35,7 +35,7 @@
     <message>
         <location filename="../src/ui/generic/comboboxoption.ui" line="41"/>
         <source>Set</source>
-        <translation>Set</translation>
+        <translation>Imposta</translation>
     </message>
 </context>
 <context>
@@ -292,6 +292,11 @@ o [%2]</translation>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Impossibile chiudere la sequenza di linee: entità insufficienti o sequenza già chiusa.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Specifica direzione (x o y) o [%1]</translation>
@@ -336,6 +341,10 @@ o [%2]</translation>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="486"/>
         <source>Specify point or [%1]</source>
         <translation>Specifica punto o [%1]</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation>Impossibile annullare: raggiunto l'inizio della cronologia</translation>
     </message>
 </context>
 <context>
@@ -4121,12 +4130,12 @@ Verificare l&apos;esistenza e i permessi.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1220"/>
         <source>East</source>
-        <translation>East</translation>
+        <translation>Est</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1224"/>
         <source>West</source>
-        <translation>West</translation>
+        <translation>Ovest</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1229"/>
@@ -4239,6 +4248,75 @@ Verificare l&apos;esistenza e i permessi.</translation>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="359"/>
         <source>Layer Tree</source>
         <translation>Albero livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>Impostazioni carta</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Il formato della carta e/o i margini sono stati modificati!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Applicare le modifiche al disegno corrente?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Impostazioni disegno:
+	dimensioni: %1 x %2 (%3)
+	margini: %4, %5, %6, %7
+
+Impostazioni stampante:
+	dimensioni: %8 x %9 (%10)
+	margini: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>Doppio clic</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>Clic destro</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+Clic destro</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Maiusc+Clic destro</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4299"/>
+        <source>Tablet</source>
+        <translation>Tavoletta grafica</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4300"/>
+        <source>Trackpad</source>
+        <translation>Touchpad</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4301"/>
+        <source>Touchscreen</source>
+        <translation>Schermo tattile</translation>
     </message>
 </context>
 <context>
@@ -4597,7 +4675,7 @@ in una finestra separata</translation>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="344"/>
         <source>Float</source>
-        <translation>Float</translation>
+        <translation>Galleggiante</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="345"/>
@@ -5730,7 +5808,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1332"/>
         <source>[3130-318F] Hangul Compatibility Jamo</source>
-        <translation>[3130-318F] Hangul Compatibility Jamo</translation>
+        <translation>[3130-318F] Jamo di compatibilità Hangul</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1337"/>
@@ -6576,7 +6654,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1683"/>
         <source>&amp;Points</source>
-        <translation>&amp;Points</translation>
+        <translation>&amp;Punti</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1692"/>
@@ -6979,12 +7057,12 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="388"/>
         <source>&amp;Relative-Zero Marker Color:</source>
-        <translation>Relative-Zero Marker Color:</translation>
+        <translation>Colore del marcatore dello &amp;zero relativo:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1014"/>
         <source>Auto save time (minutes):</source>
-        <translation>Auto Save Time (minutes):</translation>
+        <translation>Intervallo di salvataggio automatico (minuti):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1043"/>
@@ -6994,7 +7072,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1046"/>
         <source>Invert horizontal scrolling direction</source>
-        <translation>Invert Horizontal Scrolling Direction</translation>
+        <translation>Inverti la direzione di scorrimento orizzontale</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1053"/>
@@ -7004,7 +7082,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1056"/>
         <source>Invert vertical scrolling direction</source>
-        <translation>Invert Vertical Scrolling Direction</translation>
+        <translation>Inverti la direzione di scorrimento verticale</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1063"/>
@@ -7044,7 +7122,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="880"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-family:&apos;-apple-system&apos;,&apos;BlinkMacSystemFont&apos;,&apos;Segoe UI&apos;,&apos;Noto Sans&apos;,&apos;Helvetica&apos;,&apos;Arial&apos;,&apos;sans-serif&apos;,&apos;Apple Color Emoji&apos;,&apos;Segoe UI Emoji&apos;; font-size:14px; color:#1f2328; background-color:#ffffff;&quot;&gt;Part library folder. The symbol library dxf files must be located in the subdirectories of this folder. The subfolder names will be displayed in the Library Browser.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:&apos;-apple-system&apos;,&apos;BlinkMacSystemFont&apos;,&apos;Segoe UI&apos;,&apos;Noto Sans&apos;,&apos;Helvetica&apos;,&apos;Arial&apos;,&apos;sans-serif&apos;,&apos;Apple Color Emoji&apos;,&apos;Segoe UI Emoji&apos;; font-size:14px; color:#1f2328; background-color:#ffffff;&quot;&gt;( Menu: Widgets &amp;gt; Dock Widgets &amp;gt; Library Browser)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>Part library folder. The symbol library dxf files must be located in the subdirectories of this folder. The subfolder names will be displayed in the Library Browser. (Menu: Widgets &gt; Dock Widgets &gt; Library Browser)</translation>
+        <translation>Cartella della libreria dei componenti. I file DXF dei simboli devono trovarsi nelle sottocartelle di questa cartella. I nomi delle sottocartelle verranno visualizzati in Ricerca libreria. (Menu: Widget &gt; Aggancia Widget &gt; Ricerca libreria)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1157"/>
@@ -7055,6 +7133,11 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1241"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attiva/disattiva temporaneamente l&apos;aggancio libero quando si preme la barra spaziatrice e la finestra di comando è attiva&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="446"/>
+        <source>Choose</source>
+        <translation>Scegli</translation>
     </message>
 </context>
 <context>
@@ -8284,7 +8367,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="130"/>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Scambio Disegno %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="138"/>
@@ -9376,6 +9459,31 @@ Se si, gli oggetti con penne &quot;Per livello&quot; avranno lo stesso aspetto n
 
 Se no, i valori &quot;Per livello&quot; rimarranno invariati e la penna del livello di destinazione definirà la penna per tali oggetti.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>della griglia</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>dell’elemento evidenziato</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>dello sfondo del livello virtuale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>dello sfondo degli elementi selezionati</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>dello sfondo del livello attivo</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -9460,7 +9568,7 @@ Vuoi sovrascrivere?</translation>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="455"/>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Scambio Disegno %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="460"/>
@@ -13201,6 +13309,214 @@ Vuoi sovrascrivere?</translation>
         <source>2.11mm</source>
         <translation>2.11mm</translation>
     </message>
+    <message>
+        <source>Red</source>
+        <translation>Rosso</translation>
+    </message>
+    <message>
+        <source>Dark Red</source>
+        <translation>Rosso scuro</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Giallo</translation>
+    </message>
+    <message>
+        <source>Dark Yellow</source>
+        <translation>Giallo scuro</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Dark Green</source>
+        <translation>Verde scuro</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blu</translation>
+    </message>
+    <message>
+        <source>Dark Blue</source>
+        <translation>Blu scuro</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Grigio</translation>
+    </message>
+    <message>
+        <source>Dark Gray</source>
+        <translation>Grigio scuro</translation>
+    </message>
+    <message>
+        <source>Light Gray</source>
+        <translation>Grigio chiaro</translation>
+    </message>
+    <message>
+        <source>Cyan</source>
+        <translation>Ciano</translation>
+    </message>
+    <message>
+        <source>Dark Cyan</source>
+        <translation>Ciano scuro</translation>
+    </message>
+    <message>
+        <source>Dark Magenta</source>
+        <translation>Magenta scuro</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Bianco/nero</translation>
+    </message>
+    <message>
+        <source>Continuous</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punteggiata</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Tratteggiata</translation>
+    </message>
+    <message>
+        <source>Dash Dot</source>
+        <translation>Tratto punto</translation>
+    </message>
+    <message>
+        <source>No Pen</source>
+        <translation>Nessun tratto</translation>
+    </message>
+    <message>
+        <source>Divide</source>
+        <translation>Tratto due punti</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Tratto lungo tratto breve</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Punto due tratti</translation>
+    </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Punteggiata ridottissima</translation>
+    </message>
+    <message>
+        <source>Dot (small)</source>
+        <translation>Punteggiata ridotta</translation>
+    </message>
+    <message>
+        <source>Dot (large)</source>
+        <translation>Punteggiata ingrandita</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Tratteggiata ridottissima</translation>
+    </message>
+    <message>
+        <source>Dash (small)</source>
+        <translation>Tratteggiata ridotta</translation>
+    </message>
+    <message>
+        <source>Dash (large)</source>
+        <translation>Tratteggiata ingrandita</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Tratto punto ridottissima</translation>
+    </message>
+    <message>
+        <source>Dash Dot (small)</source>
+        <translation>Tratto punto ridotta</translation>
+    </message>
+    <message>
+        <source>Dash Dot (large)</source>
+        <translation>Tratto punto ingrandita</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Tratto lungo tratto breve ridottissima</translation>
+    </message>
+    <message>
+        <source>Center (small)</source>
+        <translation>Tratto lungo tratto breve ridotta</translation>
+    </message>
+    <message>
+        <source>Center (large)</source>
+        <translation>Tratto lungo tratto breve ingrandita</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Punto due tratti ridottissima</translation>
+    </message>
+    <message>
+        <source>Border (small)</source>
+        <translation>Punto due tratti ridotta</translation>
+    </message>
+    <message>
+        <source>Border (large)</source>
+        <translation>Punto due tratti ingrandita</translation>
+    </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Tratto due punti ridottissima</translation>
+    </message>
+    <message>
+        <source>Divide (small)</source>
+        <translation>Tratto due punti ridotta</translation>
+    </message>
+    <message>
+        <source>Divide (large)</source>
+        <translation>Tratto due punti ingrandita</translation>
+    </message>
+    <message>
+        <source>gold</source>
+        <translation>oro</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>arancione</translation>
+    </message>
+    <message>
+        <source>pink</source>
+        <translation>rosa</translation>
+    </message>
+    <message>
+        <source>lightblue</source>
+        <translation>blu chiaro</translation>
+    </message>
+    <message>
+        <source>lightcyan</source>
+        <translation>ciano chiaro</translation>
+    </message>
+    <message>
+        <source>lightgreen</source>
+        <translation>verde chiaro</translation>
+    </message>
+    <message>
+        <source>lightyellow</source>
+        <translation>giallo chiaro</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation>bianco</translation>
+    </message>
+    <message>
+        <source>skyblue</source>
+        <translation>blu cielo</translation>
+    </message>
+    <message>
+        <source>brown</source>
+        <translation>Marrone</translation>
+    </message>
+    <message>
+        <source>darkorange</source>
+        <translation>Arancione scuro</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -15602,7 +15918,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="150"/>
         <source>Choose entity for order</source>
-        <translation>Select entity for order.</translation>
+        <translation>Selezionare l'entità per l'ordinamento</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="151"/>
@@ -15902,7 +16218,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="185"/>
         <source>Specify first segment</source>
-        <translation>Specify the starting segment.</translation>
+        <translation>Specificare il primo segmento</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="189"/>
@@ -16241,6 +16557,11 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Il fattore di zoom richiesto è fuori intervallo. Lo zoom non è stato modificato</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>
@@ -17169,6 +17490,130 @@ This block cannot be inserted.</source>
         <location filename="../src/ui/generic/widgetcreator.ui" line="223"/>
         <source>Update</source>
         <translation>Aggiorna</translation>
+    </message>
+</context>
+<context>
+    <name>LC_AbstractActionWithPreview</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Indietro</translation>
+    </message>
+    <message>
+        <source>Specify start point</source>
+        <translation>Specifica punto iniziale</translation>
+    </message>
+    <message>
+        <source>Specify third point</source>
+        <translation>Specificare terzo punto</translation>
+    </message>
+    <message>
+        <source>Select first line</source>
+        <translation>Selezionare la prima linea</translation>
+    </message>
+    <message>
+        <source>Select second line</source>
+        <translation>Selezionare la seconda linea</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Specifica punto di inserimento</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Specificare il primo punto</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Specificare il secondo punto</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actionmodifylinegap.cpp" line="404"/>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="562"/>
+        <source>Select line</source>
+        <translation>Selezionare la linea</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/lc_actiondrawslicedivide.cpp" line="565"/>
+        <source>Select circle or arc</source>
+        <translation>Selezionare cerchio o arco</translation>
+    </message>
+    <message>
+        <source>Select base line</source>
+        <translation>Selezionare la linea di base</translation>
+    </message>
+    <message>
+        <source>Specify length</source>
+        <translation>Specificare la lunghezza</translation>
+    </message>
+    <message>
+        <source>Select Initial Point</source>
+        <translation>Selezionare Punto iniziale</translation>
+    </message>
+    <message>
+        <source>Select Line</source>
+        <translation>Selezionare la linea</translation>
+    </message>
+    <message>
+        <source>Select entity to duplicate</source>
+        <translation>Selezionare l'entità da duplicare</translation>
+    </message>
+    <message>
+        <source>Select line, arc or circle</source>
+        <translation>Selezionare la linea, l'arco o il cerchio</translation>
+    </message>
+    <message>
+        <source>Specify angle</source>
+        <translation>Specificare l'angolo</translation>
+    </message>
+    <message>
+        <source>Select part of first line that should remain after trim</source>
+        <translation>Selezionare la parte della prima linea che deve rimanere dopo il taglio</translation>
+    </message>
+    <message>
+        <source>Set rays number</source>
+        <translation>Numero di raggi</translation>
+    </message>
+    <message>
+        <source>Specify width</source>
+        <translation>Specificare la larghezza</translation>
+    </message>
+    <message>
+        <source>Set rounding radiuses (outer, inner)</source>
+        <translation>Imposta i raggi di arrotondamento (esterno, interno)</translation>
+    </message>
+    <message>
+        <source>Set center point</source>
+        <translation>Specifica il punto centrale</translation>
+    </message>
+    <message>
+        <source>Set outer point</source>
+        <translation>Specifica il punto esterno</translation>
+    </message>
+    <message>
+        <source>Select arc or ellipse arc</source>
+        <translation>Seleziona un arco circolare o un arco ellittico</translation>
+    </message>
+    <message>
+        <source>Select endpoint of gap</source>
+        <translation>Seleziona il punto finale dell'interruzione</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyLineJoin</name>
+    <message>
+        <source>No line selected</source>
+        <translation>Nessuna linea selezionata</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawStar</name>
+    <message>
+        <source>Invalid value</source>
+        <translation>Valore non valido</translation>
     </message>
 </context>
 </TS>

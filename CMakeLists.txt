@@ -985,6 +985,20 @@ if(BUILD_TESTS)
         set_tests_properties(${test} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
     endforeach()
     target_sources(librecad_static_analysis_tests PRIVATE plugins/picfile/picfile.cpp)
+    add_executable(librecad_device_options_tests
+        ${UI_HEADERS}
+        librecad/src/ui/generic/comboboxoption.cpp
+        librecad/src/main/tests/device_options_tests.cpp)
+    target_link_libraries(librecad_device_options_tests PRIVATE Qt5::Widgets Qt5::Test)
+    add_test(NAME device_options COMMAND librecad_device_options_tests)
+    set_tests_properties(device_options PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+    add_executable(librecad_align_routing_tests
+        plugins/align/align.cpp
+        plugins/align/align.h
+        plugins/align/tests/align_routing_tests.cpp)
+    target_link_libraries(librecad_align_routing_tests PRIVATE Qt5::Widgets Qt5::Test)
+    add_test(NAME align_routing COMMAND librecad_align_routing_tests)
+    set_tests_properties(align_routing PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 10)
     # This focused test does not need to compile the rest of the application.
     add_executable(librecad_dark_icon_tests
         librecad/src/main/tests/dark_icon_tests.cpp

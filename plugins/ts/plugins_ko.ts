@@ -18,6 +18,191 @@
         <source>CircleTools</source>
         <translation>원 도구</translation>
     </message>
+    <message>
+        <source>No circles selected.</source>
+        <translation>선택한 원이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Diameter must be &gt; 0.</source>
+        <translation>지름은 0보다 커야 합니다.</translation>
+    </message>
+    <message>
+        <source>Selected entity is not a CIRCLE.</source>
+        <translation>선택한 객체는 원이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Reference diameter (drawing units):</source>
+        <translation>기준 지름 (도면 단위):</translation>
+    </message>
+    <message>
+        <source>New diameter (drawing units):</source>
+        <translation>새 지름 (도면 단위):</translation>
+    </message>
+    <message>
+        <source>New diameter for FOUND circles (drawing units):</source>
+        <translation>찾은 원의 새 지름 (도면 단위):</translation>
+    </message>
+
+    <message>
+        <source>Choose operation (click a button OR type 1..3 and press Enter):</source>
+        <translation>작업을 선택하세요 (버튼을 클릭하거나 1..3을 입력하고 Enter 키를 누르세요):</translation>
+    </message>
+    <message>
+        <source>1. Find by diameter -&gt; MOVE to layer</source>
+        <translation>1. 지름으로 찾기 -&gt; 도면층으로 이동</translation>
+    </message>
+    <message>
+        <source>2. Change DIAMETER (select circles)</source>
+        <translation>2. 지름 변경 (원 선택)</translation>
+    </message>
+    <message>
+        <source>3. Find by diameter -&gt; change DIAMETER</source>
+        <translation>3. 지름으로 찾기 -&gt; 지름 변경</translation>
+    </message>
+    <message>
+        <source>Type 1..3 and press Enter</source>
+        <translation>1..3을 입력하고 Enter 키를 누르세요</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+
+    <message>
+        <source>Provide reference diameter:</source>
+        <translation>기준 지름을 지정하세요:</translation>
+    </message>
+    <message>
+        <source>Pick from drawing</source>
+        <translation>도면에서 선택</translation>
+    </message>
+    <message>
+        <source>Enter diameter</source>
+        <translation>지름 입력</translation>
+    </message>
+    <message>
+        <source>Pick a reference CIRCLE (left click).</source>
+        <translation>기준 원을 선택하세요 (마우스 왼쪽 클릭).</translation>
+    </message>
+
+    <message>
+        <source>Window (2 points)</source>
+        <translation>창 (두 점)</translation>
+    </message>
+    <message>
+        <source>Pick one-by-one</source>
+        <translation>하나씩 선택</translation>
+    </message>
+    <message>
+        <source>Window corner 1 (finish by clicking point)</source>
+        <translation>창의 첫 번째 모서리 (클릭하여 점 지정)</translation>
+    </message>
+    <message>
+        <source>Window corner 2 (finish by clicking point)</source>
+        <translation>창의 두 번째 모서리 (클릭하여 점 지정)</translation>
+    </message>
+
+    <message>
+        <source>Layer name is empty.</source>
+        <translation>도면층 이름이 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Target layer (choose existing or type a new one):</source>
+        <translation>대상 도면층 (기존 도면층을 선택하거나 새 이름 입력):</translation>
+    </message>
+    <message>
+        <source>Layer name:</source>
+        <translation>도면층 이름:</translation>
+    </message>
+
+    <message>
+        <source>Select another circle?</source>
+        <translation>원을 하나 더 선택하시겠습니까?</translation>
+    </message>
+
+    <message>
+        <source>Click a circle to change its diameter.
+Press Esc to finish selecting.</source>
+        <translation>지름을 변경할 원을 클릭하세요.
+Esc를 눌러 선택을 마칩니다.</translation>
+    </message>
+    <message>
+        <source>Select circles to change their diameter:
+
+NOTE: In your LibreCAD build, plugin multi-select is unreliable.
+Use one of these methods:</source>
+        <translation>지름을 변경할 원을 선택하세요:
+
+참고: 이 LibreCAD 빌드에서는 플러그인의 다중 선택을 신뢰할 수 없습니다.
+다음 방법 중 하나를 사용하세요:</translation>
+    </message>
+
+    <message>
+        <source>Filter by layer?
+0 = no (all layers)
+1 = yes (reference circle layer, or current layer if the diameter was entered)
+2 = yes (choose or enter a layer name)</source>
+        <translation>도면층별로 필터링하시겠습니까?
+0 = 아니요 (모든 도면층)
+1 = 예 (기준 원의 도면층 또는 지름을 입력한 경우 현재 도면층)
+2 = 예 (도면층 이름 선택 또는 입력)</translation>
+    </message>
+
+    <message>
+        <source>No visible circles have centers in the window.</source>
+        <translation>창 안에 중심이 있는 표시된 원이 없습니다.</translation>
+    </message>
+
+    <message>
+        <source>Diameter tolerance (drawing units):</source>
+        <translation>지름 허용 오차 (도면 단위):</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Reference diameter: %1
+Tolerance: %2
+Circles checked: %3
+Updates requested: %4
+New diameter: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>완료되었습니다.
+기준 지름: %1
+허용 오차: %2
+검사한 원: %3
+요청한 업데이트: %4
+새 지름: %5
+
+원 레코드: 전 %6, 후 %7
+반복된 원 형상 (반올림): %8
+로그: %9</translation>
+    </message>
+
+    <message>
+        <source>Finished.
+Updates requested: %1
+Circles unchanged: %2
+Ignored (not circles or invalid radius): %3
+Invisible circles skipped: %4
+Repeated identity or rounded geometry skipped: %5
+
+Circle records: before %6, after %7
+Repeated circle geometry (rounded): %8
+Log: %9</source>
+        <translation>완료되었습니다.
+요청한 업데이트: %1
+변경되지 않은 원: %2
+무시됨 (원이 아니거나 반지름이 유효하지 않음): %3
+건너뛴 보이지 않는 원: %4
+중복된 식별자 또는 반올림 후 중복된 형상으로 건너뜀: %5
+
+원 레코드: 전 %6, 후 %7
+반복된 원 형상 (반올림): %8
+로그: %9</translation>
+    </message>
 </context>
 <context>
     <name>ExpTo_Csv</name>
@@ -111,6 +296,10 @@ first base, second base, first target, second target.</source>
         <source>Gear plugin</source>
         <translation>기어 플러그인</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>기어 중심 선택</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -180,7 +369,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>선</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -196,7 +385,7 @@ first base, second base, first target, second target.</source>
         <location filename="../list/list.cpp" line="107"/>
         <location filename="../list/list.cpp" line="131"/>
         <source>length</source>
-        <translation>length</translation>
+        <translation>길이</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="112"/>
@@ -225,7 +414,7 @@ first base, second base, first target, second target.</source>
         <location filename="../list/list.cpp" line="139"/>
         <location filename="../list/list.cpp" line="226"/>
         <source>radius</source>
-        <translation>radius</translation>
+        <translation>반지름</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="126"/>
@@ -250,7 +439,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>area</source>
-        <translation>area</translation>
+        <translation>면적</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="144"/>
@@ -285,7 +474,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>문자</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -300,7 +489,7 @@ first base, second base, first target, second target.</source>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation>이름</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -626,6 +815,18 @@ first base, second base, first target, second target.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 파일을 열 수 없습니다</translation>
     </message>
+    <message>
+        <source>Information</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>점 가져오기를 준비하는 중입니다.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -799,6 +1000,14 @@ first base, second base, first target, second target.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>선, 원 또는 호여야 합니다</translation>
     </message>
+    <message>
+        <source>Select a line, circle or arc, then press Enter.</source>
+        <translation>선을 선택하거나 원 또는 호를 선택하고 Enter 키를 누르세요.</translation>
+    </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>객체를 하나만 선택하세요.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -897,6 +1106,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>내 계정</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>틱 - 켬</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>끊기 - 켬</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -914,6 +1131,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
         <source>Unable to open file</source>
         <translation>파일 열기</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>객체 유형:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>객체 선택</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>내보내기</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>선택 수: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>점</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>선</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>폴리라인</translation>
     </message>
 </context>
 <context>
@@ -1022,6 +1267,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="136"/>
         <source>Cancel</source>
         <translation>이름 *</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>기어 그리기</translation>
     </message>
 </context>
 <context>
@@ -1157,6 +1406,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="271"/>
         <source>format error in %1</source>
         <translation>%1의 형식 오류</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
     </message>
 </context>
 <context>
