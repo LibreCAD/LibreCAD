@@ -4009,8 +4009,8 @@ if (BUILD_TESTS)
         target_compile_options(librecad_entity_container_replace_failure_tests PRIVATE /bigobj)
     endif()
 
-    # Native H-sheet construction gate only. Never add global-new overrides
-    # to librecad_tests, a Catch micro runner or the application's fast lane.
+    # Standalone publication and offset ownership fault checks. Never link
+    # these global-new overrides into librecad_tests, a Catch runner or the app.
     add_executable(librecad_offsetcurve_batch_failure_tests EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_batch_failure_tests.cpp)

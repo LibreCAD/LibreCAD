@@ -157,6 +157,7 @@ jobs:
               librecad_offset_worker_process_tests librecad_offset_worker_client_tests \
               librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests \
               librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests \
+              librecad_offsetcurve_batch_failure_tests \
               librecad_offset_cache_check_failure_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests \
               librecad_dxf_closed_spline_tests \
               librecad_linetype_ui_tests librecad_layer_ui_tests librecad_offset_properties_sheet_tests \
@@ -171,10 +172,12 @@ jobs:
           format-tests/librecad_dwg_write_fast_tests "[dwg-write][dictionary][nod]" --warn NoAssertions
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_adapter_tests "[sync-api]"
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_creation_action_tests "[lc-offsetcurve][creation-worker]"
+          QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_creation_action_tests "*Offset segments leave the selection*" --warn NoAssertions
           QT_QPA_PLATFORM=offscreen LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000 format-tests/librecad_offset_trim_tests "[trim-worker-two-stage-diagnostics]" --warn NoAssertions
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_hostilefile_tests "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
           format-tests/librecad_offset_cache_trim_failure_tests
           format-tests/librecad_offset_cache_check_failure_tests
+          format-tests/librecad_offsetcurve_batch_failure_tests
 
       - name: Run offset source persistence profiles
         env:
@@ -304,7 +307,7 @@ jobs:
           set "PATH=%VSPATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
           ninja --version || exit /b 1
           cmake.exe -S . -B generated-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT="%CD%\boost" -DCMAKE_CXX_FLAGS="/EHsc" -DBUILD_TESTS=ON -DLIBRECAD_ENABLE_OPENTYPE=OFF -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON -DLIBRECAD_REGISTER_OFFSET_WORKER_TESTS=ON -DLIBRECAD_REGISTER_FULL_TESTS=OFF -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF || exit /b 1
-          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests librecad_offset_hostilefile_tests librecad_offset_adapter_tests librecad_offset_external_plugin_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests librecad_dxf_closed_spline_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_offset_properties_sheet_tests librecad_colorbox_ui_tests librecad_fit_source_characterization_tests librecad_translation_fallback_tests librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests librecad_offset_worker_process_tests librecad_offset_worker_client_tests librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests librecad_offset_cache_check_failure_tests || exit /b 1
+          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests librecad_offset_hostilefile_tests librecad_offset_adapter_tests librecad_offset_external_plugin_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests librecad_dxf_closed_spline_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_offset_properties_sheet_tests librecad_colorbox_ui_tests librecad_fit_source_characterization_tests librecad_translation_fallback_tests librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests librecad_offset_worker_process_tests librecad_offset_worker_client_tests librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests librecad_offset_cache_check_failure_tests librecad_offsetcurve_batch_failure_tests || exit /b 1
           cmake --build generated-tests --parallel 4 --target librecad_offset_source_persistence_tests || exit /b 1
         shell: cmd
 
@@ -317,11 +320,15 @@ jobs:
           if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_creation_action_tests.exe "[lc-offsetcurve][creation-worker]"
           if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_creation_action_tests.exe "*Offset segments leave the selection*" --warn NoAssertions
+          if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_hostilefile_tests.exe "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
           if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_cache_trim_failure_tests.exe
           if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_cache_check_failure_tests.exe
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offsetcurve_batch_failure_tests.exe
           if errorlevel 1 exit /b 1
         shell: cmd
 
