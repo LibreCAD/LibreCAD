@@ -27,8 +27,11 @@
 #include "rs_creation.h"
 
 #include <cmath>
+#include <limits>
 #include <memory>
+#include <stdexcept>
 #include <utility>
+#include <vector>
 
 #include "lc_curveoffset.h"
 #include "lc_offsetcurvetransform.h"
@@ -409,24 +412,39 @@ void RS_Creation::createParallelCurve(const RS_Vector& coord, const double dista
     // A curve offset may change type and have several pieces, so each copy is
     // independently generated. A failed copy ends the series instead of
     // adding an unchanged clone: a larger distance on the same side fails too.
+    std::vector<std::unique_ptr<RS_Entity>> staged;
     for (int i = 1; i <= number; ++i) {
         // the pointer asks for every copy again on every move: a preview is
         // offset within the smaller limits it can afford
         const bool composite = e->rtti() == RS2::EntityPolyline;
-        const std::vector<RS_Entity*> copy = composite
+        auto copy = composite
             ? (forPreview ? LC_CurveOffset::createPreviewOffset(*e, coord, i * distance)
                           : LC_CurveOffset::createLegacyOffset(*e, coord, i * distance))
             : (forPreview && LC_CurveOffset::isSupportedSource(*e)
                 ? LC_CurveOffset::createPreviewOffset(*e, coord, i * distance)
                 : e->createOffset(coord, i * distance));
+        struct UnclaimedOffsets {
+            std::vector<RS_Entity*>& entities;
+            ~UnclaimedOffsets() { for (auto* entity : entities) delete entity; }
+        } unclaimed{copy};
         if (copy.empty()) {
             break;
         }
-        for (RS_Entity* piece : copy) {
-            piece->setParent(nullptr);
-            createdEntities.push_back(piece);
+        for (RS_Entity* piece : copy) piece->setParent(nullptr);
+        for (RS_Entity*& piece : copy) {
+            staged.emplace_back(piece);
+            piece = nullptr;
         }
     }
+    if (staged.empty()) return;
+    const auto capacity = static_cast<std::size_t>(std::numeric_limits<qsizetype>::max());
+    if (staged.size() > capacity - static_cast<std::size_t>(createdEntities.size()))
+        throw std::length_error("Parallel output exceeds native list capacity");
+    auto prepared = createdEntities;
+    prepared.reserve(static_cast<qsizetype>(createdEntities.size() + staged.size()));
+    for (const auto& entity : staged) prepared.push_back(entity.get());
+    createdEntities.swap(prepared);
+    for (auto& entity : staged) entity.release();
 }
 
 /**

@@ -7,6 +7,7 @@
 #include "rs_graphic.h"
 #include "rs_line.h"
 #include "rs_modification.h"
+#include "rs_creation.h"
 #include "rs_layer.h"
 #include "rs_settings.h"
 #include <QCoreApplication>
@@ -182,7 +183,10 @@ struct ProducedLine final : RS_Line {
 };
 struct ProducingLine final : RS_Line {
     using RS_Line::RS_Line;
+    bool stopAfterFirst = false;
+    mutable unsigned calls = 0;
     std::vector<RS_Entity*> createOffset(const RS_Vector&, const double&) const override {
+        if (stopAfterFirst && calls++ > 0) return {};
         auto first = std::make_unique<ProducedLine>(RS_Vector{0, 1}, RS_Vector{2, 1});
         auto second = std::make_unique<ProducedLine>(RS_Vector{0, 2}, RS_Vector{2, 2});
         std::vector<RS_Entity*> result;
@@ -220,6 +224,40 @@ int testProducedOffsetFailures() {
     }
     return error(77, "offset producer allocation census exceeded");
 }
+int testParallelProducerFailures() {
+    std::size_t failures = 0;
+    for (std::size_t ordinal = 1; ordinal < 1024; ++ordinal) {
+        Graphic graphic; graphic.initForNewDocument();
+        auto* source = new ProducingLine(&graphic, RS_Vector{0, 0}, RS_Vector{2, 0});
+        graphic.addEntity(source);
+        auto sentinel = std::make_unique<RS_Line>(nullptr, RS_Vector{8, 8}, RS_Vector{9, 9});
+        QList<RS_Entity*> output{sentinel.get()};
+        bool threw = false;
+        arm(ordinal);
+        try { RS_Creation::createParallelCurve({0, 5}, 1, 2, source, output, false); }
+        catch (const std::bad_alloc&) { threw = true; }
+        armed = false;
+        const bool unchanged = output.size() == 1 && output.front() == sentinel.get() &&
+            graphic.count() == 1 && !source->isDeleted();
+        const bool completed = output.size() == 5 && output.front() == sentinel.get() &&
+            graphic.count() == 1 && !source->isDeleted();
+        for (auto* item : output) if (item != sentinel.get()) delete item;
+        if (liveProduced != 0) return error(79, "parallel producer leaked a returned entity");
+        if (threw) { ++failures; if (!hit || !unchanged) return error(80, "parallel failure changed caller output"); }
+        else if (!hit) {
+            if (!completed) return error(81, "parallel success did not publish both copies");
+            output.clear(); output.append(sentinel.get());
+            source->stopAfterFirst = true;
+            RS_Creation::createParallelCurve({0, 5}, 1, 2, source, output, false);
+            const bool stopped = output.size() == 3 && output.front() == sentinel.get();
+            for (auto* item : output) if (item != sentinel.get()) delete item;
+            if (!stopped || liveProduced != 0) return error(84, "parallel stopped series lost its successful prefix");
+            std::printf("parallel_producer_std_new_failures=%zu\n", failures);
+            return failures ? 0 : error(82, "no parallel allocation failures exercised");
+        }
+    }
+    return error(83, "parallel producer allocation census exceeded");
+}
 }
 
 int main(int argc, char** argv) {
@@ -232,6 +270,7 @@ int main(int argc, char** argv) {
     RS_Settings::init("LibreCAD", "LibreCAD-tests");
     RS_DEBUG->setLevel(RS_Debug::D_WARNING);
     try {
+        if (const int result = testParallelProducerFailures()) return result;
         if (const int result = testProducedOffsetFailures()) return result;
         if (const int result = testOffsetPreparationFailures()) return result;
         Fixture f;
