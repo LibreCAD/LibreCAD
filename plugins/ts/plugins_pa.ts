@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ 'ਮੂਲ ਆਬਜੈਕਟਸ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਚੁਣੇ ਆਬਜੈਕਟਾਂ ਨੂੰ ਹਿਲਾਉਣ ਦੀ ਬਜਾਏ ਉਹਨਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਬਣਾਏਗੀ।
+
+ਜੇ 'ਪਹਿਲਾਂ ਬੇਸ ਬਿੰਦੂ ਦੱਸੋ' ਚੁਣਿਆ ਹੋਵੇ,
+ਤਾਂ ਅਲਾਈਨਮੈਂਟ ਬਿੰਦੂ ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਪੁੱਛੇ ਜਾਣਗੇ:
+ਪਹਿਲਾ ਬੇਸ, ਦੂਜਾ ਬੇਸ, ਪਹਿਲਾ ਟੀਚਾ, ਦੂਜਾ ਟੀਚਾ।</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -120,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>ਗੀਅਰ ਦੇ ਕੇਂਦਰ ਲਈ ਇੱਕ ਬਿੰਦੂ ਚੁਣੋ ਅਤੇ ਖੱਬੇ ਮਾਊਸ ਬਟਨ &apos;ਤੇ ਕਲਿੱਕ ਕਰੋ।
 ਫਿਰ ਖੇਤ ਭਰੋ ਅਤੇ &apos;ਸਵੀਕਾਰ ਕਰੋ&apos; ਬਟਨ ਦਬਾਓ।</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>ਗੇਅਰ ਦਾ ਕੇਂਦਰ ਚੁਣੋ</translation>
     </message>
 </context>
 <context>
@@ -656,6 +665,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>ਫਾਈਲ %1 ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>ਬਿੰਦੂ ਦਰਾਮਦ ਕਰਨ ਦੀ ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ।</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -834,6 +855,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ਇਹ ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ਸਿਰਫ਼ ਇੱਕ ਇਕਾਈ ਚੁਣੋ।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -932,6 +957,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>ਅੰਦਰ</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>ਟਿਕਸ - ਚਾਲੂ</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ਬ੍ਰੇਕ - ਚਾਲੂ</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -949,6 +982,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>ਫਾਈਲ ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>ਇਕਾਈ ਦੀ ਕਿਸਮ:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>ਬਿੰਦੂ</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>ਰੇਖਾ</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>ਪੌਲੀਲਾਈਨ</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ਆਬਜੈਕਟ ਚੁਣੋ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ਐਕਸਪੋਰਟ</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>ਚੋਣ: %1</translation>
     </message>
 </context>
 <context>
@@ -1057,6 +1118,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ਰੱਦ ਕਰੋ</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>ਗੇਅਰ ਬਣਾਓ</translation>
     </message>
 </context>
 <context>
@@ -1192,6 +1257,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>ਪਰਮਾਣ %1 ਵਿੱਚ ਫਾਰਮੈਟ ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>ਜਾਣਕਾਰੀ</translation>
     </message>
 </context>
 <context>

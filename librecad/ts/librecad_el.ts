@@ -97,7 +97,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="373"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="376"/>
@@ -146,7 +146,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="237"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/library/lc_action_block_library_insert.cpp" line="240"/>
@@ -276,6 +276,11 @@ This block cannot be inserted.</source>
         <source>Select and rebase</source>
         <translation>Επιλογή και επαναβάση</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
+        <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
+        <translation>Επιλογή διάστασης τεταγμένης για προσαρμογή στο τρέχον UCS (Enter για ολοκλήρωση)</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDimStyleApply</name>
@@ -400,12 +405,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="236"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορισμός τρίτου σημείου</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
+        <source>Second point was endpoint</source>
+        <translation>Το δεύτερο σημείο ήταν τελικό σημείο</translation>
     </message>
 </context>
 <context>
@@ -537,12 +547,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="295"/>
         <source>Select first entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε την πρώτη οντότητα</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="299"/>
         <source>Select second entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε τη δεύτερη οντότητα</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_line.cpp" line="299"/>
@@ -573,12 +583,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="157"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="160"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
 </context>
 <context>
@@ -598,12 +608,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="213"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="216"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="219"/>
@@ -621,17 +631,17 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="176"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="179"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_3points.cpp" line="182"/>
         <source>Specify third point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορισμός τρίτου σημείου</translation>
     </message>
 </context>
 <context>
@@ -966,7 +976,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="279"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/image/lc_action_draw_image.cpp" line="282"/>
@@ -989,7 +999,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="269"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="291"/>
@@ -1101,7 +1111,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="511"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="515"/>
@@ -1144,12 +1154,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="282"/>
         <source>Select first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε την πρώτη γραμμή</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="285"/>
         <source>Select second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε τη δεύτερη γραμμή</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="288"/>
@@ -1168,19 +1178,19 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η δημιουργία ανοίγματος: σχεδιάστε πρώτα τουλάχιστον ένα τμήμα τοίχου.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η τοποθέτηση παραθύρου: σχεδιάστε πρώτα τουλάχιστον ένα τμήμα τοίχου.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η τοποθέτηση πόρτας: σχεδιάστε πρώτα τουλάχιστον ένα τμήμα τοίχου.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
@@ -1191,47 +1201,47 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το επόμενο σημείο ή πληκτρολογήστε απόσταση</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>Πληκτρολογήστε το πλάτος του ανοίγματος</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε κλικ για να επιλέξετε την πλευρά της ένδειξης</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>Πληκτρολογήστε το πλάτος του παραθύρου</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε κλικ για να επιλέξετε την κατεύθυνση του παραθύρου</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>Πληκτρολογήστε το πλάτος της πόρτας</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακινήστε τον δρομέα στην πλευρά ανοίγματος και στον επιθυμητό μεντεσέ και κάντε κλικ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε κλικ κοντά στο άκρο από την πλευρά του μεντεσέ</translation>
     </message>
 </context>
 <context>
@@ -1294,7 +1304,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="193"/>
         <source>Select entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή οντότητας</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="196"/>
@@ -1343,7 +1353,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_corner_corner.cpp" line="94"/>
         <source>Specify second corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε τη δεύτερη κορυφή</translation>
     </message>
 </context>
 <context>
@@ -1351,7 +1361,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="49"/>
         <source>Specify second corner</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε τη δεύτερη κορυφή</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_side_side.cpp" line="51"/>
@@ -1424,7 +1434,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="388"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="392"/>
@@ -1545,6 +1555,11 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
         <source>Cannot redo: End of history reached</source>
         <translation>Αδυναμία επαναφοράς: Έφτασε το τέλος της ιστορίας</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Δεν είναι δυνατό να κλείσει η ακολουθία γραμμών: δεν έχουν οριστεί αρκετές οντότητες ή είναι ήδη κλειστή.</translation>
     </message>
 </context>
 <context>
@@ -1866,7 +1881,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="767"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="787"/>
@@ -2124,7 +2139,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το πρώτο σημείο ελέγχου</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="252"/>
@@ -2234,7 +2249,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="249"/>
         <source>Specify second point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το δεύτερο σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_text.cpp" line="253"/>
@@ -2666,7 +2681,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <source>Relative Point Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Βοηθός εισαγωγής σχετικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="81"/>
@@ -2781,7 +2796,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>Γρήγορη σχεδίαση</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
@@ -2811,7 +2826,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="229"/>
         <source>Radiant Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Ακτινική γραμμή</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="236"/>
@@ -2821,17 +2836,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="253"/>
         <source>Select Quick</source>
-        <translation type="unfinished"></translation>
+        <translation>Γρήγορη επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="254"/>
         <source>Additive/Exclusive Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθετική/αποκλειστική επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="255"/>
         <source>Select Entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή οντοτήτων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="261"/>
@@ -3082,97 +3097,97 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="439"/>
         <source>Snap Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="440"/>
         <source>Toggle Snap Visual Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Εναλλαγή κλειδώματος οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="441"/>
         <source>Show Dynamic Distance Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση δυναμικών κύκλων απόστασης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"/>
         <source>Show Distance Tangentials</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση εφαπτομένων στους κύκλους απόστασης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="443"/>
         <source>Show Angle Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση γωνιακών ακτίνων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="444"/>
         <source>Show Angle Relative Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση ακτίνων σχετικής γωνίας</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="445"/>
         <source>Add Snap Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη σημείων έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="446"/>
         <source>Add Last Snap Only</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη μόνο του τελευταίου σημείου έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="447"/>
         <source>Show Far Guides</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση απομακρυσμένων οδηγών</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Έλξη στον κάνναβο</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="466"/>
         <source>Relative By Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση βάσει απόστασης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="467"/>
         <source>Relative By Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση βάσει γωνίας</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="468"/>
         <source>Relative By X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση βάσει μετατόπισης X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="469"/>
         <source>Relative By Y Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση βάσει μετατόπισης Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="470"/>
         <source>Relative With X</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση με συντεταγμένη X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="471"/>
         <source>Relative With Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική θέση με συντεταγμένη Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="472"/>
         <source>Add Guiding Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη γραμμής καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="473"/>
         <source>Add Guiding Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη κύκλου καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="474"/>
         <source>Add Guiding Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη σημείου καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="540"/>
@@ -3182,7 +3197,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
         <source>Polar Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Πολική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="572"/>
@@ -3212,57 +3227,57 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="600"/>
         <source>&amp;Main Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Κύριο μενού (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
         <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Άνοιγμα παλαιού DXF του LibreCAD (UTF-8)...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
         <source>Left Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Αριστερή περιοχή προσάρτησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="694"/>
         <source>Right Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεξιά περιοχή προσάρτησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="695"/>
         <source>Top Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάνω περιοχή προσάρτησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
         <source>Bottom Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω περιοχή προσάρτησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="697"/>
         <source>Floating Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Αιωρούμενα γραφικά συστατικά</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="698"/>
         <source>Left Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Αριστερή περιοχή γραμμών εργαλείων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="699"/>
         <source>Right Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεξιά περιοχή γραμμών εργαλείων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="700"/>
         <source>Top Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάνω περιοχή γραμμών εργαλείων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="701"/>
         <source>Bottom Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω περιοχή γραμμών εργαλείων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="708"/>
@@ -3402,12 +3417,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="773"/>
         <source>Pick Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή συντεταγμένης X σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="774"/>
         <source>Pick Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή συντεταγμένης Y σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="782"/>
@@ -4378,7 +4393,7 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="305"/>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="308"/>
         <source>Specify point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε σημείο</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="305"/>
@@ -4931,6 +4946,16 @@ Point: (%8 , %9)</source>
         <source>Select second target point</source>
         <translation>Επιλογή δεύτερου σημείου προορισμού</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Το δεύτερο σημείο αναφοράς είναι πολύ κοντά στο πρώτο</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Το δεύτερο σημείο προορισμού είναι πολύ κοντά στο πρώτο</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionModifyAlignSingle</name>
@@ -5075,12 +5100,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="405"/>
         <source>Select first entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε την πρώτη οντότητα</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="408"/>
         <source>Select second entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε τη δεύτερη οντότητα</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="411"/>
@@ -5474,12 +5499,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="204"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="207"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο προορισμού</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="207"/>
@@ -5546,12 +5571,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="355"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="358"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο προορισμού</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="361"/>
@@ -5837,7 +5862,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
@@ -6008,7 +6033,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο προορισμού</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
@@ -6079,12 +6104,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="236"/>
         <source>Specify reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο αναφοράς</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_stretch.cpp" line="239"/>
         <source>Specify target point</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθορίστε το σημείο προορισμού</translation>
     </message>
 </context>
 <context>
@@ -6832,6 +6857,11 @@ Point: (%8 , %9)</source>
         <source>Specify control point</source>
         <translation>Ορισμός σημείου ελέγχου</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
+        <source>Append to alternative Endpoint</source>
+        <translation>Προσθήκη στο άλλο τελικό σημείο</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionSplineExplode</name>
@@ -7104,6 +7134,11 @@ Some error occurred during XML generation.</source>
 Are you sure you are going to discard changes?</source>
         <translation>Μερικές χαρτογραφήσεις τροποποιούνται.
 Είσαι σίγουρος ότι θα απορρίψεις τις αλλαγές?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
+        <source>Confirmation</source>
+        <translation>Επιβεβαίωση</translation>
     </message>
 </context>
 <context>
@@ -7537,6 +7572,26 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="185"/>
         <source>Export as</source>
         <translation>Εξαγωγή ως</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
+        <source>Mouse</source>
+        <translation>Ποντίκι</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
+        <source>Tablet</source>
+        <translation>Ταμπλέτα σχεδίασης</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
+        <source>Trackpad</source>
+        <translation>Επιφάνεια αφής</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
+        <source>Touchscreen</source>
+        <translation>Οθόνη αφής</translation>
     </message>
 </context>
 <context>
@@ -8569,7 +8624,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="124"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Στρώση:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="131"/>
@@ -10413,17 +10468,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
         <source>Measured value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετρημένη τιμή:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη διαθέσιμο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Γεωμετρική μέτρηση σε μονάδες σχεδίου ή σε δεκαδικές μοίρες για γωνίες· δεν περιλαμβάνει τον συντελεστή κλίμακας της διάστασης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -11744,6 +11799,16 @@ Are you sure you are going to discard changes?</source>
         <source>Name is not unique. Please enter unique name.</source>
         <translation>Το όνομα δεν είναι μοναδικό. Παρακαλώ εισάγετε το μοναδικό όνομα.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="38"/>
+        <source>New Menu</source>
+        <translation>Νέο μενού</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="44"/>
+        <source>New Toolbar</source>
+        <translation>Νέα γραμμή εργαλείων</translation>
+    </message>
 </context>
 <context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
@@ -11938,62 +12003,62 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Γρήγορη επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, οι οντότητες που ταιριάζουν προστίθενται στην τρέχουσα επιλογή. Διαφορετικά, η νέα επιλογή αντικαθιστά την τρέχουσα.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
         <source>Append to current selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη στην τρέχουσα επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ιδιότητες:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>Λογική πράξη που εφαρμόζεται στην τιμή της ιδιότητας</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος οντότητας:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
         <source>Layer of entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Επίπεδο της οντότητας προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="146"/>
         <source>Color of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα γραμμής προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="178"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="207"/>
         <source>Type of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος γραμμής προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="236"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="265"/>
         <source>Width of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλάτος γραμμής προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="294"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Τιμή προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
@@ -12018,67 +12083,67 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="451"/>
         <source>Pick X coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή συντεταγμένης X σημείου από το σχέδιο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="477"/>
         <source>Pick Y coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή συντεταγμένης Y σημείου από το σχέδιο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανοχή:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>Εύρος ανοχής για τη σύγκριση τιμών κινητής υποδιαστολής. Οι τιμές θεωρούνται ίσες αν η απόλυτη διαφορά τους βρίσκεται μέσα σε αυτό το εύρος.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενημέρωση της ανοχής βάσει των ρυθμίσεων ακρίβειας μονάδων του εγγράφου.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
         <source>Operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τελεστής:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="578"/>
         <source>How to Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρόπος εφαρμογής</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, τα αντικείμενα με τιμή που ταιριάζει περιλαμβάνονται στη νέα επιλογή.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
         <source>Include in new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπερίληψη στη νέα επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, τα αντικείμενα που δεν πληρούν τη συνθήκη περιλαμβάνονται στην επιλογή.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
         <source>Exclude from new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαίρεση από τη νέα επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="607"/>
         <source>Manual selection of entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειροκίνητη επιλογή οντοτήτων</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορίζει σε ποια αντικείμενα εφαρμόζονται οι συνθήκες επιλογής</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
@@ -12088,12 +12153,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="671"/>
         <source>Type of the entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος οντότητας προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="678"/>
         <source>Apply To:</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή σε:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="688"/>
@@ -12103,58 +12168,63 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ολόκληρο το σχέδιο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρέχουσα επιλογή</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
         <source>Please provide non empty value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε μη κενή τιμή προς αντιστοίχιση</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="169"/>
         <source>Please provide non empty value of precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε μη κενή τιμή ακρίβειας</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="190"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="195"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Πολλαπλά</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= Ίσο με</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; Διαφορετικό από</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; Μεγαλύτερο από</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; Μικρότερο από</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* Αντιστοίχιση με χαρακτήρες μπαλαντέρ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή όλων</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
     </message>
 </context>
 <context>
@@ -13084,7 +13154,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="164"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Στρώση:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="171"/>
@@ -13788,7 +13858,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη διαθέσιμο</translation>
     </message>
 </context>
 <context>
@@ -13835,6 +13905,31 @@ Are you sure you are going to discard changes?</source>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>Δημιουργήθηκαν</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>Δεν δημιουργήθηκαν (το περίγραμμα είναι πολύ σύνθετο)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>Δεν δημιουργήθηκαν (~ %1 &gt; όριο %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="54"/>
+        <source>Hatch boundary too complex for its pattern; shown as a fill. Use a larger scale.</source>
+        <translation>Το περίγραμμα της διαγράμμισης είναι πολύ σύνθετο για το μοτίβο της· η διαγράμμιση εμφανίζεται ως πλήρωση. Χρησιμοποιήστε μεγαλύτερη κλίμακα.</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="58"/>
+        <source>Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. Use scale &gt;= %3.</source>
+        <translation>Το μοτίβο διαγράμμισης είναι πολύ πυκνό: εκτιμώμενος αριθμός τμημάτων: %1 (όριο %2)· η διαγράμμιση εμφανίζεται ως πλήρωση. Χρησιμοποιήστε κλίμακα &gt;= %3.</translation>
     </message>
 </context>
 <context>
@@ -15648,6 +15743,11 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <source>If checked, original entity will be divided by intersection point.</source>
         <translation type="unfinished">Εάν ενεργοποιηθεί, η αρχική οντότητα θα διαιρεθεί με σημείο τομής.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
+        <source>Distance of intersection point from specified line snap point</source>
+        <translation>Απόσταση του σημείου τομής από το καθορισμένο σημείο έλξης στη γραμμή</translation>
+    </message>
 </context>
 <context>
     <name>LC_LineAngleRelOptionsWidget</name>
@@ -17390,22 +17490,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="42"/>
@@ -17440,42 +17540,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
@@ -17632,22 +17732,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="41"/>
@@ -19359,22 +19459,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
@@ -19451,7 +19551,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="69"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
@@ -19461,7 +19561,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
@@ -19471,7 +19571,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
@@ -19481,7 +19581,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
@@ -19572,22 +19672,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του κεντρικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
@@ -19673,42 +19773,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
@@ -20003,62 +20103,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>Middle X</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέσο X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>X coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του μέσου σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Middle Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέσο Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Y coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του μέσου σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -20423,42 +20523,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του αρχικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη X του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντεταγμένη Y του τελικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="49"/>
@@ -21030,12 +21130,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
         <source>Copy value</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντιγραφή τιμής</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
         <source>Copy formatted</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντιγραφή μορφοποιημένης τιμής</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -21192,7 +21292,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="152"/>
         <source>&amp;Dev Snapshot Release</source>
-        <translation type="unfinished"></translation>
+        <translation>Έκδοση στιγμιότυπου ανάπ&amp;τυξης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="158"/>
@@ -21290,7 +21390,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="234"/>
         <source>&amp;Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαστάσεις</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="238"/>
@@ -21366,7 +21466,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>
         <source>Toolbar Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχές γραμμών εργαλείων</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="458"/>
@@ -24106,6 +24206,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
 <context>
     <name>LC_PrintPreviewOptionsFiller</name>
     <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>Χαρτί</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>Ρυθμίσεις χαρτιού εκτύπωσης</translation>
+    </message>
+    <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="36"/>
         <source>Fixed scale</source>
         <translation type="unfinished"></translation>
@@ -26221,12 +26331,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
         <source>Measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετρημένη τιμή</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Γεωμετρική μέτρηση σε μονάδες σχεδίου ή σε δεκαδικές μοίρες για γωνίες· δεν περιλαμβάνει τον συντελεστή κλίμακας της διάστασης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
@@ -28184,12 +28294,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμές μοτίβου</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν δημιουργήθηκαν οι γραμμές του μοτίβου</translation>
     </message>
 </context>
 <context>
@@ -31397,7 +31507,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμές μοτίβου</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
@@ -34319,6 +34429,11 @@ p, li { white-space: pre-wrap; }
         <source>If checked, selected entity will be divided by tick intersection points</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
+        <source>Count of ticks between edges of selected entity</source>
+        <translation>Αριθμός σημαδιών μεταξύ των άκρων της επιλεγμένης οντότητας</translation>
+    </message>
 </context>
 <context>
     <name>LC_SliceDivideOptionsWidget</name>
@@ -36875,12 +36990,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήκτρο διαστήματος: επαναφορά λειτουργίας έλξης σε κανονική</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήκτρο διαστήματος: προσωρινή ρύθμιση λειτουργίας έλξης σε ελεύθερη</translation>
     </message>
 </context>
 <context>
@@ -41476,22 +41591,22 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημειώνει σε κάθε γραμμή κύλισης την έκταση του σχεδίου που βρίσκεται εκτός της προβολής και εμφανίζει τις εκτάσεις και την απόσταση του σχεδίου στην επεξήγηση της γραμμής, ώστε το σχέδιο να μπορεί να εντοπιστεί ξανά μετά από μεγάλη μετατόπιση.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση ορίων σχεδίου στις γραμμές κύλισης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος γραμμής περιγράμματος του πλαισίου επιλογής επικάλυψης (κανονική λειτουργία)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντίστροφος τύπος γραμμής:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41501,227 +41616,227 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος γραμμής περιγράμματος του πλαισίου επιλογής επικάλυψης (αντίστροφη λειτουργία)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπεριφορά έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί και είναι ενεργή η «Έλξη στον κάνναβο», η έλξη γίνεται στην πλησιέστερη τομή της γωνιακής ημιευθείας με τις γραμμές του καννάβου. Διαφορετικά, το γωνιακό βήμα είναι 90 μοίρες.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> Έλξη στις γραμμές του καννάβου όταν είναι ενεργή η «Έλξη στον κάνναβο»</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όταν επιλεγεί, η γωνιακή έλξη της γραμμής εργαλείων εφαρμόζεται μόνο όταν ο δρομέας βρίσκεται κοντά στο καθορισμένο γωνιακό βήμα.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ήπια γωνιακή έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ευαισθησία ήπιας έλξης:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγιστη γωνιακή απόσταση από το γωνιακό βήμα στην οποία εφαρμόζεται η έλξη της γραμμής εργαλείων.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Βασική μετατόπιση ετικέτας οντοτήτων καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Οντότητες καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Αν επιλεγεί, εμφανίζονται επίσης οι οντότητες καθοδήγησης που βρίσκονται μακριά από τον δείκτη του ποντικιού και εκτός εμβέλειας έλξης, επομένως δεν μπορούν να χρησιμοποιηθούν για έλξη. Αυτό μπορεί να δώσει καλύτερη εικόνα όλων των πιθανών σημείων έλξης, αλλά σε ορισμένες περιπτώσεις μπορεί να επιβαρύνει οπτικά την προβολή. &lt;br/&gt;Διαφορετικά, εμφανίζονται μόνο οι οντότητες καθοδήγησης που βρίσκονται εντός εμβέλειας και μπορούν να χρησιμοποιηθούν για έλξη.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση οντοτήτων καθοδήγησης εκτός εμβέλειας έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος γραμματοσειράς σε στιγμές για τις ετικέτες των οντοτήτων καθοδήγησης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Πιθανό σημείο έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα πιθανού σημείου έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος γραμματοσειράς ετικετών οντοτήτων καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα σημείων καθοδήγησης της οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα οντοτήτων καθοδήγησης που χρησιμοποιούνται στην οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημείο καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετατόπιση της ετικέτας καθοδήγησης από το πιθανό σημείο έλξης σε εικονοστοιχεία</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν ενεργοποιηθεί, εμφανίζονται οι ετικέτες των οντοτήτων καθοδήγησης της οπτικής έλξης. Διαφορετικά δεν εμφανίζονται.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση ετικετών στις οντότητες καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική οντότητα εγγράφου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα οντοτήτων εγγράφου που προστέθηκαν ρητά στην οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος πιθανού σημείου έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος σε εικονοστοιχεία του δείκτη πιθανού σημείου έλξης (π.χ. τομής)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος επισημασμένου σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2282"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος του δείκτη σημείου καθοδήγησης που προστίθεται στο σύστημα οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος σημείου καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2302"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση σύλληψης οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος σε εικονοστοιχεία του δείκτη σημείων καθοδήγησης της οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση σε συντεταγμένες οθόνης για τη σύλληψη των οντοτήτων καθοδήγησης της οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2350"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπεριφορά οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, το σημείο έλξης που ζητείται από την εντολή και ορίζεται από τον χρήστη προστίθεται αυτόματα στην οπτική έλξη. Διαφορετικά, πρέπει να προστεθεί χειροκίνητα.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2359"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματη προσθήκη του σημείου έλξης στην οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η λύση οπτικής έλξης εκκαθαρίζεται με κλικ &lt;span style=" font-weight:700;"&gt;Ctrl+μεσαίο κουμπί ποντικιού&lt;/span&gt;. &lt;br/&gt;Αν επιλεγεί, μπορεί επίσης να εκκαθαριστεί με κλικ του &lt;span style=" font-weight:700;"&gt;δεξιού κουμπιού ποντικιού&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>Να επιτρέπεται η εκκαθάριση της λύσης οπτικής έλξης με το δεξί κουμπί του ποντικιού</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2376"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, οι οντότητες καθοδήγησης προστίθενται μόνο για το τελευταίο σημείο έλξης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2379"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη οδηγών μόνο για το τελευταίο σημείο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, τα σημεία προστίθενται χειροκίνητα ως σημεία καθοδήγησης όταν ο δείκτης βρίσκεται πάνω τους και πατηθεί το Ctrl. Διαφορετικά, προστίθενται απλώς με την τοποθέτηση του δείκτη πάνω τους.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειροκίνητη προσθήκη σημείων με το πλήκτρο Ctrl</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρονισμοί οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση προσθήκης ή αφαίρεσης σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορίζει πόσα χιλιοστά του δευτερολέπτου πρέπει να παραμείνει ο δείκτης πάνω από ένα σημείο έλξης προτού αυτό προστεθεί ως σημείο καθοδήγησης στο σύστημα οπτικής έλξης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41733,117 +41848,117 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορίζει πόσο πρέπει να παραμείνει ο δείκτης πάνω από ένα προβεβλημένο σημείο έλξης προτού αυτό προστεθεί ως σημείο καθοδήγησης στο σύστημα οπτικής έλξης.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση προσθήκης πιθανού σημείου έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση προσθήκης ή αφαίρεσης οντότητας</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2473"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρόνος που πρέπει ο δείκτης να παραμείνει πάνω σε οντότητα του εγγράφου πριν αυτή προστεθεί στην οπτική έλξη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιεχόμενο οπτικής έλξης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αν επιλεγεί, η οπτική έλξη λαμβάνει επίσης υπόψη ημιευθείες από τα σημεία καθοδήγησης με γωνιακό βήμα, όπως στην έλξη γωνίας.&lt;/p&gt;&lt;p&gt;Διαφορετικά, λαμβάνονται υπόψη μόνο κατακόρυφες και οριζόντιες ημιευθείες για τις κορυφές.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημιευθείες με γωνιακό βήμα για σημεία καθοδήγησης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, οι κύκλοι καθοδήγησης για τις αποστάσεις μεταξύ σημείων καθοδήγησης περιλαμβάνονται στην οπτική έλξη. Διαφορετικά, αγνοούνται.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>Δυναμικοί κύκλοι απόστασης για σημεία</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αν επιλεγεί, η οπτική έλξη δημιουργεί επίσης ημιευθείες καθοδήγησης για τα άκρα γραμμών του σχεδίου που έχουν προστεθεί στην οπτική έλξη, με γωνιακό βήμα ως προς τη γωνία κάθε γραμμής, όπως στην έλξη γωνίας.&lt;/p&gt;&lt;p&gt;Διαφορετικά, λαμβάνονται υπόψη μόνο οι εφαπτόμενες και οι κάθετες ημιευθείες για τις κορυφές.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημιευθείες με σχετικό γωνιακό βήμα για γραμμές</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αν επιλεγεί και είναι ενεργές οι λειτουργίες «Απόσταση έλξης» και «Έλξη σε κέντρο», δημιουργούνται εφαπτόμενες ημιευθείες καθοδήγησης μεταξύ των κύκλων απόστασης των σημείων καθοδήγησης.&lt;/p&gt;&lt;p&gt;Διαφορετικά, δεν δημιουργούνται εφαπτόμενες ημιευθείες.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαπτόμενες ημιευθείες για κύκλους απόστασης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Βοηθός εισαγωγής σχετικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2580"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα φόντου του αναδυόμενου παραθύρου του βοηθού εισαγωγής σχετικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2603"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος γραμματοσειράς του βοηθού εισαγωγής σχετικού σημείου, σε στιγμές</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Αν επιλεγεί, αποθηκεύεται η λειτουργία εισαγωγής συντεταγμένων που χρησιμοποιήθηκε και στην επόμενη χρήση ο βοηθός ζητά συντεταγμένες με αυτή τη λειτουργία.&lt;/p&gt;&lt;p&gt;Διαφορετικά, στην επόμενη χρήση εφαρμόζεται η ρητά καθορισμένη λειτουργία.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Απομνημόνευση της τελευταίας λειτουργίας συντεταγμένων</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2632"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα γραμματοσειράς του βοηθού εισαγωγής σχετικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2702"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμματοσειρά του αναδυόμενου παραθύρου του βοηθού εισαγωγής σχετικού σημείου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Αν επιλεγεί, κατά την εκκίνηση ο βοηθός χρησιμοποιεί σχετικές συντεταγμένες (μετατόπιση). &lt;br/&gt;Διαφορετικά, ζητά απόλυτες συντεταγμένες.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκκίνηση σε λειτουργία μετατόπισης συντεταγμένων</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Φόντο:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4928"/>
@@ -41863,122 +41978,122 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη αρχείων αντιγράφων ασφαλείας και αυτόματης αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, η απελευθέρωση του κουμπιού του ποντικιού ολοκληρώνει τις μεμονωμένες μετακινήσεις και αρκεί ένα κλικ. Διαφορετικά, το πρώτο κλικ ξεκινά τη μετακίνηση και το δεύτερο την ολοκληρώνει.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>Ολοκλήρωση μεμονωμένης μετακίνησης οντοτήτων ή σημείων αναφοράς με απελευθέρωση του κουμπιού του ποντικιού</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, το παράθυρο επιλογής οντοτήτων ορίζεται με πατημένο το αριστερό κουμπί του ποντικιού. Διαφορετικά, χρησιμοποιούνται δύο κλικ για τις γωνίες (κλασική λειτουργία LibreCAD).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή αντικειμένων σε παράθυρο με πατημένο το κουμπί του ποντικιού</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενημέρωση για εντολές της γραμμής εντολών</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν ενεργοποιηθεί, τα ψευδώνυμα εντολών εμφανίζονται δίπλα στα στοιχεία των μενού.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση εντολών στα στοιχεία των μενού</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, η εκτέλεση ενεργειών με εντολές από τη διεπαφή εμφανίζει την εντολή στο πλαίσιο εντολών.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση εντολής στο πλαίσιο εντολών</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογές γρήγορης σχεδίασης</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Βάθος σήμανσης ανοίγματος:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήκος των σημαδιών που σχεδιάζονται κάθετα στη γραμμή του τοίχου, στις δύο πλευρές του ανοίγματος (εντολή 'o' / 'opening' της Γρήγορης σχεδίασης).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλάτος μετατόπισης παραθύρου:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση μεταξύ της γραμμής του τοίχου και της εσωτερικής γραμμής του παραθύρου στη λειτουργία παραθύρου της Γρήγορης σχεδίασης (εντολή 'w' / 'window').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάχος φύλλου πόρτας:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάχος του φύλλου στη λειτουργία πόρτας της Γρήγορης σχεδίασης. Ορίστε 0 για σχεδίαση του φύλλου με μία μόνο γραμμή.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Γωνία ανοίγματος πόρτας:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Γωνία του τόξου ανοίγματος στη λειτουργία πόρτας της Γρήγορης σχεδίασης. Οι 90 μοίρες σχεδιάζουν τεταρτοκύκλιο· οι 45 μοίρες μικρότερο τόξο.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>Απεικόνιση πόρτας:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>Στυλ του συμβόλου πόρτας. Το 'Μόνο φύλλο και τόξο ανοίγματος' σχεδιάζει το φύλλο και το τόξο. Το 'Φύλλο, τόξο και γραμμή ανοίγματος' προσθέτει επίσης ευθεία γραμμή σε όλο το άνοιγμα της πόρτας.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο φύλλο και τόξο ανοίγματος</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>Φύλλο, τόξο και γραμμή ανοίγματος</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>Εργαλεία CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -41988,17 +42103,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν επιλεγεί, όλα τα εργαλεία εμφανίζονται σε μία ομάδα, ώστε ο χώρος της οθόνης να χρησιμοποιείται αποτελεσματικότερα.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση όλων των εργαλείων σε ένα πλαίσιο</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Διεπαφή χρήστη</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42013,12 +42128,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν ενεργοποιηθεί, ο τίτλος του κύριου παραθύρου περιλαμβάνει επίσης την έκδοση της εφαρμογής.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση έκδοσης στον τίτλο του κύριου παραθύρου</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
@@ -44187,7 +44302,9 @@ Please specify a different value.</source>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
 Clear filtering mask and repeat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Βρέθηκαν στρώσεις χωρίς οντότητες, αλλά είναι φιλτραρισμένες και δεν φαίνονται.
+
+Καθαρίστε τη μάσκα φιλτραρίσματος και επαναλάβετε.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="973"/>
@@ -48888,6 +49005,40 @@ Please check the filename and permissions.</source>
         <source>mtrim</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
+        <source>Paper settings</source>
+        <translation>Ρυθμίσεις χαρτιού</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Το μέγεθος χαρτιού ή/και τα περιθώρια έχουν αλλάξει!</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Θέλετε να εφαρμοστούν οι αλλαγές στο τρέχον σχέδιο;</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Ρυθμίσεις σχεδίου:
+	μέγεθος: %1 x %2 (%3)
+	περιθώρια: %4, %5, %6, %7
+
+Ρυθμίσεις εκτυπωτή:
+	μέγεθος: %8 x %9 (%10)
+	περιθώρια: %11, %12, %13, %14
+</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -50054,7 +50205,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1361"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Οπτική</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1365"/>
@@ -50076,53 +50227,53 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1380"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Ακτίνα γωνίας</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1391"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική ακτίνα γωνίας</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1402"/>
         <source>Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Κατακόρυφα</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1405"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Ακτίνα γραμμής</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1408"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημείο-σημείο</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1411"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορθογώνιο σημείο-σημείο</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1414"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαπτομένη στο άκρο</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1417"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάθετη στο άκρο</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1420"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαπτομένη 1</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1423"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαπτομένη 2</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
@@ -50139,17 +50290,17 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση (καθορισμένη)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1435"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαπτομενική απόσταση (καθορισμένη)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1438"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση (σημείο)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1441"/>
@@ -50161,43 +50312,43 @@ End: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1444"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική κάθετη</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1447"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική απόσταση</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1450"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Σχετικό X</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1453"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Σχετικό Y</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1456"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική γωνία</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1459"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Οριζόντιος περιορισμός</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1462"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Κατακόρυφος περιορισμός</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1647"/>
@@ -50406,4 +50557,155 @@ End: (%8 , %9)</source>
     </message>
 </context>
 
+<context>
+    <name>LC_PropertiesEditingWidgetSpline</name>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Invalid Input</source>
+        <translation>Μη έγκυρη είσοδος</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Please enter a valid number.</source>
+        <translation>Εισαγάγετε έναν έγκυρο αριθμό.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot Vector Adjusted</source>
+        <translation>Το διάνυσμα κόμβων προσαρμόστηκε</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
+        <translation>Το μέγεθος του διανύσματος κόμβων δεν ταιριάζει. Δημιουργήθηκε ξανά ένα ομοιόμορφο διάνυσμα κόμβων.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Invalid Knot</source>
+        <translation>Μη έγκυρος κόμβος</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Knot vector must be non-decreasing</source>
+        <translation>Το διάνυσμα κόμβων πρέπει να είναι μη φθίνον</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot Remove</source>
+        <translation>Αδυναμία αφαίρεσης</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot remove control point: minimum number required.</source>
+        <translation>Δεν είναι δυνατή η αφαίρεση του σημείου ελέγχου: απαιτείται ένας ελάχιστος αριθμός.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
+        <source>Add before</source>
+        <translation>Προσθήκη πριν</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
+        <source>Add after</source>
+        <translation>Προσθήκη μετά</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
+        <source>Degree must be 1-3</source>
+        <translation>Ο βαθμός πρέπει να είναι από 1 έως 3.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
+        <source>The spline operation could not be completed.</source>
+        <translation>Δεν ήταν δυνατή η ολοκλήρωση της λειτουργίας στην καμπύλη spline.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_LayoutTabBar</name>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
+        <source>Model</source>
+        <translation>Μοντέλο</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
+        <source>(unnamed)</source>
+        <translation>(Χωρίς όνομα)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Σφάλμα σύνταξης έκφρασης</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Ο ζητούμενος συντελεστής ζουμ είναι εκτός ορίων. Το ζουμ δεν άλλαξε</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawGDTFeatureControlFrame</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
+        <source>Specify features data</source>
+        <translation>Ορισμός δεδομένων χαρακτηριστικών</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
+        <source>Specify feature control frame insertion point</source>
+        <translation>Ορισμός σημείου εισαγωγής του πλαισίου ανοχής</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionUCSCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
+        <source>Specify origin point</source>
+        <translation>Ορισμός σημείου αρχής</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
+        <source>Specify direction point for X axis</source>
+        <translation>Ορισμός σημείου που καθορίζει την κατεύθυνση του άξονα X</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayerToggle</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
+        <source>Select entity to activate layer</source>
+        <translation>Επιλογή οντότητας για ενεργοποίηση της στρώσης της</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
+        <source>Select entity to toggle layer lock</source>
+        <translation>Επιλογή οντότητας για κλείδωμα ή ξεκλείδωμα της στρώσης της</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
+        <source>Select entity to hide other layers</source>
+        <translation>Επιλογή οντότητας για απόκρυψη των άλλων στρώσεων</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
+        <source>Select entity to toggle layer visibility</source>
+        <translation>Επιλογή οντότητας για εμφάνιση ή απόκρυψη της στρώσης της</translation>
+    </message>
+</context>
 </TS>

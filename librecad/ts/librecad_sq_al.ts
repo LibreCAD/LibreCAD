@@ -276,6 +276,11 @@ This block cannot be inserted.</source>
         <source>Select and rebase</source>
         <translation>Zgjidh</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
+        <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
+        <translation>Zgjidh kuotën e ordinatës për ta përshtatur me UCS aktual (Enter për të përfunduar)</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDimStyleApply</name>
@@ -406,6 +411,11 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
         <translation type="unfinished">Specifiko pikën e tretë</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
+        <source>Second point was endpoint</source>
+        <translation>Pika e dytë ishte pikë fundore</translation>
     </message>
 </context>
 <context>
@@ -1168,19 +1178,19 @@ distanca midis pikave=%2 është më e madhe se diametri= %3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapja nuk mund të krijohet: vizato fillimisht të paktën një segment muri.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dritarja nuk mund të vendoset: vizato fillimisht të paktën një segment muri.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dera nuk mund të vendoset: vizato fillimisht të paktën një segment muri.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
@@ -1196,42 +1206,42 @@ distanca midis pikave=%2 është më e madhe se diametri= %3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifiko pikën tjetër ose shkruaj një distancë</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkruaj gjerësinë e hapjes</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliko për të zgjedhur anën e shenjës</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkruaj gjerësinë e dritares</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliko për të zgjedhur drejtimin e dritares</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkruaj gjerësinë e derës</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>Lëviz kursorin te ana e hapjes dhe mentesha e dëshiruar, pastaj kliko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliko pranë skajit në anën e menteshës</translation>
     </message>
 </context>
 <context>
@@ -1545,6 +1555,11 @@ distanca midis pikave=%2 është më e madhe se diametri= %3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
         <source>Cannot redo: End of history reached</source>
         <translation>E pamundur riko: u arrit fundi i historisë</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Sekuenca e vijave nuk mund të mbyllet: nuk janë përcaktuar mjaftueshëm objekte ose është tashmë e mbyllur.</translation>
     </message>
 </context>
 <context>
@@ -2725,97 +2740,97 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="439"/>
         <source>Snap Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapje vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="440"/>
         <source>Toggle Snap Visual Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndrysho kyçjen e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="441"/>
         <source>Show Dynamic Distance Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq rrathët dinamikë të largësisë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"/>
         <source>Show Distance Tangentials</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq tangjentet e rrathëve të largësisë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="443"/>
         <source>Show Angle Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq rrezet këndore</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="444"/>
         <source>Show Angle Relative Rays</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq rrezet këndore relative</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="445"/>
         <source>Add Snap Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto pikat e kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="446"/>
         <source>Add Last Snap Only</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto vetëm pikën e fundit të kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="447"/>
         <source>Show Far Guides</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq entitetet udhëzuese të largëta</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapje në rrjetë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="466"/>
         <source>Relative By Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht sipas largësisë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="467"/>
         <source>Relative By Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht sipas këndit</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="468"/>
         <source>Relative By X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht sipas zhvendosjes X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="469"/>
         <source>Relative By Y Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht sipas zhvendosjes Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="470"/>
         <source>Relative With X</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht me koordinatën X</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="471"/>
         <source>Relative With Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativisht me koordinatën Y</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="472"/>
         <source>Add Guiding Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto vijë udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="473"/>
         <source>Add Guiding Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto rreth udhëzues</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="474"/>
         <source>Add Guiding Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto pikë udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="572"/>
@@ -2840,7 +2855,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="600"/>
         <source>&amp;Main Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Menyja kryesore</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="650"/>
@@ -2855,52 +2870,52 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
         <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Hap DXF të vjetër të LibreCAD (UTF-8)...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
         <source>Left Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e ankorimit majtas</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="694"/>
         <source>Right Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e ankorimit djathtas</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="695"/>
         <source>Top Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e ankorimit lart</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
         <source>Bottom Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e ankorimit poshtë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="697"/>
         <source>Floating Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Panele lundruese</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="698"/>
         <source>Left Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e shiritave të veglave majtas</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="699"/>
         <source>Right Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e shiritave të veglave djathtas</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="700"/>
         <source>Top Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e shiritave të veglave lart</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="701"/>
         <source>Bottom Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Zona e shiritave të veglave poshtë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="708"/>
@@ -3110,12 +3125,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="773"/>
         <source>Pick Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh koordinatën X të një pike</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="774"/>
         <source>Pick Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh koordinatën Y të një pike</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="775"/>
@@ -3583,7 +3598,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <source>Relative Point Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndihmësi për futjen e pikës relative</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="81"/>
@@ -3698,7 +3713,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>Vizatim i shpejtë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
@@ -3713,22 +3728,22 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="229"/>
         <source>Radiant Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Vijë radiale</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="253"/>
         <source>Select Quick</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjedhje e shpejtë</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="254"/>
         <source>Additive/Exclusive Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjedhje shtesë/ekskluzive</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="255"/>
         <source>Select Entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh entitetet</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="269"/>
@@ -3903,7 +3918,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
         <source>Polar Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapje polare</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="582"/>
@@ -4930,6 +4945,16 @@ Pika: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>Zgjidh sekondë pikë</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Pika e dytë e referencës është shumë afër së parës</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Pika e dytë e synimit është shumë afër së parës</translation>
     </message>
 </context>
 <context>
@@ -6832,6 +6857,11 @@ Pika: (%8 , %9)</translation>
         <source>Specify control point</source>
         <translation>Specifiko pikën e kontrollit</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
+        <source>Append to alternative Endpoint</source>
+        <translation>Shto në pikën tjetër fundore</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionSplineExplode</name>
@@ -7104,6 +7134,11 @@ Some error occurred during XML generation.</source>
 Are you sure you are going to discard changes?</source>
         <translation>Disa harta janë modifikuar.
 Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
+        <source>Confirmation</source>
+        <translation>Konfirmim</translation>
     </message>
 </context>
 <context>
@@ -7537,6 +7572,26 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="185"/>
         <source>Export as</source>
         <translation>Eksporto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
+        <source>Mouse</source>
+        <translation>Miu</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
+        <source>Tablet</source>
+        <translation>Tabletë grafike</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
+        <source>Trackpad</source>
+        <translation>Panel me prekje</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
+        <source>Touchscreen</source>
+        <translation>Ekran me prekje</translation>
     </message>
 </context>
 <context>
@@ -10413,17 +10468,17 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
         <source>Measured value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlera e matur:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuk disponohet</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Matja gjeometrike në njësitë e vizatimit ose në gradë dhjetore për këndet; nuk përfshin faktorin e shkallës së dimensionit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -11744,6 +11799,16 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
         <source>Name is not unique. Please enter unique name.</source>
         <translation>Emri nuk është unik. shkruaj emri.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="38"/>
+        <source>New Menu</source>
+        <translation>Menu e re</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="44"/>
+        <source>New Toolbar</source>
+        <translation>Paneli i instrumentëve</translation>
+    </message>
 </context>
 <context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
@@ -11938,62 +12003,62 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjedhje e shpejtë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse zgjidhet, objektet që përputhen i shtohen përzgjedhjes aktuale. Përndryshe, përzgjedhja e re zëvendëson atë aktuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
         <source>Append to current selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto te përzgjedhja aktuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vetitë:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>Veprimi logjik i zbatuar mbi vlerën e vetisë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i objektit:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
         <source>Layer of entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtresa e objektit për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="146"/>
         <source>Color of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e vijës për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="178"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="207"/>
         <source>Type of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i vijës për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="236"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="265"/>
         <source>Width of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjerësia e vijës për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="294"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlera për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
@@ -12018,67 +12083,67 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="451"/>
         <source>Pick X coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh koordinatën X të një pike në vizatim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="477"/>
         <source>Pick Y coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh koordinatën Y të një pike në vizatim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>Toleranca:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>Intervali i tolerancës për krahasimin e vlerave me presje lëvizëse. Vlerat konsiderohen të barabarta nëse ndryshimi absolut midis tyre është brenda këtij intervali.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Përditëso tolerancën sipas cilësimeve të saktësisë së njësive të dokumentit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
         <source>Operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Operatori:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="578"/>
         <source>How to Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Mënyra e zbatimit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse shënohet, objektet me vlerën përkatëse përfshihen në përzgjedhjen e re.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
         <source>Include in new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Përfshi në përzgjedhjen e re</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse shënohet, objektet që nuk plotësojnë kushtin përfshihen në përzgjedhje.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
         <source>Exclude from new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Përjashto nga përzgjedhja e re</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="607"/>
         <source>Manual selection of entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjedhja manuale e objekteve</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>Përcakton objektet mbi të cilat zbatohen kushtet e përzgjedhjes.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
@@ -12088,12 +12153,12 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="671"/>
         <source>Type of the entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i objektit për krahasim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="678"/>
         <source>Apply To:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zbato te:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="688"/>
@@ -12103,58 +12168,63 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>I gjithë vizatimi</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjedhja aktuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
         <source>Please provide non empty value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Jepni një vlerë jo bosh për krahasim.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="169"/>
         <source>Please provide non empty value of precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Jepni një vlerë jo bosh të saktësisë.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="190"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="195"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Disa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= E barabartë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; Jo e barabartë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; Më e madhe se</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; Më e vogël se</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* Përputhje me shenja zëvendësuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidh të gjitha</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
+        <source>Error</source>
+        <translation>Gabim</translation>
     </message>
 </context>
 <context>
@@ -13788,7 +13858,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Nuk disponohet</translation>
     </message>
 </context>
 <context>
@@ -13835,6 +13905,31 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>u gjeneruan</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>nuk u gjeneruan (kufiri është shumë i ndërlikuar)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>nuk u gjeneruan (~ %1 &gt; kufiri %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="54"/>
+        <source>Hatch boundary too complex for its pattern; shown as a fill. Use a larger scale.</source>
+        <translation>Kufiri i vijëzimit është shumë i ndërlikuar për motivin; vijëzimi shfaqet si mbushje. Përdorni një shkallë më të madhe.</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="58"/>
+        <source>Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. Use scale &gt;= %3.</source>
+        <translation>Motivi i vijëzimit është shumë i dendur: numri i përafërt i segmenteve: %1 (kufiri %2); vijëzimi shfaqet si mbushje. Përdorni shkallën &gt;= %3.</translation>
     </message>
 </context>
 <context>
@@ -15255,7 +15350,7 @@ Ju lutem specifikoni një vlerë tjetër.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
         <source>Restore Model/Paper Space Entity Visibility...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rikthe dukshmërinë e objekteve në hapësirën e modelit/letrës...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15342,12 +15437,14 @@ Ju lutem specifikoni një vlerë tjetër.</translation>
         <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
 
 This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>Të bëhen të dukshme %1 objekte të fshehura veçmas në hapësirën e modelit/letrës në shtresën «%2»?
+
+Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shfaqë edhe objektet e fshehura qëllimisht.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
         <source>Restore Entity Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Rikthe dukshmërinë e objekteve</translation>
     </message>
 </context>
 <context>
@@ -15647,6 +15744,11 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="108"/>
         <source>If checked, original entity will be divided by intersection point.</source>
         <translation type="unfinished">Nëse zgjidhet, entiteti origjinal do të ndahet në pikën e prerjes.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
+        <source>Distance of intersection point from specified line snap point</source>
+        <translation>Largësia e pikës së prerjes nga pika e përcaktuar e kapjes në vijë</translation>
     </message>
 </context>
 <context>
@@ -17390,22 +17492,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="34"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="38"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="42"/>
@@ -17440,42 +17542,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="58"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="62"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="66"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
@@ -17485,7 +17587,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtrirja këndore e harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17506,7 +17608,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e kordës (largësia nga pika fillestare te pika fundore)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
@@ -17526,7 +17628,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17632,22 +17734,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="41"/>
@@ -17802,7 +17904,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
@@ -17832,7 +17934,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17842,7 +17944,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fundor i dimensionit</translation>
     </message>
 </context>
 <context>
@@ -18282,7 +18384,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
@@ -19190,7 +19292,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19200,7 +19302,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i pjerrët i dimensionit</translation>
     </message>
 </context>
 <context>
@@ -19359,22 +19461,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="37"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
@@ -19384,7 +19486,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e madhe e elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19394,7 +19496,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e vogël e elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19414,7 +19516,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të madh të elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19451,7 +19553,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="69"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
@@ -19461,7 +19563,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="73"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
@@ -19471,7 +19573,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="77"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
@@ -19481,7 +19583,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="81"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
@@ -19491,7 +19593,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtrirja këndore e harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
@@ -19501,7 +19603,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19559,7 +19661,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të vijëzimit</translation>
     </message>
 </context>
 <context>
@@ -19572,22 +19674,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>Center X</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="33"/>
         <source>X coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Center Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Qendra Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="36"/>
         <source>Y coordinate for center point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës qendrore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="40"/>
@@ -19638,7 +19740,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e madhe e hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19648,7 +19750,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e vogël e hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19668,47 +19770,47 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të madh të hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="86"/>
@@ -19814,7 +19916,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të figurës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
@@ -19912,7 +20014,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të bllokut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -20003,62 +20105,62 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>Middle X</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika e mesit X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>X coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës së mesit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Middle Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika e mesit Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Y coordinate for middle point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës së mesit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -20156,7 +20258,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20372,7 +20474,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të parabolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20382,7 +20484,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e parabolës</translation>
     </message>
 </context>
 <context>
@@ -20423,42 +20525,42 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>Start X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
         <source>X coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Start Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fillimi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="37"/>
         <source>Y coordinate for start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fillestare</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>End X</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="41"/>
         <source>X coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata X e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>End Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Fundi Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="45"/>
         <source>Y coordinate for end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinata Y e pikës fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="49"/>
@@ -20488,7 +20590,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e polivijës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
@@ -20586,7 +20688,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e splinit</translation>
     </message>
 </context>
 <context>
@@ -20674,7 +20776,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e splinit</translation>
     </message>
 </context>
 <context>
@@ -20732,7 +20834,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>
@@ -21030,12 +21132,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
         <source>Copy value</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopjo vlerën</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
         <source>Copy formatted</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopjo vlerën e formatuar</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -21192,7 +21294,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="152"/>
         <source>&amp;Dev Snapshot Release</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Versioni i zhvillimit (gjendje e çastit)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="158"/>
@@ -21366,7 +21468,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>
         <source>Toolbar Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>Zonat e shiritave të veglave</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="458"/>
@@ -24295,6 +24397,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <source>Orientation of page for printing</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Paper</source>
+        <translation>Letra</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="120"/>
+        <source>Print paper settings</source>
+        <translation>Cilësimet e letrës së printimit</translation>
+    </message>
 </context>
 <context>
     <name>LC_PrintPreviewOptionsWidget</name>
@@ -24588,7 +24700,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika qendrore e harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="40"/>
@@ -24613,12 +24725,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="52"/>
         <source>Is Reversed</source>
-        <translation type="unfinished"></translation>
+        <translation>I kthyer</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="52"/>
         <source>Clockwise direction if reversed, counterclockwise otherwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Në drejtim të akrepave të orës nëse është i kthyer, përndryshe në drejtim të kundërt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="59"/>
@@ -24628,7 +24740,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="59"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="65"/>
@@ -24643,22 +24755,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
         <source>Start Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fillestare</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
         <source>Start point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fillestare e harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>End Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fundore</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>End point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fundore e harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
@@ -24673,12 +24785,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Total angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i përgjithshëm i harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
         <source>Total linear length of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia lineare e përgjithshme e harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
@@ -24688,7 +24800,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
         <source>Distance between end points of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësia midis skajeve të harkut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="100"/>
@@ -24773,7 +24885,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="143"/>
         <source>Divide arc in specified point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndaj harkun në pikën e caktuar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
@@ -24783,7 +24895,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim the arc by other entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkurto harkun sipas një objekti tjetër</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="147"/>
@@ -24823,7 +24935,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo një elipsë të brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
@@ -24940,7 +25052,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="169"/>
         <source>Fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrumbullakos</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="169"/>
@@ -24970,22 +25082,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijimi i elipsës ose kutisë kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsa e brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Create bounding box for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo kutinë kufizuese për harkun</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
@@ -25045,12 +25157,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kthe drejtimin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Change direction of arcs by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndrysho drejtimin e harqeve duke ndërruar pikat fillestare me ato fundore</translation>
     </message>
 </context>
 <context>
@@ -25096,7 +25208,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center point of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika qendrore e rrethit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="37"/>
@@ -25127,7 +25239,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Perimetri i rrethit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
@@ -25137,7 +25249,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Sipërfaqja e rrethit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="72"/>
@@ -25177,7 +25289,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="78"/>
         <source>Divide circle in specified point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndaj rrethin në pikën e caktuar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
@@ -25187,7 +25299,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim circle by other entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkurto rrethin sipas një objekti tjetër</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="82"/>
@@ -25227,7 +25339,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo një elipsë të brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
@@ -25344,7 +25456,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="109"/>
         <source>Fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrumbullakos</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="109"/>
@@ -25354,22 +25466,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="112"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijimi i elipsës ose kutisë kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsa e brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Create bounding box for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo kutinë kufizuese për rrethin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="117"/>
@@ -26221,12 +26333,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
         <source>Measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlera e matur</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Matja gjeometrike në njësitë e vizatimit ose në gradë dhjetore për këndet; nuk përfshin faktorin e shkallës së dimensionit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
@@ -27340,7 +27452,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="137"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="137"/>
@@ -28184,12 +28296,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Vijat e motivit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse vijat e motivit janë gjeneruar</translation>
     </message>
 </context>
 <context>
@@ -28363,7 +28475,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="138"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="138"/>
@@ -28667,7 +28779,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="35"/>
         <source>Start point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fillestare e vijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
@@ -28677,7 +28789,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
         <source>End point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fundore e vijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
@@ -28717,17 +28829,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="77"/>
         <source>Distance between start and end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësia midis pikës fillestare dhe asaj fundore</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika e mesit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika e mesit e vijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="98"/>
@@ -28773,7 +28885,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim line by limiting entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Shkurto vijën sipas objektit kufizues</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
@@ -28798,7 +28910,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="109"/>
         <source>Divide line</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndaj vijën</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="110"/>
@@ -28893,12 +29005,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo një elipsë të brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Create bounding box for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo kutinë kufizuese për vijën</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
@@ -28969,17 +29081,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="164"/>
         <source>Creation of ellipse or bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijimi i elipsës ose kutisë kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsa e brendashkruar</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="169"/>
@@ -29109,12 +29221,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kthe drejtimin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Change direction of line by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndrysho drejtimin e vijës duke ndërruar pikën fillestare me atë fundore</translation>
     </message>
 </context>
 <context>
@@ -29322,7 +29434,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
@@ -29390,7 +29502,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="67"/>
@@ -29481,33 +29593,33 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Is Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Është e mbyllur</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Determines whether polyline is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Tregon nëse polivija është e mbyllur</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Segments Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Numri i segmenteve</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Amount of polyline segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Numri i segmenteve të polivijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <source>Vertex Index</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksi i kulmit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Index of current vertex of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksi i kulmit aktual të polivijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
@@ -29517,7 +29629,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Vertex of polyline with given index</source>
-        <translation type="unfinished"></translation>
+        <translation>Kulmi i polivijës me indeksin e dhënë</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
@@ -29527,17 +29639,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e polivijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Has Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Përmban harqe</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Determines whether polyline includes arc segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Tregon nëse polivija përfshin segmente harku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="80"/>
@@ -29557,7 +29669,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="85"/>
         <source>Start point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fillestare e polivijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
@@ -29567,7 +29679,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="89"/>
         <source>End point of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Pika fundore e polivijës</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="99"/>
@@ -29633,12 +29745,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmentet e harkut në vija</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Change arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Kthe segmentet e harkut në vija</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="114"/>
@@ -29648,12 +29760,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Zbërthe</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explodes polyline to individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>E zbërthen polivijën në segmente të veçanta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
@@ -29683,12 +29795,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction of polyline, swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Kthe drejtimin e polivijës duke ndërruar pikën fillestare me atë fundore</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kthe drejtimin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -29698,12 +29810,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
         <source>Creation of bounding box for polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Krijo kutinë kufizuese për polivijën</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="126"/>
@@ -29924,7 +30036,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="158"/>
@@ -30117,7 +30229,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="127"/>
@@ -30331,7 +30443,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutia kufizuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
@@ -31397,7 +31509,7 @@ Shtresa: </translation>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Vijat e motivit</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
@@ -34319,6 +34431,11 @@ p, li { e bardhë-hapësirë: para-mbyllur; hah
         <source>If checked, selected entity will be divided by tick intersection points</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
+        <source>Count of ticks between edges of selected entity</source>
+        <translation>Numri i shenjave midis skajeve të objektit të përzgjedhur</translation>
+    </message>
 </context>
 <context>
     <name>LC_SliceDivideOptionsWidget</name>
@@ -36875,12 +36992,12 @@ Auto-save të çaktivizuar.</translation>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Spacebar: modaliteti i kapjes u rikthye në normal</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Spacebar: modaliteti i kapjes u vendos përkohësisht në kapje të lirë</translation>
     </message>
 </context>
 <context>
@@ -41313,22 +41430,22 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>Shënon në çdo shirit lëvizjeje shtrirjen e vizatimit jashtë pamjes dhe tregon shtrirjet dhe largësinë e vizatimit në këshillën e shiritit, që vizatimi të gjendet pas një zhvendosjeje të largët.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq kufijtë e vizatimit në shiritat e lëvizjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i vijës së kufirit të kutisë mbivendosëse të përzgjedhjes (mënyra normale)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i përmbysur i vijës:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41338,227 +41455,227 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i vijës së kufirit të kutisë mbivendosëse të përzgjedhjes (mënyra e përmbysur)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjellja e kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur dhe «Kapje në rrjetë» është aktive, kapja bëhet në kryqëzimin më të afërt të rrezes këndore me vijat e rrjetës. Përndryshe, hapi këndor do të jetë 90 gradë.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> Kap në vijat e rrjetës nëse «Kapje në rrjetë» është aktive</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kur zgjidhet, kapja këndore e shiritit të veglave zbatohet vetëm kur kursori është pranë hapit këndor të përcaktuar.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapje e butë këndore</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndjeshmëria e kapjes së butë:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësia maksimale këndore nga hapi këndor në të cilën zbatohet kapja këndore e shiritit të veglave.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapje vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Zhvendosja bazë e etiketave të entiteteve udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Entitetet udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Nëse kjo mundësi është zgjedhur, shfaqen edhe entitetet udhëzuese larg treguesit dhe jashtë rrezes së kapjes, të cilat nuk mund të kapen. Kjo mund të japë një pamje më të mirë të pikave të mundshme të kapjes, por në disa raste mund ta mbingarkojë pamjen me entitete udhëzuese. &lt;br/&gt;Përndryshe, shfaqen vetëm entitetet udhëzuese brenda rrezes së kapjes.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq entitetet udhëzuese jashtë rrezes së kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia në pika e shkronjave për etiketat e entiteteve udhëzuese.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Pikë e mundshme e kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e pikës së mundshme të kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e shkronjave të etiketave të entiteteve udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e pikave udhëzuese të kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e entiteteve udhëzuese të përdorura në kapjen vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Pikë udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Zhvendosja në pikselë e etiketës udhëzuese nga pika e mundshme e kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse aktivizohet, shfaqen etiketat e entiteteve udhëzuese të kapjes vizuale. Përndryshe, etiketat nuk shfaqen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq etiketat në entitetet udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Entiteti i përfshirë i dokumentit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e entiteteve të dokumentit të shtuara shprehimisht në kapjen vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e pikës së mundshme të kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia në pikselë e shenjuesit për një pikë të mundshme kapjeje (p.sh. një kryqëzim)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e pikës së theksuar</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2282"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e shenjuesit për një pikë udhëzuese të shtuar në sistemin e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e pikës udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2302"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanca e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia në pikselë e shenjuesit të pikave udhëzuese të kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanca në koordinatat e ekranit për kapjen e entiteteve udhëzuese të kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2350"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjellja e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse zgjidhet, pika e kapjes e kërkuar nga komanda dhe e përcaktuar nga përdoruesi shtohet automatikisht në kapjen vizuale. Përndryshe, duhet të shtohet manualisht.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2359"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto automatikisht pikën e kapur në kapjen vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zgjidhja e kapjes vizuale pastrohet me një klikim të &lt;span style=" font-weight:700;"&gt;Ctrl+butonit të mesëm të miut&lt;/span&gt;. &lt;br/&gt;Nëse kjo mundësi është zgjedhur, ajo mund të pastrohet edhe me një klikim të &lt;span style=" font-weight:700;"&gt;butonit të djathtë të miut&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>Lejo pastrimin e zgjidhjes së kapjes vizuale me butonin e djathtë të mausit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2376"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse zgjidhet, entitetet udhëzuese shtohen vetëm për pikën e fundit të kapur.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2379"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>Shto udhëzues vetëm për pikën e fundit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, pikat shtohen manualisht si pika udhëzuese kur treguesi është mbi to dhe shtypet tasti Ctrl. Përndryshe, mjafton të vendoset treguesi mbi to.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtimi manual i pikave me tastin Ctrl</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>Kohët e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vonesa e shtimit ose heqjes së pikës</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Përcakton sa milisekonda duhet të qëndrojë treguesi mbi një pikë kapjeje para se ajo të shtohet si pikë udhëzuese në sistemin e kapjes vizuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41570,117 +41687,117 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Përcakton sa kohë duhet të qëndrojë treguesi mbi një pikë të projektuar kapjeje para se ajo të shtohet si pikë udhëzuese në sistemin e kapjes vizuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vonesa e shtimit të një pike të mundshme kapjeje</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vonesa e shtimit ose heqjes së entitetit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2473"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Koha që treguesi duhet të qëndrojë mbi një entitet të dokumentit para se ai të shtohet në kapjen vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Përmbajtja e kapjes vizuale</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nëse kjo mundësi është zgjedhur, kapja vizuale merr parasysh edhe rreze nga pikat udhëzuese me hap këndor, ngjashëm me kapjen këndore.&lt;/p&gt;&lt;p&gt;Përndryshe, për kulmet merren parasysh vetëm rrezet vertikale dhe horizontale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze me hap këndor për pikat udhëzuese</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, rrathët udhëzues për largësitë midis pikave udhëzuese përfshihen në kapjen vizuale. Përndryshe, ata shpërfillen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrathë dinamikë të largësisë për pikat</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nëse kjo mundësi është zgjedhur, kapja vizuale krijon edhe rreze udhëzuese në skajet e vijave të dokumentit të shtuara në kapjen vizuale, me hap këndor në raport me këndin e vetë vijës.&lt;/p&gt;&lt;p&gt;Përndryshe, për kulmet merren parasysh vetëm rrezet tangjenciale dhe normale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze me hap këndor relativ për vijat</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nëse kjo mundësi është zgjedhur dhe mënyrat «Distanca e kapjes» dhe «Kapje në qendër» janë aktive, krijohen rreze udhëzuese tangjente midis rrathëve të largësisë për pikat udhëzuese.&lt;/p&gt;&lt;p&gt;Përndryshe, rrezet tangjente nuk krijohen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze tangjente për rrathët e largësisë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndihmësi për futjen e pikës relative</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2580"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e sfondit të dritares kërcyese të ndihmësit për futjen e pikës relative</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2603"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e shkronjave të ndihmësit për futjen e pikës relative, në pika</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Nëse kjo mundësi është zgjedhur, mënyra e përdorur për futjen e koordinatave ruhet dhe herën tjetër asistenti kërkon koordinatat në atë mënyrë.&lt;/p&gt;&lt;p&gt;Përndryshe, herën tjetër përdoret mënyra e përcaktuar shprehimisht.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mbaj mend mënyrën e fundit të përdorur të koordinatave</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2632"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>Ngjyra e shkronjave të ndihmësit për futjen e pikës relative</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2702"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Lloji i shkronjave në dritaren kërcyese të ndihmësit për futjen e pikës relative</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Nëse kjo mundësi është zgjedhur, asistenti hapet në mënyrën e koordinatave relative (zhvendosje). &lt;br/&gt;Përndryshe, kërkon koordinata absolute.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Nis në mënyrën e zhvendosjes së koordinatave</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sfondi:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4928"/>
@@ -41700,122 +41817,122 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>Fshih skedarët rezervë dhe të ruajtjes automatike</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, lëshimi i butonit të miut përfundon veprimet e përkohshme të zhvendosjes, kështu që mjafton një klikim. Përndryshe, klikimi i parë e nis zhvendosjen dhe i dyti e përfundon.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>Përfundo zhvendosjen e përkohshme të entiteteve ose pikave të referencës kur lëshohet butoni i miut</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, dritarja e përzgjedhjes së entiteteve përcaktohet duke mbajtur shtypur butonin e majtë të miut. Përndryshe, përdoren dy klikime për qoshet (mënyra klasike e LibreCAD).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Përzgjidh objektet në një dritare me butonin e miut të shtypur</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>Informacion për komandat e rreshtit të komandës</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse aktivizohet, aliaset e komandave shfaqen pranë elementeve të menysë.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq komandat në elementet e menysë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, thirrja nga ndërfaqja e një veprimi me komandë e shfaq komandën në panelin e komandës.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq komandën në panelin e komandës</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlerat e parazgjedhura të vizatimit të shpejtë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Thellësia e shenjës së hapjes:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e shenjave pingule në të dyja anët e një hapjeje në mur (komanda 'o' / 'opening' e vizatimit të shpejtë).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjerësia e zhvendosjes së dritares:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësia midis vijës së murit dhe vijës së brendshme të dritares në modalitetin e dritares të vizatimit të shpejtë (komanda 'w' / 'window').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>Trashësia e fletës së derës:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>Trashësia e fletës së derës në modalitetin e derës të vizatimit të shpejtë. Vendosni 0 për ta vizatuar fletën me një vijë të vetme.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i hapjes së derës:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i harkut të hapjes në modalitetin e derës të vizatimit të shpejtë. 90 gradë vizatojnë një çerek rrethi; 45 gradë vizatojnë një hark më të vogël.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>Paraqitja e derës:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stili i simbolit të derës. 'Vetëm fleta dhe harku i hapjes' vizaton fletën dhe harkun. 'Fleta, harku dhe vija e hapjes' shton edhe një vijë të drejtë përgjatë gjithë hapjes së derës.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>Vetëm fleta dhe harku i hapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>Fleta, harku dhe vija e hapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>Mjetet CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -41825,17 +41942,17 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse kjo mundësi është zgjedhur, të gjitha mjetet shfaqen në një grup për të përdorur më mirë hapësirën e ekranit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq të gjitha mjetet në një panel</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Ndërfaqja e përdoruesit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -41850,12 +41967,12 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse aktivizohet, titulli i dritares kryesore përfshin edhe versionin e aplikacionit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Shfaq versionin në titullin e dritares kryesore</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
@@ -48883,6 +49000,40 @@ Please check the filename and permissions.</source>
         <source>mtrim</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
+        <source>Paper settings</source>
+        <translation>Cilësimet e letrës</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>Madhësia e letrës dhe/ose margjinat janë ndryshuar!</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>Dëshironi t’i zbatoni ndryshimet në vizatimin aktual?</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Cilësimet e vizatimit:
+	madhësia: %1 x %2 (%3)
+	margjinat: %4, %5, %6, %7
+
+Cilësimet e printerit:
+	madhësia: %8 x %9 (%10)
+	margjinat: %11, %12, %13, %14
+</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
@@ -50049,7 +50200,7 @@ Fund: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1361"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Vizuale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1365"/>
@@ -50071,12 +50222,12 @@ Fund: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1380"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze këndore</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1391"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze këndore relative</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1402"/>
@@ -50087,37 +50238,37 @@ Fund: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1405"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Rreze e vijës</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1408"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Pikë-pikë</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1411"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Pikë-pikë ortogonale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1414"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangjente në pikën fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1417"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normale në pikën fundore</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1420"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangjente 1</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1423"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangjente 2</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
@@ -50134,17 +50285,17 @@ Fund: (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësi (e përcaktuar)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1435"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësi tangjenciale (e përcaktuar)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1438"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Largësi (pikë)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1441"/>
@@ -50156,43 +50307,43 @@ Fund: (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1444"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Normale relative</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1447"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Largësi relative</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1450"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>X relativ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1453"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Y relativ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1456"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Kënd relativ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1459"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Kufizim horizontal</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1462"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Kufizim vertikal</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1647"/>
@@ -50401,4 +50552,155 @@ Fund: (%8 , %9)</translation>
     </message>
 </context>
 
+<context>
+    <name>LC_PropertiesEditingWidgetSpline</name>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Invalid Input</source>
+        <translation>Vlerë e pavlefshme</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
+        <source>Please enter a valid number.</source>
+        <translation>Ju lutem, shkruani një numër të vlefshëm.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot Vector Adjusted</source>
+        <translation>Vektori i nyjeve u përshtat</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
+        <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
+        <translation>Madhësia e vektorit të nyjeve nuk përputhet. U krijua përsëri një vektor uniform i nyjeve.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Invalid Knot</source>
+        <translation>Nyje e pavlefshme</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
+        <source>Knot vector must be non-decreasing</source>
+        <translation>Vektori i nyjeve duhet të jetë jozbritës</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot Remove</source>
+        <translation>Nuk mund të hiqet</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
+        <source>Cannot remove control point: minimum number required.</source>
+        <translation>Pika e kontrollit nuk mund të hiqet: kërkohet numri minimal i pikave.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
+        <source>Add before</source>
+        <translation>Shto përpara</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
+        <source>Add after</source>
+        <translation>Shto pas</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
+        <source>Delete</source>
+        <translation>Elemino</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
+        <source>Degree must be 1-3</source>
+        <translation>Shkalla duhet të jetë nga 1 deri në 3.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
+        <source>The spline operation could not be completed.</source>
+        <translation>Veprimi mbi kurbën spline nuk mund të përfundonte.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_LayoutTabBar</name>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
+        <source>(unnamed)</source>
+        <translation>(pa emër)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Gabim sintaksor në shprehje</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Faktori i kërkuar i zmadhimit është jashtë intervalit. Zmadhimi nuk u ndryshua</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawGDTFeatureControlFrame</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
+        <source>Specify features data</source>
+        <translation>Përcakto të dhënat e karakteristikave</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
+        <source>Specify feature control frame insertion point</source>
+        <translation>Përcakto pikën e futjes së kornizës së tolerancës</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionUCSCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
+        <source>Specify origin point</source>
+        <translation>Përcakto pikën e origjinës</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
+        <source>Specify direction point for X axis</source>
+        <translation>Përcakto një pikë që tregon drejtimin e boshtit X</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayerToggle</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
+        <source>Select entity to activate layer</source>
+        <translation>Zgjidh një entitet për të aktivizuar shtresën e tij</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
+        <source>Select entity to toggle layer lock</source>
+        <translation>Zgjidh një entitet për të bllokuar ose zhbllokuar shtresën e tij</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
+        <source>Select entity to hide other layers</source>
+        <translation>Zgjidh një entitet për të fshehur shtresat e tjera</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
+        <source>Select entity to toggle layer visibility</source>
+        <translation>Zgjidh një entitet për të shfaqur ose fshehur shtresën e tij</translation>
+    </message>
+</context>
 </TS>

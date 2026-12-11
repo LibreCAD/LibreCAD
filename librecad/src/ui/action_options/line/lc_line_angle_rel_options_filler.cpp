@@ -77,7 +77,7 @@ void LC_LineAngleRelOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer
                 action->setLineSnapMode(v);
             }, container);
 
-    addLinearDistance({"a_snapDistance", tr("Snap Distance"), "Distance of intersection point from specified line snap point"}, [action]() {
+    addLinearDistance({"a_snapDistance", tr("Snap Distance"), tr("Distance of intersection point from specified line snap point")}, [action]() {
                           return action->getIntersectionOffsetDistance();
                       }, [action](double val) {
                           action->setIntersectionOffsetDistance(val);

@@ -215,7 +215,7 @@ void LC_ActionModifyAlignRef::onCoordinateEvent(const int status, [[maybe_unused
                 setStatus(SetTargetPoint2);
             }
             else {
-                commandMessage("Second reference point is too close to the first one");
+                commandMessage(tr("Second reference point is too close to the first one"));
             }
             break;
         }
@@ -227,7 +227,7 @@ void LC_ActionModifyAlignRef::onCoordinateEvent(const int status, [[maybe_unused
                 trigger();
             }
             else {
-                commandMessage("Second target point is too close to the first one");
+                commandMessage(tr("Second target point is too close to the first one"));
             }
             break;
         }

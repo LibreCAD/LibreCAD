@@ -26,6 +26,7 @@
 #include <QFile>
 #include <QRegularExpression>
 #include <QStyleFactory>
+#include <QWidget>
 
 #include "rs_settings.h"
 #include "rs_system.h"

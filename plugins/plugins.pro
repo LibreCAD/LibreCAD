@@ -55,8 +55,10 @@ TRANSLATIONS = ./ts/plugins_ar.ts \
     ./ts/plugins_fi.ts \
     ./ts/plugins_fr.ts \
     ./ts/plugins_gl.ts \
+    ./ts/plugins_he.ts \
     ./ts/plugins_hi.ts \
     ./ts/plugins_hu.ts \
+    ./ts/plugins_id_id.ts \
     ./ts/plugins_it.ts \
     ./ts/plugins_ja.ts \
     ./ts/plugins_ka.ts \

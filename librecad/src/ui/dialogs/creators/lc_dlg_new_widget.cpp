@@ -35,13 +35,13 @@ LC_DlgNewWidget::LC_DlgNewWidget(QWidget *parent, const bool forMenu, QStringLis
 {
     ui->setupUi(this);
     if (forMenu) {
-        setWindowTitle("New Menu");
+        setWindowTitle(tr("New Menu"));
         ui->lblWidgetName->setText(tr("Menu Name:"));
         ui->cbClearActions->setVisible(true);
         ui->leWidgetName->setToolTip(tr("Unique name of menu to create."));
     }
     else {
-        setWindowTitle("New Toolbar");
+        setWindowTitle(tr("New Toolbar"));
         ui->lblWidgetName->setText(tr("Toolbar Name:"));
         ui->leWidgetName->setToolTip(tr("Unique name of toolbar to create."));
         ui->cbClearActions->setVisible(false);

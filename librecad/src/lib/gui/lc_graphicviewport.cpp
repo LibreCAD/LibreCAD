@@ -28,6 +28,7 @@
 #include <iostream>
 #include <vector>
 
+#include <QCoreApplication>
 #include <QDateTime>
 
 #include "lc_containertraverser.h"
@@ -372,7 +373,7 @@ void LC_GraphicViewport::zoomWindow(RS_Vector v1, RS_Vector v2, const bool keepA
 // Borders in pixel after zoom: as far as an offset may go, see toOffset()
     for (const double pix : {v1.x * zoomX, v2.y * zoomY, v2.x * zoomX, v1.y * zoomY}) {
         if (!(std::abs(pix) < INT_MAX / 2)) {
-            RS_DIALOGFACTORY->commandMessage("Requested zooming factor out of range. Zooming not changed");
+            RS_DIALOGFACTORY->commandMessage(QCoreApplication::translate("LC_GraphicViewport", "Requested zooming factor out of range. Zooming not changed"));
             return;
         }
     }

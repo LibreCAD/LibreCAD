@@ -125,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>கியரின் மையத்திற்கான புள்ளியைத் தேர்ந்தெடுத்து இடது சுட்டி பொத்தானை அழுத்தவும். பின்னர் புலங்களை நிரப்பி &apos;ஏற்றுக்கொள்&apos; பொத்தானை அழுத்தவும்.</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>பற்சக்கரத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -660,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>%1 என்ற கோப்பை திறக்க முடியவில்லை</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>பிழை</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>புள்ளிகளை இறக்குமதி செய்யத் தயாராகிறது.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>இது ஒரு கோடு, வட்டம் அல்லது வளைவாக இருக்க வேண்டும்</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ஒரே ஒரு பொருளை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>உள்ளே</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>குறிகள் - இயக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>இடைவெளிகள் - இயக்கப்பட்டது</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>கோப்பை திறக்க முடியவில்லை</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>பொருள் வகை:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>புள்ளி</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>கோடு</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>பாலிலைன்</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>ஏற்றுமதி</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>தேர்வு: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>ரத்து செய்</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>பற்சக்கரத்தை வரை</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>%1 இல் வடிவமைப்பு பிழை</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>பிழை</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>தகவல்</translation>
     </message>
 </context>
 <context>

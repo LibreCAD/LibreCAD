@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se "Manter os obxectos orixinais" está marcado,
+A función "Aliñar" copiará en lugar de mover os obxectos seleccionados.
+
+Se "Especifique os puntos base primeiro" está marcado,
+A función "Aliñar" solicitará os puntos de aliñamento na seguinte orde:
+primeiro punto base, segundo punto base, primeiro punto de destino, segundo punto de destino.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -120,6 +125,10 @@ first base, second base, first target, second target.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Seleccione o punto para o centro da engrenaxe e prema o botón esquerdo do rato.
 Despois, complete os campos e prema o botón &apos;Aceptar&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Seleccione o centro da engrenaxe</translation>
     </message>
 </context>
 <context>
@@ -656,6 +665,18 @@ Despois, complete os campos e prema o botón &apos;Aceptar&apos;.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Non se pode abrir o ficheiro %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Preparando a importación de puntos.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -834,6 +855,10 @@ Despois, complete os campos e prema o botón &apos;Aceptar&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>DEBE ser unha liña, círculo ou arco</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccione só unha entidade.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -927,6 +952,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Dentro</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Marcas - Activadas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Interrupcións - Activadas</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -944,6 +977,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Non se pode abrir o ficheiro</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidade:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Liña</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Poliliña</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Escolla obxectos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selección: %1</translation>
     </message>
 </context>
 <context>
@@ -1052,6 +1113,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Debuxar unha engrenaxe</translation>
     </message>
 </context>
 <context>
@@ -1187,6 +1252,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>erro de formato en %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Información</translation>
     </message>
 </context>
 <context>

@@ -209,7 +209,7 @@ void LC_EventHandler::commandEvent(RS_CommandEvent* e) {
                         checkLastActionFinishedAndUncheckQAction();
                     }
                     else {
-                        RS_DIALOGFACTORY->commandMessage("Expression Syntax Error"); // fixme - sand - remove static
+                        RS_DIALOGFACTORY->commandMessage(tr("Expression Syntax Error")); // fixme - sand - remove static
                     }
                     e->accept();
                 }

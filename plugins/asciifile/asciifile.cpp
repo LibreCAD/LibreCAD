@@ -285,7 +285,7 @@ void dibPunto::checkAccept()
 
     errmsg.clear();
     if (failGUI(&errmsg)) {
-        QMessageBox::critical ( this, "Sample plugin", errmsg );
+        QMessageBox::critical ( this, tr("Error"), errmsg );
         errmsg.clear();
         return;
     }
@@ -327,7 +327,7 @@ bool dibPunto::failGUI(QString *msg) const {
 void dibPunto::procesFile(Document_Interface *doc)
 {
     QString sep;
-    QMessageBox::information(this, "Info", "dibpunto procesFile");
+    QMessageBox::information(this, tr("Information"), tr("Preparing to import points."));
     currDoc = doc;
 
 //Warning, can change adding or reordering "formatedit"
@@ -355,12 +355,12 @@ void dibPunto::procesFile(Document_Interface *doc)
         sep = "\t";
     }
     if (!QFile::exists(fileedit->text()) ) {
-        QMessageBox::critical ( this, "DibPunto", QString(tr("The file %1 not exist")).arg(fileedit->text()) );
+        QMessageBox::critical ( this, tr("Error"), QString(tr("The file %1 not exist")).arg(fileedit->text()) );
         return;
     }
     QFile infile(fileedit->text());
     if (!infile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QMessageBox::critical ( this, "DibPunto", QString(tr("Can't open the file %1")).arg(fileedit->text()) );
+        QMessageBox::critical ( this, tr("Error"), QString(tr("Can't open the file %1")).arg(fileedit->text()) );
          return;
     }
 

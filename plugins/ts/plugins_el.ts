@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εάν είναι επιλεγμένο το "Διατήρηση των αρχικών αντικειμένων",
+η λειτουργία Ευθυγράμμιση θα αντιγράψει αντί να μετακινήσει τα επιλεγμένα αντικείμενα.
+
+Εάν είναι επιλεγμένο το "Καθορίστε πρώτα τα βασικά σημεία",
+η λειτουργία Ευθυγράμμιση θα ζητήσει τα σημεία ευθυγράμμισης με την εξής σειρά:
+πρώτο σημείο βάσης, δεύτερο σημείο βάσης, πρώτο σημείο στόχος, δεύτερο σημείο στόχος.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Επιλέξτε το σημείο για το κέντρο του γραναζιού και πατήστε το αριστερό κουμπί του ποντικιού. Στη συνέχεια, συμπληρώστε τα πεδία και πατήστε το κουμπί &apos;Αποδοχή&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Επιλέξτε το κέντρο του γραναζιού</translation>
     </message>
 </context>
 <context>
@@ -660,6 +669,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Δεν είναι δυνατό το άνοιγμα του αρχείου %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Πληροφορίες</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Προετοιμασία εισαγωγής σημείων.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -838,6 +859,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Πρέπει να είναι γραμμή, κύκλος ή τόξο</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Επιλέξτε μόνο μία οντότητα.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -931,6 +956,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Μέσα</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Σημάδια - ενεργά</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Διακοπές - ενεργές</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -948,6 +981,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Δεν είναι δυνατή η ανοίγμα του αρχείου</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Τύπος οντότητας:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Σημείο</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Γραμμή</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Πολυγραμμή</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Επιλογή αντικειμένων</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Επιλογή: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1117,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Σχεδίαση γραναζιού</translation>
     </message>
 </context>
 <context>
@@ -1191,6 +1256,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Σφάλμα μορφοποίησης στο %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Πληροφορίες</translation>
     </message>
 </context>
 <context>

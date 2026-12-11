@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>यदि 'मूल वस्तुओं को रखें' चेक किया गया है,
+तो संरेखण चयनित वस्तुओं को स्थानांतरित करने के बजाय कॉपी करेगा।
+
+यदि 'पहले आधार बिंदु निर्दिष्ट करें' चेक किया गया है,
+तो संरेखण संरेखण बिंदुओं के लिए संकेत देगा, क्रम इस प्रकार होगा:
+पहला आधार, दूसरा आधार, पहला लक्ष्य, दूसरा लक्ष्य।</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>गियर के केंद्र के लिए एक बिंदु का चयन करें और बाएँ माउस बटन दबाएँ। फिर फ़ील्ड भरें और &apos;स्वीकार करें&apos; बटन दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>गियर का केंद्र चुनें</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>फ़ाइल %1 नहीं खोल सकते</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>जानकारी</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>बिंदु आयात करने की तैयारी की जा रही है।</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>यह एक रेखा, वृत्त या चाप होना चाहिए</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>केवल एक ऑब्जेक्ट चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>अंदर</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>टिक - चालू</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>ब्रेक - चालू</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>फ़ाइल खोलने में असमर्थ</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>इकाई प्रकार:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>बिंदु</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>रेखा</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>पॉलीलाइन</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>ऑब्जेक्ट चुनें</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>निर्यात</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>चयनित: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>गियर बनाएँ</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>%1 में प्रारूप त्रुटि</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>जानकारी</translation>
     </message>
 </context>
 <context>

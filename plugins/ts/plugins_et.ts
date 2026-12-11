@@ -94,7 +94,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kui on märgitud „Säilita algsed objektid”,
+kopeerib joondamine valitud objektid, mitte ei liiguta neid.
+
+Kui on märgitud „Määra esmalt aluspunktid”,
+küsib joondamine joonduspunktid järgmises järjekorras:
+esimene aluspunkt, teine aluspunkt, esimene sihtpunkt, teine sihtpunkt.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Valige hammasratta keskpunkt ja vajutage vasak hiirenup. Seejärel täitke väljad ja vajutage nuppu „Aktsepteeri“.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vali hammasratta keskpunkt</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Faili %1 ei saa avada</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Punktide importimise ettevalmistamine.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>PEAB olema joon, ring või kaar</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valige ainult üks element.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Sees</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Märgid - sees</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Katkestused - sees</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Faili ei saa avada</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekti tüüp:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Joon</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polüjoon</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Valige objektid</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspordi</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valitud: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1112,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Tühista</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Joonista hammasratas</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1251,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>Viga failis %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Teave</translation>
     </message>
 </context>
 <context>

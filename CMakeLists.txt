@@ -2353,6 +2353,7 @@ target_compile_definitions(librecad_filter_compile_check PRIVATE
 )
 
 if (WIN32)
+    target_link_libraries(librecad_lib PRIVATE dwmapi)
     target_compile_definitions (librecad_lib PRIVATE _USE_MATH_DEFINES)
     target_compile_definitions(librecad_filter_compile_check PRIVATE
         _USE_MATH_DEFINES)
@@ -2442,10 +2443,6 @@ target_link_libraries (librecad PRIVATE
                        librecad_lib
                        Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network
 )
-
-if(WIN32)
-    target_link_libraries(librecad PRIVATE dwmapi)
-endif()
 
 if(APPLE)
     install(TARGETS librecad
@@ -3650,6 +3647,17 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
+    target_sources(librecad_translation_fallback_tests PRIVATE
+        librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
+        librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
+        librecad/src/ui/dialogs/file/export/image/tests/qg_imageoptions_translation_tests.cpp)
+    target_include_directories(librecad_translation_fallback_tests PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
+    target_compile_definitions(librecad_translation_fallback_tests PRIVATE
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+        LIBRECAD_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp
@@ -3940,6 +3948,10 @@ if (BUILD_TESTS)
             TIMEOUT 120)
     endif()
     if (LIBRECAD_REGISTER_INTEGRATION_TESTS)
+        add_test(NAME librecad_translation_fallback_tests
+            COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)
+        set_tests_properties(librecad_translation_fallback_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_hatch_tests
             COMMAND $<TARGET_FILE:librecad_hatch_tests>
                 ${LIBRECAD_FAST_TEST_EXCLUDES} --reporter compact)

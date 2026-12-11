@@ -51,12 +51,13 @@ namespace LC_HatchDensityText {
 QString tooDenseMessage(const LC_HatchDensityReport& r, double currentScale) {
     // The work limit depends on the boundary's edges, not on the piece count.
     if (r.reason == LC_HatchDensityReport::Reason::Work) {
-        return tr_("Hatch boundary too complex for its pattern; shown as a fill. "
-                   "Use a larger scale.");
+        return tr_(QT_TRANSLATE_NOOP("LC_HatchDensity",
+                   "Hatch boundary too complex for its pattern; shown as a fill. "
+                   "Use a larger scale."));
     }
-    const QString tmpl = tr_(
+    const QString tmpl = tr_(QT_TRANSLATE_NOOP("LC_HatchDensity",
         "Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. "
-        "Use scale >= %3.");
+        "Use scale >= %3."));
     QString pieces;
     if (r.reason == LC_HatchDensityReport::Reason::Budget) {
         pieces = formatCount(r.attempted);
@@ -71,12 +72,12 @@ QString tooDenseMessage(const LC_HatchDensityReport& r, double currentScale) {
 QString patternLinesStatus(const LC_HatchDensityReport& r) {
     const bool dense = r.reason != LC_HatchDensityReport::Reason::None;
     if (!dense) {
-        return tr_("generated");
+        return tr_(QT_TRANSLATE_NOOP("LC_HatchDensity", "generated"));
     }
     if (r.reason == LC_HatchDensityReport::Reason::Work) {
-        return tr_("not generated (boundary too complex)");
+        return tr_(QT_TRANSLATE_NOOP("LC_HatchDensity", "not generated (boundary too complex)"));
     }
-    const QString tmpl = tr_("not generated (~ %1 > limit %2)");
+    const QString tmpl = tr_(QT_TRANSLATE_NOOP("LC_HatchDensity", "not generated (~ %1 > limit %2)"));
     const QString pieces = r.reason == LC_HatchDensityReport::Reason::Budget
         ? formatCount(r.attempted)
         : formatCount(r.estimatedPieces);

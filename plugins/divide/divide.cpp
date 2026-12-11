@@ -64,10 +64,10 @@ void divide::execComm( Document_Interface *doc,
                               "font-style: italic; font-size: 11pt; }" );
         msgBox.setWindowTitle( tr( "Error" ) );
 
-        QString text = ( "Select a line, circle or arc.<br>" );
+        QString text = tr( "Select a line, circle or arc and press return" );
         if ( obj.size() > 1 )
-            text.append( "One entity only!<br>" );
-        text.append( "Press \"<b>Enter/Return</b>\"." );
+            text.append( "\n" + tr( "Select only one entity." ) );
+        msgBox.setTextFormat( Qt::PlainText );
         msgBox.setText( text );
         msgBox.setIcon( QMessageBox::Warning );
 

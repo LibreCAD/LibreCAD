@@ -78,7 +78,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ak je začiarknutá možnosť 'Zachovajte pôvodné objekty',
+Zarovnanie vybrané objekty skopíruje namiesto ich presunutia.
+
+Ak je začiarknutá možnosť 'Najprv zadajte základné body',
+Zarovnanie vyžiada body v tomto poradí:
+prvý základný bod, druhý základný bod, prvý cieľový bod, druhý cieľový bod.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="79"/>
@@ -119,6 +124,10 @@ first base, second base, first target, second target.</source>
         <source>Select point for center of gear and press left mouse button.
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Vyberte bod pre stred ozubeného kolesa a stlačte ľavé tlačidlo myši. Potom vyplňte polia a stlačte tlačidlo „Prijat“.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Vyberte stred ozubeného kolesa</translation>
     </message>
 </context>
 <context>
@@ -655,6 +664,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>Nedá sa otvoriť súbor %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informácia</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Pripravuje sa import bodov.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -833,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSÍ to byť čiara, kružnica alebo oblúk</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte iba jeden objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -926,6 +951,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Vnútorné</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Značky - Zapnuté</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Prerušenia - Zapnuté</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -943,6 +976,30 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Nepodarilo sa otvoriť súbor</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ objektu:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Bod</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Čiara</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylínia</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Vyberte objekty</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Výber: %1</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1108,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Nakresliť ozubené koleso</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1247,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>chyba formátu v %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informácia</translation>
     </message>
 </context>
 <context>

@@ -63,7 +63,12 @@ Align will copy rather than move the selected objects.
 If &apos;Specify base points first&apos; is checked,
 Align will prompt for the alignment points in the order
 first base, second base, first target, second target.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja opcija "Saglabājiet sākotnējos objektus" ir atzīmēta,
+izlīdzināšanas funkcija kopēs, nevis pārvietos atlasītos objektus.
+
+Ja opcija "Vispirms norādiet pamata punktus" ir atzīmēta,
+izlīdzināšanas funkcija lūgs norādīt izlīdzināšanas punktus šādā secībā:
+pirmais bāzes punkts, otrais bāzes punkts, pirmais mērķa punkts, otrais mērķa punkts.</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="89"/>
@@ -120,6 +125,10 @@ Ok to accept and start alignment.</source>
 Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>Atlasiet punktu rīka centram un nospiediet kreiso peles pogu.
 Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
+    </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>Izvēlieties zobrata centru</translation>
     </message>
 </context>
 <context>
@@ -656,6 +665,18 @@ Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
         <source>Can&apos;t open the file %1</source>
         <translation>Nevar atvērt datni %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>Tiek gatavota punktu importēšana.</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -834,6 +855,10 @@ Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>Ir jābūt līnijai, aplim vai lokam</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Atlasiet tikai vienu objektu.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -927,6 +952,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>Iekšpusē</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>Atzīmes - ieslēgtas</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>Pārtraukumi - ieslēgti</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -944,6 +977,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>Nevar atvērt failu</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekta tips:</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkts</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Līnija</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilīnija</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Atlasiet objektus</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportēt</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Atlase: %1</translation>
     </message>
 </context>
 <context>
@@ -1052,6 +1113,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="132"/>
         <source>Number of segments to draw (interference)</source>
         <translation>Zīmējamā segmentu skaits (traucējumi)</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>Zīmēt zobratu</translation>
     </message>
 </context>
 <context>
@@ -1187,6 +1252,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>formāta kļūda %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>Informācija</translation>
     </message>
 </context>
 <context>

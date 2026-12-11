@@ -146,7 +146,7 @@ win32 {
         QMAKE_CXXFLAGS += -Wa,-mbig-obj
     }
 
-    LIBS += -ldbghelp
+    LIBS += -ldbghelp -ldwmapi
 }
 
 DEFINES += LC_VERSION=\"$$LC_VERSION\"

@@ -127,6 +127,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <translation>選取齒輪中心的點，然後按一下滑鼠左鍵。
 接著填寫欄位，然後按一下「接受」按鈕。</translation>
     </message>
+    <message>
+        <source>Select gear center</source>
+        <translation>選取齒輪中心</translation>
+    </message>
 </context>
 <context>
     <name>LC_List</name>
@@ -662,6 +666,18 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>Can&apos;t open the file %1</source>
         <translation>無法開啟檔案 %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>資訊</translation>
+    </message>
+    <message>
+        <source>Preparing to import points.</source>
+        <translation>正在準備匯入點。</translation>
+    </message>
 </context>
 <context>
     <name>divide</name>
@@ -840,6 +856,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>必須是線、圓或弧</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>請只選取一個實體。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
@@ -938,6 +958,14 @@ anti-clockwise.</source>
         <source>Inside</source>
         <translation>內部</translation>
     </message>
+    <message>
+        <source>Ticks - On</source>
+        <translation>刻度 - 開啟</translation>
+    </message>
+    <message>
+        <source>Breaks - On</source>
+        <translation>切斷 - 開啟</translation>
+    </message>
 </context>
 <context>
     <name>lc_Exptocsvdlg</name>
@@ -955,6 +983,34 @@ anti-clockwise.</source>
         <location filename="../pointstocsv/pointstocsv.cpp" line="128"/>
         <source>Unable to open file</source>
         <translation>無法開啟檔案</translation>
+    </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>圖元類型：</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>點</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>直線</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>聚合線</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>選擇物件</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>匯出</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>已選取：%1</translation>
     </message>
 </context>
 <context>
@@ -1063,6 +1119,10 @@ anti-clockwise.</source>
         <location filename="../gear/gear.cpp" line="135"/>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>Draw a gear</source>
+        <translation>繪製齒輪</translation>
     </message>
 </context>
 <context>
@@ -1198,6 +1258,14 @@ anti-clockwise.</source>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
         <translation>%1 中的格式錯誤</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <translation>資訊</translation>
     </message>
 </context>
 <context>
