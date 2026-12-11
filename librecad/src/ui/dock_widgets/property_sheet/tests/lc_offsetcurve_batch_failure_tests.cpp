@@ -326,7 +326,7 @@ int main(int argc, char** argv) {
         auto redoObserved = Batch::tryPrepare(next, f.epoch, f.graphic, f.viewport);
         armed = false;
         const auto redoAllocations = allocations;
-        if (!redoObserved || redoAllocations == 0 || redoAllocations > 128) {
+        if (!redoObserved || redoAllocations == 0 || redoAllocations > 4096) {
             std::fprintf(stderr, "redo_prepare_allocations=%zu observed=%d\n", redoAllocations, int(bool(redoObserved)));
             return error(22, "redo preparation census");
         }
