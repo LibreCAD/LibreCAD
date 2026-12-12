@@ -258,6 +258,9 @@ public:
     void centerToPage();
     bool fitToPage();
 
+    bool hasManualPrintLayout() const { return manualPrintLayout; }
+    void setManualPrintLayout(bool manual) { manualPrintLayout = manual; }
+
     bool isBiggerThanPaper();
 
     /**
@@ -354,6 +357,7 @@ private:
         RS2::CrosshairType crosshairType; //crosshair type used by isometric grid
         //if set to true, will refuse to modify paper scale
         bool paperScaleFixed = false;
+        bool manualPrintLayout = false;
 
         // Paper margins in millimeters
         double marginLeft = 0.;

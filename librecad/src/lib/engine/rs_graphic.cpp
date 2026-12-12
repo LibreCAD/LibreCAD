@@ -188,6 +188,7 @@ void RS_Graphic::newDoc() {
     RS_DEBUG->print("RS_Graphic::newDoc");
 
     clear();
+    manualPrintLayout = false;
 
     clearLayers();
     clearBlocks();

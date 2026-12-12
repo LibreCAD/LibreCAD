@@ -87,6 +87,7 @@ public:
     std::unique_ptr<QG_PrintPreviewOptions>& getOption();
 
 private:
+    void markManualLayout();
 
     bool hasOptions = false;
     bool m_bPaperOffset = false;

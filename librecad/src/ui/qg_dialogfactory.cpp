@@ -908,10 +908,7 @@ void QG_DialogFactory::requestPrintPreviewOptions(RS_ActionInterface* action,
     } else if (optionWidget ) {
         if (printPreviewOptions == nullptr) {
             printPreviewOptions = std::make_unique<QG_PrintPreviewOptions>(optionWidget);
-            double f = previewAction->getScale();
             printPreviewOptions ->setAction(action, false);
-            if (update)
-                previewAction->setScale(f);
             optionWidget->addWidget(printPreviewOptions.get());
         }
         if(update)

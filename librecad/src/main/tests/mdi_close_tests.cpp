@@ -7,6 +7,8 @@
 #include "qc_mdiwindow.h"
 #include "qg_exitdialog.h"
 #include "qg_graphicview.h"
+#include "qg_printpreviewoptions.h"
+#include "rs_actionprintpreview.h"
 #include "rs_block.h"
 #include "rs_blocklist.h"
 #include "rs_debug.h"
@@ -80,6 +82,21 @@ class LC_MdiCloseTests : public QObject {
         return path;
     }
 
+    QString writePreviewDrawing()
+    {
+        return writeFile("preview.dxf",
+            "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$PSVPSCALE\n40\n8.74704\n"
+            "9\n$PINSBASE\n10\n12\n20\n40\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+            "0\nLINE\n8\n0\n10\n0\n20\n0\n11\n100\n21\n100\n0\nENDSEC\n0\nEOF\n");
+    }
+
+    RS_ActionPrintPreview* openPreview()
+    {
+        window->slotFilePrintPreview(true);
+        auto* preview = window->getMDIWindow();
+        return preview ? dynamic_cast<RS_ActionPrintPreview*>(preview->getGraphicView()->getDefaultAction()) : nullptr;
+    }
+
 private slots:
     void initTestCase()
     {
@@ -139,6 +156,8 @@ private slots:
 
     void cleanup()
     {
+        if (window->getMDIWindow() && window->getMDIWindow()->getGraphicView()->isPrintPreview())
+            window->slotFilePrintPreview(false);
         deleteClosedWindows();
         // Only a failing test leaves closed windows behind: delete print previews and
         // block editors before the drawings they show.
@@ -212,6 +231,92 @@ private slots:
         // the drawing, and the DXF writer reads that view.
         QCOMPARE(drawing->getGraphic()->getGraphicView(),
                  static_cast<RS_GraphicView*>(drawing->getGraphicView()));
+    }
+
+    // #3358: the scale and position must survive both a new preview and a DXF round trip.
+    void printPreviewKeepsSavedScaleAndPlacement()
+    {
+        const QString path = writePreviewDrawing();
+        window->slotFileOpen(path, RS2::FormatDXFRW);
+        auto* drawing = window->getMDIWindow();
+        QVERIFY(drawing);
+        auto* graphic = drawing->getGraphic();
+        auto* action = openPreview();
+        QVERIFY(action);
+        QVERIFY(!graphic->isModified());
+        QVERIFY(action->setScale(0.5, false));
+        QVERIFY(graphic->isModified());
+        bool cancelled = false;
+        QVERIFY(drawing->slotFileSave(cancelled));
+        QVERIFY(!graphic->isModified());
+
+        const RS_Vector before = graphic->getPaperInsertionBase();
+        QMouseEvent press(QEvent::MouseButtonPress, QPointF(50, 50), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QMouseEvent move(QEvent::MouseMove, QPointF(80, 75), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        action->mousePressEvent(&press);
+        action->mouseMoveEvent(&move);
+        const RS_Vector base = graphic->getPaperInsertionBase();
+        QVERIFY(base != before);
+        QVERIFY(graphic->isModified());
+        window->slotFilePrintPreview(false);
+        deleteClosedWindows();
+
+        QVERIFY(drawing->slotFileSave(cancelled));
+        QVERIFY(openPreview());
+        QCOMPARE(graphic->getPaperScale(), 0.5);
+        QCOMPARE(graphic->getPaperInsertionBase(), base);
+        QVERIFY(!graphic->isModified());
+        QVERIFY(window->slotFileCloseAll());
+        deleteClosedWindows();
+
+        window->slotFileOpen(path, RS2::FormatDXFRW);
+        QVERIFY(window->getMDIWindow());
+        graphic = window->getMDIWindow()->getGraphic();
+        QVERIFY(openPreview());
+        QCOMPARE(graphic->getPaperScale(), 0.5);
+        QVERIFY(graphic->getPaperInsertionBase().distanceTo(base) < RS_TOLERANCE);
+        QVERIFY(!graphic->isModified());
+    }
+
+    void printPreviewFitsLegacyDrawing()
+    {
+        const QString path = writePreviewDrawing();
+        window->slotFileOpen(path, RS2::FormatDXFRW);
+        QVERIFY(window->getMDIWindow());
+        RS_Graphic* graphic = window->getMDIWindow()->getGraphic();
+        QCOMPARE(graphic->getPaperScale(), 8.74704);
+        graphic->setPaperSize({100, 100});
+        auto* action = openPreview();
+        QVERIFY(action && action->getOption());
+        QCOMPARE(graphic->getPaperScale(), 1.0);
+        QCOMPARE(graphic->getPaperInsertionBase(), RS_Vector(0, 0));
+        QVERIFY(!graphic->isModified());
+
+        // Selecting the displayed 1:1 ratio explicitly must preserve it at the origin.
+        auto* scale = action->getOption()->findChild<QComboBox*>("cbScale");
+        QVERIFY(scale);
+        QVERIFY(!action->setScale(0.0));
+        QVERIFY(!graphic->isModified());
+        QTest::keyClick(scale, Qt::Key_Return);
+        QVERIFY(graphic->isModified());
+        window->slotFilePrintPreview(false);
+        deleteClosedWindows();
+        graphic->setPaperSize({200, 200});
+        QVERIFY(graphic->save());
+        QVERIFY(window->slotFileCloseAll());
+        deleteClosedWindows();
+        window->slotFileOpen(path, RS2::FormatDXFRW);
+        QVERIFY(window->getMDIWindow());
+        graphic = window->getMDIWindow()->getGraphic();
+        action = openPreview();
+        QVERIFY(action);
+        QCOMPARE(graphic->getPaperScale(), 1.0);
+        QCOMPARE(graphic->getPaperInsertionBase(), RS_Vector(0, 0));
+        QVERIFY(!graphic->isModified());
+        action->fit();
+        QCOMPARE(graphic->getPaperScale(), 2.0);
+        QVERIFY(graphic->isModified());
+        QVERIFY(!graphic->hasManualPrintLayout());
     }
 
     void closingADrawingDeletesItsPreviewAndBlockEditor()

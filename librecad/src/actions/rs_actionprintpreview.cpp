@@ -61,11 +61,10 @@ RS_ActionPrintPreview::RS_ActionPrintPreview(RS_EntityContainer& container,
     bool fixed = (RS_SETTINGS->readNumEntry("/PrintScaleFixed", 0) != 0);
     RS_SETTINGS->endGroup();
 
-    // A fixed scale and insertion base are drawing settings.  Lock them
-    // before any automatic fitting so reopening preview cannot overwrite
-    // $PSVPSCALE or $PINSBASE.
     setPaperScaleFixed(fixed);
-    if (!fixed) {
+    // A fitted drawing also has $PSVPSCALE and $PINSBASE. Only an explicit
+    // preview edit opts out of fitting when the scale is unlocked.
+    if (!fixed && !graphic->hasManualPrintLayout()) {
         fit();
     }
     showOptions();
@@ -78,6 +77,11 @@ void RS_ActionPrintPreview::init(int status) {
     showOptions();
 }
 
+void RS_ActionPrintPreview::markManualLayout() {
+    graphic->setManualPrintLayout(true);
+    graphic->setModified(true);
+}
+
 void RS_ActionPrintPreview::mouseMoveEvent(QMouseEvent* e) {
     switch (getStatus()) {
     case Moving:
@@ -88,12 +92,13 @@ void RS_ActionPrintPreview::mouseMoveEvent(QMouseEvent* e) {
 		// if Ctrl is pressed the paper moves only vertically
 		if (e->modifiers() & Qt::ControlModifier)
 			pPoints->v2.x = pPoints->v1.x;
-        if (graphic) {
+        if (graphic && pPoints->v1 != pPoints->v2) {
             RS_Vector pinsbase = graphic->getPaperInsertionBase();
 
             double scale = graphic->getPaperScale();
 
 			graphic->setPaperInsertionBase(pinsbase-pPoints->v2*scale+pPoints->v1*scale);
+            markManualLayout();
         }
 		pPoints->v1 = pPoints->v2;
         graphicView->redraw(RS2::RedrawGrid); // DRAW Grid also draws paper, background items
@@ -149,7 +154,10 @@ void RS_ActionPrintPreview::coordinateEvent(RS_CoordinateEvent* e) {
 //    RS_DIALOGFACTORY->commandMessage(tr("old insertion base (%1, %2)").arg(pinsbase.x).arg(pinsbase.y));
 //    RS_DIALOGFACTORY->commandMessage(tr("new insertion base (%1, %2)").arg((pinsbase-mouse).x).arg((pinsbase-mouse).y));
 
-    graphic->setPaperInsertionBase(pinsbase-mouse);
+    if (mouse.magnitude() > RS_TOLERANCE) {
+        graphic->setPaperInsertionBase(pinsbase-mouse);
+        markManualLayout();
+    }
     graphicView->redraw(RS2::RedrawGrid); // DRAW Grid also draws paper, background items
 
 }
@@ -256,7 +264,10 @@ void RS_ActionPrintPreview::updateMouseCursor() {
 
 void RS_ActionPrintPreview::center() {
     if (graphic) {
+        const RS_Vector oldBase = graphic->getPaperInsertionBase();
         graphic->centerToPage();
+        if (graphic->getPaperInsertionBase() != oldBase)
+            markManualLayout();
         graphicView->zoomPage();
         graphicView->redraw();
     }
@@ -282,6 +293,10 @@ void RS_ActionPrintPreview::fit() {
         //only zoomPage when scale changed
         //        }
         graphic->centerToPage();
+        if (graphic->hasManualPrintLayout()) {
+            graphic->setManualPrintLayout(false);
+            graphic->setModified(true);
+        }
         graphicView->zoomPage();
         graphicView->redraw();
     }
@@ -289,12 +304,13 @@ void RS_ActionPrintPreview::fit() {
 
 bool RS_ActionPrintPreview::setScale(double f, bool autoZoom) {
     if (graphic) {
-        if (graphic->getPaperScaleFixed()) {
+        if (graphic->getPaperScaleFixed() || !std::isfinite(f) || f < 1.0e-6) {
             return false;
         }
-        if(std::abs(f - graphic->getPaperScale()) < RS_TOLERANCE )
+        if (graphic->hasManualPrintLayout() && std::abs(f - graphic->getPaperScale()) < RS_TOLERANCE)
             return false;
         graphic->setPaperScale(f);
+        markManualLayout();
 //        graphic->centerToPage();
         if(autoZoom) graphicView->zoomPage();
         graphicView->redraw();
@@ -367,10 +383,12 @@ void RS_ActionPrintPreview::calcPagesNum() {
             return;
         }
 
-        graphic->setPagesNum(pX, pY);
-        graphic->centerToPage();
-        graphicView->zoomPage();
-        graphicView->redraw();
+        if ((pX > 0 && pX != graphic->getPagesNumHoriz()) ||
+            (pY > 0 && pY != graphic->getPagesNumVert())) {
+            graphic->setPagesNum(pX, pY);
+            markManualLayout();
+        }
+        center();
     }
 }
 

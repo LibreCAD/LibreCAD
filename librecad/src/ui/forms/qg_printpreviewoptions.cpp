@@ -181,10 +181,7 @@ void QG_PrintPreviewOptions::setAction(RS_ActionInterface* a, bool update) {
                 updateDisabled=true;
                 setScaleFixed(true);
             }else{
-                double currScale = action->getScale();
-                if(  currScale > RS_TOLERANCE)
-                    scale (currScale);
-                else
+                if (action->getScale() <= RS_TOLERANCE)
                     fit();
                 updateScaleBox();
                 setScaleFixed(false);
@@ -279,7 +276,7 @@ void QG_PrintPreviewOptions::scale(const QString& s0) {
         s=s0;
     }
     //    std::cout<<"QG_PrintPreviewOptions::scale(const QString& s): s="<<qPrintable(s)<<std::endl;
-    double factor(1.);
+    double factor = 0.;
 
     if (s.contains(':')) {
         // ratio like '1:2'

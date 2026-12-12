@@ -3315,6 +3315,7 @@ void QC_ApplicationWindow::slotFilePrint(bool printPDF) {
             int answer = msgBox.exec();
             switch (answer) {
             case QMessageBox::Yes:
+                graphic->setModified(true);
                 graphic->setPaperSize(RS_Units::convert(printerSizeMm, RS2::Millimeter, graphic->getUnit()));
                 graphic->setMargins(printerMargins.left(), printerMargins.top(),
                                     printerMargins.right(), printerMargins.bottom());

@@ -314,7 +314,7 @@
   </connection>
   <connection>
    <sender>cbScale</sender>
-   <signal>currentIndexChanged(QString)</signal>
+   <signal>activated(QString)</signal>
    <receiver>Ui_PrintPreviewOptions</receiver>
    <slot>scale(QString)</slot>
    <hints>

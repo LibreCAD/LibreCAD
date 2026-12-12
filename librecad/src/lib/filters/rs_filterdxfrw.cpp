@@ -2139,6 +2139,10 @@ void RS_FilterDXFRW::writeObjects() {
     ps.marginTop = graphic->getMarginTop();
     ps.marginRight = graphic->getMarginRight();
     ps.marginBottom = graphic->getMarginBottom();
+    if (graphic->hasManualPrintLayout()) {
+        ps.extData.push_back(new DRW_Variant(1001, "LibreCad"));
+        ps.extData.push_back(new DRW_Variant(1000, "ManualPrintLayout"));
+    }
     dxfW->writePlotSettings(&ps);
 }
 
@@ -3370,6 +3374,17 @@ void RS_FilterDXFRW::addPlotSettings(const DRW_PlotSettings *data) {
     graphic->setPagesNum(QString::fromStdString(data->plotViewName));
     graphic->setMargins(data->marginLeft, data->marginTop,
                         data->marginRight, data->marginBottom);
+    for (size_t i = 1; i < data->extData.size(); ++i) {
+        auto* app = data->extData[i - 1];
+        auto* tag = data->extData[i];
+        if (app && app->code() == 1001 && app->type() == DRW_Variant::STRING
+            && *app->content.s == "LibreCad" && tag && tag->code() == 1000
+            && tag->type() == DRW_Variant::STRING && *tag->content.s == "ManualPrintLayout") {
+            const double scale = graphic->getPaperScale();
+            graphic->setManualPrintLayout(qIsFinite(scale) && scale >= 1.0e-6);
+            break;
+        }
+    }
 }
 
 /**
