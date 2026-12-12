@@ -204,8 +204,11 @@ RS_Dimension::RS_Dimension(RS_EntityContainer* parent, const RS_DimensionData& d
     : RS_EntityContainer(parent), m_dimGenericData(std::move(d)) {
 }
 
-RS_Dimension::RS_Dimension(const RS_Dimension& entity)
-    : RS_EntityContainer(entity), m_dimGenericData(entity.getGenericData()), m_dimMeasurement(entity.m_dimMeasurement) {
+RS_Dimension::RS_Dimension(const RS_Dimension& entity) : RS_Dimension(entity, true) {}
+
+RS_Dimension::RS_Dimension(const RS_Dimension& entity, bool copyChildren)
+    : RS_EntityContainer(entity, copyChildren), m_dimGenericData(entity.getGenericData()), m_dimMeasurement(entity.m_dimMeasurement) {
+    if (!copyChildren) return;
     // Arrow clones rebuild their shape; retain each component's drawing properties.
     for (unsigned i = 0; i < count(); ++i) {
         RS_Entity* copy = entityAt(i);

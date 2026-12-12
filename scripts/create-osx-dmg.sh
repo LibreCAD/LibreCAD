@@ -245,9 +245,16 @@ case $BACKEND in
         ;;
     convert)
         READ_WRITE_DMG="$WORK_DIR/read-write.dmg"
-        hdiutil create -quiet -volname "$VOLUME_NAME" -srcfolder "$STAGING_DIR" \
-            -format UDRW -fs HFS+ "$READ_WRITE_DMG"
-        hdiutil convert -quiet "$READ_WRITE_DMG" -format UDZO -o "$CANDIDATE_DMG"
+        if ! hdiutil create -volname "$VOLUME_NAME" -srcfolder "$STAGING_DIR" \
+            -format UDRW -fs HFS+ "$READ_WRITE_DMG" >"$WORK_DIR/hdiutil-create.log" 2>&1; then
+            cat "$WORK_DIR/hdiutil-create.log" >&2
+            fail "hdiutil could not create the writable source image"
+        fi
+        if ! hdiutil convert "$READ_WRITE_DMG" -format UDZO -o "$CANDIDATE_DMG" \
+            >"$WORK_DIR/hdiutil-convert.log" 2>&1; then
+            cat "$WORK_DIR/hdiutil-convert.log" >&2
+            fail "hdiutil could not convert the source image to UDZO"
+        fi
         ;;
 esac
 

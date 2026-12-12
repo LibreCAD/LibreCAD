@@ -1,0 +1,7 @@
+Filters: "Native Trim commit rejects source changes from option callbacks before publication","T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes"
+RNG seed: 3193
+1.240 s: Native Trim commit rejects source changes from option callbacks before publication
+/private/tmp/offset-3193-current/librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp:8867: FAILED: !(f.action->m_preview->isEmpty()) for: !true with 3 messages: 'Both := true' and 'preview diagnostic: timed out while pending' and 'preview elapsed=2009ms; state trace: 0ms worker=0 client=0 process=-1; 19ms worker=1 client=1 process=1; 30ms worker=1 client=1 process=2; 753ms worker=1 client=0 process=-1; 767ms worker=1 client=1 process=1; 772ms worker=1 client=1 process=2'
+0.000 s: T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes
+test cases:   2 |   1 passed | 1 failed
+assertions: 325 | 324 passed | 1 failed

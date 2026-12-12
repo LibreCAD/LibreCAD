@@ -98,7 +98,7 @@ TEST_CASE("Spline degree errors use the translated message", "[translation][spli
         bool isEmpty() const override { return false; }
         QString translate(const char* context, const char* source, const char*, int) const override {
             if (qstrcmp(context, "LC_PropertiesEditingWidgetSpline") == 0 &&
-                qstrcmp(source, "Degree must be 1-3") == 0) {
+                qstrcmp(source, "Degree must be 1-6") == 0) {
                 return QStringLiteral("localized spline degree");
             }
             return {};
@@ -126,6 +126,42 @@ TEST_CASE("Spline degree errors use the translated message", "[translation][spli
     REQUIRE(QMetaObject::invokeMethod(&widget, "onDegreeIndexChanged", Q_ARG(int, -1)));
     CHECK(displayed == QStringLiteral("localized spline degree"));
     CHECK(spline.getDegree() == 3);
+}
+
+TEST_CASE("Spline properties display a high degree without changing the spline", "[spline][properties]") {
+    REQUIRE(lc::test::application() != nullptr);
+    for (int value : {4, 5, 6}) {
+        INFO("degree " << value);
+        RS_SplineData data(value, false);
+        data.controlPoints = {{0, 0}, {1, 1}, {2, 2}, {3, 3}, {4, 2}, {5, 1}, {6, 0}};
+        data.controlPoints.resize(value + 1);
+        data.weights.assign(value + 1, 1.0);
+        data.knotslist.assign(value + 1, 0.0);
+        data.knotslist.insert(data.knotslist.end(), value + 1, 1.0);
+        RS_Spline spline(nullptr, data);
+        const auto before = RS_Spline::geometryFingerprint(spline.getData());
+        LC_PropertiesEditingWidgetSpline widget;
+        bool showedWarning = false;
+        QTimer closeDialog;
+        QObject::connect(&closeDialog, &QTimer::timeout, &closeDialog, [&] {
+            if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                showedWarning = true;
+                box->accept();
+            }
+        });
+        closeDialog.start(0);
+        widget.setEntity(&spline);
+        closeDialog.stop();
+        auto* degree = widget.findChild<QComboBox*>(QStringLiteral("cbDegree"));
+        REQUIRE(degree);
+        CHECK_FALSE(showedWarning);
+        CHECK(degree->currentText() == QString::number(value));
+        CHECK_FALSE(degree->model()->flags(degree->model()->index(value - 1, 0)).testFlag(Qt::ItemIsEnabled));
+        CHECK(spline.getDegree() == value);
+        CHECK(RS_Spline::geometryFingerprint(spline.getData()) == before);
+        degree->setCurrentIndex(2);
+        CHECK(spline.getDegree() == 3);
+    }
 }
 
 TEST_CASE("Unexpected spline errors retain details in a translated warning", "[translation][spline]") {

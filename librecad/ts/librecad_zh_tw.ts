@@ -50643,8 +50643,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>次數必須介於 1 到 3 之間。</translation>
+        <source>Degree must be 1-6</source>
+        <translation>次數必須介於 1 到 6 之間。</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

@@ -512,7 +512,7 @@ void LC_SplineHelper::toWrappedClosedFromClampedOpen(
 void LC_SplineHelper::addWrapping(RS_SplineData &splineData) {
   const size_t n = splineData.controlPoints.size();
   const size_t m = splineData.degree;
-  if (n < m + 1) {
+  if (m >= n || splineData.weights.size() != n) {
       return;
   }
   for (size_t i = 0; i < m; ++i) {
@@ -532,7 +532,7 @@ void LC_SplineHelper::addWrapping(RS_SplineData &splineData) {
 void LC_SplineHelper::removeWrapping(RS_SplineData &splineData) {
   const size_t n = splineData.controlPoints.size();
   const size_t m = splineData.degree;
-  if (n <= m + 1) {
+  if (n <= m || n - m <= 1 || splineData.weights.size() != n) {
       return;
   }
   const size_t unwrappedControlCount = n - m;
@@ -551,6 +551,11 @@ void LC_SplineHelper::updateControlAndWeightWrapping(
       return;
   }
   const size_t degree = splineData.degree;
+  const size_t count = splineData.controlPoints.size();
+  if (splineData.weights.size() != count || unwrappedControlCount > count ||
+      degree > count - unwrappedControlCount || degree > unwrappedControlCount) {
+      return;
+  }
   for (size_t i = 0; i < degree; ++i) {
     splineData.controlPoints[unwrappedControlCount + i] =
         splineData.controlPoints[i];
@@ -672,7 +677,7 @@ void LC_SplineHelper::ensureMonotonic(std::vector<double> &knots) {
  */
 bool LC_SplineHelper::validate(const RS_SplineData &data) {
   const size_t deg = data.degree;
-  if (deg < 1 || deg > 3) {
+  if (deg < 1 || deg > RS_Spline::MaxSupportedDegree) {
       return false;
   }
 

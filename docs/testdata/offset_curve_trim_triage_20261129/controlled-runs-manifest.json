@@ -1,0 +1,246 @@
+{
+  "source": "8e2b745712060af0a891372d4ac1385c729106a6",
+  "started": "2026-11-29T14:28:53-0500",
+  "binaries": {
+    "release": {
+      "test": "d5a40d738e1de304bc9016c57fd10ce77454f2a10dd16fab7fbe8fb72b2ef4ef",
+      "worker": "beff532fb4c1dbaefc7cd229ee7d465443b1164d0199ffcb53db5c3bc42fb694"
+    },
+    "asan": {
+      "test": "f97fdd5f134bd7ddd225f602d1f20c29b8f4d2aa840b2a57548cf57d2d455f35",
+      "worker": "c8857b16a892dd0dcf135c1154349d520be4790366d794940dc9f935e6921fd3"
+    }
+  },
+  "runs": [
+    {
+      "case": "retry",
+      "build": "release",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 1.974,
+      "load_start": [
+        18.85302734375,
+        14.7900390625,
+        10.79345703125
+      ],
+      "summary": [
+        "All tests passed (593 assertions in 2 test cases)"
+      ],
+      "traces": [
+        "Trim retry preview both= false elapsed= 120 ms; trace: 0ms worker=0 client=0 process=-1; 11ms worker=1 client=1 process=2; 120ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 230 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 110ms worker=1 client=1 process=0; 121ms worker=1 client=1 process=2; 230ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/retry-release-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "retry",
+      "build": "asan",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 7.566,
+      "load_start": [
+        17.82373046875,
+        14.64404296875,
+        10.76513671875
+      ],
+      "summary": [
+        "All tests passed (593 assertions in 2 test cases)"
+      ],
+      "traces": [
+        "Trim retry preview both= false elapsed= 455 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 455ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 913 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 20ms worker=1 client=1 process=2; 450ms worker=1 client=0 process=-1; 461ms worker=1 client=1 process=2; 913ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/retry-asan-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "retry",
+      "build": "release",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 1.3,
+      "load_start": [
+        17.03662109375,
+        14.53369140625,
+        10.74853515625
+      ],
+      "summary": [
+        "All tests passed (593 assertions in 2 test cases)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/retry-release-0.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "retry",
+      "build": "asan",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 7.407,
+      "load_start": [
+        17.03662109375,
+        14.53369140625,
+        10.74853515625
+      ],
+      "summary": [
+        "All tests passed (593 assertions in 2 test cases)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/retry-asan-0.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "high-origin",
+      "build": "release",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 0.878,
+      "load_start": [
+        15.35205078125,
+        14.25244140625,
+        10.69287109375
+      ],
+      "summary": [
+        "All tests passed (92 assertions in 1 test case)"
+      ],
+      "traces": [
+        "Trim high-origin preview row= 0 elapsed= 231 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 231ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/high-origin-release-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "high-origin",
+      "build": "asan",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 3.631,
+      "load_start": [
+        15.35205078125,
+        14.25244140625,
+        10.69287109375
+      ],
+      "summary": [
+        "All tests passed (92 assertions in 1 test case)"
+      ],
+      "traces": [
+        "Trim high-origin preview row= 0 elapsed= 937 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 489ms worker=1 client=0 process=-1; 499ms worker=1 client=1 process=1; 509ms worker=1 client=1 process=2; 929ms worker=1 client=0 process=-1; 937ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/high-origin-asan-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "high-origin",
+      "build": "release",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 0.947,
+      "load_start": [
+        14.52294921875,
+        14.0986328125,
+        10.6591796875
+      ],
+      "summary": [
+        "All tests passed (92 assertions in 1 test case)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/high-origin-release-0.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "high-origin",
+      "build": "asan",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 3.602,
+      "load_start": [
+        14.52294921875,
+        14.0986328125,
+        10.6591796875
+      ],
+      "summary": [
+        "All tests passed (92 assertions in 1 test case)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/high-origin-asan-0.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "ellipse",
+      "build": "release",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 1.223,
+      "load_start": [
+        13.60009765625,
+        13.9140625,
+        10.6142578125
+      ],
+      "summary": [
+        "All tests passed (154 assertions in 1 test case)"
+      ],
+      "traces": [
+        "Trim ellipse preview row= 24 elapsed= 243 ms; trace: 0ms worker=0 client=0 process=-1; 11ms worker=1 client=1 process=2; 121ms worker=1 client=0 process=-1; 130ms worker=1 client=1 process=2; 242ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/ellipse-release-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "ellipse",
+      "build": "asan",
+      "diagnostics": true,
+      "status": 0,
+      "seconds": 10.831,
+      "load_start": [
+        13.60009765625,
+        13.9140625,
+        10.6142578125
+      ],
+      "summary": [
+        "All tests passed (154 assertions in 1 test case)"
+      ],
+      "traces": [
+        "Trim ellipse preview row= 24 elapsed= 1053 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 581ms worker=1 client=0 process=-1; 591ms worker=1 client=1 process=1; 601ms worker=1 client=1 process=2; 1052ms worker=0 client=0 process=-1"
+      ],
+      "log": "/private/tmp/offset-3193-triage-20261129/ellipse-asan-1.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "ellipse",
+      "build": "release",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 1.228,
+      "load_start": [
+        12.49853515625,
+        13.6689453125,
+        10.5654296875
+      ],
+      "summary": [
+        "All tests passed (154 assertions in 1 test case)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/ellipse-release-0.log",
+      "sanitizer_diagnostic": false
+    },
+    {
+      "case": "ellipse",
+      "build": "asan",
+      "diagnostics": false,
+      "status": 0,
+      "seconds": 10.869,
+      "load_start": [
+        12.49853515625,
+        13.6689453125,
+        10.5654296875
+      ],
+      "summary": [
+        "All tests passed (154 assertions in 1 test case)"
+      ],
+      "traces": [],
+      "log": "/private/tmp/offset-3193-triage-20261129/ellipse-asan-0.log",
+      "sanitizer_diagnostic": false
+    }
+  ]
+}

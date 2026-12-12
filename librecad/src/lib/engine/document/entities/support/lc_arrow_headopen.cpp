@@ -31,7 +31,7 @@ LC_ArrowHeadOpen::LC_ArrowHeadOpen(RS_EntityContainer* container, const RS_Vecto
 }
 
 RS_Entity* LC_ArrowHeadOpen::clone() const {
-    return new LC_ArrowHeadOpen(getParent(), getPosition(), getAngle(), getArrowSize(), m_ownAngle);
+    return new LC_ArrowHeadOpen(*this);
 }
 
 void LC_ArrowHeadOpen::draw(RS_Painter* painter) {

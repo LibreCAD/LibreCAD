@@ -49,6 +49,7 @@ protected:
                                       RS_Entity** entity) const override;
     RS_Vector doGetNearestEndpoint(const RS_Vector& coord, double* dist, RS_Entity** entity) const override;
 private:
+    friend class RS_DimAligned;
     std::vector<RS_Vector> m_vertices;
 };
 

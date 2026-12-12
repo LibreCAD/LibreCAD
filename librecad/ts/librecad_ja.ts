@@ -50667,8 +50667,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>次数は 1 から 3 である必要があります。</translation>
+        <source>Degree must be 1-6</source>
+        <translation>次数は 1 から 6 である必要があります。</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

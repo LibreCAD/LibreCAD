@@ -976,30 +976,6 @@ bool dwgWriter15::emitDeferredBlockControl() {
         return false;
     };
 
-    if (m_version <= DRW::AC1015) {
-        const auto isContiguousChain = [](const std::vector<std::uint32_t>& handles) {
-            for (std::size_t index = 1; index < handles.size(); ++index) {
-                if (handles[index - 1] == std::numeric_limits<std::uint32_t>::max()
-                    || handles[index] != handles[index - 1] + 1u)
-                    return false;
-            }
-            return true;
-        };
-        std::vector<std::uint32_t> modelSpaceEntityHandles = m_modelSpaceEntityHandles;
-        std::vector<std::uint32_t> paperSpaceEntityHandles = m_paperSpaceEntityHandles;
-        std::sort(modelSpaceEntityHandles.begin(), modelSpaceEntityHandles.end());
-        std::sort(paperSpaceEntityHandles.begin(), paperSpaceEntityHandles.end());
-        if (!isContiguousChain(modelSpaceEntityHandles)
-            || !isContiguousChain(paperSpaceEntityHandles))
-            return fail();
-        for (const PendingUserBlock& block : m_userBlocks) {
-            std::vector<std::uint32_t> entityHandles = block.entityHandles;
-            std::sort(entityHandles.begin(), entityHandles.end());
-            if (!isContiguousChain(entityHandles))
-                return fail();
-        }
-    }
-
     // Every child listed by a BLOCK_RECORD must already have a committed
     // object frame. Publishing an orphan handle would make the ownership
     // graph disagree with HANDLES and leave the entity unreachable.
@@ -2385,7 +2361,10 @@ bool dwgWriter15::emitDictionaryObject(
     if (!dictionary.encodeDwg(m_version, &body, sb, hb))
         return false;
 
-    finishObject();
+    // Split-stream DICTIONARY names follow the packed numeric fields.
+    const auto stringStreamStart = dictionary.m_entries.empty()
+        ? StringStreamStart::ByteAligned : StringStreamStart::Packed;
+    finishObject(stringStreamStart);
     return !objectWriteFailed();
 }
 
@@ -5634,7 +5613,7 @@ std::uint16_t dwgWriter15::fileCodePageId() const {
     return dwgCodePageId(nullptr);
 }
 
-void dwgWriter15::finishObject() {
+void dwgWriter15::finishObject(StringStreamStart) {
     // Reject a duplicate before writing another frame.  The HANDLES pass also
     // validates uniqueness, but admitting the frame here would leave the
     // object stream and ownership bookkeeping inconsistent after failure.

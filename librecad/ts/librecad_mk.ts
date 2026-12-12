@@ -50609,8 +50609,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>Степенот мора да биде од 1 до 3.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>Степенот мора да биде од 1 до 6.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

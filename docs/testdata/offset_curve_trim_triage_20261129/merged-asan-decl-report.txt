@@ -1,0 +1,6 @@
+Filters: [lc-offsetcurve] [trim-action]
+RNG seed: 3193
+/private/tmp/offset-3193-current/librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp:557: FAILED: f.action->m_preview->count() > 0 for: 0 > 0
+0.000 s: T actions trim a native owner rather than its generated chord with one undo
+test cases: 1 | 1 failed
+assertions: 9 | 8 passed | 1 failed

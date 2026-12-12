@@ -25,6 +25,8 @@
 
 #include "rs_color.h"
 #include "rs_graphic.h"
+#include <cstddef>
+#include <optional>
 
 
 class LC_DimStyle{
@@ -57,6 +59,24 @@ class LC_DimStyle{
     private:
         CheckFlagMode m_checkModificationMode{SET};
     };
+
+    // Raw names and formatting strings copied by a dimension style. This is
+    // an inventory only: it does not resolve inherited styles or resources.
+    struct RawResourceNames {
+        QString styleName, textStyle, dimensionLineType;
+        QString firstExtensionLineType, secondExtensionLineType;
+        QString sameArrowBlock, firstArrowBlock, secondArrowBlock, leaderArrowBlock;
+        QString alternatePrefixSuffix, prefixSuffix;
+        unsigned textFlags, dimensionLineFlags, extensionLineFlags;
+        unsigned arrowheadFlags, leaderFlags, linearFormatFlags;
+        ModificationAware::CheckFlagMode textMode, dimensionLineMode, extensionLineMode;
+        ModificationAware::CheckFlagMode arrowheadMode, leaderMode, linearFormatMode;
+    };
+
+    // Charge UTF-16 code units against a caller-owned budget. Failure leaves
+    // the budget untouched; the returned strings are independent Qt values.
+    [[nodiscard]] std::optional<RawResourceNames>
+    trySnapshotRawResourceNames(std::size_t& remainingUnits) const;
 
     class Text: public ModificationAware {
     public:

@@ -31,7 +31,7 @@ LC_ArrowTick::LC_ArrowTick(RS_EntityContainer* container, const RS_Vector& point
 }
 
 RS_Entity* LC_ArrowTick::clone() const {
-    return new LC_ArrowTick(getParent(), getPosition(), getAngle(), getArrowSize(), m_architectural);
+    return new LC_ArrowTick(*this);
 }
 
 void LC_ArrowTick::draw(RS_Painter* painter) {

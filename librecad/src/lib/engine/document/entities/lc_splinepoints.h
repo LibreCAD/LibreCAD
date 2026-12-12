@@ -24,6 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #ifndef LC_SPLINEPOINTS_H
 #define LC_SPLINEPOINTS_H
 
+#include <cstddef>
 #include <vector>
 
 #include "lc_cachedlengthentity.h"
@@ -58,8 +59,20 @@ struct LC_SplinePointsData {
     bool cut = false;
     // directly use control points from data, instead of generating control points from splinePoints
     bool useControlPoints = false;
+    /** Source fit SPLINE endpoint tangent constraints, when consistent with this curve. */
+    bool fitTangentsConstrained = false;
+    /** Source endpoint tangent vectors; zero means that endpoint is unconstrained. */
+    RS_Vector fitStartTangent{0.0, 0.0, 0.0};
+    RS_Vector fitEndTangent{0.0, 0.0, 0.0};
+    void clearFitTangents() {
+        fitTangentsConstrained = false;
+        fitStartTangent = {0.0, 0.0, 0.0};
+        fitEndTangent = {0.0, 0.0, 0.0};
+    }
     /** points on the spline. */
     std::vector<RS_Vector> splinePoints;
+    /** Fit-point tolerance from the source SPLINE, when available. */
+    double fitTolerance = 1.0e-7;
     std::vector<RS_Vector> controlPoints;
 };
 
@@ -104,6 +117,17 @@ public:
     /** @return Copy of data that defines the spline. */
     const LC_SplinePointsData& getData() const;
     LC_SplinePointsData& getData();
+
+    /** True only when retained fit points and endpoint tangents match this curve. */
+    bool fitTangentsMatchCurve() const;
+    // Preflight distinct interior fit-point/segment pairs against the
+    // caller's limit; report exhaustion separately from mismatch. Both
+    // overloads also cap each input vector, the derived segment scan, and
+    // repeated certification work separately at 1,048,576 units. An
+    // unproved match is refused without changing the source.
+    bool fitTangentsMatchCurve(std::size_t maxPointSegmentChecks, bool& limitExceeded) const;
+    static bool fitTangentChecksWithinBudget(std::size_t fitPoints, std::size_t segments,
+                                             std::size_t budget) noexcept;
 
     /** @return Number of control points. */
     size_t getNumberOfControlPoints() const;
@@ -302,6 +326,7 @@ protected:
     RS_Vector doGetNearestMiddle(const RS_Vector& coord, double* dist, int middlePoints) const override;
     RS_Vector doGetNearestDist(double distance, const RS_Vector& coord, double* dist) const override;
 private:
+    bool fitTangentsMatchCurveImpl(const std::size_t* budget, bool* limitExceeded) const;
     void updateControlPointsUI();
     void updateQuadExtentUI(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2);
     int getNearestQuad(const RS_Vector& coord, double* dist, double* dt) const;

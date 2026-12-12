@@ -1,0 +1,7 @@
+Filters: "Native Trim commit rejects source changes from option callbacks before publication","T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes","I trimmed every typed source family to plain fragments","T native Trim action previews commits and undoes a worker-created typed hyperbola offset","Stored cache Trim output admission has one bounded caller-lowerable limit","Dense sinusoidal cache maps component roots and enforces the Trim Two output cap","Native Trim action commits asynchronously with a responsive event loop","T Trim Two trims worker-created high-origin typed source families"
+RNG seed: 3193
+0.943 s: Native Trim commit rejects source changes from option callbacks before publication
+/private/tmp/offset-3193-current/librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp:8857: FAILED: !(f.action->m_preview->isEmpty()) for: !true with 1 message: 'Both := true'
+0.000 s: T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes
+test cases:   2 |   1 passed | 1 failed
+assertions: 325 | 324 passed | 1 failed

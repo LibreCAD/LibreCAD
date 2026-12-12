@@ -28,7 +28,9 @@
 #ifndef RS_ENTITY_H
 #define RS_ENTITY_H
 
+#include <cstddef>
 #include <memory>
+#include <cstddef>
 #include <vector>
 
 #include <QString>
@@ -46,6 +48,7 @@ class RS_Insert;
 class RS_Block;
 class RS_Graphic;
 class RS_EntityContainer;
+class RS_BlockList;
 class LC_Quadratic;
 class DRW_Variant; // fixme - it seems that this is not good depenency as it ties generic entity to format.
 /**
@@ -501,6 +504,10 @@ public:
     //    double getStyleFactor(RS_GraphicView *view);
     QString getUserDefVar(const QString& key) const;
     std::vector<QString> getAllKeys() const;
+    /** Nonallocating admission before a staged attribute copy. */
+    bool cloneMetadataFits(std::size_t variables, std::size_t stringUnits,
+                           std::size_t reactors) const noexcept;
+    std::size_t userDefVarCount() const;
     void setUserDefVar(QString key, QString val) const;
     void delUserDefVar(const QString& key) const;
 
@@ -756,6 +763,10 @@ private:
     struct Impl;
     std::unique_ptr<Impl> m_pImpl;
 
+    // Private sidecar used only by INSERT's retained-glyph source binding.
+    const std::shared_ptr<RS_BlockList>& ownedInsertBlockSource() const noexcept;
+    void setOwnedInsertBlockSource(std::shared_ptr<RS_BlockList> source) noexcept;
+    friend class RS_Insert;
     friend class RS_Document;
 };
 #endif

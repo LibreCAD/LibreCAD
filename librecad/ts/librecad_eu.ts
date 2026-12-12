@@ -50615,8 +50615,8 @@ Amaiera: (%8, %9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>Graduak 1 eta 3 artekoa izan behar du.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>Graduak 1 eta 6 artekoa izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

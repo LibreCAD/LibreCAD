@@ -1,0 +1,45 @@
+{
+  "tested_tree_sha": "5dcfbf782b9fe3782925b06a04ed805f2a5644e5",
+  "product_source_sha": "d7153f6f9052f488504f08f7051d195fc4d76268",
+  "build_type": "Release",
+  "compiler": "AppleClang 21.0.0.21000334",
+  "platform": "macOS arm64",
+  "build_dir": "/private/tmp/offset3193-rebased-m12-build",
+  "test_binary": "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+  "test_binary_sha256": "b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475",
+  "worker_binary": "/private/tmp/offset3193-rebased-m12-build/LibreCADOffsetWorker",
+  "worker_binary_sha256": "93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f",
+  "case": "T Trim Two action trims a worker-created typed ellipse offset against a line in both pick orders",
+  "family": "ellipse",
+  "profile": 24,
+  "profile_timeout_seconds": 120,
+  "command_argv": [
+    "python3",
+    "scripts/run_offset_trim_profile_matrix.py",
+    "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+    "ellipse",
+    "--profile",
+    "24",
+    "--timeout-seconds",
+    "120",
+    "--log-dir",
+    "/private/tmp/offset3193-rebased-m13-ellipse24",
+    "--summary-json",
+    "/private/tmp/offset3193-rebased-m13-ellipse24/summary.json"
+  ],
+  "environment_overrides": {
+    "QT_QPA_PLATFORM": "offscreen"
+  },
+  "profile_manifest_sha256": "cf17dbde5239281fac9da09e9e3ee4496ba12d4f96e236dc10ffa2f9b0c37da0",
+  "binary_unchanged": true,
+  "passed": true,
+  "test_cases": 1,
+  "assertions": 154,
+  "elapsed_seconds": 1.126,
+  "tracked_log": "candidate-5dc-m13-ellipse-profile-24.log",
+  "tracked_log_sha256": "e2ac2edb92088b319fa591197ce3e65590449e59edb283855445e3242af0b94b",
+  "tracked_log_bytes": 377395,
+  "limitations": [
+    "This isolated Release row does not reproduce the historical seed-3193 ASan/UBSan shared run or its 83-case randomized prefix."
+  ]
+}

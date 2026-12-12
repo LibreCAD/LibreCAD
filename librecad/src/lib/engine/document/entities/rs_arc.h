@@ -300,6 +300,10 @@ protected:
     RS_Vector doGetNearestDist(double distance, const RS_Vector& coord, double* dist) const override;
 
 private:
+    friend class RS_DimAligned;
+    // Retained MText staging translates the existing display caches without
+    // rebuilding them from a possibly stale arc definition.
+    friend class RS_MText;
     // cached values for performance
     RS_Vector m_middlePoint;
     RS_Vector m_startPoint;

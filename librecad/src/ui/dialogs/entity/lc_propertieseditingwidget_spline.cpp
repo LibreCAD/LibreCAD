@@ -24,6 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <QMenu>
 #include <QMessageBox>
 #include <QSignalBlocker>
+#include <QStandardItemModel>
 #include <stdexcept>
 
 #include "rs_spline.h"
@@ -32,8 +33,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 namespace {
 void showSplineError(QWidget* parent, const QString& title, const std::exception& error) {
     const QString detail = QString::fromUtf8(error.what());
-    if (detail == QLatin1String("Degree must be 1-3")) {
-        QMessageBox::warning(parent, title, LC_PropertiesEditingWidgetSpline::tr("Degree must be 1-3"));
+    if (detail == QLatin1String("Degree must be 1-6")) {
+        QMessageBox::warning(parent, title, LC_PropertiesEditingWidgetSpline::tr("Degree must be 1-6"));
     } else {
         QMessageBox message(QMessageBox::Warning, title,
                             LC_PropertiesEditingWidgetSpline::tr("The spline operation could not be completed."),
@@ -49,6 +50,13 @@ LC_PropertiesEditingWidgetSpline::LC_PropertiesEditingWidgetSpline(QWidget *pare
     ui(new Ui::LC_SplinePropertiesEditingWidget)
 {
     ui->setupUi(this);
+    // Existing high-degree splines must be displayed without exposing new
+    // degree-edit operations through this editor.
+    auto* degrees = qobject_cast<QStandardItemModel*>(ui->cbDegree->model());
+    for (int degree = 4; degree <= RS_Spline::MaxSupportedDegree; ++degree) {
+        ui->cbDegree->addItem(QString::number(degree));
+        if (degrees) degrees->item(degree - 1)->setEnabled(false);
+    }
     ui->tableControlPoints->setContextMenuPolicy(Qt::CustomContextMenu);
     // hide extra index columns
     ui->tableControlPoints->verticalHeader()->setVisible(false);
@@ -101,6 +109,8 @@ void LC_PropertiesEditingWidgetSpline::updateUI() const {
 
     QSignalBlocker cpBlocker(tableControlPoints);
     QSignalBlocker knotBlocker(ui->tableKnots);
+    QSignalBlocker degreeBlocker(ui->cbDegree);
+    QSignalBlocker closedBlocker(ui->cbClosed);
 
     ui->cbClosed->setChecked(m_entity->isClosed());
     ui->cbDegree->setCurrentIndex(m_entity->getDegree() - 1);

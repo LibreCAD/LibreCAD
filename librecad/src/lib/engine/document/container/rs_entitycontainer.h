@@ -27,6 +27,9 @@
 #ifndef RS_ENTITYCONTAINER_H
 #define RS_ENTITYCONTAINER_H
 
+#include <cstdint>
+#include <memory>
+#include <vector>
 #include <QList>
 
 #include "rs_entity.h"
@@ -142,6 +145,9 @@ public:
     size_t size() const {
         return m_entities.size();
     }
+
+    /** Changes whenever the direct entity list membership or order changes. */
+    std::uint64_t entityListRevision() const noexcept { return m_entityListRevision; }
 
     /**
      * Enables / disables automatic update of borders on entity removals
@@ -267,6 +273,13 @@ public:
     RS_Entity* cloneProxy() const override;
 
 protected:
+    // By default replacement refuses to retire a document, whose selection
+    // domain has a shorter lifetime than a postcommit notification. Callers
+    // that own a disposable derived tree may opt in explicitly.
+    enum class RetiredDocumentPolicy { Reject, Retire };
+    // Defer old child destruction until after caller-owned fields are published,
+    // independently of whether nested document domains are admitted.
+    enum class RetiredEntityPolicy { DestroyImmediately, Defer };
     class OwnedReplacement {
     public:
         OwnedReplacement(OwnedReplacement &&) noexcept = default;
@@ -279,13 +292,23 @@ protected:
     private:
         friend class RS_EntityContainer;
         OwnedReplacement() = default;
-        std::vector<LC_SelectedSet*> m_changed;
+        struct ChangedSelection {
+            LC_SelectedSet *selection;
+            std::weak_ptr<void> documentLifetime;
+        };
+        std::vector<ChangedSelection> m_changed;
+        // Opted-in replacement defers destruction until caller fields have
+        // been published; token destruction also releases any unnotified tree.
+        std::vector<std::unique_ptr<RS_Entity>> m_retired;
     };
     // Fresh uniquely-owned, unparented top-level children with already computed
     // bounds only. Rejects non-owners without consuming input. All allocation,
     // validation and selection preparation precede the no-fail commit. The
     // model thread must not mutate selection/reenter during prepare/commit.
-    OwnedReplacement replaceOwnedEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming);
+    OwnedReplacement replaceOwnedEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming,
+        RetiredDocumentPolicy policy = RetiredDocumentPolicy::Reject);
+    OwnedReplacement replaceOwnedEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming,
+        RetiredDocumentPolicy policy, RetiredEntityPolicy entityPolicy);
 
     /**
      * @brief getLoops for hatch, split closed loops into single simple loops. All returned containers are owned by
@@ -310,10 +333,13 @@ protected:
     mutable RS_EntityContainer* m_subContainer = nullptr;
 
 private:
+    friend class LC_OffsetCurvePublication;
     void debugEntityAlreadyPresentExists(const RS_Entity* entity) const;
+    void markEntityListChanged() noexcept { ++m_entityListRevision; }
 
     /** m_entities in the container */
     QList<RS_Entity*> m_entities;
+    std::uint64_t m_entityListRevision = 0;
     /**
      * Automatically update the borders of the container when entities
      * are added or removed.

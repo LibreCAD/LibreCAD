@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include "rs_dimlinear.h"
+#include "rs_dimaligned.h"
 
 #include<iostream>
 
@@ -68,6 +69,20 @@ RS_DimLinear::RS_DimLinear(RS_EntityContainer* parent, const RS_DimensionData& d
 
 RS_DimLinear::RS_DimLinear(const RS_DimLinear& entity)
     : RS_Dimension(entity), m_dimLinearData(entity.m_dimLinearData) {
+}
+
+RS_DimLinear::RS_DimLinear(const RS_DimLinear& entity, bool copyChildren)
+    : RS_Dimension(entity, copyChildren), m_dimLinearData(entity.m_dimLinearData) {}
+
+std::unique_ptr<RS_DimLinear> RS_DimLinear::cloneRetainedTranslated(const RS_Vector& offset) const {
+    RetainedDimensionBudget budget;
+    return cloneRetainedTranslated(offset, budget);
+}
+
+std::unique_ptr<RS_DimLinear> RS_DimLinear::cloneRetainedTranslated(
+        const RS_Vector& offset, RetainedDimensionBudget& budget) const {
+    auto result = RS_DimAligned::cloneRetainedTranslatedCommon(*this, offset, budget);
+    return std::unique_ptr<RS_DimLinear>(static_cast<RS_DimLinear*>(result.release()));
 }
 
 RS_Entity* RS_DimLinear::clone() const {

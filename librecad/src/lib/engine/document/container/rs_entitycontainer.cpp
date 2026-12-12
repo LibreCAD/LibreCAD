@@ -33,8 +33,10 @@
 #include <optional>
 #include <map>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 #include <unordered_set>
+#include <vector>
 
 #include "lc_containertraverser.h"
 #include "lc_looputils.h"
@@ -113,12 +115,25 @@ RS_EntityContainer::RS_EntityContainer(RS_EntityContainer* parent, const bool ow
 }
 
 void RS_EntityContainer::OwnedReplacement::notify() {
-    auto changed=std::move(m_changed); // Consume before any reentrant callback.
-    for (auto *selection:changed) selection->fireSelectionChanged();
+    // Consume both lists before any reentrant callback. Retired documents
+    // notify their own destruction now, after caller fields are published.
+    auto retired=std::move(m_retired);
+    auto changed=std::move(m_changed);
+    retired.clear();
+    for (const auto &entry:changed)
+        if (!entry.documentLifetime.expired()) entry.selection->fireSelectionChanged();
 }
 
 RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
-        std::vector<std::unique_ptr<RS_Entity>> &&incoming) {
+        std::vector<std::unique_ptr<RS_Entity>> &&incoming, const RetiredDocumentPolicy policy) {
+    return replaceOwnedEntities(std::move(incoming), policy, RetiredEntityPolicy::DestroyImmediately);
+}
+
+RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
+        std::vector<std::unique_ptr<RS_Entity>> &&incoming, const RetiredDocumentPolicy policy,
+        const RetiredEntityPolicy entityPolicy) {
+    const bool deferRetirement = policy == RetiredDocumentPolicy::Retire ||
+                                 entityPolicy == RetiredEntityPolicy::Defer;
     if (!m_autoDelete) throw std::invalid_argument("Atomic owned replacement requires an owning container");
     if (incoming.size()>static_cast<std::size_t>(std::numeric_limits<qsizetype>::max()))
         throw std::length_error("Atomic owned replacement exceeds native list capacity");
@@ -143,30 +158,67 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
     // Qt's QHash insertion allocates inside noexcept on supported Qt builds.
     // Use the standard container here so a precommit allocation failure can
     // propagate to the caller without terminating the process.
-    std::map<LC_SelectedSet*,std::unordered_set<RS_Entity*>> candidates;
+    struct SelectionCandidates {
+        RS_Document *document = nullptr;
+        std::unordered_set<RS_Entity*> entities;
+    };
+    std::map<LC_SelectedSet*,SelectionCandidates> candidates;
+    std::unordered_set<LC_SelectedSet*> retiredDomains;
     for (std::size_t i=0;i<oldNodes.size();++i) {
         auto *entity=oldNodes[i];
-        if (entity->isDocument())
-            throw std::invalid_argument("Atomic owned replacement cannot retire a document/selection domain");
-        if (auto *document=entity->getDocument()) candidates[document->getSelection()].insert(entity);
+        // Classification must not call an overridable entity method: a callback
+        // here could alter or destroy the tree while it is being prepared.
+        if (auto *document=dynamic_cast<RS_Document*>(entity)) {
+            if (policy == RetiredDocumentPolicy::Reject)
+                throw std::invalid_argument("Atomic owned replacement cannot retire a document/selection domain");
+            retiredDomains.insert(document->getSelection());
+        }
+        // A descendant may be selected explicitly in an enclosing document,
+        // even across an intervening block/document selection domain. Remove
+        // it from every such ancestor selection before its storage is retired.
+        for (auto *ancestor=entity; ancestor; ancestor=ancestor->getParent()) {
+            if (auto *document=dynamic_cast<RS_Document*>(ancestor)) {
+                auto &candidate=candidates[document->getSelection()];
+                candidate.document=document;
+                candidate.entities.insert(entity);
+            }
+        }
         if (auto *container=dynamic_cast<RS_EntityContainer*>(entity);container&&container->isOwner())
             for (auto *child:*container) if (child) oldNodes.push_back(child);
     }
-    struct SelectionChange { LC_SelectedSet *selection;LC_SelectedSet::PreparedRemoval prepared; };
+    struct SelectionChange {
+        LC_SelectedSet *selection;
+        std::weak_ptr<void> documentLifetime;
+        LC_SelectedSet::PreparedRemoval prepared;
+    };
     std::vector<SelectionChange> selections;
     selections.reserve(candidates.size());
     OwnedReplacement notification;notification.m_changed.reserve(candidates.size());
+    if (deferRetirement)
+        notification.m_retired.reserve(m_entities.size());
     for (const auto &entry:candidates)
-        selections.push_back({entry.first,entry.first->prepareRemoval(entry.second)});
+        selections.push_back({entry.first,entry.second.document->watchLifetime(),
+                              entry.first->prepareRemoval(entry.second.entities)});
 
-    // No allocation, virtual callbacks or bounds calculation below this point.
+    // Publish the prepared state without allocation or virtual callbacks.
+    // Destructors run here only when immediate retirement was requested;
+    // deferred retirement happens through the returned notification.
     for (auto &entry:selections)
-        if (entry.selection->commitRemoval(std::move(entry.prepared))) notification.m_changed.push_back(entry.selection);
+        if (entry.selection->commitRemoval(std::move(entry.prepared)) &&
+            retiredDomains.find(entry.selection) == retiredDomains.end())
+            notification.m_changed.push_back({entry.selection,std::move(entry.documentLifetime)});
     for (auto *entity:oldNodes) entity->RS_Entity::setSelectionFlag(false);
-    m_entities.swap(prepared);m_entIdx=-1;m_subContainer=nullptr;
+    m_entities.swap(prepared);markEntityListChanged();m_entIdx=-1;m_subContainer=nullptr;
     for (auto &entity:incoming) { entity->setParent(this);entity.release(); }
     m_minV=minimum;m_maxV=maximum;
-    for (auto *entity:std::as_const(prepared)) delete entity;
+    for (auto *entity:std::as_const(prepared)) {
+        if (deferRetirement && entity) {
+            entity->setParent(nullptr);
+            notification.m_retired.emplace_back(entity);
+        } else {
+            delete entity;
+        }
+    }
     return notification;
 }
 
@@ -185,14 +237,23 @@ RS_EntityContainer::RS_EntityContainer(const RS_EntityContainer& other, const bo
     if (!copyChildren) {
         return;
     }
+    // The destructor of this container is not called if a child clone or an
+    // append throws during construction. Keep each new child owned until the
+    // entire list has been copied, including the currently appended child.
+    std::vector<std::unique_ptr<RS_Entity>> copies;
+    if (m_autoDelete) copies.reserve(other.m_entities.size());
     m_entities.reserve(other.m_entities.size());
     for (RS_Entity* entity : std::as_const(other.m_entities)) {
         if (entity != nullptr && m_autoDelete) {
-            entity = entity->clone();
-            entity->setParent(this);
+            auto copy = std::unique_ptr<RS_Entity>(entity->clone());
+            copy->setParent(this);
+            m_entities.append(copy.get());
+            copies.push_back(std::move(copy));
+        } else {
+            m_entities.append(entity); // same positions as the original's
         }
-        m_entities.append(entity); // same positions as the original's
     }
+    for (auto& copy : copies) copy.release();
 }
 
 /**
@@ -369,6 +430,7 @@ void RS_EntityContainer::addEntity(const RS_Entity* entity) {
     else {
         m_entities.append(ent);
     }
+    markEntityListChanged();
     adjustBordersIfNeeded(entity);
 }
 
@@ -382,6 +444,7 @@ void RS_EntityContainer::appendEntity(RS_Entity* entity) {
     }
     debugEntityAlreadyPresentExists(entity);
     m_entities.append(entity);
+    markEntityListChanged();
     adjustBordersIfNeeded(entity);
 }
 
@@ -395,6 +458,7 @@ void RS_EntityContainer::prependEntity(RS_Entity* entity) {
     }
     debugEntityAlreadyPresentExists(entity);
     m_entities.prepend(entity);
+    markEntityListChanged();
     adjustBordersIfNeeded(entity);
 }
 
@@ -435,6 +499,7 @@ void RS_EntityContainer::moveEntity(const int index, QList<RS_Entity*>& entList)
     for (const auto e : entList) {
         m_entities.insert(ci++, e);
     }
+    if (!entList.isEmpty()) markEntityListChanged();
 }
 
 void RS_EntityContainer::adjustBordersIfNeeded(const RS_Entity* entity) {
@@ -453,6 +518,7 @@ void RS_EntityContainer::insertEntity(const int index, RS_Entity* entity) {
     }
     debugEntityAlreadyPresentExists(entity);
     m_entities.insert(index, entity);
+    markEntityListChanged();
     adjustBordersIfNeeded(entity);
 }
 
@@ -464,6 +530,7 @@ bool RS_EntityContainer::removeEntity(RS_Entity* entity) {
     if (entity != nullptr) {
         const bool ret = m_entities.removeOne(entity);
         if (ret) {
+            markEntityListChanged();
             // actually was contained in container
             const bool mayAffectBorders = entity->isVisible();
             // A selected child may be owned by a transient container such as
@@ -487,6 +554,7 @@ bool RS_EntityContainer::removeEntity(RS_Entity* entity) {
  * Erases all entities in this container and resets the borders..
  */
 void RS_EntityContainer::clear() {
+    if (!m_entities.isEmpty()) markEntityListChanged();
     if (m_autoDelete) {
         while (!m_entities.isEmpty()) {
             RS_Entity* en = m_entities.takeFirst();
@@ -502,6 +570,7 @@ void RS_EntityContainer::clear() {
 
 std::vector<std::unique_ptr<RS_Entity>> RS_EntityContainer::takeEntities() {
     std::vector<std::unique_ptr<RS_Entity>> taken;
+    if (!m_entities.isEmpty()) markEntityListChanged();
     taken.reserve(static_cast<std::size_t>(m_entities.size()));
     for (RS_Entity* entity : std::as_const(m_entities)) {
         if (entity != nullptr) {
@@ -752,7 +821,7 @@ void RS_EntityContainer::updateSplines() {
     RS_DEBUG->print("RS_EntityContainer::updateSplines()");
     for (RS_Entity* e : *this) {
         //// Only update our own inserts and not inserts of inserts
-        if (e->rtti() == RS2::EntitySpline /*&& e->getParent()==this*/) {
+        if (e->rtti() == RS2::EntitySpline || e->rtti() == RS2::EntityOffsetCurve) {
             e->update();
         }
         else if (e->isContainer() && e->rtti() != RS2::EntityHatch) {
@@ -1135,6 +1204,7 @@ void RS_EntityContainer::setEntityAt(const int index, RS_Entity* en) {
     }
     debugEntityAlreadyPresentExists(en);
     m_entities[index] = en;
+    markEntityListChanged();
 }
 
 /**
@@ -1886,6 +1956,7 @@ void RS_EntityContainer::moveSelectedRef(const RS_Vector& ref, const RS_Vector& 
 
 void RS_EntityContainer::revertDirection() {
     // revert entity order in the container
+    if (m_entities.size() > 1) markEntityListChanged();
     for (int k = 0; k < m_entities.size() / 2; ++k) {
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 13, 0))
         m_entities.swapItemsAt(k, m_entities.size() - 1 - k);

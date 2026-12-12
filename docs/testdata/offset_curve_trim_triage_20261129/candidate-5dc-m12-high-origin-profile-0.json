@@ -1,0 +1,59 @@
+{
+  "tested_tree_sha": "5dcfbf782b9fe3782925b06a04ed805f2a5644e5",
+  "product_source_sha": "d7153f6f9052f488504f08f7051d195fc4d76268",
+  "build_type": "Release",
+  "compiler": "AppleClang 21.0.0.21000334",
+  "build_dir": "/private/tmp/offset3193-rebased-m12-build",
+  "command_argv": [
+    "python3",
+    "scripts/run_offset_trim_profile_matrix.py",
+    "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+    "high-origin-typed",
+    "--profile",
+    "0",
+    "--timeout-seconds",
+    "120",
+    "--log-dir",
+    "/private/tmp/offset3193-rebased-m12-profile0",
+    "--summary-json",
+    "/private/tmp/offset3193-rebased-m12-profile0/summary.json"
+  ],
+  "environment_overrides": {
+    "QT_QPA_PLATFORM": "offscreen"
+  },
+  "test_binary": "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+  "test_binary_sha256": "b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475",
+  "worker_binary": "/private/tmp/offset3193-rebased-m12-build/LibreCADOffsetWorker",
+  "worker_binary_sha256": "93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f",
+  "profile_manifest": {
+    "binary": "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+    "binary_sha256": "b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475",
+    "binary_unchanged": true,
+    "family": "high-origin-typed",
+    "mode_environment": {},
+    "worker_timeout_ms": null,
+    "profile_timeout_seconds": 120.0,
+    "requested_profiles": [
+      0
+    ],
+    "passed_profiles": [
+      0
+    ],
+    "failed_profiles": [],
+    "elapsed_seconds": 1.989,
+    "results": [
+      {
+        "family": "high-origin-typed",
+        "profile": 0,
+        "passed": true,
+        "assertions": 92,
+        "test_cases": 1,
+        "elapsed_seconds": 1.945,
+        "detail": "passed"
+      }
+    ]
+  },
+  "tracked_log": "candidate-5dc-m12-high-origin-profile-0.log",
+  "tracked_log_sha256": "6ebcbdf691f22a9fa850133fb5dbd5c7d16d674c7de8ee67602e043959e1ebf3",
+  "tracked_log_bytes": 369391
+}

@@ -1,0 +1,340 @@
+# Rebase mapping for PR #3193
+
+Created after `git rebase --rebase-merges gh/master`.
+
+- Prior base: `b7bd6b692804bb657b050c6a5652a231d3b566b6`
+- Prior pushed head: `00a316a7b40cc11627798c28fbb931d72c5a12fd`
+- Rebase base: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`
+- Rebased head at capture: `52825ab202632bfbd18d8b7feb5060a4c60e9c33`
+- Published PR head after the mapping commit: `474a6124dd80ff5ce75a6849ef56abe902743598`
+- GitHub PR base at publication: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`
+- GitHub reports the published draft PR open and mergeable.
+- `git merge-base gh/master HEAD` returned the rebase base; the worktree was clean.
+- `git diff --check gh/master...HEAD` passed.
+- The feature diff has 489 changed paths both before and after rebase.
+- Non-merge range-diff: 4764 matched commit pairs; 4750 kept their SHA and 14 were rewritten with patch-equivalent entries.
+- First-parent merges: 15 matched in order; 14 kept their SHA and 1 was recreated.
+- Full non-merge mapping report: `/private/tmp/offset3193-range-diff.txt`.
+
+## Rewritten non-merge commits
+
+| Old SHA | New SHA |
+| --- | --- |
+| `09ee71d8bd9bb4dee4e06bb62cd0e18727e1f7f7` | `da8bb38b44711521e24e9e8187ca8e00b280dea2` |
+| `9facb00cc9bcd975ea6c43364b8aca8dfc429b96` | `ba7dae7cd729cb5efa42439efe45219a267dcf99` |
+| `95dff99c401dfff6d19548cd389cdd69d45d47ec` | `8bf326531e90cc18428a84c7635a9c735badfda1` |
+| `66005d601821f9a84289508d8ffbf0550f10d39f` | `af20e4362c6e783237ee43a7aee052b677244302` |
+| `b5bd8da91ccb9cf8cfde73b8e2e5954d0036fada` | `2792a2ca3dbb724c6e89e1c1380e7e94f6232c12` |
+| `836652d1bc633e8ee61387bb0f2f1d29c2b1fd00` | `bd9595653740ce182600dc47d1046dabc8bc4c51` |
+| `af13fba5d9c46b568a27274ffc7b237d9f4d2158` | `621a12305be6ee8cf0b72657a225aa4daadec77c` |
+| `a36307624c0491dc833afe38e640a7ebb2a7ccde` | `e30fd87a4c7609fee029da7c44765a0822164eca` |
+| `cacfaf064470471c19333eabd7de42f3345da994` | `35225df12d62c313db34ccfd9d0c827b745c9606` |
+| `c616781fb9d573dfe79b73bc7394be75640f61ae` | `b8603416e6539bb6bb2da02f286d3a5fe5d28080` |
+| `f5c11e8a16a8648ca1b91b79e4414dd8b4102f20` | `f38c622d8a53ca305249bd88d141ac936157d376` |
+| `bb8c08945111dcfa97fd06e7efea2dfa079034bb` | `5263f7a7b55e6ad24dda16cdba23be5bc1dc4744` |
+| `e9f34e45b3a48a0e812709d3a539c61e9d690c47` | `acbc4167fe3ddb94d0cb4fa7e97e2a948fd5be34` |
+| `00a316a7b40cc11627798c28fbb931d72c5a12fd` | `52825ab202632bfbd18d8b7feb5060a4c60e9c33` |
+
+## Recreated merge commits
+
+| Old SHA | New SHA | Subject |
+| --- | --- | --- |
+| `9807d1db9b44af72234fa709351cdc72b8e7b9b3` | `58784da9e12f2e3c473a4c81009e16fd0c411186` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |
+
+## Second rebase onto current master (2026-12-03)
+
+- Prior base: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`.
+- Prior published head: `64cc35057cf7094a4d2a42002672e03092e804d2`.
+- Current base: `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; intervening master commits were `0b548e05e` and `fde79cbfb`.
+- Current published head: `d7153f6f9052f488504f08f7051d195fc4d76268`; GitHub reports the draft open, mergeable and based on the current master SHA. `git merge-base HEAD origin/master` equals the current base and the worktree is clean.
+- Non-merge range-diff compared `47c51369c0aa9debbb0e3ebed14825c8395fd8fd...64cc35057cf7094a4d2a42002672e03092e804d2` with `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975...d7153f6f9052f488504f08f7051d195fc4d76268`: 4,822 patch-equivalent pairs, 4,750 same SHA and 72 rewritten SHA; zero patch changes, additions or drops. All 15 merge commits remain in order; 14 retain their SHA and one was recreated.
+- The recreated merge is `58784da9e12f2e3c473a4c81009e16fd0c411186` -> `55c07ff4412dd0c30f7d74f78d4a1de699e96345`. Conflict resolutions combined the macOS Intel runner with master conditional gating, preserved expanded push filters and unconditional PR DWG/DXF qualification, and retained source identity plus master R12 warning behavior. The tree delta from the prior head is the two current master commits: 24 files, 341 insertions, 16 deletions. `git diff --check` passed; no tests were run during rebase.
+- Full range-diff text is preserved at `/private/tmp/offset3193-range-diff-20261203.txt`.
+
+### Rewritten non-merge commits
+
+| Old SHA | New SHA |
+| --- | --- |
+| `da8bb38b4` | `72fc0087c` |
+| `ba7dae7cd` | `a724eba95` |
+| `8bf326531` | `cd1146efd` |
+| `af20e4362` | `593c779fa` |
+| `2792a2ca3` | `a60cc9887` |
+| `bd9595653` | `08791eab8` |
+| `621a12305` | `de9f023e7` |
+| `e30fd87a4` | `654f5692a` |
+| `35225df12` | `b41c28773` |
+| `b8603416e` | `a840dd84e` |
+| `f38c622d8` | `0b8844188` |
+| `5263f7a7b` | `ba1705b32` |
+| `acbc4167f` | `869801d7e` |
+| `52825ab20` | `ae19a0696` |
+| `474a6124d` | `7634ff04f` |
+| `3f701e5fe` | `4caa85d3c` |
+| `b4a87807c` | `f7cf4565b` |
+| `04fe0a79e` | `df7f43447` |
+| `9c57e4383` | `c9c47cd92` |
+| `3a048f888` | `a6681f365` |
+| `50574a31f` | `44948f7b8` |
+| `937da96cb` | `ecf5cca9b` |
+| `b6b88402b` | `17c98fc04` |
+| `f3685807a` | `2f9cfd3f9` |
+| `0459bcbbe` | `6d82afa18` |
+| `2c473f282` | `7d6c17ef0` |
+| `e75b638fa` | `d8a09ff35` |
+| `90af4cee2` | `99a92a825` |
+| `8dc43d53c` | `45bead65f` |
+| `921f8fe48` | `1e42fedf9` |
+| `cf5595604` | `680a00d7d` |
+| `2199a1ecc` | `adb2330e3` |
+| `8b313d7e1` | `39859a01b` |
+| `65e78bd2d` | `8b28428ae` |
+| `e5ccdff5b` | `2e3a8c620` |
+| `ad9ec0b74` | `16e81ca73` |
+| `1de9992f8` | `7c828406b` |
+| `e57cd4ea9` | `9be99c7d7` |
+| `0349d82ac` | `0342e5cf8` |
+| `0d01c4c4a` | `f501384e9` |
+| `6233727c6` | `b52f99dc1` |
+| `041f9953b` | `e4d813941` |
+| `a633902a3` | `5b0a6f4c6` |
+| `ae610506e` | `98d7a7f04` |
+| `ff9f59970` | `7782901dc` |
+| `80d101c30` | `4a10f8cfb` |
+| `92533b084` | `582d7c6a5` |
+| `da0fde9d0` | `a6885c314` |
+| `03236e610` | `c5a56dda4` |
+| `bf942592b` | `5efe24337` |
+| `8160c6160` | `f2d0c2a3c` |
+| `409a248cc` | `7699e8c4a` |
+| `450699677` | `2ac002a4a` |
+| `4429aafb5` | `96392d278` |
+| `f6060a44b` | `94f613a5f` |
+| `ce4dce797` | `ab94cc107` |
+| `29ae5ad56` | `58192f71f` |
+| `8bec3422d` | `224fe5592` |
+| `8d85b5c5d` | `829cd4ce7` |
+| `7dc40a3e1` | `28246a3cc` |
+| `06681eab2` | `b52547b51` |
+| `bd83489c6` | `43b96f56f` |
+| `bc59dd3fa` | `07eafa058` |
+| `78fcf7782` | `2ee0dd5a2` |
+| `7bde1c581` | `5d12c6609` |
+| `c3848c0cc` | `02b6c21da` |
+| `6e4fb13b2` | `289662730` |
+| `72b1ef6cd` | `863b0b650` |
+| `08e759ebf` | `53611a0fc` |
+| `46db3fe19` | `4f6f6eed3` |
+| `83602ce0f` | `e42a71d20` |
+| `64cc35057` | `d7153f6f9` |
+
+### Recreated merge commits
+
+| Old SHA | New SHA | Subject |
+| --- | --- | --- |
+| `58784da9e12f2e3c473a4c81009e16fd0c411186` | `55c07ff4412dd0c30f7d74f78d4a1de699e96345` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |
+
+## Rebase onto 98c81a6 (2026-12-03)
+
+- Previous published head: `f72324e4c7a928199cdff94a6aa4ed20e938b322`; previous base `944eac07c0f0036cf716584d2242f8ca58018cce`.
+- New upstream base: `98c81a6ab3c472276e8a8006237ac1e35addd1f8`; rebased code/plan candidate: `c10f0add98a3a2deb9f93308016ee2626e36f368`.
+- `git rebase --rebase-merges origin/master` replayed the existing history. Historical merge `3892d7221` had three conflicts; its prior resolutions were retained and master’s dimension-style workflow paths added to the push filter. The PR workflow remains unconditional. The final tree differs from the previous head only in the six files changed by master, with those two applicable path additions.
+- Range-diff reports 4,943 patch-equivalent non-merge pairs, with no changed, added or dropped patches; all 15 merge commits remain. Report `/private/tmp/offset3193-rebase-98c-range-diff.txt`, SHA-256 `065a823deae3b8b50af202d89072e608b95576be635e043d08c6da81e1f7bc0`.
+- The 194 commits on the ancestry path have matching ordered commit bodies; the map below records rewritten identities. This check preserves historical progress snapshots but does not turn old exact-SHA test receipts into exact-head results. Local builds and platform checks are recorded separately.
+
+| Prior SHA | Rebased SHA | Subject |
+| --- | --- | --- |
+| `3892d72210893809fc20db95bdae3a547dcc1ec7` | `dc6e1cb30410abc641f366867d724bc0606d55e4` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |
+| `3d9db3582c96a0a1faedb7b9d7cdc0f687f49067` | `d5848e1f56bf153bdc0cfdea1cfd98abd7f22007` | fix(dwg): preserve full ellipse intervals |
+| `c78447c3866f5dc871a1a76a4738d1257471b837` | `629203a9044d8e8e0cfe8c3c309a4edbee2b3fa4` | fix(dxf): preserve quadratic fit spline geometry |
+| `9741419b282723060f7c39bdc620c69c2931b1b2` | `eced80ab77d51314fb4df2e48d25b925239065d4` | Revert "fix(dxf): preserve quadratic fit spline geometry" |
+| `bcd16d23430bd9ac5199fc62834f3fd1cf9fd92d` | `8bd590c7486f93019b9409b4b8adb31bb32d62af` | docs: record remaining spline interoperability work |
+| `999f654ff100d8e03c5aeccb08338c985ef8cf2e` | `168f503c74c247c2476bc2e309dbb5268582a2fa` | Preserve explicit spline control edits on save |
+| `9057d9fbc97f0d2a9f468c3e061b480794faf6fe` | `7b211eb5d70cd8b1f300d57d7f0f90f0315d4a7d` | Preserve spline weight and knot edits |
+| `6e36b4eae2ef76f7e05c9354b2bc5871e678fdb8` | `af3b7215687915fbdd18ecc0fbb5134745240df9` | Snapshot fit-spline transform arguments |
+| `395e8d6a3ebd0704eb583074b5bd9af008da6676` | `55d58164e4bd94e87cda2d46f0df661e1c340ada` | Preserve fit data for no-op grip moves |
+| `3a412a8ee6815ab62e9f03496020020a8de89529` | `fa194b26112f699e4d8881576ab0b8843ebeaaa0` | Preserve fit splines through identity transforms |
+| `9ed18fb56cd8e1ce3c14cf6652c8f4eacc23739b` | `3f5d79a529943a7d2b762f1c996713c5d0652bcb` | Preserve fit spline endpoints and rounded transforms |
+| `7d82a6c5d401c32eee99d06e220b882a471044d8` | `a7c9dcdb3760399898554e697bc671e192c7df0c` | Preserve spline data for unchanged knot setters |
+| `2198371db3582d78f5bad1920471e01ec5eee9c7` | `fd56a2590536977df6185094e8d6d2b608e8de63` | fix(spline): validate changed open knot edits |
+| `ab0d018449cc6ec2ee57f486562296b3f0e9a8b7` | `330acdbc755394cdbf6ba41612031004d8ada9ae` | docs(offset): track implementation milestones and evidence |
+| `9ba18fd9b2ca6381dfbf07a06b4f15f7f97845b9` | `f30a60bcf19f39c6e08dea1c1d4906adaea66ec8` | docs(offset): make spline work packets commit-ready |
+| `c749260e44cac65e03c47d3b6c3d92c8c4cf337f` | `505978d46e554fe30fcafebfd94aa87b5cd22233` | docs(offset): record upstream rebase and mapping |
+| `32fb29c278137c0e2b2ec49f4b84c5b361157af1` | `3e271d18f785128cd554dbe72ffcf21921479f1a` | docs(offset): record published rebase status |
+| `66dba98d9f3c59f16871031d70a5669dbcc719be` | `fd5105d373ba657f778b59e6e3e703cc758f7b77` | docs(offset): expand commit-ready closeout packets |
+| `eb72c26c6fa46b11ab5009ca5ab30e8989245022` | `7a117bc58e1971401e6daadd35e908a3ba1be3c0` | docs(offset): ledger detailed plan update |
+| `73d728a504a00cb2c7d86d37ca3b4445e4fca6b8` | `a6b2b82f2042ba6c3488c95cbe2d70c12723dea8` | fix(spline): keep display components separate across knot breaks |
+| `ca47758f5dd905c22f8535cb1f8b6d61e463bffb` | `26016aa687571891635ebbc9d25c2f18a8cbc4d3` | docs(offset): record S2 display completion and next export packet |
+| `8f5912accb72aff4604f392b262c69b836475d25` | `762946bdd2ba1d94a266cf76851c5162cde78546` | fix(spline): keep R12 export faithful at knot breaks |
+| `a0b6feb345055e7a4e31ae89e15c9d6f30b95af1` | `aba5c133deec3f9bddc9a8980b1ca86cf2d55e14` | docs(offset): close R12 packet and prepare next knot work |
+| `c12967c8d4e7f6138f3fc1c1662f9c9f15d80143` | `4466c7b7aafe6f1330cef82ff964842a4f9330eb` | docs(offset): map wrapped knot mutation and rollback paths |
+| `e3029ed80ae6abb3a74c53b5ebb6339adde97b46` | `fe81eb1948725e8f699fca8cc688a9808e245339` | fix(spline): make wrapped knot edits atomic |
+| `d90e64129757f42bf6260e03c2f546c8b3492bd9` | `c6b36ba999bda1107596a82fa0c984638a147355` | docs(offset): update spline closeout plan |
+| `5c225d5f748938dba3e0505d63d9b38e5865fffc` | `e8aa4ffba8e9eb6d4079deef6b969e67e7b339d4` | docs(offset): refine S1.c implementation plan |
+| `6298ee912432c3345aa536b2603ac94f2e565e42` | `3cfca30dafd32d1c316b55b88aed0ccd41111cbc` | test(spline): characterize edited wrapped file round trips |
+| `d7d057ccbe2247cc0f34c3ec94816dc595e282f8` | `3b1d9b45b1963677a406c2eb66f071deb23ed959` | fix(spline): preserve edited wrapped nets through file round trips |
+| `5cef11b112bcbd0c4431ff44e22a5b85fd48cd70` | `35836ee58b961ebdd56f77b8fd224e409746fd4b` | docs(offset): record exact S1.c qualification |
+| `87d7733de86a175b713b28bb4b412d2ccb611b62` | `4db73ea0bf45ccdf4397fe5a8c7cf0d0a9aaa8a4` | docs(offset): record S1.c plan publication |
+| `165fa6dbf2dfdac1277b2433f34cfdbeccb8a294` | `7dd28365b00862f9ecb5b07ee6540b96eebf6f19` | docs(offset): make mirror plan implementation ready |
+| `6d8d7429afd0d8909fbd8ed91fe4490a199e9631` | `7084edd77626c447b4e5bb369b02d6fccc96b349` | fix(spline): preserve unchanged mirrors and isolate sentinel |
+| `3b638fa7803c520072fc33e3cf887189b220c5b5` | `8bac4163b010636b50b974a8e49e6a3ee8b3c815` | docs(offset): reconcile mirror evidence and remaining packet |
+| `e3bb2f7bf7a8185f99af0dbfa6d1053c41924c05` | `ab5f28b4dadb30d044a48117effb92c40a59794a` | test(spline): cover closed mirror geometry |
+| `61b1c8a781d4e33d28d0090cc9c761daa4dd91ab` | `bbaaa74785a124e4867049c65695a6f85eccade8` | docs(offset): sequence spline mirror qualification |
+| `e6008842fcf025522c8b433dce9dc607762ad3c1` | `75e0717d081f098977c30de9ff07260a30ce5e93` | ci(spline): run wrapped mirror regression in bounded lanes |
+| `5b580e199a5a332c640fc656b8c41e390db1bbab` | `6e5147ff1f46403026f60084d457ff0cc9f961d9` | ci(spline): correct Windows verification target |
+| `b106439d257f5a840f468c15746f0d5805d43a08` | `8433361465bb09eb5792e1b8a6773a4eb87dd04e` | docs(offset): reconcile S3.c CI progress |
+| `0c75b445e2279b26e1edb173fcb87fb8ffbc9df3` | `c01a37c18d712b0c7fdcd436fa84bcb19cbfd91d` | docs(offset): close S3.c platform qualification |
+| `564d45199e136104946b54221c29913d9e6cbe5a` | `2a756383bceefa40f81871308f56bc4290a3c307` | docs(offset): deepen implementation sub-plans |
+| `d348d57b0975da198892a6e3186b3814c57542ca` | `6fc99b752ad6e36092cd70b7747ba76a9a6d4010` | test(offset): preserve all-family cache witness |
+| `e986f392814cbe30802902be6d6f1b75495b6dc8` | `b4ad50f6ee475a5a8ab742092545c1280d79874a` | docs(offset): reconcile cache witness plan |
+| `bbc04d7f7110bc37cc0410c6f1b2cc1fa23424f0` | `eae048719c43f77d3714ff485fcc5f547bef2ccc` | test(spline): track mixed fit import baseline |
+| `88aa16cb3e3dddf59ae5cbd1449313f20d90861c` | `6fb7cbe9fc02dd09b641001b341595a19c323297` | Deepen fit-source plan and credit A2.a |
+| `7f3e15b2ea94eeedff7c70c5444103918502f1ed` | `4a22514e465cb9c630c8ff17d1bbf1a2faabb4d8` | Record A2.a plan commit snapshot |
+| `ea685aa18ae94847d30ec792811bcee56916ebad` | `fc198cd61e03f35b510343d3e818646a0083a3b3` | Preserve mixed quadratic SPLINE source data |
+| `d10840fb41f2a86fe99bfc7aac7ab9a4ccf5b9bb` | `a5818afd25dbccea7a9a704402b2e095808d7037` | Refine implementation plan and packet progress |
+| `64cd8ab83d927f917dba8439cde0829852037c31` | `51f2a9c3f23fc3820439de87c30e9337455ba0a6` | Reject stale fit metadata after spline source edits |
+| `1752834d80f844ac0b6c5522079940bc3cdc9673` | `69637f3d6248610e041b14ab4e87c1197f21fcb2` | Detail A2.c implementation sub-plan and progress tracking |
+| `8f4f21ecd809175beae1eb1c2389139e91df545a` | `496ab1b2003e2b097ad40117558ac73623c211e5` | Test fit-source binding across transforms and clone |
+| `9fed94276902f191f2752f55e4a977d4989abf85` | `5080c3b7ef0d016695d35346d5e8ff2dac111b72` | Record transform and clone qualification in A2.c plan |
+| `8b35cb6a779f477d0677c39940823f806d712c95` | `33b6b61d1eb62ba6c545922bc9ff66ece7d6cf2d` | Expand commit-sized progress subplans for all packets |
+| `9e9b106d6991081525020ddc60dbc61adcb3c5ef` | `cbcbcaa018fc18b8b852d674b80f8be43f35989c` | Preserve original Trim miss inventory and receipts |
+| `acc36a8633c1a2b41bca0c230a5b0bcf294b4181` | `5b74567d13a0096fb4d7fdfabef20c710a35f2ce` | Refine Trim dispositions and per-commit progress plan |
+| `4b047b39f63521027b21fde00284fbf6f8b4fd55` | `f44249faba8a2e15676596fcda78bdee7b1df0a6` | Refine packet execution and progress tracking |
+| `12ca1e3ff1a81ae06659c4779507fc3da9da25ec` | `2069f45258faab9bb75f534dc8d5c77457def6da` | Add commit-ready planning and Trim replay checkpoint |
+| `1cc28dd60f0725480289a680b710e2778a857488` | `792ba342970e59c6a32a30a9d40409928bc13603` | Preserve current Trim profile replay receipts |
+| `8da14b379ebfcf587a4929c78e90f6d92208f0d9` | `97bc7f7df72878b091b3ce9620b3d2c91fa2dedf` | Refine commit progress planning and retain shared Trim replay |
+| `7f923f96710f11850ed1391069b8a6f9b5d5d4a4` | `c66ec215717ffc444bc959d466ee49fa7a0e5ae0` | Compare historical and current M-12 Trim replays |
+| `1513f3ddd4453631d767fa08506009b0e7daa31d` | `f75e502cd3d9dd657c44d880dff8efb7d03d6ca1` | Compare historical and current M-13 Trim evidence |
+| `6477f2c7f27662fb5bdb5e9d98688e1e7779c411` | `f98d869bab5e7f881e8c0d2beae23de725af4e9d` | Implement bounded-drift cache admission |
+| `f32bb0891e4beb467158a5b4731a86af2c497acb` | `b3737fa09ff16f05a88e952cca97ce541cc25ac8` | Record exact-SHA bounded-drift acceptance |
+| `3650ccc565b8959f8ba2abbc2ab1c951ac53f261` | `8d2d45376fcba8b3a6262c7f9cb6ea610b997b2c` | Add transformed and fractional cache-drift coverage |
+| `02f51d0b4555e6d54b982305f501713ce470d8a5` | `e90e916631180af4c2fefa89347adda9c0505f9a` | Add cache refusal and fallback preservation tests |
+| `88f25025f239b1279d0f85a6ca70b2a631c2b8ff` | `4a7a51cefa7ffd43ae41a0d7c0026ed3886d189d` | Record exact-SHA cache refusal and fallback evidence |
+| `dac7b362140cb5e97903fa999b639d78e158ee33` | `17da3513bf465c3418aee268b9ac885ef2f2d379` | Cover zero-scale and repeated-knot cache refusals |
+| `8ca62f3cb66a60558e3a33ee7b15d7ded98f55bf` | `64262cb9245e5092acccf394b6bd255091b24197` | Close cache policy matrix and plan the next qualification slice |
+| `b473ab268d350c4ec4c8d7549950ca48c88633f0` | `4c2226b07a3e7aa5f5c70f8e89d010f8883baa58` | Add cross-platform offset cache workflow |
+| `51a6a1de52ed74a407d39d5a82343aa02897f741` | `b582c969348c4883aff2fd14d28dff2015ab64b4` | Build fit-source target in bounded DWG lanes |
+| `062abc05bf94810b791ce2a98cea3dd6ed936571` | `23bbb94207341f4ed35de70853bfd1910498d2d3` | Mark mixed-fit DXF fixture as byte-preserving on Windows |
+| `0b5e6fbd6167be7d73545e5f2caf495cc9dc761a` | `afff097e1205ecef3e40564ca0e30276e4e9d6db` | Pin the C3.c R2018 fixture bytes on Windows |
+| `7f4b0af050402b5c9735295a2432bda85ed9f453` | `3349e3f875c10185d4e5b133f470c2327b3bf59f` | docs: close C3.c and reconcile platform receipts |
+| `511a076c7daf7be6be0630ff837f27a3d5508f60` | `022205c4b561b183e6a0f7ae8c4da9318d92a0a6` | docs: record post-rebase plan state |
+| `1b8efe55afadfa77966a0f5d93d87ffd39b171c7` | `629cb4ff3b117c873c4417d35641f7e8cc8aa551` | docs: close rebased C3 receipts in roadmap |
+| `e9d548a75ffeaee41b7cda601a7fe1df4384a9fb` | `f4a2f58915d404490f091574338fab71f467606b` | docs: pin rebased M-12 and M-13 receipts |
+| `616b5cac2f370c1520e2c55da27e0077cf5b6eda` | `ba8c4bb3f140f2b2360b615fdcbf2e8dc85687d2` | docs: ledger rebased trim replay progress |
+| `58c44f7264fb2c0001c87fafe2ee4c06b4772ed3` | `51cfffbb3ada0a0f3855fa867806f0aef5f7d065` | docs: map fit-source code paths and bounds |
+| `2341dc4f06fc7bef29009dd8d5a5bcee09708a96` | `a0c3d57371d8b00e044484506644321d9ec9e4bb` | fix: publish fit-point splines transactionally |
+| `bef29ec63576812aeb1d5d23d0b9d015c3d05332` | `d692a11bfc790338a9d95266831032113ce4629e` | docs: reconcile fit setter work and PR status |
+| `2c5a196d2218182a7c51d1657c7c33d7997aace1` | `9a5ca0ac386e5627390023030bfc9d0333b9b75c` | fix: bound fit-only spline interpolation |
+| `fc860bc8e38f3265a8999a3e9e97eff9d0262384` | `38f083c04a53b162c4b8d93f15fc8d275ef0c08c` | docs: detail fit interpolation budget rollout |
+| `ce8905853e09575d8dcbcfd134b447cca6aff0f2` | `82a23021823da57a45fe3053bec2f4801cd59d8a` | docs: record fit budget plan snapshot |
+| `537b7e6f11894b1cc999388915cbf02e43704a25` | `d63d8ca4074b0077613cf6cd69c71687a4dde1f7` | test: cover spline fit point budget boundary |
+| `5ae421a435395f5f91857d6eae4ee06407b08397` | `d6aae9e4fbd429b5a54d74ba12995eb19d542197` | docs: credit fit point API boundary qualification |
+| `8ffb38e64030748f31efd9d595503d7b8c61528b` | `cb8e2d4de24c7b9695c793955e45d025e87e63cf` | test: qualify bounded spline file paths |
+| `96f631ddb59ea376f15716ae1f8174524b31b782` | `6f966f16ddf3947c7574794c6e01e57d3e14f66b` | Credit A3.a after exact-SHA fit-point boundary and file-path qualification on |
+| `60a62b2d7968329fddf99a83a952cc782f3fd497` | `7bad52f9d31afbc2b9e53d28a44dc6a15054283b` | Solve ordinary fit-point interpolation in a local frame before translating |
+| `ece265ac79d44d60b86070b8bdaa535a6e48785f` | `f27425b20065486596fb4139d9689f81a113e46d` | Docs: reconcile the plan with fca96 high-origin fit fix |
+| `fc03573c96699e877687163650b50cb5c85e3fae` | `a4080a247474637bef19711280dfd57aa9acf0ed` | fix: preserve degenerate and scale-aware fit interpolation |
+| `3309c92fac8bf46a4d2bb195b158f14934eef07a` | `933d60d7fbb78c8a23fab2402e9ab89909f58a5d` | Docs: qualify scale-aware fit interpolation in the plan |
+| `4c72ea34abd67b45abea85b7e9263d005804e95f` | `6a5aa4a3c3c36240836f098d27cae0d0c593a1c1` | Bound constrained fit verification by the shared budget |
+| `74f69a50197211bd4dd5c521ceb4a3a39d60796f` | `0886f4e7dcd2ef6dba7003ba4b9876efdcfe6cf7` | Docs: qualify the constrained fit verifier budget |
+| `d4840cc399681c582e3782884ff11309d9dfda72` | `0838786b0ce4447dec9f8b7815b71d247440ad9c` | Docs: reconcile offset implementation readiness |
+| `3af30350cfcc888ee8d0a83e547e96d862f70082` | `8ad29f389d6f6dd72477bda575c4a6678a72fd7a` | Bound tangent fit display verification work |
+| `9ec10a03c88d6c8ade53a27dd020c3e8c0f12986` | `e156df342335da5a895f6fc56977ae848e1a1ae2` | Docs: record display verifier and transform evidence |
+| `536cb2f8fce0f62e1d0c1e546548a788a0c84c26` | `919267086ff01acbe3bf0756cb314924e8774340` | Qualify mixed fit localization and CI selectors |
+| `f704f8aeb5b8ab97d30c2c0a35af80dbe2d57339` | `8369e9f6fe983c17d44c6c62650a24e9ada55aff` | Docs: record fit localization qualification |
+| `135521d5be2a1ea3717196846928f756297a57f1` | `839782167a2d69081d0dbcf64f0ebc22fc671117` | Characterize mixed fit selection callbacks |
+| `7a2c29d3de5d7ce72bece8957d11d6f5525e97ac` | `8685e231b782010065bbef115e6526fd5ed2edb1` | Docs: record fit callback qualification |
+| `cd7609644b6c64c6373eb70a2555f95ee5d53cd5` | `ddb85f84e3f27a9a4691e4f7ed886ef377db6fdd` | Preserve fit tangents across offset transforms |
+| `60df27eaf8315f3a7cff1afc9fdf102bcd4674da` | `3ebb341e2140ff3a98e1ec7f8e701cd757e400d6` | Docs: record tangent integrity qualification |
+| `9c0c5c03679cccb5a9db880f91834b697262606b` | `e065a14db58906f19546415d05848d0ea2eca724` | Docs: record extended worker family run |
+| `22de7228fb0ba2c1d16159065a411b801919f2e0` | `1ad11026a82133ea85f8b092682a8841408cd06f` | Scale retained fit tolerances with offset sources |
+| `f7972f2ad9469a4af9d3b94d911d1e37a5e8b40c` | `11d67ab296dc5771533bc1a169679a3e87ceb1c0` | Docs: record fit tolerance and localization checks |
+| `04c479a982461d5e2939a02cac70760b93050501` | `c5ba4432bfe8f73277b968bdf91ead002c13be4a` | List offset tolerance header in project sources |
+| `6e901f0a4a8b84985b52ace85b1f770a112bb9f5` | `2cde081083ace39c0bee6339b18b7a2cca11cbfc` | Transport certified tolerance across exact similarities |
+| `3ec2344ef9df02f1696d386731b9c9129f450c4c` | `15e01c7fc1e31e69c0e7a30d656494fcd08c35eb` | Docs: record certificate tolerance qualification |
+| `35b84297faaf2d66f6fd551704343a7003fdb002` | `8915de377d86f78294496a1f7c2b8af39b2fbc4c` | Preserve stale fit binding through native staging |
+| `ee9c38a9ee9b519d5c194b51e734279e0e67a7fd` | `ac2dad6c17a6713542c967680ea3befec22f3996` | Docs: record native fit binding qualification |
+| `ebc8a7e8b5b49e721b88ea797f3abe6c8f7f377c` | `b9220338e607d1f9e27d22d1ae566c0d7b59bbd1` | Guard wrapped spline staging in native offsets |
+| `ec807a8b52318e797f682ee9b4c74778e98b8852` | `a251058be4132021304b1ed25e01a16dcc0675cf` | Docs: update implementation readiness and staging receipt |
+| `dabd1479dcb452fe4853fbde64bd5e86bb7a212a` | `83696b94f06eeb8aee09d97b744f289082333a5a` | Guard general wrapped spline weight shape |
+| `26af58b58396d498c8b9bba7da5ec7fff39112df` | `f05bd278a362651ad33e6c9f67a051d5c8c37886` | Docs: record wrapped spline qualification |
+| `8b60f80bbda0ee7ee02d6b22caa3a9a0d08e354d` | `3ea337e71bffe6e147f7fe690dc6aa538560e1b9` | Scale spline fit tolerance for similarities |
+| `389124939eb61176a51b0af78420a5d2ce9d7521` | `a56cb0accad40382963c63db603f3384c940421e` | Docs: record spline similarity qualification |
+| `a09ae0fb3e2e7c7cae296d1065ca3fab5e3c75aa` | `ab8867418cf93fbf085106108efc7ef774cf7509` | Propagate spline scale refusal through modifications |
+| `90726e7e67f7cb33168e78ebf946740b925dc5a8` | `bb3ecba8d0c1365e84517d8118a983a856d70a80` | Docs: record transform refusal qualification |
+| `f71582b828958fa3872b6c364ba9002c63e993d4` | `296d6dd4e1d57e5001d606b2abcb120b3fe5ab3a` | Preserve hatch and paste state on scale refusal |
+| `7352a8eb936b141931929a03e96041fc4138211b` | `48afeae28a510df984336e749367f4447e79a8fd` | Docs: record hatch and paste qualification |
+| `1bee27dae33519c46babeb14e168b8a955519fb4` | `d09062aff742e77f1dbb294a194975ab4c43790b` | Stage INSERT expansion before source edits |
+| `17fc4c0d16c92f09c67fabd1c5c839d0c2d73999` | `6f2c79028b2f9b11dea6c6dc208a8f8a10889857` | Docs: record INSERT staging qualification |
+| `3527a9acd844b7db5c423968e77459c138feb2b2` | `f3891ec7d3f9a6f746360594800221a58d2ed61f` | Stage INSERT refresh during copy and cut |
+| `e2a6551586e9f859a5fb4dab77f0d4e82cf06364` | `7e9c0ed05c9928aa261217bccba7d447489108d4` | Docs: record INSERT copy qualification |
+| `6647b745fdca14aa101f9586acdce4c68ecd1e59` | `324c9ff0c7dc796838bb37dc2f04161a25ea0b9c` | Bound fit verification and preserve INSERT transfers |
+| `abc4089b2d3eed1f327ca12a528a3d50fc674a55` | `054c9275349bd42b64e4ae814d7911b44ee432d5` | Docs: record fit and INSERT transfer qualification |
+| `92f58e9c8551413269ac30593c4cfa42984cadf8` | `b4085650926f932b41d86253710d8239641a08fb` | Verify current spline net and retain nested INSERT caches |
+| `a826aec97024bbc47f76e9d75fe0c26b23c13d89` | `f35d0f37689ba7ca88323c7b8f1f75cd6067000e` | Docs: record current-net and nested-cache qualification |
+| `06cd6891611a44fe17114e41371a409d4d5e2640` | `303e5472f2f09bdfcf417332f8d8f5a392f30fd7` | Adapt offset properties to rebased line types |
+| `48cd5b309db6114161695824cea19b6249418c9e` | `a3ff4a25d02b1d0ca8dd20cd92af20e72b1a0fc4` | Docs: record rebased integration qualification |
+| `5cce5bca76da3701097c7cc98eb73b4846173d9b` | `bd992a28a0f972e5fb8853f15dd1659c2fd3f5df` | Docs: record refreshed master rebase |
+| `47ea393ef536ebdaec6450d991d1238d315fb35f` | `b393335e2fd4aede975b42a4f789d95fb70a555a` | Docs: record refreshed upstream integration test |
+| `aec7a9dd71f3d8fb81933f859af6d0d4e7c80f8b` | `7f596ed5530cf98368ec46a7af262b100a71172a` | Test mixed spline persistence at high origin |
+| `283eacf6a3d6bed682eb751d95df5cf800134667` | `2034af0bcd49693e16955b6b9040775eeee86c5f` | Docs: record high-origin mixed spline witness |
+| `65462499153dd1d4fc9915bb4c3f905a220505d0` | `a72971aaad7587011c891689438151f60ea483b5` | Preserve disabled caches in copied block definitions |
+| `82bbc3230e8da691144f0a3e7a18d2699f253e03` | `a4e8062ac143f2f0e10227bd2465b6526bd294e3` | Verify fit points against bounded spline curves |
+| `3f57080fc1a5d6ae3aef124567d0941240cd7238` | `0b43f91331ba85709921a1da535e2acc3132a953` | Exercise spline certificates and definition caches in CI |
+| `6226dbd5f7c17adbc08fd0697b1136e5464115e1` | `5cf2f371221beb0c0320c285bc3d2485e281f522` | Docs: update remaining verifier and cache work |
+| `c054eadb55725f7f48071a461938747f7353e537` | `7569f51911e068a3214c9c84660448ee65c813f4` | Correct spline fit checks and retained display bounds |
+| `ccca337d33aaebe0d32e5642ea185e8f6276c407` | `3eef32625a9cfdc1cded417afdcba5292966494b` | Transfer finite retained caches and spline displays |
+| `fbd77b3e506fe4832ab0cdc3ea8a9d8409a17e83` | `83f5e0da5698b8ffcc7210a1ccbf595e7752f6eb` | Docs: record spline and cache qualification |
+| `d9c98bd5bda9e5f09cd1fd8f0221dcdbd5df11d8` | `0579783916974b5e00a9f7c2f894a9f67fee84ab` | Certify spline-points fit proximity |
+| `9f34753635c6c65311366e9ee75f77dadebd49bf` | `0928fafce0fed2f434b1bf7647816502b81fcbc5` | Transport spline shear tolerance safely |
+| `4dbff92d1f81f0bbd4ee1fac7f5f71aaadf3f345` | `7715833bc08ab0d3343756504d08a3911f756067` | Preserve dimension arrow state when cloning |
+| `98f029d06f1b6a475d38bf4c453eee79028e17bb` | `135be145558d8743b35c27b006a1b0ff13a9b943` | Preflight destination-winning INSERT graphs |
+| `ce85605ed14b07dfea9754d3c6f569ebae0a483c` | `da96bee5345c2daafc6b8ec94ea2d8154454b648` | Register focused offset regression lanes |
+| `3ab974db54007e3c4e15ce561328c2f234c53dbf` | `0dc3ca8706cf903859b1c74782f4dcddda5803fa` | Docs: update fit, shear and copy readiness |
+| `1a473d9b6c1b30523163ceb48819afac71385887` | `eb864a77db8246778c80207649772a5c0707ca97` | Preserve spline transforms and destination INSERT checks |
+| `2c92af6cd813476d48340fd08b4497537d63e7b7` | `8dcefa06f9e02695ec771d5a3ad353197c275af4` | Docs: refine implementation readiness and progress |
+| `bc594338e6e5f2e755e526cfc3528f4c45315bf0` | `95dd944461f1a6826a4179cafbf1d769d8d78687` | Docs: refine implementation readiness and progress |
+| `264fb441c482759562d9f45356b6f2c925141500` | `8874a38869737ca52fbba1a84097d8ffa8bb66f7` | Seal offset source fit constraints |
+| `3d9e564d9a759d8b9f40deac0d0a65a5f34958ff` | `dab06816db826d6a4d0986a94d8f15f19e6475dd` | Improve high-origin spline-points nearest queries |
+| `821c795564c7f7a84f4e78012f056464f58f9353` | `863ee737360d69d6ea5c87694118194540d3c415` | Validate transformed INSERT line and point leaves |
+| `18f2f88715d804f4b70c218750e0ca999da3cfdc` | `5ad1fe30aa750f671a12b72fbfe238af7c5b6fc2` | Order extreme spline-point distances |
+| `95a90a46ef9dda68542b312e69d0c629180af823` | `3dbf43fce0504cb91ac05f195befa4ba99cb6282` | Characterize fit binding through offset requests |
+| `fc7192abfab686661187dffa86ca14c445d00ef0` | `73935f3ef3b771d6e07196cf05281818d9fda7fe` | Register fit snapshot and high-origin checks |
+| `291593295c9efb2dfe46ab7ad6249a8d2e6f7966` | `e6dfe1bdbaf988b90158711a4a9ae0c6c0c45e26` | Docs: record fit and geometry qualification |
+| `27ddd8b181a5cfdc5d4b92a0f36f03bf28b11637` | `0b8b7f15125b83c19780592656f616c71b2d0ca7` | Resolve rounded quadratic distance ties |
+| `c1755afec15c6720343ddcf0c9c2e2717790f016` | `d7e0acde0eef1e83d7222ff5ddd681b8e84801a6` | Enclose circular dimension arrow bounds |
+| `b99ed53aeb0075b2cfbc6090dcbaa9ca5f8dcff3` | `bf8d5afa0aa8ef64d93aed736ad04f4340944f79` | Characterize cached dimension ownership |
+| `05d5ca3ebe2df309a21b53b947a697237adbac78` | `10d7adaec03df4f1ea601e4c218008295b9dd5c2` | Validate transformed INSERT conic leaves |
+| `0503536f5250cbc20c4dded7ec15d40bc7f7f33e` | `6e585a81cefe979ea6182f6c687f4100fb1297c1` | Filter exact nearest-distance ties efficiently |
+| `082d3425c2a33a06ebe1e8cb166a84a40606217b` | `34e7a0fe2abad44dec24592cc85a0ba738bf3b82` | Docs: record conic and dimension readiness |
+| `667e0d3fa801357e17ddff3fa464b7055d8607b3` | `b1109d3d63602054ebf3f1e1cd386a0dfb528db6` | Compare sampled spline distances rigorously |
+| `f9407e69f67fd951e0a9f7c0ea40a21a2998c446` | `9a28b043a51cea017a35a39d7b9c4bba56a24268` | Docs: record sampled distance ordering |
+| `80213246ea07f930db7a422d3ebf5a94d723c8ee` | `b98fe1ec801c5ff61a35f1b2ba6687fa0b9bfdd9` | Project spline-points lines with finite XYZ geometry |
+| `d742490c2fcd1f5c17fab107cdfe03f95c7b9a40` | `42aecccefaae102ba14649c66267ac026b4e213f` | Preserve retained MText glyph parentage |
+| `2c17c73fa2ef5630c3c648168051c03902844764` | `874bc6b5f51c47e651a1bcc6020148f070e1fb75` | Stage spline moves and INSERT spline leaves |
+| `41bae1018047add0908f578c4b3743717cd2e3b7` | `d4fb052fcbdf6f5bc9288dd7846e9bb5a1bc2e8e` | Docs: record spline and text staging progress |
+| `f7eae34ec2e6973ace2782668eb8b0db3c5db181` | `4ba68b8c66a5db82486e9472b9207bb55b08b617` | Accelerate exact integer line projections |
+| `d4f794d1ce05df2381c90a8052b992a03fb14efb` | `023cc33eb4bdb5078d47dd98a5dc212b0803bac2` | Stage spline display before moving |
+| `f35e0196853f1986c3a52694d1e54aa67de00ab3` | `72ef4ce484ab4d4555c488038d09c674aa762332` | Test spline move callback lifetime |
+| `bf337744dbe0fae4846a63b7ba8ba7606ab53570` | `9e986a5280d9aafa00d42c7b6d32449cb19c8c9c` | Correct quadratic spline length in three dimensions |
+| `68d989d8a38e3202369715f1656358cd55890c99` | `a61ac07be59f468c106b8157a6865b4e22962707` | Register three-dimensional spline length coverage |
+| `64aa7b2bcfb5e8947dc23945a77625a5732c085b` | `ae0ee4226e568ae29b41eb784d8405b81e4f51a6` | Docs: reconcile current implementation readiness |
+| `265fd8aa12bb3634562591d44401698af57d1e0b` | `c98c843ee7f8c8cee99587952c2104142b9b8ade` | Docs: clarify current candidate and historical receipts |
+| `8978c4bf6230649d52482bb14bb32d2a69cff466` | `82719108f4153e3a37403644c016287ca610f4f6` | Preserve spline spans and selection on move |
+| `2b50cbeb4580c7b015d7eebaeebe189acc036f40` | `d5c32ac56aa065b9849282141cdd6f6c4cbdd29b` | Snapshot retained text glyph sources safely |
+| `f9538e441301e999f4c643f67b669772bbd2a9f5` | `85975759f628ada9d52a3f93b04e72399fa6b1cc` | Scale quadratic spline length and inversion |
+| `d98eb10ebb9341a7882a53134ba375bfb3a51cf3` | `f422a29b0353e4e8296837dfce294d8d836748bb` | Correct INSERT nonfinite refusal expectation |
+| `60dad7b92acaa97845c14cfab9d7cbe2d7b76a5c` | `5064fef9c4815b2e2a51c3c2d6d1b567638e0d42` | Validate retained text logical parents |
+| `56301b15fe4b8a7c301b7770bb2da86881d975c4` | `342105b9d2cebed6db672577ca6420a909633f65` | Docs: record spline and text implementation slices |
+| `e1de00cd3eb2b699ebeb3276ecc8d00d4cf6af9e` | `a37bae518b508201074519928bda828e9c3523b7` | Docs: record combined checks and next slices |
+| `a1fbd7e29d9d80e1849e920886dd32fcb0857930` | `7c8e0e6171646411773fe78d46ebdecc77483852` | Include dimension arrow stems in bounds |
+| `35442286119ea51e85d935ec39c5755d8e8340d8` | `4f684c8907fc2b545f5c8403acdf36a251d23ff3` | Docs: record dimension arrow stem bounds |
+| `49ce9179e4c7f4becc059633b9be7b5d76a4c974` | `6221cc6d2a70949c9075eafd1619bc7592a4985d` | Stage retained text translation and composite glyphs |
+| `20206c984ffd35dac8f3835f9588aa35559c8076` | `531aba0335e536f67f7b059accb44103baf0a052` | Stabilize spline line intersections across scales |
+| `bc7b37b69ecadd87c54638cdc9dee5ede4e2b2d3` | `649b964b9d56373137220fea31fb5b3954e8f535` | Docs: record retained text and intersection work |
+| `c6ddb6289da0049f7cd4d4b2f53daa2046894ac6` | `ce7d61f7a4704e752ca8eceef9e49889c5bffbfc` | Docs: record combined checks and next defects |
+| `6ab2507f3bba420a90bf0ca7a5f9fb34e776bc3c` | `abd974ddff59d0b166be215b9df075e6e233d570` | Intersect spline segments with full conics |
+| `3585a740c3a849edbf6a9a7ab45fc83eca35b9bf` | `579f4b5260823f80696a728e30a1d2315a8986a4` | Docs: record full-conic qualification |
+| `efba21d9284e82b1c8f20fb04f647836f93c00df` | `310724f5be768bc9464f3b88994a3e8b5cc126c4` | Stage retained aligned-dimension translation |
+| `81aa3d0d8f01f8229c26243379819e582f551ee2` | `a8b1e1effc977e21c88d50a29dd3c61b0de37d67` | Docs: qualify aligned staging and spline-pair risk |
+| `f72324e4c7a928199cdff94a6aa4ed20e938b322` | `c10f0add98a3a2deb9f93308016ee2626e36f368` | Docs: detail certified spline-pair follow-up |

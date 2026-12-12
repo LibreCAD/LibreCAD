@@ -50620,8 +50620,8 @@ Befejezés: (%8,%9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>A fokszámnak 1 és 3 között kell lennie.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>A fokszámnak 1 és 6 között kell lennie.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
