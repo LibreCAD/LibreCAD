@@ -1214,18 +1214,33 @@ TEST_CASE("Staged source descriptor detects a same-size rewrite with restored mt
 }
 #endif
 
-TEST_CASE("Staged offset source capture refuses oversized input",
+TEST_CASE("Staged offset import reads a file over the snapshot limit directly",
           "[lc-offsetcurve][import-session][snapshot][limit]") {
-    Setup setup; lc::test::OutputDirectory directory("offset-staged-snapshot-limit");
-    const auto path = directory.file("large.dxf"); f::put(path, "0\nEOF\n");
+    Setup setup; lc::test::OutputDirectory directory("offset-staged-direct-large");
+    const auto path = directory.file("large.dxf"); writeInput(path, Lane::Ascii, f::raw(3));
+    REQUIRE(::truncate(path.c_str(), 256LL * 1024 * 1024 + 1) == 0);
+    auto outcome = stagedImport(path, Lane::Ascii);
+    REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome.graphic);
+    CHECK(outcome.admitted == 1); CHECK(outcome.downgraded == 0);
+    CHECK(f::native(*outcome.graphic, 3) != nullptr);
+}
+
+TEST_CASE("Staged offset import refuses a file over the snapshot limit that changes while it is read",
+          "[lc-offsetcurve][import-session][snapshot][limit][identity]") {
+    Setup setup; lc::test::OutputDirectory directory("offset-staged-direct-large-change");
+    const auto path = directory.file("large.dxf"); writeInput(path, Lane::Ascii, f::raw(3));
     REQUIRE(::truncate(path.c_str(), 256LL * 1024 * 1024 + 1) == 0);
     LC_OffsetImportSession session; std::optional<LC_OffsetImportSession::Outcome> outcome;
+    LC_OffsetImportSessionTestAccess::afterRead(session, [&] {
+        QFile file(QString::fromStdString(path.string())); REQUIRE(file.open(QIODevice::ReadWrite));
+        REQUIRE(file.seek(200LL * 1024 * 1024)); REQUIRE(file.write("x", 1) == 1);
+    });
     REQUIRE(session.start(QString::fromStdString(path.string()), format(Lane::Ascii),
         RS2::DxfTextEncoding::Declared, false, [&](LC_OffsetImportSession::Outcome result) { outcome.emplace(std::move(result)); }));
     QElapsedTimer elapsed; elapsed.start();
     while (!outcome) { REQUIRE(elapsed.elapsed() < 5000); QCoreApplication::processEvents(QEventLoop::AllEvents); }
-    CHECK(outcome->status == LC_OffsetImportSession::Status::ResourceLimit);
-    CHECK_FALSE(outcome->graphic); CHECK_FALSE(outcome->error.isEmpty());
+    CHECK(outcome->status == LC_OffsetImportSession::Status::SourceChanged);
+    CHECK_FALSE(outcome->graphic);
 }
 #endif
 

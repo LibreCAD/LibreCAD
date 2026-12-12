@@ -117,7 +117,7 @@ struct LC_OffsetImportSession::Work {
     QString file, error;
     RS2::FormatType type = RS2::FormatUnknown;
     RS2::DxfTextEncoding encoding = RS2::DxfTextEncoding::Declared;
-    bool partial = false, expired = false, awaitingDecision = false;
+    bool partial = false, expired = false, awaitingDecision = false, direct = false;
     qint64 generation = 0;
     std::size_t index = 0, admitted = 0, downgraded = 0;
     std::optional<Status> terminal;
@@ -138,7 +138,7 @@ struct LC_OffsetImportSession::Work {
 };
 
 namespace {
-constexpr std::size_t ImportGraphLimit = std::size_t{1} << 20;
+// Largest file held in memory for a byte-exact parse; bigger ones are read from the open file.
 constexpr qint64 ImportSnapshotLimit = qint64{256} * 1024 * 1024;
 constexpr qint64 ImportSnapshotChunk = qint64{256} * 1024;
 constexpr std::size_t ImportXrefCountLimit = 64;
@@ -157,22 +157,22 @@ bool supportedImportType(RS2::FormatType type) {
     }
 }
 
+// One pass over the drawing, whatever its size; only placeholders are remembered. The first
+// MaximumCarriers become candidates and the rest are downgraded by finish().
 bool collectCandidates(RS_Graphic& graphic, std::vector<ImportCandidate>& result) {
-    std::size_t visited = 0;
     std::set<const RS_Entity*> seen;
     const auto scan = [&](RS_EntityContainer& parent) {
-        if (!parent.isOwner() || parent.size() > ImportGraphLimit - visited) return false;
-        visited += parent.size();
+        if (!parent.isOwner()) return false;
         for (auto* entity : parent) {
-            if (!entity || entity->getParent() != &parent || !seen.insert(entity).second) return false;
-            if (auto* marker = dynamic_cast<LC_OffsetImportPlaceholder*>(entity)) {
-                if (result.size() == LC_OffsetImportBudget::MaximumCarriers) return false;
-                result.push_back({&parent, marker, marker->getId()});
-            }
+            if (!entity || entity->getParent() != &parent) return false;
+            auto* marker = dynamic_cast<LC_OffsetImportPlaceholder*>(entity);
+            if (!marker || result.size() == LC_OffsetImportBudget::MaximumCarriers) continue;
+            if (!seen.insert(entity).second) return false;
+            result.push_back({&parent, marker, marker->getId()});
         }
         return true;
     };
-    if (!scan(graphic) || graphic.countBlocks() > ImportGraphLimit - visited) return false;
+    if (!scan(graphic)) return false;
     for (unsigned i = 0; i < graphic.countBlocks(); ++i) {
         auto* block = graphic.blockAt(i);
         if (block && !scan(*block)) return false;
@@ -188,22 +188,30 @@ bool candidateLive(RS_Graphic& graphic, const ImportCandidate& candidate) {
     return candidate.entity->getParent() == candidate.parent && candidate.entity->getId() == candidate.id;
 }
 
+// Walks every owning container once; leaves are tested in place, so memory follows the nesting
+// of the drawing, not its entity count.
 bool containsPlaceholder(RS_Graphic& graphic) {
-    std::vector<const RS_Entity*> pending;
-    for (const auto* entity : graphic) if (entity) pending.push_back(entity);
+    std::vector<const RS_EntityContainer*> pending{&graphic};
     for (unsigned i = 0; i < graphic.countBlocks(); ++i) if (const auto* block = graphic.blockAt(i)) pending.push_back(block);
-    std::set<const RS_Entity*> seen;
-    for (std::size_t i = 0; i < pending.size(); ++i) {
-        const auto* entity = pending[i];
-        if (!entity || !seen.insert(entity).second) continue;
-        if (seen.size() > ImportGraphLimit || dynamic_cast<const LC_OffsetImportPlaceholder*>(entity)) return true;
-        const auto* container = dynamic_cast<const RS_EntityContainer*>(entity);
-        if (container && container->isOwner()) {
-            if (container->size() > ImportGraphLimit - pending.size()) return true;
-            for (const auto* child : *container) if (child) pending.push_back(child);
+    std::set<const RS_EntityContainer*> seen;
+    while (!pending.empty()) {
+        const auto* container = pending.back();
+        pending.pop_back();
+        if (!seen.insert(container).second || (container != &graphic && !container->isOwner())) continue;
+        for (const auto* child : *container) {
+            if (!child) continue;
+            if (dynamic_cast<const LC_OffsetImportPlaceholder*>(child)) return true;
+            if (const auto* nested = dynamic_cast<const RS_EntityContainer*>(child)) pending.push_back(nested);
         }
     }
     return false;
+}
+
+// The parser admits every placeholder through the budget (clones of admitted ones included), so
+// a drawing the session parsed itself with none admitted has nothing to scan for. A graphic
+// the caller supplied is always scanned.
+bool hasCarriers(bool parsedHere, const LC_OffsetImportBudget& budget) {
+    return !parsedHere || budget.carriers != 0;
 }
 
 std::size_t downgradePlaceholders(RS_Graphic& graphic) noexcept {
@@ -367,8 +375,11 @@ void LC_OffsetImportSession::parse(const std::shared_ptr<Work>& work) {
             finish(work, Status::ReadFailed); return;
         }
         if (work->expectedSize > ImportSnapshotLimit) {
-            work->error = tr("The source file exceeds the 256 MiB staged import size limit.");
-            finish(work, Status::ResourceLimit); return;
+            // Too large to copy: parse from the file, as the plain reader does. The stamp
+            // checks after the parse still refuse a file that changed meanwhile.
+            work->direct = true;
+            QTimer::singleShot(0, this, [alive, work] { if (alive) alive->parseSnapshot(work); });
+            return;
         }
         QTimer::singleShot(0, this, [alive, work] { if (alive) alive->captureSource(work); });
     } catch (...) { if (alive && m_work == work) finish(work, Status::ResourceLimit); }
@@ -419,7 +430,9 @@ void LC_OffsetImportSession::parseSnapshot(const std::shared_ptr<Work>& work) {
             return alive && alive->snapshotXref(work, path, bytes);
         };
         work->graphic->setFormatType(work->type);
-        const bool read = filter.fileImportBytes(*work->graphic, work->file, work->type, work->snapshot);
+        const bool read = work->direct
+            ? filter.fileImport(*work->graphic, work->file, work->type)
+            : filter.fileImportBytes(*work->graphic, work->file, work->type, work->snapshot);
         work->snapshot = QByteArray{};
         for (auto& entry : work->xrefSnapshots)
             entry.second.bytes = QByteArray{};
@@ -586,7 +599,9 @@ void LC_OffsetImportSession::beginValidation(const std::shared_ptr<Work>& work) 
     if (m_work != work) return;
     const QPointer<LC_OffsetImportSession> alive(this);
     try {
-        if (!collectCandidates(*work->graphic, work->candidates)) { finish(work, Status::ResourceLimit); return; }
+        if (hasCarriers(bool(work->ownedGraphic), *work->budget) && !collectCandidates(*work->graphic, work->candidates)) {
+            finish(work, Status::ResourceLimit); return;
+        }
         work->downgraded = work->budget->refused;
         m_deadline.start(int(LC_OffsetWorkerClient::Deadlines::commit));
         advance(work);
@@ -680,9 +695,13 @@ void LC_OffsetImportSession::finish(const std::shared_ptr<Work>& work, Status st
     if (!m_worker.healthyAndIdle() && status == Status::Complete) status = Status::ResourceLimit;
     if (status == Status::Complete) {
         try {
+            // Carriers beyond the per-file allowance were not queued: they stay ordinary splines,
+            // and must be replaced before INSERTs copy them.
+            const bool carriers = hasCarriers(bool(work->ownedGraphic), *work->budget);
+            if (carriers) work->downgraded += downgradePlaceholders(*work->graphic);
             RS_FilterDXFRW::refreshDeferredOffsetInserts(*work->graphic);
             if (!alive || m_work != work) return;
-            if (containsPlaceholder(*work->graphic)) status = Status::ResourceLimit;
+            if (carriers && containsPlaceholder(*work->graphic)) status = Status::ResourceLimit;
         } catch (...) { status = Status::ResourceLimit; }
     }
     if (!alive || m_work != work) return;
