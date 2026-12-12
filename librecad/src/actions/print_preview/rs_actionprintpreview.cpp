@@ -74,8 +74,14 @@ void RS_ActionPrintPreview::doLoadOptions() {
     setLineWidthScaling(scaleLineWidth);
     setBlackWhite(blackAndWhite);
     setPaperScaleFixed(printScaleFixed);
-    if (!printScaleFixed) {
+    // A fitted drawing also has $PSVPSCALE and $PINSBASE. Only an explicit
+    // preview edit opts out of fitting when the scale is unlocked.
+    if (!printScaleFixed && !m_graphic->getPlotSettings()->hasManualPrintLayout()) {
+        const bool wasModified = m_graphic->isModified();
         fit();
+        if (!wasModified) {
+            m_graphic->setModified(false);
+        }
     }
 }
 
@@ -149,10 +155,11 @@ void RS_ActionPrintPreview::mouseMoveEvent(QMouseEvent* e) {
             if (isControl(e)) {
                 m_actionData->v2.x = m_actionData->v1.x;
             }
-            if (m_graphic != nullptr) {
+            if (m_graphic != nullptr && m_actionData->v1 != m_actionData->v2) {
                 const RS_Vector pinsbase = m_graphic->getPaperInsertionBase();
-                const LC_PlotSettings* ps = m_graphic->getPlotSettings();
+                LC_PlotSettings* ps = m_graphic->getPlotSettings();
                 const double scale = ps->getPaperScale();
+                ps->setManualPrintLayout(true);
                 m_graphic->setPaperInsertionBase(pinsbase - m_actionData->v2 * scale + m_actionData->v1 * scale);
 
 #ifdef DEBUG_PAPER_INSERTION_BASE
@@ -211,7 +218,10 @@ void RS_ActionPrintPreview::onCoordinateEvent([[maybe_unused]] int status, [[may
     //    RS_DIALOGFACTORY->commandMessage(tr("old insertion base (%1, %2)").arg(pinsbase.x).arg(pinsbase.y));
     //    RS_DIALOGFACTORY->commandMessage(tr("new insertion base (%1, %2)").arg((pinsbase-mouse).x).arg((pinsbase-mouse).y));
 
-    m_graphic->setPaperInsertionBase(pinsbase - mouse);
+    if (mouse.magnitude() > RS_TOLERANCE) {
+        m_graphic->getPlotSettings()->setManualPrintLayout(true);
+        m_graphic->setPaperInsertionBase(pinsbase - mouse);
+    }
     m_graphicView->redraw(RS2::RedrawGrid); // DRAW Grid also draws paper, background items
 }
 
@@ -301,7 +311,11 @@ RS2::CursorType RS_ActionPrintPreview::doGetMouseCursor([[maybe_unused]] const i
 
 void RS_ActionPrintPreview::center() const {
     if (m_graphic != nullptr) {
+        const RS_Vector oldBase = m_graphic->getPaperInsertionBase();
         m_graphic->centerToPage();
+        if (m_graphic->getPaperInsertionBase() != oldBase) {
+            m_graphic->getPlotSettings()->setManualPrintLayout(true);
+        }
         m_viewport->zoomPage();
     }
 }
@@ -326,6 +340,7 @@ void RS_ActionPrintPreview::fit() const {
             commandMessage(tr("RS_ActionPrintPreview::fit(): Invalid paper size"));
         }
         else {
+            ps->setManualPrintLayout(false);
             ps->setPagesNum(1, 1);
             updateOptionsUI(LC_PrintPreviewOptionsWidget::MODE_UPDATE_PAGE_NUMBERS);
         }
@@ -337,16 +352,17 @@ void RS_ActionPrintPreview::fit() const {
 
 bool RS_ActionPrintPreview::setScale(const double newScale, const bool autoZoom) const {
     if (m_graphic != nullptr) {
-        const LC_PlotSettings* ps = m_graphic->getPlotSettings();
-        if (ps->isPaperScaleFixed()) {
+        LC_PlotSettings* ps = m_graphic->getPlotSettings();
+        if (ps->isPaperScaleFixed() || !std::isfinite(newScale) || newScale < 1.0e-6) {
             return false;
         }
         const double oldScale = ps->getPaperScale();
-        if (LC_LineMath::isSameValue(newScale, oldScale)) {
+        if (ps->hasManualPrintLayout() && LC_LineMath::isSameValue(newScale, oldScale)) {
             return false;
         }
 
         auto pinBase = m_graphic->getPaperInsertionBase();
+        ps->setManualPrintLayout(true);
         ps->setPaperScale(newScale);
 
         // changing scale around the drawing center
@@ -431,6 +447,15 @@ bool RS_ActionPrintPreview::isPaperScaleFixed() const {
     return m_graphic->getPlotSettings()->isPaperScaleFixed();
 }
 
+void RS_ActionPrintPreview::setPagesNum(int horizontal, int vertical) const {
+    LC_PlotSettings* ps = m_graphic->getPlotSettings();
+    if ((horizontal > 0 && horizontal != ps->getPagesNumHoriz()) ||
+        (vertical > 0 && vertical != ps->getPagesNumVert())) {
+        ps->setManualPrintLayout(true);
+        ps->setPagesNum(horizontal, vertical);
+    }
+}
+
 /** calculate number of pages needed to contain a drawing */
 void RS_ActionPrintPreview::calcPagesNum(const bool multiplePages) {
     if (m_graphic != nullptr) {
@@ -447,12 +472,11 @@ void RS_ActionPrintPreview::calcPagesNum(const bool multiplePages) {
                 return;
             }
 
-            ps->setPagesNum(pX, pY);
-            m_graphic->centerToPage();
-            m_viewport->zoomPage();
+            setPagesNum(pX, pY);
+            center();
         }
         else {
-            ps->setPagesNum(1, 1);
+            setPagesNum(1, 1);
         }
         updateOptionsUI(LC_PrintPreviewOptionsWidget::MODE_UPDATE_PAGE_NUMBERS);
         updateOptions();
@@ -466,7 +490,7 @@ void RS_ActionPrintPreview::setPagesNumHorizontal(const int pagesCount) {
     const RS_Vector graphicSize = m_graphic->getSize();
     const double paperScale = pagesCount * printArea.x / (graphicSize.x + 5);
     const int vertPagesCount = ceil(graphicSize.y * paperScale / printArea.y);
-    ps->setPagesNum(pagesCount, vertPagesCount);
+    setPagesNum(pagesCount, vertPagesCount);
     ps->setPaperScale(paperScale);
 
     //    zoomPageExWithBorder(100);
@@ -488,7 +512,7 @@ void RS_ActionPrintPreview::setPagesNumVertical(const int pagesCount) {
 
     paperScale = std::min(paperScaleHor, paperScale);
 
-    ps->setPagesNum(horPagesCount, pagesCount);
+    setPagesNum(horPagesCount, pagesCount);
     ps->setPaperScale(paperScale);
 
     //    zoomPageExWithBorder(100);

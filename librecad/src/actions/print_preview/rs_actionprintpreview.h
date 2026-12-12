@@ -60,6 +60,7 @@ public:
     double getScale() const;
     void printWarning(const QString& s) const;
     void calcPagesNum(bool multiplePages);
+    void setPagesNum(int horizontal, int vertical) const;
     bool isLineWidthScaling() const;
     void setLineWidthScaling(bool state) const;
     void setBlackWhite(bool bw) const;

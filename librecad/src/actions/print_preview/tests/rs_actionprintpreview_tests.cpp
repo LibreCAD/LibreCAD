@@ -28,12 +28,20 @@
 #include <memory>
 
 #include <QApplication>
+#include <QComboBox>
+#include <QFile>
+#include <QLineEdit>
+#include <QMouseEvent>
 #include <QSettings>
+#include <QTemporaryDir>
 
 #include "lc_actioncontext.h"
 #include "lc_graphicviewrenderer.h"
+#include "lc_print_preview_options_widget.h"
 #include "lc_settingguard.h"
 #include "rs_actionprintpreview.h"
+#include "rs_coordinateevent.h"
+#include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_graphicview.h"
 #include "rs_line.h"
@@ -159,6 +167,132 @@ TEST_CASE("automatic print preview fits once after loading options",
     CHECK_FALSE(action->isPaperScaleFixed());
     CHECK(action->getScale() == Catch::Approx(expectedScale));
     CHECK(action->getScale() != Catch::Approx(0.125));
+    CHECK(graphic.isModified());
+}
+
+TEST_CASE("Unlocked print preview retains explicit edits until Fit", "[print_preview][issue3358]") {
+    (void)application();
+    SettingGuard fixed{RS_SETTINGS, "ActionFilePrintPreview", "PrintScaleFixed"};
+    SettingGuard unit{RS_SETTINGS, "Defaults", "Unit"};
+    fixed.set(false);
+    unit.set(QStringLiteral("Millimeter"));
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addTestGeometry(graphic);
+    auto* ps = graphic.getPlotSettings();
+    ps->setDrawingPaperSize({100.0, 100.0});
+    ps->setMarginsInMm(0, 0, 0, 0);
+    graphic.setModified(false);
+
+    PrintPreviewTestView view;
+    view.setPrintPreview(true);
+    view.setDocument(&graphic);
+    LC_ActionContext context;
+    context.setDocumentAndView(&graphic, &view);
+    RS_ActionPrintPreview action(&context);
+    // Bind the toolbar directly so Fit and page changes need no main window.
+    action.loadOptions();
+    LC_PrintPreviewOptionsWidget options;
+    options.setAction(&action);
+    auto* scale = options.findChild<QComboBox*>("cbScale");
+    REQUIRE(scale);
+    scale->lineEdit()->editingFinished();
+    view.getViewPort()->zoomAuto(false);
+    CHECK_FALSE(graphic.isModified());
+    CHECK_FALSE(ps->hasManualPrintLayout());
+    REQUIRE(action.getScale() == Catch::Approx(1.0));
+
+    SECTION("Choosing the fitted ratio explicitly keeps 1:1 at the origin") {
+        scale->textActivated("1:1");
+        CHECK(graphic.getPaperInsertionBase() == RS_Vector(0., 0.));
+    }
+    SECTION("Dragging alone keeps placement") {
+        const auto base = graphic.getPaperInsertionBase();
+        const QPointF start(100, 100), end(125, 150);
+        QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QMouseEvent move(QEvent::MouseMove, end, end, Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        action.mousePressEvent(&press);
+        action.mouseMoveEvent(&move);
+        REQUIRE(graphic.getPaperInsertionBase() != base);
+    }
+    SECTION("Typed scale and offset") {
+        scale->lineEdit()->selectAll();
+        scale->lineEdit()->insert("1:20");
+        scale->lineEdit()->editingFinished();
+        REQUIRE(action.getScale() == Catch::Approx(0.05));
+        const auto base = graphic.getPaperInsertionBase();
+        RS_CoordinateEvent offset({17., -9.});
+        action.coordinateEvent(&offset);
+        CHECK(graphic.getPaperInsertionBase() == base - RS_Vector(17., -9.));
+    }
+    SECTION("Tiled printing") {
+        action.setPagesNumHorizontal(2);
+        REQUIRE(action.getPagesNumHorizontal() == 2);
+    }
+    SECTION("A second plot setup and unrelated XDATA survive without replacing the active setup") {
+        DRW_PlotSettings settings;
+        REQUIRE(settings.addExtData(std::make_unique<DRW_Variant>(1001, "LibreCad")));
+        REQUIRE(settings.addExtData(std::make_unique<DRW_Variant>(1000, "OtherPlotData")));
+        graphic.dwgAdvancedMetadata().addPlotSettings(settings);
+        DRW_PlotSettings other;
+        other.plotViewName = "8x9";
+        graphic.dwgAdvancedMetadata().addPlotSettings(other);
+        REQUIRE(action.setScale(0.5, false));
+    }
+
+    REQUIRE(ps->hasManualPrintLayout());
+    CHECK(graphic.isModified());
+    const auto ratio = action.getScale();
+    const auto base = graphic.getPaperInsertionBase();
+    const auto pages = action.getPagesNumHorizontal();
+    graphic.setModified(false);
+    RS_ActionPrintPreview reopened(&context);
+    reopened.postCreateInit();
+    CHECK(reopened.getScale() == Catch::Approx(ratio));
+    CHECK(graphic.getPaperInsertionBase() == base);
+    CHECK_FALSE(graphic.isModified());
+
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const auto path = dir.filePath("preview.dxf");
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, path, RS2::FormatDXFRW));
+    RS_Graphic loaded;
+    REQUIRE(filter.fileImport(loaded, path, RS2::FormatDXFRW));
+    loaded.calculateBorders();
+    PrintPreviewTestView loadedView;
+    loadedView.setDocument(&loaded);
+    LC_ActionContext loadedContext;
+    loadedContext.setDocumentAndView(&loaded, &loadedView);
+    RS_ActionPrintPreview preview(&loadedContext);
+    preview.loadOptions();
+    REQUIRE(loaded.getPlotSettings()->hasManualPrintLayout());
+    CHECK_FALSE(preview.isPaperScaleFixed());
+    CHECK(preview.getScale() == Catch::Approx(ratio));
+    CHECK(loaded.getPaperInsertionBase().x == Catch::Approx(base.x).margin(1e-9));
+    CHECK(loaded.getPaperInsertionBase().y == Catch::Approx(base.y).margin(1e-9));
+    CHECK(preview.getPagesNumHorizontal() == pages);
+
+    auto checkSavedLayout = [&](int markers) {
+        REQUIRE(filter.fileExport(loaded, path, RS2::FormatDXFRW));
+        QFile file(path);
+        REQUIRE(file.open(QIODevice::ReadOnly));
+        const auto data = file.readAll();
+        CHECK(data.count("ManualPrintLayout") == markers);
+        if (!graphic.dwgAdvancedMetadata().plotSettings().empty()) {
+            CHECK(data.count("OtherPlotData") == 1);
+            CHECK(data.count("8x9") == 1);
+        }
+    };
+    checkSavedLayout(1);
+    loaded.setModified(false);
+    preview.fit();
+    CHECK(loaded.isModified());
+    CHECK_FALSE(loaded.getPlotSettings()->hasManualPrintLayout());
+    CHECK(preview.getScale() == Catch::Approx(1.0));
+    CHECK(preview.getPagesNumHorizontal() == 1);
+    checkSavedLayout(0);
 }
 
 TEST_CASE("Portrait and Landscape keep the size of a custom paper", "[print_preview][issue3187]") {

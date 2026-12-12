@@ -2312,10 +2312,8 @@ void QC_ApplicationWindow::openPrintPreview(QC_MDIWindow* parent) {
                 const bool bigger = plotSettings->isBiggerThanPaper(graphic->getSize());
                 const bool fixed = plotSettings->isPaperScaleFixed();
 
-                // The preview action has already fitted non-fixed drawings.
-                // Do not fit here: fixed previews must preserve the document's
-                // paper scale and $PINSBASE placement.
-                if (bigger && fixed) {
+                // The preview action has already fitted automatic drawings.
+                if (bigger && (fixed || plotSettings->hasManualPrintLayout())) {
                     RS_DEBUG->print("%s: don't call zoomPage()", __func__);
                 }
                 else {

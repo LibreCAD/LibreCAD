@@ -842,6 +842,49 @@ DwgMLeaderWriteRoute selectDwgMLeaderWriteRoute(const LC_MLeaderData &data,
   return DwgMLeaderWriteRoute::Fallback;
 }
 
+// Keep the marker first in the LibreCad group, as on the 2.2.1 branch.
+constexpr auto manualPrintLayoutTag = "ManualPrintLayout";
+
+std::size_t plotSettingsAppIndex(const DRW_PlotSettings &settings) {
+  const auto &tags = settings.extData;
+  return std::find_if(tags.begin(), tags.end(), [](const DRW_Variant *tag) {
+    return tag && tag->code() == 1001 && tag->type() == DRW_Variant::STRING &&
+           tag->content.s && *tag->content.s == "LibreCad";
+  }) - tags.begin();
+}
+
+bool hasManualPrintLayout(const DRW_PlotSettings &settings) {
+  const auto &tags = settings.extData;
+  const auto index = plotSettingsAppIndex(settings) + 1;
+  const auto *tag = index < tags.size() ? tags[index] : nullptr;
+  return tag && tag->code() == 1000 && tag->type() == DRW_Variant::STRING &&
+         tag->content.s && *tag->content.s == manualPrintLayoutTag;
+}
+
+bool setManualPrintLayout(DRW_PlotSettings &settings, bool manual) {
+  if (manual == hasManualPrintLayout(settings))
+    return true;
+  auto &tags = settings.extData;
+  const auto app = plotSettingsAppIndex(settings);
+  if (manual) {
+    if (app == tags.size() &&
+        !settings.addExtData(std::make_unique<DRW_Variant>(1001, "LibreCad")))
+      return false;
+    if (!settings.addExtData(std::make_unique<DRW_Variant>(1000, manualPrintLayoutTag)))
+      return false;
+    std::rotate(tags.begin() + app + 1, tags.end() - 1, tags.end());
+  } else {
+    // The export copy owns its tags. Remove the app id only if now empty.
+    delete tags[app + 1];
+    tags.erase(tags.begin() + app + 1);
+    if (app + 1 == tags.size() || (tags[app + 1] && tags[app + 1]->code() == 1001)) {
+      delete tags[app];
+      tags.erase(tags.begin() + app);
+    }
+  }
+  return true;
+}
+
 void overlayActivePlotSettings(DRW_PlotSettings &target,
                                LC_PlotSettings &source) {
   const QString pages = QString("%1x%2")
@@ -26983,8 +27026,13 @@ void RS_FilterDXFRW::writeObjects() {
   }
   const auto writePlotSettings = [this, gps](DRW_PlotSettings ps,
                                              bool overlayActiveSettings) {
-    if (overlayActiveSettings)
+    if (overlayActiveSettings) {
       overlayActivePlotSettings(ps, *gps);
+      if (!setManualPrintLayout(ps, gps->hasManualPrintLayout())) {
+        m_writeFailed = true;
+        return;
+      }
+    }
     noteDxfWrite(m_dxfW->writePlotSettings(&ps));
   };
   if (metadata.plotSettings().empty()) {
@@ -34082,6 +34130,15 @@ void RS_FilterDXFRW::addPlotSettings(const DRW_PlotSettings *data) {
   LC_PlotSettings *ps = m_graphic->getPlotSettings();
   if (ps == nullptr)
     return;
+  if (m_graphic->dwgAdvancedMetadata().plotSettings().size() == 1) {
+    const double scale = m_graphic->getVariableDouble("$PSVPSCALE", 0.0);
+    ps->setManualPrintLayout(hasManualPrintLayout(*data) &&
+                             std::isfinite(scale) && scale >= 1.0e-6);
+  } else if (ps->hasManualPrintLayout()) {
+    // The DXF writer applies the active layout to the first record only.
+    // Keep later setups in metadata without replacing its pages or margins.
+    return;
+  }
   // fixme - review and rework this. It should not be stored there from DXF
   // point of view! may be use current style name instead of view name..?
   ps->setPagesNum(QString::fromStdString(data->plotViewName));
