@@ -87,7 +87,6 @@ protected:
     QList<RS_Entity*> m_previewSources;
     std::unique_ptr<LC_OffsetBatchOutcome> m_workerReport;
 
-    void previewOffset();
     /** Why a source was not offset, for the command line and the info cursor. */
     static QString failureReason(const LC_OffsetSourceOutcome& source, bool preview);
     /** Why a source that was offset got fewer copies than asked for. */
@@ -124,6 +123,11 @@ private:
     struct Work;
     bool currentContext() const;
     bool selectionNeedsWorker() const;
+    bool refreshPreviewSources();
+    void clearPreviewSources();
+    void previewOffset();
+    void previewBounds(const QList<RS_Entity*>& entities);
+    void showPreviewStatus(const LC_OffsetBatchOutcome& outcome);
     bool currentWork(const std::shared_ptr<Work>&) const;
     void beginPreparation(bool preview);
     void advance(const std::shared_ptr<Work>&);

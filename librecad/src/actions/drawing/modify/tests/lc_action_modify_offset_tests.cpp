@@ -40,6 +40,7 @@
 #include "lc_curveoffset.h"
 #include "lc_curveoffsetinternal.h"
 #include "lc_hyperbola.h"
+#include "lc_offsetpreviewsnapshot.h"
 #include "lc_parabola.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
@@ -110,6 +111,7 @@ public:
     using RS_PreviewActionInterface::drawPreviewAndHighlights;
     using RS_PreviewActionInterface::m_preview;
     using RS_Snapper::m_infoCursorOverlayData;
+    auto previewCache(const RS_Entity* source) const { return m_previewCache->snapshot(source); }
     const LC_OffsetBatchOutcome& workerReport() const { REQUIRE(m_workerReport); return *m_workerReport; }
 };
 
@@ -1095,6 +1097,65 @@ TEST_CASE("The preview shows the committed geometry, or its box past MaxPreview"
         CHECK(g.previewCount(RS2::EntitySpline) == 0);
         CHECK(g.previewCount(RS2::EntityRefLine) == 4);
     }
+}
+
+TEST_CASE("Offset preview follows in-place changes to a selected source", "[curve-offset][action][preview]") {
+    OffsetFixture f;
+    auto* source = f.addSplinePoints();
+    f.select({source});
+    f.start(0.75, true);
+    f.m_action->setUseCurrentAttributes(false);
+    const auto preview = [&](double x) {
+        f.hoverAt(x, 12.0);
+        REQUIRE(f.m_action->m_preview->count() == 1);
+        const auto* curve = dynamic_cast<const RS_Spline*>(f.m_action->m_preview->first());
+        REQUIRE(curve);
+        return curve;
+    };
+    const auto* first = preview(25.0);
+    const auto start = first->getStartpoint();
+    const auto original = RS_Spline::geometryFingerprint(first->getData());
+    const auto cached = f.m_action->previewCache(source);
+    REQUIRE(cached);
+    REQUIRE(cached->entries.size() == 1);
+    CHECK(RS_Spline::geometryFingerprint(preview(25.0)->getData()) == original);
+    const auto reused = f.m_action->previewCache(source);
+    REQUIRE(reused);
+    CHECK(reused->revision == cached->revision);
+
+    double x = 25.0;
+    SECTION("translation keeps the side and distance") {
+        source->move({5.0, 0.0});
+        x += 5.0;
+        CHECK(preview(x)->getStartpoint().x == Catch::Approx(start.x + 5.0).margin(1e-8));
+    }
+    SECTION("reversing the curve keeps its bounds") {
+        const auto low = source->getMin(), high = source->getMax();
+        source->revertDirection();
+        REQUIRE(source->getMin() == low);
+        REQUIRE(source->getMax() == high);
+        CHECK(RS_Spline::geometryFingerprint(preview(x)->getData()) != original);
+    }
+    SECTION("an attribute edit keeps the geometry") {
+        source->setPen(RS_Pen{RS_Color{200, 20, 20}, RS2::Width13, RS2::DashLine});
+        CHECK(preview(x)->getPen(false) == source->getPen(false));
+    }
+    SECTION("the source has left the document") {
+        REQUIRE(f.m_graphic.removeEntity(source));
+        f.hoverAt(x, 12.0);
+        CHECK(f.m_action->m_preview->isEmpty());
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+        return;
+    }
+    const auto* current = preview(x);
+    const auto geometry = RS_Spline::geometryFingerprint(current->getData());
+    const auto pen = current->getPen(false);
+    f.clickAt(x, 12.0);
+    REQUIRE(f.m_graphic.count() == 2);
+    const auto* committed = dynamic_cast<const RS_Spline*>(f.m_graphic.last());
+    REQUIRE(committed);
+    CHECK(RS_Spline::geometryFingerprint(committed->getData()) == geometry);
+    CHECK(committed->getPen(false) == pen);
 }
 
 TEST_CASE("With current attributes, the preview has the pen the commit gives", "[curve-offset][action]") {

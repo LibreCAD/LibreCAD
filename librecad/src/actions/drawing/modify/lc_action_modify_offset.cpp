@@ -61,7 +61,6 @@
 #include "rs_preview.h"
 #include "rs_polyline.h"
 #include "rs_modification.h"
-#include "rs_settings.h"
 
 namespace {
     bool sameValue(double a, double b) { return std::memcmp(&a, &b, sizeof(a)) == 0; }
@@ -156,7 +155,7 @@ bool LC_ActionModifyOffset::currentContext() const {
 void LC_ActionModifyOffset::selectedSetDestroyed() { detachContext(); }
 
 void LC_ActionModifyOffset::detachContext() {
-    cancelPreparation(); m_previewCache->clear(); m_sourceInputs.reset();
+    cancelPreparation(); clearPreviewSources();
     m_document = nullptr; m_graphic = nullptr; m_keyEntity = nullptr;
     if (m_preview) { m_preview->setParent(nullptr); m_preview->clear(); }
     for (auto* entity : *m_highlight) { entity->setParent(nullptr); entity->clearSelectionFlag(); }
@@ -205,7 +204,6 @@ void LC_ActionModifyOffset::trigger() {
     if (!currentContext() || (m_work && !m_work->preview)) return;
     if (!selectionNeedsWorker()) {
         cancelPreparation();
-        if (m_sourceInputs) { m_previewCache->clear(); m_sourceInputs.reset(); m_previewSources.clear(); }
         LC_ActionModifyBase::trigger(); return;
     }
     const QPointer<LC_ActionModifyOffset> alive(this);
@@ -254,12 +252,7 @@ void LC_ActionModifyOffset::beginPreparation(bool preview) {
         QElapsedTimer elapsed; elapsed.start();
         if (!currentContext() || m_serial == std::numeric_limits<qint64>::max() ||
             m_document->undoStateEpoch() > std::uint64_t(std::numeric_limits<qint64>::max())) return;
-        if (!m_sourceInputs || m_previewSources != m_selectedEntities || !m_sourceInputs->matches(*m_document)) {
-            m_previewCache->clear(); m_sourceInputs.reset();
-            m_sourceInputs = LC_OffsetCreationSources::capture(*m_document, m_selectedEntities);
-            m_previewSources = m_selectedEntities;
-        }
-        if (!m_sourceInputs) throw std::runtime_error("Offset sources exceed owned snapshot admission");
+        if (!refreshPreviewSources()) throw std::runtime_error("Offset sources exceed owned snapshot admission");
         auto work = std::make_shared<Work>(); work->serial = ++m_serial; work->elapsed = elapsed;
         work->document = m_document; work->undoEpoch = m_document->undoStateEpoch(); work->preview = preview;
         work->options = *m_offsetData; work->fixed = m_distanceIsFixed; work->status = getStatus();
@@ -330,24 +323,14 @@ void LC_ActionModifyOffset::completePreparation(const std::shared_ptr<Work>& wor
             auto owners = work->preparation->take();
             for (auto& entity : owners) { m_preview->addEntity(entity.get()); entity.release(); }
         } else {
-            RS_Vector lo{false}, hi{false};
-            for (const auto* entity : std::as_const(batch.entitiesToAdd)) if (entity->hasValidBorders()) {
-                lo = lo.valid ? RS_Vector::minimum(lo, entity->getMin()) : entity->getMin();
-                hi = hi.valid ? RS_Vector::maximum(hi, entity->getMax()) : entity->getMax();
-            }
-            if (lo.valid && hi.valid) {
-                previewRefLine({lo.x, lo.y}, {hi.x, lo.y}); previewRefLine({hi.x, lo.y}, {hi.x, hi.y});
-                previewRefLine({hi.x, hi.y}, {lo.x, hi.y}); previewRefLine({lo.x, hi.y}, {lo.x, lo.y});
-            }
+            previewBounds(batch.entitiesToAdd);
         }
         if (work->status == SetPosition && m_showRefEntitiesOnPreview) {
             previewRefPoint(work->options.coord); previewRefSelectablePoint(work->options.sideFallback);
             previewRefLine(work->options.coord, work->options.sideFallback);
         }
         m_guardTimer->stop();
-        if (isInfoCursorForModificationEnabled()) for (const auto& source : report->sources) if (!source.complete()) {
-            appendInfoCursorZoneMessage(source.succeeded() ? stopReason(source) : failureReason(source, true), 2, false); break;
-        }
+        showPreviewStatus(*report);
         if (!alive || m_work != work) return;
         drawPreview();
         if (!alive || m_work != work) return;
@@ -451,8 +434,7 @@ bool LC_ActionModifyOffset::isInVisualSnapStatus(const int status) {
 bool LC_ActionModifyOffset::doTriggerModifications(LC_DocumentModificationBatch& ctx) {
     promoteNativeSources(m_selectedEntities);
     // the sources may be replaced: what the preview kept for them is dropped
-    m_previewCache->clear();
-    m_previewSources.clear();
+    clearPreviewSources();
     m_pendingOutcome = std::make_unique<LC_OffsetBatchOutcome>(RS_Modification::offsetWithOutcome(
         *m_offsetData, m_selectedEntities, false, LC_OffsetBatchLimits{}, ctx));
     return m_pendingOutcome->anySourceSucceeded();
@@ -761,89 +743,9 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
 void LC_ActionModifyOffset::finish() {
     cancelPreparation();
     m_pendingOutcome.reset();
-    m_previewCache->clear();
-    m_previewSources.clear();
-    m_sourceInputs.reset();
+    clearPreviewSources();
     if (currentContext()) LC_ActionModifyBase::finish();
     else { m_finished = true; setFinished(); }
-}
-
-std::size_t LC_ActionModifyOffset::maxPreviewDetail() {
-    const int configured = LC_GET_ONE_INT("Appearance", "MaxPreview", 100);
-    return configured > 0 ? static_cast<std::size_t>(configured) : 0;
-}
-
-void LC_ActionModifyOffset::previewOffset() {
-    if (!currentContext() || (m_work && !m_work->preview)) return;
-    if (selectionNeedsWorker()) { beginPreparation(true); return; }
-    cancelPreparation();
-    if (m_sourceInputs) { m_previewCache->clear(); m_sourceInputs.reset(); m_previewSources.clear(); }
-    promoteNativeSources(m_selectedEntities);
-    // made on every mouse move: with preview limits, and from what was made
-    // before for the same sources, side and distance
-    if (m_previewSources != m_selectedEntities) {
-        m_previewCache->clear();
-        m_previewSources = m_selectedEntities;
-    }
-    LC_DocumentModificationBatch ctx;
-    const LC_OffsetBatchOutcome outcome = RS_Modification::offsetWithOutcome(
-        *m_offsetData, m_selectedEntities, true, LC_OffsetBatchLimits::preview(), ctx, m_previewCache.get());
-    if (ctx.entitiesToAdd.isEmpty()) {
-        // no acceptable offset now: the preview stays empty, and says why
-        if (isInfoCursorForModificationEnabled()) {
-            for (const LC_OffsetSourceOutcome& source : outcome.sources) {
-                if (!source.succeeded()) {
-                    appendInfoCursorZoneMessage(failureReason(source, true), 2, false);
-                    break;
-                }
-            }
-        }
-        return;
-    }
-    if (isInfoCursorForModificationEnabled()) {
-        // some copies are drawn: say why the others are not
-        for (const LC_OffsetSourceOutcome& source : outcome.sources) {
-            if (!source.complete()) {
-                appendInfoCursorZoneMessage(source.succeeded() ? stopReason(source) : failureReason(source, true), 2,
-                                            false);
-                break;
-            }
-        }
-    }
-    if (static_cast<std::size_t>(ctx.entitiesToAdd.size()) <= maxPreviewDetail()) {
-        if (ctx.setActivePen && m_document != nullptr) {
-            // the pen the commit will give them
-            const RS_Pen pen = m_document->getActivePen();
-            for (RS_Entity* e : std::as_const(ctx.entitiesToAdd)) {
-                e->setPen(pen);
-            }
-        }
-        previewEntitiesToAdd(ctx); // the preview adopts each entity once
-        return;
-    }
-    // More output than the preview may draw in detail: draw its bounding box
-    // instead, from entities the preview never adopts. The committed offset is
-    // the same either way.
-    RS_Vector lo{false};
-    RS_Vector hi{false};
-    for (RS_Entity* e : std::as_const(ctx.entitiesToAdd)) {
-        e->calculateBorders();
-        const RS_Vector a = e->getMin();
-        const RS_Vector b = e->getMax();
-        if (a.valid && b.valid && std::isfinite(a.x) && std::isfinite(a.y) && std::isfinite(b.x) &&
-            std::isfinite(b.y)) {
-            lo = lo.valid ? RS_Vector::minimum(lo, a) : a;
-            hi = hi.valid ? RS_Vector::maximum(hi, b) : b;
-        }
-    }
-    qDeleteAll(ctx.entitiesToAdd);
-    ctx.entitiesToAdd.clear();
-    if (lo.valid && hi.valid) {
-        previewRefLine({lo.x, lo.y}, {hi.x, lo.y});
-        previewRefLine({hi.x, lo.y}, {hi.x, hi.y});
-        previewRefLine({hi.x, hi.y}, {lo.x, hi.y});
-        previewRefLine({lo.x, hi.y}, {lo.x, lo.y});
-    }
 }
 
 void LC_ActionModifyOffset::onMouseMoveEventSelected(const int status, const LC_MouseEvent* e) {
