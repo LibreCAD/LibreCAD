@@ -254,9 +254,15 @@ jobs:
           modules: 'qt5compat qtpdf'
           arch: 'clang_64'
 
-      - name: Install boost dependencies
+      - name: Install Boost headers
         run: |
-          brew install boost
+          archive="$RUNNER_TEMP/boost_1_87_0.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.gz -o "$archive"
+          echo "f55c340aa49763b1925ccf02b2e83f35fdcf634c9d5164a2acb87540173c741d  $archive" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/boost/include"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/boost/include" --strip-components=1 boost_1_87_0/boost
+          test -f "$RUNNER_TEMP/boost/include/boost/version.hpp"
 
       # XProtect can cause random failures if it decides that the DMG we create
       # during the packaging phase is malware.
@@ -283,6 +289,7 @@ jobs:
           QMAKE_OPTS: QMAKE_APPLE_DEVICE_ARCHS=arm64 QMAKE_APPLE_DEVICE_ARCHS+=x86_64
         run: |
           DMG_NAME="LibreCAD-$(git describe --always)-universal.dmg"
+          export QMAKE_OPTS="$QMAKE_OPTS BOOST_DIR=$RUNNER_TEMP/boost"
           scripts/build-osx.sh \
             --deployment-target="$MACOSX_DEPLOYMENT_TARGET" \
             --sign-mode=adhoc \
