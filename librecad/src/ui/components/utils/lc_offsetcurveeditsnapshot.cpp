@@ -460,7 +460,9 @@ struct LC_OffsetCreationSources::Data {
     RS_Layer* documentLayer = nullptr;
     // Destroy frozen entities before their privately owned layer registry.
     RS_Graphic frozen;
-    QList<RS_Entity*> topLevel, roots, sources, originals;
+    // Any change to the document's own list, whatever its size, ends the match.
+    std::uint64_t listRevision;
+    QList<RS_Entity*> roots, sources, originals;
     std::vector<Node> nodes;
     std::vector<Layer> layers;
     std::vector<NestedOwner> nestedOwners;
@@ -471,13 +473,13 @@ struct LC_OffsetCreationSources::Data {
     bool nestedLimit = false;
     bool worker = false;
     std::size_t bytes = 0;
-    explicit Data(RS_Document& doc) : document(&doc), documentLifetime(doc.watchLifetime()) {
+    explicit Data(RS_Document& doc)
+        : document(&doc), documentLifetime(doc.watchLifetime()), listRevision(doc.entityListRevision()) {
         const RS_Entity* ancestor = &doc;
         for (unsigned i = 0; ancestor && i < 64; ++i, ancestor = ancestor->getParent())
             if ((graphic = const_cast<RS_Graphic*>(dynamic_cast<const RS_Graphic*>(ancestor)))) break;
         if (graphic) graphicLifetime = graphic->watchLifetime();
         activeLayer = graphic ? graphic->getActiveLayer() : nullptr; documentLayer = doc.getLayer(false);
-        for (auto* root : doc) topLevel.append(root);
     }
     bool charge(std::size_t count, std::size_t width = 1) {
         if (count > (MaximumBytes - bytes)/width) return false;
@@ -575,18 +577,19 @@ LC_OffsetCreationSources::~LC_OffsetCreationSources() = default;
 
 std::shared_ptr<LC_OffsetCreationSources> LC_OffsetCreationSources::capture(RS_Document& document,
     const QList<RS_Entity*>& selection) {
-    if (selection.isEmpty() || selection.size() > 4096 || !document.isOwner() || document.size() > 262144) return {};
+    if (selection.isEmpty() || selection.size() > 4096 || !document.isOwner()) return {};
     auto d = std::make_unique<Data>(document); if (!d->graphic) return {};
+    // Addresses are only compared until the document lists them; the scan stops at the last one.
     std::set<RS_Entity*> missing(selection.begin(), selection.end());
     std::map<RS_Entity*, RS_Entity*> rootOf;
-    for (auto* root : d->topLevel) if (missing.erase(root)) rootOf.emplace(root, root);
-    std::size_t searchedChildren = 0;
-    for (auto* candidate : d->topLevel) {
+    for (auto* root : document) {
+        if (missing.empty()) break;
+        if (missing.erase(root)) rootOf.emplace(root, root);
+    }
+    for (auto* candidate : document) {
         if (missing.empty()) break;
         const auto* container = dynamic_cast<const RS_EntityContainer*>(candidate);
         if (!container || (!dynamic_cast<const RS_Polyline*>(candidate) && !dynamic_cast<const LC_OffsetCurve*>(candidate))) continue;
-        if (container->size() > MaximumNodes - searchedChildren) return {};
-        searchedChildren += container->size();
         for (auto* child : *container) if (missing.erase(child)) rootOf.emplace(child, candidate);
     }
     if (!missing.empty()) return {};
@@ -670,9 +673,9 @@ bool LC_OffsetCreationSources::matchesNested(const RS_Document& document, const 
 bool LC_OffsetCreationSources::matchesImpl(const RS_Document& document, const RS_Entity* ownedLimit) const {
     const auto& d = *m_data;
     if (d.documentLifetime.expired() || d.graphicLifetime.expired() ||
-        ownedLimit != d.detachedLimit || &document != d.document || !document.isOwner() || document.count() != d.topLevel.size() ||
+        ownedLimit != d.detachedLimit || &document != d.document || !document.isOwner() ||
+        document.entityListRevision() != d.listRevision ||
         document.getLayer(false) != d.documentLayer || d.graphic->getActiveLayer() != d.activeLayer) return false;
-    int index = 0; for (auto* member : document) if (member != d.topLevel[index++]) return false;
     for (const auto& layer : d.layers) {
         if (!d.graphic->RS_Graphic::getLayerList()->contains(layer.live) || layer.live->getName() != layer.name ||
             !samePen(layer.live->getPen(), layer.pen) || layer.live->isLocked() != layer.locked ||

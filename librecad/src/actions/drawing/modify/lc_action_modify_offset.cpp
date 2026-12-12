@@ -188,12 +188,9 @@ bool LC_ActionModifyOffset::selectionNeedsWorker() const {
             return true;
     }
     if (missing.empty()) return false;
-    std::size_t searched = 0;
     for (auto* entity : *m_document) {
         const auto* container = dynamic_cast<const RS_EntityContainer*>(entity);
         if (!container || (!dynamic_cast<const RS_Polyline*>(entity) && !dynamic_cast<const LC_OffsetCurve*>(entity))) continue;
-        if (container->size() > LC_OffsetCreationSources::MaximumNodes - searched) return true;
-        searched += container->size();
         for (const auto* child : *container) if (missing.erase(child) && dynamic_cast<const LC_OffsetCurve*>(entity)) return true;
         if (missing.empty()) return false;
     }

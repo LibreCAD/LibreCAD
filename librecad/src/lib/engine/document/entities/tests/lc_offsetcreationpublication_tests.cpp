@@ -17,6 +17,7 @@
 #include "rs_graphic.h"
 #include "rs_layer.h"
 #include "rs_line.h"
+#include "rs_point.h"
 #include "rs_polyline.h"
 
 namespace {
@@ -600,4 +601,30 @@ TEST_CASE("Offset creation source metadata shares a bounded clone allowance acro
     REQUIRE(LC_OffsetCreationSources::capture(f.graphic, {sources[0]}));
     CHECK_FALSE(LC_OffsetCreationSources::capture(f.graphic, sources));
     CHECK(f.graphic.count() == 6); CHECK(f.graphic.countUndoCycles() == 0);
+}
+
+TEST_CASE("Offset creation sources capture in a drawing of any size and end on any change to its list",
+          "[lc-offsetcurve][creation-sources][limit]") {
+    Fixture f;
+    // More vertices than one snapshot holds come before the selected segment's own polyline.
+    auto* large = new RS_Polyline(&f.graphic);
+    for (int i = 0; i < int(LC_OffsetCreationSources::MaximumNodes) + 2; ++i) large->addVertex({double(i), -5});
+    f.graphic.addEntity(large);
+    for (int i = 0; i < 262144; ++i) f.graphic.addEntity(new RS_Point(&f.graphic, RS_Vector{double(i), 5}));
+    auto* polyline = f.polyline();
+    auto* ellipse = new RS_Ellipse(&f.graphic, RS_EllipseData{{0, 0}, {4, 0}, .5, 0, 0, false});
+    ellipse->setLayer(f.graphic.getActiveLayer()); f.graphic.addEntity(ellipse);
+    REQUIRE(f.graphic.count() > 262144);
+
+    auto inputs = LC_OffsetCreationSources::capture(f.graphic, {polyline->entityAt(1), ellipse});
+    REQUIRE(inputs); CHECK(inputs->needsWorker());
+    CHECK(inputs->originals() == QList<RS_Entity*>{polyline->entityAt(1), ellipse});
+    CHECK(inputs->matches(f.graphic));
+
+    auto added = f.added(); auto* address = added.get(); address->setParent(&f.graphic);
+    f.graphic.addEntity(added.release());
+    CHECK_FALSE(inputs->matches(f.graphic));
+    REQUIRE(f.graphic.removeEntity(address));
+    CHECK_FALSE(inputs->matches(f.graphic)); // The same members again, but the list changed in between.
+    CHECK(LC_OffsetCreationSources::capture(f.graphic, {ellipse}));
 }
