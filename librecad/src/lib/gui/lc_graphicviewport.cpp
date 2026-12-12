@@ -840,7 +840,7 @@ void LC_GraphicViewport::zoomPrevious() {
  */
 void LC_GraphicViewport::saveView() {
     if (m_graphic != nullptr) {
-        if (m_modifyOnZoom) {
+        if (m_modifyOnZoom && !isPrintPreview()) {
             m_graphic->setModified(true);
         }
     }

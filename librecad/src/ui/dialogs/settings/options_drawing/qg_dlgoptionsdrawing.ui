@@ -2027,6 +2027,23 @@
           </widget>
          </item>
          <item>
+          <widget class="QToolButton" name="tbRemove">
+           <property name="toolTip">
+            <string>Remove line type</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/remove.lci</normaloff>:/icons/remove.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QToolButton" name="tbEdit">
            <property name="toolTip">
             <string>Edit line type</string>
@@ -2037,6 +2054,23 @@
            <property name="icon">
             <iconset resource="../../../../../res/icons/icons.qrc">
              <normaloff>:/icons/attributes.lci</normaloff>:/icons/attributes.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="tbRename">
+           <property name="toolTip">
+            <string>Rename line type</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/rename_active_block.lci</normaloff>:/icons/rename_active_block.lci</iconset>
            </property>
            <property name="autoRaise">
             <bool>false</bool>

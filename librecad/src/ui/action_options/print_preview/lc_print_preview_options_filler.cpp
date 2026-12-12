@@ -85,8 +85,7 @@ void LC_PrintPreviewOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer
                       const RS_Graphic* graphic = action->getActionContext()->getGraphic();
                       return graphic->getPlotSettings()->getPagesNumHoriz();
                   }, [action, this](const int& v) -> void {
-                      const RS_Graphic* graphic = action->getActionContext()->getGraphic();
-                      graphic->getPlotSettings()->setPagesNum(v, -1);
+                      action->setPagesNum(v, -1);
                       notifyDrawingOptionsChanged();
                   }, container);
 
@@ -94,8 +93,7 @@ void LC_PrintPreviewOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer
                       const RS_Graphic* graphic = action->getActionContext()->getGraphic();
                       return graphic->getPlotSettings()->getPagesNumVert();
                   }, [action, this](const int& v) -> void {
-                      const RS_Graphic* graphic = action->getActionContext()->getGraphic();
-                      graphic->getPlotSettings()->setPagesNum(-1, v);
+                      action->setPagesNum(-1, v);
                       notifyDrawingOptionsChanged();
                   }, container);
 

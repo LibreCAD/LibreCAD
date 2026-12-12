@@ -53,16 +53,14 @@ LC_PrintPreviewOptionsWidget::LC_PrintPreviewOptionsWidget():ui(new Ui::LC_Print
     connect(ui->cFixed, &QCheckBox::clicked, this, &LC_PrintPreviewOptionsWidget::onScaleFixedClicked);
     connect(ui->bScaleLineWidth, &QPushButton::toggled, this, &LC_PrintPreviewOptionsWidget::onScaleLineClicked);
     connect(ui->bBlackWhite, &QPushButton::toggled, this, &LC_PrintPreviewOptionsWidget::onBlackWhiteClicked);
-    connect(ui->cbScale->lineEdit(), &QLineEdit::editingFinished, [this] {
-        ui->cbScale->blockSignals(true);
-        scale(ui->cbScale->currentText());
-        ui->cbScale->blockSignals(false);
+    // Refreshing the toolbar must not turn a fitted scale into a manual one.
+    connect(ui->cbScale->lineEdit(), &QLineEdit::editingFinished, this, [this] {
+        if (ui->cbScale->lineEdit()->isModified()) {
+            ui->cbScale->lineEdit()->setModified(false);
+            scale(ui->cbScale->currentText());
+        }
     });
-    connect(ui->cbScale, &QComboBox::currentIndexChanged, [this](const int index) {
-        ui->cbScale->blockSignals(true);
-        scale(ui->cbScale->itemText(index));
-        ui->cbScale->blockSignals(false);
-    });
+    connect(ui->cbScale, &QComboBox::textActivated, this, [this](const QString& text) { scale(text); });
 
     // connect(ui->cbScale, &QComboBox::currentIndexChanged, this, &LC_PrintPreviewOptionsWidget::onScaleIndexChanged);
     connect(ui->bFit, &QPushButton::clicked, this, &LC_PrintPreviewOptionsWidget::onFitClicked);
@@ -369,15 +367,8 @@ void LC_PrintPreviewOptionsWidget::scale(const QString& newScale, const bool for
         if (!parseOk) {
             m_action->printWarning(tr("Invalid scale provided"));
         }
-        else {
-            if (std::abs(factor - m_action->getScale()) > PRINT_SCALE_STEP) {
-                if (m_action->setScale(factor, true)) {
-                    updateScaleBox(factor);
-                }
-            }
-            else {
-                updateScaleBox(factor);
-            }
+        else if (m_action->setScale(factor, true)) {
+            updateScaleBox(factor);
         }
     }
 }

@@ -286,7 +286,7 @@ void LC_Printing::print(QC_MDIWindow &mdiWindow, PrinterType printerType) {
         QRectF paperRect = printer.paperRect(QPrinter::Millimeter);
         RS_Vector printerSizeMm{paperRect.width(), paperRect.height()};
         if (bStartPrinting && (!equalPaperSize(printerSizeMm, paperSizeMm) || !equalMargins(paperMargins))) {
-            QMarginsF printerMargins = printer.pageLayout().margins();
+            QMarginsF printerMargins = printer.pageLayout().margins(QPageLayout::Millimeter);
             QMessageBox msgBox(&mdiWindow);
             msgBox.setWindowTitle(QObject::tr("Paper settings"));
             msgBox.setText(QObject::tr("Paper size and/or margins have been changed!"));
@@ -330,14 +330,13 @@ void LC_Printing::print(QC_MDIWindow &mdiWindow, PrinterType printerType) {
             switch (answer) {
                 case QMessageBox::Yes:
                     ps->setPaperSize(RS_Units::convert(printerSizeMm, RS2::Millimeter, unit));
-                    ps->setMarginsInMm(printMarginsLeft, printMarginsTop, printMarginsRight, printMarginsBottom);
+                    graphic->setActiveLayoutMargins(printMarginsLeft, printMarginsTop, printMarginsRight, printMarginsBottom);
                     break;
                 case QMessageBox::No:
                     break;
                 case QMessageBox::Cancel:
-                    bStartPrinting = false;
-                    break;
                 default:
+                    bStartPrinting = false;
                     break;
             }
         }

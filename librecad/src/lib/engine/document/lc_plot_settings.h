@@ -148,6 +148,10 @@ public:
         return m_paperScaleFixed;
     }
 
+    // An explicit preview edit survives reopening even when the scale is unlocked.
+    bool hasManualPrintLayout() const { return m_manualPrintLayout; }
+    void setManualPrintLayout(bool manual) { m_manualPrintLayout = manual; }
+
     RS2::PaperFormat getPaperFormat(bool* landscape) const;
     void setPaperFormat(RS2::PaperFormat format, bool landscape);
     void setPaperLandscape(bool landscape);
@@ -215,6 +219,7 @@ private:
 
     //if set to true, will refuse to modify paper scale
     bool m_paperScaleFixed = false;
+    bool m_manualPrintLayout = false;
 
     QString plotViewName; /*!< Plot view name, code 6 */
 

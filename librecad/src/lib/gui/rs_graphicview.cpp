@@ -422,6 +422,7 @@ bool RS_GraphicView::isPrintPreview() const {
 
 void RS_GraphicView::setPrintPreview(const bool pv) {
     m_printPreview = pv;
+    m_viewport->setPrintPreview(pv);
 }
 
 void RS_GraphicView::setLineWidthScaling(const bool state) const {
