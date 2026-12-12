@@ -23,7 +23,7 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-12-04. [Issue #2961][issue] · [Draft PR #3193][pr]
+Updated 2026-12-12. [Issue #2961][issue] · [Draft PR #3193][pr]
 
 Issue #2961 asks for an ellipse offset that can be edited without exposing a
 large set of spline control points. The PR adds that editing model, broadens
@@ -33,10 +33,13 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `f603df1be7ea1352a4264f92b3856eab5f96e940` | Published periodic hatch conversion, DWG alignment, weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Preview implementation | `d12ab6507` | Invalidate stale direct results on a source change. The combined ledger remains at 26/63 milestones and 7/21 gates. |
+| View regression and test organization | `eedca0f12` | Share event setup and test the same-side refusal. No further gate credit. See [preview evidence](#direct-preview-freshness). |
 
-
-The latest published code/test head was `f603df1be7ea1352a4264f92b3856eab5f96e940`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+These commits build on `804b1d5fb`. Its merge base with master `b338396c2` was
+`5cb41b686`. The simulated merge with the updated code is clean. Recheck live
+refs and CI on the PR. See the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots)
+for historical candidate identities. DWG remains mandatory in every build.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +280,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `f603df1be7ea1352a4264f92b3856eab5f96e940`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Verify the current PR branch against the snapshot above. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -857,7 +860,34 @@ reconstruction and persistence with correct derivative units, or refuse
 without changing the source. Check representability at each external boundary;
 the primitive alone does not make Explode, hatch or offset complete.
 
-**Direct preview freshness follow-up:** a separate action witness moves an `LC_SplinePoints` source in place with its public `move` method while the Offset action is active; hovering again on the same side and distance reuses the old preview because the synchronous cache key is pointer/side/distance. Reproduction patch `/private/tmp/offset3193-stale-preview-witness.patch` SHA-256 `1eecec9016803c74c7322a36535c3a25c7ab6e28d6afb57550566c862f6f2e05`; failing log `0a4cd051f6385ce6e133c9bc4b19f5b96fc669249c0444334bfa53d2d3112398`. Ordinary property editing normally replaces the object, so normal UI reachability remains unproven. Before reusing direct previews, validate a bounded source and document snapshot for every supported built-in kind, with a no-cache fallback only after selected addresses are proven live; unsupported subclasses, failed capture and oversized inputs must not cause stale-address dereferences. Refuse preview if membership cannot be established. Keep worker frozen-source keys and direct live-source keys separate; invalidate before releasing owners, and revalidate after generation before display. Exercise unchanged cache hits, in-place changes including same bounds, source deletion/reentry, selection and metadata changes, polyline children and worker transitions; measure hover cost. The updated unshipped guard `/private/tmp/offset3193-preview-guard-prototype.patch` (SHA-256 `1e6834f2a58c2318a006ab90118fec67a5444fda01426c5734e308bdfd2c18fd`) checks liveness before promotion and passes a four-case Release overlay (52 assertions) including the stale-move witness, unchanged reuse, unsupported subclass and removed selection. Tests patch SHA-256 `7b249d481ca0695147a88689758fd8bf699ebc2c6108b2f2db5c8d2bf0d560db`; log `9ad0dd40a76f04728d897f662143b1e0333063f77dfaefe8b24bf4002ef30c44`. Address reuse, callback and action lifetime, exception cleanup, exact-type metadata, all-family coverage, worker transitions, performance and sanitizer qualification remain open; do not transplant the prototype yet. A later frozen-source experiment `/private/tmp/offset3193-preview-frozen-source-prototype.patch` (SHA-256 `59e645665ea4590518416b671d97a527d7816b865fb3be865f651d9cbe71a4c1`; test patch `c72c3abd4c30ede4e4ed6fca4919777337890527db5142797373e5e17a1272b7`) passed 9,200 assertions / 60 action and worker cases in a Release overlay, including reselected same-address replacement and same-bounds mutation. It remains unsafe for partial preview adoption after an exception and for source/action deletion during custom callbacks; keep it unshipped pending transactional ownership, pre-dereference exact-type/liveness checks, full source-family and sanitizer qualification. A later atomic-adoption scratch uses `replaceOwnedEntities` and passes 9,210 assertions / 61 action/worker cases, but custom-source callbacks, descendants and retirement reentry remain unqualified. Production/test patches are `/private/tmp/offset3193-preview-atomic-adoption-prototype.patch` and `/private/tmp/offset3193-preview-atomic-adoption-tests.patch`, SHA-256 `0009ab0dd9334a5ba9dee4baa4576af2318092f00f9fc2089e7ededa64796b8e` / `93a219df6d2a51f971382b7baa828049c7e0fffaacefd1e8cd367060bd56b730`. Three exploratory 100-hover trials measured 4-point baseline 3.13–3.23 ms versus 3.79–3.84 ms and 200-point baseline 67.2–68.5 ms versus 71.7–72.3 ms on one host; these are not performance guarantees.
+#### Direct preview freshness
+
+The [direct action test](../librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_tests.cpp)
+checks stable cache hits, movement, reversal at unchanged bounds, pen changes,
+source removal and agreement with the committed spline. The [view tests](../librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp)
+send mouse events on both sides after a controlled in-place edit. With the
+`804b1d5fb` action, 6 of 126 assertions failed across the two regressions.
+The old action reused the earlier success when the new curve exceeded the
+fit budget. Normal property editing generally replaces the source. A user
+gesture that mutates this same object is still unconfirmed.
+
+The [preview implementation](../librecad/src/actions/drawing/modify/lc_action_modify_offset_preview.cpp)
+checks the existing bounded document and source snapshot before reuse.
+Direct requests use the live selection after membership checks, bypassing
+the cache when snapshot admission fails. Worker requests still require
+owned inputs. Both paths share bounds and failure reporting.
+
+DWG-enabled macOS Release and ASan/UBSan passed all 274 action-target
+cases (3,299,383 assertions, all 273 prior names retained), the 23 publication
+cases (762 assertions) and the batch allocation-failure executable. Leak
+detection was off. Release passed both focused CTests. qmake compiled both
+changed application units with DWG enabled.
+
+Keep preview publication open. Prove atomic detail and reference handoff,
+retirement and safe reentry under allocation failure, document replacement
+and teardown. Exercise address reuse, mixed selections, transitions between
+direct and worker paths, and large-drawing hover cost. Earlier experiments
+and their checksums remain in the [baseline notes](https://github.com/LibreCAD/LibreCAD/blob/804b1d5fb2c983eee5cc2cc0968dff33c0f1e079/docs/plan_offset_curve_2961.md#L860).
 
 **Quadratic tangent budget classification:** `2b353d3d9984fb0f649a1b1293021bee2af4101b` moves the generation pair-budget decision after bounded endpoint and tangent validation, so eligible inputs below the separate global work cap report `InvalidSource` for a mismatched endpoint or direction and `LimitExceeded` for an otherwise valid over-budget source. Inputs exceeding the global cap may still refuse before these checks. On macOS arm64 Release the registered direct/worker/document CTests passed 3/3; direct 35 assertions, worker 18, document 121, and full `[LC_SplinePoints]~[.slow]` 5,296 / 58. The document test exercises preview and a sibling's commit/undo/redo, not the interactive UI. CTest/direct/worker/document/spline log SHA-256 `50fbd85c998a1a01d30491e0c1febca0fb5295541c01ef1edbaf0d77409645ed`, `f1d5103e452042ba14e47f77acf53e382a76ea27c290e3de1e5a4d9c26a71abc`, `14ff4f7b5ff0adfdb5210d22ee9f6d22c09e957710c0022bd7e24c9c2c8e2315`, `60ff1085e325701633e2acd20c245969ddb707f8200084ae3f9da8272be88b69`, `a2afff15cf5b4f1fc9121b556febd8e555f75857fdbfb8a0c94ed746c6c5f9c8`. Source-equivalent scoped ASan/UBSan overlays passed direct 35 and document 121 assertions; log SHA-256 `ce0b34ffc7ebaaf750068cff9f07a36cadf1adf483527ae1061278bfcba084ea` / `d941be0027b2814ef848737ff44914be923952d328e4425c3f8580f0628b795c`, leak detection disabled. They reuse older unrelated objects, so do not qualify a clean same-SHA sanitizer build.
 
