@@ -2984,7 +2984,7 @@ S1–S3 are complete for their recorded candidates. Their contracts, test matric
 - **Trim:** U1.a's durable inventory is
   [docs/offset_curve_trim_observation_inventory.md](offset_curve_trim_observation_inventory.md),
   with copied, hash-checked receipts under
-  `docs/testdata/offset_curve_trim_triage_20261129/`. Maintainers still
+  [`docs/testdata/offset_curve_trim_triage_20261129/`](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/testdata/offset_curve_trim_triage_20261129) (kept at the PR's commit, not in the tree). Maintainers still
   disposition each original intermittent miss using that inventory and the
   [historical ledger][prior-roadmap]. The typed-source Trim Two modes and their
   existing profile receipts cover the rational degree-6 spline and hyperbola
@@ -3143,7 +3143,7 @@ No aggregate milestone or subplan closes.
 
 ### Earlier rebase receipt
 
-The earlier rebase method, mapping and receipts are retained in the [completed-work archive](offset_curve_2961_completed_gates.md#earlier-rebase-receipt). The latest mapping is in `docs/offset_curve_2961_rebase_map.txt`.
+The earlier rebase method, mapping and receipts are retained in the [completed-work archive](offset_curve_2961_completed_gates.md#earlier-rebase-receipt). The latest mapping is in [`docs/offset_curve_2961_rebase_map.txt`](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/offset_curve_2961_rebase_map.txt).
 
 ### Final-candidate validation matrix
 

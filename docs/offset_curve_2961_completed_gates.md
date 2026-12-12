@@ -56,7 +56,7 @@ The first rebase onto `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` is historical.
 After master advanced by two commits, the requested second rebase onto the then-current
 `origin/master` `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975` completed and was
 published as `d7153f6f9052f488504f08f7051d195fc4d76268`; GitHub now reports the
-draft open, mergeable and based on that same master SHA at that historical snapshot. A subsequent local rebase uses `98c81a6ab3c472276e8a8006237ac1e35addd1f8` as its base; see `docs/offset_curve_2961_rebase_map.txt` for old and new identities. Recheck remote refs before publication. F1.a–F1.c remain complete for their recorded acceptance, while exact-head validation and review remain open. The standalone
+draft open, mergeable and based on that same master SHA at that historical snapshot. A subsequent local rebase uses `98c81a6ab3c472276e8a8006237ac1e35addd1f8` as its base; see [`docs/offset_curve_2961_rebase_map.txt`](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/offset_curve_2961_rebase_map.txt) for old and new identities. Recheck remote refs before publication. F1.a–F1.c remain complete for their recorded acceptance, while exact-head validation and review remain open. The standalone
 source copy under `/private/tmp/offset-3193-current` has mixed revisions; its
 sibling source files are unsuitable as a build baseline. Use the clean checkout
 of the latest PR branch for new implementation. Keep the [design
@@ -71,7 +71,7 @@ S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`, its
 implementation chain, the S3 entry head `cf5595604a383064891c494ff8fa817b51d3b82d`,
 and the latest pre-rebase cache heads are historical snapshots; the current
 rebase rewrote some SHAs. The patch-equivalent mapping is in
-`docs/offset_curve_2961_rebase_map.txt`; pre-rebase exact-SHA receipts remain
+[`docs/offset_curve_2961_rebase_map.txt`](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/offset_curve_2961_rebase_map.txt); pre-rebase exact-SHA receipts remain
 provenance and receive no current-head credit where the acceptance rule names
 the exact candidate. S1.b defines and implements the wrapped-closed `setKnot`
 contract. Release and scoped
@@ -109,7 +109,7 @@ not a substitute for testing the rebased SHA.
 | `bb8c08945` / `f5c11e8a1` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | S1.a. `Changed open knot edits validate atomically and invalidate fit data`: 39 assertions passed. Full `[RS_Spline]`: 1,193 assertions in 35 cases passed. Scoped ASan/UBSan build, leak detection disabled. |
 | `e9f34e45b` / `bb8c08945` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | No milestone change. Expanded the milestone ledger and sub-plans, added the durable refusal-inventory fixture, and pointed default inventory runners at it. Verification: 94 inventory, 23 suite-worker and 5 roadmap-parser tests passed. |
 | `00a316a7b` / `e9f34e45b` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | No milestone change. Added commit-sized spline sub-plans and clarified that each accepted commit carries its updated percentage. |
-| `52825ab20` / `47c51369c` — local rebase candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 2/9 (22.2%) | **3/63 (4.8%)** | F1.a and F1.b. Fetched and recorded both heads; rebase completed with merge topology preserved. The range-diff matched all 4,764 non-merge commits; 14 SHAs were rewritten with matching patches. Fifteen first-parent merges matched in order; one merge SHA changed. Ancestry, worktree and feature diff checks passed. See the [rebase map](offset_curve_2961_rebase_map.txt). The candidate was then published as `474a6124d`. |
+| `52825ab20` / `47c51369c` — local rebase candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 2/9 (22.2%) | **3/63 (4.8%)** | F1.a and F1.b. Fetched and recorded both heads; rebase completed with merge topology preserved. The range-diff matched all 4,764 non-merge commits; 14 SHAs were rewritten with matching patches. Fifteen first-parent merges matched in order; one merge SHA changed. Ancestry, worktree and feature diff checks passed. See the [rebase map](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/offset_curve_2961_rebase_map.txt). The candidate was then published as `474a6124d`. |
 | `474a6124d` / `47c51369c` — pushed rebased candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | F1.a, F1.b and F1.c; gate F1 is closed. GitHub confirmed head `474a6124dd80ff5ce75a6849ef56abe902743598`, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`, open/draft and mergeable. Mapping is recorded; exact-head CI is pending. |
 | `3f701e5fe` / `474a6124d` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Recorded publication of the rebased candidate and closed F1.c. Exact-head CI and final-candidate validation remain open. |
 | `b4a87807c` / `3f701e5fe` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Added 28 ordered implementation packets, S2 display break contract and witnesses, and a complete per-commit progress template. `git diff --check` passed; no tests run for this plan-only change. |
@@ -1072,7 +1072,7 @@ returned the fetched master SHA, the worktree was clean, and
 changed and every paired patch matched; 4,750 non-merge commits retain their
 SHA. All 15 first-parent merge commits matched in order; one merge commit was
 recreated. The feature diff contains 489 paths before and after rebase. The
-changed commit IDs are listed in the [rebase map](offset_curve_2961_rebase_map.txt).
+changed commit IDs are listed in the [rebase map](https://github.com/LibreCAD/LibreCAD/blob/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/offset_curve_2961_rebase_map.txt).
 
 The two merge conflicts were resolved by retaining the current master's
 `DetectMsixChanges` dependency and conditional for macOS packaging while
