@@ -540,6 +540,35 @@ TEST_CASE("Built native offset helper qualifies computations and one-request pro
         helper.reject(frame, {QStringLiteral("--protocol=5")});
         helper.reject(frame, {QStringLiteral("--protocol=7")});
         helper.reject({}, {QStringLiteral("--protocol=8"), QStringLiteral("extra")});
+
+        INFO("--batch answers every frame in order, and refuses what one frame would refuse");
+        const QStringList batch{QStringLiteral("--protocol=8"), QStringLiteral("--batch")};
+        const Req::Request second{{Token.requestId + 1, Token.generation, Token.sourceRevision, Token.undoEpoch},
+            Req::Generate{definition(), {}, {}}};
+        const auto secondFields = Req::encode(second);
+        REQUIRE(secondFields);
+        const auto answered = helper.exchange(frame + Wire::encode(*secondFields), batch);
+        INFO("helper stderr: " << answered.diagnostic.toStdString());
+        REQUIRE(answered.status == QProcess::NormalExit);
+        REQUIRE(answered.code == 0);
+        Wire::Sequence replies;
+        REQUIRE(replies.append(answered.output));
+        const auto messages = replies.finish();
+        REQUIRE(messages.size() == 2);
+        for (std::size_t i = 0; i < 2; ++i) {
+            const auto reply = Reply::decode(messages[i].fields, i ? second : request);
+            REQUIRE(reply);
+            CHECK(reply->failure == Reply::Failure::None);
+            CHECK(reply->token.requestId == (i ? second : request).token.requestId);
+        }
+        helper.reject({}, batch);
+        helper.reject(frame + QByteArray(1, '\0'), batch);
+        helper.reject(frame.left(frame.size() - 1), batch);
+        QByteArray tooMany;
+        for (std::size_t i = 0; i <= Wire::MaximumBatchFrames; ++i) tooMany += frame;
+        REQUIRE(tooMany.size() <= InputCap);
+        helper.reject(tooMany, batch);
+        helper.reject(frame, {QStringLiteral("--protocol=8"), QStringLiteral("--batch"), QStringLiteral("extra")});
     }
 }
 

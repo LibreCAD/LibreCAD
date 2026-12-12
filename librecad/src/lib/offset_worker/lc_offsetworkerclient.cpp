@@ -174,11 +174,12 @@ void quarantine(std::unique_ptr<QProcess>& process) {
 }
 
 struct LC_OffsetWorkerClient::Job {
-    LC_OffsetWorkerRequest::Request request;
-    Mode mode;
+    std::vector<LC_OffsetWorkerRequest::Request> requests;
+    Mode mode = Mode::Preview;
     Callback callback;
+    bool batch = false;
     QByteArray frame, diagnostics;
-    LC_OffsetWorkerWire::Receiver receiver{};
+    LC_OffsetWorkerWire::Sequence replies{};
     qsizetype sent = 0;
     qint64 processId = 0;
     bool started = false, inputClosed = false;
@@ -233,19 +234,40 @@ qint64 LC_OffsetWorkerClient::elapsedSince(qint64 origin) const noexcept {
 }
 
 bool LC_OffsetWorkerClient::submit(const LC_OffsetWorkerRequest::Request& request, Mode mode, Callback callback) {
+    try { return enqueue({request}, mode, std::move(callback), false); } catch (...) { return false; }
+}
+
+bool LC_OffsetWorkerClient::submitBatch(const std::vector<LC_OffsetWorkerRequest::Request>& requests, Mode mode,
+                                        Callback callback) {
+    return enqueue(requests, mode, std::move(callback), true);
+}
+
+bool LC_OffsetWorkerClient::enqueue(const std::vector<LC_OffsetWorkerRequest::Request>& requests, Mode mode,
+                                    Callback callback, bool batch) {
     if (!QCoreApplication::instance() || QThread::currentThread() != thread() || m_poisoned || !callback ||
         (mode != Mode::Preview && mode != Mode::Commit) ||
         m_deliveryGeneration == std::numeric_limits<std::uint64_t>::max() ||
-        request.token.requestId <= m_lastRequestId || !LC_OffsetWorkerRequest::admitted(request)) return false;
+        requests.empty() || requests.size() > LC_OffsetWorkerWire::MaximumBatchFrames) return false;
+    qint64 last = m_lastRequestId;
+    for (const auto& request : requests) {
+        if (request.token.requestId <= last || !LC_OffsetWorkerRequest::admitted(request)) return false;
+        last = request.token.requestId;
+    }
     std::unique_ptr<Job> job;
     try {
-        const auto fields = LC_OffsetWorkerRequest::encode(request);
-        if (!fields) return false;
-        auto frame = LC_OffsetWorkerWire::encode(*fields);
-        if (frame.isEmpty()) return false;
-        job = std::make_unique<Job>(Job{request, mode, std::move(callback), std::move(frame)});
+        job = std::make_unique<Job>();
+        job->requests = requests; job->mode = mode; job->batch = batch;
+        job->replies = LC_OffsetWorkerWire::Sequence(requests.size()); // More replies than requests refuse at once.
+        for (const auto& request : requests) {
+            const auto fields = LC_OffsetWorkerRequest::encode(request);
+            if (!fields) return false;
+            const auto frame = LC_OffsetWorkerWire::encode(*fields);
+            if (frame.isEmpty() || frame.size() > LC_OffsetWorkerWire::MaximumBatchBytes - job->frame.size()) return false;
+            job->frame.append(frame);
+        }
+        job->callback = std::move(callback);
     } catch (...) { return false; }
-    m_lastRequestId = request.token.requestId;
+    m_lastRequestId = last;
     ++m_deliveryGeneration;
     if (m_queued) {
         auto old = std::move(m_queued);
@@ -294,7 +316,9 @@ void LC_OffsetWorkerClient::start() {
         connect(m_process.get(), &QProcess::readyReadStandardError, this, [this] { drain(); });
         // Finalization is polled, not performed inside QProcess's signal stack.
         m_process->setProgram(helperPath());
-        m_process->setArguments({QStringLiteral("--protocol=8")});
+        m_process->setArguments(m_active->batch
+            ? QStringList{QStringLiteral("--protocol=8"), QStringLiteral("--batch")}
+            : QStringList{QStringLiteral("--protocol=8")});
         m_process->start();
         m_timer.start();
     } catch (...) {
@@ -324,7 +348,7 @@ void LC_OffsetWorkerClient::drain() {
                 auto bytes = m_process->read(Chunk);
                 if (bytes.isEmpty()) break;
                 if (channel == QProcess::StandardOutput) {
-                    if (!m_active->receiver.append(bytes)) { stop(Status::ProtocolFailed); return; }
+                    if (!m_active->replies.append(bytes)) { stop(Status::ProtocolFailed); return; }
                 } else {
                     if (bytes.size() > DiagnosticCap - m_active->diagnostics.size()) {
                         stop(Status::ProtocolFailed); return;
@@ -375,24 +399,36 @@ void LC_OffsetWorkerClient::finish(bool reaped) {
         else if (!m_active->inputClosed || m_process->exitStatus() != QProcess::NormalExit || m_process->exitCode())
             outcome.status = Status::ProcessFailed;
         else {
-            auto message = m_active->receiver.finish();
-            outcome.transportWork = message.work;
-            auto reply = message ? LC_OffsetWorkerResult::decode(message.fields, m_active->request) : std::nullopt;
-            if (!reply || !matchesInputs(*reply, m_active->request)) outcome.status = Status::ProtocolFailed;
-            else if (reply->failure != LC_OffsetWorkerResult::Failure::None) {
+            auto& requests = m_active->requests;
+            const auto messages = m_active->replies.finish();
+            std::vector<LC_OffsetWorkerResult::Reply> replies;
+            std::optional<LC_OffsetWorkerResult::Failure> failure;
+            bool matched = messages.size() == requests.size();
+            for (std::size_t i = 0; matched && !failure && i < messages.size(); ++i) {
+                auto& work = outcome.transportWork;
+                work.payloadBytes += messages[i].work.payloadBytes; work.items += messages[i].work.items;
+                work.deepest = std::max(work.deepest, messages[i].work.deepest);
+                auto reply = LC_OffsetWorkerResult::decode(messages[i].fields, requests[i]);
+                if (!reply || !matchesInputs(*reply, requests[i])) matched = false;
+                else if (reply->failure != LC_OffsetWorkerResult::Failure::None) failure = reply->failure;
+                else replies.push_back(std::move(*reply));
+            }
+            if (!matched) outcome.status = Status::ProtocolFailed;
+            else if (failure) {
                 outcome.status = Status::ProcessFailed;
-                replyFailureDiagnostic = QByteArrayLiteral("worker-reply-failure=") +
-                    QByteArray::number(int(reply->failure));
+                replyFailureDiagnostic = QByteArrayLiteral("worker-reply-failure=") + QByteArray::number(int(*failure));
             }
             else if (Deadlines::expired(elapsedSince(m_startedAt),
                 m_active->mode == Mode::Preview ? m_previewLimit : m_commitLimit)) outcome.status = Status::TimedOut;
             else {
-                outcome.completed.reset(new LC_OffsetWorkerCompletion(std::move(m_active->request), std::move(*reply)));
+                for (std::size_t i = 0; i < replies.size(); ++i)
+                    outcome.batch.emplace_back(new LC_OffsetWorkerCompletion(std::move(requests[i]), std::move(replies[i])));
+                if (!m_active->batch) { outcome.completed = std::move(outcome.batch.front()); outcome.batch.clear(); }
                 outcome.status = Status::Completed;
                 outcome.exactGeometryWorkKnown = true;
             }
         }
-    } catch (...) { outcome.status = Status::AllocationFailed; outcome.completed.reset(); }
+    } catch (...) { outcome.status = Status::AllocationFailed; outcome.completed.reset(); outcome.batch.clear(); }
     outcome.diagnostics = std::move(m_active->diagnostics);
     const auto appendDiagnostic = [&outcome](const QByteArray& diagnostic) {
         if (diagnostic.isEmpty()) return;
@@ -429,12 +465,16 @@ void LC_OffsetWorkerClient::deliver(Callback callback, Outcome outcome) {
     // destruction drops the functor before it can reach a document callback.
     const auto generation = m_deliveryGeneration;
     QTimer::singleShot(0, this, [this, generation, callback = std::move(callback), outcome = std::move(outcome)]() mutable {
-        if (outcome.status == Status::Completed && outcome.completed &&
+        // A batch carries increasing IDs: its last one decides cancellation.
+        const auto* last = outcome.completed ? outcome.completed.get() :
+            outcome.batch.empty() ? nullptr : outcome.batch.back().get();
+        if (outcome.status == Status::Completed && last &&
             (m_poisoned || generation != m_deliveryGeneration ||
-             outcome.completed->request().token.requestId <= m_cancelledThrough)) {
-            outcome.status = outcome.completed->request().token.requestId <= m_cancelledThrough ?
+             last->request().token.requestId <= m_cancelledThrough)) {
+            outcome.status = last->request().token.requestId <= m_cancelledThrough ?
                 Status::Cancelled : Status::Superseded;
             outcome.completed.reset();
+            outcome.batch.clear();
             outcome.exactGeometryWorkKnown = false;
         }
         callback(std::move(outcome));

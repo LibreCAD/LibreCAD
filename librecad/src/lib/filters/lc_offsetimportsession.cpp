@@ -120,6 +120,8 @@ struct LC_OffsetImportSession::Work {
     bool partial = false, expired = false, awaitingDecision = false, direct = false;
     qint64 generation = 0;
     std::size_t index = 0, admitted = 0, downgraded = 0;
+    // Candidates before this index go one per helper, after their batch failed.
+    std::size_t singleUntil = 0;
     std::optional<Status> terminal;
     Callback callback;
     PartialRequest partialRequest;
@@ -142,6 +144,9 @@ namespace {
 constexpr qint64 ImportSnapshotLimit = qint64{256} * 1024 * 1024;
 constexpr qint64 ImportSnapshotChunk = qint64{256} * 1024;
 constexpr std::size_t ImportXrefCountLimit = 64;
+// Carriers one helper process validates together: one process start per batch, not per carrier.
+constexpr std::size_t ImportBatchSize = 32;
+static_assert(ImportBatchSize <= LC_OffsetWorkerWire::MaximumBatchFrames);
 
 bool supportedImportType(RS2::FormatType type) {
     switch (type) {
@@ -622,19 +627,46 @@ void LC_OffsetImportSession::advance(const std::shared_ptr<Work>& work) {
             } else finish(work, m_worker.healthyAndIdle() ? Status::Complete : Status::ResourceLimit);
             return;
         }
-        auto& candidate = work->candidates[work->index];
-        if (!candidateLive(*work->graphic, candidate) || m_request == std::numeric_limits<qint64>::max()) {
-            finish(work, Status::ResourceLimit); return;
+        const std::size_t count = work->index < work->singleUntil ? 1
+            : std::min(ImportBatchSize, work->candidates.size() - work->index);
+        std::vector<LC_OffsetWorkerRequest::Request> requests;
+        for (std::size_t i = work->index; i < work->index + count; ++i) {
+            auto& candidate = work->candidates[i];
+            if (!candidateLive(*work->graphic, candidate) || m_request == std::numeric_limits<qint64>::max()) {
+                finish(work, Status::ResourceLimit); return;
+            }
+            const auto& carrier = candidate.entity->carrier();
+            const auto operation = carrier.definition.source
+                ? decltype(LC_OffsetWorkerRequest::Request::operation){LC_OffsetWorkerRequest::ValidateSourceCache{
+                    carrier.cache, *carrier.definition.source, {}}}
+                : decltype(LC_OffsetWorkerRequest::Request::operation){LC_OffsetWorkerRequest::ValidateCache{
+                    carrier.cache, carrier.definition.geometry, carrier.tolerance, {}}};
+            requests.push_back({{++m_request, work->generation, 0, 0}, operation});
         }
-        const auto& carrier = candidate.entity->carrier();
-        const auto operation = carrier.definition.source
-            ? decltype(LC_OffsetWorkerRequest::Request::operation){LC_OffsetWorkerRequest::ValidateSourceCache{
-                carrier.cache, *carrier.definition.source, {}}}
-            : decltype(LC_OffsetWorkerRequest::Request::operation){LC_OffsetWorkerRequest::ValidateCache{
-                carrier.cache, carrier.definition.geometry, carrier.tolerance, {}}};
-        LC_OffsetWorkerRequest::Request request{{++m_request, work->generation, 0, 0}, operation};
-        if (!m_worker.submit(request, LC_OffsetWorkerClient::Mode::Commit,
-            [alive, work](LC_OffsetWorkerClient::Outcome result) {
+        const auto next = [alive, work] {
+            if (alive && alive->m_work == work) QTimer::singleShot(0, alive.data(), [alive, work] { if (alive) alive->advance(work); });
+        };
+        if (count > 1) {
+            // A failed batch is sent again one carrier at a time, so one bad carrier
+            // does not cost the others their editable definitions.
+            if (!m_worker.submitBatch(requests, LC_OffsetWorkerClient::Mode::Commit,
+                [alive, work, count, next](LC_OffsetWorkerClient::Outcome result) {
+                    if (!alive || alive->m_work != work || work->expired) return;
+                    try {
+                        if (result.status == LC_OffsetWorkerClient::Status::Completed && result.reaped &&
+                            result.exactGeometryWorkKnown && result.batch.size() == count) {
+                            for (auto& completion : result.batch) alive->consume(work, std::move(completion));
+                        } else work->singleUntil = work->index + count;
+                        next();
+                    } catch (...) { if (alive && alive->m_work == work) alive->finish(work, Status::ResourceLimit); }
+                })) {
+                work->singleUntil = work->index + count;
+                next();
+            }
+            return;
+        }
+        if (!m_worker.submit(requests.front(), LC_OffsetWorkerClient::Mode::Commit,
+            [alive, work, next](LC_OffsetWorkerClient::Outcome result) {
                 if (!alive || alive->m_work != work || work->expired) return;
                 try {
                     if (result.status != LC_OffsetWorkerClient::Status::Completed || !result.reaped || !result.exactGeometryWorkKnown)
@@ -642,12 +674,12 @@ void LC_OffsetImportSession::advance(const std::shared_ptr<Work>& work) {
                     auto completion = result.status == LC_OffsetWorkerClient::Status::Completed && result.reaped && result.exactGeometryWorkKnown
                         ? std::move(result.completed) : nullptr;
                     alive->consume(work, std::move(completion));
-                    if (alive && alive->m_work == work) QTimer::singleShot(0, alive.data(), [alive, work] { if (alive) alive->advance(work); });
+                    next();
                 } catch (...) { if (alive && alive->m_work == work) alive->finish(work, Status::ResourceLimit); }
             })) {
             work->budget->report(LC_OffsetImportDiagnostic::Kind::Worker, -1, work->index);
             consume(work, {});
-            if (alive && m_work == work) QTimer::singleShot(0, this, [alive, work] { if (alive) alive->advance(work); });
+            next();
         }
     } catch (...) { if (alive && m_work == work) finish(work, Status::ResourceLimit); }
 }

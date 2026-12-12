@@ -191,4 +191,32 @@ Message Receiver::finish() {
     if (!result) refuse(result.error);
     return result;
 }
+
+bool Sequence::append(const QByteArray& chunk) {
+    const auto refuse = [this] { m_failed = true; return false; };
+    if (m_failed || chunk.size() > MaximumBatchBytes - m_bytes) return refuse();
+    m_bytes += chunk.size();
+    for (qsizetype offset = 0; offset < chunk.size();) {
+        if (m_frames.empty() || m_frames.back().complete()) {
+            if (m_frames.size() == m_maximum) return refuse();
+            m_frames.emplace_back(m_limits);
+        }
+        auto& frame = m_frames.back();
+        const auto count = std::min(frame.needed(), chunk.size() - offset);
+        if (!frame.append(chunk.mid(offset, count))) return refuse();
+        offset += count;
+    }
+    return true;
+}
+std::vector<Message> Sequence::finish() {
+    std::vector<Message> messages;
+    if (m_failed) return messages;
+    m_failed = true; // Finish once, like Receiver.
+    for (auto& frame : m_frames) {
+        auto message = frame.finish();
+        if (!message) return {};
+        messages.push_back(std::move(message));
+    }
+    return messages;
+}
 }

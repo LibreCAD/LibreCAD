@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -137,7 +138,9 @@ void prefix(const LC_OffsetWorkerKernel::Trace& trace) noexcept {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 2 || std::strcmp(argv[1], "--protocol=8") != 0) {
+    // --batch: up to MaximumBatchFrames requests, answered in order by this one process.
+    const bool batch = argc == 3 && std::strcmp(argv[2], "--batch") == 0;
+    if ((argc != 2 && !batch) || std::strcmp(argv[1], "--protocol=8") != 0) {
         std::fputs("offset-worker: invalid invocation\n", stderr);
         return 2;
     }
@@ -156,45 +159,57 @@ int main(int argc, char** argv) {
         RS_DEBUG->setLevel(RS_Debug::D_NOTHING);
 
         LC_OffsetWorkerWire::Receiver receiver;
+        LC_OffsetWorkerWire::Sequence frames;
         std::array<char, 65536> chunk{};
         for (;;) {
             qsizetype size = 0;
             if (!readInput(chunk.data(), qsizetype(chunk.size()), size)) return 3;
             if (size == 0) break;
-            if (!receiver.append(QByteArray(chunk.data(), size))) {
+            const QByteArray bytes(chunk.data(), size);
+            if (!(batch ? frames.append(bytes) : receiver.append(bytes))) {
                 std::fputs("offset-worker: invalid input frame\n", stderr);
                 return 2;
             }
         }
-        const auto message = receiver.finish();
-        if (!message) {
+        std::vector<LC_OffsetWorkerWire::Message> messages;
+        if (batch) messages = frames.finish();
+        else if (auto message = receiver.finish()) messages.push_back(std::move(message));
+        if (messages.empty()) {
             std::fputs("offset-worker: incomplete or invalid input\n", stderr);
             return 2;
         }
-        const auto request = LC_OffsetWorkerRequest::decode(message.fields);
-        if (!request) {
-            std::fputs("offset-worker: invalid request\n", stderr);
-            return 2;
+        std::vector<LC_OffsetWorkerRequest::Request> requests;
+        for (const auto& message : messages) {
+            auto request = LC_OffsetWorkerRequest::decode(message.fields);
+            if (!request) {
+                std::fputs("offset-worker: invalid request\n", stderr);
+                return 2;
+            }
+            requests.push_back(std::move(*request));
         }
+        for (const auto& request : requests) {
+            trace = {};
 #ifdef LC_OFFSET_WORKER_GEOMETRY_TIMEOUT_TEST_ONLY
-        if (std::holds_alternative<LC_OffsetWorkerRequest::Generate>(request->operation))
-            geometryTimeoutFixture(*request, trace);
+            if (std::holds_alternative<LC_OffsetWorkerRequest::Generate>(request.operation))
+                geometryTimeoutFixture(request, trace);
 #endif
-        const auto reply = LC_OffsetWorkerKernel::run(*request, &trace);
-        if (reply.failure != LC_OffsetWorkerResult::Failure::None) prefix(trace);
-        const auto fields = LC_OffsetWorkerResult::encode(reply, *request);
-        if (!fields) {
-            prefix(trace);
-            std::fputs("offset-worker: result admission failed\n", stderr);
-            return 4;
+            const auto reply = LC_OffsetWorkerKernel::run(request, &trace);
+            if (reply.failure != LC_OffsetWorkerResult::Failure::None) prefix(trace);
+            const auto fields = LC_OffsetWorkerResult::encode(reply, request);
+            if (!fields) {
+                prefix(trace);
+                std::fputs("offset-worker: result admission failed\n", stderr);
+                return 4;
+            }
+            const auto frame = LC_OffsetWorkerWire::encode(*fields);
+            if (frame.isEmpty()) {
+                prefix(trace);
+                std::fputs("offset-worker: result framing failed\n", stderr);
+                return 4;
+            }
+            if (!writeOutput(frame)) return 5;
         }
-        const auto frame = LC_OffsetWorkerWire::encode(*fields);
-        if (frame.isEmpty()) {
-            prefix(trace);
-            std::fputs("offset-worker: result framing failed\n", stderr);
-            return 4;
-        }
-        return writeOutput(frame) ? 0 : 5;
+        return 0;
     } catch (const std::bad_alloc&) {
         prefix(trace);
         std::fputs("offset-worker: allocation failure; total work unknown\n", stderr);

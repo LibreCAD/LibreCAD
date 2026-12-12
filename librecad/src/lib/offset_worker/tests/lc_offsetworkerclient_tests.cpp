@@ -6684,6 +6684,43 @@ TEST_CASE("Worker client keeps one active job and replaces its single queued job
     CHECK(receipts.calls[2] == 1);
 }
 
+TEST_CASE("Worker client batch completes every request from one helper process", Tags) {
+    auto& rt = runtime();
+    Receipts receipts;
+    OwnedClient owned(rt);
+    auto& client = owned.get();
+    CHECK_FALSE(client.submitBatch({}, Client::Mode::Commit, receipts.into(3)));
+    CHECK_FALSE(client.submitBatch({generate(2), generate(2)}, Client::Mode::Commit, receipts.into(3)));
+    CHECK_FALSE(client.submitBatch(std::vector<Req::Request>(LC_OffsetWorkerWire::MaximumBatchFrames + 1, generate(1)),
+        Client::Mode::Commit, receipts.into(3)));
+    REQUIRE(client.submitBatch({generate(1), validate(2), generate(3)}, Client::Mode::Commit, receipts.into(0)));
+    rt.until([&] { return receipts.calls[0] != 0; });
+    const auto& outcome = receipts.at(0);
+    INFO("client status=" << int(outcome.status) << " diagnostics=" << outcome.diagnostics.toStdString());
+    REQUIRE(outcome.status == Client::Status::Completed);
+    CHECK_FALSE(outcome.completed); CHECK(outcome.exactGeometryWorkKnown); CHECK(outcome.reaped);
+    REQUIRE(outcome.batch.size() == 3);
+    for (std::size_t i = 0; i < 3; ++i) {
+        REQUIRE(outcome.batch[i]);
+        CHECK(outcome.batch[i]->request().token.requestId == qint64(i + 1));
+        CHECK(outcome.batch[i]->reply().token.requestId == qint64(i + 1));
+        CHECK(outcome.batch[i]->reply().operation == (i == 1 ? 1u : 0u));
+        CHECK(outcome.batch[i]->reply().failure == Reply::Failure::None);
+    }
+    // A cancelled batch delivers none of its completions; IDs keep increasing.
+    REQUIRE(client.submitBatch({generate(4), generate(5)}, Client::Mode::Commit, receipts.into(1)));
+    client.cancel();
+    rt.until([&] { return receipts.calls[1] != 0; });
+    stopped(receipts.at(1), Client::Status::Cancelled);
+    CHECK(receipts.at(1).batch.empty());
+    REQUIRE(client.submit(generate(6), Client::Mode::Preview, receipts.into(2)));
+    rt.until([&] { return receipts.calls[2] != 0; });
+    completed(receipts.at(2), 6, 0);
+    CHECK(receipts.at(2).batch.empty());
+    rt.settle();
+    CHECK(receipts.calls[3] == 0);
+}
+
 TEST_CASE("Worker client cancels a real child and recovers without resetting request IDs", Tags) {
     auto& rt = runtime();
     Receipts receipts;

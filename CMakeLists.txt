@@ -2516,7 +2516,7 @@ target_link_libraries (librecad PRIVATE
                        Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network
 )
 
-# A one-request, headless helper. Keep it beside the application so the parent
+# A headless helper for one request, or one batch. Keep it beside the application so the parent
 # never resolves a command from PATH or from drawing-controlled metadata.
 add_executable(librecad_offset_worker
     librecad/src/main/lc_release_label.cpp

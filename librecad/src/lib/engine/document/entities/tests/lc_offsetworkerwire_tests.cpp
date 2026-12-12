@@ -253,3 +253,40 @@ TEST_CASE("offset worker wire rejects nonfinite ambiguous and extensible CBOR en
         CHECK(error == wire::Error::UnsupportedType);
     }
 }
+
+TEST_CASE("offset worker wire sequence splits back-to-back frames at every transport split",
+          "[lc-offsetcurve][worker-protocol][wire][batch]") {
+    const auto first = wire::encode(QCborArray{1, qint64{2}});
+    const auto second = wire::encode(QCborArray{QCborArray{0.5, true}, nullptr});
+    REQUIRE_FALSE(first.isEmpty()); REQUIRE_FALSE(second.isEmpty());
+    const QByteArray bytes = first + second;
+    for (qsizetype split = 0; split <= bytes.size(); ++split) {
+        CAPTURE(split);
+        wire::Sequence sequence;
+        REQUIRE(sequence.append(bytes.first(split)));
+        REQUIRE(sequence.append(bytes.sliced(split)));
+        const auto messages = sequence.finish();
+        REQUIRE(messages.size() == 2);
+        CHECK(messages[0].fields == QCborArray{1, qint64{2}});
+        CHECK(messages[1].fields == (QCborArray{QCborArray{0.5, true}, nullptr}));
+    }
+    wire::Sequence partial;
+    REQUIRE(partial.append(bytes.first(bytes.size() - 1)));
+    CHECK(partial.finish().empty());
+    wire::Sequence empty;
+    CHECK(empty.finish().empty());
+    wire::Sequence refused;
+    CHECK_FALSE(refused.append(first + QByteArray(4, '\0'))); // a zero-length second frame
+    CHECK_FALSE(refused.append(first));
+    CHECK(refused.finish().empty());
+    QByteArray most, tooMany;
+    for (std::size_t i = 0; i < wire::MaximumBatchFrames; ++i) most += first;
+    wire::Sequence full;
+    REQUIRE(full.append(most));
+    CHECK(full.finish().size() == wire::MaximumBatchFrames);
+    wire::Sequence over;
+    CHECK_FALSE(over.append(most + first));
+    wire::Sequence one(1);
+    CHECK_FALSE(one.append(bytes)); // a second frame where one was expected
+    CHECK(one.finish().empty());
+}

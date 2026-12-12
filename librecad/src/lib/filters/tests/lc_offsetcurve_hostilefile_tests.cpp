@@ -246,6 +246,39 @@ void writeXrefHost(const std::filesystem::path& path,
     f::put(path, text);
 }
 
+// The fixture's one carrier, repeated with its own handle each time.
+void writeCarriers(const std::filesystem::path& path, std::size_t count) {
+    const auto text = f::ascii(f::raw(3));
+    const auto begin = text.find("0\nSPLINE\n5\nA1\n"), end = text.find("0\nENDSEC\n0\nEOF\n");
+    REQUIRE(begin != std::string::npos); REQUIRE(end != std::string::npos);
+    const auto entity = text.substr(begin, end - begin);
+    auto result = text.substr(0, begin);
+    for (std::size_t i = 0; i < count; ++i) {
+        auto copy = entity; copy.replace(copy.find("5\nA1\n"), 5, "5\nC" + std::to_string(i + 1) + "\n");
+        result += copy;
+    }
+    f::put(path, result + text.substr(end));
+}
+
+// Counts every helper process the session's worker starts.
+LC_OffsetImportSession::Outcome importCounting(const std::filesystem::path& path, int& starts,
+                                               std::function<void(QProcess&, int)> started = {}) {
+    LC_OffsetImportSession session; auto& worker = LC_OffsetImportSessionTestAccess::worker(session);
+    std::function<void(QProcess&)> count = [&](QProcess& process) {
+        ++starts; LC_OffsetWorkerClientTestAccess::onStarted(worker, count);
+        if (started) started(process, starts);
+    };
+    LC_OffsetWorkerClientTestAccess::onStarted(worker, count);
+    std::optional<LC_OffsetImportSession::Outcome> outcome;
+    REQUIRE(session.start(QString::fromStdString(path.string()), RS2::FormatDXFRW2018, RS2::DxfTextEncoding::Declared,
+        false, [&](LC_OffsetImportSession::Outcome result) { outcome.emplace(std::move(result)); }));
+    QElapsedTimer elapsed; elapsed.start();
+    while (!outcome) { REQUIRE(elapsed.elapsed() < 35000); QCoreApplication::processEvents(QEventLoop::AllEvents); QThread::msleep(1); }
+    INFO("import error: " << outcome->error.toStdString() << " partial=" << outcome->partial);
+    CHECK(outcome->error.isEmpty());
+    return std::move(*outcome);
+}
+
 LC_OffsetImportSession::Outcome stagedImport(const std::filesystem::path& path, Lane lane, bool acceptPartial = false) {
     LC_OffsetImportSession session;
     std::optional<LC_OffsetImportSession::Outcome> outcome;
@@ -1262,6 +1295,30 @@ TEST_CASE("Staged offset import handles a killed helper without exposing its car
     CHECK(outcome->diagnostics.front().kind == LC_OffsetImportDiagnostic::Kind::Worker);
     auto* entity = f::sole(*outcome->graphic); REQUIRE(entity);
     CHECK(entity->rtti() == RS2::EntitySpline); CHECK(dynamic_cast<LC_OffsetImportPlaceholder*>(entity) == nullptr);
+}
+
+TEST_CASE("Staged offset import validates carriers in batches, one helper process each",
+          "[lc-offsetcurve][import-session][worker][batch]") {
+    Setup setup; lc::test::OutputDirectory directory("offset-staged-worker-batch");
+    const auto input = directory.file("input.dxf"); writeCarriers(input, 40);
+    int starts = 0;
+    const auto outcome = importCounting(input, starts);
+    REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome.graphic);
+    CHECK(outcome.admitted == 40); CHECK(outcome.downgraded == 0); CHECK(outcome.diagnostics.empty());
+    CHECK(starts == 2); // 32 carriers, then 8
+    CHECK(outcome.graphic->count() == 40);
+    for (auto* entity : *outcome.graphic) CHECK(entity->rtti() == RS2::EntityOffsetCurve);
+}
+
+TEST_CASE("Staged offset import sends a failed batch again one carrier at a time",
+          "[lc-offsetcurve][import-session][worker][batch][fault]") {
+    Setup setup; lc::test::OutputDirectory directory("offset-staged-worker-batch-fault");
+    const auto input = directory.file("input.dxf"); writeCarriers(input, 3);
+    int starts = 0;
+    const auto outcome = importCounting(input, starts, [](QProcess& process, int start) { if (start == 1) process.kill(); });
+    REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome.graphic);
+    CHECK(starts == 4); // the killed batch, then each carrier alone
+    CHECK(outcome.admitted == 3); CHECK(outcome.downgraded == 0); CHECK(outcome.diagnostics.empty());
 }
 
 TEST_CASE("Staged offset import bounds its aggregate carrier allowance",

@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <vector>
 
 class QProcess;
 class LC_OffsetWorkerClientTestAccess;
@@ -86,6 +87,8 @@ public:
     struct Outcome {
         Status status = Status::ProcessFailed;
         std::unique_ptr<LC_OffsetWorkerCompletion> completed;
+        /** submitBatch() only: one completion per request, in request order. */
+        std::vector<std::unique_ptr<LC_OffsetWorkerCompletion>> batch;
         QByteArray diagnostics;
         LC_OffsetWorkerWire::Work transportWork{};
         bool reaped = true;
@@ -100,6 +103,10 @@ public:
      * request IDs must increase within this context. No retry with fresh caps.
      */
     bool submit(const LC_OffsetWorkerRequest::Request&, Mode, Callback);
+    /** Up to LC_OffsetWorkerWire::MaximumBatchFrames requests answered by one
+     * helper process, under one deadline. All complete only after that process
+     * exits cleanly, or none does. IDs increase as for submit(). */
+    bool submitBatch(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, Callback);
     void cancel();
     bool busy() const noexcept;
     /** True only after all children were reaped and the client was not poisoned. */
@@ -111,6 +118,7 @@ private:
     friend class LC_OffsetCreationActionTestAccess;
     friend class LC_OffsetTrimWorkerTestAccess;
     struct Job;
+    bool enqueue(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, Callback, bool batch);
     void start();
     void pump();
     void drain();

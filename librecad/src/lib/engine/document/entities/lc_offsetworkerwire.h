@@ -8,7 +8,9 @@
 
 #include <QByteArray>
 #include <QCborArray>
+#include <algorithm>
 #include <cstddef>
+#include <vector>
 
 /** Offset-helper transport only. A decoded frame is not a geometry certificate. */
 namespace LC_OffsetWorkerWire {
@@ -42,7 +44,7 @@ struct Message {
 Message decode(const QByteArray& payload, const Limits& = {});
 QByteArray encode(const QCborArray& fields, Error* = nullptr, const Limits& = {});
 
-/** Exactly one big-endian uint32-length-prefixed frame per helper process.
+/** Exactly one big-endian uint32-length-prefixed frame (a batch: see Sequence).
  * A refusal is sticky. Empty chunks are harmless; bytes after completion refuse.
  * Call finish() at EOF; a partial header or body cannot be accepted.
  */
@@ -53,6 +55,10 @@ public:
     Message finish();
     Error error() const noexcept { return m_error; }
     bool complete() const noexcept { return m_expected != 0 && m_payload.size() == m_expected; }
+    /** Bytes still missing from the header, or else from the payload. */
+    qsizetype needed() const noexcept {
+        return m_header.size() < 4 ? 4 - m_header.size() : m_expected - m_payload.size();
+    }
     qsizetype bufferedBytes() const noexcept { return m_header.size() + m_payload.size(); }
 private:
     bool refuse(Error);
@@ -61,6 +67,28 @@ private:
     qsizetype m_expected = 0;
     Error m_error = Error::None;
     bool m_finished = false;
+};
+
+/** A batch helper reads and writes up to this many frames, and the frames one
+ * batch sends add up to at most MaximumBatchBytes. */
+inline constexpr std::size_t MaximumBatchFrames = 64;
+inline constexpr qsizetype MaximumBatchBytes = 64 * 1024 * 1024;
+
+/** Up to maximumFrames frames back to back, each checked as one Receiver frame.
+ * A refusal is sticky. finish() returns every frame in order, or none when one
+ * is partial or refused. */
+class Sequence {
+public:
+    explicit Sequence(std::size_t maximumFrames = MaximumBatchFrames, const Limits& limits = {})
+        : m_limits(limits), m_maximum(std::min(maximumFrames, MaximumBatchFrames)) {}
+    bool append(const QByteArray& chunk);
+    std::vector<Message> finish();
+private:
+    Limits m_limits;
+    std::size_t m_maximum;
+    std::vector<Receiver> m_frames;
+    qsizetype m_bytes = 0;
+    bool m_failed = false;
 };
 }
 #endif
