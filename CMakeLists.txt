@@ -2866,6 +2866,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/draw/curve/tests/lc_actiondrawparabola4pointstests.cpp
         librecad/src/actions/drawing/draw/curve/tests/lc_actiondrawparabolafdtests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_tests.cpp
+        librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
@@ -3757,6 +3758,7 @@ if (BUILD_TESTS)
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
     target_sources(librecad_offset_creation_action_tests PRIVATE
+        librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetmatrixtests.cpp
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
@@ -4703,6 +4705,13 @@ if (BUILD_TESTS)
         add_test(NAME librecad_quadratic_fit_tangent_document_tests
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[modification][offsetcurve][fit-tangent-budget]" --reporter compact)
+        add_test(NAME librecad_offset_preview_source_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[curve-offset][action][preview]" --warn NoAssertions --reporter compact)
+        set_tests_properties(librecad_offset_preview_source_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
         add_test(NAME librecad_quadratic_fit_tangent_view_tests
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[curve-offset][action][fit-tangent-budget]" --reporter compact)
