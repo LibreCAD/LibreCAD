@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <vector>
 
 class QProcess;
@@ -107,6 +108,10 @@ public:
      * helper process, under one deadline. All complete only after that process
      * exits cleanly, or none does. IDs increase as for submit(). */
     bool submitBatch(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, Callback);
+    /** submitBatch() without an event loop: waits on the helper's own pipes and
+     * returns its outcome, so nothing else queued on this thread runs meanwhile.
+     * Only while idle; a refused admission returns StartFailed. */
+    Outcome runBlocking(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, qint64 within = -1);
     void cancel();
     bool busy() const noexcept;
     /** True only after all children were reaped and the client was not poisoned. */
@@ -118,7 +123,10 @@ private:
     friend class LC_OffsetCreationActionTestAccess;
     friend class LC_OffsetTrimWorkerTestAccess;
     struct Job;
+    std::unique_ptr<Job> admit(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, bool batch);
     bool enqueue(const std::vector<LC_OffsetWorkerRequest::Request>&, Mode, Callback, bool batch);
+    static std::optional<Status> readInto(Job&, QProcess&);
+    Outcome conclude(Job&, const QProcess*, bool reaped, qint64 startedAt) const;
     void start();
     void pump();
     void drain();

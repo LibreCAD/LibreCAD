@@ -18,6 +18,7 @@
 #include <QThread>
 #include <array>
 #include <initializer_list>
+#include <QTimer>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -388,4 +389,26 @@ TEST_CASE("Worker client kills before quarantine when one event turn skips the k
     CHECK_FALSE(client.submit(request(2), Client::Mode::Preview, receipts.into(1)));
     rt.until([&] { return guard.child.isNull(); }); // Real exit/notifier cleanup, not a claimed reap.
     rt.poll(); CHECK(receipts.calls[0] == 1); CHECK(receipts.calls[1] == 0);
+}
+
+TEST_CASE("Worker client blocking run reports crashed and stalled helpers without an event loop", Tags) {
+    auto& rt = runtime(); rt.helperAvailable();
+    Client client;
+    bool timerRan = false;
+    QTimer::singleShot(0, [&] { timerRan = true; });
+    const auto answered = client.runBlocking({request(1)}, Client::Mode::Preview);
+    CHECK(answered.status == Client::Status::Completed); CHECK(answered.reaped);
+    CHECK(answered.batch.size() == 1); CHECK_FALSE(answered.completed);
+    const auto crashed = client.runBlocking({request(2, Fault::Crash)}, Client::Mode::Preview);
+    CHECK(crashed.status == Client::Status::ProcessFailed); CHECK(crashed.reaped);
+    CHECK(crashed.batch.empty()); CHECK_FALSE(crashed.exactGeometryWorkKnown);
+    const auto stalled = client.runBlocking({request(3, Fault::Hang)}, Client::Mode::Preview, 300);
+    CHECK(stalled.status == Client::Status::TimedOut); CHECK(stalled.reaped); CHECK(stalled.batch.empty());
+    CHECK(stalled.elapsedMilliseconds >= 300);
+    CHECK(stalled.elapsedMilliseconds < Client::Deadlines::preview);
+    CHECK(client.runBlocking({request(3)}, Client::Mode::Preview).status == Client::Status::StartFailed); // reused ID
+    CHECK_FALSE(timerRan);
+    CHECK(client.healthyAndIdle());
+    rt.poll();
+    CHECK(timerRan);
 }

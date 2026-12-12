@@ -184,7 +184,9 @@ int run() {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 2 || std::strcmp(argv[1], "--protocol=8") != 0) return 2;
+    // runBlocking() always passes --batch; the fixture still answers one frame.
+    const bool batch = argc == 3 && std::strcmp(argv[2], "--batch") == 0;
+    if ((argc != 2 && !batch) || std::strcmp(argv[1], "--protocol=8") != 0) return 2;
     try {
         QCoreApplication application(argc, argv);
         return run();

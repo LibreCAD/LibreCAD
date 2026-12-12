@@ -35,6 +35,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QPointer>
 #include <QProcess>
 #include <QStandardPaths>
 #include <QThread>
@@ -1319,6 +1320,24 @@ TEST_CASE("Staged offset import sends a failed batch again one carrier at a time
     REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome.graphic);
     CHECK(starts == 4); // the killed batch, then each carrier alone
     CHECK(outcome.admitted == 3); CHECK(outcome.downgraded == 0); CHECK(outcome.diagnostics.empty());
+}
+
+TEST_CASE("Direct offset import validates carriers without running the caller's queued events",
+          "[lc-offsetcurve][import-session][worker][batch][reentrancy]") {
+    Setup setup; lc::test::OutputDirectory directory("offset-direct-worker-batch");
+    const auto input = directory.file("input.dxf"); writeCarriers(input, 40);
+    bool timerRan = false;
+    QTimer::singleShot(0, [&] { timerRan = true; });
+    QPointer<QObject> deferred = new QObject; deferred->deleteLater();
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(input.string()), RS2::FormatDXFRW2018));
+    CHECK_FALSE(timerRan); CHECK(deferred);
+    CHECK(graphic.count() == 40);
+    for (auto* entity : graphic) CHECK(entity->rtti() == RS2::EntityOffsetCurve);
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    QCoreApplication::processEvents();
+    CHECK(timerRan); CHECK_FALSE(deferred);
 }
 
 TEST_CASE("Staged offset import bounds its aggregate carrier allowance",

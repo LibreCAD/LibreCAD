@@ -94,9 +94,9 @@ public:
         PartialDecision decision, Callback callback);
     bool startWithDecision(const QString& file, RS2::FormatType type, RS2::DxfTextEncoding encoding,
         PartialRequest request, Callback callback);
-    /** Validate placeholders already present in a caller-owned graphic. The
-     * synchronous compatibility API uses a bounded nested event loop here;
-     * geometry itself remains isolated in the sibling worker. */
+    /** Validate placeholders already present in a caller-owned graphic, for the
+     * synchronous compatibility API. Runs no event loop: it waits on the sibling
+     * worker's pipes only, where the geometry itself stays isolated. */
     static Outcome validateExistingGraphic(RS_Graphic& graphic,
         std::shared_ptr<LC_OffsetImportBudget> budget);
     void cancel();
@@ -108,11 +108,14 @@ private:
     void parse(const std::shared_ptr<Work>&);
     void captureSource(const std::shared_ptr<Work>&);
     void parseSnapshot(const std::shared_ptr<Work>&);
-    bool startValidation(RS_Graphic&, std::shared_ptr<LC_OffsetImportBudget>, Callback);
     bool snapshotXref(const std::shared_ptr<Work>&, const QString&, QByteArray&);
     void resolvePartial(const std::shared_ptr<Work>&, bool accepted);
     void beginValidation(const std::shared_ptr<Work>&);
     void advance(const std::shared_ptr<Work>&);
+    std::size_t batchSize(const Work&) const;
+    std::vector<LC_OffsetWorkerRequest::Request> requestsFor(const Work&, std::size_t count);
+    /** One helper outcome for the next count carriers; refusal replaces its status in the report. */
+    void accept(const std::shared_ptr<Work>&, std::size_t count, LC_OffsetWorkerClient::Outcome, int refusal = 0);
     void consume(const std::shared_ptr<Work>&, std::unique_ptr<LC_OffsetWorkerCompletion>);
     void finish(const std::shared_ptr<Work>&, Status);
     LC_OffsetWorkerClient m_worker;
