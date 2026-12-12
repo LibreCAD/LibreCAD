@@ -1298,6 +1298,8 @@ set (SHARED_SOURCES
      librecad/src/lib/modification/lc_division.cpp
      librecad/src/lib/modification/lc_division.h
      librecad/src/lib/modification/lc_offsetcachetrim.cpp
+     librecad/src/lib/modification/lc_offsetbatchpreparation.cpp
+     librecad/src/lib/modification/lc_storedcachetrim.cpp
      librecad/src/lib/modification/lc_offsetcachetrim.h
      librecad/src/lib/modification/lc_offsetpreviewsnapshot.h
      librecad/src/lib/modification/lc_offsetbatchpreparation.h

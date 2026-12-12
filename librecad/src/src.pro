@@ -1434,6 +1434,8 @@ SOURCES += \
     lib/math/lc_quadratic.cpp \
     lib/math/lc_formatter.cpp \
     lib/modification/lc_offsetcachetrim.cpp \
+    lib/modification/lc_offsetbatchpreparation.cpp \
+    lib/modification/lc_storedcachetrim.cpp \
     lib/modification/rs_modification.cpp \
     lib/selection/rs_selection.cpp \
     lib/selection/lc_selectionpredicate.cpp \
