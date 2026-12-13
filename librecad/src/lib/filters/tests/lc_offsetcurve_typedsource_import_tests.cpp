@@ -3463,7 +3463,12 @@ TEST_CASE("translated hyperbola imports preserve local cache and typed source",
         for (const double signedDistance : {-1.05, 1.05, -1.08, 1.08, -1.09, 1.09}) {
             CAPTURE(variantIndex, signedDistance);
             const LC_OffsetSourceDefinition definition{LC_OffsetSourceGeometry{translatedData}, signedDistance, 1e-4, false};
-            auto source = definition.source.makeEntity();
+            // The worker offsets a hyperbola about its own centre and moves the
+            // result back; generate the cache the same way.
+            LC_HyperbolaData local = translatedData;
+            local.center.x = 0.0;
+            local.center.y = 0.0;
+            auto source = LC_OffsetSourceGeometry{local}.makeEntity();
             REQUIRE(source);
             const double magnitude = std::abs(signedDistance);
             const auto options = LC_OffsetWorkerTolerance::directOptions(*source, magnitude, definition.relativeTolerance).value();
@@ -3479,7 +3484,11 @@ TEST_CASE("translated hyperbola imports preserve local cache and typed source",
             const auto* firstBranch = dynamic_cast<const RS_Spline*>(materialized.entities.front().get());
             REQUIRE(firstBranch);
             REQUIRE(firstBranch->validate());
-            const RS_SplineData expectedCache = firstBranch->getData();
+            RS_SplineData expectedCache = firstBranch->getData();
+            for (RS_Vector& point : expectedCache.controlPoints) {
+                point.x += translatedData.center.x;
+                point.y += translatedData.center.y;
+            }
             const RS_Spline expectedSpline{nullptr, expectedCache};
             const bool shouldPromote = materialized.entities.size() == 1;
             if (shouldPromote)
@@ -3620,7 +3629,12 @@ TEST_CASE("combined scale and translation hyperbola imports preserve typed cache
                 const double signedDistance = normalizedDistance * scale;
                 CAPTURE(variantIndex, normalizedDistance, signedDistance);
                 const LC_OffsetSourceDefinition definition{LC_OffsetSourceGeometry{data}, signedDistance, 1e-4, false};
-                auto source = definition.source.makeEntity();
+                // The worker offsets a hyperbola about its own centre and moves the
+                // result back; generate the cache the same way.
+                LC_HyperbolaData local = data;
+                local.center.x = 0.0;
+                local.center.y = 0.0;
+                auto source = LC_OffsetSourceGeometry{local}.makeEntity();
                 REQUIRE(source);
                 const double magnitude = std::abs(signedDistance);
                 const auto options = LC_OffsetWorkerTolerance::directOptions(*source, magnitude, definition.relativeTolerance);
@@ -3637,7 +3651,11 @@ TEST_CASE("combined scale and translation hyperbola imports preserve typed cache
                 const auto* firstBranch = dynamic_cast<const RS_Spline*>(materialized.entities.front().get());
                 REQUIRE(firstBranch);
                 REQUIRE(firstBranch->validate());
-                const RS_SplineData expectedCache = firstBranch->getData();
+                RS_SplineData expectedCache = firstBranch->getData();
+                for (RS_Vector& point : expectedCache.controlPoints) {
+                    point.x += data.center.x;
+                    point.y += data.center.y;
+                }
                 const RS_Spline expectedSpline{nullptr, expectedCache};
                 const bool shouldPromote = materialized.entities.size() == 1;
                 if (shouldPromote)
@@ -3802,14 +3820,31 @@ TEST_CASE("hyperbola relative-translation boundaries round-trip admissible cache
                         ++refusedByCell[scaleIndex][ratioIndex];
                         continue;
                     }
+                    // The file carries the cache the worker writes: it offsets a hyperbola
+                    // about its own centre and moves the result back.
+                    LC_HyperbolaData local = data;
+                    local.center.x = 0.0;
+                    local.center.y = 0.0;
+                    const auto localSource = LC_OffsetSourceGeometry{local}.makeEntity();
+                    REQUIRE(localSource);
+                    const auto localGenerated = LC_CurveOffset::buildDirectBranches(
+                        *localSource,
+                        LC_CurveOffset::makeSideRequest(signedDistance < 0 ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left,
+                                                        magnitude),
+                        *options, LC_CurveOffset::makeDirectSourceBudget());
+                    REQUIRE(localGenerated.status == LC_CurveOffsetStatus::Ok);
                     const auto materialized =
-                        LC_CurveOffset::materializeBranches(*source, generated, *options, LC_CurveOffset::makeDirectSourceBudget());
+                        LC_CurveOffset::materializeBranches(*localSource, localGenerated, *options, LC_CurveOffset::makeDirectSourceBudget());
                     REQUIRE(materialized.status == LC_CurveOffsetStatus::Ok);
                     REQUIRE_FALSE(materialized.entities.empty());
                     const auto* firstBranch = dynamic_cast<const RS_Spline*>(materialized.entities.front().get());
                     REQUIRE(firstBranch);
                     REQUIRE(firstBranch->validate());
-                    const RS_SplineData expectedCache = firstBranch->getData();
+                    RS_SplineData expectedCache = firstBranch->getData();
+                    for (RS_Vector& point : expectedCache.controlPoints) {
+                        point.x += data.center.x;
+                        point.y += data.center.y;
+                    }
                     const RS_Spline expectedSpline{nullptr, expectedCache};
                     const bool shouldPromote = materialized.entities.size() == 1;
                     ++importedByCell[scaleIndex][ratioIndex];
