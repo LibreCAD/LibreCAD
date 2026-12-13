@@ -38,6 +38,7 @@
 #include "lc_shortcutinfo.h"
 #include "qc_applicationwindow.h"
 #include "qg_actionhandler.h"
+#include "qg_dlgoptionsdrawing.h"
 #include "rs_actioninterface.h"
 #include "rs_previewactioninterface.h"
 #include "rs_settings.h"
@@ -668,6 +669,12 @@ void LC_ActionFactory::createOptionsActionsUncheckable(QMap<QString, QAction *> 
         {"OptionsDrawing",RS2::ActionOptionsDrawing, tr("Current &Drawing Preferences"), ":/icons/drawing_settings.lci"}
     });
 
+    const auto lineTypesAction = justCreateAction(map, "LineTypes", tr("&Line Types"),
+                                                  ":linetypes/linetype03.lci", "", group);
+    connect(lineTypesAction, &QAction::triggered, this, [this](bool) {
+        m_appWin->changeDrawingOptions(QG_DlgOptionsDrawing::kLineTypesTabIndex);
+    });
+
     createMainWindowActions(map, group, {
         {"OptionsGeneral", &QC_ApplicationWindow::slotOptionsGeneral, tr("&Application Preferences"), ":/icons/settings.lci"},
         {"WidgetOptions", &QC_ApplicationWindow::widgetOptionsDialog, tr("Widget Options")},
@@ -846,6 +853,11 @@ void LC_ActionFactory::setupCreatedActions(QMap<QString, QAction *> &map) {
     connect(m_appWin, &QC_ApplicationWindow::draftChanged, map["ViewLinesDraft"], &QAction::setDisabled);
     connect(m_appWin, &QC_ApplicationWindow::antialiasingChanged, map["ViewAntialiasing"], &QAction::setChecked);
     connect(m_appWin, &QC_ApplicationWindow::windowsChanged, map["OptionsDrawing"], &QAction::setEnabled);
+    connect(m_appWin, &QC_ApplicationWindow::windowsChanged, map["LineTypes"], &QAction::setEnabled);
+    // No drawing is open until a window is activated, and only that emits windowsChanged: a
+    // start whose files all fail to open emits nothing.
+    map["OptionsDrawing"]->setEnabled(false);
+    map["LineTypes"]->setEnabled(false);
 
     QAction *&entityInfoAction = map["EntityDescriptionInfo"];
     connect(m_appWin, &QC_ApplicationWindow::showEntityDescriptionOnHoverChanged, entityInfoAction, &QAction::setChecked);
@@ -870,6 +882,7 @@ void LC_ActionFactory::setupCreatedActions(QMap<QString, QAction *> &map) {
 
     // with this setting, the action's icon will not be set as current item in action's options bar and status bar (in QC_ApplicationWindow::relayAction())
     map["DimStyles"]->setProperty("_SetAsCurrentActionInView", false);
+    map["LineTypes"]->setProperty("_SetAsCurrentActionInView", false);
     map["LockRelativeZero"]->setProperty("_SetAsCurrentActionInView", false);
     map["SelectionModeToggle"]->setProperty("_SetAsCurrentActionInView", false);
 
@@ -1291,6 +1304,7 @@ void LC_ActionFactory::prepareActionsToDisableInPrintPreview(QList<QAction*>& ac
         "ZoomWindow",
         "ZoomPan",
         "OptionsDrawing",
+        "LineTypes",
         "ViewGridOrtho",
         "ViewGridIsoLeft",
         "ViewGridIsoTop",

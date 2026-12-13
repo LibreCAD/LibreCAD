@@ -30,6 +30,7 @@
 #include "rs_layer.h"
 #include "rs_system.h"
 #include "qg_blockwidget.h"
+#include "qg_dlgoptionsdrawing.h"
 #include "rs_block.h"
 #include "rs_line.h"
 #include "rs_spline.h"
@@ -1216,6 +1217,91 @@ TEST_CASE("Legacy UTF-8 recovery has a separate File menu action", "[.gui][legac
         }
     }
     CHECK(besideOrdinaryOpen);
+}
+
+TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is open",
+          "[gui][linetype][options-menu]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    QAction* drawingPreferences = window.getAction("OptionsDrawing");
+    QAction* lineTypes = window.getAction("LineTypes");
+    REQUIRE(drawingPreferences != nullptr);
+    REQUIRE(lineTypes != nullptr);
+    CHECK_FALSE(lineTypes->isCheckable());
+    const auto followsDrawingPreferences = [&](const QMenu& menu) {
+        const auto actions = menu.actions();
+        const int index = actions.indexOf(drawingPreferences);
+        return index >= 0 && actions.value(index + 1) == lineTypes;
+    };
+    int menusListingIt = 0;
+    for (auto* topLevel : window.menuBar()->actions()) {
+        if (topLevel->menu() != nullptr && followsDrawingPreferences(*topLevel->menu()))
+            ++menusListingIt;
+    }
+    CHECK(menusListingIt == 1);
+
+    // Each Drawing Preferences the action opens is closed at once; record the page in front.
+    QStringList pagesShown;
+    QTimer closeDialog;
+    QObject::connect(&closeDialog, &QTimer::timeout, &window, [&pagesShown] {
+        auto* dialog = qobject_cast<QG_DlgOptionsDrawing*>(QApplication::activeModalWidget());
+        if (dialog == nullptr) return;
+        const auto* tabs = dialog->findChild<QTabWidget*>(QStringLiteral("tabWidget"));
+        pagesShown << (tabs != nullptr && tabs->currentWidget() != nullptr ? tabs->currentWidget()->objectName()
+                                                                             : QString());
+        static_cast<QDialog*>(dialog)->reject();
+    });
+    closeDialog.start(10);
+
+    // No drawing is open, as after a start whose files could not be opened: greyed, and
+    // asking for the tab without a drawing opens nothing.
+    REQUIRE(window.getCurrentMDIWindow() == nullptr);
+    CHECK_FALSE(drawingPreferences->isEnabled());
+    CHECK_FALSE(lineTypes->isEnabled());
+    lineTypes->trigger();
+    window.changeDrawingOptions(QG_DlgOptionsDrawing::kLineTypesTabIndex);
+    settle(50);
+    CHECK(pagesShown.isEmpty());
+
+    window.slotFileNewFromDefaultTemplate();
+    settle(0);
+    QC_MDIWindow* drawing = window.getCurrentMDIWindow();
+    REQUIRE(drawing != nullptr);
+    CHECK(lineTypes->isEnabled());
+    lineTypes->trigger();
+    CHECK(pagesShown == QStringList{QStringLiteral("tabLineTypes")});
+
+    // the drawing's context menu, opened where there is no entity
+    std::unique_ptr<QMenu> popup(LC_DockLayoutTestAccess::dimensionPopup(window, drawing->getGraphicView(), nullptr));
+    REQUIRE(popup != nullptr);
+    int submenusListingIt = 0;
+    for (const auto* item : popup->actions()) {
+        if (item->menu() != nullptr && followsDrawingPreferences(*item->menu()))
+            ++submenusListingIt;
+    }
+    CHECK(submenusListingIt == 1);
+
+    // Print preview greys it with Current Drawing Preferences, also once the preview is
+    // activated again after the drawing, as a click on its tab does. The states are read
+    // before events run: the offscreen MDI area may hand activation back to the drawing.
+    window.slotFilePrintPreview(true);
+    QC_MDIWindow* preview = drawing->getPrintPreview();
+    REQUIRE(preview != nullptr);
+    REQUIRE(preview->getGraphicView()->isPrintPreview());
+    CHECK_FALSE(lineTypes->isEnabled());
+    CHECK_FALSE(drawingPreferences->isEnabled());
+    LC_DockLayoutTestAccess::activate(window, drawing);
+    CHECK(lineTypes->isEnabled());
+    LC_DockLayoutTestAccess::activate(window, preview);
+    CHECK_FALSE(lineTypes->isEnabled());
+    CHECK_FALSE(drawingPreferences->isEnabled());
+
+    window.slotFilePrintPreview(false);
+    settle(0);
+    CHECK(lineTypes->isEnabled());
+
+    closeDialog.stop();
+    CHECK(pagesShown.size() == 1);
 }
 
 TEST_CASE("First-run maximization fits the available client area", "[.gui][dock-window]") {
