@@ -121,12 +121,15 @@ protected:
 private:
     friend class LC_OffsetCreationActionTestAccess;
     struct Work;
+    void initWorker();
+    bool isCommitting() const;
     bool currentContext() const;
     bool selectionNeedsWorker() const;
     bool refreshPreviewSources();
     void clearPreviewSources();
     void previewOffset();
-    void previewBounds(const QList<RS_Entity*>& entities);
+    // True only if the preview took ownership of the detailed roots.
+    [[nodiscard]] bool publishPreview(const QList<RS_Entity*>& roots, std::shared_ptr<Work> work = {});
     void showPreviewStatus(const LC_OffsetBatchOutcome& outcome);
     bool currentWork(const std::shared_ptr<Work>&) const;
     void beginPreparation(bool preview);

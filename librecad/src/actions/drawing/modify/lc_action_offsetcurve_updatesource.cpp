@@ -33,8 +33,6 @@
 #include "../../../lib/offset_worker/lc_offsetworkerclient.h"
 #include "../../../lib/offset_worker/lc_offsetworkeredit.h"
 #include "lc_graphicviewport.h"
-#include "lc_highlight.h"
-#include "lc_visual_snap_manager.h"
 #include "rs_document.h"
 #include "rs_ellipse.h"
 #include "rs_graphicview.h"
@@ -237,15 +235,8 @@ void LC_ActionOffsetCurveUpdateSource::selectedSetDestroyed() {
 void LC_ActionOffsetCurveUpdateSource::detachContext(const bool documentDestroyed) {
     cancelPreparation(tr("The Update from Source document or view was destroyed."));
     if (!documentDestroyed && m_document) m_document->getSelection()->removeListener(this);
-    // The tracked selection registration is already removed; its document is partly destroyed.
-    m_document = nullptr;
-    m_graphic = nullptr;
-    m_keyEntity = nullptr;
-    if (m_preview) { m_preview->setParent(nullptr); m_preview->clear(); }
-    for (auto* entity : *m_highlight) { entity->setParent(nullptr); entity->clearSelectionFlag(); }
-    m_highlight->clear();
-    m_visualSnapManager->detachFromView();
-    m_graphicView = nullptr; m_viewport = nullptr; m_formatter = nullptr; m_liveView = nullptr;
+    detachDocument(documentDestroyed ? m_liveView.data() : nullptr);
+    m_liveView = nullptr;
     m_selectedEntities.clear();
     m_selectionComplete = false;
     m_finished = true;

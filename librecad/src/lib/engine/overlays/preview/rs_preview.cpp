@@ -122,6 +122,53 @@ RS_Preview::RS_Preview(RS_EntityContainer* parent, LC_GraphicViewport* viewport)
     setPen(RS_Pen(highLight, RS2::Width00, RS2::SolidLine));
 }
 
+RS_Preview::~RS_Preview() {
+    if (isOwner()) qDeleteAll(m_referenceEntities);
+}
+
+void RS_Preview::calculateBorders() {
+    // Prepared geometry was measured under private ownership. Calling the
+    // producers again on the live list could reenter and retire that list.
+    if (empty() || m_preparedRevision != entityListRevision())
+        RS_EntityContainer::calculateBorders();
+}
+
+bool RS_Preview::appendPrepared(const QList<RS_Entity*>& roots,
+                                std::vector<std::unique_ptr<RS_Entity>> guides,
+                                const std::function<bool()>& stillCurrent) {
+    if (!isOwner()) return false;
+    const auto revision = entityListRevision();
+    auto entities = m_entities;
+    auto references = m_referenceEntities;
+    RS_Vector lo = empty() ? RS_Vector(false) : getMin();
+    RS_Vector hi = empty() ? RS_Vector(false) : getMax();
+    for (auto* entity : roots) {
+        if (!entity || entity->getParent() != this || entity->isDeleted() ||
+            previewRoute(*entity) != PreviewRoute::Ordinary) return false;
+        entities.append(entity);
+        if (entity->isVisible() && entity->hasValidBorders()) {
+            lo = lo.valid ? RS_Vector::minimum(lo, entity->getMin()) : entity->getMin();
+            hi = hi.valid ? RS_Vector::maximum(hi, entity->getMax()) : entity->getMax();
+        }
+    }
+    for (const auto& guide : guides) {
+        if (!guide || guide->getParent() != this) return false;
+        guide->setLayer(nullptr);
+        references.append(guide.get());
+    }
+    // Routing calls virtual methods. A nested hover may have replaced this
+    // frame. After validation the handoff cannot allocate or call observers.
+    if (!stillCurrent() || revision != entityListRevision()) return false;
+    if (!roots.isEmpty()) markEntityListChanged();
+    m_entities.swap(entities);
+    m_referenceEntities.swap(references);
+    m_minV = lo;
+    m_maxV = hi;
+    m_preparedRevision = entityListRevision();
+    for (auto& guide : guides) guide.release();
+    return true;
+}
+
 /**
  * Adds an entity to this preview and removes any attributes / layer
  * connections before that.

@@ -333,6 +333,7 @@ protected:
 
 private:
     friend class LC_OffsetCurvePublication;
+    friend class RS_Preview;
     void debugEntityAlreadyPresentExists(const RS_Entity* entity) const;
     void markEntityListChanged() noexcept { ++m_entityListRevision; }
 

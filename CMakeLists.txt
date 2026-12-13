@@ -737,6 +737,7 @@ set (SHARED_SOURCES
      librecad/src/actions/drawing/modify/lc_action_modify_move_rotate.h
      librecad/src/actions/drawing/modify/lc_action_modify_offset.cpp
      librecad/src/actions/drawing/modify/lc_action_modify_offset_preview.cpp
+     librecad/src/actions/drawing/modify/lc_action_modify_offset_worker.cpp
      librecad/src/actions/drawing/modify/lc_action_modify_offset.h
      librecad/src/actions/drawing/modify/lc_action_offsetcurve_updatesource.cpp
      librecad/src/actions/drawing/modify/lc_action_offsetcurve_updatesource.h

@@ -28,6 +28,7 @@
 
 #include <QMouseEvent>
 #include <QPointer>
+#include <new>
 
 #include "rs_previewactioninterface.h"
 
@@ -141,35 +142,35 @@ void RS_PreviewActionInterface::resumeRelativeInputWidget() {
  * Deletes the preview from the screen.
  */
 void RS_PreviewActionInterface::deletePreview() {
-    if (m_hasPreview) {
-        //avoid deleting NULL or empty preview
-        m_preview->clear();
-        m_hasPreview = false;
-    }
+    // The viewport borrows both the preview and its reference entities.
+    // Detach those pointers before any owner can run a destructor.
     if (m_graphicView && m_viewport && !m_graphicView->isCleanUp()) {
-        RS_EntityContainer* container = m_viewport->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
-        container->clear();
-
-        LC_OverlayDrawablesContainer* drawablesContainer = m_viewport->getOverlaysDrawablesContainer(RS2::ActionPreviewEntity);
-        drawablesContainer->clear();
+        m_viewport->clearOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+        m_viewport->clearOverlayDrawablesContainer(RS2::ActionPreviewEntity);
+    }
+    if (m_hasPreview) {
+        m_hasPreview = false;
+        m_preview->clear();
     }
 }
 
-/**
- * Draws / deletes the current preview.
- */
 void RS_PreviewActionInterface::drawPreview() {
-    RS_EntityContainer* container = m_viewport->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
-    container->clear();
-    container->setOwner(false); // Little hack for now so we don't delete the preview twice
-    // remove reference entities from preview container and put them into overlay container directly.
-    // the reason for this - painter for them should use different pen than one for ordinary preview entities
-
-    m_preview->calculateBorders();
-    container->addEntity(m_preview.get());
-    m_preview->addReferenceEntitiesToContainer(container);
-    m_graphicView->redraw(RS2::RedrawOverlay);
+    const QPointer<RS_PreviewActionInterface> alive(this);
     m_hasPreview = true;
+    try {
+        auto* container = m_viewport->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+        container->clear();
+        container->setOwner(false);
+        m_preview->calculateBorders();
+        if (!alive || !m_hasPreview) return;
+        container->addEntity(m_preview.get());
+        m_preview->addReferenceEntitiesToContainer(container);
+    } catch (const std::bad_alloc&) {
+        if (alive) deletePreview();
+        return;
+    }
+    // A redraw may synchronously finish or destroy the action.
+    m_graphicView->redraw(RS2::RedrawOverlay);
 }
 
 void RS_PreviewActionInterface::deleteHighlights() const {
@@ -823,8 +824,10 @@ void RS_PreviewActionInterface::deletePreviewAndHighlights() {
 }
 
 void RS_PreviewActionInterface::drawPreviewAndHighlights() {
+    if (!m_graphicView || !m_viewport) return;
+    const QPointer<RS_PreviewActionInterface> alive(this);
     drawHighlights();
-    drawPreview();
+    if (alive && m_graphicView && m_viewport) drawPreview();
 }
 
 bool RS_PreviewActionInterface::isVisualSnapApplicable() {

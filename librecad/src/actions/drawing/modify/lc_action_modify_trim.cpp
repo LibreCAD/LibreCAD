@@ -45,9 +45,7 @@
 #include <QTimer>
 #include <vector>
 #include "lc_graphicviewport.h"
-#include "lc_highlight.h"
 #include "lc_selectedset.h"
-#include "lc_visual_snap_manager.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_offsetcurvepublication.h"
@@ -194,24 +192,10 @@ bool LC_ActionModifyTrim::currentTrimContext() const {
 
 void LC_ActionModifyTrim::abandonTrimContext(const bool viewportMayBeAlive) {
     cancelNativeTrim();
-    // Existing overlay containers only: no lazy allocation or redraw through a stale context.
-    auto* viewport = viewportMayBeAlive && m_liveTrimView && m_liveTrimView.data() == m_graphicView &&
-        m_liveTrimView->getViewPort() == m_viewport ? m_viewport : nullptr;
-    if (viewport) {
-        viewport->clearOverlayEntitiesContainer(RS2::ActionPreviewEntity);
-        viewport->clearOverlayEntitiesContainer(RS2::OverlayEffects);
-        for (const auto overlay : {RS2::ActionPreviewEntity, RS2::OverlayEffects, RS2::Snapper, RS2::InfoCursor})
-            viewport->clearOverlayDrawablesContainer(overlay);
-    }
     m_trimEntity = m_limitEntity = nullptr;
     m_actionData->trimId = m_actionData->limitId = 0;
     m_actionData->limitCopy.reset(); m_actionData->demoted = 0;
-    if (m_preview) { m_preview->setParent(nullptr); m_preview->clear(); }
-    for (auto* entity : *m_highlight) { entity->setParent(nullptr); entity->clearSelectionFlag(); }
-    m_highlight->clear(); m_hasPreview = false;
-    m_visualSnapManager->detachFromView();
-    m_document = nullptr; m_graphic = nullptr; m_keyEntity = nullptr;
-    m_graphicView = nullptr; m_viewport = nullptr; m_formatter = nullptr; m_infoCursorOverlayPrefs = nullptr;
+    detachDocument(viewportMayBeAlive ? m_liveTrimView.data() : nullptr);
     m_finished = true;
     setFinished();
 }

@@ -40,6 +40,7 @@
 #include "lc_curveoffsetinternal.h"
 #include "lc_hyperbola.h"
 #include "lc_parabola.h"
+#include "lc_refline.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
@@ -377,9 +378,23 @@ TEST_CASE("Offset creation worker context and action destruction cannot publish 
     action->setKeepOriginals(true); action->init(OffsetProbe::SetReferencePoint);
     const auto event = eventAt(3, 0); action->onMouseLeftButtonReleaseSelected(OffsetProbe::SetReferencePoint, &event);
     REQUIRE(action->isPreparing()); observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
-    SECTION("document") { graphic.reset(); }
-    SECTION("view") { view.reset(); }
-    SECTION("action") { action.reset(); }
+    SECTION("document with a visible preview") {
+        action->m_preview->addEntity(new LC_RefLine(action->m_preview.get(), {0, 0}, {1, 0}));
+        action->drawPreviewAndHighlights();
+        const auto* overlay = view->getViewPort()->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+        REQUIRE(overlay->count() == 2); // The preview and its borrowed guide.
+        graphic.reset();
+        CHECK(overlay->empty());
+    }
+    SECTION("view") {
+        view.reset();
+        CHECK(action->isFinished());
+    }
+    SECTION("action") {
+        const QPointer<OffsetProbe> observed(action.get());
+        action.reset();
+        CHECK(observed.isNull());
+    }
     if (action) { CHECK_FALSE(action->isPreparing()); CHECK(action->isFinished()); action.reset(); }
     if (graphic) { CHECK(graphic->count() == 1); CHECK(graphic->countUndoCycles() == 0); CHECK_FALSE(source->isDeleted()); }
     else {

@@ -1,7 +1,9 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 
 #include <cmath>
+#include <functional>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <catch2/catch_approx.hpp>
@@ -291,4 +293,112 @@ TEST_CASE_METHOD(OffsetView, "Offset view refuses a stale peer edit and recovers
     CHECK(graphic->countUndoCycles() == 1);
     CHECK_FALSE(source->isDeleted());
     CHECK(source->getRatio() == Catch::Approx(.75));
+}
+
+namespace {
+struct PreviewCounts {
+    int live = 0;
+    bool fail = true;
+    bool partial = false;
+    bool failDraw = false;
+    std::function<void()> nestedHover;
+    const RS_EntityContainer* overlay = nullptr;
+    bool retiredWhileVisible = false;
+};
+
+struct PreviewLine final : RS_Line {
+    PreviewCounts& counts;
+    bool second;
+    PreviewLine(PreviewCounts& counts, double y, bool second)
+        : RS_Line(nullptr, {0, y}, {2, y}), counts(counts), second(second) { ++counts.live; }
+    ~PreviewLine() override {
+        --counts.live;
+        if (counts.overlay && !counts.overlay->empty()) counts.retiredWhileVisible = true;
+    }
+    RS2::EntityType rtti() const override {
+        if (second && counts.nestedHover && dynamic_cast<RS_Preview*>(getParent()))
+            std::exchange(counts.nestedHover, nullptr)();
+        return RS_Line::rtti();
+    }
+    void calculateBorders() override {
+        if (second && counts.failDraw && dynamic_cast<RS_Preview*>(getParent())) throw std::bad_alloc();
+        RS_Line::calculateBorders();
+    }
+    void reparent(RS_EntityContainer* parent) override {
+        if (second && dynamic_cast<RS_Preview*>(parent)) {
+            counts.partial |= !parent->empty();
+            if (counts.fail) throw std::bad_alloc();
+        }
+        RS_Line::reparent(parent);
+    }
+};
+
+struct PreviewProducer final : RS_Line {
+    using RS_Line::RS_Line;
+    mutable PreviewCounts counts;
+    std::vector<RS_Entity*> createOffset(const RS_Vector&, const double&) const override {
+        auto a = std::make_unique<PreviewLine>(counts, 1., false);
+        auto b = std::make_unique<PreviewLine>(counts, 2., true);
+        std::vector<RS_Entity*> roots{a.get(), b.get()};
+        a.release();
+        b.release();
+        return roots;
+    }
+};
+} // namespace
+
+TEST_CASE_METHOD(OffsetView, "Offset preview rolls back a failed second adoption and retries",
+                 "[curve-offset][action][preview][gui]") {
+    auto* source = new PreviewProducer(graphic.get(), RS_Vector{0, 0}, RS_Vector{2, 0});
+    selectForOffset(source);
+    action->setDistanceFixed(true);
+    action->setDistance(1.);
+    REQUIRE(view->setCurrentAction(action));
+    const auto event = lc::test::eventAt(1., 5.);
+    const auto hover = [&] { action->onMouseMoveEventSelected(OffsetProbe::SetReferencePoint, &event); };
+    CHECK_NOTHROW(hover());
+    CHECK_FALSE(source->counts.partial);
+    CHECK(action->m_preview->isEmpty());
+    CHECK(source->counts.live == 0);
+    CHECK(graphic->count() == 1);
+    CHECK(graphic->countUndoCycles() == 0);
+    CHECK(source->isSelected());
+
+    source->counts.fail = false;
+    REQUIRE_NOTHROW(hover());
+    CHECK(action->m_preview->count() == 2);
+    CHECK(source->counts.live == 2);
+    source->counts.overlay = view->getViewPort()->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+    SECTION("detach borrowed overlay entries before retiring their owners") {
+        action->drawPreviewAndHighlights();
+        REQUIRE_FALSE(source->counts.overlay->empty());
+        action->deletePreviewAndHighlights();
+        CHECK_FALSE(source->counts.retiredWhileVisible);
+    }
+    SECTION("border calculation fails before overlay publication") {
+        action->drawPreviewAndHighlights();
+        action->deletePreviewAndHighlights();
+        source->counts.failDraw = true;
+        CHECK_NOTHROW(hover());
+        CHECK(action->m_preview->isEmpty());
+        // Other actions can still draw an ordinary, unprepared preview.
+        action->m_preview->addEntity(new PreviewLine(source->counts, 2., true));
+        CHECK_NOTHROW(action->drawPreviewAndHighlights());
+        CHECK(action->m_preview->isEmpty());
+    }
+    SECTION("a nested hover supersedes the frame during routing") {
+        action->drawPreviewAndHighlights();
+        action->deletePreviewAndHighlights();
+        source->counts.nestedHover = hover;
+        REQUIRE_NOTHROW(hover());
+        CHECK_FALSE(source->counts.nestedHover);
+        CHECK(action->m_preview->count() == 2);
+        CHECK(source->counts.live == 2);
+        action->drawPreviewAndHighlights();
+        action->deletePreviewAndHighlights();
+        CHECK(source->counts.live == 0);
+    }
+    CHECK(source->counts.overlay->empty());
+    CHECK(source->counts.live == 0);
+    source->counts.overlay = nullptr;
 }

@@ -23,9 +23,31 @@
 
 #include "lc_undoabledocumentmodificationaction.h"
 
+#include "lc_graphicviewport.h"
+#include "lc_highlight.h"
 #include "lc_undosection.h"
+#include "lc_visual_snap_manager.h"
+#include "rs_graphicview.h"
 #include "rs_graphic.h"
 #include "rs_preview.h"
+
+void LC_UndoableDocumentModificationAction::detachDocument(RS_GraphicView* liveView) {
+    // The overlays borrow pointers. Only detach existing containers on the
+    // original viewport, before retiring their owners.
+    if (liveView && liveView == m_graphicView && m_viewport && liveView->getViewPort() == m_viewport) {
+        m_viewport->clearOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+        m_viewport->clearOverlayEntitiesContainer(RS2::OverlayEffects);
+        for (const auto overlay : {RS2::ActionPreviewEntity, RS2::OverlayEffects, RS2::Snapper, RS2::InfoCursor})
+            m_viewport->clearOverlayDrawablesContainer(overlay);
+    }
+    m_document = nullptr; m_graphic = nullptr; m_keyEntity = nullptr;
+    m_hasPreview = false;
+    if (m_preview) { m_preview->setParent(nullptr); m_preview->clear(); }
+    for (auto* entity : *m_highlight) { entity->setParent(nullptr); entity->clearSelectionFlag(); }
+    m_highlight->clear();
+    m_visualSnapManager->detachFromView();
+    m_graphicView = nullptr; m_viewport = nullptr; m_formatter = nullptr; m_infoCursorOverlayPrefs = nullptr;
+}
 
 void LC_UndoableDocumentModificationAction::doTrigger() {
     const bool result = m_document->undoableModify(m_viewport, [this](LC_DocumentModificationBatch& ctx)->bool {
