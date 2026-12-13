@@ -1207,6 +1207,7 @@ set (SHARED_SOURCES
      librecad/src/lib/filters/rs_filterdxf1.cpp
      librecad/src/lib/filters/rs_filterdxf1.h
      librecad/src/lib/filters/rs_filterdxfrw.cpp
+     librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h
      librecad/src/lib/filters/rs_filterjww.cpp
@@ -2409,6 +2410,7 @@ set_property (TARGET librecad_lib PROPERTY AUTOUIC_OPTIONS --connections string)
 # validates RS_FilterDXFRW without rebuilding unrelated GUI translation units.
 add_library(librecad_filter_compile_check OBJECT EXCLUDE_FROM_ALL
     librecad/src/lib/filters/rs_filterdxfrw.cpp
+    librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
 )
 set_target_properties(librecad_filter_compile_check PROPERTIES
     AUTOMOC OFF

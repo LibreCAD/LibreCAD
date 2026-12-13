@@ -3212,6 +3212,16 @@ private:
   mergedOffsetSplineXData(const RS_Entity &source, bool includeDefinition);
   static void reportOffsetXDataDiagnostics(
       const char *operation, const LC_OffsetCurveXData::Diagnostics &diagnostics);
+  // A SPLINE's offset-curve carrier: true when it was added here; otherwise
+  // remaining is the XDATA its ordinary spline keeps.
+  bool addOffsetSpline(const DRW_Spline &data, const LC_OffsetCurveXData::ParseResult &parsed,
+                       bool context, const LC_OffsetCurveXData::XData *&remaining);
+  // The spline an imported SPLINE becomes without an offset carrier.
+  std::unique_ptr<RS_Spline> ordinarySpline(const DRW_Spline &data);
+  // An ordinary fallback spline wrapped for worker validation, when the budget admits it.
+  bool deferOffsetCarrier(const DRW_Spline &data, const LC_OffsetCurveXData::XData *remaining,
+                          const RS_SplineData &cache, const LC_OffsetCurveXData::Definition &definition,
+                          double tolerance, bool keepXData);
   std::size_t m_dxfLeftOutRawRecords = 0;
   // What the codec left out of the last export (DXF or DWG leftOut()).
   std::map<std::string, std::size_t> m_writeLeftOut;

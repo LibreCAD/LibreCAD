@@ -1371,6 +1371,7 @@ SOURCES += \
     lib/fileio/lc_fileidentity.cpp \
     lib/filters/rs_filtercxf.cpp \
     lib/filters/rs_filterdxfrw.cpp \
+    lib/filters/lc_filterdxfrwoffsetcurves.cpp \
     lib/filters/lc_offsetcurvecarrier.cpp \
     lib/filters/lc_offsetimportsession.cpp \
     lib/filters/lc_offsetcurvexdata.cpp \
