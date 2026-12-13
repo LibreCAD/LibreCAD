@@ -5132,6 +5132,12 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
     }
   }
 
+  // The XREF's line types come along by their plain names, the host's own
+  // winning, as its layers come namespaced above.
+  if (m_graphic) {
+    m_graphic->mergeLineTypes(ext);
+  }
+
   // Points @p entity and its children at the host's namespaced copies of
   // the XREF's layers. This reads the raw layer pointer: once an entity is
   // parented into the host, getLayer() only answers layers of the host's
