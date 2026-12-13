@@ -1044,6 +1044,8 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/rs_solid.cpp
      librecad/src/lib/engine/document/entities/rs_solid.h
      librecad/src/lib/engine/document/entities/rs_spline.cpp
+     librecad/src/lib/engine/document/entities/lc_splineevaluation.cpp
+     librecad/src/lib/engine/document/entities/lc_splinedetail.h
      librecad/src/lib/engine/document/entities/rs_spline.h
      librecad/src/lib/engine/document/entities/rs_text.cpp
      librecad/src/lib/engine/document/entities/rs_text.h
