@@ -794,6 +794,227 @@ TEST_CASE("A plugin's block from disk comes onto the drawing's layers as new obj
     CHECK(lc::test::documentProblems(d.m_graphic).isEmpty());
 }
 
+// A plugin reads an entity's line type as a string: a stock built-in by the
+// legacy spelling it always had, a line type of the drawing by the name its
+// table holds.
+TEST_CASE("A plugin reads a line type of the drawing by the name its table holds", "[copy][plugins][linetype]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    RS_Line* named = d.addLine(0);
+    RS_Pen pen = named->getPen(false);
+    pen.setLineTypeName(QStringLiteral("vendor_tab")); // the pen's own spelling
+    named->setPen(pen);
+
+    QHash<int, QVariant> data;
+    Plugin_Entity(named, nullptr).getData(&data);
+    CHECK(data.value(DPI::LTYPE).toString() == QStringLiteral("VENDOR_TAB"));
+}
+
+TEST_CASE("A plugin reads a stock built-in line type by its legacy spelling", "[copy][plugins][linetype]") {
+    Drawing d;
+    RS_Line* line = d.addLine(0);
+    QHash<int, QVariant> data;
+
+    SECTION("a pen that holds the built-in's enum") {
+        RS_Pen pen = line->getPen(false);
+        pen.setLineType(RS2::DashLine2);
+        line->setPen(pen);
+        Plugin_Entity(line, nullptr).getData(&data);
+        CHECK(data.value(DPI::LTYPE).toString() == QStringLiteral("DashLine2"));
+    }
+
+    SECTION("a pen named with the built-in's own spelling, as a file spells it") {
+        RS_Pen pen = line->getPen(false);
+        pen.setLineTypeName(QStringLiteral("dashed2"));
+        line->setPen(pen);
+        Plugin_Entity(line, nullptr).getData(&data);
+        CHECK(data.value(DPI::LTYPE).toString() == QStringLiteral("DashLine2"));
+    }
+
+    SECTION("a pen that names a line type the drawing does not hold") {
+        // No entry spells it, so the legacy string is all there is to report.
+        RS_Pen pen = line->getPen(false);
+        pen.setLineTypeName(QStringLiteral("VENDOR_MISSING"));
+        line->setPen(pen);
+        Plugin_Entity(line, nullptr).getData(&data);
+        CHECK(data.value(DPI::LTYPE).toString() == QStringLiteral("SolidLine"));
+    }
+}
+
+TEST_CASE("A plugin writes the name of a line type of the drawing", "[copy][plugins][linetype]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    RS_Line* line = d.addLine(0);
+    Doc_plugin_interface plugin(&d.m_context, nullptr);
+    QHash<int, QVariant> data;
+    data.insert(DPI::LTYPE, QStringLiteral("vendor_tab"));
+
+    Plugin_Entity(line, &plugin).updateData(&data);
+
+    const auto lines = d.live();
+    REQUIRE(lines.size() == 1);
+    const RS_Pen pen = lines.front()->getPen(false);
+    CHECK(pen.hasLineTypeName());
+    CHECK(pen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+}
+
+// As plugins/sameprop does: the target's own data, with the source's line type.
+TEST_CASE("A plugin copies the name of a line type of the drawing to another entity", "[copy][plugins][linetype]") {
+    Drawing d;
+    QString name;
+    SECTION("a custom name") { name = QStringLiteral("VENDOR_TAB"); }
+    SECTION("a custom name that collides with a legacy plugin string") { name = QStringLiteral("DashLine"); }
+    SECTION("a redefined built-in") { name = QStringLiteral("DASHED"); }
+    auto* entry = new LC_LineType(name);
+    entry->pattern = {2.0, -2.0};
+    REQUIRE(d.m_graphic.addLineType(entry) != nullptr);
+    RS_Line* source = d.addLine(0);
+    RS_Pen pen = source->getPen(false);
+    pen.setLineTypeName(name);
+    source->setPen(pen);
+    RS_Line* target = d.addLine(5);
+    Doc_plugin_interface plugin(&d.m_context, nullptr);
+
+    QHash<int, QVariant> data;
+    Plugin_Entity(source, &plugin).getData(&data);
+    const QVariant ltype = data.value(DPI::LTYPE);
+    REQUIRE(d.m_graphic.findLineType(ltype.toString()) == d.m_graphic.findLineType(name));
+
+    QHash<int, QVariant> moddata;
+    Plugin_Entity(target, &plugin).getData(&moddata);
+    moddata.insert(DPI::LTYPE, ltype);
+    Plugin_Entity(target, &plugin).updateData(&moddata);
+
+    const auto lines = d.live();
+    REQUIRE(lines.size() == 2);
+    REQUIRE(at(lines, 5) != nullptr);
+    REQUIRE(at(lines, 0) != nullptr);
+    const RS_Pen copied = at(lines, 5)->getPen(false);
+    CHECK(copied.hasLineTypeName());
+    CHECK(copied.getLineTypeName() == name);
+    // The source keeps what it had.
+    const RS_Pen kept = at(lines, 0)->getPen(false);
+    CHECK(kept.hasLineTypeName());
+    CHECK(kept.getLineTypeName() == name);
+}
+
+TEST_CASE("A plugin can write back every stock line type", "[copy][plugins][linetype]") {
+    Drawing d;
+    RS_Line* line = d.addLine(0);
+    Plugin_Entity entity(line, nullptr);
+    for (const auto& row : LC_LineTypeNames::builtinMetrics()) {
+        CAPTURE(LC_LineTypeNames::lineTypeToName(row.type).toStdString());
+        RS_Pen pen = line->getPen(false);
+        pen.setLineType(row.type);
+        line->setPen(pen);
+        QHash<int, QVariant> data;
+        entity.getData(&data);
+        QHash<int, QVariant> change;
+        change.insert(DPI::LTYPE, data.value(DPI::LTYPE));
+        entity.updateData(&change);
+        CHECK(line->getPen(false).getLineType() == row.type);
+        CHECK_FALSE(line->getPen(false).hasLineTypeName());
+    }
+}
+
+TEST_CASE("A plugin's partial pen update leaves other properties inherited", "[copy][plugins][linetype]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    RS_Line* line = d.addLine(0);
+    line->setLayer(d.addLayer("WALLS"));
+    line->setPen(RS_Pen(RS_Color(RS2::FlagByLayer), RS2::WidthByLayer, RS2::LineByLayer));
+    QHash<int, QVariant> data;
+    SECTION("setting a line type preserves inherited width and color") {
+        data.insert(DPI::LTYPE, QStringLiteral("VENDOR_TAB"));
+        Plugin_Entity(line, nullptr).updateData(&data);
+        const RS_Pen pen = line->getPen(false);
+        CHECK(pen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+        CHECK(pen.isWidthByLayer());
+        CHECK(pen.isColorByLayer());
+    }
+    SECTION("setting a width preserves the inherited line type") {
+        data.insert(DPI::LWIDTH, QStringLiteral("0.25mm"));
+        Plugin_Entity(line, nullptr).updateData(&data);
+        CHECK(line->getPen(false).isLineTypeByLayer());
+    }
+}
+
+TEST_CASE("A plugin's legacy line type string keeps its meaning", "[copy][plugins][linetype]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    RS_Line* named = d.addLine(0);
+    RS_Pen pen = named->getPen(false);
+    pen.setLineTypeName(QStringLiteral("VENDOR_TAB"));
+    named->setPen(pen);
+    Doc_plugin_interface plugin(&d.m_context, nullptr);
+
+    SECTION("a legacy string sets its enum and drops the name") {
+        QHash<int, QVariant> data;
+        data.insert(DPI::LTYPE, QStringLiteral("DashLine"));
+        Plugin_Entity(named, &plugin).updateData(&data);
+
+        const auto lines = d.live();
+        REQUIRE(lines.size() == 1);
+        const RS_Pen legacy = lines.front()->getPen(false);
+        CHECK(legacy.getLineType() == RS2::DashLine);
+        CHECK_FALSE(legacy.hasLineTypeName());
+    }
+
+    SECTION("a legacy string wins over a line type of the drawing of the same spelling") {
+        REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("DashLine"))) != nullptr);
+        QHash<int, QVariant> data;
+        data.insert(DPI::LTYPE, QStringLiteral("DashLine"));
+        Plugin_Entity(named, &plugin).updateData(&data);
+
+        const auto lines = d.live();
+        REQUIRE(lines.size() == 1);
+        const RS_Pen legacy = lines.front()->getPen(false);
+        CHECK(legacy.getLineType() == RS2::DashLine);
+        CHECK_FALSE(legacy.hasLineTypeName());
+    }
+
+    SECTION("a name the drawing does not hold is read as before") {
+        QHash<int, QVariant> data;
+        data.insert(DPI::LTYPE, QStringLiteral("NOSUCHLINE"));
+        Plugin_Entity(named, &plugin).updateData(&data);
+
+        const auto lines = d.live();
+        REQUIRE(lines.size() == 1);
+        const RS_Pen fallback = lines.front()->getPen(false);
+        CHECK(fallback.getLineType() == RS2::LineByLayer); // str2lt()'s fallback
+        CHECK_FALSE(fallback.hasLineTypeName());
+    }
+}
+
+TEST_CASE("A plugin sets and reads the active layer's line type by name", "[copy][plugins][linetype][layer]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    Doc_plugin_interface plugin(&d.m_context, nullptr);
+    int color = -1;
+    QString width;
+    QString lineType;
+
+    SECTION("a line type of the drawing, spelled as its table holds it") {
+        plugin.setCurrentLayerProperties(0, QStringLiteral("0.25mm"), QStringLiteral("vendor_tab"));
+        plugin.getCurrentLayerProperties(&color, &width, &lineType);
+        CHECK(color == 0);
+        CHECK(width == QStringLiteral("0.25mm"));
+        CHECK(lineType == QStringLiteral("VENDOR_TAB"));
+        const RS_Pen pen = d.m_graphic.getActiveLayer()->getPen();
+        CHECK(pen.hasLineTypeName());
+        CHECK(pen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+    }
+
+    SECTION("a legacy string") {
+        plugin.setCurrentLayerProperties(0, QStringLiteral("0.25mm"), QStringLiteral("DashLine"));
+        plugin.getCurrentLayerProperties(&color, &width, &lineType);
+        CHECK(lineType == QStringLiteral("DashLine"));
+        const RS_Pen pen = d.m_graphic.getActiveLayer()->getPen();
+        CHECK(pen.getLineType() == RS2::DashLine);
+        CHECK_FALSE(pen.hasLineTypeName());
+    }
+}
+
 TEST_CASE("Pasting a block does not resurrect an entity the block editor deleted", "[copy][paste][block]") {
     auto source = std::make_unique<Drawing>();
     source->addBlock("DOOR", [](RS_Block& b) {

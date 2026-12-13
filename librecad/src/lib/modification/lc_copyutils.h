@@ -48,6 +48,8 @@ namespace LC_CopyUtils {
         double angle = 0.;
     };
     RS_Vector getInterGraphicsScaleFactor(double userFactor, const RS_Graphic *source, const RS_Graphic* destination);
+    /// Copies definitions, including redefined built-ins, into a new drawing without source record identities.
+    void copyLineTypesForExport(const RS_Graphic& source, RS_Graphic& target);
     /** Returns source identities whose copies actually reached the clipboard. */
     QList<RS_Entity*> copy(const RS_Vector& ref, QList<RS_Entity*>& entities, const RS_Graphic* graphic);
     void paste(const RS_PasteData& data, RS_Graphic* graphic, LC_DocumentModificationBatch& ctx);

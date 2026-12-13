@@ -23,6 +23,7 @@
 
 #include <unordered_set>
 
+#include "lc_copyutils.h"
 #include "lc_entity_type_propertiesprovider.h"
 #include "rs_block.h"
 #include "rs_graphic.h"
@@ -82,6 +83,8 @@ void LC_LayersExporter::exportLayersToIndividualDocuments(const LC_LayersExportO
             copyLayerAttributes(zeroLayer, originalLayer);
         }
 
+        LC_CopyUtils::copyLineTypesForExport(*originalGraphic, *exportGraphics);
+
         exportDataMap.emplace(originalLayer,exportInfo);
         exportUCSList(options, originalGraphic, exportGraphics);
         exportViewsList(options, originalGraphic, exportGraphics);
@@ -99,8 +102,8 @@ void LC_LayersExporter::exportLayersToIndividualDocuments(const LC_LayersExportO
         }
 
         RS_Layer* originalLayer = originalEntity->getLayer();
-        const auto exportInfo = exportDataMap[originalLayer];
-        if (exportInfo != nullptr) {
+        if (const auto it = exportDataMap.find(originalLayer); it != exportDataMap.end()) {
+            const auto exportInfo = it->second;
             RS_Layer* exportLayer = exportInfo->exportLayer;
             const auto exportEntity = originalEntity->clone();
             const auto exportGraphic = exportInfo->exportGraphic;
@@ -165,6 +168,8 @@ void LC_LayersExporter::exportLayersToSingleDocument(const LC_LayersExportOption
             exportGraphic->addLayer(exportLayer);
         }
     }
+
+    LC_CopyUtils::copyLineTypesForExport(*originalGraphic, *exportGraphic);
 
     exportUCSList(options, originalGraphic, exportGraphic);
     exportViewsList(options, originalGraphic, exportGraphic);

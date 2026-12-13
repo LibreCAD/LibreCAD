@@ -30,6 +30,7 @@
  */
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/catch_approx.hpp>
 
 #include <cctype>
@@ -70,6 +71,7 @@
 #include "lc_containertraverser.h"
 #include "lc_splinepoints.h"
 #include <QCoreApplication>
+#include <QTemporaryDir>
 
 #include "rs_arc.h"
 #include "rs_block.h"
@@ -4004,6 +4006,161 @@ TEST_CASE("RS_FilterDXFRW: XREF entities land on the host's namespaced layers",
 
   std::filesystem::remove(xrefPath);
   std::filesystem::remove(hostPath);
+}
+
+namespace {
+
+// An XREF drawing that defines the line type VENDOR_TAB (dashes 2, -2) and
+// draws a LINE on layer "0" with it. With @p withLayer it also puts a layer
+// WALLS whose pen names VENDOR_TAB.
+std::string buildVendorTabXrefDxf(const bool withLayer) {
+  std::ostringstream s;
+  s << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+       "0\nSECTION\n2\nTABLES\n"
+       "0\nTABLE\n2\nLTYPE\n70\n1\n"
+       "0\nLTYPE\n5\n10\n100\nAcDbSymbolTableRecord\n"
+       "100\nAcDbLinetypeTableRecord\n"
+       "2\nVENDOR_TAB\n70\n0\n3\nVendor tabulator\n72\n65\n73\n2\n"
+       "40\n4.0\n49\n2.0\n49\n-2.0\n"
+       "0\nENDTAB\n"
+       "0\nTABLE\n2\nLAYER\n70\n"
+    << (withLayer ? 2 : 1)
+    << "\n"
+       "0\nLAYER\n5\n11\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n";
+  if (withLayer) {
+    s << "0\nLAYER\n5\n12\n2\nWALLS\n70\n0\n62\n1\n6\nVENDOR_TAB\n";
+  }
+  s << "0\nENDTAB\n0\nENDSEC\n"
+       "0\nSECTION\n2\nENTITIES\n"
+       "0\nLINE\n5\n30\n8\n0\n6\nVENDOR_TAB\n10\n0.0\n20\n0.0\n30\n0.0\n"
+       "11\n10.0\n21\n0.0\n31\n0.0\n"
+       "0\nENDSEC\n0\nEOF\n";
+  return s.str();
+}
+
+enum class HostLineType { Missing, Dashed, Solid };
+
+std::string buildVendorTabHostDxf(const std::string &blockName,
+                                  const std::string &xrefTarget,
+                                  HostLineType hostType) {
+  std::ostringstream s;
+  s << "0\nSECTION\n2\nHEADER\n"
+       "9\n$ACADVER\n1\nAC1015\n"
+       "9\n$INSBASE\n10\n0.0\n20\n0.0\n30\n0.0\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nTABLES\n";
+  if (hostType != HostLineType::Missing) {
+    s << "0\nTABLE\n2\nLTYPE\n70\n1\n"
+         "0\nLTYPE\n5\n10\n100\nAcDbSymbolTableRecord\n"
+         "100\nAcDbLinetypeTableRecord\n"
+         "2\nVendor_Tab\n70\n0\n3\nHost tabulator\n72\n65\n";
+    if (hostType == HostLineType::Solid)
+      s << "73\n0\n40\n0.0\n";
+    else
+      s << "73\n2\n40\n10.0\n49\n5.0\n49\n-5.0\n";
+    s << "0\nENDTAB\n";
+  }
+  s << "0\nTABLE\n2\nLAYER\n70\n1\n"
+       "0\nLAYER\n5\n11\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n"
+       "0\nENDTAB\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nBLOCKS\n"
+       "0\nBLOCK\n5\n20\n8\n0\n2\n"
+    << blockName
+    << "\n70\n4\n"
+       "10\n0.0\n20\n0.0\n30\n0.0\n"
+       "3\n"
+    << blockName
+    << "\n"
+       "1\n"
+    << xrefTarget
+    << "\n"
+       "0\nENDBLK\n5\n21\n8\n0\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nENTITIES\n"
+       "0\nENDSEC\n"
+       "0\nEOF\n";
+  return s.str();
+}
+
+std::unique_ptr<RS_Graphic> importVendorTabXref(HostLineType hostType, bool withLayer = false) {
+  static int qargc = 1;
+  static char qarg0[] = "librecad_tests";
+  static char *qargv[] = {qarg0, nullptr};
+  static QCoreApplication *qapp = QCoreApplication::instance()
+                                      ? QCoreApplication::instance()
+                                      : new QCoreApplication(qargc, qargv);
+  static bool settingsReady = [] {
+    QCoreApplication::setOrganizationName("LibreCAD");
+    QCoreApplication::setApplicationName("LibreCAD-tests");
+    RS_Settings::init("LibreCAD", "LibreCAD-tests");
+    return true;
+  }();
+  (void)qapp;
+  (void)settingsReady;
+
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString hostPath = dir.filePath("host.dxf");
+  const auto partPath = dir.filePath("part.dxf").toStdString();
+  writeFile(partPath, buildVendorTabXrefDxf(withLayer));
+  writeFile(hostPath.toStdString(),
+            buildVendorTabHostDxf("PART", partPath, hostType));
+
+  auto graphic = std::make_unique<RS_Graphic>();
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(*graphic, hostPath, RS2::FormatDXFRW));
+  return graphic;
+}
+
+void checkVendorTabLine(RS_Graphic &graphic) {
+  const RS_Block *part = graphic.getBlockList()->find("PART");
+  REQUIRE(part != nullptr);
+  REQUIRE(part->count() == 1);
+  const RS_Entity *line = part->firstEntity();
+  REQUIRE(line != nullptr);
+  CHECK(line->rtti() == RS2::EntityLine);
+  CHECK(line->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+}
+
+} // namespace
+
+TEST_CASE("RS_FilterDXFRW: XREF line types reach the host by name",
+          "[xref][filter][linetype]") {
+  auto graphic = importVendorTabXref(HostLineType::Missing);
+  const LC_LineType *vendorTab = graphic->findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->pattern == std::vector<double>{2.0, -2.0});
+  CHECK(vendorTab->description == QStringLiteral("Vendor tabulator"));
+  CHECK_FALSE(vendorTab->hasImportedRecord);
+  checkVendorTabLine(*graphic);
+}
+
+TEST_CASE("RS_FilterDXFRW: the host's own line type wins over the XREF's",
+          "[xref][filter][linetype]") {
+  const auto type = GENERATE(HostLineType::Dashed, HostLineType::Solid);
+  CAPTURE(type);
+  auto graphic = importVendorTabXref(type);
+  const LC_LineType *vendorTab = graphic->findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->name == QStringLiteral("Vendor_Tab"));
+  CHECK(vendorTab->description == QStringLiteral("Host tabulator"));
+  if (type == HostLineType::Solid)
+    CHECK(vendorTab->pattern.empty());
+  else
+    CHECK(vendorTab->pattern == std::vector<double>{5.0, -5.0});
+  checkVendorTabLine(*graphic);
+}
+
+TEST_CASE("RS_FilterDXFRW: an XREF layer keeps the line type it names",
+          "[xref][filter][layers][linetype]") {
+  auto graphic = importVendorTabXref(HostLineType::Missing, true);
+  const RS_Layer *walls = graphic->getLayerList()->find("PART|WALLS");
+  REQUIRE(walls != nullptr);
+  CHECK(walls->getPen().getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+  const LC_LineType *vendorTab = graphic->findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->pattern == std::vector<double>{2.0, -2.0});
 }
 
 // Cross-check: load the source XREF (gripper_assembly_new.dwg) and report

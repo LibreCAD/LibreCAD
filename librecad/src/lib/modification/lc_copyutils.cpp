@@ -839,6 +839,18 @@ RS_Vector LC_CopyUtils::getInterGraphicsScaleFactor(const double userFactor, con
     return {factor, factor};
 }
 
+void LC_CopyUtils::copyLineTypesForExport(const RS_Graphic& source, RS_Graphic& target) {
+    // Paste keeps the destination's built-ins. A new export drawing needs the
+    // source's definitions, even when an imported record replaced a built-in.
+    for (unsigned i = 0; i < source.countLineTypes(); ++i) {
+        const auto* entry = source.lineTypeAt(i);
+        auto* copy = new LC_LineType(entry->name);
+        copy->description = entry->description;
+        copy->pattern = entry->pattern;
+        target.addLineType(copy);
+    }
+}
+
 /**
  * Copies all selected entities from the given container to the clipboard.
  * Layers and blocks that are needed are also copied if the container is

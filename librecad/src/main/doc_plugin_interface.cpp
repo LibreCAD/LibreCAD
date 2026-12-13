@@ -120,29 +120,37 @@ convLTW::convLTW() {
     lType.insert(RS2::LineByBlock, "BYBLOCK");
     lType.insert(RS2::SolidLine, "SolidLine");
     lType.insert(RS2::DotLine, "DotLine");
+    lType.insert(RS2::DotLineTiny, "DotLineTiny");
     lType.insert(RS2::DotLine2, "DotLine2");
     lType.insert(RS2::DotLineX2, "DotLineX2");
     lType.insert(RS2::DashLine, "DashLine");
+    lType.insert(RS2::DashLineTiny, "DashLineTiny");
     lType.insert(RS2::DashLine2, "DashLine2");
     lType.insert(RS2::DashLineX2, "DashLineX2");
     lType.insert(RS2::HiddenLine, "HiddenLine");
+    lType.insert(RS2::HiddenLineTiny, "HiddenLineTiny");
     lType.insert(RS2::HiddenLine2, "HiddenLine2");
     lType.insert(RS2::HiddenLineX2, "HiddenLineX2");
     lType.insert(RS2::PhantomLine, "PhantomLine");
+    lType.insert(RS2::PhantomLineTiny, "PhantomLineTiny");
     lType.insert(RS2::PhantomLine2, "PhantomLine2");
     lType.insert(RS2::PhantomLineX2, "PhantomLineX2");
     lType.insert(RS2::DashDotLine, "DashDotLine");
+    lType.insert(RS2::DashDotLineTiny, "DashDotLineTiny");
     lType.insert(RS2::DashDotLine2, "DashDotLine2");
     lType.insert(RS2::DashDotLineX2, "DashDotLineX2");
     lType.insert(RS2::DivideLine, "DivideLine");
+    lType.insert(RS2::DivideLineTiny, "DivideLineTiny");
     lType.insert(RS2::DivideLine2, "DivideLine2");
     lType.insert(RS2::DivideLineX2, "DivideLineX2");
     lType.insert(RS2::CenterLine, "CenterLine");
+    lType.insert(RS2::CenterLineTiny, "CenterLineTiny");
     lType.insert(RS2::CenterLine2, "CenterLine2");
     lType.insert(RS2::CenterLineX2, "CenterLineX2");
     lType.insert(RS2::BorderLine, "BorderLine");
-    lType.insert(RS2::BorderLine2, "BorderLine");
-    lType.insert(RS2::BorderLineX2, "BorderLine");
+    lType.insert(RS2::BorderLineTiny, "BorderLineTiny");
+    lType.insert(RS2::BorderLine2, "BorderLine2");
+    lType.insert(RS2::BorderLineX2, "BorderLineX2");
 
     lWidth.insert(RS2::Width00, "0.00mm");
     lWidth.insert(RS2::Width01, "0.05mm");
@@ -201,6 +209,37 @@ QString convLTW::intColor2str(const int col) {
 }
 
 convLTW Converter;
+
+namespace {
+
+// Plugin strings are case-sensitive. Unknown strings also map to LineByLayer.
+bool isLegacyLineType(const QString& str) {
+    return str == QStringLiteral("BYLAYER") || Converter.str2lt(str) != RS2::LineByLayer;
+}
+
+QString lineTypeString(const RS_Graphic* graphic, const RS_Pen& pen) {
+    if (graphic != nullptr && pen.hasLineTypeName()) {
+        const auto* entry = graphic->findLineType(pen.getLineTypeName());
+        if (entry != nullptr && (pen.getLineTypeFoldId() != 0 || LC_LineTypeList::redefinesBuiltIn(*entry))) {
+            // A drawing can define e.g. "DashLine". Its folded spelling
+            // "DASHLINE" finds the same entry without selecting the stock pen.
+            return isLegacyLineType(entry->name) ? entry->key() : entry->name;
+        }
+    }
+    return Converter.lt2str(pen.getLineType());
+}
+
+void setLineTypeFromString(RS_Pen& pen, const RS_Graphic* graphic, const QString& str) {
+    if (graphic != nullptr && !isLegacyLineType(str)) {
+        if (const auto* entry = graphic->findLineType(str)) {
+            pen.setLineTypeName(entry->name);
+            return;
+        }
+    }
+    pen.setLineType(Converter.str2lt(str));
+}
+
+} // namespace
 
 Plugin_Entity::Plugin_Entity(RS_Entity* ent, Doc_plugin_interface* d) : entity(ent), hasContainer(true), dpi(d) {
 }
@@ -300,7 +339,7 @@ void Plugin_Entity::getData(QHash<int, QVariant>* data) {
     const RS_Layer* layer = entity->getLayer();
     data->insert(DPI::LAYER, layer ? layer->getName() : QString());
     auto pen = entity->getPen(false);
-    data->insert(DPI::LTYPE, Converter.lt2str(pen.getLineType()));
+    data->insert(DPI::LTYPE, lineTypeString(entity->getGraphic(), pen));
     data->insert(DPI::LWIDTH, Converter.lw2str(pen.getWidth()));
     data->insert(DPI::COLOR, pen.getColor().toIntColor());
     data->insert(DPI::VISIBLE, entity->isVisible() ? 1 : 0);
@@ -472,7 +511,7 @@ void Plugin_Entity::updateData(QHash<int, QVariant>* data) {
     QHash<int, QVariant> hash = *data;
     QString str;
     RS_Vector vec;
-    RS_Pen epen = ec->getPen();
+    RS_Pen epen = ec->getPen(false);
     //    double num;
     if (hash.contains(DPI::LAYER)) {
         str = (hash.take(DPI::LAYER)).toString();
@@ -480,7 +519,7 @@ void Plugin_Entity::updateData(QHash<int, QVariant>* data) {
     }
     if (hash.contains(DPI::LTYPE)) {
         str = (hash.take(DPI::LTYPE)).toString();
-        epen.setLineType(Converter.str2lt(str));
+        setLineTypeFromString(epen, entity->getGraphic(), str);
     }
     if (hash.contains(DPI::LWIDTH)) {
         str = (hash.take(DPI::LWIDTH)).toString();
@@ -1288,7 +1327,7 @@ void Doc_plugin_interface::getCurrentLayerProperties(int* c, QString* w, QString
     w->clear();
     w->append(Converter.lw2str(pen.getWidth()));
     t->clear();
-    t->append(Converter.lt2str(pen.getLineType()));
+    t->append(lineTypeString(m_docGr, pen));
 }
 
 void Doc_plugin_interface::setCurrentLayerProperties(const int c, DPI::LineWidth w, DPI::LineType t) {
@@ -1306,7 +1345,8 @@ void Doc_plugin_interface::setCurrentLayerProperties(const int c, const QString&
     if (layer != nullptr) {
         RS_Color co;
         co.fromIntColor(c);
-        const RS_Pen pen(co, Converter.str2lw(w), Converter.str2lt(t));
+        RS_Pen pen(co, Converter.str2lw(w), RS2::LineByLayer);
+        setLineTypeFromString(pen, m_docGr, t);
         layer->setPen(pen);
     }
 }

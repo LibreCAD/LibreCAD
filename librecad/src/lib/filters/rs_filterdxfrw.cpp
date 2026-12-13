@@ -4574,6 +4574,22 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
     }
   }
 
+  // Keep the host definition even for a solid line type (zero dashes).
+  // The paste merge would fill that pattern from the XREF and change
+  // existing host geometry. Only copy definitions for missing names.
+  if (m_graphic) {
+    for (unsigned i = 0; i < ext.countLineTypes(); ++i) {
+      const auto *entry = ext.lineTypeAt(i);
+      if (entry->origin == LC_LineType::Origin::BuiltIn ||
+          m_graphic->findLineType(entry->name))
+        continue;
+      auto *copy = new LC_LineType(entry->name);
+      copy->description = entry->description;
+      copy->pattern = entry->pattern;
+      m_graphic->addLineType(copy);
+    }
+  }
+
   // Points @p entity and its children at the host's namespaced copies of
   // the XREF's layers. This reads the raw layer pointer: once an entity is
   // parented into the host, getLayer() only answers layers of the host's
@@ -14881,6 +14897,14 @@ void RS_FilterDXFRW::writeLType(const UTF8STRING &lTypeName,
     } else {
       ltype = *source;
     }
+  } else if (const auto *entry =
+                 m_graphic->findLineType(QString::fromStdString(lTypeName));
+             entry && (entry->pattern != ltPath ||
+                       entry->description != QString::fromStdString(ltDescription))) {
+    // A layer or block export has the drawing's definition but no archived
+    // record. Emit it here since the built-in name is written only once.
+    ltype = lineTypeToDrw(entry->name.toStdString(),
+                          entry->description.toStdString(), entry->pattern);
   }
   m_builtinLTypeNames.insert(normalizeDwgTableName(lTypeName));
   (void)writeLTypeRecord(ltype);
