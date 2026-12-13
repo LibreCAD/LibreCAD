@@ -33,6 +33,7 @@
 #include "lc_property_rscolor.h"
 #include "lc_propertyprovider_utils.h"
 #include "qc_applicationwindow.h"
+#include "qg_dlgoptionsdrawing.h"
 #include "rs_block.h"
 #include "rs_dimension.h"
 
@@ -122,7 +123,7 @@ void LC_PropertiesProviderDimBase::createMiscSection(LC_PropertyContainer* conta
 
     if (isShowLinks()) {
         auto clickHandler = []([[maybe_unused]] RS_Dimension* entity, [[maybe_unused]]const int linkIndex) {
-            QC_ApplicationWindow::getAppWindow()->changeDrawingOptions(3);
+            QC_ApplicationWindow::getAppWindow()->changeDrawingOptions(QG_DlgOptionsDrawing::kDimensionsTabIndex);
         };
         LC_PropertyProviderUtils::createSingleEntityCommand<RS_Dimension>(cont, "propertyName", tr("Manage styles..."),
                                                                        tr("Invokes dimension styles management UI"), "",

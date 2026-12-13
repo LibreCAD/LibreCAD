@@ -129,8 +129,7 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent)
 }
 
 void QG_DlgOptionsDrawing::onTabCurrentChanged(const int index) const {
-    if (index == 3) {
-        // dimensions tab
+    if (index == kDimensionsTabIndex) {
         if (m_previewView != nullptr) {
             m_previewView->zoomAuto();
         }

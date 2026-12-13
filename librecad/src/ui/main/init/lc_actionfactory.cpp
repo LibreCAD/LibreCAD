@@ -670,7 +670,7 @@ void LC_ActionFactory::createOptionsActionsUncheckable(QMap<QString, QAction *> 
     });
 
     const auto lineTypesAction = justCreateAction(map, "LineTypes", tr("&Line Types"),
-                                                  ":linetypes/linetype03.lci", "", group);
+                                                  ":/icons/line_types.lci", "", group);
     connect(lineTypesAction, &QAction::triggered, this, [this](bool) {
         m_appWin->changeDrawingOptions(QG_DlgOptionsDrawing::kLineTypesTabIndex);
     });
@@ -789,7 +789,7 @@ void LC_ActionFactory::createDrawDimensionsUncheckable(QMap<QString, QAction *> 
        ":/icons/dim_style_manager.lci", "", group);
 
     connect(dimSettingsAction, &QAction::triggered, this, [this](bool){
-        m_appWin->changeDrawingOptions(3);
+        m_appWin->changeDrawingOptions(QG_DlgOptionsDrawing::kDimensionsTabIndex);
     });
 }
 
