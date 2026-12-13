@@ -774,7 +774,7 @@ void LC_ActionFactory::createDrawDimensionsUncheckable(QMap<QString, QAction *> 
        ":/icons/dim_style_manager.lci", "", group);
 
     connect(dimSettingsAction, &QAction::triggered, this, [this](bool){
-        m_appWin->changeDrawingOptions(3);
+        m_appWin->changeDrawingOptions(QG_DlgOptionsDrawing::kDimensionsTabIndex);
     });
 }
 

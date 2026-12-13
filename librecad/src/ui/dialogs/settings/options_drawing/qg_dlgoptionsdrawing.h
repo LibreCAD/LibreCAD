@@ -54,7 +54,7 @@ public:
     static constexpr int kLineTypesTabIndex = 4;
     /// The index of the Dimensions tab once the constructor has removed the legacy
     /// Dimensions tab, for actions that open the dialog on it.
-    static constexpr int kDimensionsTabIndex = 2;
+    static constexpr int kDimensionsTabIndex = 3;
     explicit QG_DlgOptionsDrawing(QWidget* parent = nullptr);
     ~QG_DlgOptionsDrawing() override;
     void showInitialTab(int tabIndex) const;
