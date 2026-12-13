@@ -484,6 +484,7 @@ HEADERS += \
     lib/engine/document/entities/lc_offsetcontactmatching.h \
     lib/engine/document/entities/lc_offsetpathsearch.h \
     lib/engine/document/entities/lc_parametriccurveintersection.h \
+    lib/engine/document/entities/lc_curveintersectiondetail.h \
     lib/engine/document/entities/lc_offsetoutputbudget.h \
     lib/engine/document/entities/lc_offsetresultcheck.h \
     lib/engine/document/entities/lc_splinehelper.h \
@@ -1122,6 +1123,7 @@ SOURCES += \
     lib/engine/document/entities/lc_offsetcontactmatching.cpp \
     lib/engine/document/entities/lc_offsetpathsearch.cpp \
     lib/engine/document/entities/lc_parametriccurveintersection.cpp \
+    lib/engine/document/entities/lc_certifiedcurveintersection.cpp \
     lib/engine/document/entities/lc_offsetoutputbudget.cpp \
     lib/engine/document/entities/lc_offsetresultcheck.cpp \
     lib/engine/document/entities/lc_splinehelper.cpp \

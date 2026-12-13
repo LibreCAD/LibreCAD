@@ -952,6 +952,8 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_offsetpathsearch.cpp
      librecad/src/lib/engine/document/entities/lc_offsetpathsearch.h
      librecad/src/lib/engine/document/entities/lc_parametriccurveintersection.cpp
+     librecad/src/lib/engine/document/entities/lc_certifiedcurveintersection.cpp
+     librecad/src/lib/engine/document/entities/lc_curveintersectiondetail.h
      librecad/src/lib/engine/document/entities/lc_parametriccurveintersection.h
      librecad/src/lib/engine/document/entities/lc_offsetoutputbudget.cpp
      librecad/src/lib/engine/document/entities/lc_offsetoutputbudget.h
