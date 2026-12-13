@@ -15,6 +15,7 @@
 #include <unordered_map>
 #include <utility>
 #ifndef LC_TEXT_STATE_ONLY
+#include <QScopeGuard>
 #include "rs_text.h"
 #include "rs_mtext.h"
 #include "rs_dimaligned.h"
@@ -773,18 +774,11 @@ TEST_CASE("Aligned retained dimensions stage multiple independently owned labels
             CHECK(text->getParent()==staged.get());
         }
         CHECK(index==2);
-        // Malformed owners can alias the same direct child. Replace one slot
-        // temporarily, then restore it before destruction to avoid double-delete.
-        auto firstSlot=source.end(), secondSlot=source.end();
-        for (auto it=source.begin();it!=source.end();++it) if (dynamic_cast<RS_MText*>(*it)) {
-            if (firstSlot==source.end()) firstSlot=it; else { secondSlot=it; break; }
-        }
-        REQUIRE(firstSlot!=source.end()); REQUIRE(secondSlot!=source.end());
-        auto*& aliased=*secondSlot;
-        struct RestoreSlot { RS_Entity*& slot; RS_Entity* saved; ~RestoreSlot() { slot=saved; } } restore{aliased,aliased};
-        aliased=*firstSlot;
+        // Temporarily alias a direct child without leaving two owning entries at destruction.
+        source.push_back(extra);
+        const auto restore = qScopeGuard([&source] { source.pop_back(); });
         CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
-        CHECK(*firstSlot==aliased);
+        CHECK(source.getEntityList().count(extra)==2);
     }
     std::size_t labels=0, glyphs=0;
     for (auto* child:*staged) if (auto* text=dynamic_cast<RS_MText*>(child)) {
