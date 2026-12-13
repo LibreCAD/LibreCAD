@@ -2740,15 +2740,20 @@ TEST_CASE("Paste validates destination-winning conic geometry before publication
             for (int scenario = 0; scenario != 4; ++scenario) {
                 if (scenario == 2 && mode != 2) continue;
                 if (scenario == 3 && (kind != 2 || mode != 2)) continue;
-                const bool overflow = scenario != 0;
                 CAPTURE(kind, mode, scenario);
                 const RS_Vector scale = mode == 0 ? RS_Vector{2, 2} :
                                         mode == 1 ? RS_Vector{2, 1} : RS_Vector{-2, 2};
-                // RS_Vector::mirror doubles the projection before subtracting;
-                // .4*M would itself overflow during reflection after scaling.
                 const double x = scenario == 0 && kind == 2 && mode == 2 ? 4.0 :
                     std::numeric_limits<double>::max() * (scenario == 3 ? .2 :
-                        scenario == 2 ? .4 : overflow ? .6 : mode == 2 ? .2 : .4);
+                        scenario == 2 ? .4 : scenario == 1 ? .6 : mode == 2 ? .2 : .4);
+                bool expectRefusal = scenario != 0;
+                if (scenario == 2 && kind != 2) {
+                    // A fused mirror can avoid overflow when doubling the projection.
+                    // Ellipses still lose their major axis at this scale.
+                    RS_Vector center{2 * x, 0};
+                    center.mirror({0, 0}, {1, 0});
+                    expectRefusal = !std::isfinite(center.x);
+                }
                 Drawing destination;
                 auto* winner = new RS_Block(&destination.m_graphic,
                     RS_BlockData("ConicWinner", {0, 0}, false));
@@ -2774,7 +2779,7 @@ TEST_CASE("Paste validates destination-winning conic geometry before publication
                 REQUIRE(destination.live(RS2::EntityLine).size() == 1);
                 CHECK(destination.m_graphic.findBlock("ConicWinner") == winner);
                 CHECK(destination.m_graphic.countLayers() == layers);
-                if (overflow) {
+                if (expectRefusal) {
                     CHECK(destination.live(RS2::EntityInsert).isEmpty());
                     CHECK(destination.m_graphic.findBlock("ConicContainer") == nullptr);
                     CHECK(destination.m_graphic.countBlocks() == blocks);
