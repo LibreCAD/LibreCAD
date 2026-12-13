@@ -35,6 +35,7 @@
 #include "lc_containertraverser.h"
 #include "lc_copyutils.h"
 #include "lc_documentsstorage.h"
+#include "lc_linetypenames.h"
 #include "lc_splinepoints.h"
 #include "lc_undosection.h"
 #include "rs_arc.h"
@@ -147,6 +148,57 @@ QString convLTW::intColor2str(const int col) {
 
 convLTW Converter;
 
+namespace {
+
+// Whether a pen paints a stock built-in row, as the pen palette decides it
+// (LC_PenPaletteWidget's usesStockLineType): a pen that carries a name of its
+// own does not, and neither does one that names a built-in the drawing
+// redefines.
+bool usesStockLineType(const RS_Graphic* graphic, const RS_Pen& pen) {
+    if (pen.getLineTypeFoldId() != 0) {
+        return false;
+    }
+    if (!pen.hasLineTypeName() || graphic == nullptr) {
+        return true;
+    }
+    const LC_LineType* entry = graphic->findLineType(LC_LineTypeNames::lineTypeToName(pen.getLineType()));
+    return entry == nullptr || !LC_LineTypeList::redefinesBuiltIn(*entry);
+}
+
+// The line type a plugin reads: the legacy spelling of a stock built-in, or
+// the name of a line type of the drawing, spelled as its table spells it.
+QString lineTypeString(const RS_Graphic* graphic, const RS_Pen& pen) {
+    if (graphic != nullptr && pen.hasLineTypeName() && !usesStockLineType(graphic, pen)) {
+        const LC_LineType* entry = graphic->findLineType(pen.getLineTypeName());
+        if (entry != nullptr) {
+            return entry->name;
+        }
+    }
+    return Converter.lt2str(pen.getLineType());
+}
+
+// Whether a plugin's string is one of the legacy spellings: each of them maps
+// to an enum of its own, and only "BYLAYER" maps to the enum str2lt() answers
+// for a name it does not know.
+bool isLegacyLineType(const QString& str) {
+    return str == QStringLiteral("BYLAYER") || Converter.str2lt(str) != RS2::LineByLayer;
+}
+
+// The line type a plugin wrote: a legacy spelling keeps its meaning, a name
+// the drawing holds becomes the pen's own, anything else is read as before.
+void setLineTypeFromString(RS_Pen& pen, const RS_Graphic* graphic, const QString& str) {
+    if (graphic != nullptr && !isLegacyLineType(str)) {
+        const LC_LineType* entry = graphic->findLineType(str);
+        if (entry != nullptr) {
+            pen.setLineTypeName(entry->name);
+            return;
+        }
+    }
+    pen.setLineType(Converter.str2lt(str));
+}
+
+} // namespace
+
 Plugin_Entity::Plugin_Entity(RS_Entity* ent, Doc_plugin_interface* d) : entity(ent), hasContainer(true), dpi(d) {
 }
 
@@ -244,7 +296,7 @@ void Plugin_Entity::getData(QHash<int, QVariant>* data) {
     const RS_Layer* layer = entity->getLayer();
     data->insert(DPI::LAYER, layer ? layer->getName() : QString());
     auto pen = entity->getPen(false);
-    data->insert(DPI::LTYPE, Converter.lt2str(pen.getLineType()));
+    data->insert(DPI::LTYPE, lineTypeString(entity->getGraphic(), pen));
     data->insert(DPI::LWIDTH, Converter.lw2str(pen.getWidth()));
     data->insert(DPI::COLOR, pen.getColor().toIntColor());
     data->insert(DPI::VISIBLE, entity->isVisible() ? 1 : 0);
@@ -423,7 +475,7 @@ void Plugin_Entity::updateData(QHash<int, QVariant>* data) {
     }
     if (hash.contains(DPI::LTYPE)) {
         str = (hash.take(DPI::LTYPE)).toString();
-        epen.setLineType(Converter.str2lt(str));
+        setLineTypeFromString(epen, entity->getGraphic(), str);
     }
     if (hash.contains(DPI::LWIDTH)) {
         str = (hash.take(DPI::LWIDTH)).toString();
@@ -1128,7 +1180,7 @@ void Doc_plugin_interface::getCurrentLayerProperties(int* c, QString* w, QString
     w->clear();
     w->append(Converter.lw2str(pen.getWidth()));
     t->clear();
-    t->append(Converter.lt2str(pen.getLineType()));
+    t->append(lineTypeString(m_docGr, pen));
 }
 
 void Doc_plugin_interface::setCurrentLayerProperties(const int c, DPI::LineWidth w, DPI::LineType t) {
@@ -1146,7 +1198,8 @@ void Doc_plugin_interface::setCurrentLayerProperties(const int c, const QString&
     if (layer != nullptr) {
         RS_Color co;
         co.fromIntColor(c);
-        const RS_Pen pen(co, Converter.str2lw(w), Converter.str2lt(t));
+        RS_Pen pen(co, Converter.str2lw(w), RS2::LineByLayer);
+        setLineTypeFromString(pen, m_docGr, t);
         layer->setPen(pen);
     }
 }
