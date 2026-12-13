@@ -614,7 +614,8 @@ TEST_CASE("Offset creation sources capture in a drawing of any size and end on a
     auto* large = new RS_Polyline(&f.graphic);
     for (int i = 0; i < int(LC_OffsetCreationSources::MaximumNodes) + 2; ++i) large->addVertex({double(i), -5});
     f.graphic.addEntity(large);
-    for (int i = 0; i < 262144; ++i) f.graphic.addEntity(new RS_Point(&f.graphic, RS_Vector{double(i), 5}));
+    // Fresh, unrelated points need no quadratic debug scan for duplicate pointers.
+    for (int i = 0; i < 262144; ++i) f.graphic.push_back(new RS_Point(&f.graphic, RS_Vector{double(i), 5}));
     auto* polyline = f.polyline();
     auto* ellipse = new RS_Ellipse(&f.graphic, RS_EllipseData{{0, 0}, {4, 0}, .5, 0, 0, false});
     ellipse->setLayer(f.graphic.getActiveLayer()); f.graphic.addEntity(ellipse);
