@@ -839,6 +839,10 @@ void LC_ActionFactory::setupCreatedActions(QMap<QString, QAction *> &map) {
     connect(m_appWin, &QC_ApplicationWindow::antialiasingChanged, map["ViewAntialiasing"], &QAction::setChecked);
     connect(m_appWin, &QC_ApplicationWindow::windowsChanged, map["OptionsDrawing"], &QAction::setEnabled);
     connect(m_appWin, &QC_ApplicationWindow::windowsChanged, map["LineTypes"], &QAction::setEnabled);
+    // No drawing is open until a window is activated, and only that emits windowsChanged: a
+    // start whose files all fail to open emits nothing.
+    map["OptionsDrawing"]->setEnabled(false);
+    map["LineTypes"]->setEnabled(false);
 
     QAction *&entityInfoAction = map["EntityDescriptionInfo"];
     connect(m_appWin, &QC_ApplicationWindow::showEntityDescriptionOnHoverChanged, entityInfoAction, &QAction::setChecked);

@@ -2022,8 +2022,17 @@ void QC_ApplicationWindow::refreshDrawingLineTypes(const RS_Graphic& graphic) co
 }
 
 void QC_ApplicationWindow::changeDrawingOptions(const int tabToShowIndex) {
+    // Actions such as Dimension Styles call this straight, not through the action handler, and
+    // a start whose files all failed to open leaves them enabled: without a drawing there is
+    // nothing to show.
     const auto graphicView = getCurrentGraphicView();
+    if (graphicView == nullptr) {
+        return;
+    }
     RS_Graphic* graphic = graphicView->getGraphic(true);
+    if (graphic == nullptr) {
+        return;
+    }
 
     const int dialogResult = m_dlgHelpr->requestOptionsDrawingDialog(*graphic, tabToShowIndex);
     if (dialogResult == QDialog::Accepted) {
