@@ -32,9 +32,11 @@
 #include <memory>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QTemporaryDir>
 
+#include "dxf_format.h"
 #include "lc_actiontestsupport.h"
 #include "lc_documentsstorage.h"
 #include "lc_linetype.h"
@@ -302,35 +304,54 @@ TEST_CASE("Save Block writes the layers the block's entities are on", "[block][s
     CHECK(source.m_graphic.findLayer("WALLS") == walls);
 }
 
-// The saved drawing gets the source drawing's line type table as the layers
-// its entities are on do: a pen that names a line type of the drawing keeps a
-// definition behind that name in what is saved.
 TEST_CASE("Save Block carries the drawing's line types", "[block][save][linetype]") {
     Drawing source;
-    auto* vendor = new LC_LineType(QStringLiteral("VENDOR_TAB"));
-    vendor->pattern = {2.0, -2.0};
-    REQUIRE(source.m_graphic.addLineType(vendor) == vendor);
+    const QString name = GENERATE(QStringLiteral("VENDOR_TAB"), QStringLiteral("DASHED"), QStringLiteral("HIDDEN"));
+    CAPTURE(name.toStdString());
+    std::vector<double> pattern{2.0, -2.0};
+    if (name == QStringLiteral("HIDDEN")) {
+        // A drawing can change just the description of a stock pattern.
+        const auto* seed = source.m_graphic.findLineType(name);
+        REQUIRE(seed != nullptr);
+        pattern = seed->pattern;
+    }
+    auto* definition = new LC_LineType(name);
+    definition->pattern = pattern;
+    definition->description = QStringLiteral("Short dashes");
+    const auto* original = source.m_graphic.addLineType(definition);
+    REQUIRE(original != nullptr);
+    source.m_graphic.addVariable("$LTSCALE", 2.5, DXF_FORMAT_GC_LTScale);
     RS_Pen namedPen(RS_Color(255, 0, 0), RS2::Width05, RS2::SolidLine);
-    namedPen.setLineTypeName(QStringLiteral("VENDOR_TAB"));
+    namedPen.setLineTypeName(name);
     source.m_outerLine->setPen(namedPen);
 
-    const std::unique_ptr<RS_Graphic> temporary = RS_ActionBlocksSave::createGraphicForBlock(source.m_outer);
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString path = dir.filePath("outer.dxf");
+    const auto temporary = RS_ActionBlocksSave::createGraphicForBlock(source.m_outer);
     REQUIRE(temporary != nullptr);
-
-    const LC_LineType* entry = temporary->findLineType(QStringLiteral("VENDOR_TAB"));
+    const auto* entry = temporary->findLineType(name);
     REQUIRE(entry != nullptr);
-    CHECK(entry->name == QStringLiteral("VENDOR_TAB"));
-    CHECK(entry->pattern == std::vector<double>{2.0, -2.0});
+    CHECK(entry != original);
+    CHECK(entry->pattern == pattern);
+    temporary->setModified(true);
+    LC_DocumentsStorage storage;
+    REQUIRE(storage.saveBlockAs(temporary.get(), path));
 
-    // The block's copied line still names the line type.
-    REQUIRE(countOfType(*temporary, RS2::EntityLine) == 1);
-    for (const RS_Entity* e : *temporary) {
+    RS_Graphic saved;
+    saved.initForNewDocument();
+    REQUIRE(RS_FileIO::instance()->fileImport(saved, path, RS2::FormatDXFRW));
+    const auto* written = saved.findLineType(name);
+    REQUIRE(written != nullptr);
+    CHECK(written->description == QStringLiteral("Short dashes"));
+    CHECK(written->pattern == pattern);
+    CHECK(saved.getVariableDouble("$LTSCALE", 1.0) == 2.5);
+    REQUIRE(countOfType(saved, RS2::EntityLine) == 1);
+    for (const RS_Entity* e : saved) {
         if (e->rtti() == RS2::EntityLine) {
-            CHECK(e->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+            CHECK(e->getPen(false).getLineTypeName() == name);
         }
     }
-
-    // The source drawing keeps its own entry, whole.
-    CHECK(source.m_graphic.findLineType(QStringLiteral("VENDOR_TAB")) == vendor);
-    CHECK(vendor->pattern == std::vector<double>{2.0, -2.0});
+    CHECK(source.m_graphic.findLineType(name) == original);
+    CHECK(original->pattern == pattern);
 }

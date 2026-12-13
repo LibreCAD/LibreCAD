@@ -335,3 +335,29 @@ TEST_CASE("Layer export to one document per layer carries the source drawing's l
     REQUIRE(named != nullptr);
     CHECK(named->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
 }
+
+TEST_CASE("Exporting just one selected layer keeps its redefined built-in line type",
+          "[layers][export][linetype]") {
+    SourceDrawing source;
+    auto* dashed = new LC_LineType(QStringLiteral("DASHED"));
+    dashed->pattern = {7.0, -3.0};
+    source.m_graphic.addLineType(dashed);
+    RS_Pen pen = source.m_layerA->getPen();
+    pen.setLineTypeName(QStringLiteral("DASHED"));
+    source.m_layerA->setPen(pen);
+
+    const bool separate = GENERATE(false, true);
+    auto options = source.options(separate, false);
+    options.layers = {source.m_layerA};
+    std::vector<LC_LayerExportData> results;
+    LC_LayersExporter().exportLayers(&options, &source.m_graphic, results);
+    REQUIRE(results.size() == 1);
+    const auto& graphic = results.front().graphic;
+    REQUIRE(graphic != nullptr);
+    const auto* layer = graphic->findLayer(separate ? "0" : "A");
+    REQUIRE(layer != nullptr);
+    CHECK(layer->getPen().getLineTypeName() == QStringLiteral("DASHED"));
+    const auto* entry = graphic->findLineType(QStringLiteral("DASHED"));
+    REQUIRE(entry != nullptr);
+    CHECK(entry->pattern == std::vector<double>{7.0, -3.0});
+}

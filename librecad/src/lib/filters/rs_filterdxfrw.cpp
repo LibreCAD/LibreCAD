@@ -19896,6 +19896,14 @@ void RS_FilterDXFRW::writeLType(const UTF8STRING &lTypeName,
     } else {
       ltype = *source;
     }
+  } else if (const auto *entry =
+                 m_graphic->findLineType(QString::fromStdString(lTypeName));
+             entry && (entry->pattern != ltPath ||
+                       entry->description != QString::fromStdString(ltDescription))) {
+    // A layer or block export has the drawing's definition but no archived
+    // record. Emit it here since the built-in name is written only once.
+    ltype = lineTypeToDrw(entry->name.toStdString(),
+                          entry->description.toStdString(), entry->pattern);
   }
   m_builtinLTypeNames.insert(normalizeDwgTableName(lTypeName));
   (void)writeLTypeRecord(ltype);
