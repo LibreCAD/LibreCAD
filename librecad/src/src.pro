@@ -1370,6 +1370,7 @@ SOURCES += \
     lib/engine/document/entities/rs_solid.cpp \
     lib/engine/document/entities/rs_spline.cpp \
     lib/engine/document/entities/lc_splinepoints.cpp \
+    lib/engine/document/entities/lc_splinepointsfittangents.cpp \
     lib/engine/document/entities/lc_momentquadrature.cpp \
     lib/engine/rs_system.cpp \
     lib/engine/document/entities/rs_text.cpp \
