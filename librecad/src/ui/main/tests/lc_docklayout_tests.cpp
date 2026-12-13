@@ -489,6 +489,12 @@ TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is op
     REQUIRE(drawingPreferences != nullptr);
     REQUIRE(lineTypes != nullptr);
     CHECK_FALSE(lineTypes->isCheckable());
+    // A menu draws the icon in a square slot, so the picture is square like its neighbours'.
+    for (const QAction* action : {drawingPreferences, lineTypes}) {
+        REQUIRE_FALSE(action->icon().isNull());
+        const QSize drawn = action->icon().actualSize(QSize(64, 64));
+        CHECK(drawn.width() == drawn.height());
+    }
     const auto followsDrawingPreferences = [&](const QMenu& menu) {
         const auto actions = menu.actions();
         const int index = actions.indexOf(drawingPreferences);
