@@ -130,11 +130,15 @@ TEST_CASE("Offset creation publication stages relative zero and prunes only obso
     REQUIRE(f.graphic.undo()); CHECK(old->isDeleted()); CHECK(f.viewport.getRelativeZero() == marked);
     REQUIRE(f.graphic.redo()); CHECK(f.viewport.getRelativeZero() == RS_Vector(12, 34));
     REQUIRE(f.graphic.undo()); CHECK(f.graphic.countRedoCycles() == 1);
+    auto inputs = LC_OffsetCreationSources::capture(f.graphic, {source});
+    REQUIRE(inputs);
     auto next = f.added({40, 20}, {50, 20}); auto* fresh = next.get();
     auto transaction = LC_OffsetCurvePublication::prepareCreation(f.graphic, f.viewport, {}, {fresh},
         {}, {}, {});
     REQUIRE(transaction); CHECK(f.graphic.count() == 2);
+    CHECK(inputs->matches(f.graphic));
     REQUIRE(transaction->commit()); next.release(); transaction->notify();
+    CHECK_FALSE(inputs->matches(f.graphic)); // Unchanged source and count, different redo member.
     CHECK(f.graphic.count() == 2); CHECK(f.graphic.findEntityIndex(old) < 0);
     CHECK(f.graphic.findEntityIndex(source) >= 0); CHECK(f.graphic.findEntityIndex(fresh) >= 0);
     CHECK(f.graphic.countRedoCycles() == 0); CHECK(f.graphic.countUndoCycles() == 1);

@@ -238,24 +238,23 @@ public:
 
     void push_back(RS_Entity* entity) {
         m_entities.push_back(entity);
+        markEntityListChanged();
     }
 
     void pop_back() {
         if (!isEmpty()) {
             m_entities.pop_back();
+            markEntityListChanged();
         }
     }
 
     /**
-     * @brief begin/end to support range based loop
-     * @return iterator
+     * Iterate mutable entities without allowing untracked replacement of list entries.
      */
     QList<RS_Entity*>::const_iterator begin() const;
     QList<RS_Entity*>::const_iterator end() const;
     QList<RS_Entity*>::const_iterator cbegin() const;
     QList<RS_Entity*>::const_iterator cend() const;
-    QList<RS_Entity*>::iterator begin();
-    QList<RS_Entity*>::iterator end();
     //! \{
     //! first and last without resolving into children, assume the container is
     //! not empty

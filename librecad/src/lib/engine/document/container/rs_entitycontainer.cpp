@@ -554,16 +554,17 @@ bool RS_EntityContainer::removeEntity(RS_Entity* entity) {
  * Erases all entities in this container and resets the borders..
  */
 void RS_EntityContainer::clear() {
-    if (!m_entities.isEmpty()) markEntityListChanged();
     if (m_autoDelete) {
         while (!m_entities.isEmpty()) {
             RS_Entity* en = m_entities.takeFirst();
+            markEntityListChanged(); // Selection listeners can observe each removal.
             clearSelectionBeforeDeletion(en);
             delete en;
         }
     }
-    else {
+    else if (!m_entities.isEmpty()) {
         m_entities.clear();
+        markEntityListChanged();
     }
     resetBorders();
 }
@@ -1216,10 +1217,10 @@ int RS_EntityContainer::findEntity(const RS_Entity* const entity) {
 }
 
 int RS_EntityContainer::findEntityIndex(const RS_Entity* const entity) const {
-    // Callers ask for one entity again and again, or for the entities of a selection in drawing order.
-    // Beginning where the last lookup ended makes that one pass over the list, not one pass per lookup;
-    // an entity occurs once in a list, so the answer is the same as from the front.
     auto* const key = const_cast<RS_Entity*>(entity);
+    // Borrowed lists may repeat pointers. Always return the first occurrence.
+    if (!isOwner() || !key) return m_entities.indexOf(key);
+    // Owned entities occur once. Resume at the last hit for selections in drawing order.
     int index = m_entities.indexOf(key, m_lookupHint);
     if (index < 0 && m_lookupHint > 0) {
         index = m_entities.indexOf(key);
@@ -2157,14 +2158,6 @@ QList<RS_Entity*>::const_iterator RS_EntityContainer::cbegin() const {
 
 QList<RS_Entity*>::const_iterator RS_EntityContainer::cend() const {
     return m_entities.cend();
-}
-
-QList<RS_Entity*>::iterator RS_EntityContainer::begin() {
-    return m_entities.begin();
-}
-
-QList<RS_Entity*>::iterator RS_EntityContainer::end() {
-    return m_entities.end();
 }
 
 /**

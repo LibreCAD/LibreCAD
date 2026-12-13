@@ -372,6 +372,7 @@ bool LC_OffsetCurvePublication::commit() noexcept {
     for (const auto& item : data.selectionFlags) item.first->RS_Entity::setSelectionFlag(item.second);
     for (auto* entity : std::as_const(data.added)) entity->setParent(&document);
     document.m_entities.swap(data.entities);
+    document.markEntityListChanged();
     document.m_entIdx = -1; document.m_subContainer = nullptr;
     document.m_minV = data.low; document.m_maxV = data.high;
     document.m_selectedSet->m_entitiesList.swap(data.selection);

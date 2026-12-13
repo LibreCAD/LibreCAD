@@ -365,3 +365,19 @@ TEST_CASE("Entity lookup gives the same index whichever entity was found last", 
     CHECK(list.findEntityIndex(lines[10]) == 10);
     CHECK(list.findEntityIndex(lines[0]) == 0);
 }
+
+TEST_CASE("Borrowed entity lists track append and removal and find the first occurrence", "[container][lookup]") {
+    initializeSettings();
+    RS_Line a(nullptr, RS_LineData({0, 0}, {1, 0})), b(nullptr, RS_LineData({0, 1}, {1, 1}));
+    RS_EntityContainer list(nullptr, false);
+    list.push_back(&a);
+    list.push_back(&b);
+    const auto before = list.entityListRevision();
+    list.push_back(&a);
+    const auto appended = list.entityListRevision();
+    CHECK(appended != before);
+    CHECK(list.findEntityIndex(&b) == 1);
+    CHECK(list.findEntityIndex(&a) == 0);
+    list.pop_back();
+    CHECK(list.entityListRevision() != appended);
+}
