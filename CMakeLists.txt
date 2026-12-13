@@ -906,6 +906,10 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_curveoffset.h
      librecad/src/lib/engine/document/entities/lc_curveoffsetinternal.h
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp
+     librecad/src/lib/engine/document/entities/lc_ellipseoffsetcritical.cpp
+     librecad/src/lib/engine/document/entities/lc_ellipseoffsetreference.cpp
+     librecad/src/lib/engine/document/entities/lc_ellipseoffsetcachecheck.cpp
+     librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometrydetail.h
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometry.h
      librecad/src/lib/engine/document/entities/lc_offsetcurve.cpp
      librecad/src/lib/engine/document/entities/lc_offsetcurve.h

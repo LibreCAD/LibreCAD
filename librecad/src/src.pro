@@ -463,6 +463,7 @@ HEADERS += \
     lib/engine/document/entities/lc_curveoffset.h \
     lib/engine/document/entities/lc_curveoffsetinternal.h \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.h \
+    lib/engine/document/entities/lc_ellipseoffsetgeometrydetail.h \
     lib/engine/document/entities/lc_offsetcurve.h \
     lib/engine/document/entities/lc_offsetcurve_internal.h \
     lib/engine/document/entities/lc_scaledtolerance.h \
@@ -1094,6 +1095,9 @@ SOURCES += \
     lib/engine/document/entities/lc_mleader.cpp \
     lib/engine/document/entities/lc_curveoffset.cpp \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp \
+    lib/engine/document/entities/lc_ellipseoffsetcritical.cpp \
+    lib/engine/document/entities/lc_ellipseoffsetreference.cpp \
+    lib/engine/document/entities/lc_ellipseoffsetcachecheck.cpp \
     lib/engine/document/entities/lc_offsetcurve.cpp \
     lib/engine/document/entities/lc_offsetsource.cpp \
     lib/engine/document/entities/lc_offsetworkerwire.cpp \
