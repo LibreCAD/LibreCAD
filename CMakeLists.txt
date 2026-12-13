@@ -2941,6 +2941,10 @@ if (BUILD_TESTS)
         librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_import_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_polylineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_splineimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_knotimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_branchimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_translatedparabolaimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_translatedpolylineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_matrix_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_eed_packet_tests.cpp
         librecad/src/lib/filters/tests/dxf_xdata_codec_tests.cpp
@@ -3982,7 +3986,11 @@ if (BUILD_TESTS)
         librecad/src/lib/filters/tests/lc_offsetcurve_stagedimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_import_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_polylineimport_tests.cpp
-        librecad/src/lib/filters/tests/lc_offsetcurve_splineimport_tests.cpp)
+        librecad/src/lib/filters/tests/lc_offsetcurve_splineimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_knotimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_branchimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_translatedparabolaimport_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_translatedpolylineimport_tests.cpp)
     add_dependencies(librecad_offset_hostilefile_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_matrix_tests
