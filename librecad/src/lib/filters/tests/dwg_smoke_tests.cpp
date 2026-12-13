@@ -4006,6 +4006,223 @@ TEST_CASE("RS_FilterDXFRW: XREF entities land on the host's namespaced layers",
   std::filesystem::remove(hostPath);
 }
 
+namespace {
+
+// An XREF drawing that defines the line type VENDOR_TAB (dashes 2, -2) and
+// draws a LINE on layer "0" with it. With @p withLayer it also puts a layer
+// WALLS whose pen names VENDOR_TAB.
+std::string buildVendorTabXrefDxf(const bool withLayer) {
+  std::ostringstream s;
+  s << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+       "0\nSECTION\n2\nTABLES\n"
+       "0\nTABLE\n2\nLTYPE\n70\n1\n"
+       "0\nLTYPE\n5\n10\n100\nAcDbSymbolTableRecord\n"
+       "100\nAcDbLinetypeTableRecord\n"
+       "2\nVENDOR_TAB\n70\n0\n3\nVendor tabulator\n72\n65\n73\n2\n"
+       "40\n4.0\n49\n2.0\n49\n-2.0\n"
+       "0\nENDTAB\n"
+       "0\nTABLE\n2\nLAYER\n70\n"
+    << (withLayer ? 2 : 1)
+    << "\n"
+       "0\nLAYER\n5\n11\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n";
+  if (withLayer) {
+    s << "0\nLAYER\n5\n12\n2\nWALLS\n70\n0\n62\n1\n6\nVENDOR_TAB\n";
+  }
+  s << "0\nENDTAB\n0\nENDSEC\n"
+       "0\nSECTION\n2\nENTITIES\n"
+       "0\nLINE\n5\n30\n8\n0\n6\nVENDOR_TAB\n10\n0.0\n20\n0.0\n30\n0.0\n"
+       "11\n10.0\n21\n0.0\n31\n0.0\n"
+       "0\nENDSEC\n0\nEOF\n";
+  return s.str();
+}
+
+// A host drawing that references @p xrefTarget as the XREF block @p
+// blockName. With @p hostDefinesVendorTab its LTYPE table defines VENDOR_TAB
+// itself, with dashes 5, -5.
+std::string buildVendorTabHostDxf(const std::string &blockName,
+                                  const std::string &xrefTarget,
+                                  const bool hostDefinesVendorTab) {
+  std::ostringstream s;
+  s << "0\nSECTION\n2\nHEADER\n"
+       "9\n$ACADVER\n1\nAC1015\n"
+       "9\n$INSBASE\n10\n0.0\n20\n0.0\n30\n0.0\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nTABLES\n";
+  if (hostDefinesVendorTab) {
+    s << "0\nTABLE\n2\nLTYPE\n70\n1\n"
+         "0\nLTYPE\n5\n10\n100\nAcDbSymbolTableRecord\n"
+         "100\nAcDbLinetypeTableRecord\n"
+         "2\nVENDOR_TAB\n70\n0\n3\nHost tabulator\n72\n65\n73\n2\n"
+         "40\n10.0\n49\n5.0\n49\n-5.0\n"
+         "0\nENDTAB\n";
+  }
+  s << "0\nTABLE\n2\nLAYER\n70\n1\n"
+       "0\nLAYER\n5\n11\n2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n"
+       "0\nENDTAB\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nBLOCKS\n"
+       "0\nBLOCK\n5\n20\n8\n0\n2\n"
+    << blockName
+    << "\n70\n4\n"
+       "10\n0.0\n20\n0.0\n30\n0.0\n"
+       "3\n"
+    << blockName
+    << "\n"
+       "1\n"
+    << xrefTarget
+    << "\n"
+       "0\nENDBLK\n5\n21\n8\n0\n"
+       "0\nENDSEC\n"
+       "0\nSECTION\n2\nENTITIES\n"
+       "0\nENDSEC\n"
+       "0\nEOF\n";
+  return s.str();
+}
+
+} // namespace
+
+// embedXref loads the XREF into a temporary drawing and copies its layers,
+// block definitions and entities into the host, but not its line types: a
+// line type only the XREF defines stayed a name with no definition behind it
+// in the host. Its line types must come along by their plain names, as a
+// paste or a library insert brings them.
+TEST_CASE("RS_FilterDXFRW: XREF line types reach the host by name",
+          "[xref][filter][linetype]") {
+  static int qargc = 1;
+  static char qarg0[] = "librecad_tests";
+  static char *qargv[] = {qarg0, nullptr};
+  static QCoreApplication *qapp = QCoreApplication::instance()
+                                      ? QCoreApplication::instance()
+                                      : new QCoreApplication(qargc, qargv);
+  static bool settingsReady = [] {
+    QCoreApplication::setOrganizationName("LibreCAD");
+    QCoreApplication::setApplicationName("LibreCAD-tests");
+    RS_Settings::init("LibreCAD", "LibreCAD-tests");
+    return true;
+  }();
+  (void)qapp;
+  (void)settingsReady;
+
+  const auto xrefPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_ext.dxf";
+  const auto hostPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_host.dxf";
+  writeFile(xrefPath.string(), buildVendorTabXrefDxf(false));
+  writeFile(hostPath.string(),
+            buildVendorTabHostDxf("PART", xrefPath.string(), false));
+
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(hostPath.string()),
+                            RS2::FormatDXFRW));
+
+  const LC_LineType *vendorTab = graphic.findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->pattern == std::vector<double>{2.0, -2.0});
+
+  const RS_Block *part = graphic.getBlockList()->find("PART");
+  REQUIRE(part != nullptr);
+  REQUIRE(part->count() == 1);
+  const RS_Entity *line = part->firstEntity();
+  REQUIRE(line != nullptr);
+  CHECK(line->rtti() == RS2::EntityLine);
+  CHECK(line->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+
+  std::filesystem::remove(xrefPath);
+  std::filesystem::remove(hostPath);
+}
+
+// A line type the host already defines is the host's, as its layer or block
+// of the same name is: the XREF's pattern must not replace the host's.
+TEST_CASE("RS_FilterDXFRW: the host's own line type wins over the XREF's",
+          "[xref][filter][linetype]") {
+  static int qargc = 1;
+  static char qarg0[] = "librecad_tests";
+  static char *qargv[] = {qarg0, nullptr};
+  static QCoreApplication *qapp = QCoreApplication::instance()
+                                      ? QCoreApplication::instance()
+                                      : new QCoreApplication(qargc, qargv);
+  static bool settingsReady = [] {
+    QCoreApplication::setOrganizationName("LibreCAD");
+    QCoreApplication::setApplicationName("LibreCAD-tests");
+    RS_Settings::init("LibreCAD", "LibreCAD-tests");
+    return true;
+  }();
+  (void)qapp;
+  (void)settingsReady;
+
+  const auto xrefPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_own_ext.dxf";
+  const auto hostPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_own_host.dxf";
+  writeFile(xrefPath.string(), buildVendorTabXrefDxf(false));
+  writeFile(hostPath.string(),
+            buildVendorTabHostDxf("PART", xrefPath.string(), true));
+
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(hostPath.string()),
+                            RS2::FormatDXFRW));
+
+  const LC_LineType *vendorTab = graphic.findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->pattern == std::vector<double>{5.0, -5.0});
+
+  const RS_Block *part = graphic.getBlockList()->find("PART");
+  REQUIRE(part != nullptr);
+  REQUIRE(part->count() == 1);
+  const RS_Entity *line = part->firstEntity();
+  REQUIRE(line != nullptr);
+  CHECK(line->rtti() == RS2::EntityLine);
+  CHECK(line->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+
+  std::filesystem::remove(xrefPath);
+  std::filesystem::remove(hostPath);
+}
+
+// An XREF layer arrives under its namespaced name with its pen intact: the
+// line type it names is only in the XREF, so the host needs that definition.
+TEST_CASE("RS_FilterDXFRW: an XREF layer keeps the line type it names",
+          "[xref][filter][layers][linetype]") {
+  static int qargc = 1;
+  static char qarg0[] = "librecad_tests";
+  static char *qargv[] = {qarg0, nullptr};
+  static QCoreApplication *qapp = QCoreApplication::instance()
+                                      ? QCoreApplication::instance()
+                                      : new QCoreApplication(qargc, qargv);
+  static bool settingsReady = [] {
+    QCoreApplication::setOrganizationName("LibreCAD");
+    QCoreApplication::setApplicationName("LibreCAD-tests");
+    RS_Settings::init("LibreCAD", "LibreCAD-tests");
+    return true;
+  }();
+  (void)qapp;
+  (void)settingsReady;
+
+  const auto xrefPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_layer_ext.dxf";
+  const auto hostPath =
+      std::filesystem::temp_directory_path() / "librecad_xref_ltype_layer_host.dxf";
+  writeFile(xrefPath.string(), buildVendorTabXrefDxf(true));
+  writeFile(hostPath.string(),
+            buildVendorTabHostDxf("PART", xrefPath.string(), false));
+
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(hostPath.string()),
+                            RS2::FormatDXFRW));
+
+  const RS_Layer *walls = graphic.getLayerList()->find("PART|WALLS");
+  REQUIRE(walls != nullptr);
+  CHECK(walls->getPen().getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+  const LC_LineType *vendorTab = graphic.findLineType("VENDOR_TAB");
+  REQUIRE(vendorTab != nullptr);
+  CHECK(vendorTab->pattern == std::vector<double>{2.0, -2.0});
+
+  std::filesystem::remove(xrefPath);
+  std::filesystem::remove(hostPath);
+}
+
 // Cross-check: load the source XREF (gripper_assembly_new.dwg) and report
 // the entity count.  Confirms whether the lever assembly drawing actually
 // lives in the standalone XREF source vs. having been baked into
