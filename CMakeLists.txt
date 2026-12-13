@@ -903,6 +903,13 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_momentquadrature.h
      librecad/src/lib/engine/document/entities/lc_curvejet.h
      librecad/src/lib/engine/document/entities/lc_curveoffset.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsetadapters.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsetbranches.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsetmaterializer.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsetregion.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsettrim.cpp
+     librecad/src/lib/engine/document/entities/lc_curveoffsetengine.h
+     librecad/src/lib/engine/document/entities/lc_curveoffsetadapters.h
      librecad/src/lib/engine/document/entities/lc_curveoffset.h
      librecad/src/lib/engine/document/entities/lc_curveoffsetinternal.h
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp

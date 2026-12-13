@@ -461,6 +461,8 @@ HEADERS += \
     lib/engine/document/entities/lc_mleader.h \
     lib/engine/document/entities/lc_curvejet.h \
     lib/engine/document/entities/lc_curveoffset.h \
+    lib/engine/document/entities/lc_curveoffsetadapters.h \
+    lib/engine/document/entities/lc_curveoffsetengine.h \
     lib/engine/document/entities/lc_curveoffsetinternal.h \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.h \
     lib/engine/document/entities/lc_ellipseoffsetgeometrydetail.h \
@@ -1094,6 +1096,11 @@ SOURCES += \
     lib/engine/document/container/lc_containertraverser.cpp \
     lib/engine/document/entities/lc_mleader.cpp \
     lib/engine/document/entities/lc_curveoffset.cpp \
+    lib/engine/document/entities/lc_curveoffsetadapters.cpp \
+    lib/engine/document/entities/lc_curveoffsetbranches.cpp \
+    lib/engine/document/entities/lc_curveoffsetmaterializer.cpp \
+    lib/engine/document/entities/lc_curveoffsetregion.cpp \
+    lib/engine/document/entities/lc_curveoffsettrim.cpp \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp \
     lib/engine/document/entities/lc_ellipseoffsetcritical.cpp \
     lib/engine/document/entities/lc_ellipseoffsetreference.cpp \
