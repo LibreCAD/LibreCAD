@@ -965,6 +965,9 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_splinehelper.h
      librecad/src/lib/engine/document/entities/lc_splinemidpoint.h
      librecad/src/lib/engine/document/entities/lc_splinepoints.cpp
+     librecad/src/lib/engine/document/entities/lc_splinepointsoffset.cpp
+     librecad/src/lib/engine/document/entities/lc_splinepointsintersection.cpp
+     librecad/src/lib/engine/document/entities/lc_splinepointsdetail.h
      librecad/src/lib/engine/document/entities/lc_splinepointsfittangents.cpp
      librecad/src/lib/engine/document/entities/lc_splinepoints.h
      librecad/src/lib/engine/document/entities/lc_tolerance.cpp

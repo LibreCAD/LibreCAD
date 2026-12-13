@@ -629,6 +629,7 @@ HEADERS += \
     lib/engine/document/entities/rs_solid.h \
     lib/engine/document/entities/rs_spline.h \
     lib/engine/document/entities/lc_splinepoints.h \
+    lib/engine/document/entities/lc_splinepointsdetail.h \
     lib/engine/document/entities/lc_secondmoment.h \
     lib/engine/document/entities/lc_momentquadrature.h \
     lib/engine/rs_system.h \
@@ -1370,6 +1371,8 @@ SOURCES += \
     lib/engine/document/entities/rs_solid.cpp \
     lib/engine/document/entities/rs_spline.cpp \
     lib/engine/document/entities/lc_splinepoints.cpp \
+    lib/engine/document/entities/lc_splinepointsoffset.cpp \
+    lib/engine/document/entities/lc_splinepointsintersection.cpp \
     lib/engine/document/entities/lc_splinepointsfittangents.cpp \
     lib/engine/document/entities/lc_momentquadrature.cpp \
     lib/engine/rs_system.cpp \
