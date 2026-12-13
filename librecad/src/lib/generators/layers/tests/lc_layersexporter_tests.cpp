@@ -33,6 +33,7 @@
 
 #include "lc_actiontestsupport.h"
 #include "lc_layersexporter.h"
+#include "lc_linetype.h"
 #include "lc_ucs.h"
 #include "lc_ucslist.h"
 #include "lc_view.h"
@@ -223,4 +224,114 @@ TEST_CASE("Freeing exported drawings leaves the source drawing intact", "[layers
     REQUIRE(view->getUCS() != nullptr);
     CHECK(view->getUCS()->getName() == "SITE");
     CHECK(view->getUCS()->getOrigin() == RS_Vector(5.0, 5.0));
+}
+
+namespace {
+
+// Gives the drawing a named line type of its own (dashes 2/-2) and two pens
+// that name it: the pen of layer A and the own pen of a new line on layer A.
+// Returns the table entry it added.
+LC_LineType* addVendorLineType(SourceDrawing& source) {
+    auto* vendor = new LC_LineType(QStringLiteral("VENDOR_TAB"));
+    vendor->pattern = {2.0, -2.0};
+    REQUIRE(source.m_graphic.addLineType(vendor) == vendor);
+
+    RS_Pen namedPen = source.m_layerA->getPen();
+    namedPen.setLineTypeName(QStringLiteral("VENDOR_TAB"));
+    source.m_layerA->setPen(namedPen);
+
+    auto* line = new CountedLine(&source.m_graphic, RS_Vector(0.0, 30.0), RS_Vector(5.0, 30.0), source.m_liveLines);
+    line->setLayer(source.m_layerA);
+    line->setPen(namedPen);
+    source.m_graphic.addEntity(line);
+    return vendor;
+}
+
+// The export drawing's entry of that name, required to be there with the
+// pattern the source gave it.
+const LC_LineType* exportedVendorEntry(const RS_Graphic& graphic) {
+    const LC_LineType* entry = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(entry != nullptr);
+    CHECK(entry->name == QStringLiteral("VENDOR_TAB"));
+    CHECK(entry->pattern == std::vector<double>{2.0, -2.0});
+    return entry;
+}
+
+// A top level line of the drawing whose own pen names the line type.
+const RS_Entity* namedPenLine(const RS_Graphic& graphic) {
+    for (const RS_Entity* e : graphic) {
+        if (e->rtti() == RS2::EntityLine && e->getPen(false).hasLineTypeName()) {
+            return e;
+        }
+    }
+    return nullptr;
+}
+
+} // namespace
+
+// An export drawing gets the source drawing's line type table as its layers
+// and entities do: a pen that names a line type of the source keeps a
+// definition behind that name in what is exported, and the source keeps its
+// own entry.
+TEST_CASE("Layer export to a single document carries the source drawing's line types",
+          "[layers][export][linetype]") {
+    SourceDrawing source;
+    LC_LineType* vendor = addVendorLineType(source);
+    const unsigned sourceEntries = source.m_graphic.countLineTypes();
+
+    const LC_LayersExportOptions options = source.options(false, true);
+    std::vector<LC_LayerExportData> results;
+    LC_LayersExporter().exportLayers(&options, &source.m_graphic, results);
+    REQUIRE(results.size() == 1);
+
+    RS_Graphic* exportGraphic = results.front().graphic.get();
+    REQUIRE(exportGraphic != nullptr);
+    exportedVendorEntry(*exportGraphic);
+
+    // The exported layer's pen and the exported entity's own pen keep the name.
+    RS_Layer* exportedA = exportGraphic->findLayer("A");
+    REQUIRE(exportedA != nullptr);
+    CHECK(exportedA->getPen().getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+    const RS_Entity* named = namedPenLine(*exportGraphic);
+    REQUIRE(named != nullptr);
+    CHECK(named->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+
+    // The export leaves the source drawing's table as it is.
+    CHECK(source.m_graphic.findLineType(QStringLiteral("VENDOR_TAB")) == vendor);
+    CHECK(vendor->pattern == std::vector<double>{2.0, -2.0});
+    CHECK(source.m_graphic.countLineTypes() == sourceEntries);
+    CHECK(source.m_layerA->getPen().getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+}
+
+TEST_CASE("Layer export to one document per layer carries the source drawing's line types",
+          "[layers][export][linetype]") {
+    SourceDrawing source;
+    addVendorLineType(source);
+
+    const LC_LayersExportOptions options = source.options(true, true);
+    std::vector<LC_LayerExportData> results;
+    LC_LayersExporter().exportLayers(&options, &source.m_graphic, results);
+    REQUIRE(results.size() == 3);
+
+    // Every produced drawing carries the entry with the same pattern.
+    for (const auto& result : results) {
+        REQUIRE(result.graphic != nullptr);
+        INFO("drawing " << result.name.toStdString());
+        exportedVendorEntry(*result.graphic);
+    }
+
+    // The drawing for layer A holds the layer and the entity that name it.
+    RS_Graphic* graphicA = nullptr;
+    for (const auto& result : results) {
+        if (result.name == QStringLiteral("A")) {
+            graphicA = result.graphic.get();
+        }
+    }
+    REQUIRE(graphicA != nullptr);
+    RS_Layer* exportedA = graphicA->findLayer("A");
+    REQUIRE(exportedA != nullptr);
+    CHECK(exportedA->getPen().getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+    const RS_Entity* named = namedPenLine(*graphicA);
+    REQUIRE(named != nullptr);
+    CHECK(named->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
 }

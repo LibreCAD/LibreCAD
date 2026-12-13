@@ -37,6 +37,7 @@
 
 #include "lc_actiontestsupport.h"
 #include "lc_documentsstorage.h"
+#include "lc_linetype.h"
 #include "rs_actionblockssave.h"
 #include "rs_block.h"
 #include "rs_blocklist.h"
@@ -299,4 +300,37 @@ TEST_CASE("Save Block writes the layers the block's entities are on", "[block][s
     // The source drawing is untouched.
     CHECK(source.m_outerLine->getLayer() == walls);
     CHECK(source.m_graphic.findLayer("WALLS") == walls);
+}
+
+// The saved drawing gets the source drawing's line type table as the layers
+// its entities are on do: a pen that names a line type of the drawing keeps a
+// definition behind that name in what is saved.
+TEST_CASE("Save Block carries the drawing's line types", "[block][save][linetype]") {
+    Drawing source;
+    auto* vendor = new LC_LineType(QStringLiteral("VENDOR_TAB"));
+    vendor->pattern = {2.0, -2.0};
+    REQUIRE(source.m_graphic.addLineType(vendor) == vendor);
+    RS_Pen namedPen(RS_Color(255, 0, 0), RS2::Width05, RS2::SolidLine);
+    namedPen.setLineTypeName(QStringLiteral("VENDOR_TAB"));
+    source.m_outerLine->setPen(namedPen);
+
+    const std::unique_ptr<RS_Graphic> temporary = RS_ActionBlocksSave::createGraphicForBlock(source.m_outer);
+    REQUIRE(temporary != nullptr);
+
+    const LC_LineType* entry = temporary->findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(entry != nullptr);
+    CHECK(entry->name == QStringLiteral("VENDOR_TAB"));
+    CHECK(entry->pattern == std::vector<double>{2.0, -2.0});
+
+    // The block's copied line still names the line type.
+    REQUIRE(countOfType(*temporary, RS2::EntityLine) == 1);
+    for (const RS_Entity* e : *temporary) {
+        if (e->rtti() == RS2::EntityLine) {
+            CHECK(e->getPen(false).getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+        }
+    }
+
+    // The source drawing keeps its own entry, whole.
+    CHECK(source.m_graphic.findLineType(QStringLiteral("VENDOR_TAB")) == vendor);
+    CHECK(vendor->pattern == std::vector<double>{2.0, -2.0});
 }
