@@ -1226,6 +1226,9 @@ set (SHARED_SOURCES
      librecad/src/lib/filters/rs_filterdxf1.cpp
      librecad/src/lib/filters/rs_filterdxf1.h
      librecad/src/lib/filters/rs_filterdxfrw.cpp
+     librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
+     librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
+     librecad/src/lib/filters/lc_filterdxfrwdetail.h
      librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h
@@ -2430,6 +2433,8 @@ set_property (TARGET librecad_lib PROPERTY AUTOUIC_OPTIONS --connections string)
 add_library(librecad_filter_compile_check OBJECT EXCLUDE_FROM_ALL
     librecad/src/lib/filters/rs_filterdxfrw.cpp
     librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
 )
 set_target_properties(librecad_filter_compile_check PROPERTIES
     AUTOMOC OFF

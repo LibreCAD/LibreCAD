@@ -655,6 +655,7 @@ HEADERS += \
     lib/filters/lc_parabolaspline.h \
     lib/filters/rs_filtercxf.h \
     lib/filters/rs_filterdxfrw.h \
+    lib/filters/lc_filterdxfrwdetail.h \
     lib/filters/lc_offsetcurvecarrier.h \
     lib/filters/lc_offsetimportsession.h \
     lib/filters/lc_offsetcurvexdata.h \
@@ -1388,6 +1389,8 @@ SOURCES += \
     lib/fileio/lc_fileidentity.cpp \
     lib/filters/rs_filtercxf.cpp \
     lib/filters/rs_filterdxfrw.cpp \
+    lib/filters/lc_filterdxfrwdwgstorage.cpp \
+    lib/filters/lc_filterdxfrwdwgadmission.cpp \
     lib/filters/lc_filterdxfrwoffsetcurves.cpp \
     lib/filters/lc_offsetcurvecarrier.cpp \
     lib/filters/lc_offsetimportsession.cpp \
