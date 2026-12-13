@@ -2806,6 +2806,8 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_spline_d0_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_curveoffset_source_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_curveoffset_family_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_parametriccurveintersection_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_trim_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_region_tests.cpp
@@ -3080,6 +3082,8 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcepicker_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcewatch_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_infocursor_colors_tests.cpp
@@ -3746,6 +3750,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_offset_properties_dialog_tests
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp)
+    target_sources(librecad_offset_properties_dialog_tests PRIVATE
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcepicker_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcewatch_tests.cpp)
     target_include_directories(librecad_offset_properties_dialog_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
