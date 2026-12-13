@@ -92,7 +92,16 @@ private:
     bool currentContext() const;
     RS_Entity* liveMember(const RS_Entity* address) const;
     QString targetRefusal(RS_Entity* entity) const;
-    QString sourceRefusal(RS_Entity* entity) const;
+    static bool registeredUpdateLayer(const RS_Entity& entity);
+
+    // A virtual source query can reset or delete the action, even during picking.
+    struct SourceAdmission {
+        QPointer<const LC_ActionOffsetCurveUpdateSource> action;
+        const qint64 serial = action->m_serial;
+        const LC_OffsetSourceGeometry::Kind kind = action->m_sourceKind;
+        bool current() const;
+        QString refusal(RS_Entity* entity, LC_OffsetSourceGeometry* captured = nullptr) const;
+    };
     void publishReport();
 
     QList<Target> m_targets;

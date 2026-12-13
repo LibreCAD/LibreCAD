@@ -2,7 +2,6 @@
 #include "lc_action_offsetcurve_updatesource.h"
 
 #include <memory>
-#include <cmath>
 #include <limits>
 #include <stdexcept>
 #include <utility>
@@ -16,12 +15,8 @@
 #include <QSet>
 #include <QStringList>
 #include <QElapsedTimer>
-#include <QComboBox>
-#include <QHBoxLayout>
 #include <QKeyEvent>
-#include <QLabel>
 #include <QScopeGuard>
-#include <QSignalBlocker>
 #include <QTimer>
 
 #include "lc_actioncontext.h"
@@ -40,45 +35,12 @@
 #include "rs_layer.h"
 #include "rs_graphic.h"
 #include "lc_selectedset.h"
-#include "lc_action_options_widget.h"
 #include "../../../lib/offset_worker/lc_offsetworkerrequest.h"
-#include "lc_splinepoints.h"
-#include "lc_parabola.h"
-#include "lc_hyperbola.h"
 #include "rs_line.h"
-#include "rs_arc.h"
-#include "rs_circle.h"
-#include "rs_polyline.h"
 
 namespace {
 using SourceKind = LC_OffsetSourceGeometry::Kind;
 
-QString sourceKindName(const SourceKind kind) {
-    switch (kind) {
-    case SourceKind::Line: return QObject::tr("Line");
-    case SourceKind::Arc: return QObject::tr("Arc");
-    case SourceKind::Circle: return QObject::tr("Circle");
-    case SourceKind::Ellipse: return QObject::tr("Ellipse");
-    case SourceKind::Spline: return QObject::tr("Spline");
-    case SourceKind::SplinePoints: return QObject::tr("Spline points");
-    case SourceKind::Parabola: return QObject::tr("Parabola");
-    case SourceKind::BoundedHyperbola: return QObject::tr("Bounded hyperbola");
-    case SourceKind::Polyline: return QObject::tr("Polyline");
-    case SourceKind::Invalid: break;
-    }
-    return QObject::tr("Unsupported");
-}
-
-bool registeredUpdateLayer(const RS_Entity& entity) {
-    const RS_Entity* ancestor = &entity;
-    RS_Layer* layer = nullptr;
-    for (unsigned depth = 0; ancestor && depth < 64; ++depth, ancestor = ancestor->getParent()) {
-        if (!layer) layer = ancestor->RS_Entity::getLayer(false);
-        if (const auto* graphic = dynamic_cast<const RS_Graphic*>(ancestor))
-            return !layer || const_cast<RS_Graphic*>(graphic)->RS_Graphic::getLayerList()->contains(layer);
-    }
-    return !ancestor && !layer;
-}
 constexpr std::size_t UpdateCloneCharge = 4 * LC_OffsetCurveEditSnapshot::MaximumSnapshotBytes;
 std::optional<std::size_t> updateCloneCharge(const LC_OffsetCurve& curve) {
     // Logical active storage for a clone and two value witnesses, not an exact
@@ -124,37 +86,6 @@ std::optional<std::size_t> updateCloneCharge(const LC_OffsetCurve& curve) {
     }
     return 3 * bytes;
 }
-
-class UpdateSourceOptions final : public LC_ActionOptionsWidget {
-public:
-    UpdateSourceOptions() {
-        auto* layout = new QHBoxLayout(this);
-        layout->setContentsMargins(4, 0, 4, 0);
-        layout->addWidget(new QLabel(tr("Source type:"), this));
-        m_kind = new QComboBox(this);
-        m_kind->setObjectName(QStringLiteral("cbUpdateSourceKind"));
-        for (const auto kind : LC_OffsetSourceGeometry::SupportedKinds)
-            m_kind->addItem(sourceKindName(kind), static_cast<int>(kind));
-        layout->addWidget(m_kind);
-        connect(m_kind, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](const int index) {
-            if (!m_action || index < 0) return;
-            m_action->setSourceKind(static_cast<SourceKind>(m_kind->itemData(index).toInt()));
-            m_action->updateOptions();
-        });
-    }
-
-protected:
-    void doUpdateByAction(RS_ActionInterface* action) override {
-        m_action = dynamic_cast<LC_ActionOffsetCurveUpdateSource*>(action);
-        if (!m_action) return;
-        const QSignalBlocker blocker(m_kind);
-        m_kind->setCurrentIndex(m_kind->findData(static_cast<int>(m_action->sourceKind())));
-    }
-
-private:
-    QComboBox* m_kind = nullptr;
-    LC_ActionOffsetCurveUpdateSource* m_action = nullptr;
-};
 }
 
 struct LC_ActionOffsetCurveUpdateSource::PreparedRow {
@@ -281,17 +212,6 @@ void LC_ActionOffsetCurveUpdateSource::init(const int status) {
     LC_ActionPreSelectionAwareBase::init(status);
 }
 
-void LC_ActionOffsetCurveUpdateSource::setSourceKind(const LC_OffsetSourceGeometry::Kind kind) {
-    if (std::find(LC_OffsetSourceGeometry::SupportedKinds.begin(),
-                  LC_OffsetSourceGeometry::SupportedKinds.end(), kind) ==
-        LC_OffsetSourceGeometry::SupportedKinds.end() || kind == m_sourceKind) return;
-    m_sourceKind = kind;
-    deletePreviewAndHighlights();
-    updateActionPrompt();
-    updateMouseCursor();
-    redrawDrawing();
-}
-
 bool LC_ActionOffsetCurveUpdateSource::isEntityAllowedToSelect(RS_Entity* entity) const {
     entity = liveMember(entity);
     // Existing selected native targets stay in the attempt inventory even if
@@ -340,72 +260,6 @@ QString LC_ActionOffsetCurveUpdateSource::targetRefusal(RS_Entity* entity) const
     if (!curve->isConsistent()) return tr("Target cache no longer matches its stored definition.");
     return {};
 }
-
-QString LC_ActionOffsetCurveUpdateSource::sourceRefusal(RS_Entity* entity) const {
-    if (!entity) return tr("Pick a live top-level %1 in this editable document.").arg(sourceKindName(m_sourceKind));
-    if (!registeredUpdateLayer(*entity)) return tr("Source layer is no longer registered in this document.");
-    if (entity->rtti() == RS2::EntityOffsetCurve)
-        return tr("Offset curves are not valid source entities.");
-    const auto geometry = LC_OffsetSourceGeometry::capture(*entity);
-    if (!geometry || geometry->kind() != m_sourceKind || !geometry->isWellFormed() ||
-        !LC_OffsetWorkerRequest::Values::isSourceGeometryEncodable(*geometry))
-        return tr("Source is not a supported %1.").arg(sourceKindName(m_sourceKind));
-    if (!entity->isVisible()) return tr("Source is hidden.");
-    // A locked source is read-only input, not a replacement target.
-    return {};
-}
-
-RS_Entity* LC_ActionOffsetCurveUpdateSource::sourceAt(const LC_MouseEvent* event) const {
-    if (!event || !currentContext()) return nullptr;
-    // The general editing picker excludes locked layers. Sources are read-only;
-    // inspect directly owned candidates, retaining normal range and tie order.
-    double nearest = getCatchDistance(getSnapRange(), m_catchEntityGuiRange);
-    RS_EntityContainer nearby(nullptr, false);
-    m_document->appendNearby(event->graphPoint, nearest, nearby);
-    RS_Entity* result = nullptr;
-    for (auto* entity : nearby) {
-        if (!entity || entity->getParent() != m_document || entity->isDeleted() ||
-            !sourceRefusal(entity).isEmpty()) continue;
-        const double distance = entity->getDistanceToPoint(event->graphPoint);
-        if (std::isfinite(distance) && distance >= 0 && distance <= nearest) {
-            nearest = distance;
-            result = entity;
-        }
-    }
-    return result;
-}
-
-void LC_ActionOffsetCurveUpdateSource::onMouseMoveEventSelected(int, const LC_MouseEvent* event) {
-    if (isPreparing()) return;
-    if (auto* source = sourceAt(event)) highlightHover(source);
-}
-
-void LC_ActionOffsetCurveUpdateSource::onMouseLeftButtonReleaseSelected(int, const LC_MouseEvent* event) {
-    if (isPreparing()) return;
-    if (!currentContext()) {
-        trigger();
-        return;
-    }
-    auto* source = sourceAt(event);
-    if (!source) {
-        commandMessage(tr("Pick a visible top-level %1 in this editable document.").arg(sourceKindName(m_sourceKind)));
-        return;
-    }
-    useSource(source);
-}
-
-void LC_ActionOffsetCurveUpdateSource::useSource(RS_Entity* source) {
-    if (isPreparing()) return;
-    const QPointer<LC_ActionOffsetCurveUpdateSource> alive(this);
-    const auto clearSource = qScopeGuard([alive] {
-        if (alive) { alive->m_source = nullptr; alive->m_sourceId = 0; }
-    });
-    m_source = source;
-    auto* member = liveMember(source);
-    m_sourceId = member ? member->getId() : 0;
-    trigger();
-}
-
 
 void LC_ActionOffsetCurveUpdateSource::trigger() {
     if (isPreparing()) return;
@@ -516,6 +370,8 @@ void LC_ActionOffsetCurveUpdateSource::beginPreparation() {
         }
         auto work = std::make_shared<Work>(m_document); work->elapsed.start();
         work->serial = ++m_serial; work->document = m_document; work->undoEpoch = m_document->undoStateEpoch();
+        const SourceAdmission admission{this};
+        work->sourceKind = admission.kind;
         work->limits = m_limits;
         const auto hard = makeDefaultOffsetSourceBudget();
         work->deepLimit = std::size_t{4} * std::min(hard.maxDeepEntities, m_limits.outputBudget.maxDeepEntities);
@@ -537,19 +393,14 @@ void LC_ActionOffsetCurveUpdateSource::beginPreparation() {
         work->counterClockwise = m_viewport->areAnglesCounterClockwise();
         auto* source = liveMember(m_source);
         if (source && source->getId() != m_sourceId) source = nullptr;
-        work->report.sourceRefusal = sourceRefusal(source);
-        work->sourceKind = m_sourceKind;
-        if (!alive || work->serial != m_serial || !currentContext() || m_document != work->document) return;
+        work->report.sourceRefusal = admission.refusal(source, &work->sourceGeometry);
+        if (!admission.current() || !currentContext() || m_document != work->document) return;
         if (work->report.sourceRefusal.isEmpty()) {
             work->source = {source, source->getId()};
-            const auto geometry = LC_OffsetSourceGeometry::capture(*source);
-            work->sourceEncoding = geometry ? LC_OffsetWorkerRequest::Values::encodeSourceGeometry(*geometry) : std::nullopt;
-            if (!geometry || !work->sourceEncoding) {
+            work->sourceEncoding = LC_OffsetWorkerRequest::Values::encodeSourceGeometry(work->sourceGeometry);
+            if (!work->sourceEncoding)
                 work->report.sourceRefusal = tr("The selected source geometry could not be safely captured.");
-            } else {
-                work->sourceGeometry = *geometry;
-                work->sourceLayer = source->getLayer(false);
-            }
+            work->sourceLayer = source->RS_Entity::getLayer(false);
         }
         work->rows.reserve(std::size_t(targets.size()));
         work->report.outcomes.reserve(targets.size());
@@ -810,10 +661,14 @@ bool LC_ActionOffsetCurveUpdateSource::doTriggerModifications(LC_DocumentModific
     const auto admittedEpoch = m_document->undoStateEpoch();
     auto* source = liveMember(m_source);
     if (source && source->getId() != m_sourceId) source = nullptr;
-    m_report.sourceRefusal = sourceRefusal(source);
+    const SourceAdmission admission{this};
+    LC_OffsetSourceGeometry geometry{RS_EllipseData{}};
+    const auto refusal = admission.refusal(source, &geometry);
+    if (!admission.current() || !currentContext() || m_document != admittedDocument) return false;
+    m_report.sourceRefusal = refusal;
     std::optional<RS_EllipseData> basis;
     if (m_report.sourceRefusal.isEmpty() && m_sourceKind == SourceKind::Ellipse)
-        basis = static_cast<RS_Ellipse*>(source)->getData();
+        basis = std::get<RS_EllipseData>(geometry.value);
     else if (m_report.sourceRefusal.isEmpty())
         m_report.sourceRefusal = tr("Typed source replacement requires the isolated worker path.");
 
@@ -973,26 +828,4 @@ void LC_ActionOffsetCurveUpdateSource::doTriggerCompletion(bool) {
     if (m_report.sourceRefusal.isEmpty() && currentContext()) finish();
     else if (!currentContext()) { m_finished = true; setFinished(); }
     else updateActionPrompt();
-}
-
-void LC_ActionOffsetCurveUpdateSource::onMouseRightButtonReleaseSelected(int, const LC_MouseEvent*) {
-    if (currentContext()) finish();
-}
-
-void LC_ActionOffsetCurveUpdateSource::updateActionPromptForSelection() {
-    updatePromptTRCancel(tr("Select offset curves") + getSelectionCompletionHintMsg(),
-        MOD_SHIFT_AND_CTRL(tr("Select contour"), tr("Complete selection")));
-}
-
-void LC_ActionOffsetCurveUpdateSource::updateActionPromptForSelected(int) {
-    updatePromptTRCancel(isPreparing() ? tr("Updating offset curves...") :
-        tr("Select source %1").arg(sourceKindName(m_sourceKind)));
-}
-
-LC_ActionOptionsWidget* LC_ActionOffsetCurveUpdateSource::createOptionsWidget() {
-    return new UpdateSourceOptions();
-}
-
-RS2::CursorType LC_ActionOffsetCurveUpdateSource::doGetMouseCursorSelected(int) {
-    return RS2::SelectCursor;
 }

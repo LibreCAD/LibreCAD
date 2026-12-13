@@ -1837,6 +1837,7 @@ SOURCES += actions/dock_widgets/block/rs_actionblocksadd.cpp \
     actions/drawing/modify/lc_action_modify_offset_preview.cpp \
     actions/drawing/modify/lc_action_modify_offset_worker.cpp \
     actions/drawing/modify/lc_action_offsetcurve_updatesource.cpp \
+    actions/drawing/modify/lc_action_offsetcurve_updatesource_pick.cpp \
     actions/drawing/modify/lc_action_offsetcurve_restoreoriginal.cpp \
     actions/drawing/modify/lc_action_modify_revert_direction.cpp \
     actions/drawing/modify/lc_action_modify_rotate.cpp \

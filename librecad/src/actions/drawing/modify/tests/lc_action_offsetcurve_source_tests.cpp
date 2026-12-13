@@ -512,8 +512,10 @@ TEST_CASE("I update pending document and view death detach before late callbacks
 
 TEST_CASE("I update initial source callbacks cannot revive a reset or destroyed action admission",
           "[lc-offsetcurve][i-update][async-update][reentry][lifetime]") {
-    const bool destroy = GENERATE(false, true);
-    CAPTURE(destroy);
+    enum Change { Reset, Destroy, SwitchKind };
+    const auto change = GENERATE(Reset, Destroy, SwitchKind);
+    using Kind = LC_OffsetSourceGeometry::Kind;
+    CAPTURE(change);
     class ReentrantEllipse final : public RS_Ellipse {
     public:
         ReentrantEllipse(RS_Document* parent, const RS_EllipseData& basis) : RS_Ellipse(parent, basis) {}
@@ -529,13 +531,20 @@ TEST_CASE("I update initial source callbacks cannot revive a reset or destroyed 
     auto* source = f.add(new ReentrantEllipse(&f.graphic, basis));
     f.start({curve}); const auto shape = RS_Spline::geometryFingerprint(curve->getData());
     bool called = false;
-    source->callback = [&] { called = true; if (destroy) f.action.reset(); else f.action->init(0); };
-    f.action->submitSource(source);
+    source->callback = [&] {
+        called = true;
+        if (change == Destroy) f.action.reset();
+        else if (change == Reset) f.action->init(0);
+        else f.action->setSourceKind(Kind::Line);
+    };
+    SECTION("prepare") { f.action->submitSource(source); }
+    SECTION("pick") { CHECK_FALSE(f.action->candidateAt({1, 0})); }
     REQUIRE(called); CHECK_FALSE(curve->isDeleted());
     CHECK(RS_Spline::geometryFingerprint(curve->getData()) == shape); noUndo(f.graphic);
-    if (destroy) CHECK_FALSE(f.action);
+    if (change == Destroy) CHECK_FALSE(f.action);
     else {
         REQUIRE(f.action); CHECK_FALSE(f.action->isPreparing()); CHECK(f.action->lastReport().updated == 0);
+        f.action->setSourceKind(Kind::Ellipse);
         f.action->useSource(source); CHECK(f.action->lastReport().updated == 1); regenerated(onlyEdit(*f.action));
     }
 }
