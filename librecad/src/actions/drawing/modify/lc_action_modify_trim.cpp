@@ -106,7 +106,7 @@ struct LC_ActionModifyTrim::NativeTrimWork {
     qint64 deadline = LC_OffsetWorkerClient::Deadlines::commit;
     int status = 0;
     std::uint64_t epoch = 0;
-    QList<RS_Entity*> selection;
+    LC_OffsetSelectionSnapshot selection;
     LC_StoredCacheTrimOptions options;
     QElapsedTimer elapsed;
     std::shared_ptr<LC_OffsetCreationSources> inputs;
@@ -441,12 +441,7 @@ bool LC_ActionModifyTrim::currentNativeTrim(const std::shared_ptr<NativeTrimWork
     const auto options = storedCacheTrimOptions();
     if (!alive || m_actionData->work != work || !sameTrimOptions(options, work->options) ||
         (options.cancellation.requested && options.cancellation.requested->load(std::memory_order_relaxed))) return false;
-    auto selection = m_document->getSelection()->begin();
-    for (auto* entity : work->selection) {
-        if (selection == m_document->getSelection()->end() || *selection != entity) return false;
-        ++selection;
-    }
-    if (selection != m_document->getSelection()->end()) return false;
+    if (!work->selection.matches(*m_document)) return false;
     const std::array<RS_Vector, 3> world{m_viewport->toWorld({0, 0}), m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
     const std::array<RS_Vector, 3> screen{m_viewport->toWorldFromUi(0, 0), m_viewport->toWorldFromUi(1, 0), m_viewport->toWorldFromUi(0, 1)};
     for (std::size_t i = 0; i < world.size(); ++i)
@@ -499,10 +494,7 @@ void LC_ActionModifyTrim::beginNativeTrimWork(RS_Entity* target, RS_Entity* limi
             ? m_actionData->previewDeadlineForTest
             : preview ? LC_OffsetWorkerClient::Deadlines::preview : LC_OffsetWorkerClient::Deadlines::commit;
         work->showRefs = m_showRefEntitiesOnPreview;
-        for (auto* selected : *m_document->getSelection()) {
-            if (work->selection.size() == 4096) throw std::length_error("Trim selection exceeded");
-            work->selection.append(selected);
-        }
+        if (!work->selection.capture(*m_document)) throw std::length_error("Trim selection exceeded");
         work->world = {m_viewport->toWorld({0, 0}), m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
         work->screen = {m_viewport->toWorldFromUi(0, 0), m_viewport->toWorldFromUi(1, 0), m_viewport->toWorldFromUi(0, 1)};
         work->zero = m_viewport->getRelativeZero(); work->markedZero = m_viewport->getMarkedRelativeZero();

@@ -2,14 +2,38 @@
 #ifndef LC_OFFSETCURVEEDITSNAPSHOT_H
 #define LC_OFFSETCURVEEDITSNAPSHOT_H
 
+#include <array>
 #include <cstddef>
 #include <memory>
+#include <vector>
 #include <QList>
+#include "rs_vector.h"
 
+class LC_GraphicViewport;
 class LC_OffsetCurve;
 class RS_Document;
 class RS_Entity;
 class RS_Layer;
+
+/** World coordinates and angle convention for native edits. Callers check view lifetime. */
+class LC_OffsetEditFrame final {
+public:
+    void capture(LC_GraphicViewport& viewport);
+    bool matches(LC_GraphicViewport& viewport) const;
+private:
+    std::array<RS_Vector, 3> m_world;
+    double m_angle = 0;
+    bool m_counterClockwise = true;
+};
+
+/** Ordered identities only. Never dereference a retained selection entry. */
+class LC_OffsetSelectionSnapshot final {
+public:
+    [[nodiscard]] bool capture(const RS_Document& document);
+    bool matches(const RS_Document& document) const;
+private:
+    std::vector<const RS_Entity*> m_entities;
+};
 
 /** Bounded source-value baseline, shared by native sheet and dialog edits.
  * Capture before cloning. Callers must prove live membership/owner/context

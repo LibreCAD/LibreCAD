@@ -8,6 +8,7 @@
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_offsetbatchpreparation.h"
 #include "../../../../offset_worker/lc_offsetworkerrequest.h"
+#include "lc_selectedset.h"
 #include "lc_splinepoints.h"
 #include "lc_parabola.h"
 #include "rs_spline.h"
@@ -175,6 +176,26 @@ TEST_CASE("Offset creation publication tracks an enclosing graphic independently
     auto transaction = LC_OffsetCurvePublication::prepareCreation(block, viewport, {}, {added.get()}, {}, {}, {});
     REQUIRE(transaction); graphic.reset(); CHECK_FALSE(transaction->commit());
     source->setLayer(nullptr); added->setLayer(nullptr); block.setParent(nullptr);
+}
+
+TEST_CASE("Offset selection snapshots preserve order and enforce the item limit",
+          "[lc-offsetcurve][creation-sources][selection]") {
+    Fixture f;
+    QList<RS_Entity*> entries;
+    for (std::size_t i = 0; i < LC_OffsetCurveEditSnapshot::MaximumSnapshotItems; ++i)
+        entries.append(f.line());
+    auto* selection = f.graphic.getSelection();
+    selection->replaceBy(entries);
+    LC_OffsetSelectionSnapshot snapshot;
+    REQUIRE(snapshot.capture(f.graphic));
+    CHECK(snapshot.matches(f.graphic));
+    entries.swapItemsAt(0, 1);
+    selection->replaceBy(entries);
+    CHECK_FALSE(snapshot.matches(f.graphic));
+    REQUIRE(snapshot.capture(f.graphic));
+    f.graphic.select(QList<RS_Entity*>{f.line()});
+    CHECK_FALSE(snapshot.matches(f.graphic));
+    CHECK_FALSE(snapshot.capture(f.graphic));
 }
 
 TEST_CASE("Offset creation sources own ellipse and native inputs without retaining live layers",

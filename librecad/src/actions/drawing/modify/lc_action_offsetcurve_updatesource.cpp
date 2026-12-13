@@ -7,8 +7,6 @@
 #include <utility>
 #include <vector>
 #include <algorithm>
-#include <array>
-#include <cstring>
 #include <type_traits>
 
 #include <QMap>
@@ -117,10 +115,8 @@ struct LC_ActionOffsetCurveUpdateSource::Work final : LC_SelectedSetListener {
     LC_OffsetRunLimits limits;
     Report report, frozen;
     std::vector<PreparedRow> rows;
-    std::vector<const RS_Entity*> selection;
-    std::array<RS_Vector, 3> world;
-    double angle = 0;
-    bool counterClockwise = true;
+    LC_OffsetSelectionSnapshot selection;
+    LC_OffsetEditFrame frame;
     QElapsedTimer elapsed;
     std::size_t next = 0, deepCharged = 0, deepLimit = 0;
     std::size_t inputCharged = 0;
@@ -318,20 +314,7 @@ bool LC_ActionOffsetCurveUpdateSource::currentWork(const std::shared_ptr<Work>& 
     if (m_work != work || work->serial != m_serial || !currentContext()) return false;
     if (!alive || m_work != work || m_document != work->document ||
         m_document->undoStateEpoch() != work->undoEpoch) return false;
-    const auto* selected = m_document->getSelection();
-    auto it = selected->begin();
-    for (const auto* address : work->selection) {
-        if (it == selected->end() || *it != address) return false;
-        ++it;
-    }
-    if (it != selected->end()) return false;
-    const std::array<RS_Vector, 3> world{m_viewport->toWorld({0, 0}),
-        m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
-    for (std::size_t i = 0; i < world.size(); ++i)
-        if (world[i].x != work->world[i].x || world[i].y != work->world[i].y ||
-            world[i].z != work->world[i].z || world[i].valid != work->world[i].valid) return false;
-    if (m_viewport->toWorldAngle(m_viewport->toAbsUCSAngle(0)) != work->angle ||
-        m_viewport->areAnglesCounterClockwise() != work->counterClockwise) return false;
+    if (!work->selection.matches(*m_document) || !work->frame.matches(*m_viewport)) return false;
     if (m_sourceKind != work->sourceKind) return false;
     if (!work->report.sourceRefusal.isEmpty()) return true; // Inventory the original source refusal without math.
     const int index = m_document->findEntityIndex(work->source.address);
@@ -381,16 +364,11 @@ void LC_ActionOffsetCurveUpdateSource::beginPreparation() {
             4 * std::min(check.maxDistancePairs, m_limits.checkLimits.maxDistancePairs),
             std::min(check.maxDepth, m_limits.checkLimits.maxDepth),
             4 * std::min(check.maxOrderingComparisons, m_limits.checkLimits.maxOrderingComparisons)};
-        for (const auto* selected : *m_document->getSelection()) {
-            if (work->selection.size() == LC_OffsetCurveEditSnapshot::MaximumSnapshotItems) {
-                m_report = {}; m_report.sourceRefusal = tr("The selected workset exceeds the bounded snapshot inventory.");
-                publishReport(); return;
-            }
-            work->selection.push_back(selected);
+        if (!work->selection.capture(*m_document)) {
+            m_report = {}; m_report.sourceRefusal = tr("The selected workset exceeds the bounded snapshot inventory.");
+            publishReport(); return;
         }
-        work->world = {m_viewport->toWorld({0, 0}), m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
-        work->angle = m_viewport->toWorldAngle(m_viewport->toAbsUCSAngle(0));
-        work->counterClockwise = m_viewport->areAnglesCounterClockwise();
+        work->frame.capture(*m_viewport);
         auto* source = liveMember(m_source);
         if (source && source->getId() != m_sourceId) source = nullptr;
         work->report.sourceRefusal = admission.refusal(source, &work->sourceGeometry);

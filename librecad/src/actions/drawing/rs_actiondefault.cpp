@@ -102,22 +102,6 @@ bool registeredGripLayer(const RS_Entity& entity) {
     }
     return !ancestor && !layer;
 }
-struct OffsetGripFrame {
-    std::array<RS_Vector, 3> world;
-    double angle = 0;
-    bool counterClockwise = true;
-    static OffsetGripFrame capture(LC_GraphicViewport& viewport) {
-        return {{viewport.toWorld({0, 0}), viewport.toWorld({1, 0}), viewport.toWorld({0, 1})},
-            viewport.toWorldAngle(viewport.toAbsUCSAngle(0)), viewport.areAnglesCounterClockwise()};
-    }
-    bool matches(LC_GraphicViewport& viewport) const {
-        const auto current = capture(viewport);
-        for (std::size_t i = 0; i < world.size(); ++i)
-            if (world[i].x != current.world[i].x || world[i].y != current.world[i].y ||
-                world[i].z != current.world[i].z || world[i].valid != current.world[i].valid) return false;
-        return angle == current.angle && counterClockwise == current.counterClockwise;
-    }
-};
 struct OffsetGripGesture {
     static constexpr std::size_t MaximumSegments = 63; // 126 endpoints plus two point marks.
     RS_Entity* original = nullptr; // Identity only; membership must precede every dereference.
@@ -126,7 +110,7 @@ struct OffsetGripGesture {
     std::size_t index = 0;
     RS_Vector grip{false}, rawPoint{false};
     std::shared_ptr<LC_OffsetCurveEditSnapshot> snapshot;
-    OffsetGripFrame frame;
+    LC_OffsetEditFrame frame;
     QPointer<RS_GraphicView> view;
     LC_GraphicViewport* viewport = nullptr;
     std::array<std::pair<RS_Vector, RS_Vector>, MaximumSegments> feedback;
@@ -467,7 +451,7 @@ bool RS_ActionDefault::beginOffsetGrip(RS_Entity* entity, const RS_Vector& press
     gesture.index = *index; gesture.grip = grip;
     gesture.snapshot = std::move(snapshot);
     gesture.view = m_graphicView; gesture.viewport = m_viewport;
-    gesture.frame = OffsetGripFrame::capture(*m_viewport);
+    gesture.frame.capture(*m_viewport);
     const auto count = static_cast<std::size_t>(curve->count());
     gesture.segments = std::min(count, OffsetGripGesture::MaximumSegments);
     for (std::size_t i = 0; i < gesture.segments; ++i) {

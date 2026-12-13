@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <optional>
 #include <tuple>
 #include <type_traits>
@@ -14,8 +15,10 @@
 #include <stdexcept>
 #include <typeinfo>
 #include "drw_base.h"
+#include "lc_graphicviewport.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvereadutils.h"
+#include "lc_selectedset.h"
 #include "rs_pen.h"
 #include "rs_line.h"
 #include "rs_arc.h"
@@ -200,6 +203,38 @@ struct TagSnapshot {
         return false;
     }
 };
+}
+
+void LC_OffsetEditFrame::capture(LC_GraphicViewport& viewport) {
+    m_world = {viewport.toWorld({0, 0}), viewport.toWorld({1, 0}), viewport.toWorld({0, 1})};
+    m_angle = viewport.toWorldAngle(viewport.toAbsUCSAngle(0));
+    m_counterClockwise = viewport.areAnglesCounterClockwise();
+}
+
+bool LC_OffsetEditFrame::matches(LC_GraphicViewport& viewport) const {
+    LC_OffsetEditFrame current;
+    current.capture(viewport);
+    // RS_Vector equality uses a tolerance. Even small frame changes invalidate an edit.
+    for (std::size_t i = 0; i < m_world.size(); ++i) {
+        const auto& a = m_world[i];
+        const auto& b = current.m_world[i];
+        if (a.x != b.x || a.y != b.y || a.z != b.z || a.valid != b.valid) return false;
+    }
+    return m_angle == current.m_angle && m_counterClockwise == current.m_counterClockwise;
+}
+
+bool LC_OffsetSelectionSnapshot::capture(const RS_Document& document) {
+    const auto* selected = document.getSelection();
+    if (!selected) return false;
+    const auto count = std::distance(selected->begin(), selected->end());
+    if (std::size_t(count) > LC_OffsetCurveEditSnapshot::MaximumSnapshotItems) return false;
+    m_entities.assign(selected->begin(), selected->end());
+    return true;
+}
+
+bool LC_OffsetSelectionSnapshot::matches(const RS_Document& document) const {
+    const auto* selected = document.getSelection();
+    return selected && std::equal(m_entities.begin(), m_entities.end(), selected->begin(), selected->end());
 }
 
 /** Native-only replacement guard, captured before the first accepted edit. */

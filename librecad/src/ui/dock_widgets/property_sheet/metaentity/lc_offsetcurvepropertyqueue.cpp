@@ -20,7 +20,6 @@
 #include <type_traits>
 #include <utility>
 #include <limits>
-#include <array>
 #include <algorithm>
 #include "lc_actioncontext.h"
 #include "lc_busycursorguard.h"
@@ -30,7 +29,6 @@
 #include "rs_graphicview.h"
 #include "rs_layer.h"
 #include "rs_pen.h"
-#include "lc_selectedset.h"
 
 namespace {
 QString queueTr(const char* text) {
@@ -87,25 +85,13 @@ struct LC_OffsetCurvePropertyQueue::Work {
     std::size_t next = 0, deepCharged = 0, deepLimit = 0;
     QElapsedTimer elapsed;
     QString cancelled;
-    std::vector<const RS_Entity*> selection;
-    std::array<RS_Vector, 3> world;
-    double angle = 0;
-    bool counterClockwise = true;
+    LC_OffsetSelectionSnapshot selection;
+    LC_OffsetEditFrame frame;
     std::shared_ptr<const std::vector<Attempt>> freeze(const QString& refusal = {}) noexcept {
         static_assert(std::is_nothrow_copy_assignable_v<Attempt>);
         std::copy(attempts->begin(), attempts->end(), frozen->begin());
         if (!refusal.isEmpty()) for (auto& attempt : *frozen) attempt.contextRefusal = refusal;
         return frozen;
-    }
-    bool selectionMatches(const RS_Document& document) const {
-        const auto* selected = document.getSelection();
-        if (!selected) return false;
-        auto it = selected->begin();
-        for (const auto* address : selection) {
-            if (it == selected->end() || *it != address) return false;
-            ++it;
-        }
-        return it == selected->end();
     }
     ~Work() {
         // A virtual snapshot/clone may destroy the document while this stack
@@ -200,15 +186,8 @@ const LC_OffsetCurve* LC_OffsetCurvePropertyQueue::value(Epoch epoch, const RS_E
 bool LC_OffsetCurvePropertyQueue::currentWork(const std::shared_ptr<Work>& work) const {
     if (m_work != work || work->epoch != m_epoch || work->serial != m_contextSerial ||
         work->elapsed.elapsed() >= LC_OffsetWorkerClient::Deadlines::commit ||
-        !currentContext() || m_document->undoStateEpoch() != work->undoEpoch || !work->selectionMatches(*m_document)) return false;
-    auto* viewport = m_view->getViewPort();
-    const std::array<RS_Vector, 3> world{viewport->toWorld({0, 0}),
-        viewport->toWorld({1, 0}), viewport->toWorld({0, 1})};
-    for (std::size_t i = 0; i < world.size(); ++i)
-        if (world[i].x != work->world[i].x || world[i].y != work->world[i].y ||
-            world[i].z != work->world[i].z || world[i].valid != work->world[i].valid) return false;
-    return viewport->toWorldAngle(viewport->toAbsUCSAngle(0)) == work->angle &&
-        viewport->areAnglesCounterClockwise() == work->counterClockwise;
+        !currentContext() || m_document->undoStateEpoch() != work->undoEpoch) return false;
+    return work->selection.matches(*m_document) && work->frame.matches(*m_view->getViewPort());
 }
 
 bool LC_OffsetCurvePropertyQueue::currentRow(const std::shared_ptr<Work>& work, std::size_t index) {
@@ -285,17 +264,11 @@ void LC_OffsetCurvePropertyQueue::applyDefinition(Epoch epoch, const QList<RS_En
             std::size_t{4} * std::min(makeDefaultOffsetSourceBudget().maxDeepEntities,
                 work->limits.outputBudget.maxDeepEntities));
         work->cancelled = queueTr("the property editing session was cancelled");
-        for (const auto* selected : *m_document->getSelection()) {
-            if (work->selection.size() == MaximumSnapshotItems) {
-                m_context->commandMessage(queueTr("Offset Curve: the selected workset exceeds the bounded snapshot inventory."));
-                return;
-            }
-            work->selection.push_back(selected); // Identity only: do not dereference arbitrary selection entries.
+        if (!work->selection.capture(*m_document)) {
+            m_context->commandMessage(queueTr("Offset Curve: the selected workset exceeds the bounded snapshot inventory."));
+            return;
         }
-        auto* viewport = m_view->getViewPort();
-        work->world = {viewport->toWorld({0, 0}), viewport->toWorld({1, 0}), viewport->toWorld({0, 1})};
-        work->angle = viewport->toWorldAngle(viewport->toAbsUCSAngle(0));
-        work->counterClockwise = viewport->areAnglesCounterClockwise();
+        work->frame.capture(*m_view->getViewPort());
         QSet<RS_Entity*> seen;
         for (auto* original : originals) if (!seen.contains(original)) {
             seen.insert(original);

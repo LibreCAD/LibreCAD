@@ -50,7 +50,8 @@ struct LC_ActionModifyOffset::Work {
     RS_OffsetData options;
     RS_Pen activePen;
     RS_Layer* activeLayer = nullptr;
-    QList<RS_Entity*> selected, actionSources;
+    LC_OffsetSelectionSnapshot selection;
+    QList<RS_Entity*> actionSources;
     std::array<RS_Vector, 3> world, screen;
     RS_Vector zero, markedZero;
     double angle = 0;
@@ -89,9 +90,7 @@ bool LC_ActionModifyOffset::currentWork(const std::shared_ptr<Work>& work) const
         !sameOptions(*m_offsetData, work->options) || isKeepModifiedEntitiesSelected() != work->keepSelected ||
         m_graphic->getActiveLayer() != work->activeLayer || !sameActivePen(m_graphic->getActivePen(), work->activePen) ||
         work->expired()) return false;
-    auto it = m_document->getSelection()->begin();
-    for (auto* address : work->selected) { if (it == m_document->getSelection()->end() || *it != address) return false; ++it; }
-    if (it != m_document->getSelection()->end()) return false;
+    if (!work->selection.matches(*m_document)) return false;
     const std::array<RS_Vector, 3> world{m_viewport->toWorld({0, 0}), m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
     for (std::size_t i = 0; i < world.size(); ++i) if (!sameValue(world[i], work->world[i])) return false;
     const std::array<RS_Vector, 3> screen{m_viewport->toWorldFromUi(0, 0), m_viewport->toWorldFromUi(1, 0), m_viewport->toWorldFromUi(0, 1)};
@@ -129,10 +128,7 @@ void LC_ActionModifyOffset::beginPreparation(bool preview) {
         work->options = *m_offsetData; work->fixed = m_distanceIsFixed; work->status = getStatus();
         work->keepSelected = isKeepModifiedEntitiesSelected(); work->actionSources = m_selectedEntities;
         work->activeLayer = m_graphic->getActiveLayer(); work->activePen = m_graphic->getActivePen();
-        for (auto* selected : *m_document->getSelection()) {
-            if (work->selected.size() == 4096) throw std::length_error("Offset selected inventory exceeded");
-            work->selected.append(selected);
-        }
+        if (!work->selection.capture(*m_document)) throw std::length_error("Offset selected inventory exceeded");
         work->world = {m_viewport->toWorld({0, 0}), m_viewport->toWorld({1, 0}), m_viewport->toWorld({0, 1})};
         work->screen = {m_viewport->toWorldFromUi(0, 0), m_viewport->toWorldFromUi(1, 0), m_viewport->toWorldFromUi(0, 1)};
         work->zero = m_viewport->getRelativeZero(); work->markedZero = m_viewport->getMarkedRelativeZero();
