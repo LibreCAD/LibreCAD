@@ -5132,10 +5132,20 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
     }
   }
 
-  // The XREF's line types come along by their plain names, the host's own
-  // winning, as its layers come namespaced above.
+  // Keep the host definition even for a solid line type (zero dashes).
+  // The paste merge would fill that pattern from the XREF and change
+  // existing host geometry. Only copy definitions for missing names.
   if (m_graphic) {
-    m_graphic->mergeLineTypes(ext);
+    for (unsigned i = 0; i < ext.countLineTypes(); ++i) {
+      const auto *entry = ext.lineTypeAt(i);
+      if (entry->origin == LC_LineType::Origin::BuiltIn ||
+          m_graphic->findLineType(entry->name))
+        continue;
+      auto *copy = new LC_LineType(entry->name);
+      copy->description = entry->description;
+      copy->pattern = entry->pattern;
+      m_graphic->addLineType(copy);
+    }
   }
 
   // Points @p entity and its children at the host's namespaced copies of
