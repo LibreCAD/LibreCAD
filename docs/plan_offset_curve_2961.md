@@ -35,11 +35,10 @@ the product as implemented. The numbered gates track the remaining work.
 | --- | --- | --- |
 | Preview implementation | `d12ab6507` | Invalidate stale direct results on a source change. The combined ledger remains at 26/63 milestones and 7/21 gates. |
 | View regression and test organization | `eedca0f12` | Share event setup and test the same-side refusal. No further gate credit. See [preview evidence](#direct-preview-freshness). |
+| Integrated baseline | `44d8e2d47` | Includes master `ae39fe63a`, batched import, source list revisions and the geometry splits. |
 
-These commits build on `804b1d5fb`. Its merge base with master `b338396c2` was
-`5cb41b686`. The simulated merge with the updated code is clean. Recheck live
-refs and CI on the PR. See the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots)
-for historical candidate identities. DWG remains mandatory in every build.
+DWG remains mandatory. Verify the current PR head and checks separately from
+the [historical candidates](offset_curve_2961_completed_gates.md#historical-candidate-snapshots).
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -883,10 +882,26 @@ cases (762 assertions) and the batch allocation-failure executable. Leak
 detection was off. Release passed both focused CTests. qmake compiled both
 changed application units with DWG enabled.
 
-Keep preview publication open. Prove atomic detail and reference handoff,
-retirement and safe reentry under allocation failure, document replacement
-and teardown. Exercise address reuse, mixed selections, transitions between
-direct and worker paths, and large-drawing hover cost. Earlier experiments
+#### Preview publication and import follow-up
+
+The [worker](../librecad/src/actions/drawing/modify/lc_action_modify_offset_worker.cpp)
+and direct action retain ownership through preparation. The preview swaps
+geometry and guides together after validation. Bounds-only frames leave
+the originals with the producer. Teardown detaches borrowed overlays first.
+
+| Slice | Regression to retain | Milestones / gates after slice |
+| --- | --- | --- |
+| Document membership | Undo then publish at equal entity count. Reject the old snapshot and preserve first-match lookup in borrowed lists. | 26/63 · 7/21 |
+| Preview | Fail root two and retry. Interrupt routing with a second hover. Destroy the document with a guide on screen. | 26/63 · 7/21 |
+| Import | Preserve typed data on downgrade, read the verified open file and enforce the caller's deadline through decoding. | 26/63 · 7/21 |
+| Import fixtures | Keep the same 18 cases and their DXF and DWG variants in both test targets. | 26/63 · 7/21 |
+| Large drawing | Capture past 262,144 unrelated points without quadratic Debug fixture setup. | 26/63 · 7/21 |
+| Update from Source | Reset, delete the action or change the kind during picking and preparation. Require no stale pick, pending work or undo, and a working retry for live actions. | 26/63 · 7/21 |
+
+Keep NAT-6 open. Exercise every allocation failure during guide and overlay
+insertion, address reuse, mixed direct and worker selections, and packaged
+view switching under the production timeout. Measure warm hovers with the
+selection near both ends of a large drawing. Earlier experiments
 and their checksums remain in the [baseline notes](https://github.com/LibreCAD/LibreCAD/blob/804b1d5fb2c983eee5cc2cc0968dff33c0f1e079/docs/plan_offset_curve_2961.md#L860).
 
 **Quadratic tangent budget classification:** `2b353d3d9984fb0f649a1b1293021bee2af4101b` moves the generation pair-budget decision after bounded endpoint and tangent validation, so eligible inputs below the separate global work cap report `InvalidSource` for a mismatched endpoint or direction and `LimitExceeded` for an otherwise valid over-budget source. Inputs exceeding the global cap may still refuse before these checks. On macOS arm64 Release the registered direct/worker/document CTests passed 3/3; direct 35 assertions, worker 18, document 121, and full `[LC_SplinePoints]~[.slow]` 5,296 / 58. The document test exercises preview and a sibling's commit/undo/redo, not the interactive UI. CTest/direct/worker/document/spline log SHA-256 `50fbd85c998a1a01d30491e0c1febca0fb5295541c01ef1edbaf0d77409645ed`, `f1d5103e452042ba14e47f77acf53e382a76ea27c290e3de1e5a4d9c26a71abc`, `14ff4f7b5ff0adfdb5210d22ee9f6d22c09e957710c0022bd7e24c9c2c8e2315`, `60ff1085e325701633e2acd20c245969ddb707f8200084ae3f9da8272be88b69`, `a2afff15cf5b4f1fc9121b556febd8e555f75857fdbfb8a0c94ed746c6c5f9c8`. Source-equivalent scoped ASan/UBSan overlays passed direct 35 and document 121 assertions; log SHA-256 `ce0b34ffc7ebaaf750068cff9f07a36cadf1adf483527ae1061278bfcba084ea` / `d941be0027b2814ef848737ff44914be923952d328e4425c3f8580f0628b795c`, leak detection disabled. They reuse older unrelated objects, so do not qualify a clean same-SHA sanitizer build.
