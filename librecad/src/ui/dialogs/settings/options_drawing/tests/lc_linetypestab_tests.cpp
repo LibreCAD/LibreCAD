@@ -1493,3 +1493,19 @@ TEST_CASE("Renames that hand a name on apply whatever their order", "[gui][linet
     CHECK(c->description == QStringLiteral("Second"));
     CHECK(graphic.findLineType(QStringLiteral("VENDOR_A")) == nullptr);
 }
+
+
+TEST_CASE("The action's tab index names the Line Types page",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QG_DlgOptionsDrawing dialog;
+    auto* tabs = dialog.findChild<QTabWidget*>(QStringLiteral("tabWidget"));
+    REQUIRE(tabs != nullptr);
+    QWidget* page = tabs->widget(QG_DlgOptionsDrawing::kLineTypesTabIndex);
+    REQUIRE(page != nullptr);
+    CHECK(page == dialog.findChild<QWidget*>(QStringLiteral("tabLineTypes")));
+    CHECK(tabs->currentIndex() != QG_DlgOptionsDrawing::kLineTypesTabIndex);
+
+    dialog.showInitialTab(QG_DlgOptionsDrawing::kLineTypesTabIndex);
+    CHECK(tabs->currentIndex() == QG_DlgOptionsDrawing::kLineTypesTabIndex);
+}

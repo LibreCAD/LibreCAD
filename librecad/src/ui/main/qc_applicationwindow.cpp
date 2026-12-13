@@ -1480,11 +1480,8 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
     activeMDIWindowChanged(windowActivated);
     enableFileActions(windowActivated);
 
-    bool hasDocumentInActivatedWindow = false;
-
     RS_Document* activatedDocument = windowActivated->getDocument();
     if (activatedDocument != nullptr) {
-        hasDocumentInActivatedWindow = true;
         QG_GraphicView* activatedGraphicView = windowActivated->getGraphicView();
         activatedGraphicView->loadSettings();
 
@@ -1519,6 +1516,10 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
             m_actionHandler->setSnaps(m_snapToolBar->getSnaps());
         }
 
+        // Enable the menu and toolbar items before print preview greys its share of them:
+        // emitted after it, the signal would enable Current Drawing Preferences, Line Types
+        // and the pen wizard again.
+        emit windowsChanged(true);
         updateActionsAndWidgetsForPrintPreview(printPreview);
 
         const RS_ActionInterface* currentAction = activatedGraphicView->getCurrentAction();
@@ -1526,9 +1527,10 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
             currentAction->showOptions();
         }
     }
-
-    // Disable/Enable menu and toolbar items
-    emit windowsChanged(hasDocumentInActivatedWindow);
+    else {
+        // Disable menu and toolbar items
+        emit windowsChanged(false);
+    }
 }
 
 /**
@@ -2022,8 +2024,17 @@ void QC_ApplicationWindow::refreshDrawingLineTypes(const RS_Graphic& graphic) co
 }
 
 void QC_ApplicationWindow::changeDrawingOptions(const int tabToShowIndex) {
+    // Actions such as Dimension Styles call this straight, not through the action handler, and
+    // a start whose files all failed to open leaves them enabled: without a drawing there is
+    // nothing to show.
     const auto graphicView = getCurrentGraphicView();
+    if (graphicView == nullptr) {
+        return;
+    }
     RS_Graphic* graphic = graphicView->getGraphic(true);
+    if (graphic == nullptr) {
+        return;
+    }
 
     const int dialogResult = m_dlgHelpr->requestOptionsDrawingDialog(*graphic, tabToShowIndex);
     if (dialogResult == QDialog::Accepted) {
