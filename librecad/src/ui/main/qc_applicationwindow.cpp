@@ -1480,11 +1480,8 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
     activeMDIWindowChanged(windowActivated);
     enableFileActions(windowActivated);
 
-    bool hasDocumentInActivatedWindow = false;
-
     RS_Document* activatedDocument = windowActivated->getDocument();
     if (activatedDocument != nullptr) {
-        hasDocumentInActivatedWindow = true;
         QG_GraphicView* activatedGraphicView = windowActivated->getGraphicView();
         activatedGraphicView->loadSettings();
 
@@ -1519,6 +1516,10 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
             m_actionHandler->setSnaps(m_snapToolBar->getSnaps());
         }
 
+        // Enable the menu and toolbar items before print preview greys its share of them:
+        // emitted after it, the signal would enable Current Drawing Preferences, Line Types
+        // and the pen wizard again.
+        emit windowsChanged(true);
         updateActionsAndWidgetsForPrintPreview(printPreview);
 
         const RS_ActionInterface* currentAction = activatedGraphicView->getCurrentAction();
@@ -1526,9 +1527,10 @@ void QC_ApplicationWindow::doWindowActivated(QMdiSubWindow* w, const bool forced
             currentAction->showOptions();
         }
     }
-
-    // Disable/Enable menu and toolbar items
-    emit windowsChanged(hasDocumentInActivatedWindow);
+    else {
+        // Disable menu and toolbar items
+        emit windowsChanged(false);
+    }
 }
 
 /**

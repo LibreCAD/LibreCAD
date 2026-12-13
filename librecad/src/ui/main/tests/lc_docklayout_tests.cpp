@@ -542,6 +542,25 @@ TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is op
     }
     CHECK(submenusListingIt == 1);
 
+    // Print preview greys it with Current Drawing Preferences, also once the preview is
+    // activated again after the drawing, as a click on its tab does. The states are read
+    // before events run: the offscreen MDI area may hand activation back to the drawing.
+    window.slotFilePrintPreview(true);
+    QC_MDIWindow* preview = drawing->getPrintPreview();
+    REQUIRE(preview != nullptr);
+    REQUIRE(preview->getGraphicView()->isPrintPreview());
+    CHECK_FALSE(lineTypes->isEnabled());
+    CHECK_FALSE(drawingPreferences->isEnabled());
+    LC_DockLayoutTestAccess::activate(window, drawing);
+    CHECK(lineTypes->isEnabled());
+    LC_DockLayoutTestAccess::activate(window, preview);
+    CHECK_FALSE(lineTypes->isEnabled());
+    CHECK_FALSE(drawingPreferences->isEnabled());
+
+    window.slotFilePrintPreview(false);
+    settle(0);
+    CHECK(lineTypes->isEnabled());
+
     closeDialog.stop();
     CHECK(pagesShown.size() == 1);
 }
