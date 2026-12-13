@@ -2803,6 +2803,8 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_ellipse_nearest_dist_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_ellipse_axis_swap_tests.cpp
         librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_spline_fitpoints_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_spline_move_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_spline_d0_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_tests.cpp
@@ -4015,6 +4017,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_spline_mirror_tests
         librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp)
+    target_sources(librecad_spline_mirror_tests PRIVATE
+        librecad/src/lib/engine/document/entities/tests/lc_spline_fitpoints_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_spline_move_tests.cpp)
 
     # Exercise native offset invariants without building the full test suite.
     add_librecad_filter_micro_test(
