@@ -480,15 +480,26 @@ TEST_CASE("Legacy UTF-8 recovery has a separate File menu action", "[.gui][legac
     CHECK(besideOrdinaryOpen);
 }
 
-TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is open",
+TEST_CASE("Line Types and Dimension Styles open their own tabs in Drawing Preferences",
           "[gui][linetype][options-menu]") {
     DockFixture fixture;
     auto& window = fixture.window;
     QAction* drawingPreferences = window.getAction("OptionsDrawing");
     QAction* lineTypes = window.getAction("LineTypes");
+    QAction* dimStyles = window.getAction("DimStyles");
     REQUIRE(drawingPreferences != nullptr);
     REQUIRE(lineTypes != nullptr);
+    REQUIRE(dimStyles != nullptr);
     CHECK_FALSE(lineTypes->isCheckable());
+    const int iconSize = window.style()->pixelMetric(QStyle::PM_SmallIconSize);
+    for (const QAction* action : {drawingPreferences, lineTypes}) {
+        CAPTURE(action->objectName().toStdString());
+        const QPixmap drawn = action->icon().pixmap(iconSize);
+        REQUIRE_FALSE(drawn.isNull());
+        CHECK(drawn.width() == drawn.height());
+    }
+    CHECK(lineTypes->icon().pixmap(iconSize).toImage() ==
+          QIcon(QStringLiteral(":/icons/line_types.lci")).pixmap(iconSize).toImage());
     const auto followsDrawingPreferences = [&](const QMenu& menu) {
         const auto actions = menu.actions();
         const int index = actions.indexOf(drawingPreferences);
@@ -531,6 +542,8 @@ TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is op
     CHECK(lineTypes->isEnabled());
     lineTypes->trigger();
     CHECK(pagesShown == QStringList{QStringLiteral("tabLineTypes")});
+    dimStyles->trigger();
+    CHECK(pagesShown == QStringList{QStringLiteral("tabLineTypes"), QStringLiteral("tabDims")});
 
     // the drawing's context menu, opened where there is no entity
     std::unique_ptr<QMenu> popup(LC_DockLayoutTestAccess::dimensionPopup(window, drawing->getGraphicView(), nullptr));
@@ -562,7 +575,7 @@ TEST_CASE("Line Types opens Drawing Preferences on its tab while a drawing is op
     CHECK(lineTypes->isEnabled());
 
     closeDialog.stop();
-    CHECK(pagesShown.size() == 1);
+    CHECK(pagesShown.size() == 2);
 }
 
 TEST_CASE("First-run maximization fits the available client area", "[.gui][dock-window]") {
