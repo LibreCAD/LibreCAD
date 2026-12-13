@@ -81,7 +81,9 @@ LC_ActionModifyOffset::LC_ActionModifyOffset(LC_ActionContext *actionContext)
     m_liveView = m_graphicView;
     if (m_document) m_document->getSelection()->addListener(this);
     if (m_graphic && m_graphic != m_document) m_graphic->getSelection()->addListener(this);
-    connect(m_graphicView, &QObject::destroyed, this, [this] { detachContext(); });
+    // QWidget::~QWidget emits destroyed() before QPointers clear, when the
+    // view's viewport is already gone: do not let detaching touch it.
+    connect(m_graphicView, &QObject::destroyed, this, [this] { m_liveView = nullptr; detachContext(); });
     initWorker();
 }
 
