@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include <QApplication>
 
+#include "dxf_format.h"
 #include "lc_containertraverser.h"
 #include "lc_documentsstorage.h"
 #include "qc_applicationwindow.h"
@@ -103,6 +104,11 @@ std::unique_ptr<RS_Graphic> RS_ActionBlocksSave::createGraphicForBlock(const RS_
     const RS_LayerList* sourceLayers = source != nullptr ? source->getLayerList() : nullptr;
     const RS_Layer* sourceZero = source != nullptr ? source->findLayer("0") : nullptr;
     result->addLayer(sourceZero != nullptr ? sourceZero->clone() : new RS_Layer("0"));
+
+    if (source != nullptr) {
+        LC_CopyUtils::copyLineTypesForExport(*source, *result);
+        result->addVariable("$LTSCALE", source->getVariableDouble("$LTSCALE", 1.0), DXF_FORMAT_GC_LTScale);
+    }
 
     std::unordered_set<const RS_Block*> insertedBlocks;
     for (const RS_Entity* e : lc::LC_ContainerTraverser{*activeBlock, RS2::ResolveNone}.entities()) {
