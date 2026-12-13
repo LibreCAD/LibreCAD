@@ -861,10 +861,16 @@ TEST_CASE("A plugin writes the name of a line type of the drawing", "[copy][plug
 // As plugins/sameprop does: the target's own data, with the source's line type.
 TEST_CASE("A plugin copies the name of a line type of the drawing to another entity", "[copy][plugins][linetype]") {
     Drawing d;
-    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    QString name;
+    SECTION("a custom name") { name = QStringLiteral("VENDOR_TAB"); }
+    SECTION("a custom name that collides with a legacy plugin string") { name = QStringLiteral("DashLine"); }
+    SECTION("a redefined built-in") { name = QStringLiteral("DASHED"); }
+    auto* entry = new LC_LineType(name);
+    entry->pattern = {2.0, -2.0};
+    REQUIRE(d.m_graphic.addLineType(entry) != nullptr);
     RS_Line* source = d.addLine(0);
     RS_Pen pen = source->getPen(false);
-    pen.setLineTypeName(QStringLiteral("VENDOR_TAB"));
+    pen.setLineTypeName(name);
     source->setPen(pen);
     RS_Line* target = d.addLine(5);
     Doc_plugin_interface plugin(&d.m_context, nullptr);
@@ -872,7 +878,7 @@ TEST_CASE("A plugin copies the name of a line type of the drawing to another ent
     QHash<int, QVariant> data;
     Plugin_Entity(source, &plugin).getData(&data);
     const QVariant ltype = data.value(DPI::LTYPE);
-    REQUIRE(ltype.toString() == QStringLiteral("VENDOR_TAB"));
+    REQUIRE(d.m_graphic.findLineType(ltype.toString()) == d.m_graphic.findLineType(name));
 
     QHash<int, QVariant> moddata;
     Plugin_Entity(target, &plugin).getData(&moddata);
@@ -881,13 +887,56 @@ TEST_CASE("A plugin copies the name of a line type of the drawing to another ent
 
     const auto lines = d.live();
     REQUIRE(lines.size() == 2);
+    REQUIRE(at(lines, 5) != nullptr);
+    REQUIRE(at(lines, 0) != nullptr);
     const RS_Pen copied = at(lines, 5)->getPen(false);
     CHECK(copied.hasLineTypeName());
-    CHECK(copied.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+    CHECK(copied.getLineTypeName() == name);
     // The source keeps what it had.
     const RS_Pen kept = at(lines, 0)->getPen(false);
     CHECK(kept.hasLineTypeName());
-    CHECK(kept.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+    CHECK(kept.getLineTypeName() == name);
+}
+
+TEST_CASE("A plugin can write back every stock line type", "[copy][plugins][linetype]") {
+    Drawing d;
+    RS_Line* line = d.addLine(0);
+    Plugin_Entity entity(line, nullptr);
+    for (const auto& row : LC_LineTypeNames::builtinMetrics()) {
+        CAPTURE(LC_LineTypeNames::lineTypeToName(row.type).toStdString());
+        RS_Pen pen = line->getPen(false);
+        pen.setLineType(row.type);
+        line->setPen(pen);
+        QHash<int, QVariant> data;
+        entity.getData(&data);
+        QHash<int, QVariant> change;
+        change.insert(DPI::LTYPE, data.value(DPI::LTYPE));
+        entity.updateData(&change);
+        CHECK(line->getPen(false).getLineType() == row.type);
+        CHECK_FALSE(line->getPen(false).hasLineTypeName());
+    }
+}
+
+TEST_CASE("A plugin's partial pen update leaves other properties inherited", "[copy][plugins][linetype]") {
+    Drawing d;
+    REQUIRE(d.m_graphic.addLineType(new LC_LineType(QStringLiteral("VENDOR_TAB"))) != nullptr);
+    RS_Line* line = d.addLine(0);
+    line->setLayer(d.addLayer("WALLS"));
+    line->setPen(RS_Pen(RS_Color(RS2::FlagByLayer), RS2::WidthByLayer, RS2::LineByLayer));
+    QHash<int, QVariant> data;
+    SECTION("setting a line type preserves inherited width and color") {
+        data.insert(DPI::LTYPE, QStringLiteral("VENDOR_TAB"));
+        Plugin_Entity(line, nullptr).updateData(&data);
+        const RS_Pen pen = line->getPen(false);
+        CHECK(pen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
+        CHECK(pen.isWidthByLayer());
+        CHECK(pen.isColorByLayer());
+    }
+    SECTION("setting a width preserves the inherited line type") {
+        data.insert(DPI::LWIDTH, QStringLiteral("0.25mm"));
+        Plugin_Entity(line, nullptr).updateData(&data);
+        CHECK(line->getPen(false).isLineTypeByLayer());
+    }
 }
 
 TEST_CASE("A plugin's legacy line type string keeps its meaning", "[copy][plugins][linetype]") {
