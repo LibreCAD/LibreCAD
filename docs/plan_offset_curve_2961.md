@@ -897,6 +897,7 @@ the originals with the producer. Teardown detaches borrowed overlays first.
 | Import fixtures | Keep the same 18 cases and their DXF and DWG variants in both test targets. | 26/63 · 7/21 |
 | Large drawing | Capture past 262,144 unrelated points without quadratic Debug fixture setup. | 26/63 · 7/21 |
 | Update from Source | Reset, delete the action or change the kind during picking and preparation. Require no stale pick, pending work or undo, and a working retry for live actions. | 26/63 · 7/21 |
+| macOS fault helper | Run all nine cases together under sanitizers with the original 24-second watchdog. | 26/63 · 7/21 |
 
 Keep NAT-6 open. Exercise every allocation failure during guide and overlay
 insertion, address reuse, mixed direct and worker selections, and packaged

@@ -3882,6 +3882,10 @@ if (BUILD_TESTS)
     target_compile_definitions(librecad_offset_worker_fault_fixture PRIVATE DWGSUPPORT _USE_MATH_DEFINES)
     target_link_libraries(librecad_offset_worker_fault_fixture PRIVATE librecad_lib
         Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network)
+    if(APPLE)
+        # The fault suite starts dozens of helpers. Keep unused application code out of each launch.
+        target_link_options(librecad_offset_worker_fault_fixture PRIVATE "LINKER:-dead_strip")
+    endif()
     set_target_properties(librecad_offset_worker_fault_fixture PROPERTIES
         AUTOMOC OFF AUTOUIC OFF AUTORCC OFF OUTPUT_NAME LibreCADOffsetWorker
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/native-offset-fault-tests")
