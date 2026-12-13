@@ -1,42 +1,16 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // RS_FilterDXFRW's offset-curve XDATA: carrier import, deferred admission and the XDATA context.
-#include "intern/dwgreader.h"
-#include <algorithm>
-#include <array>
-#include <cctype>
-#include <cerrno>
-#include <chrono>
 #include <cmath>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <iomanip>
-#include <iostream>
 #include <limits>
-#include <list>
-#include <map>
 #include <memory>
 #include <new>
 #include <optional>
-#include <set>
-#include <sstream>
-#include <streambuf>
-#include <stack>
-#include <type_traits>
+#include <string>
+#include <string_view>
 #include <utility>
-#include <vector>
-#include <QCryptographicHash>
-#include <QDir>
-#include <QFile>
-#include <QFileInfo>
-#include <QLocale>
-#include <QRegularExpression>
-#include <QScopeGuard>
-#include <QTemporaryFile>
-#include <QByteArrayView>
-#include <QStringConverter>
-#include <QStringList>
+#ifdef DWGSUPPORT
+#include "intern/dwgreader.h"
+#endif
 #include "intern/drw_textcodec.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvecarrier.h"
@@ -168,6 +142,7 @@ bool RS_FilterDXFRW::deferOffsetCarrier(const DRW_Spline &data,
   auto fallback = ordinarySpline(data);
   applyImportedSplineAttributes(fallback.get(), &data, remaining);
   if (!fallback->cloneMetadataFits(1024, std::size_t{1} << 20, 4096)) {
+    if (keepXData) fallback->setDrwExtData(data.extData);
     refuse(*m_offsetImportBudget, LC_OffsetImportDiagnostic::Kind::Budget, 1);
     m_currentContainer->addEntity(fallback.get()); fallback.release();
     return true;

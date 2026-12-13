@@ -63,6 +63,7 @@ class LC_Parabola;
 class LC_SplinePoints;
 class LC_Tolerance;
 class LC_Wipeout;
+class QFile;
 class RS_Arc;
 class RS_Circle;
 class RS_Ellipse;
@@ -2458,6 +2459,7 @@ private:
   static bool outputPublishGuard(void *context);
   bool verifyOutputTargetForPublication();
 
+  bool fileImportOpenFile(RS_Graphic &g, QFile &input, RS2::FormatType type);
   bool fileImportImpl(RS_Graphic &g, const QString &logicalFile,
                       RS2::FormatType type, std::istream *input);
   bool fileImportImplBody(RS_Graphic &g, const QString &logicalFile,

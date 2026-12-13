@@ -175,7 +175,7 @@ void quarantine(std::unique_ptr<QProcess>& process) {
 
 struct LC_OffsetWorkerClient::Job {
     std::vector<LC_OffsetWorkerRequest::Request> requests;
-    Mode mode = Mode::Preview;
+    qint64 limit = 0;
     Callback callback;
     bool batch = false;
     QByteArray frame, diagnostics;
@@ -255,7 +255,8 @@ std::unique_ptr<LC_OffsetWorkerClient::Job> LC_OffsetWorkerClient::admit(
     }
     try {
         auto job = std::make_unique<Job>();
-        job->requests = requests; job->mode = mode; job->batch = batch;
+        job->requests = requests; job->batch = batch;
+        job->limit = mode == Mode::Preview ? m_previewLimit : m_commitLimit;
         job->replies = LC_OffsetWorkerWire::Sequence(requests.size()); // More replies than requests refuse at once.
         for (const auto& request : requests) {
             const auto fields = LC_OffsetWorkerRequest::encode(request);
@@ -385,7 +386,7 @@ void LC_OffsetWorkerClient::stop(Status status) {
 void LC_OffsetWorkerClient::tick() {
     if (!m_active) { m_timer.stop(); return; }
     if (!m_active->stopping && ((!m_active->started && Deadlines::expired(elapsedSince(m_startedAt), m_startupLimit)) ||
-        Deadlines::expired(elapsedSince(m_startedAt), m_active->mode == Mode::Preview ? m_previewLimit : m_commitLimit)))
+        Deadlines::expired(elapsedSince(m_startedAt), m_active->limit)))
         stop(Status::TimedOut);
     if (!m_process || m_process->state() == QProcess::NotRunning) { finish(true); return; }
     if (m_active->stopping) {
@@ -422,14 +423,16 @@ LC_OffsetWorkerClient::Outcome LC_OffsetWorkerClient::conclude(Job& job, const Q
                 else if (reply->failure != LC_OffsetWorkerResult::Failure::None) failure = reply->failure;
                 else replies.push_back(std::move(*reply));
             }
+            outcome.elapsedMilliseconds = elapsedSince(startedAt);
             if (!matched) outcome.status = Status::ProtocolFailed;
             else if (failure) {
                 outcome.status = Status::ProcessFailed;
                 replyFailureDiagnostic = QByteArrayLiteral("worker-reply-failure=") + QByteArray::number(int(*failure));
             }
-            else if (Deadlines::expired(elapsedSince(startedAt),
-                job.mode == Mode::Preview ? m_previewLimit : m_commitLimit)) outcome.status = Status::TimedOut;
+            else if (Deadlines::expired(outcome.elapsedMilliseconds, job.limit))
+                outcome.status = Status::TimedOut;
             else {
+                outcome.batch.reserve(replies.size());
                 for (std::size_t i = 0; i < replies.size(); ++i)
                     outcome.batch.emplace_back(new LC_OffsetWorkerCompletion(std::move(requests[i]), std::move(replies[i])));
                 if (!job.batch) { outcome.completed = std::move(outcome.batch.front()); outcome.batch.clear(); }
@@ -480,16 +483,19 @@ LC_OffsetWorkerClient::Outcome LC_OffsetWorkerClient::runBlocking(
     const std::vector<LC_OffsetWorkerRequest::Request>& requests, Mode mode, qint64 within) {
     Outcome outcome; outcome.status = Status::StartFailed;
     if (busy()) return outcome;
+    const qint64 startedAt = now();
     auto job = admit(requests, mode, true);
     if (!job) return outcome;
     // Only this process's own pipes are waited on: no timer, queued call or
     // deferred delete of the caller runs before this returns.
-    const qint64 startedAt = now();
-    qint64 limit = mode == Mode::Preview ? m_previewLimit : m_commitLimit;
-    if (within >= 0) limit = std::min(limit, within);
+    if (within >= 0) job->limit = std::min(job->limit, within);
+    if (Deadlines::expired(elapsedSince(startedAt), job->limit)) {
+        job->stopping = Status::TimedOut;
+        return conclude(*job, nullptr, true, startedAt);
+    }
     const auto left = [&](qint64 bound) {
         const auto elapsed = elapsedSince(startedAt);
-        return int(std::clamp<qint64>(std::min(bound, limit - elapsed), 0, std::numeric_limits<int>::max()));
+        return int(std::clamp<qint64>(std::min(bound, job->limit - elapsed), 0, std::numeric_limits<int>::max()));
     };
     auto process = std::make_unique<QProcess>();
     try {
@@ -501,12 +507,13 @@ LC_OffsetWorkerClient::Outcome LC_OffsetWorkerClient::runBlocking(
             job->started = true; job->processId = process->processId();
             if (auto hook = std::exchange(m_testStarted, {})) hook(*process);
         }
-        if (job->started && process->state() == QProcess::Running) {
+        if (Deadlines::expired(elapsedSince(startedAt), job->limit)) job->stopping = Status::TimedOut;
+        if (!job->stopping && job->started && process->state() == QProcess::Running) {
             if (process->write(job->frame) != job->frame.size()) job->stopping = Status::ProcessFailed;
             job->sent = job->frame.size(); job->inputClosed = true; process->closeWriteChannel();
         }
         while (!job->stopping && job->started && process->state() != QProcess::NotRunning) {
-            if (Deadlines::expired(elapsedSince(startedAt), limit)) { job->stopping = Status::TimedOut; break; }
+            if (Deadlines::expired(elapsedSince(startedAt), job->limit)) { job->stopping = Status::TimedOut; break; }
             process->waitForFinished(left(10));
             if (const auto failure = readInto(*job, *process)) job->stopping = failure;
         }

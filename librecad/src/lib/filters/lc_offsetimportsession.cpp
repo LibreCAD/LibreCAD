@@ -219,6 +219,13 @@ bool hasCarriers(bool parsedHere, const LC_OffsetImportBudget& budget) {
     return !parsedHere || budget.carriers != 0;
 }
 
+std::unique_ptr<RS_Spline> fallbackSpline(const LC_OffsetImportPlaceholder& placeholder) {
+    auto spline = std::make_unique<RS_Spline>(placeholder);
+    const auto& xdata = placeholder.carrier().fallbackXData;
+    if (!xdata.empty()) spline->setDrwExtData(xdata);
+    return spline;
+}
+
 std::size_t downgradePlaceholders(RS_Graphic& graphic) noexcept {
     std::size_t downgraded = 0;
     const auto downgrade = [&downgraded](RS_EntityContainer& parent) {
@@ -226,7 +233,7 @@ std::size_t downgradePlaceholders(RS_Graphic& graphic) noexcept {
             auto* placeholder = dynamic_cast<LC_OffsetImportPlaceholder*>(parent.entityAt(int(index)));
             if (!placeholder) continue;
             try {
-                auto fallback = std::make_unique<RS_Spline>(*placeholder);
+                auto fallback = fallbackSpline(*placeholder);
                 fallback->setParent(&parent);
                 parent.insertEntity(int(index), fallback.get());
                 if (parent.removeEntity(placeholder)) {
@@ -322,8 +329,10 @@ LC_OffsetImportSession::Outcome LC_OffsetImportSession::validateExistingGraphic(
             const auto count = session.batchSize(*work);
             const auto requests = session.requestsFor(*work, count);
             if (requests.empty()) { session.finish(work, Status::ResourceLimit); return outcome; }
+            const auto remaining = commit - elapsed.elapsed();
+            if (remaining <= 0) { session.consume(work, {}); continue; }
             session.accept(work, count, session.m_worker.runBlocking(requests,
-                LC_OffsetWorkerClient::Mode::Commit, commit - elapsed.elapsed()));
+                LC_OffsetWorkerClient::Mode::Commit, remaining));
         }
         session.finish(work, session.m_worker.healthyAndIdle() ? Status::Complete : Status::ResourceLimit);
     } catch (...) { if (session.m_work == work) session.finish(work, Status::ResourceLimit); }
@@ -367,8 +376,7 @@ void LC_OffsetImportSession::parse(const std::shared_ptr<Work>& work) {
             finish(work, Status::ReadFailed); return;
         }
         if (work->expectedSize > ImportSnapshotLimit) {
-            // Too large to copy: parse from the file, as the plain reader does. The stamp
-            // checks after the parse still refuse a file that changed meanwhile.
+            // Stream the verified open file. Reopening the path could read a different drawing.
             work->direct = true;
             QTimer::singleShot(0, this, [alive, work] { if (alive) alive->parseSnapshot(work); });
             return;
@@ -423,7 +431,7 @@ void LC_OffsetImportSession::parseSnapshot(const std::shared_ptr<Work>& work) {
         };
         work->graphic->setFormatType(work->type);
         const bool read = work->direct
-            ? filter.fileImport(*work->graphic, work->file, work->type)
+            ? filter.fileImportOpenFile(*work->graphic, work->source, work->type)
             : filter.fileImportBytes(*work->graphic, work->file, work->type, work->snapshot);
         work->snapshot = QByteArray{};
         for (auto& entry : work->xrefSnapshots)
@@ -455,6 +463,10 @@ void LC_OffsetImportSession::parseSnapshot(const std::shared_ptr<Work>& work) {
         if (work->xrefFailure) {
             work->error = work->xrefError;
             finish(work, *work->xrefFailure); return;
+        }
+        if (work->source.error() != QFileDevice::NoError) {
+            work->error = tr("The source file could not be read completely.");
+            finish(work, Status::ReadFailed); return;
         }
         work->source.close();
         if (!read) { work->error = filter.lastError(); work->partial = true; }
@@ -693,9 +705,7 @@ void LC_OffsetImportSession::consume(const std::shared_ptr<Work>& work, std::uni
         }
     }
     if (!replacement) {
-        replacement = std::make_unique<RS_Spline>(*candidate.entity);
-        const auto& fallbackXData = candidate.entity->carrier().fallbackXData;
-        if (!fallbackXData.empty()) replacement->setDrwExtData(fallbackXData);
+        replacement = fallbackSpline(*candidate.entity);
         ++work->downgraded;
     }
     auto* parent = candidate.parent; const int index = parent->findEntityIndex(candidate.entity);

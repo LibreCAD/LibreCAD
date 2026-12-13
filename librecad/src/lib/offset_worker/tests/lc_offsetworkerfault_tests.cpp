@@ -30,6 +30,14 @@ public:
     static void clock(LC_OffsetWorkerClient& client, const qint64& value) {
         client.m_testClock = [&value] { return value; };
     }
+    static void expireOnExit(LC_OffsetWorkerClient& client, qint64 deadline) {
+        client.m_testStarted = [&client, deadline](QProcess& helper) {
+            client.m_testClock = [process = QPointer<QProcess>(&helper), deadline] {
+                return !process || process->state() == QProcess::NotRunning ? deadline : qint64{0};
+            };
+        };
+        client.m_testClock = [] { return qint64{0}; };
+    }
     static void tick(LC_OffsetWorkerClient& client) { client.tick(); }
     static QByteArray diagnostics(const LC_OffsetWorkerClient& client) { return client.diagnosticPrefix(); }
     static QProcess* process(const LC_OffsetWorkerClient& client) { return client.m_process.get(); }
@@ -389,6 +397,18 @@ TEST_CASE("Worker client kills before quarantine when one event turn skips the k
     CHECK_FALSE(client.submit(request(2), Client::Mode::Preview, receipts.into(1)));
     rt.until([&] { return guard.child.isNull(); }); // Real exit/notifier cleanup, not a claimed reap.
     rt.poll(); CHECK(receipts.calls[0] == 1); CHECK(receipts.calls[1] == 0);
+}
+
+TEST_CASE("Blocking completion observes the caller deadline after a successful helper exits", Tags) {
+    runtime().helperAvailable();
+    Client client;
+    LC_OffsetWorkerClientTestAccess::expireOnExit(client, 500);
+    const auto reply = client.runBlocking({request(1)}, Client::Mode::Commit, 500);
+    CHECK(reply.reaped);
+    CHECK(reply.status == Client::Status::TimedOut);
+    CHECK(reply.elapsedMilliseconds == 500);
+    CHECK(reply.batch.empty());
+    CHECK_FALSE(reply.exactGeometryWorkKnown);
 }
 
 TEST_CASE("Worker client blocking run reports crashed and stalled helpers without an event loop", Tags) {

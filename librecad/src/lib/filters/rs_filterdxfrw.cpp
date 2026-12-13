@@ -4668,9 +4668,7 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
   }
 #endif
   importContext->sources.push_back({file, sourceIdentity});
-  QFileInputBuffer buffer(inputFile);
-  std::istream stream(&buffer);
-  const bool imported = fileImportImpl(g, file, type, &stream);
+  const bool imported = fileImportOpenFile(g, inputFile, type);
   if (inputFile.error() != QFileDevice::NoError ||
       (sourceIdentity.native.valid &&
        !sourceIdentity.matchesDescriptor(inputFile.handle()))) {
@@ -4690,6 +4688,12 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     return false;
   }
   return imported;
+}
+
+bool RS_FilterDXFRW::fileImportOpenFile(RS_Graphic &g, QFile &input, RS2::FormatType type) {
+  QFileInputBuffer buffer(input);
+  std::istream stream(&buffer);
+  return fileImportStream(g, input.fileName(), type, stream);
 }
 
 bool RS_FilterDXFRW::fileImportStream(RS_Graphic &g, const QString &logicalFile,

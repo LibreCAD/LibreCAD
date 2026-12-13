@@ -60,6 +60,51 @@ TEST_CASE("Staged offset import keeps ordinary fallback when cache validation re
     }
 }
 
+TEST_CASE("Offset import preserves typed source XDATA when staging fails",
+          "[lc-offsetcurve][import-session][typed-source][fallback]") {
+    Setup setup;
+    LC_OffsetCurveXData::Definition definition;
+    definition.source = LC_OffsetSourceDefinition{
+        LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {4, 0}}}, .5, 1e-4, false};
+    const auto tags = LC_OffsetCurveXData::forExport(f::foreignBefore(), definition);
+    REQUIRE(tags);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto expected = f::tagsState(*tags);
+    SECTION("carrier metadata exceeds the clone allowance") {
+        struct Filter final : RS_FilterDXFRW {
+            void addSpline(const DRW_Spline* raw) override {
+                auto spline = *raw;
+                spline.reactorHandles.resize(4097, 1);
+                RS_FilterDXFRW::addSpline(&spline);
+            }
+        } filter;
+        lc::test::OutputDirectory directory("offset-staged-metadata");
+        const auto path = directory.file("typed.dxf");
+        writeInput(path, Lane::Binary18, f::raw(1, *tags));
+        // The DXF codec exposes group 1004 as hex text on read.
+        const auto decoded = f::readCodec(path);
+        REQUIRE(decoded.splines.size() == 1);
+        expected = f::tagsState(decoded.splines.front().extData);
+        REQUIRE(filter.fileImport(graphic, QString::fromStdString(path.string()), format(Lane::Binary18)));
+        CHECK(f::sole(graphic)->reactorHandles().size() == 4097);
+    }
+    SECTION("a detached carrier prevents validation of a caller-owned drawing") {
+        auto carrier = std::make_shared<LC_OffsetImportPlaceholder::Carrier>();
+        carrier->fallbackXData = *tags;
+        RS_Spline spline{nullptr, RS_SplineData{}};
+        auto* marker = new LC_OffsetImportPlaceholder(spline, carrier);
+        graphic.addEntity(marker);
+        marker->setParent(nullptr);
+        const auto outcome = LC_OffsetImportSession::validateExistingGraphic(graphic, {});
+        CHECK(outcome.status == LC_OffsetImportSession::Status::ResourceLimit);
+        CHECK(outcome.downgraded == 1);
+    }
+    const auto* fallback = f::sole(graphic);
+    CHECK(fallback->rtti() == RS2::EntitySpline);
+    CHECK_FALSE(dynamic_cast<const LC_OffsetImportPlaceholder*>(fallback));
+    CHECK(f::tagsState(fallback->getDrwExtData()) == expected);
+}
+
 TEST_CASE("Staged offset import reports malformed schema and raw carrier refusals",
           "[lc-offsetcurve][import-session][refusal]") {
     Setup setup;
@@ -272,6 +317,34 @@ TEST_CASE("Staged offset import reads a file over the snapshot limit directly",
     REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome.graphic);
     CHECK(outcome.admitted == 1); CHECK(outcome.downgraded == 0);
     CHECK(f::native(*outcome.graphic, 3) != nullptr);
+}
+
+TEST_CASE("Staged offset import reads the verified large drawing when its symlink is retargeted",
+          "[lc-offsetcurve][import-session][snapshot][limit][identity]") {
+    Setup setup; lc::test::OutputDirectory directory("offset-staged-direct-link");
+    const auto path = directory.file("large.dxf"), other = directory.file("other.dxf");
+    writeInput(path, Lane::Ascii, f::raw(3)); writeInput(other, Lane::Ascii, f::raw(1));
+    REQUIRE(::truncate(path.c_str(), 256LL * 1024 * 1024 + 1) == 0);
+    const auto link = directory.file("link.dxf");
+    const auto retarget = [&](const auto& target) {
+        std::filesystem::remove(link);
+        std::filesystem::create_symlink(target, link);
+    };
+    retarget(path);
+    LC_OffsetImportSession session; std::optional<LC_OffsetImportSession::Outcome> outcome;
+    LC_OffsetImportSessionTestAccess::beforeSourceOpen(session, [&] {
+        QTimer::singleShot(0, &session, [&] { retarget(other); });
+    });
+    LC_OffsetImportSessionTestAccess::afterRead(session, [&] {
+        CHECK(std::filesystem::equivalent(link, other));
+        retarget(path);
+    });
+    REQUIRE(session.start(QString::fromStdString(link.string()), format(Lane::Ascii),
+        RS2::DxfTextEncoding::Declared, false, [&](auto result) { outcome.emplace(std::move(result)); }));
+    QElapsedTimer elapsed; elapsed.start();
+    while (!outcome) { REQUIRE(elapsed.elapsed() < 35000); QCoreApplication::processEvents(QEventLoop::AllEvents); }
+    REQUIRE(outcome->status == LC_OffsetImportSession::Status::Complete); REQUIRE(outcome->graphic);
+    CHECK(f::native(*outcome->graphic, 3) != nullptr);
 }
 
 TEST_CASE("Staged offset import refuses a file over the snapshot limit that changes while it is read",
