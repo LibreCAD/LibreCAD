@@ -104,6 +104,11 @@ std::unique_ptr<RS_Graphic> RS_ActionBlocksSave::createGraphicForBlock(const RS_
     const RS_Layer* sourceZero = source != nullptr ? source->findLayer("0") : nullptr;
     result->addLayer(sourceZero != nullptr ? sourceZero->clone() : new RS_Layer("0"));
 
+    // The drawing's line types come along as the layers of the block do.
+    if (source != nullptr) {
+        result->mergeLineTypes(*source);
+    }
+
     std::unordered_set<const RS_Block*> insertedBlocks;
     for (const RS_Entity* e : lc::LC_ContainerTraverser{*activeBlock, RS2::ResolveNone}.entities()) {
         if (e->getFlag(RS2::FlagDeleted)) {

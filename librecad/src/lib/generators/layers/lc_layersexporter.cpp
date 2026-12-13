@@ -82,6 +82,9 @@ void LC_LayersExporter::exportLayersToIndividualDocuments(const LC_LayersExportO
             copyLayerAttributes(zeroLayer, originalLayer);
         }
 
+        // The source drawing's line types come along as its layers do.
+        exportGraphics->mergeLineTypes(*originalGraphic);
+
         exportDataMap.emplace(originalLayer,exportInfo);
         exportUCSList(options, originalGraphic, exportGraphics);
         exportViewsList(options, originalGraphic, exportGraphics);
@@ -165,6 +168,9 @@ void LC_LayersExporter::exportLayersToSingleDocument(const LC_LayersExportOption
             exportGraphic->addLayer(exportLayer);
         }
     }
+
+    // The source drawing's line types come along as its layers do.
+    exportGraphic->mergeLineTypes(*originalGraphic);
 
     exportUCSList(options, originalGraphic, exportGraphic);
     exportViewsList(options, originalGraphic, exportGraphic);
