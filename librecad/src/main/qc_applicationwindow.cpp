@@ -4302,6 +4302,15 @@ void QC_ApplicationWindow::showDeviceOptions()
                                   {tr("Touchscreen"), "Touchscreen"}});
     device_combo->setCurrentOption(settings.value("Hardware/Device", "Mouse").toString());
     layout->addWidget(device_combo);
+#ifdef Q_OS_MACOS
+    const QString modifier = tr("Command");
+#else
+    const QString modifier = tr("Ctrl");
+#endif
+    auto* hint = new QLabel(tr("With Trackpad selected, slide two fingers to pan. Pinch to zoom where supported, "
+                               "or hold %1 while scrolling. This setting also affects the mouse wheel.").arg(modifier), &dlg);
+    hint->setWordWrap(true);
+    layout->addWidget(hint);
     dlg.setLayout(layout);
     connect(device_combo, &ComboBoxOption::optionToSave,
             this, &QC_ApplicationWindow::updateDevice);
