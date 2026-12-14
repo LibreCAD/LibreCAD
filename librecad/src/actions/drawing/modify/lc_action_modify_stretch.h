@@ -43,6 +43,7 @@ public:
     ~LC_ActionModifyStretch() override;
 
     void init(int status) override;
+    bool isSelectingWindow() const { return getStatus() == SetFirstCorner || getStatus() == SetSecondCorner; }
     bool isRemoveOriginals() const {return m_removeOriginals;}
     void setRemoveOriginals(const bool val){m_removeOriginals = val;}
 protected:

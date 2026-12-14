@@ -211,6 +211,8 @@ signals:
     void xbutton1_released();
     void gridStatusChanged(QString);
 private:
+    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
+                              const QPoint& oldOffset, double oldScale);
     QString m_device;
     QList<QAction*> m_recentActions;
 

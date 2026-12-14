@@ -27,6 +27,10 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QWidget>
+#include <QNativeGestureEvent>
+#include <QPointingDevice>
+#include "lc_action_modify_stretch.h"
+#include "lc_settingguard.h"
 
 #include "lc_navtest_support.h"
 #include "lc_viewmath.h"
@@ -692,4 +696,106 @@ TEST_CASE("Drawing view scrollbars stay left to right in a right-to-left UI", "[
     INFO("vertical bar at x " << f->vBar->geometry().x() << ", drawing width " << f->view->getWidth());
     CHECK(f->vBar->geometry().x() >= f->view->getWidth());
     delete f;
+}
+
+namespace {
+struct TrackpadSettings {
+    lc::test::SettingGuard horizontal{RS_SETTINGS, "Defaults", "WheelScrollInvertH"};
+    lc::test::SettingGuard vertical{RS_SETTINGS, "Defaults", "WheelScrollInvertV"};
+    lc::test::SettingGuard zoom{RS_SETTINGS, "Defaults", "InvertZoomDirection"};
+
+    TrackpadSettings() {
+        horizontal.set(false);
+        vertical.set(false);
+        zoom.set(false);
+    }
+};
+
+void trackpadWheel(QG_GraphicView* view, QPoint pixels, QPoint angles = {}, Qt::ScrollPhase phase = Qt::NoScrollPhase,
+                   Qt::KeyboardModifiers modifiers = Qt::NoModifier, QPoint pos = {207, 151},
+                   const QPointingDevice* device = QPointingDevice::primaryPointingDevice()) {
+    QWheelEvent wheel(QPointF(pos), QPointF(view->mapToGlobal(pos)), pixels, angles, Qt::NoButton,
+                      modifiers, phase, false, Qt::MouseEventNotSynthesized, device);
+    QApplication::sendEvent(view, &wheel);
+}
+
+void pinch(QG_GraphicView* view, double delta, QPoint pos = {207, 151},
+           Qt::NativeGestureType type = Qt::ZoomNativeGesture) {
+    QPointingDevice pad("Trackpad", 17, QInputDevice::DeviceType::TouchPad, QPointingDevice::PointerType::Finger,
+                        QInputDevice::Capability::Position, 5, 0);
+    QNativeGestureEvent event(type, &pad, 2, pos, pos, view->mapToGlobal(pos), delta, {});
+    QApplication::sendEvent(view, &event);
+}
+} // namespace
+
+TEST_CASE("Stretch commits the window shown under a stationary pointer after navigation", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    for (bool bars : {false, true}) {
+        for (const QString input : {"none", "pan", "pinch", "zoom"}) {
+            CAPTURE(bars, input.toStdString());
+            ViewFixture f({800, 600}, bars, nullptr);
+            auto* view = f.view;
+            view->setDeviceName("Trackpad");
+            auto* v = f.viewport();
+            auto* doc = f.graphic;
+            auto* diagonal = new RS_Line(doc, RS_Vector(99, 99), RS_Vector(141, 141));
+            auto* inside = new RS_Line(doc, RS_Vector(120, 120), RS_Vector(200, 120));
+            auto* edge = new RS_Line(doc, RS_Vector(138, 128), RS_Vector(180, 128));
+            doc->addEntity(diagonal);
+            doc->addEntity(inside);
+            doc->addEntity(edge);
+            doc->calculateBorders();
+            v->zoomAuto(false, true);
+            v->moveRelativeZero({0, 0});
+            RS_SnapMode mode;
+            mode.snapEndpoint = true;
+            mode.restriction = RS2::RestrictNothing;
+            auto action = std::make_shared<LC_ActionModifyStretch>(&f.context);
+            view->setCurrentAction(action);
+            action->setSnapMode(mode);
+            auto screen = [v](int x, int y) { return QPoint(qRound(v->toGuiX(x)), qRound(v->toGuiY(y))); };
+            auto click = [&](QPoint pos) {
+                sendMouse(view, QEvent::MouseButtonPress, pos, Qt::LeftButton, Qt::LeftButton);
+                sendMouse(view, QEvent::MouseButtonRelease, pos, Qt::LeftButton, Qt::NoButton);
+            };
+            const QPoint first = screen(100, 100);
+            const QPoint pos = screen(140, 140);
+            const auto start = v->toWorldFromUi(first.x(), first.y());
+            click(first);
+            sendMouse(view, QEvent::MouseMove, pos, Qt::NoButton, Qt::NoButton);
+            const int stage = action->getStatus();
+            if (input == "pan") trackpadWheel(view, {26, 0}, {52, 0}, Qt::ScrollUpdate, Qt::NoModifier, pos);
+            if (input == "pinch") pinch(view, 0.1, pos);
+            if (input == "zoom") trackpadWheel(view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+            if (bars) QApplication::processEvents();
+
+            REQUIRE(view->getCurrentAction() == action.get());
+            CHECK(action->getStatus() == stage);
+            CHECK(action->getSnapMode()->snapEndpoint);
+            CHECK(v->getRelativeZero().distanceTo({0, 0}) < RS_TOLERANCE);
+            auto* preview = v->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+            REQUIRE(preview != nullptr);
+            preview->calculateBorders();
+            const auto end = v->toWorldFromUi(pos.x(), pos.y());
+            CHECK(preview->getMin().distanceTo(start) < RS_TOLERANCE);
+            CHECK(preview->getMax().distanceTo(end) < RS_TOLERANCE);
+            click(pos);
+            const int reference = action->getStatus();
+            CHECK(reference != stage);
+            trackpadWheel(view, {2, 0}, {}, Qt::ScrollUpdate, Qt::ShiftModifier, pos);
+            CHECK(action->getStatus() == reference);
+            click(screen(99, 99));
+            click(screen(141, 141));
+            CHECK(!diagonal->isDeleted());
+            CHECK(inside->isDeleted());
+            CHECK(edge->isDeleted() == (input != "pan"));
+            REQUIRE(doc->count() >= 4);
+            CHECK(doc->entityAt(3)->getStartpoint().distanceTo({162, 162}) < RS_TOLERANCE);
+            CHECK(doc->entityAt(3)->getEndpoint().distanceTo({200, 120}) < RS_TOLERANCE);
+            REQUIRE(doc->undo());
+            CHECK(!inside->isDeleted());
+            CHECK(!edge->isDeleted());
+        }
+    }
 }
