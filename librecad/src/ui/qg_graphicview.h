@@ -167,11 +167,12 @@ private:
         bool phased = false;
         bool smooth = false;
         QPoint remainder;
+        QPointF zoomRemainder;
         Qt::Orientations inverted;
     } m_scroll;
     QPointF trackpadDelta(const QWheelEvent* event, bool zoom, Qt::Orientations inverted);
-    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
-                              const QPoint& oldOffset, double oldScale);
+    void zoomAtPointer(const QPointF& pos, double ratio, Qt::MouseButtons buttons);
+    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons);
     void addEditEntityEntry(QMouseEvent* event, QMenu& menu);
     bool antialiasing{false};
     bool scrollbars{false};

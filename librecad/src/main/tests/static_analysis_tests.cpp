@@ -1460,8 +1460,26 @@ private slots:
                 else trackpadWheel(&f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
                 QVERIFY(qFuzzyCompare(f.view.getFactor().x / scale, 1.1));
                 const auto projected = f.view.toGui(anchor);
-                QVERIFY(std::abs(projected.x - pos.x()) <= 1.0);
-                QVERIFY(std::abs(projected.y - pos.y()) <= 1.0);
+                QVERIFY(std::abs(projected.x - pos.x()) <= 1.0 + RS_TOLERANCE);
+                QVERIFY(std::abs(projected.y - pos.y()) <= 1.0 + RS_TOLERANCE);
+                // Each increment is too small to round independently. Reverse it
+                // with the reciprocal multiplier, including the final scroll packet.
+                for (int sign : {1, -1}) {
+                    for (int i = 0; i < 40; ++i) {
+                        if (native) {
+                            pinch(&f.view, sign > 0 ? 0.005 : -0.005 / 1.005, pos);
+                        }
+                        else {
+                            const auto phase = sign < 0 && i == 39 ? Qt::ScrollEnd : Qt::ScrollUpdate;
+                            trackpadWheel(&f.view, {0, -sign}, {}, phase, Qt::ControlModifier, pos);
+                        }
+                    }
+                    const double expected = sign > 0 ? 1.1 * std::pow(1.005, 40) : 1.1;
+                    QVERIFY(qFuzzyCompare(f.view.getFactor().x / scale, expected));
+                    const auto after = f.view.toGui(anchor);
+                    QVERIFY(std::abs(after.x - pos.x()) <= 1.0 + RS_TOLERANCE);
+                    QVERIFY(std::abs(after.y - pos.y()) <= 1.0 + RS_TOLERANCE);
+                }
             }
         }
     }
@@ -1525,6 +1543,8 @@ private slots:
         QVERIFY(offset() == start + QPoint(4, -36));
 
         trackpadWheel(view, {3, 5}, angle, Qt::ScrollBegin);
+        pinch(view, 0, {207, 151}, Qt::BeginNativeGesture);
+        pinch(view, 0, {207, 151}, Qt::EndNativeGesture);
         trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
         trackpadWheel(view, {}, angle, Qt::ScrollMomentum);
         QVERIFY(offset() == start + QPoint(7, -41));
@@ -1654,8 +1674,8 @@ private slots:
         pinch(view, -0.1, pos);
         QVERIFY(qFuzzyCompare(v->getFactor().x / scale, 0.9));
         const auto projected = v->toGui(anchor);
-        QVERIFY(std::abs(projected.x - pos.x()) <= 1.0);
-        QVERIFY(std::abs(projected.y - pos.y()) <= 1.0);
+        QVERIFY(std::abs(projected.x - pos.x()) <= 1.0 + RS_TOLERANCE);
+        QVERIFY(std::abs(projected.y - pos.y()) <= 1.0 + RS_TOLERANCE);
     }
 
     void trackpadPendingDrag()
