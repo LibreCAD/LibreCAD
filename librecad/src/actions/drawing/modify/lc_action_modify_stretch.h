@@ -60,9 +60,11 @@ protected:
     QList<RS_Entity*> m_entitiesList;
     bool m_removeOriginals = true;
     RS2::CursorType doGetMouseCursor(int status) override;
+    void onMouseLeftButtonPress(int status, const LC_MouseEvent* e) override;
     void onMouseLeftButtonRelease(int status, const LC_MouseEvent* e) override;
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
     void onMouseMoveEvent(int status, const LC_MouseEvent* e) override;
+    void updateWindowCursor(const RS_Vector& point) const;
     void previewStretchRect(bool selected) const;
     void onCoordinateEvent(int status, bool isZero, const RS_Vector &coord) override;
     void updateActionPrompt() override;
