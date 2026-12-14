@@ -55,6 +55,12 @@ def read_text(path: Path) -> str:
         raise SystemExit(f"error: cannot read {path}: {exc}") from exc
 
 
+def filter_sources(root: Path) -> str:
+    directory = root / "librecad/src/lib/filters"
+    files = [directory / "rs_filterdxfrw.cpp", *sorted(directory.glob("lc_filterdxfrw*.cpp"))]
+    return "\n".join(map(read_text, files))
+
+
 def markdown_cell(value: object) -> str:
     text = str(value).replace("\n", " ").replace("|", "\\|")
     return text if text else "-"
@@ -346,7 +352,9 @@ def parse_reader_dispatch(libdwgr: str) -> dict[str, str]:
 
 def parse_writer_dispatch(libdwgr: str) -> dict[str, str]:
     """Return the source-declared DWG writer class for each DRW version."""
-    block = extract_function_exact(libdwgr, "bool dwgRW::write")
+    block = extract_function_exact(libdwgr, "bool dwgRW::writeImpl") or extract_function_exact(
+        libdwgr, "bool dwgRW::write"
+    )
     if not block:
         raise SystemExit("error: cannot find dwgRW::write")
 

@@ -258,7 +258,7 @@ RS_FilterDXFRW::mergedOffsetSplineXData(const RS_Entity &source,
     } else if (includeDefinition && native && native->hasEditableDefinition()) {
       if (native->unknownOwnedTail().size() > xd::MaximumTailItems) return fail(xd::Reason::TailLimit);
       current = xd::Definition{native->definition(), native->unknownOwnedFlags(),
-                               native->unknownOwnedTail()};
+                               native->unknownOwnedTail(), std::nullopt};
     }
     xd::Diagnostics diagnostics;
     auto merged = xd::forExport(source.getDrwExtData(), current,

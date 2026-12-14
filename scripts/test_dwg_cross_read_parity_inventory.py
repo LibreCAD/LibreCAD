@@ -22,19 +22,14 @@
 
 from __future__ import annotations
 
-import importlib.util
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("dwg_cross_read_parity_inventory.py")
-SPEC = importlib.util.spec_from_file_location("dwg_cross_read_parity_inventory", SCRIPT)
-assert SPEC is not None and SPEC.loader is not None
-MODULE = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = MODULE
-SPEC.loader.exec_module(MODULE)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dwg_cross_read_parity_inventory as MODULE
 
 
 class CrossReadParityInventoryTests(unittest.TestCase):
@@ -139,7 +134,8 @@ class CrossReadParityInventoryTests(unittest.TestCase):
             (root / "libraries/libdxfrw/src/drw_interface.h").write_text(
                 "virtual void addLine(const X&);\n", encoding="utf-8"
             )
-            (root / "librecad/src/lib/filters/rs_filterdxfrw.cpp").write_text(
+            (root / "librecad/src/lib/filters/rs_filterdxfrw.cpp").touch()
+            (root / "librecad/src/lib/filters/lc_filterdxfrwimportgeometry.cpp").write_text(
                 "void RS_FilterDXFRW::addLine(const X&) {}\n", encoding="utf-8"
             )
             (root / "librecad/src/lib/filters/rs_filterdxfrw.h").write_text(
@@ -160,7 +156,7 @@ class CrossReadParityInventoryTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rows = MODULE.build_rows(root, None, {})
-            self.assertTrue(any(row.name == "LINE" and row.lib_dispatched for row in rows))
+            self.assertTrue(any(row.name == "LINE" and row.lib_dispatched and row.lib_filter_override for row in rows))
             self.assertTrue(all(row.dwg_registered is False for row in rows))
 
 

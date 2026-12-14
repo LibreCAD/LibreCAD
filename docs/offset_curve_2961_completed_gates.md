@@ -1191,9 +1191,11 @@ commit `921f8fe` carried that snapshot without changing milestone status.
 S1.a/S1.b, S2.a–S2.c and S3.a–S3.c are complete. The mutation entry
 point is `RS_Spline::setKnot` in
 `librecad/src/lib/engine/document/entities/rs_spline.cpp`. The file lanes are
-`makeSplineFromDrw` and `RS_FilterDXFRW::writeSpline` in
-`librecad/src/lib/filters/rs_filterdxfrw.cpp`; the regression home is
-`librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp`. Existing tests
+`makeSplineFromDrw` in `librecad/src/lib/filters/lc_filterdxfrwdetail.h` and
+`RS_FilterDXFRW::writeSpline` in
+`librecad/src/lib/filters/lc_filterdxfrwentitywriters.cpp`; the regression homes
+are `librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp` and
+`librecad/src/lib/filters/tests/lc_dxf_fit_spline_tests.cpp`. Existing tests
 cover untouched closed/periodic round trips. S1.c now proves accepted knot edits
 survive export and production-reader reopen across DXF and all six enabled DWG
 revisions, using exact raw fields and sampled locus comparisons. Keep R12

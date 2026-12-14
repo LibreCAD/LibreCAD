@@ -39,6 +39,7 @@ from dwg_inventory_common import (
     candidate_names,
     extract_function,
     family_for,
+    filter_sources,
     local_reader_surfaces,
     markdown_cell,
     normalize_name,
@@ -168,7 +169,7 @@ def custom_class_names(root: Path) -> set[str]:
 
 def interface_callbacks(repo: Path) -> tuple[int, int]:
     interface_text = read_text(repo / "libraries/libdxfrw/src/drw_interface.h")
-    filter_text = read_text(repo / "librecad/src/lib/filters/rs_filterdxfrw.cpp")
+    filter_text = filter_sources(repo)
     callbacks = set(re.findall(r"virtual void\s+(add\w+)\s*\(", interface_text))
     overrides = set(re.findall(r"RS_FilterDXFRW::(add\w+)\s*\(", filter_text))
     return len(callbacks), len(callbacks & overrides)

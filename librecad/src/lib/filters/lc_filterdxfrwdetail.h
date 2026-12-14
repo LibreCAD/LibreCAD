@@ -1119,6 +1119,743 @@ inline QString dwgVersionDisplay(DRW::Version v) {
   }
 }
 
+constexpr std::int32_t kLegacyRtlLayout = 1;
+
+constexpr std::int32_t kLogicalRtlLayout = 2;
+
+inline bool isLibreCadApp(const std::shared_ptr<DRW_Variant> &tag) {
+  return tag && tag->code() == 1001 && tag->type() == DRW_Variant::STRING &&
+         tag->content.s && *tag->content.s == "LibreCad";
+}
+
+constexpr char kSplineRawNetAppId[] = "LIBRECAD_SPLINE_RAW_NET";
+
+constexpr std::int32_t kSplineRawNetVersion = 1;
+
+inline bool isSplineRawNetAppId(const DRW_Variant *tag) {
+  if (tag == nullptr || tag->code() != 1001 ||
+      tag->type() != DRW_Variant::STRING || tag->content.s == nullptr ||
+      tag->content.s->size() != sizeof(kSplineRawNetAppId) - 1)
+    return false;
+  return std::equal(tag->content.s->begin(), tag->content.s->end(),
+                    kSplineRawNetAppId,
+                    [](unsigned char lhs, unsigned char rhs) {
+                      return std::toupper(lhs) == std::toupper(rhs);
+                    });
+}
+
+// A supported marker preserves the raw control-net entity interpretation;
+// for wrapped closed splines it also restores the noncanonical wrapped layout.
+// Unknown, malformed and duplicate groups keep the legacy import path.
+inline bool hasSupportedSplineRawNetMarker(
+    const std::vector<std::shared_ptr<DRW_Variant>> &extData) {
+  std::size_t groups = 0;
+  bool valid = true;
+  for (std::size_t start = 0; start < extData.size();) {
+    const DRW_Variant *appId = extData[start].get();
+    std::size_t end = start + 1;
+    while (end < extData.size() &&
+           (!extData[end] || extData[end]->code() != 1001))
+      ++end;
+    if (isSplineRawNetAppId(appId)) {
+      ++groups;
+      valid = valid && end == start + 2 && extData[start + 1] &&
+              extData[start + 1]->code() == 1070 &&
+              extData[start + 1]->type() == DRW_Variant::INTEGER &&
+              extData[start + 1]->content.i == kSplineRawNetVersion;
+    }
+    start = end;
+  }
+  return groups == 1 && valid;
+}
+
+inline void setMTextRtlMarker(DRW_Text &text, std::int32_t layout) {
+  decltype(text.extData) filtered;
+  bool inLibreCad = false;
+  for (const auto &tag : text.extData) {
+    if (tag && tag->code() == 1001)
+      inLibreCad = isLibreCadApp(tag);
+    if (inLibreCad && tag && tag->code() == 1071 &&
+        tag->type() == DRW_Variant::INTEGER &&
+        (tag->content.i == kLegacyRtlLayout || tag->content.i == kLogicalRtlLayout))
+      continue;
+    filtered.push_back(tag);
+  }
+  for (size_t i = 0; i < filtered.size();) {
+    if (isLibreCadApp(filtered[i]) &&
+        (i + 1 == filtered.size() ||
+         (filtered[i + 1] && filtered[i + 1]->code() == 1001))) {
+      filtered.erase(filtered.begin() + i);
+    } else {
+      ++i;
+    }
+  }
+  if (layout != 0) {
+    auto app = std::find_if(filtered.begin(), filtered.end(), isLibreCadApp);
+    if (app == filtered.end()) {
+      filtered.push_back(std::make_shared<DRW_Variant>(1001, std::string("LibreCad")));
+      app = std::prev(filtered.end());
+    }
+    auto end = std::find_if(std::next(app), filtered.end(), [](const auto &tag) {
+      return tag && tag->code() == 1001;
+    });
+    filtered.insert(end, std::make_shared<DRW_Variant>(1071, layout));
+  }
+  text.extData = std::move(filtered);
+}
+
+inline std::uint16_t mtextLineSpacingCode(RS_MTextData::MTextLineSpacingStyle style) {
+  return style == RS_MTextData::Exact ? 2 : 1;
+}
+
+// The private right-to-left marker a model text needs, 0 for none. Marker 1
+// preserves old drawings; marker 2 stores logical Unicode RTL.
+inline std::int32_t rtlLayoutOf(const RS_MTextData &data) {
+  if (data.drawingDirection != RS_MTextData::RightToLeft)
+    return 0;
+  return data.legacyRtlLayout ? kLegacyRtlLayout : kLogicalRtlLayout;
+}
+
+// Attachment, drawing direction and line spacing of a model text as MTEXT
+// stores them (groups 71, 72, 73, 44).
+// DXF MTEXT group 72: 1=LeftToRight, 3=TopToBottom, 5=ByStyle. RightToLeft
+// has no DXF encoding: it is written as LeftToRight so that other readers see
+// a well-defined direction, and setMTextRtlMarker() carries the preference.
+inline void setMTextLayout(DRW_MText &mtext, const RS_MTextData &data) {
+  mtext.textgen =
+      static_cast<int>(data.valign) * 3 + static_cast<int>(data.halign) + 1;
+  switch (data.drawingDirection) {
+  case RS_MTextData::TopToBottom:
+    mtext.alignH = static_cast<DRW_Text::HAlign>(3);
+    break;
+  case RS_MTextData::ByStyle:
+    mtext.alignH = static_cast<DRW_Text::HAlign>(5);
+    break;
+  case RS_MTextData::LeftToRight:
+  case RS_MTextData::RightToLeft:
+  default:
+    mtext.alignH = static_cast<DRW_Text::HAlign>(1);
+    break;
+  }
+  // Always the model's style: 1 and 2 read back as themselves, and no other
+  // source value may reach the file.
+  mtext.linespacingStyle = mtextLineSpacingCode(data.lineSpacingStyle);
+  mtext.interlin = data.lineSpacingFactor;
+}
+
+// The x axis direction of an MTEXT (group 11, WCS) for a text drawn at
+// `angle`. The stored direction is kept while it says that angle: it is what
+// the file had and may point out of the drawing plane. A record read with a
+// rotation angle alone has none, all three zero; DXF keeps the angle in
+// group 50 and such a record stays as it was, DWG has no other place for it.
+inline DRW_Coord mtextXAxis(double angle, const DRW_Coord &stored, bool angleEdited,
+                     bool required) {
+  const DRW_Coord fromAngle(std::cos(angle), std::sin(angle), 0.0);
+  if (stored.x == 0.0 && stored.y == 0.0 && stored.z == 0.0)
+    return required || angleEdited ? fromAngle : stored;
+  // The angle a reader takes from the axis, as DRW_MText::updateAngle()
+  // does. An axis along Z alone, of a text that runs up a vertical face, is
+  // an axis like any other: it reads as the angle of its two zeros, and the
+  // direction of that angle is no replacement for it.
+  const double read = std::atan2(stored.y, stored.x);
+  const bool sameAngle = std::fabs(std::cos(read) - fromAngle.x) < 1.0e-9 &&
+                         std::fabs(std::sin(read) - fromAngle.y) < 1.0e-9;
+  return sameAngle ? stored : fromAngle;
+}
+
+// The handle the DWG being written has for the table record of a name, 0 if
+// it has none: a DWG names a layer or a text style by the handle of its
+// record, and the codec writes the handle of "0" or STANDARD for none.
+inline std::uint32_t dwgWriteHandleByName(
+    const std::map<std::string, std::uint32_t> &handles,
+    const std::string &name) {
+  const auto found = handles.find(normalizeDwgTableName(name));
+  return found == handles.end() ? 0 : found->second;
+}
+
+// The name of the imported LTYPE record with this handle, or empty.
+inline QString lineTypeNameForHandle(const RS_Graphic *graphic,
+                              std::uint32_t handle) {
+  if (graphic == nullptr || handle == 0)
+    return {};
+  return QString::fromStdString(
+      graphic->dwgAdvancedMetadata().lineTypeNameForHandle(handle));
+}
+
+// Keep the marker first in the LibreCad group, as on the 2.2.1 branch.
+constexpr auto manualPrintLayoutTag = "ManualPrintLayout";
+
+inline std::size_t plotSettingsAppIndex(const DRW_PlotSettings &settings) {
+  const auto &tags = settings.extData;
+  return std::find_if(tags.begin(), tags.end(), [](const DRW_Variant *tag) {
+    return tag && tag->code() == 1001 && tag->type() == DRW_Variant::STRING &&
+           tag->content.s && *tag->content.s == "LibreCad";
+  }) - tags.begin();
+}
+
+inline bool hasManualPrintLayout(const DRW_PlotSettings &settings) {
+  const auto &tags = settings.extData;
+  const auto index = plotSettingsAppIndex(settings) + 1;
+  const auto *tag = index < tags.size() ? tags[index] : nullptr;
+  return tag && tag->code() == 1000 && tag->type() == DRW_Variant::STRING &&
+         tag->content.s && *tag->content.s == manualPrintLayoutTag;
+}
+
+inline bool setManualPrintLayout(DRW_PlotSettings &settings, bool manual) {
+  if (manual == hasManualPrintLayout(settings))
+    return true;
+  auto &tags = settings.extData;
+  const auto app = plotSettingsAppIndex(settings);
+  if (manual) {
+    if (app == tags.size() &&
+        !settings.addExtData(std::make_unique<DRW_Variant>(1001, "LibreCad")))
+      return false;
+    if (!settings.addExtData(std::make_unique<DRW_Variant>(1000, manualPrintLayoutTag)))
+      return false;
+    std::rotate(tags.begin() + app + 1, tags.end() - 1, tags.end());
+  } else {
+    // The export copy owns its tags. Remove the app id only if now empty.
+    delete tags[app + 1];
+    tags.erase(tags.begin() + app + 1);
+    if (app + 1 == tags.size() || (tags[app + 1] && tags[app + 1]->code() == 1001)) {
+      delete tags[app];
+      tags.erase(tags.begin() + app);
+    }
+  }
+  return true;
+}
+
+template <typename T> bool hasNormalizedAxialExtrusion(const T &entity) {
+  return entity.extPoint.x == 0.0 && entity.extPoint.y == 0.0 &&
+         (entity.extPoint.z == 1.0 || entity.extPoint.z == -1.0);
+}
+
+inline bool projectPolylineOcsPoint(const DRW_Coord &normal, double elevation,
+                             double x, double y, DRW_Coord &projected) {
+  const double length = std::hypot(normal.x, normal.y, normal.z);
+  if (!std::isfinite(length) || length == 0.0 || !std::isfinite(elevation) ||
+      !std::isfinite(x) || !std::isfinite(y))
+    return false;
+
+  const DRW_Coord n{normal.x / length, normal.y / length, normal.z / length};
+  DRW_Coord axisX;
+  if (std::abs(n.x) < 0.015625 && std::abs(n.y) < 0.015625)
+    axisX = {n.z, 0.0, -n.x};
+  else
+    axisX = {-n.y, n.x, 0.0};
+
+  const double axisLength = std::hypot(axisX.x, axisX.y, axisX.z);
+  if (!std::isfinite(axisLength) || axisLength == 0.0) return false;
+  axisX = {axisX.x / axisLength, axisX.y / axisLength,
+           axisX.z / axisLength};
+  const DRW_Coord axisY{n.y * axisX.z - n.z * axisX.y,
+                        n.z * axisX.x - n.x * axisX.z,
+                        n.x * axisX.y - n.y * axisX.x};
+  projected = {axisX.x * x + axisY.x * y + n.x * elevation,
+               axisX.y * x + axisY.y * y + n.y * elevation,
+               axisX.z * x + axisY.z * y + n.z * elevation};
+  return std::isfinite(projected.x) && std::isfinite(projected.y) &&
+         std::isfinite(projected.z);
+}
+
+inline QString layerExtAppName(const DRW_Variant *v) {
+  if (v == nullptr || v->code() != 1001 || v->type() != DRW_Variant::STRING ||
+      v->content.s == nullptr) {
+    return {};
+  }
+  return QString::fromUtf8(v->content.s->c_str()).trimmed();
+}
+
+enum class LayerConstructionMarkerStatus { Absent, Valid, Malformed };
+
+// A layer's construction marker is one complete 1001 application-data
+// group.  Classify the complete group before applying its meaning so a bad
+// marker cannot be mistaken for an absent marker and emitted a second time.
+inline LayerConstructionMarkerStatus
+classifyLayerConstructionMarker(const std::vector<DRW_Variant *> &extData) {
+  bool foundLibreCadGroup = false;
+  bool malformedLibreCadGroup = false;
+  std::size_t validLibreCadGroups = 0;
+
+  for (std::size_t start = 0; start < extData.size();) {
+    const DRW_Variant *appId = extData[start];
+    std::size_t end = start + 1;
+    while (end < extData.size() &&
+           (extData[end] == nullptr || extData[end]->code() != 1001)) {
+      ++end;
+    }
+
+    const bool isLibreCad =
+        layerExtAppName(appId).compare(QLatin1String("LibreCad"),
+                                       Qt::CaseInsensitive) == 0;
+    if (isLibreCad) {
+      foundLibreCadGroup = true;
+      // The layer marker has exactly one payload value: INTEGER 1.
+      // Any extra, missing, null, or differently typed value makes the
+      // recognized group malformed rather than silently ignorable.
+      const bool valid = end == start + 2 && extData[start + 1] != nullptr &&
+                         extData[start + 1]->code() == 1070 &&
+                         extData[start + 1]->type() == DRW_Variant::INTEGER &&
+                         extData[start + 1]->content.i == 1;
+      if (valid)
+        ++validLibreCadGroups;
+      else
+        malformedLibreCadGroup = true;
+    }
+
+    start = end;
+  }
+
+  if (!foundLibreCadGroup)
+    return LayerConstructionMarkerStatus::Absent;
+  if (malformedLibreCadGroup || validLibreCadGroups != 1)
+    return LayerConstructionMarkerStatus::Malformed;
+  return LayerConstructionMarkerStatus::Valid;
+}
+
+// Whether the curve a B-spline's control points, weights and knots draw over
+// [knots[degree], knots[count]] ends where it starts.
+inline bool splineCurveCloses(const RS_SplineData &data) {
+  const size_t degree = data.degree;
+  const size_t count = data.controlPoints.size();
+  if (degree < 1 || count < degree + 1 || data.weights.size() != count ||
+      data.knotslist.size() != count + degree + 1)
+    return false;
+  double scale = 1.0;
+  for (const RS_Vector &p : data.controlPoints)
+    scale = std::max({scale, std::abs(p.x), std::abs(p.y)});
+  const RS_Vector start = RS_Spline::evaluateNURBS(data, data.knotslist[degree]);
+  const RS_Vector end = RS_Spline::evaluateNURBS(data, data.knotslist[count]);
+  return start.valid && end.valid && start.distanceTo(end) <= 1e-9 * scale;
+}
+
+// Whether the knot spacing repeats with the period of the count - degree
+// distinct control points of a spline whose first degree control points are
+// repeated at the end, which makes its curve a periodic one.
+inline bool hasPeriodicKnots(const RS_SplineData &data, double tolerance) {
+  const std::vector<double> &knots = data.knotslist;
+  if (data.controlPoints.size() <= data.degree)
+    return false;
+  const size_t period = data.controlPoints.size() - data.degree;
+  for (size_t i = 0; i + period + 1 < knots.size(); ++i) {
+    const double spacing = knots[i + 1] - knots[i];
+    const double repeated = knots[i + period + 1] - knots[i + period];
+    if (std::abs(spacing - repeated) > tolerance)
+      return false;
+  }
+  return true;
+}
+
+inline bool splineNeedsRawNetMarker(const RS_Spline &spline) {
+  const RS_SplineData &data = spline.getData();
+  const std::size_t count = data.controlPoints.size();
+  if (!spline.isClosed())
+    return data.degree == 2 && spline.validate();
+  if (data.degree == 0 || data.degree >= count ||
+      data.degree >= count - data.degree ||
+      !spline.validate())
+    return false;
+  // This is the same tolerance the reader uses when no explicit knot
+  // tolerance is serialized by the writer. The marker only helps the reader
+  // recover a valid wrapped net that the legacy closure checks would reject.
+  constexpr double knotTolerance = 2.0e-7;
+  return !splineCurveCloses(data) || !hasPeriodicKnots(data, knotTolerance);
+}
+
+// The RS_Spline of a SPLINE entity, or of a spline edge of a hatch boundary:
+// its control points with weights (weights[i] belongs to controllist[i]) and
+// knots, control points + degree + 1 of them, or none for a clamped uniform
+// knot vector.
+//
+// Whatever its closed (DXF group 70 bit 0) and periodic (bit 1) flags say, the
+// spline is the curve that data draws over [knots[degree], knots[count]], and
+// AutoCAD writes closed and periodic splines with a clamped knot vector and the
+// last control point on the first. So the data is kept exactly, in the spline
+// type that draws it:
+//  - a closed or periodic spline with its first degree control points repeated
+//    at the end and a periodic knot vector: WrappedClosed, which is that data;
+//  - clamped knots: ClampedOpen, with the file's flags kept for the export while
+//    the ends meet;
+//  - other unclamped knots: Standard;
+//  - anything else, such as knots clamped at one end only: clamped by knot
+//    insertion, which keeps the curve.
+// The exception is a closed or periodic spline whose curve does not close:
+// one LibreCAD wrote closed without the repeated control points. Up to 2.2.0
+// it wrote such a spline with clamped knots (uniform ones for a spline drawn
+// in LibreCAD), which it ignored when drawing a closed spline: it drew the
+// uniform periodic spline of the control points, so that is what the spline
+// is read as. Since 75c48f9ac (not in 2.2.1, which writes the control points
+// wrapped) it writes the first knots of the periodic knot vector, which are
+// kept. Either way the spline is wrapped, as before.
+//
+// Closing every flagged spline with setClosed() instead wrapped the clamped
+// control points of AutoCAD's closed splines into a periodic spline: another
+// curve, and mostly one validate() rejects, so that update() drew nothing.
+inline std::unique_ptr<RS_Spline> makeSplineFromDrw(RS_EntityContainer *parent,
+                                             const DRW_Spline &source,
+                                             const std::vector<double> &weights) {
+  using SplineType = RS_SplineData::SplineType;
+  const bool closedFlag = (source.flags & 0x1) != 0;
+  const bool periodicFlag = (source.flags & 0x2) != 0;
+
+  RS_SplineData data(source.degree, false);
+  const double knotTolerance = (source.tolknot > 0.0) ? source.tolknot : 1e-7;
+  for (const double k : source.knotslist)
+    data.knotslist.push_back(k);
+  for (size_t i = 0; i < source.controllist.size(); ++i) {
+    if (const auto &control = source.controllist[i]) {
+      data.controlPoints.emplace_back(control->x, control->y);
+      data.weights.push_back(i < weights.size() ? weights[i] : 1.0);
+    }
+  }
+  const size_t count = data.controlPoints.size();
+  if (data.knotslist.empty() && count > data.degree)
+    data.knotslist = LC_SplineHelper::knot(count, data.degree + 1);
+  // Determine closure from the source knots using the declared tolerance, but
+  // keep the original knot values: rounding changes the curve itself.
+  RS_SplineData unrounded = data;
+  if (!source.knotslist.empty())
+    unrounded.knotslist = source.knotslist;
+  const bool closes = splineCurveCloses(unrounded);
+
+  auto spline =
+      std::make_unique<RS_Spline>(parent, RS_SplineData(source.degree, false));
+  RS_SplineData &kept = spline->getData();
+  kept = data;
+  const bool wrapped = spline->hasWrappedControlPoints();
+  const auto keepAs = [&](SplineType type) {
+    kept = data;
+    kept.type = type;
+    return spline->validate();
+  };
+  const auto finish = [&]() {
+    if (!spline->isClosed() && closes) {
+      kept.m_closedFlag = closedFlag;
+      kept.m_periodicFlag = periodicFlag;
+    }
+    spline->calculateBorders();
+    spline->update();
+    return std::move(spline);
+  };
+
+  if ((closedFlag || periodicFlag) &&
+      hasSupportedSplineRawNetMarker(source.extData) && wrapped &&
+      count > 2 * data.degree && keepAs(SplineType::WrappedClosed))
+    return finish();
+  if ((closedFlag || periodicFlag) && closes && wrapped &&
+      count > 2 * data.degree && hasPeriodicKnots(data, 2 * knotTolerance) &&
+      keepAs(SplineType::WrappedClosed))
+    return finish();
+  if ((closedFlag || periodicFlag) && !closes) {
+    // a spline LibreCAD wrote closed; clamped knots give way to uniform ones
+    kept = data;
+    kept.type = SplineType::Standard;
+    if (count > data.degree &&
+        data.knotslist[data.degree] - data.knotslist.front() <= knotTolerance)
+      kept.knotslist =
+          LC_SplineHelper::generateOpenUniformKnotVector(count, data.degree + 1);
+    spline->setClosed(true);
+    if (spline->isClosed() && spline->validate())
+      return finish();
+  }
+  if (keepAs(SplineType::ClampedOpen))
+    return finish();
+  if (keepAs(SplineType::Standard))
+    return finish();
+  kept = data;
+  if (!LC_SplineHelper::clampPreservingShape(kept) || !spline->validate()) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "makeSplineFromDrw: no spline type accepts the data "
+                    "(degree %zu, %zu control points, %zu knots)",
+                    data.degree, count, data.knotslist.size());
+    kept = data;
+  }
+  return finish();
+}
+
+inline DRW_Dictionary
+dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record) {
+  DRW_Dictionary dictionary;
+  dictionary.handle = record.handle;
+  dictionary.parentHandle = record.parentHandle;
+  dictionary.cloning = record.cloning;
+  dictionary.hardOwner = record.hardOwner;
+  dictionary.name = record.name;
+  dictionary.appData = record.appData;
+  restoreTableEntryExtData(dictionary, record.extData);
+  dictionary.reactorHandles = record.reactorHandles;
+  dictionary.xDictHandle = record.xDictHandle;
+  dictionary.setDwgCommonObjectState(record.numReactors, record.xDictFlag,
+                                     record.hasDsData);
+  dictionary.m_entries.reserve(record.entries.size());
+  for (const auto &er : record.entries) {
+    DRW_Dictionary::Entry entry;
+    entry.m_name = er.name;
+    entry.m_handle = er.handle;
+    dictionary.m_entries.push_back(std::move(entry));
+  }
+  return dictionary;
+}
+
+inline DRW_Group groupFromMetadata(const LC_DwgAdvancedMetadata::GroupRecord &record) {
+  DRW_Group group;
+  group.handle = record.handle;
+  group.parentHandle = record.parentHandle;
+  group.appData = record.appData;
+  restoreTableEntryExtData(group, record.extData);
+  group.reactorHandles = record.reactorHandles;
+  group.xDictHandle = record.xDictHandle;
+  group.setDwgCommonObjectState(record.numReactors, record.xDictFlag,
+                                record.hasDsData);
+  group.m_description = record.description;
+  group.m_isUnnamed = record.isUnnamed;
+  group.m_selectable = record.selectable;
+  group.m_entityHandles = record.entityHandles;
+  return group;
+}
+
+inline const char *backgroundRecordName(DRW_Background::Kind kind) {
+  switch (kind) {
+  case DRW_Background::Gradient:
+    return "GRADIENTBACKGROUND";
+  case DRW_Background::GroundPlane:
+    return "GROUNDPLANEBACKGROUND";
+  case DRW_Background::Image:
+    return "IMAGEBACKGROUND";
+  case DRW_Background::Ibl:
+    return "IBLBACKGROUND";
+  case DRW_Background::Skylight:
+    return "SKYLIGHTBACKGROUND";
+  case DRW_Background::Solid:
+  default:
+    return "SOLIDBACKGROUND";
+  }
+}
+
+inline const char *renderSettingsRecordName(DRW_RenderSettings::Kind kind) {
+  switch (kind) {
+  case DRW_RenderSettings::Global:
+    return "RENDERGLOBAL";
+  case DRW_RenderSettings::Environment:
+    return "RENDERENVIRONMENT";
+  case DRW_RenderSettings::Entry:
+    return "RENDERENTRY";
+  case DRW_RenderSettings::RapidRT:
+    return "RAPIDRTRENDERSETTINGS";
+  case DRW_RenderSettings::MentalRay:
+    return "MENTALRAYRENDERSETTINGS";
+  case DRW_RenderSettings::Settings:
+  default:
+    return "RENDERSETTINGS";
+  }
+}
+
+inline DRW_EvaluationGraph evaluationGraphFromMetadata(
+    const LC_DwgAdvancedMetadata::EvaluationGraphRecord &record) {
+  DRW_EvaluationGraph graph;
+  graph.handle = record.handle;
+  graph.parentHandle = record.parentHandle;
+  graph.appData = record.appData;
+  restoreTableEntryExtData(graph, record.extData);
+  graph.reactorHandles = record.reactorHandles;
+  graph.xDictHandle = record.xDictHandle;
+  graph.setDwgCommonObjectState(record.numReactors, record.xDictFlag,
+                                record.hasDsData);
+  graph.m_value96 = record.value96;
+  graph.m_value97 = record.value97;
+  graph.m_nodes = record.nodes;
+  graph.m_edges = record.edges;
+  return graph;
+}
+
+inline bool canWriteNativeEvaluationGraph(const DRW_EvaluationGraph &graph) {
+  return graph.m_nodes.size() <= DRW_EvaluationGraph::kMaxEntries &&
+         graph.m_edges.size() <= DRW_EvaluationGraph::kMaxEntries;
+}
+
+inline const char *sectionRecordName(DRW_Section::Kind kind) {
+  return kind == DRW_Section::Settings ? "SECTIONSETTINGS" : "SECTIONMANAGER";
+}
+
+// Arbitrary-plane conics are projected to XY for display; unlike the axial
+// sidecars above, this marker denotes geometry that is not a native 2D source.
+constexpr const char *kConicOcsProjectionMarker = "LibreCAD_CONIC_OCS";
+
+// HATCH boundary coordinates remain raw OCS in libdxfrw. Preserve the
+// accompanying elevation/normal so the writer does not relabel them as WCS.
+constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
+
+// IMAGE has no extrusion normal. Its insertion and pixel U/V vectors are WCS,
+// while RS_Image exposes a 2D-editable frame, so retain their source Z values
+// separately for native output.
+constexpr const char *kImageFrameMarker = "LibreCAD_IMAGE_FRAME";
+
+constexpr const char *kTextOcsMarker = "LibreCAD_TEXT_OCS";
+
+constexpr const char *kMTextOcsMarker = "LibreCAD_MTEXT_OCS";
+
+// RS_Insert expands its block into derived children and therefore cannot own
+// imported ATTRIB entities directly. The rendered sibling text names its
+// INSERT by lineage (RS_Entity::ownerLineage()) and is tagged with what a
+// text does not model, so the writer can rebuild the native child sequence.
+constexpr const char *kInsertAttribMarker = "LibreCAD_INSERT_ATTRIB";
+
+constexpr const char *kInsertAttribMTextMarker = "LibreCAD_INSERT_ATTRIB_MTEXT";
+
+constexpr const char *kInsertAttribMTextXDataMarker =
+    "LibreCAD_INSERT_ATTRIB_MTEXT_XDATA";
+
+constexpr const char *kInsertAttribMTextCommonMarker =
+    "LibreCAD_INSERT_ATTRIB_MTEXT_COMMON";
+
+constexpr int kInsertAttribMTextSchema = 3;
+
+constexpr int kInsertAttribMTextXDataSchema = 1;
+
+constexpr int kInsertAttribMTextCommonSchema = 2;
+
+constexpr int kMaxInsertAttribMTextXDataValues = 4096;
+
+constexpr int kMaxInsertAttribMTextReactors = 4096;
+
+inline void appendTypeSidecar(RS_Entity *entity, const char *marker,
+                       std::vector<std::shared_ptr<DRW_Variant>> payload);
+
+// Append a type-fidelity sidecar (marker + payload variants) to whatever
+// XDATA the entity already carries from setEntityAttributes().
+inline void appendTypeSidecar(RS_Entity *entity, const char *marker,
+                       std::vector<std::shared_ptr<DRW_Variant>> payload) {
+  std::vector<std::shared_ptr<DRW_Variant>> ext;
+  if (entity->hasDrwExtData())
+    ext = entity->getDrwExtData();
+  ext.push_back(std::make_shared<DRW_Variant>(1001, std::string(marker)));
+  for (auto &p : payload)
+    ext.push_back(std::move(p));
+  entity->setDrwExtData(std::move(ext));
+}
+
+// The names under which a text keeps what it was read with as a block
+// attribute.
+inline bool isInsertAttribSidecarMarker(const std::string &marker) {
+  return marker == kInsertAttribMarker || marker == kInsertAttribMTextMarker ||
+         marker == kInsertAttribMTextXDataMarker ||
+         marker == kInsertAttribMTextCommonMarker;
+}
+
+inline void removeInsertAttribSidecar(DRW_Entity &entity) {
+  std::vector<std::shared_ptr<DRW_Variant>> filtered;
+  bool inGroup = false;
+  for (const auto &value : entity.extData) {
+    if (value && value->code() == 1001 &&
+        value->type() == DRW_Variant::STRING && value->content.s != nullptr) {
+      inGroup = isInsertAttribSidecarMarker(value->c_str());
+      if (inGroup)
+        continue;
+    }
+    if (!inGroup)
+      filtered.push_back(value);
+  }
+  entity.extData = std::move(filtered);
+}
+
+inline void appendTypeSidecar(RS_Entity *entity, const char *marker,
+                       std::vector<std::shared_ptr<DRW_Variant>> payload);
+
+inline bool projectConicToEllipse(const DRW_Coord &center, const DRW_Coord &axisU,
+                           const DRW_Coord &axisV, const double start,
+                           const double end, const bool full,
+                           const bool sourceReversed,
+                           RS_EllipseData &result) {
+  const double values[]{center.x, center.y, center.z, axisU.x, axisU.y,
+                        axisU.z, axisV.x, axisV.y, axisV.z, start, end};
+  if (!std::all_of(std::begin(values), std::end(values),
+                   [](double value) { return std::isfinite(value); }))
+    return false;
+
+  const double sxx = axisU.x * axisU.x + axisV.x * axisV.x;
+  const double sxy = axisU.x * axisU.y + axisV.x * axisV.y;
+  const double syy = axisU.y * axisU.y + axisV.y * axisV.y;
+  const double majorEigenvalue =
+      (sxx + syy + std::hypot(sxx - syy, 2.0 * sxy)) / 2.0;
+  if (!std::isfinite(majorEigenvalue) || majorEigenvalue <= 0.0)
+    return false;
+
+  const double majorRadius = std::sqrt(majorEigenvalue);
+  const double determinant = axisU.x * axisV.y - axisV.x * axisU.y;
+  const double minorRadius = std::abs(determinant) / majorRadius;
+  constexpr double relativeRankTolerance =
+      1024.0 * std::numeric_limits<double>::epsilon();
+  if (!std::isfinite(minorRadius) ||
+      minorRadius <= relativeRankTolerance * majorRadius)
+    return false;
+
+  const double rotation = 0.5 * std::atan2(2.0 * sxy, sxx - syy);
+  const double cosine = std::cos(rotation);
+  const double sine = std::sin(rotation);
+  const auto parameterAt = [&](double parameter) {
+    const double x = axisU.x * std::cos(parameter) +
+                     axisV.x * std::sin(parameter);
+    const double y = axisU.y * std::cos(parameter) +
+                     axisV.y * std::sin(parameter);
+    const double majorCoordinate = (x * cosine + y * sine) / majorRadius;
+    const double minorCoordinate = (-x * sine + y * cosine) / minorRadius;
+    return std::atan2(minorCoordinate, majorCoordinate);
+  };
+
+  result = {RS_Vector{center.x, center.y},
+            RS_Vector{majorRadius * cosine, majorRadius * sine},
+            minorRadius / majorRadius, full ? 0.0 : parameterAt(start),
+            full ? 0.0 : parameterAt(end),
+            (determinant < 0.0) != sourceReversed};
+  return std::isfinite(result.ratio) && result.ratio > 0.0 &&
+         std::isfinite(result.angle1) && std::isfinite(result.angle2);
+}
+
+inline bool ocsBasis(const DRW_Coord &normal, DRW_Coord &axisX,
+              DRW_Coord &axisY) {
+  DRW_Coord x, y;
+  if (!projectPolylineOcsPoint(normal, 0.0, 1.0, 0.0, x) ||
+      !projectPolylineOcsPoint(normal, 0.0, 0.0, 1.0, y))
+    return false;
+  axisX = x;
+  axisY = y;
+  return true;
+}
+
+inline void appendConicProjectionMarker(RS_Entity *entity, int sourceKind,
+                                 const DRW_Coord &normal,
+                                 const DRW_Coord &center,
+                                 const DRW_Coord &axisU,
+                                 const DRW_Coord &axisV,
+                                 double start, double end) {
+  std::vector<std::shared_ptr<DRW_Variant>> payload;
+  payload.push_back(std::make_shared<DRW_Variant>(1070, sourceKind));
+  payload.push_back(std::make_shared<DRW_Variant>(1010, normal));
+  payload.push_back(std::make_shared<DRW_Variant>(1011, center));
+  payload.push_back(std::make_shared<DRW_Variant>(1012, axisU));
+  payload.push_back(std::make_shared<DRW_Variant>(1013, axisV));
+  payload.push_back(std::make_shared<DRW_Variant>(1040, start));
+  payload.push_back(std::make_shared<DRW_Variant>(1041, end));
+  appendTypeSidecar(entity, kConicOcsProjectionMarker, std::move(payload));
+}
+
+// DXF cannot hold these in a name.
+inline bool isWritableLineTypeName(const QString &name) {
+  return !name.contains(QLatin1Char('\r')) &&
+         !name.contains(QLatin1Char('\n')) && !name.contains(QChar(u'\0'));
+}
+
+// A pen whose name means its own built-in, or cannot be written, uses the
+// built-in's name.
+inline QString lineTypeNameToWrite(const RS_Pen &pen) {
+  if (pen.getLineTypeFoldId() != 0) {
+    QString name = pen.getLineTypeName();
+    if (isWritableLineTypeName(name))
+      return name;
+  }
+  return LC_LineTypeNames::lineTypeToName(pen.getLineType());
+}
+
 } // namespace LC_FilterDxfrwDetail
 
 #endif

@@ -393,6 +393,30 @@ set (LIBRECAD_RES
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/libraries/libdxfrw/libdxfrw_sources.cmake")
 
+set(LIBRECAD_DXFRW_FILTER_SOURCES
+    librecad/src/lib/filters/rs_filterdxfrw.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgentitywrites.cpp
+    librecad/src/lib/filters/lc_filterdxfrwimporttables.cpp
+    librecad/src/lib/filters/lc_filterdxfrwimportgeometry.cpp
+    librecad/src/lib/filters/lc_filterdxfrwimportcurves.cpp
+    librecad/src/lib/filters/lc_filterdxfrwimportannotations.cpp
+    librecad/src/lib/filters/lc_filterdxfrwextdata.cpp
+    librecad/src/lib/filters/lc_filterdxfrwimportobjects.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexport.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexportclasses.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexporttables.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexportobjects.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexportentities.cpp
+    librecad/src/lib/filters/lc_filterdxfrwexportreconstruct.cpp
+    librecad/src/lib/filters/lc_filterdxfrwentitywriters.cpp
+    librecad/src/lib/filters/lc_filterdxfrwannotationwriters.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgobjectrecords.cpp
+    librecad/src/lib/filters/lc_filterdxfrwinsertattribsidecar.cpp
+    librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
+)
+
 # Shared sources: All from SOURCES except main, consoles, and tests
 set (SHARED_SOURCES
      libraries/jwwlib/src/dl_attributes.h
@@ -1227,11 +1251,10 @@ set (SHARED_SOURCES
      librecad/src/lib/filters/rs_filtercxf.cpp
      librecad/src/lib/filters/rs_filterdxf1.cpp
      librecad/src/lib/filters/rs_filterdxf1.h
-     librecad/src/lib/filters/rs_filterdxfrw.cpp
-     librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
-     librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
+     ${LIBRECAD_DXFRW_FILTER_SOURCES}
      librecad/src/lib/filters/lc_filterdxfrwdetail.h
-     librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
+     librecad/src/lib/filters/lc_filterdxfrwdwgobjectrecords.h
+     librecad/src/lib/filters/lc_filterdxfrwinsertattribsidecar.h
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h
      librecad/src/lib/filters/rs_filterjww.cpp
@@ -2433,10 +2456,7 @@ set_property (TARGET librecad_lib PROPERTY AUTOUIC_OPTIONS --connections string)
 # check. Keep this object-only target opt-in so the normal implementation loop
 # validates RS_FilterDXFRW without rebuilding unrelated GUI translation units.
 add_library(librecad_filter_compile_check OBJECT EXCLUDE_FROM_ALL
-    librecad/src/lib/filters/rs_filterdxfrw.cpp
-    librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp
-    librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
-    librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
+    ${LIBRECAD_DXFRW_FILTER_SOURCES}
 )
 set_target_properties(librecad_filter_compile_check PROPERTIES
     AUTOMOC OFF
@@ -2894,6 +2914,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_action_modify_round_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_modify_trim_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp
+        librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_retention_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_parabola_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_typedsource_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_worker_tests.cpp
@@ -2931,6 +2952,8 @@ if (BUILD_TESTS)
         librecad/src/lib/printing/tests/lc_printingtests.cpp
         librecad/src/lib/modification/tests/lc_copy_identity_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
+        librecad/src/lib/modification/tests/lc_copy_insert_staging_tests.cpp
+        librecad/src/lib/modification/tests/lc_copy_insert_preflight_tests.cpp
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/lib/modification/tests/lc_division_tests.cpp
         librecad/src/lib/modification/tests/lc_offsetcachetrim_tests.cpp
@@ -2952,6 +2975,7 @@ if (BUILD_TESTS)
         librecad/src/lib/filters/tests/lc_offsetcurve_hostilefile_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_stagedimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_import_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_promotion_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_polylineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_splineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_knotimport_tests.cpp
@@ -3046,6 +3070,8 @@ if (BUILD_TESTS)
         librecad/src/lib/filters/tests/lc_attribute_export_tests.cpp
         librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp
         librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp
+        librecad/src/lib/filters/tests/lc_dxf_spline_points_dwg_tests.cpp
+        librecad/src/lib/filters/tests/lc_dxf_fit_spline_tests.cpp
         librecad/src/lib/filters/tests/lc_hatch_closed_spline_export_tests.cpp
         librecad/src/lib/filters/tests/lc_hatch_periodic_quadratic_tests.cpp
         librecad/src/lib/filters/tests/jww_import_tests.cpp
@@ -3820,6 +3846,8 @@ if (BUILD_TESTS)
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
+        librecad/src/lib/modification/tests/lc_copy_insert_staging_tests.cpp
+        librecad/src/lib/modification/tests/lc_copy_insert_preflight_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_insert_transform_tests.cpp
         librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
@@ -3843,6 +3871,7 @@ if (BUILD_TESTS)
         librecad_offset_trim_tests
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp)
     target_sources(librecad_offset_trim_tests PRIVATE
+        librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_retention_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_parabola_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_typedsource_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_worker_tests.cpp)
@@ -3864,6 +3893,7 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_source_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_splineseam_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_splinetangent_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_rationaltangent_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_conic_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_polyline_tests.cpp)
     target_sources(librecad_offset_worker_kernel_tests PRIVATE
@@ -3883,6 +3913,7 @@ if (BUILD_TESTS)
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedsource_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedcache_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_conic_tests.cpp)
     set_target_properties(librecad_offset_worker_client_tests PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
@@ -4005,6 +4036,7 @@ if (BUILD_TESTS)
     target_sources(librecad_offset_hostilefile_tests PRIVATE
         librecad/src/lib/filters/tests/lc_offsetcurve_stagedimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_import_tests.cpp
+        librecad/src/lib/filters/tests/lc_offsetcurve_typedsource_promotion_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_polylineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_splineimport_tests.cpp
         librecad/src/lib/filters/tests/lc_offsetcurve_knotimport_tests.cpp
@@ -4061,6 +4093,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_dxf_closed_spline_tests
         librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp)
+    target_sources(librecad_dxf_closed_spline_tests PRIVATE
+        librecad/src/lib/filters/tests/lc_dxf_spline_points_dwg_tests.cpp
+        librecad/src/lib/filters/tests/lc_dxf_fit_spline_tests.cpp)
 
     add_librecad_filter_micro_test(
         librecad_fit_source_characterization_tests
