@@ -175,6 +175,7 @@ private:
     void addEditEntityEntry(QMouseEvent* event, QMenu& menu);
     bool antialiasing{false};
     bool scrollbars{false};
+    bool m_syncingScrollbars{false};
     bool cursor_hiding{false};
 
 

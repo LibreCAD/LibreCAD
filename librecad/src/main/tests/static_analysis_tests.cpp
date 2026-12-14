@@ -1468,6 +1468,9 @@ private slots:
 
     void trackpadPanBeyondScrollbars()
     {
+        // A view without a document must not prevent other views from syncing their bars.
+        QG_GraphicView preview;
+        preview.addScrollbars();
         for (bool bars : {false, true}) {
             for (int sign : {-1, 1}) {
                 TrackpadFixture f(bars);
@@ -1493,6 +1496,8 @@ private slots:
                     QCOMPARE(offset(), before + sign * bar->singleStep());
                     QCOMPARE(bar->value(), offset());
                     bar->setSliderDown(true);
+                    view.adjustOffsetControls();
+                    QCOMPARE(bar->value(), offset());
                     bar->setSliderPosition(bar->value() + sign * 7);
                     bar->setSliderDown(false);
                     QCOMPARE(offset(), before + sign * (bar->singleStep() + 7));

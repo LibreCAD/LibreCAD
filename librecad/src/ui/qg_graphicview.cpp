@@ -34,6 +34,7 @@
 #include <QMenu>
 #include <QNativeGestureEvent>
 #include <QPoint>
+#include <QScopedValueRollback>
 #include <QTimer>
 
 #include "qc_applicationwindow.h"
@@ -986,21 +987,9 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
  * Called whenever the graphic view has changed.
  * Adjusts the scrollbar ranges / steps.
  */
-    void QG_GraphicView::adjustOffsetControls()
-    {
-        if (scrollbars) {
-            static bool running = false;
-
-            if (running) {
-                return;
-        }
-
-        running = true;
-
-        if (container==nullptr || hScrollBar==nullptr || vScrollBar==nullptr) {
-            return;
-        }
-
+void QG_GraphicView::adjustOffsetControls() {
+    if (scrollbars && container && hScrollBar && vScrollBar && !m_syncingScrollbars) {
+        const QScopedValueRollback<bool> guard(m_syncingScrollbars, true);
         int ox = getOffsetX();
         int oy = getOffsetY();
 
@@ -1028,7 +1017,8 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
         // offset reachable so the next scrollbar step starts where the pan ended.
         const auto setRange = [this](QScrollBar* bar, int low, int high, int value) {
             if (low > high) return;
-            if (device == "Trackpad" && !bar->isSliderDown()) {
+            if (device == "Trackpad") {
+                if (bar->isSliderDown()) return;
                 low = std::min(low, value);
                 high = std::max(high, value);
             }
@@ -1069,8 +1059,6 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 //                        vScrollBar->minimum(), vScrollBar->maximum(),
 //                        vScrollBar->pageStep(), oy);
 
-
-        running = false;
     }
 }
 
