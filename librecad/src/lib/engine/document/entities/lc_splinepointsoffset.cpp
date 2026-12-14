@@ -68,41 +68,10 @@ LC_SplinePointsData gddLineOffset(const RS_Vector& vx1, const RS_Vector& vx2, co
     return ret;
 }
 
-bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) {
-    size_t n = m_data.controlPoints.size();
-    if (n < 2) {
-        return false;
-    }
-
-    double dt;
-    int iQuad = getNearestQuad(coord, nullptr, &dt);
-    if (iQuad < 0) {
-        return false;
-    }
-
+bool LC_SplinePoints::offsetCut(const double dDist) {
+    const size_t n = m_data.controlPoints.size();
     RS_Vector vStart(false), vEnd(false), vControl(false);
     RS_Vector vPoint(false), vTan(false);
-
-    // getQuadPoints() returns the number of points it set: 3 for a quadratic, 2
-    // for a line segment, which has no control point.
-    const int iPts = getQuadPoints(iQuad, &vStart, &vControl, &vEnd);
-    if (iPts > 2) {
-        vPoint = getQuadAtPoint(vStart, vControl, vEnd, dt);
-        vTan = getQuadDirAtPoint(vStart, vControl, vEnd, dt);
-    }
-    else if (iPts == 2) {
-        vPoint = vStart * (1.0 - dt) + vEnd * dt;
-        vTan = vEnd - vStart;
-    }
-    else {
-        return false;
-    }
-
-    double dDist = distance;
-    if ((coord.x - vPoint.x) * vTan.y - (coord.y - vPoint.y) * vTan.x > 0) {
-        dDist *= -1.0;
-    }
-
     LC_SplinePointsData spd(m_data.closed, false);
 
     if (m_data.closed) {
@@ -235,46 +204,12 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) 
     return true;
 }
 
-bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distance) {
-    size_t iPoints = m_data.splinePoints.size();
-    size_t n = m_data.controlPoints.size();
-
-    if (iPoints < 2) {
-        return false;
-    }
-    if (n < 2) {
-        return false;
-    }
-
+bool LC_SplinePoints::offsetSpline(const double dDist) {
+    const size_t iPoints = m_data.splinePoints.size();
+    const size_t n = m_data.controlPoints.size();
     double dt;
-    int iQuad = getNearestQuad(coord, nullptr, &dt);
-    if (iQuad < 0) {
-        return false;
-    }
-
     RS_Vector vStart(false), vEnd(false), vControl(false);
     RS_Vector vPoint(false), vTan(false);
-
-    // getQuadPoints() returns the number of points it set: 3 for a quadratic, 2
-    // for a line segment, which has no control point.
-    const int iPts = getQuadPoints(iQuad, &vStart, &vControl, &vEnd);
-    if (iPts > 2) {
-        vPoint = getQuadAtPoint(vStart, vControl, vEnd, dt);
-        vTan = getQuadDirAtPoint(vStart, vControl, vEnd, dt);
-    }
-    else if (iPts == 2) {
-        vPoint = vStart * (1.0 - dt) + vEnd * dt;
-        vTan = vEnd - vStart;
-    }
-    else {
-        return false;
-    }
-
-    double dDist = distance;
-    if ((coord.x - vPoint.x) * vTan.y - (coord.y - vPoint.y) * vTan.x > 0) {
-        dDist *= -1.0;
-    }
-
     LC_SplinePointsData spd(m_data.closed, m_data.cut);
 
     double dl1, dl2;
@@ -440,8 +375,41 @@ bool LC_SplinePoints::offset(const RS_Vector& coord, const double distance) {
     // A same-type offset kept for compatibility; general offsets, which may
     // change type or have several pieces, come from createOffset(). A failure
     // leaves this spline exactly as it was.
+    if (m_data.controlPoints.size() < 2 || (!m_data.cut && m_data.splinePoints.size() < 2)) {
+        return false;
+    }
+
+    double dt;
+    const int iQuad = getNearestQuad(coord, nullptr, &dt);
+    if (iQuad < 0) {
+        return false;
+    }
+
+    RS_Vector vStart(false), vEnd(false), vControl(false);
+    RS_Vector vPoint(false), vTan(false);
+
+    // getQuadPoints() returns the number of points it set: 3 for a quadratic, 2
+    // for a line segment, which has no control point.
+    const int iPts = getQuadPoints(iQuad, &vStart, &vControl, &vEnd);
+    if (iPts > 2) {
+        vPoint = getQuadAtPoint(vStart, vControl, vEnd, dt);
+        vTan = getQuadDirAtPoint(vStart, vControl, vEnd, dt);
+    }
+    else if (iPts == 2) {
+        vPoint = vStart * (1.0 - dt) + vEnd * dt;
+        vTan = vEnd - vStart;
+    }
+    else {
+        return false;
+    }
+
+    double dDist = distance;
+    if ((coord.x - vPoint.x) * vTan.y - (coord.y - vPoint.y) * vTan.x > 0) {
+        dDist *= -1.0;
+    }
+
     const LC_SplinePointsData saved = m_data;
-    const bool done = m_data.cut ? offsetCut(coord, distance) : offsetSpline(coord, distance);
+    const bool done = m_data.cut ? offsetCut(dDist) : offsetSpline(dDist);
     if (!done) {
         m_data = saved;
         return false;

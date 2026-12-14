@@ -396,6 +396,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/libraries/libdxfrw/libdxfrw_sources.cmake")
 set(LIBRECAD_DXFRW_FILTER_SOURCES
     librecad/src/lib/filters/rs_filterdxfrw.cpp
     librecad/src/lib/filters/lc_filterdxfrwdwgstorage.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgstoragereceipts.cpp
     librecad/src/lib/filters/lc_filterdxfrwdwgadmission.cpp
     librecad/src/lib/filters/lc_filterdxfrwdwgentitywrites.cpp
     librecad/src/lib/filters/lc_filterdxfrwimporttables.cpp
@@ -3918,6 +3919,7 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedsource_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedcache_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_parabola_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_conic_tests.cpp)
     set_target_properties(librecad_offset_worker_client_tests PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")

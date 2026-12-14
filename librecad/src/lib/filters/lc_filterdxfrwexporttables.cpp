@@ -744,85 +744,33 @@ void RS_FilterDXFRW::writeViews() {
 
 void RS_FilterDXFRW::writeTextstyles() {
   QHash<QString, QString> styles;
-  QString sty;
-  // Find fonts used by text entities in drawing
-  for (RS_Entity *e :
-       lc::LC_ContainerTraverser{*m_graphic, RS2::ResolveNone}.entities()) {
-    if (!e->isDeleted()) {
-      auto rtti = e->rtti();
-      switch (rtti) {
-      case RS2::EntityMText:
-        sty = static_cast<RS_MText *>(e)->getStyle();
-        break;
-      case RS2::EntityText:
-        sty = static_cast<RS_Text *>(e)->getStyle();
-        break;
-      default:
-        if (RS2::isDimensionalEntity(rtti)) {
-          auto dim = dynamic_cast<RS_Dimension *>(e);
-          if (dim != nullptr) {
-            auto styleOverride = dim->getDimStyleOverride();
-            if (styleOverride != nullptr) {
-              auto dimTextStyle = styleOverride->text()->style();
-              sty = dimTextStyle;
-            }
-          }
-        } else {
-          sty.clear();
-        }
-        break;
-      }
-      if (!sty.isEmpty() && !styles.contains(sty)) {
-        styles.insert(sty, sty);
-      }
-    }
-  }
-  // Find fonts used by text entities in blocks
-  RS_Block *blk;
-  for (unsigned i = 0; i < m_graphic->countBlocks(); i++) {
-    blk = m_graphic->blockAt(i);
+  const auto addStyle = [&styles](const QString &style) {
+    if (!style.isEmpty() && !styles.contains(style))
+      styles.insert(style, style);
+  };
+  const auto collectStyles = [&addStyle](RS_EntityContainer &container) {
     for (RS_Entity *e :
-         lc::LC_ContainerTraverser{*blk, RS2::ResolveNone}.entities()) {
-      if (!e->isDeleted()) {
-        RS2::EntityType rtti = e->rtti();
-        switch (rtti) {
-        case RS2::EntityMText:
-          sty = static_cast<RS_MText *>(e)->getStyle();
-          break;
-        case RS2::EntityText:
-          sty = static_cast<RS_Text *>(e)->getStyle();
-          break;
-        default:
-          if (RS2::isDimensionalEntity(rtti)) {
-            auto dim = dynamic_cast<RS_Dimension *>(e);
-            if (dim != nullptr) {
-              auto styleOverride = dim->getDimStyleOverride();
-              if (styleOverride != nullptr) {
-                auto dimTextStyle = styleOverride->text()->style();
-                sty = dimTextStyle;
-              }
-            }
-          } else {
-            sty.clear();
-          }
-
-          break;
-        }
-        if (!sty.isEmpty() && !styles.contains(sty)) {
-          styles.insert(sty, sty);
+         lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
+      if (e->isDeleted())
+        continue;
+      const auto type = e->rtti();
+      if (type == RS2::EntityMText) {
+        addStyle(static_cast<RS_MText *>(e)->getStyle());
+      } else if (type == RS2::EntityText) {
+        addStyle(static_cast<RS_Text *>(e)->getStyle());
+      } else if (RS2::isDimensionalEntity(type)) {
+        if (auto *dim = dynamic_cast<RS_Dimension *>(e)) {
+          if (auto style = dim->getDimStyleOverride())
+            addStyle(style->text()->style());
         }
       }
     }
-  }
-
-  auto dimStyleList = m_graphic->getDimStyleList();
-
-  for (const auto ds : *dimStyleList->getStylesList()) {
-    sty = ds->text()->style();
-    if (!sty.isEmpty() && !styles.contains(sty)) {
-      styles.insert(sty, sty);
-    }
-  }
+  };
+  collectStyles(*m_graphic);
+  for (unsigned i = 0; i < m_graphic->countBlocks(); ++i)
+    collectStyles(*m_graphic->blockAt(i));
+  for (const auto ds : *m_graphic->getDimStyleList()->getStylesList())
+    addStyle(ds->text()->style());
 
   const auto &metadata = m_graphic->dwgAdvancedMetadata();
   std::set<std::string> emittedNames;

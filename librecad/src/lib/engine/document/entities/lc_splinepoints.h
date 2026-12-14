@@ -332,8 +332,8 @@ private:
     int getNearestQuad(const RS_Vector& coord, double* dist, double* dt) const;
     RS_Vector getSplinePointAtDist(double dDist, int iStartSeg, double dStartT, int* piSeg, double* pdt) const;
 
-    bool offsetCut(const RS_Vector& coord, const double& distance);
-    bool offsetSpline(const RS_Vector& coord, const double& distance);
+    bool offsetCut(double signedDistance);
+    bool offsetSpline(double signedDistance);
     LC_SplinePointsData m_data;
 
 };

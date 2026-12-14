@@ -79,69 +79,6 @@ namespace Req = LC_OffsetWorkerRequest;
 namespace Reply = LC_OffsetWorkerResult;
 namespace Geo = LC_EllipseOffsetGeometry;
 
-struct ParabolaProfileFrame {
-    std::size_t profile;
-    double scale;
-    double angle;
-    RS_Vector translation;
-    bool includePersistence{true};
-    bool denseEndLayoutOnly{false};
-    std::array<double, 4> clusteredLayout{{0.0, 0.98, 0.999, 1.0}};
-};
-
-const std::array<ParabolaProfileFrame, 34>& fourPointParabolaFrames() {
-    static const std::array<ParabolaProfileFrame, 34> frames{{
-        {0, 1e-6, 0.37, RS_Vector{123e-6, -87e-6}},
-        {0, 1.0, 0.37, RS_Vector{123.0, -87.0}},
-        {0, 1e6, 0.37, RS_Vector{123e6, -87e6}},
-        {1, 1e-6, 0.37, RS_Vector{123e-6, -87e-6}},
-        {1, 1.0, 0.37, RS_Vector{123.0, -87.0}},
-        {1, 1e6, 0.37, RS_Vector{123e6, -87e6}},
-        {2, 1e-6, 0.37, RS_Vector{123e-6, -87e-6}},
-        {2, 1.0, 0.37, RS_Vector{123.0, -87.0}},
-        {2, 1e6, 0.37, RS_Vector{123e6, -87e6}},
-        {2, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}},
-        {2, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {2, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {2, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {0, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {0, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {0, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {0, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {1, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {1, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {1, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {1, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true},
-        {0, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {1, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {2, 1e-1, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {0, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {0, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {0, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {1, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {1, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {1, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {2, 1e-3, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {2, 1e-2, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {2, 1.0, 0.6435011087932844, RS_Vector{1e6, -2e6}, true, true,
-            {{0.0, 0.95, 0.995, 1.0}}},
-        {2, 1.0, 0.6435011087932844, RS_Vector{1e9, -2e9}, true, true,
-            {{0.1, 0.3, 0.7, 0.9}}},
-    }};
-    return frames;
-}
-
 static_assert(!std::is_default_constructible_v<Completion>);
 static_assert(!std::is_copy_constructible_v<Completion>);
 static_assert(!std::is_copy_assignable_v<Completion>);

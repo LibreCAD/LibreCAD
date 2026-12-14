@@ -2,6 +2,7 @@
 // Worker client polyline offsets: self-crossing regions, bulges and region outcomes.
 
 #include "lc_offsetworkerclient_fixture.h"
+#include "lc_offsetfiletestsupport.h"
 
 TEST_CASE("Worker client materializes self-crossing polyline regions as ordinary output only",
           "[lc-offsetcurve][worker-client][polyline][region-boundary]") {
@@ -182,21 +183,8 @@ TEST_CASE("Worker client transports and persists concave polyline neck-collapse 
   REQUIRE(source);
   REQUIRE(source->isWellFormed());
 
-  struct Lane {
-    RS2::FormatType format;
-    const char *extension;
-  };
-  const std::array<Lane, 5> lanes{{
-      {RS2::FormatDXFRW14, "r14.dxf"},
-      {RS2::FormatDXFRW2000, "r2000.dxf"},
-      {RS2::FormatDWG, "r2000.dwg"},
-      {RS2::FormatDXFRW2018, "r2018.dxf"},
-      {RS2::FormatDWG2018, "r2018.dwg"},
-  }};
 #ifdef DWGSUPPORT
-  QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-  if (libreDwgReader.isEmpty())
-    libreDwgReader = QStandardPaths::findExecutable("dwgread");
+  const QString libreDwgReader = lc::test::findDwgReader();
 #endif
 
   const qint64 requestId = 2101;
@@ -314,22 +302,12 @@ TEST_CASE("Worker client transports and persists concave polyline neck-collapse 
   CHECK(RS_Spline::geometryFingerprint(nativeCurve->getData()) ==
         RS_Spline::geometryFingerprint(combinedCache));
 
-  for (const Lane &lane : lanes) {
+  for (const auto& lane : lc::test::drawingLanes) {
     const auto path = directory.file(std::to_string(requestId) + "-" + lane.extension);
     REQUIRE(lc::test::exportDrawing(graphic, path, lane.format));
 #ifdef DWGSUPPORT
-    if (!libreDwgReader.isEmpty() &&
-        (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)) {
-      QProcess reader;
-      reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(path)});
-      REQUIRE(reader.waitForStarted());
-      REQUIRE(reader.waitForFinished(30000));
-      INFO(reader.readAllStandardError().toStdString());
-      REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-      REQUIRE(reader.exitCode() == 0);
-      const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-      REQUIRE(document.isObject());
-      const QJsonArray objects = document.object().value("OBJECTS").toArray();
+    if (!libreDwgReader.isEmpty() && lane.isDwg()) {
+      const QJsonArray objects = lc::test::readDwgObjects(libreDwgReader, path);
       CHECK(std::count_if(objects.begin(), objects.end(), [](const QJsonValue &object) {
               return object.toObject().value("entity").toString() == "SPLINE";
             }) == 2);
@@ -449,18 +427,7 @@ TEST_CASE("Worker client persists concave mixed-bulge native offsets",
     nativeCurve->setLayer(layer);
     graphic.addEntity(nativeCurve.release());
 
-    struct Lane {
-        RS2::FormatType format;
-        const char* extension;
-    };
-    const std::array<Lane, 5> lanes{{
-        {RS2::FormatDXFRW14, "r14.dxf"},
-        {RS2::FormatDXFRW2000, "r2000.dxf"},
-        {RS2::FormatDWG, "r2000.dwg"},
-        {RS2::FormatDXFRW2018, "r2018.dxf"},
-        {RS2::FormatDWG2018, "r2018.dwg"},
-    }};
-    for (const Lane& lane : lanes) {
+    for (const auto& lane : lc::test::drawingLanes) {
         const auto path = directory.file(std::to_string(requestId) + "-" + lane.extension);
         REQUIRE(lc::test::exportDrawing(graphic, path, lane.format));
         for (int pass = 0; pass < 2; ++pass) {
@@ -508,17 +475,6 @@ TEST_CASE("Worker client generates crossing mixed-bulge polyline regions",
     oracleSource.endPolyline();
 
     constexpr double rotation = 0.37;
-    struct Lane {
-        RS2::FormatType format;
-        const char* extension;
-    };
-    const std::array<Lane, 5> lanes{{
-        {RS2::FormatDXFRW14, "r14.dxf"},
-        {RS2::FormatDXFRW2000, "r2000.dxf"},
-        {RS2::FormatDWG, "r2000.dwg"},
-        {RS2::FormatDXFRW2018, "r2018.dxf"},
-        {RS2::FormatDWG2018, "r2018.dwg"},
-    }};
     struct SourceFrame {
         RS_Vector translation;
         bool reflected;
@@ -695,7 +651,7 @@ TEST_CASE("Worker client generates crossing mixed-bulge polyline regions",
                 return maxError;
             };
 
-            for (const Lane& lane : lanes) {
+            for (const auto& lane : lc::test::drawingLanes) {
                 const auto path = directory.file(
                     std::to_string(requestId) + "-" + lane.extension);
                 REQUIRE(lc::test::exportDrawing(graphic, path, lane.format));
@@ -834,18 +790,6 @@ TEST_CASE("Worker client persists major-bulge polyline offsets",
     REQUIRE(source);
     REQUIRE(source->isWellFormed());
 
-    struct Lane {
-        RS2::FormatType format;
-        const char* extension;
-    };
-    const std::array<Lane, 5> lanes{{
-        {RS2::FormatDXFRW14, "r14.dxf"},
-        {RS2::FormatDXFRW2000, "r2000.dxf"},
-        {RS2::FormatDWG, "r2000.dwg"},
-        {RS2::FormatDXFRW2018, "r2018.dxf"},
-        {RS2::FormatDWG2018, "r2018.dwg"},
-    }};
-
     qint64 requestId = 1801;
     bool matrixHasSpline = false;
     for (const double signedDistance : {0.25, 0.5, -0.25, -0.5}) {
@@ -937,10 +881,10 @@ TEST_CASE("Worker client persists major-bulge polyline offsets",
             graphic.addEntity(persisted.release());
         }
 
-        for (const Lane& lane : lanes) {
+        for (const auto& lane : lc::test::drawingLanes) {
             CAPTURE(lane.extension);
 #ifndef DWGSUPPORT
-            if (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)
+            if (lane.isDwg())
                 continue;
 #endif
             const auto path = directory.file(
@@ -1017,18 +961,6 @@ TEST_CASE("Worker client persists rounded closed-polyline region offsets",
     const auto source = LC_OffsetSourceGeometry::captureForGeneration(sourceEntity);
     REQUIRE(source);
     REQUIRE(source->isWellFormed());
-
-    struct Lane {
-        RS2::FormatType format;
-        const char* extension;
-    };
-    const std::array<Lane, 5> lanes{{
-        {RS2::FormatDXFRW14, "r14.dxf"},
-        {RS2::FormatDXFRW2000, "r2000.dxf"},
-        {RS2::FormatDWG, "r2000.dwg"},
-        {RS2::FormatDXFRW2018, "r2018.dxf"},
-        {RS2::FormatDWG2018, "r2018.dwg"},
-    }};
 
     qint64 requestId = 1901;
     for (const double signedDistance : {-0.2, 0.2}) {
@@ -1183,10 +1115,10 @@ TEST_CASE("Worker client persists rounded closed-polyline region offsets",
             graphic.addEntity(persisted.release());
         }
 
-        for (const Lane& lane : lanes) {
+        for (const auto& lane : lc::test::drawingLanes) {
             CAPTURE(lane.extension);
 #ifndef DWGSUPPORT
-            if (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)
+            if (lane.isDwg())
                 continue;
 #endif
             const auto path = directory.file(std::to_string(requestId) + "-" + lane.extension);
@@ -1342,17 +1274,6 @@ TEST_CASE("Worker client validates mixed-frame positive-bulge region outcomes",
             }
 
             if (expectedSuccess) {
-                struct Lane {
-                    RS2::FormatType format;
-                    const char* extension;
-                };
-                const std::array<Lane, 5> lanes{{
-                    {RS2::FormatDXFRW14, "r14.dxf"},
-                    {RS2::FormatDXFRW2000, "r2000.dxf"},
-                    {RS2::FormatDWG, "r2000.dwg"},
-                    {RS2::FormatDXFRW2018, "r2018.dxf"},
-                    {RS2::FormatDWG2018, "r2018.dwg"},
-                }};
                 RS_Graphic graphic;
                 graphic.initForNewDocument();
                 auto* layer = new RS_Layer("Offset");
@@ -1366,11 +1287,10 @@ TEST_CASE("Worker client validates mixed-frame positive-bulge region outcomes",
                     graphic.addEntity(spline);
                     expected.push_back(RS_Spline::geometryFingerprint(*data));
                 }
-                for (std::size_t laneIndex = 0; laneIndex < lanes.size(); ++laneIndex) {
-                    const Lane& lane = lanes[laneIndex];
+                for (const auto& lane : lc::test::drawingLanes) {
                     CAPTURE(lane.extension);
 #ifndef DWGSUPPORT
-                    if (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)
+                    if (lane.isDwg())
                         continue;
 #endif
                     const auto path = directory.file(
@@ -1412,17 +1332,6 @@ TEST_CASE("Worker client validates mixed-frame negative-bulge region outcomes",
         {"rotation-only", true, false},
         {"translation-only", false, true},
         {"combined", true, true},
-    }};
-    struct Lane {
-        RS2::FormatType format;
-        const char* extension;
-    };
-    const std::array<Lane, 5> lanes{{
-        {RS2::FormatDXFRW14, "r14.dxf"},
-        {RS2::FormatDXFRW2000, "r2000.dxf"},
-        {RS2::FormatDWG, "r2000.dwg"},
-        {RS2::FormatDXFRW2018, "r2018.dxf"},
-        {RS2::FormatDWG2018, "r2018.dwg"},
     }};
 
     qint64 requestId = 701;
@@ -1521,11 +1430,10 @@ TEST_CASE("Worker client validates mixed-frame negative-bulge region outcomes",
                 expected.push_back(RS_Spline::geometryFingerprint(*spline));
             }
 
-            for (std::size_t laneIndex = 0; laneIndex < lanes.size(); ++laneIndex) {
-                const Lane& lane = lanes[laneIndex];
+            for (const auto& lane : lc::test::drawingLanes) {
                 CAPTURE(lane.extension);
 #ifndef DWGSUPPORT
-                if (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)
+                if (lane.isDwg())
                     continue;
 #endif
                 const auto path = directory.file(

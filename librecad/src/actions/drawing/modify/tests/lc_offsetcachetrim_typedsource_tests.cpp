@@ -2,6 +2,157 @@
 // Trim Two on worker-created typed line, arc, circle, ellipse, spline and polyline offsets.
 
 #include "lc_offsetcachetrim_action_fixture.h"
+#include "lc_offsetfiletestsupport.h"
+
+namespace {
+bool closeScalar(double a, double b) {
+    return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
+}
+
+bool closeVector(const RS_Vector& a, const RS_Vector& b) {
+    return closeScalar(a.x, b.x) && closeScalar(a.y, b.y) && closeScalar(a.z, b.z);
+}
+
+bool sameSpline(const RS_SplineData& a, const RS_SplineData& b) {
+    if (a.degree != b.degree || a.m_closedFlag != b.m_closedFlag ||
+        a.m_periodicFlag != b.m_periodicFlag || a.controlPoints.size() != b.controlPoints.size() ||
+        a.knotslist.size() != b.knotslist.size() || a.weights.size() != b.weights.size()) return false;
+    for (std::size_t i = 0; i < a.controlPoints.size(); ++i)
+        if (!closeVector(a.controlPoints[i], b.controlPoints[i])) return false;
+    for (std::size_t i = 0; i < a.knotslist.size(); ++i)
+        if (!closeScalar(a.knotslist[i], b.knotslist[i])) return false;
+    for (std::size_t i = 0; i < a.weights.size(); ++i)
+        if (!closeScalar(a.weights[i], b.weights[i])) return false;
+    return true;
+}
+
+bool sameLineOrSpline(const RS_Entity& expected, const RS_Entity& actual) {
+    if (expected.rtti() != actual.rtti()) return false;
+    if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Spline*>(&actual);
+        return b && sameSpline(a->getData(), b->getData());
+    }
+    if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Line*>(&actual);
+        if (!b) return false;
+        const auto& x = a->getData();
+        const auto& y = b->getData();
+        return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
+            (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
+    }
+    return false;
+}
+
+bool sameCircleOrFragment(const RS_Entity& expected, const RS_Entity& actual) {
+    if (expected.rtti() != actual.rtti()) return false;
+    if (const auto* a = dynamic_cast<const RS_Circle*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Circle*>(&actual);
+        return b && closeVector(a->getData().center, b->getData().center) &&
+            closeScalar(a->getData().radius, b->getData().radius);
+    }
+    return sameLineOrSpline(expected, actual);
+}
+
+void previewAndTrim(Drawing<true>& f, const LC_OffsetCurve& native, const RS_Entity& cutter,
+                    const RS_Vector& nativePick, const RS_Vector& cutterPick, bool nativeFirst) {
+    f.action->click(nativeFirst ? nativePick : cutterPick);
+    REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
+    const auto previewUndoEpoch = f.graphic.undoStateEpoch();
+    f.action->hover(nativeFirst ? cutterPick : nativePick);
+    CHECK_FALSE(f.action->m_preview->isEmpty());
+    CHECK_FALSE(native.isDeleted());
+    CHECK_FALSE(cutter.isDeleted());
+    CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
+
+    f.action->click(nativeFirst ? cutterPick : nativePick);
+}
+
+std::vector<RS_Entity*> checkTrimFragments(RS_Graphic& graphic, const LC_OffsetCurve& native,
+                                           const RS_Entity& cutter, const RS_Entity& source) {
+    REQUIRE(native.isDeleted());
+    REQUIRE(cutter.isDeleted());
+    std::vector<RS_Entity*> fragments;
+    for (auto* entity : live(graphic)) {
+        if (entity == &source) continue;
+        REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
+        fragments.push_back(entity);
+    }
+    CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
+        return entity->rtti() == RS2::EntitySpline;
+    }));
+    CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
+        return entity->rtti() == RS2::EntityLine;
+    }));
+    return fragments;
+}
+
+void checkTrimHistory(RS_Graphic& graphic, const LC_OffsetCurve& native,
+                      const RS_Entity& cutter, const RS_Entity& source,
+                      const std::vector<RS_Entity*>& fragments, LC_OffsetSourceGeometry::Kind kind) {
+    REQUIRE(graphic.undo());
+    CHECK_FALSE(native.isDeleted());
+    CHECK_FALSE(cutter.isDeleted());
+    CHECK_FALSE(source.isDeleted());
+    if (kind == LC_OffsetSourceGeometry::Kind::Ellipse) {
+        CHECK(native.hasEditableDefinition());
+        CHECK_FALSE(native.sourceDefinition());
+    } else {
+        REQUIRE(native.sourceDefinition());
+        CHECK(native.sourceDefinition()->source.kind() == kind);
+    }
+    for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
+    REQUIRE(graphic.redo());
+    CHECK(native.isDeleted());
+    CHECK(cutter.isDeleted());
+    for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+}
+
+template<class Match>
+std::vector<RS_Entity*> checkTrimRoundTrip(RS_Graphic& graphic, RS_Graphic& reopened,
+                                           const QTemporaryDir& directory, const lc::test::DrawingLane& lane,
+                                           Match sameGeometry, const char* sourceType = nullptr) {
+    CAPTURE(lane.extension);
+    const auto file = std::filesystem::path(directory.filePath(QString::fromLatin1(lane.extension)).toStdString());
+    REQUIRE(lc::test::exportDrawing(graphic, file, lane.format));
+#ifdef DWGSUPPORT
+    if (lane.isDwg()) {
+        const QString reader = lc::test::findDwgReader();
+        if (!reader.isEmpty()) {
+            unsigned splines = 0, lines = 0, sources = 0;
+            for (const QJsonValue& value : lc::test::readDwgObjects(reader, file)) {
+                const QString entity = value.toObject().value("entity").toString();
+                splines += entity == QLatin1String("SPLINE");
+                lines += entity == QLatin1String("LINE");
+                if (sourceType) sources += entity == QLatin1String(sourceType);
+            }
+            CHECK(splines > 0);
+            CHECK(lines > 0);
+            if (sourceType) CHECK(sources > 0);
+        }
+    }
+#endif
+    REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
+    const auto expectedEntities = live(graphic);
+    auto reopenedEntities = live(reopened);
+    REQUIRE(reopenedEntities.size() == expectedEntities.size());
+    CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
+        return entity->rtti() == RS2::EntityOffsetCurve;
+    }));
+    std::vector<bool> consumed(reopenedEntities.size(), false);
+    for (const auto* expected : expectedEntities) {
+        CAPTURE(expected->rtti());
+        bool found = false;
+        for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
+            if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
+            consumed[j] = true;
+            found = true;
+            break;
+        }
+        CHECK(found);
+    }
+    return reopenedEntities;
+}
+} // namespace
 
 TEST_CASE("T Trim Two action trims a worker-created typed line offset against a circle in both pick orders",
           "[gui][lc-offsetcurve][trim-action][typed-source][line][trim-two]") {
@@ -64,130 +215,17 @@ TEST_CASE("T Trim Two action trims a worker-created typed line offset against a 
             breaks.front() + (breaks[1] - breaks.front()) * .9);
         const RS_Vector cutterPick = intersection + normal * (1.5 * scale);
 
-        f.action->click(lineFirst ? nativePick : cutterPick);
-        REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
-        const auto previewUndoEpoch = f.graphic.undoStateEpoch();
-        f.action->hover(lineFirst ? cutterPick : nativePick);
-        CHECK_FALSE(f.action->m_preview->isEmpty());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
-
-        f.action->click(lineFirst ? cutterPick : nativePick);
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        previewAndTrim(f, *native, *cutter, nativePick, cutterPick, lineFirst);
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
 
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
-            if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
-            return false;
-        };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-line-trim-two-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-            }
-#endif
+        for (const auto& lane : lc::test::drawingLanes) {
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            checkTrimRoundTrip(f.graphic, reopened, directory, lane, sameLineOrSpline);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        REQUIRE(native->sourceDefinition());
-        CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Line);
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments,
+                         LC_OffsetSourceGeometry::Kind::Line);
     }
 }
 
@@ -296,70 +334,12 @@ TEST_CASE("T Trim Two action trims a worker-created typed arc offset against a l
             breaks.front() + (breaks[1] - breaks.front()) * .9);
         const RS_Vector cutterPick = intersection + normal * cutterHalfLength * .65;
 
-        f.action->click(arcFirst ? nativePick : cutterPick);
-        REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
-        const auto previewUndoEpoch = f.graphic.undoStateEpoch();
-        f.action->hover(arcFirst ? cutterPick : nativePick);
-        CHECK_FALSE(f.action->m_preview->isEmpty());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
-
-        f.action->click(arcFirst ? cutterPick : nativePick);
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        previewAndTrim(f, *native, *cutter, nativePick, cutterPick, arcFirst);
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
+        const auto sameGeometry = [](const RS_Entity& expected, const RS_Entity& actual) {
             if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
             if (const auto* a = dynamic_cast<const RS_Arc*>(&expected)) {
                 const auto* b = dynamic_cast<const RS_Arc*>(&actual);
                 if (!b) return false;
@@ -369,59 +349,16 @@ TEST_CASE("T Trim Two action trims a worker-created typed arc offset against a l
                 const RS_Vector bEnd = b->getEndpoint();
                 const bool sameEndpoints = closeVector(aStart, bStart) && closeVector(aEnd, bEnd);
                 const bool reversedEndpoints = closeVector(aStart, bEnd) && closeVector(aEnd, bStart);
-                return closeVector(a->getCenter(), b->getCenter()) && close(a->getRadius(), b->getRadius()) &&
+                return closeVector(a->getCenter(), b->getCenter()) && closeScalar(a->getRadius(), b->getRadius()) &&
                     closeVector(a->getMiddlePoint(), b->getMiddlePoint()) &&
-                    close(a->getLength(), b->getLength()) && (sameEndpoints || reversedEndpoints);
+                    closeScalar(a->getLength(), b->getLength()) && (sameEndpoints || reversedEndpoints);
             }
-            return false;
+            return sameLineOrSpline(expected, actual);
         };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-arc-trim-two-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0, arcs = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                    arcs += entity == QLatin1String("ARC");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-                CHECK(arcs > 0);
-            }
-#endif
+        for (const auto& lane : lc::test::drawingLanes) {
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            const auto reopenedEntities = checkTrimRoundTrip(
+                f.graphic, reopened, directory, lane, sameGeometry, "ARC");
             unsigned reopenedArcs = 0;
             for (const auto* entity : reopenedEntities) {
                 if (entity->rtti() != RS2::EntityArc) continue;
@@ -430,20 +367,10 @@ TEST_CASE("T Trim Two action trims a worker-created typed arc offset against a l
                 REQUIRE(loadedArc);
                 CHECK(sameGeometry(*source, *loadedArc));
             }
-            CAPTURE(formats[i]);
             CHECK(reopenedArcs == 1);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        REQUIRE(native->sourceDefinition());
-        CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Arc);
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments,
+                         LC_OffsetSourceGeometry::Kind::Arc);
     }
 }
 
@@ -512,125 +439,15 @@ TEST_CASE("T Trim Two action trims a worker-created typed circle offset against 
         f.graphic.addEntity(cutter);
         const RS_Vector nativePick = native->getPointAt(first + (last - first) * .1);
         const RS_Vector cutterPick = intersection + cutterDirection * .75;
-        f.action->click(circleFirst ? nativePick : cutterPick);
-        REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
-        const auto previewUndoEpoch = f.graphic.undoStateEpoch();
-        f.action->hover(circleFirst ? cutterPick : nativePick);
-        CHECK_FALSE(f.action->m_preview->isEmpty());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
-
-        f.action->click(circleFirst ? cutterPick : nativePick);
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        previewAndTrim(f, *native, *cutter, nativePick, cutterPick, circleFirst);
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
         const RS_CircleData sourceBefore = source->getData();
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
-            if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
-            if (const auto* a = dynamic_cast<const RS_Circle*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Circle*>(&actual);
-                return b && closeVector(a->getData().center, b->getData().center) &&
-                    close(a->getData().radius, b->getData().radius);
-            }
-            return false;
-        };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-circle-trim-two-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0, circles = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                    circles += entity == QLatin1String("CIRCLE");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-                CHECK(circles > 0);
-            }
-#endif
+        for (const auto& lane : lc::test::drawingLanes) {
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            const auto reopenedEntities = checkTrimRoundTrip(
+                f.graphic, reopened, directory, lane, sameCircleOrFragment, "CIRCLE");
             unsigned reopenedCircles = 0;
             for (const auto* entity : reopenedEntities) {
                 if (entity->rtti() != RS2::EntityCircle) continue;
@@ -638,22 +455,12 @@ TEST_CASE("T Trim Two action trims a worker-created typed circle offset against 
                 const auto* loadedCircle = dynamic_cast<const RS_Circle*>(entity);
                 REQUIRE(loadedCircle);
                 CHECK(closeVector(loadedCircle->getData().center, sourceBefore.center));
-                CHECK(close(loadedCircle->getData().radius, sourceBefore.radius));
+                CHECK(closeScalar(loadedCircle->getData().radius, sourceBefore.radius));
             }
-            CAPTURE(formats[i]);
             CHECK(reopenedCircles == 1);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        REQUIRE(native->sourceDefinition());
-        CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Circle);
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments,
+                         LC_OffsetSourceGeometry::Kind::Circle);
     }
 }
 
@@ -759,70 +566,23 @@ TEST_CASE("T Trim kernel certifies exact internal knots on a worker-created clos
     CHECK(std::count_if(expected.begin(), expected.end(), [](const RS_Entity* entity) {
         return entity->rtti() == RS2::EntityCircle;
     }) == 1);
-    const auto close = [](double a, double b) {
-        return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-    };
-    const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-        return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-    };
-    const auto sameGeometry = [&](const RS_Entity& a, const RS_Entity& b) {
-        if (a.rtti() != b.rtti()) return false;
-        if (const auto* x = dynamic_cast<const RS_Spline*>(&a)) {
-            const auto* y = dynamic_cast<const RS_Spline*>(&b);
-            if (!y) return false;
-            const auto& xd = x->getData();
-            const auto& yd = y->getData();
-            if (xd.degree != yd.degree || xd.m_closedFlag != yd.m_closedFlag ||
-                xd.m_periodicFlag != yd.m_periodicFlag || xd.controlPoints.size() != yd.controlPoints.size() ||
-                xd.knotslist.size() != yd.knotslist.size() || xd.weights.size() != yd.weights.size()) return false;
-            for (std::size_t i = 0; i < xd.controlPoints.size(); ++i)
-                if (!closeVector(xd.controlPoints[i], yd.controlPoints[i])) return false;
-            for (std::size_t i = 0; i < xd.knotslist.size(); ++i)
-                if (!close(xd.knotslist[i], yd.knotslist[i])) return false;
-            for (std::size_t i = 0; i < xd.weights.size(); ++i)
-                if (!close(xd.weights[i], yd.weights[i])) return false;
-            return true;
-        }
-        if (const auto* x = dynamic_cast<const RS_Line*>(&a)) {
-            const auto* y = dynamic_cast<const RS_Line*>(&b);
-            if (!y) return false;
-            const auto& xd = x->getData();
-            const auto& yd = y->getData();
-            return (closeVector(xd.startpoint, yd.startpoint) && closeVector(xd.endpoint, yd.endpoint)) ||
-                   (closeVector(xd.startpoint, yd.endpoint) && closeVector(xd.endpoint, yd.startpoint));
-        }
-        const auto* x = dynamic_cast<const RS_Circle*>(&a);
-        const auto* y = dynamic_cast<const RS_Circle*>(&b);
-        return x && y && closeVector(x->getData().center, y->getData().center) &&
-               close(x->getData().radius, y->getData().radius);
-    };
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
 #ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+    const QString libreDwgReader = lc::test::findDwgReader();
 #endif
-    for (std::size_t i = 0; i < formats.size(); ++i) {
-        const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+    for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+        const auto& lane = lc::test::drawingLanes[i];
+        const bool dwg = lane.isDwg();
         const auto file = std::filesystem::path(directory.filePath(
             QStringLiteral("typed-circle-exact-knot-trim-two-%1").arg(i) +
             (dwg ? ".dwg" : ".dxf")).toStdString());
-        REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+        REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
 #ifdef DWGSUPPORT
         if (dwg && !libreDwgReader.isEmpty()) {
-            QProcess reader;
-            reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-            REQUIRE(reader.waitForStarted());
-            REQUIRE(reader.waitForFinished(30000));
-            INFO(reader.readAllStandardError().toStdString());
-            REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-            REQUIRE(reader.exitCode() == 0);
-            const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-            REQUIRE(document.isObject());
+            const auto objects = lc::test::readDwgObjects(libreDwgReader, file);
             unsigned splines = 0, lines = 0, circles = 0;
-            for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
+            for (const QJsonValue& value : objects) {
                 const QString entity = value.toObject().value("entity").toString();
                 splines += entity == QLatin1String("SPLINE");
                 lines += entity == QLatin1String("LINE");
@@ -834,7 +594,7 @@ TEST_CASE("T Trim kernel certifies exact internal knots on a worker-created clos
         }
 #endif
         RS_Graphic reopened;
-        REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+        REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
         const auto actual = live(reopened);
         REQUIRE(actual.size() == expected.size());
         CHECK(std::none_of(actual.begin(), actual.end(), [](const RS_Entity* entity) {
@@ -844,12 +604,12 @@ TEST_CASE("T Trim kernel certifies exact internal knots on a worker-created clos
         for (const auto* expectedEntity : expected) {
             bool found = false;
             for (std::size_t j = 0; j < actual.size(); ++j) {
-                if (consumed[j] || !sameGeometry(*expectedEntity, *actual[j])) continue;
+                if (consumed[j] || !sameCircleOrFragment(*expectedEntity, *actual[j])) continue;
                 consumed[j] = true;
                 found = true;
                 break;
             }
-            CAPTURE(formats[i], expectedEntity->rtti());
+            CAPTURE(lane.format, expectedEntity->rtti());
             CHECK(found);
         }
     }
@@ -1082,62 +842,13 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
                 QStringLiteral("uncertain, tangent or overlapping intersections")));
             continue;
         }
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
         CHECK(native->hasEditableDefinition());
         CHECK_FALSE(native->sourceDefinition());
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
+        const auto sameGeometry = [](const RS_Entity& expected, const RS_Entity& actual) {
             if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
             if (const auto* a = dynamic_cast<const RS_Ellipse*>(&expected)) {
                 const auto* b = dynamic_cast<const RS_Ellipse*>(&actual);
                 if (!b) return false;
@@ -1151,64 +862,20 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
                     const RS_Vector bEnd = b->getEndpoint();
                     const bool sameEndpoints = closeVector(aStart, bStart) && closeVector(aEnd, bEnd);
                     const bool reversedEndpoints = closeVector(aStart, bEnd) && closeVector(aEnd, bStart);
-                    return closeVector(x.center, y.center) && close(x.majorP.magnitude(), y.majorP.magnitude()) &&
-                        close(x.ratio, y.ratio) && close(a->getLength(), b->getLength()) &&
+                    return closeVector(x.center, y.center) && closeScalar(x.majorP.magnitude(), y.majorP.magnitude()) &&
+                        closeScalar(x.ratio, y.ratio) && closeScalar(a->getLength(), b->getLength()) &&
                         closeVector(a->getMiddlePoint(), b->getMiddlePoint()) && (sameEndpoints || reversedEndpoints);
                 }
                 return closeVector(x.center, y.center) && closeVector(x.majorP, y.majorP) &&
-                    close(x.ratio, y.ratio) && close(x.angle1, y.angle1) && close(x.angle2, y.angle2) &&
+                    closeScalar(x.ratio, y.ratio) && closeScalar(x.angle1, y.angle1) && closeScalar(x.angle2, y.angle2) &&
                     x.reversed == y.reversed && x.isArc == y.isArc;
             }
-            return false;
+            return sameLineOrSpline(expected, actual);
         };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-ellipse-trim-two-%1-%2").arg(profile).arg(i) +
-                (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0, ellipses = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                    ellipses += entity == QLatin1String("ELLIPSE");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-                CHECK(ellipses > 0);
-            }
-#endif
+        for (const auto& lane : lc::test::drawingLanes) {
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            const auto reopenedEntities = checkTrimRoundTrip(
+                f.graphic, reopened, directory, lane, sameGeometry, "ELLIPSE");
             unsigned reopenedEllipses = 0;
             for (const auto* entity : reopenedEntities) {
                 if (entity->rtti() != RS2::EntityEllipse) continue;
@@ -1217,20 +884,10 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
                 REQUIRE(loadedEllipse);
                 CHECK(sameGeometry(*source, *loadedEllipse));
             }
-            CAPTURE(formats[i]);
             CHECK(reopenedEllipses == 1);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        CHECK(native->hasEditableDefinition());
-        CHECK_FALSE(native->sourceDefinition());
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments,
+                         LC_OffsetSourceGeometry::Kind::Ellipse);
     }
 }
 
@@ -1389,9 +1046,6 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
 
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{
-        {RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDWG,
-         RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
     const double geometryTolerance = largestFrame ? .02 : 1e-3;
     const auto sameRoundTripGeometry = [geometryTolerance](
                                            const RS_Entity &expected,
@@ -1472,9 +1126,9 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
       }
       return trimGeometry(expected) == trimGeometry(actual);
     };
-    for (std::size_t i = 0; i < formats.size(); ++i) {
-      const bool dwg =
-          formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+    for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+      const auto& lane = lc::test::drawingLanes[i];
+      const bool dwg = lane.isDwg();
       const auto file = std::filesystem::path(
           directory
               .filePath(QStringLiteral("high-origin-ellipse-trim-%1-%2")
@@ -1483,9 +1137,9 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
                             .arg(i) +
                         (dwg ? ".dwg" : ".dxf"))
               .toStdString());
-      REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+      REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
       RS_Graphic reopened;
-      REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+      REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
       const auto reopenedEntities = live(reopened);
       CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(),
                          [](const RS_Entity *entity) {
@@ -1504,7 +1158,7 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
           found = true;
           break;
         }
-        CAPTURE(formats[i], expected->rtti());
+        CAPTURE(lane.format, expected->rtti());
         CHECK(found);
       }
     }
@@ -2001,57 +1655,11 @@ TEST_CASE("T Trim Two action trims worker-created typed spline and spline-points
         f.graphic.addEntity(cutter);
 
         const RS_Vector cutterPick = intersection + cutterDirection * .75;
-        f.action->click(nativeFirst ? nativePick : cutterPick);
-        REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
-        const auto previewUndoEpoch = f.graphic.undoStateEpoch();
-        f.action->hover(nativeFirst ? cutterPick : nativePick);
-        CHECK_FALSE(f.action->m_preview->isEmpty());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
-
-        f.action->click(nativeFirst ? cutterPick : nativePick);
+        previewAndTrim(f, *native, *cutter, nativePick, cutterPick, nativeFirst);
         INFO(f.context.messages.join('\n').toStdString());
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameSpline = [&](const RS_SplineData& a, const RS_SplineData& b) {
-            if (a.degree != b.degree || a.m_closedFlag != b.m_closedFlag ||
-                a.m_periodicFlag != b.m_periodicFlag || a.controlPoints.size() != b.controlPoints.size() ||
-                a.knotslist.size() != b.knotslist.size() || a.weights.size() != b.weights.size()) return false;
-            for (std::size_t i = 0; i < a.controlPoints.size(); ++i)
-                if (!closeVector(a.controlPoints[i], b.controlPoints[i])) return false;
-            for (std::size_t i = 0; i < a.knotslist.size(); ++i)
-                if (!close(a.knotslist[i], b.knotslist[i])) return false;
-            for (std::size_t i = 0; i < a.weights.size(); ++i)
-                if (!close(a.weights[i], b.weights[i])) return false;
-            return true;
-        };
         bool controlNetFallback = false;
         const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
             if (const auto* a = dynamic_cast<const LC_SplinePoints*>(&expected)) {
@@ -2104,7 +1712,7 @@ TEST_CASE("T Trim Two action trims worker-created typed spline and spline-points
                         if (x.splinePoints.size() != y.splinePoints.size()) return false;
                         for (std::size_t i = 0; i < x.splinePoints.size(); ++i)
                             if (!closeVector(x.splinePoints[i], y.splinePoints[i])) return false;
-                        if (!close(x.fitTolerance, y.fitTolerance)) return false;
+                        if (!closeScalar(x.fitTolerance, y.fitTolerance)) return false;
                     }
                     return true;
                 }
@@ -2128,7 +1736,7 @@ TEST_CASE("T Trim Two action trims worker-created typed spline and spline-points
                      !closeVector(sourceData.fitEndTangent, loadedData.fitEndTangent)))
                     return false;
                 if (!sourceData.useControlPoints &&
-                    !close(sourceData.fitTolerance, loadedData.fitTolerance)) return false;
+                    !closeScalar(sourceData.fitTolerance, loadedData.fitTolerance)) return false;
                 if (profile < 6) {
                     RS_SplineData data{2, false};
                     data.controlPoints = a->getControlPoints();
@@ -2169,85 +1777,17 @@ TEST_CASE("T Trim Two action trims worker-created typed spline and spline-points
                 }
                 return true;
             }
-            if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                return b && sameSpline(a->getData(), b->getData());
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
-            return false;
+            return sameLineOrSpline(expected, actual);
         };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto* sourcePoints = dynamic_cast<const LC_SplinePoints*>(source);
+        const auto* sourcePoints = dynamic_cast<const LC_SplinePoints*>(source);
+        for (const auto& lane : lc::test::drawingLanes) {
             controlNetFallback = sourcePoints &&
                 (sourcePoints->getData().closed || sourcePoints->getData().cut ||
-                 (dwg && sourcePoints->getData().fitTangentsConstrained));
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-spline-trim-two-%1-%2").arg(profile).arg(i) +
-                    (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-            }
-#endif
+                 (lane.isDwg() && sourcePoints->getData().fitTangentsConstrained));
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                CAPTURE(profile, fitPoints, nativeFirst, formats[i], expected->rtti());
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
-            CAPTURE(profile, fitPoints, nativeFirst, formats[i]);
+            checkTrimRoundTrip(f.graphic, reopened, directory, lane, sameGeometry);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        REQUIRE(native->sourceDefinition());
-        CHECK(native->sourceDefinition()->source.kind() == kind);
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments, kind);
     }
 }
 
@@ -2408,69 +1948,20 @@ TEST_CASE("T Trim Two action trims worker-created mixed-bulge and high-segment p
         CHECK(f.graphic.undoStateEpoch() == previewUndoEpoch);
 
         f.action->click(polylineFirst ? cutterPick : nativePick);
-        REQUIRE(native->isDeleted());
-        REQUIRE(cutter->isDeleted());
-        std::vector<RS_Entity*> fragments;
-        for (auto* entity : live(f.graphic)) {
-            if (entity == source) continue;
-            REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
-            fragments.push_back(entity);
-        }
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntityLine;
-        }));
+        const auto fragments = checkTrimFragments(f.graphic, *native, *cutter, *source);
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameSegment = [&](const RS_Entity& expected, const RS_Entity& actual) {
+        const auto sameSegment = [](const RS_Entity& expected, const RS_Entity& actual) {
             if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Line*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Line*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return (closeVector(x.startpoint, y.startpoint) && closeVector(x.endpoint, y.endpoint)) ||
-                    (closeVector(x.startpoint, y.endpoint) && closeVector(x.endpoint, y.startpoint));
-            }
             if (const auto* a = dynamic_cast<const RS_Arc*>(&expected)) {
                 const auto* b = dynamic_cast<const RS_Arc*>(&actual);
                 if (!b) return false;
                 const auto& x = a->getData();
                 const auto& y = b->getData();
-                return closeVector(x.center, y.center) && close(x.radius, y.radius) &&
-                    close(x.angle1, y.angle1) && close(x.angle2, y.angle2) && x.reversed == y.reversed;
+                return closeVector(x.center, y.center) && closeScalar(x.radius, y.radius) &&
+                    closeScalar(x.angle1, y.angle1) && closeScalar(x.angle2, y.angle2) && x.reversed == y.reversed;
             }
-            return false;
+            return sameLineOrSpline(expected, actual);
         };
         const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
             if (const auto* a = dynamic_cast<const RS_Polyline*>(&expected)) {
@@ -2482,63 +1973,11 @@ TEST_CASE("T Trim Two action trims worker-created mixed-bulge and high-segment p
             }
             return sameSegment(expected, actual);
         };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-polyline-trim-two-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, lines = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    lines += entity == QLatin1String("LINE");
-                }
-                CHECK(splines > 0);
-                CHECK(lines > 0);
-            }
-#endif
+        for (const auto& lane : lc::test::drawingLanes) {
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
-            const auto expectedEntities = live(f.graphic);
-            const auto reopenedEntities = live(reopened);
-            REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            CHECK(std::none_of(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
-                return entity->rtti() == RS2::EntityOffsetCurve;
-            }));
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CAPTURE(sourceBulge, trimLineSpan, polylineFirst, formats[i], expected->rtti());
-                CHECK(found);
-            }
+            checkTrimRoundTrip(f.graphic, reopened, directory, lane, sameGeometry);
         }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(native->isDeleted());
-        CHECK_FALSE(cutter->isDeleted());
-        CHECK_FALSE(source->isDeleted());
-        REQUIRE(native->sourceDefinition());
-        CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Polyline);
-        for (const auto* fragment : fragments) CHECK(fragment->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(native->isDeleted());
-        CHECK(cutter->isDeleted());
-        for (const auto* fragment : fragments) CHECK_FALSE(fragment->isDeleted());
+        checkTrimHistory(f.graphic, *native, *cutter, *source, fragments,
+                         LC_OffsetSourceGeometry::Kind::Polyline);
     }
 }

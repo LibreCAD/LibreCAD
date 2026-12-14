@@ -1395,6 +1395,7 @@ SOURCES += \
     lib/filters/rs_filtercxf.cpp \
     lib/filters/rs_filterdxfrw.cpp \
     lib/filters/lc_filterdxfrwdwgstorage.cpp \
+    lib/filters/lc_filterdxfrwdwgstoragereceipts.cpp \
     lib/filters/lc_filterdxfrwdwgadmission.cpp \
     lib/filters/lc_filterdxfrwdwgentitywrites.cpp \
     lib/filters/lc_filterdxfrwimporttables.cpp \
