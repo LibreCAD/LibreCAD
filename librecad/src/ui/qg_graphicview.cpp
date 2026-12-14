@@ -620,17 +620,14 @@ bool QG_GraphicView::event(QEvent *event)
         QNativeGestureEvent *nge = static_cast<QNativeGestureEvent *>(event);
 
         if (nge->gestureType() == Qt::ZoomNativeGesture && container && getDefaultAction()) {
-            double v = nge->value();
-            RS2::ZoomDirection direction;
-            double factor;
-
-            if (v < 0) {
-                direction = RS2::Out;
-                factor = 1-v;
-            } else {
-                direction = RS2::In;
-                factor = 1+v;
+            // Native magnification is a signed increment, including when shrinking.
+            const double scale = 1.0 + nge->value();
+            if (!std::isfinite(scale) || scale < 1.0e-6 || scale > 1.0e6 || scale == 1.0) {
+                return true;
             }
+            m_scroll.remainder = {};
+            const auto direction = scale < 1.0 ? RS2::Out : RS2::In;
+            const double factor = scale < 1.0 ? 1.0 / scale : scale;
 
             // It seems the NativeGestureEvent::pos() incorrectly reports global coordinates
             QPoint g = mapFromGlobal(nge->globalPos());

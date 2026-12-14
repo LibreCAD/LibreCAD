@@ -1607,6 +1607,36 @@ private slots:
         QVERIFY(v->getFactor().x > beforeWheel);
     }
 
+    void trackpadNativeScale()
+    {
+        TrackpadFixture f;
+        auto* view = &f.view;
+        auto* v = view;
+        const QPoint pos(207, 151);
+        const auto scale = v->getFactor().x;
+        const QPoint start(v->getOffsetX(), v->getOffsetY());
+        pinch(view, 0, pos, Qt::BeginNativeGesture);
+        pinch(view, 0.5, pos, Qt::RotateNativeGesture);
+        pinch(view, 0, pos, Qt::EndNativeGesture);
+        for (double delta : {0.0, -1.0, -1.2, -0.9999999, 1.e9, qQNaN(), qInf()}) {
+            pinch(view, delta, pos);
+            QVERIFY(v->getFactor().x == scale);
+            QVERIFY(QPoint(v->getOffsetX(), v->getOffsetY()) == start);
+        }
+
+        view->setDeviceName("Mouse");
+        pinch(view, 0.1, pos);
+        QVERIFY(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+        pinch(view, -1. / 11., pos);
+        QVERIFY(qFuzzyCompare(v->getFactor().x, scale));
+        const auto anchor = v->toGraph(pos.x(), pos.y());
+        pinch(view, -0.1, pos);
+        QVERIFY(qFuzzyCompare(v->getFactor().x / scale, 0.9));
+        const auto projected = v->toGui(anchor);
+        QVERIFY(std::abs(projected.x - pos.x()) <= 1.0);
+        QVERIFY(std::abs(projected.y - pos.y()) <= 1.0);
+    }
+
     void dwgSectionDefaults()
     {
         dwgSectionInfo section;
