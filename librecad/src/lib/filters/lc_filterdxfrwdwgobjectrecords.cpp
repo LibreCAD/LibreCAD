@@ -5,6 +5,28 @@
 
 namespace LC_FilterDxfrwDetail {
 
+bool isVbaProjectRawObject(
+    const LC_DwgAdvancedMetadata::RawObjectRecord &record) {
+  return record.recordName == "VBA_PROJECT" ||
+         record.className == "AcDbVbaProject";
+}
+
+bool canWriteDwgDictionaryRecord(
+    const LC_DwgAdvancedMetadata &metadata,
+    const LC_DwgAdvancedMetadata::DictionaryRecord &record,
+    DRW::Version version) {
+  const DRW_Dictionary dictionary = dictionaryFromMetadata(record);
+  const auto sourceAuthorization =
+      metadata.authorizeDwgDictionarySource(record);
+  return record.typedPayloadComplete &&
+         !hasDxfTableAppDataUnsupportedByDwg(dictionary) &&
+         dictionary.isDwgPayloadValid(version) &&
+         (sourceAuthorization.status ==
+              LC_DwgAdvancedMetadata::DwgDictionarySourceAuthorizationStatus::
+                  NotDwgSource ||
+          sourceAuthorization.authorized());
+}
+
 bool isDwgSpaceBlockOwner(std::uint32_t handle) {
   return handle == DRW::DwgModelSpaceBlockRecordHandle ||
          handle == DRW::DwgPaperSpaceBlockRecordHandle ||

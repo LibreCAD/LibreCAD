@@ -408,6 +408,9 @@ set(LIBRECAD_DXFRW_FILTER_SOURCES
     librecad/src/lib/filters/lc_filterdxfrwexportclasses.cpp
     librecad/src/lib/filters/lc_filterdxfrwexporttables.cpp
     librecad/src/lib/filters/lc_filterdxfrwexportobjects.cpp
+    librecad/src/lib/filters/lc_filterdxfrwobjectreferences.cpp
+    librecad/src/lib/filters/lc_filterdxfrwobjectreplay.cpp
+    librecad/src/lib/filters/lc_filterdxfrwdwgclassobjects.cpp
     librecad/src/lib/filters/lc_filterdxfrwexportentities.cpp
     librecad/src/lib/filters/lc_filterdxfrwexportreconstruct.cpp
     librecad/src/lib/filters/lc_filterdxfrwentitywriters.cpp
@@ -1254,6 +1257,7 @@ set (SHARED_SOURCES
      ${LIBRECAD_DXFRW_FILTER_SOURCES}
      librecad/src/lib/filters/lc_filterdxfrwdetail.h
      librecad/src/lib/filters/lc_filterdxfrwdwgobjectrecords.h
+     librecad/src/lib/filters/lc_filterdxfrwdwgobjectwriter.h
      librecad/src/lib/filters/lc_filterdxfrwinsertattribsidecar.h
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h

@@ -658,6 +658,7 @@ HEADERS += \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/lc_filterdxfrwdetail.h \
     lib/filters/lc_filterdxfrwdwgobjectrecords.h \
+    lib/filters/lc_filterdxfrwdwgobjectwriter.h \
     lib/filters/lc_filterdxfrwinsertattribsidecar.h \
     lib/filters/lc_offsetcurvecarrier.h \
     lib/filters/lc_offsetimportsession.h \
@@ -1406,6 +1407,9 @@ SOURCES += \
     lib/filters/lc_filterdxfrwexportclasses.cpp \
     lib/filters/lc_filterdxfrwexporttables.cpp \
     lib/filters/lc_filterdxfrwexportobjects.cpp \
+    lib/filters/lc_filterdxfrwobjectreferences.cpp \
+    lib/filters/lc_filterdxfrwobjectreplay.cpp \
+    lib/filters/lc_filterdxfrwdwgclassobjects.cpp \
     lib/filters/lc_filterdxfrwexportentities.cpp \
     lib/filters/lc_filterdxfrwexportreconstruct.cpp \
     lib/filters/lc_filterdxfrwentitywriters.cpp \

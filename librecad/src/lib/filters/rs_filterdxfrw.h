@@ -2456,6 +2456,7 @@ protected:
                                  const std::string &rawLayerName);
 
 private:
+  struct DwgObjectWriter;
   static bool outputPublishGuard(void *context);
   bool verifyOutputTargetForPublication();
 

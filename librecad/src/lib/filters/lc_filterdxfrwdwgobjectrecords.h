@@ -9,6 +9,12 @@
 
 namespace LC_FilterDxfrwDetail {
 
+bool isVbaProjectRawObject(
+    const LC_DwgAdvancedMetadata::RawObjectRecord &record);
+bool canWriteDwgDictionaryRecord(
+    const LC_DwgAdvancedMetadata &metadata,
+    const LC_DwgAdvancedMetadata::DictionaryRecord &record,
+    DRW::Version version);
 bool isDwgSpaceBlockOwner(std::uint32_t handle);
 DRW_UnsupportedObject
 rawObjectFromMetadata(const LC_DwgAdvancedMetadata::RawObjectRecord &record);
