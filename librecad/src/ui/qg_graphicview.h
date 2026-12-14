@@ -99,6 +99,12 @@ public:
     void addRecentAction(QAction* q_action);
 
     QString device;
+    void setDeviceName(const QString& name) {
+        if (device != name) {
+            m_scroll = {};
+            device = name;
+        }
+    }
 
     void destroyMenu(const QString& activator);
     void setMenu(const QString& activator, QMenu* menu);
@@ -154,12 +160,16 @@ protected:
 	
 	RS2::RedrawMethod redrawMethod;
 		
-    //! Keep tracks of if we are currently doing a high-resolution scrolling
-    bool isSmoothScrolling;
-
     QMap<QString, QMenu*> menus;
 
 private:
+    struct TrackpadScroll {
+        bool phased = false;
+        bool smooth = false;
+        QPoint remainder;
+        Qt::Orientations inverted;
+    } m_scroll;
+    QPointF trackpadDelta(const QWheelEvent* event, bool zoom, Qt::Orientations inverted);
     void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
                               const QPoint& oldOffset, double oldScale);
     void addEditEntityEntry(QMouseEvent* event, QMenu& menu);

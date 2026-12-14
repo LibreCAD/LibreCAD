@@ -75,7 +75,7 @@ struct TrackpadFixture {
         view.move(4000, 4000);
         view.resize(800, 600);
         if (bars) view.addScrollbars();
-        view.device = "Trackpad";
+        view.setDeviceName("Trackpad");
     }
 };
 
@@ -1496,6 +1496,115 @@ private slots:
                 }
             }
         }
+    }
+
+    void trackpadScrollStreams()
+    {
+        TrackpadFixture f;
+        auto* view = &f.view;
+        auto* v = view;
+        auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+        const QPoint start = offset();
+        const QPoint angle(0, 120);
+        trackpadWheel(view, {4, 6}, angle);
+        trackpadWheel(view, {}, angle);
+        QVERIFY(offset() == start + QPoint(4, -36));
+
+        trackpadWheel(view, {3, 5}, angle, Qt::ScrollBegin);
+        trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+        trackpadWheel(view, {}, angle, Qt::ScrollMomentum);
+        QVERIFY(offset() == start + QPoint(7, -41));
+        trackpadWheel(view, {1, -1}, angle, Qt::ScrollEnd);
+        trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+        QVERIFY(offset() == start + QPoint(8, -70));
+
+        // Recover when the preceding gesture never supplied ScrollEnd.
+        for (auto phase : {Qt::NoScrollPhase, Qt::ScrollBegin}) {
+            trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+            const auto before = offset();
+            trackpadWheel(view, {}, angle, phase);
+            QVERIFY(offset() == before + QPoint(0, -30));
+        }
+        trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+        const auto before = offset();
+        view->setDeviceName("Mouse");
+        view->setDeviceName("Trackpad");
+        trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+        QVERIFY(offset() == before + QPoint(0, -30));
+    }
+
+    void trackpadSmallDeltas()
+    {
+        TrackpadFixture f;
+        auto* view = &f.view;
+        auto* v = view;
+        auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+        const auto start = offset();
+        const double scale = v->getFactor().x;
+        for (int sign : {1, -1}) {
+            const auto before = offset();
+            for (int i = 1; i <= 100; ++i) {
+                trackpadWheel(view, {}, {sign, -sign});
+                QVERIFY(offset() == before + QPoint(sign * (i / 4), sign * (i / 4)));
+            }
+            trackpadWheel(view, {}, {-100 * sign, 100 * sign});
+            QVERIFY(offset() == start);
+        }
+
+        trackpadWheel(view, {}, {3, -3});
+        trackpadWheel(view, {}, {-3, 3});
+        QVERIFY(offset() == start);
+        trackpadWheel(view, {}, {3, -3}, Qt::ScrollBegin);
+        trackpadWheel(view, {}, {}, Qt::ScrollEnd);
+        trackpadWheel(view, {}, {1, -1});
+        QVERIFY(offset() == start);
+        trackpadWheel(view, {}, {2, -2});
+        QFocusEvent lost(QEvent::FocusOut);
+        QApplication::sendEvent(view, &lost);
+        trackpadWheel(view, {}, {1, -1});
+        QVERIFY(offset() == start);
+
+        trackpadWheel(view, {8, 0}, {}, Qt::NoScrollPhase, Qt::ControlModifier);
+        QVERIFY(v->getFactor().x == scale);
+        QVERIFY(offset() == start);
+        trackpadWheel(view, {}, {0, -1}, Qt::NoScrollPhase, Qt::ControlModifier);
+        QVERIFY(qFuzzyCompare(v->getFactor().x / scale, 1.00125));
+        const auto afterZoom = offset();
+        trackpadWheel(view, {}, {3, -3});
+        QVERIFY(offset() == afterZoom);
+        trackpadWheel(view, {3, -2}, {}, Qt::NoScrollPhase, Qt::ShiftModifier | Qt::ControlModifier);
+        trackpadWheel(view, {}, {1, -1});
+        QVERIFY(offset() == afterZoom + QPoint(3, 2));
+    }
+
+    void trackpadControls()
+    {
+        const auto invert = [](int horizontal, int vertical, int zoom) {
+            auto group = RS_SETTINGS->beginGroupGuard("/Defaults");
+            RS_SETTINGS->writeEntry("/WheelScrollInvertH", horizontal);
+            RS_SETTINGS->writeEntry("/WheelScrollInvertV", vertical);
+            RS_SETTINGS->writeEntry("/InvertZoomDirection", zoom);
+        };
+        const auto restore = qScopeGuard([&] { invert(0, 0, 0); });
+        invert(1, 0, 1);
+        TrackpadFixture f;
+        auto* view = &f.view;
+        auto* v = view;
+        const double scale = v->getFactor().x;
+        const QPoint start(v->getOffsetX(), v->getOffsetY());
+        trackpadWheel(view, {4, -6}, {80, -120}, Qt::NoScrollPhase, Qt::ShiftModifier);
+        QVERIFY(QPoint(v->getOffsetX(), v->getOffsetY()) == start + QPoint(-4, 6));
+        trackpadWheel(view, {}, {0, 80}, Qt::NoScrollPhase, Qt::ControlModifier);
+        QVERIFY(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+
+        invert(0, 1, 0);
+        const QPoint before(v->getOffsetX(), v->getOffsetY());
+        trackpadWheel(view, {}, {16, -24});
+        QVERIFY(QPoint(v->getOffsetX(), v->getOffsetY()) == before + QPoint(4, -6));
+        view->setDeviceName("Mouse");
+        const double beforeWheel = v->getFactor().x;
+        trackpadWheel(view, {}, {0, 120});
+        QVERIFY(v->getFactor().x > beforeWheel);
     }
 
     void dwgSectionDefaults()

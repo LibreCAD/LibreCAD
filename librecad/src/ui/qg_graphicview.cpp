@@ -266,7 +266,6 @@ QG_GraphicView::QG_GraphicView(QWidget* parent, Qt::WindowFlags f, RS_Document* 
     ,curMagnifier(new QCursor(QPixmap(":ui/cur_glass_bmp.png"), CURSOR_SIZE, CURSOR_SIZE))
     ,curHand(new QCursor(QPixmap(":ui/cur_hand_bmp.png"), CURSOR_SIZE, CURSOR_SIZE))
     ,redrawMethod(RS2::RedrawAll)
-    ,isSmoothScrolling(false)
     , m_panData{std::make_unique<AutoPanData>()}
 {
     RS_DEBUG->print("QG_GraphicView::QG_GraphicView()..");
@@ -614,6 +613,9 @@ void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons b
 
 bool QG_GraphicView::event(QEvent *event)
 {
+    if (event->type() == QEvent::WindowDeactivate) {
+        m_scroll = {};
+    }
     if (event->type() == QEvent::NativeGesture) {
         QNativeGestureEvent *nge = static_cast<QNativeGestureEvent *>(event);
 
@@ -746,6 +748,7 @@ void QG_GraphicView::enterEvent(QEvent* e) {
 
 
 void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
+    m_scroll = {};
     QWidget::focusOutEvent(e);
 }
 
@@ -753,6 +756,46 @@ void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
 void QG_GraphicView::focusInEvent(QFocusEvent* e) {
     eventHandler->mouseEnterEvent();
     QWidget::focusInEvent(e);
+}
+
+QPointF QG_GraphicView::trackpadDelta(const QWheelEvent* event, bool zoom, Qt::Orientations inverted) {
+    const bool phased = event->phase() != Qt::NoScrollPhase;
+    if (event->phase() == Qt::ScrollBegin || phased != m_scroll.phased) {
+        m_scroll = {};
+        m_scroll.phased = phased;
+    }
+
+    // Ignore spurious angles on empty pixel updates only within a smooth gesture.
+    QPointF delta = event->pixelDelta();
+    if (zoom || !delta.isNull() || m_scroll.inverted != inverted) {
+        m_scroll.remainder = {};
+    }
+    m_scroll.inverted = inverted;
+    if (!delta.isNull()) {
+        m_scroll.smooth = phased;
+    }
+    else if (!m_scroll.smooth) {
+        if (zoom) {
+            delta.setY(event->angleDelta().y() / 4.0);
+        }
+        else {
+            // Four angle units per pixel. Preserve signed fractions on both axes.
+            auto accumulate = [](int angle, int& remainder) {
+                const qint64 total = qint64(angle) + remainder;
+                remainder = int(total % 4);
+                return int(total / 4);
+            };
+            delta.setX(accumulate(event->angleDelta().x(), m_scroll.remainder.rx()));
+            delta.setY(accumulate(event->angleDelta().y(), m_scroll.remainder.ry()));
+        }
+    }
+    if (event->phase() == Qt::ScrollEnd) {
+        m_scroll = {};
+    }
+    if (zoom) {
+        delta.setX(0);
+    }
+    return delta;
 }
 
 /**
@@ -776,56 +819,33 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 #endif
     RS_Vector mouse = toGraph(pos);
 
-    if (device == "Trackpad")
-    {
-        QPoint numPixels = e->pixelDelta();
-
-        // high-resolution scrolling triggers Pan instead of Zoom logic
-        isSmoothScrolling |= !numPixels.isNull();
-
-        if (isSmoothScrolling)
+    if (device == "Trackpad") {
+        const bool zoom = e->modifiers() == Qt::ControlModifier;
+        Qt::Orientations inverted;
+        bool invertZoom = false;
         {
-            if (e->phase() == Qt::ScrollEnd) isSmoothScrolling = false;
+            auto guard = RS_SETTINGS->beginGroupGuard("/Defaults");
+            if (zoom) {
+                invertZoom = RS_SETTINGS->readNumEntry("/InvertZoomDirection", 0) == 1;
+            }
+            else {
+                if (RS_SETTINGS->readNumEntry("/WheelScrollInvertH", 0) == 1) inverted |= Qt::Horizontal;
+                if (RS_SETTINGS->readNumEntry("/WheelScrollInvertV", 0) == 1) inverted |= Qt::Vertical;
+            }
         }
-        else // Trackpads that without high-resolution scrolling
-             // e.g. libinput-XWayland trackpads
-        {
-            numPixels = e->angleDelta() / 4;
-        }
-
-        if (!numPixels.isNull()) {
+        const QPointF delta = trackpadDelta(e, zoom, inverted);
+        if (!delta.isNull()) {
             const QPoint oldOffset(getOffsetX(), getOffsetY());
             const double oldScale = getFactor().x;
-            if (e->modifiers()==Qt::ControlModifier)
-            {
-                RS_SETTINGS->beginGroup("/Defaults");
-                bool invZoom = (RS_SETTINGS->readNumEntry("/InvertZoomDirection", 0) == 1);
-                RS_SETTINGS->endGroup();
-
-                // Hold ctrl to zoom. 1 % per pixel
-                double v = (invZoom) ? (numPixels.y() / zoomWheelDivisor) : (-numPixels.y() / zoomWheelDivisor);
-                RS2::ZoomDirection direction;
-                double factor;
-
-                if (v < 0) {
-                    direction = RS2::Out; factor = 1-v;
-                } else {
-                    direction = RS2::In;  factor = 1+v;
-                }
-
-                setCurrentAction(new RS_ActionZoomIn(*container, *this, direction,
-                                                     RS2::Both, &mouse, factor));
+            if (zoom) {
+                const double v = (invertZoom ? delta.y() : -delta.y()) / zoomWheelDivisor;
+                setCurrentAction(new RS_ActionZoomIn(*container, *this, v < 0 ? RS2::Out : RS2::In,
+                                                     RS2::Both, &mouse, 1.0 + std::abs(v)));
             }
-            else
-            {
-                RS_SETTINGS->beginGroup("/Defaults");
-                bool inv_h = (RS_SETTINGS->readNumEntry("/WheelScrollInvertH", 0) == 1);
-                bool inv_v = (RS_SETTINGS->readNumEntry("/WheelScrollInvertV", 0) == 1);
-                RS_SETTINGS->endGroup();
-
-                // Keep both axes in sync, even beyond the current scrollbar range.
-                const int dx = inv_h ? -toOffset(numPixels.x()) : toOffset(numPixels.x());
-                const int dy = inv_v ? -toOffset(numPixels.y()) : toOffset(numPixels.y());
+            else {
+                // Pan the viewport directly and keep both offsets representable.
+                const int dx = toOffset(inverted.testFlag(Qt::Horizontal) ? -delta.x() : delta.x());
+                const int dy = toOffset(inverted.testFlag(Qt::Vertical) ? -delta.y() : delta.y());
                 zoomPan(toOffset(double(oldOffset.x()) + dx) - oldOffset.x(),
                         oldOffset.y() - toOffset(double(oldOffset.y()) - dy));
             }
