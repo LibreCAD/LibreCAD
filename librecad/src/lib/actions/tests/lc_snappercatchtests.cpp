@@ -281,6 +281,8 @@ RS_Hatch* addSolidSquare(RS_Graphic& graphic, const RS_Vector& corner, const dou
 
 template <typename Action>
 void checkInitialSnapIndicator(ActionFixture<Action>& fixture, const int status) {
+    lc::test::SettingGuard lines{RS_SETTINGS, "Appearance", "indicator_lines_state"};
+    lines.set(true);
     fixture.m_action->init(status);
     const LC_MouseEvent event = eventAt(10.0, 20.0);
     fixture.m_action->updateSnapperAndCoordinateWidget(&event, status);
@@ -880,8 +882,6 @@ TEST_CASE("insert catching agrees with exhaustive geometry measurements", "[snap
 }
 
 TEST_CASE("Actions without an initial preview refresh the snap indicator", "[snap][cursor]") {
-    LC_SET_ONE("Appearance", "indicator_lines_state", true);
-
     SECTION("snake line") {
         ActionFixture<SnakeStartSnapProbe> fixture;
         checkInitialSnapIndicator(fixture, SnakeStartSnapProbe::SetStartPoint);
