@@ -1067,9 +1067,8 @@ void QG_GraphicView::wheelEvent(QWheelEvent* e) {
             }
         }*/
 
-    if (scroll && m_scrollbars) {
-        // pan the viewport with the direction the scrollbars used to give (issue #479);
-        // a bar is bounded, panning is not (#2945)
+    if (scroll) {
+        // Pan the viewport directly, even when the drawing has no scrollbars.
         int delta = 0;
 
         switch (direction) {
