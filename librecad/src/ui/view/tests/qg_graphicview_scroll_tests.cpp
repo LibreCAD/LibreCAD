@@ -830,8 +830,29 @@ TEST_CASE("Pinch and modified scroll keep the same point under the cursor in eve
                     if (native) pinch(f.view, 0.1, pos);
                     else trackpadWheel(f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
                     CHECK(f.factor() / scale == Approx(1.1));
-                    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0);
-                    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0);
+                    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+                    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
+                    // Each increment is too small to round independently. Reverse it
+                    // with the reciprocal multiplier, including the final scroll packet.
+                    CountingListener listener;
+                    v->addViewportListener(&listener);
+                    for (int sign : {1, -1}) {
+                        for (int i = 0; i < 40; ++i) {
+                            if (native) {
+                                pinch(f.view, sign > 0 ? 0.005 : -0.005 / 1.005, pos);
+                            }
+                            else {
+                                const auto phase = sign < 0 && i == 39 ? Qt::ScrollEnd : Qt::ScrollUpdate;
+                                trackpadWheel(f.view, {0, -sign}, {}, phase, Qt::ControlModifier, pos);
+                            }
+                        }
+                        const double expected = sign > 0 ? 1.1 * std::pow(1.005, 40) : 1.1;
+                        CHECK(f.factor() / scale == Approx(expected));
+                        CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+                        CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
+                    }
+                    v->removeViewportListener(&listener);
+                    CHECK(listener.changed == 80);
                 }
             }
         }
@@ -854,6 +875,8 @@ TEST_CASE("Trackpad pixel scrolling suppresses phantom angles only within the sa
     CHECK(offset() == start + QPoint(4, -36));
 
     trackpadWheel(view, {3, 5}, angle, Qt::ScrollBegin);
+    pinch(view, 0, {207, 151}, Qt::BeginNativeGesture);
+    pinch(view, 0, {207, 151}, Qt::EndNativeGesture);
     trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
     trackpadWheel(view, {}, angle, Qt::ScrollMomentum);
     CHECK(offset() == start + QPoint(7, -41));
@@ -995,8 +1018,8 @@ TEST_CASE("Native zoom uses signed increments and ignores invalid or unrelated g
     const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
     pinch(view, -0.1, pos);
     CHECK(qFuzzyCompare(v->getFactor().x / scale, 0.9));
-    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0);
-    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0);
+    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
 }
 
 TEST_CASE("Trackpad navigation leaves a pending default drag alone", "[navigation][touchpad]") {

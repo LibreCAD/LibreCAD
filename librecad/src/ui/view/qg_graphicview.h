@@ -214,8 +214,8 @@ signals:
     void xbutton1_released();
     void gridStatusChanged(QString);
 private:
-    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
-                              const QPoint& oldOffset, double oldScale);
+    void zoomAtPointer(const QPointF& pos, double ratio, Qt::MouseButtons buttons);
+    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons);
     QString m_device;
     QList<QAction*> m_recentActions;
 
@@ -242,6 +242,7 @@ private:
         bool phased = false;
         bool smooth = false;
         QPoint remainder;
+        QPointF zoomRemainder;
         qint64 source = -1;
     } m_scroll;
     QPointF trackpadDelta(const QWheelEvent* event, bool zoom);
