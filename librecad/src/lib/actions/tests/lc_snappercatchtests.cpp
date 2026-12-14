@@ -38,11 +38,13 @@
 #include "lc_action_draw_rectangle_2points.h"
 #include "lc_action_modify_line_gap.h"
 #include "lc_action_modify_round.h"
+#include "lc_action_modify_stretch.h"
 #include "lc_action_modify_trim_amount.h"
 #include "lc_action_polyline_arcs_to_lines.h"
 #include "lc_action_spline_from_polyline.h"
 #include "lc_actiontestsupport.h"
 #include "lc_containertraverser.h"
+#include "lc_cursoroverlayinfo.h"
 #include "lc_graphicviewrenderer.h"
 #include "lc_hyperbola.h"
 #include "lc_highlight.h"
@@ -255,7 +257,8 @@ RS_Insert* addMeasuredInsert(RS_Graphic& graphic, const std::shared_ptr<Geometry
     return addInsert(graphic, block->getName(), RS_Vector(0.0, 0.0));
 }
 
-void hoverAt(ActionFixture<HoverProbe>& fixture, const RS_Vector& point,
+template <typename Action>
+void hoverAt(ActionFixture<Action>& fixture, const RS_Vector& point,
              Qt::KeyboardModifiers modifiers = Qt::NoModifier) {
     auto* viewport = fixture.m_view.getViewPort();
     const QPointF gui(viewport->toGuiX(point.x), viewport->toGuiY(point.y));
@@ -281,6 +284,8 @@ RS_Hatch* addSolidSquare(RS_Graphic& graphic, const RS_Vector& corner, const dou
 
 template <typename Action>
 void checkInitialSnapIndicator(ActionFixture<Action>& fixture, const int status) {
+    lc::test::SettingGuard lines{RS_SETTINGS, "Appearance", "indicator_lines_state"};
+    lines.set(true);
     fixture.m_action->init(status);
     const LC_MouseEvent event = eventAt(10.0, 20.0);
     fixture.m_action->updateSnapperAndCoordinateWidget(&event, status);
@@ -525,6 +530,62 @@ TEST_CASE("hover cache recovers after inherited highlight cleanup", "[hover][sna
     hoverAt(f, RS_Vector(1.0, 0.0));
     REQUIRE(f.m_action->m_highlight->count() == 1);
     CHECK(f.m_action->m_highlight->entityAt(0)->getId() != previousId);
+}
+
+TEST_CASE("Stretch snaps the displacement but leaves the selection window free", "[snap][stretch][issue3173]") {
+    ActionFixture<LC_ActionModifyStretch> f;
+    auto* viewport = f.m_view.getViewPort();
+    viewport->justSetOffsetAndFactor(0, 0, 1.0);
+    auto* prefs = f.m_view.getInfoCursorOverlayPreferences();
+    prefs->enabled = true;
+    prefs->showSnapType = true;
+    prefs->showEntityInfoOnModification = false;
+    // Both ends of the diagonal are just outside the window and would attract its corners.
+    auto* diagonal = addLine(f.m_graphic, {99., 99.}, {141., 141.});
+    auto* line = addLine(f.m_graphic, {120., 120.}, {200., 120.});
+    f.m_action->init(0);
+    RS_SnapMode mode;
+    mode.snapEndpoint = true;
+    mode.snapVisual = true;
+    f.m_action->setSnapMode(mode);
+
+    const auto click = [&](const RS_Vector& point, bool corner) {
+        const QPointF gui(viewport->toGuiX(point.x), viewport->toGuiY(point.y));
+        QMouseEvent down(QEvent::MouseButtonPress, gui, gui, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        f.m_action->mousePressEvent(&down);
+        if (corner) {
+            auto* cursor = dynamic_cast<LC_OverlayInfoCursor*>(viewport->getOverlaysDrawablesContainer(RS2::InfoCursor)->first());
+            REQUIRE(cursor != nullptr);
+            CHECK(cursor->getData()->getZone2().isEmpty());
+        }
+        QMouseEvent event(QEvent::MouseButtonRelease, gui, gui, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+        f.m_action->mouseReleaseEvent(&event);
+    };
+    const RS_Vector first(100., 100.);
+    const RS_Vector second(140., 140.);
+    CHECK_FALSE(f.m_action->isVisualSnapApplicable());
+    click(first, true);
+    CHECK_FALSE(f.m_action->isVisualSnapApplicable());
+    hoverAt(f, second);
+    auto* preview = viewport->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+    preview->calculateBorders();
+    CHECK(preview->getMin() == first);
+    CHECK(preview->getMax() == second);
+    CHECK(viewport->getOverlaysDrawablesContainer(RS2::Snapper)->first() == nullptr);
+    click(second, true);
+    CHECK_FALSE(f.m_action->hasVisualSnap());
+
+    // Pick near the same two endpoints to stretch by the diagonal's exact displacement.
+    CHECK(f.m_action->isVisualSnapApplicable());
+    click({98., 100.}, false);
+    CHECK(viewport->getRelativeZero() == diagonal->getStartpoint());
+    CHECK(f.m_action->isVisualSnapApplicable());
+    click({142., 140.}, false);
+    CHECK_FALSE(diagonal->isDeleted());
+    CHECK(line->isDeleted());
+    REQUIRE(f.m_graphic.count() == 3);
+    CHECK(f.m_graphic.lastEntity()->getStartpoint() == RS_Vector(162., 162.));
+    CHECK(f.m_graphic.lastEntity()->getEndpoint() == line->getEndpoint());
 }
 
 TEST_CASE("direct drag source respects the enabled snap modes", "[snap][drag][issue3127]") {
@@ -880,8 +941,6 @@ TEST_CASE("insert catching agrees with exhaustive geometry measurements", "[snap
 }
 
 TEST_CASE("Actions without an initial preview refresh the snap indicator", "[snap][cursor]") {
-    LC_SET_ONE("Appearance", "indicator_lines_state", true);
-
     SECTION("snake line") {
         ActionFixture<SnakeStartSnapProbe> fixture;
         checkInitialSnapIndicator(fixture, SnakeStartSnapProbe::SetStartPoint);

@@ -27,6 +27,7 @@
 #include "lc_action_modify_stretch.h"
 
 #include "lc_actioninfomessagebuilder.h"
+#include "lc_cursoroverlayinfo.h"
 #include "lc_stretch_options_filler.h"
 #include "lc_stretch_options_widget.h"
 #include "rs_document.h"
@@ -60,7 +61,7 @@ void LC_ActionModifyStretch::doLoadOptions() {
 }
 
 bool LC_ActionModifyStretch::isInVisualSnapStatus(int status) {
-    return (status == SetReferencePoint) || (status == SetTargetPoint) || (status == SetFirstCorner) || (status == SetSecondCorner);
+    return (status == SetReferencePoint) || (status == SetTargetPoint);
 }
 
 void LC_ActionModifyStretch::init(const int status) {
@@ -104,15 +105,23 @@ void LC_ActionModifyStretch::doTriggerCompletion([[maybe_unused]]bool success) {
     }
 }
 
+void LC_ActionModifyStretch::updateWindowCursor(const RS_Vector& point) const {
+    // The preview action has already displayed the snapped position and snap type.
+    updateCoordinateWidgetByRelZero(point);
+    if (m_infoCursorOverlayPrefs->enabled) {
+        m_infoCursorOverlayData->setZone2({});
+        forceUpdateInfoCursor(point);
+    }
+}
+
 void LC_ActionModifyStretch::onMouseMoveEvent(const int status, const LC_MouseEvent* e) {
     RS_Vector mouse = e->snapPoint;
     switch (status) {
-        case SetFirstCorner: {
-            break;
-        }
+        case SetFirstCorner:
         case SetSecondCorner: {
-            if (m_actionData->firstCorner.valid) {
-                m_actionData->secondCorner = e->snapPoint;
+            updateWindowCursor(e->graphPoint);
+            if (status == SetSecondCorner && m_actionData->firstCorner.valid) {
+                m_actionData->secondCorner = e->graphPoint;
                 previewStretchRect(false);
                 if (isInfoCursorForModificationEnabled()) {
                     msg(tr("Stretch")).vector(tr("Start Corner:"), m_actionData->firstCorner).vector(
@@ -175,9 +184,19 @@ void LC_ActionModifyStretch::previewStretchRect(const bool selected) const {
     }
 }
 
-void LC_ActionModifyStretch::onMouseLeftButtonRelease([[maybe_unused]] const int status, const LC_MouseEvent* e) {
-    if (status == SetTargetPoint){
-        const RS_Vector mouse= getSnapAngleAwarePoint(e, m_actionData->referencePoint, e->snapPoint);
+void LC_ActionModifyStretch::onMouseLeftButtonPress(const int status, const LC_MouseEvent* e) {
+    if (status == SetFirstCorner || status == SetSecondCorner) {
+        updateWindowCursor(e->graphPoint);
+    }
+}
+
+void LC_ActionModifyStretch::onMouseLeftButtonRelease(const int status, const LC_MouseEvent* e) {
+    if (status == SetFirstCorner || status == SetSecondCorner) {
+        updateWindowCursor(e->graphPoint);
+        fireCoordinateEvent(e->graphPoint);
+    }
+    else if (status == SetTargetPoint) {
+        const RS_Vector mouse = getSnapAngleAwarePoint(e, m_actionData->referencePoint, e->snapPoint);
         fireCoordinateEvent(mouse);
     }
     else {
@@ -194,13 +213,11 @@ void LC_ActionModifyStretch::onCoordinateEvent(const int status,  [[maybe_unused
     switch (status) {
         case SetFirstCorner: {
             m_actionData->firstCorner = coord;
-            addSnappedPointToVisualSnap(coord);
             setStatus(SetSecondCorner);
             break;
         }
         case SetSecondCorner: {
             m_actionData->secondCorner = coord;
-            addSnappedPointToVisualSnap(coord);
             deletePreview();
             setStatus(SetReferencePoint);
             break;
