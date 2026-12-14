@@ -3,6 +3,18 @@
 
 #include "lc_dxf_closed_spline_fixture.h"
 
+namespace {
+SplineFormats fitSplineFormats() {
+  return {
+      {RS2::FormatDXFRW, "dxf"},
+#ifdef DWGSUPPORT
+      {RS2::FormatDWG, "dwg-r2000"},
+      {RS2::FormatDWG2018, "dwg-r2018"},
+#endif
+  };
+}
+} // namespace
+
 TEST_CASE("Tangent-constrained quadratic SPLINE keeps its explicit control net",
           "[dxf][filter][spline][fit-points][control-net]") {
   ensureSettings();
@@ -90,13 +102,7 @@ TEST_CASE("Cubic fit-point SPLINE intent survives file round trips",
   checkSameVectors(sourceSpline->getData().fitPoints, source.m_fitPoints);
   CHECK(std::abs(sourceSpline->getData().fitTolerance - 1.0e-10) < 1.0e-20);
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = fitSplineFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("cubic_fit_point_" + suffix);
@@ -150,13 +156,7 @@ TEST_CASE("Coherent cubic SPLINE control and fit lists retain fit intent",
   RS_Spline *imported = onlySpline(graphic);
   checkSameVectors(imported->getData().fitPoints, source.m_fitPoints);
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = fitSplineFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("cubic_fit_point_both_lists_" + suffix);
@@ -195,13 +195,7 @@ TEST_CASE("Closed cubic fit SPLINE safely round-trips as a control net",
   REQUIRE(imported->isClosed());
   const auto sourceCurve = splineCurve(*imported, 100);
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = fitSplineFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("closed_cubic_fit_point_" + suffix);
@@ -335,14 +329,7 @@ TEST_CASE("One-ULP cubic weight and knot edits survive DXF and DWG save and reop
   const double expectedWeight = spline->getData().weights[1];
   const double expectedKnot = spline->getData().knotslist[4];
   CHECK(spline->getData().fitPoints.empty() != noEdit);
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"}, {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"}, {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"}, {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("tiny_weight_knot_fit_" + suffix);
@@ -382,17 +369,7 @@ TEST_CASE("Tangent-constrained cubic fit SPLINE preserves its verified DWG fit r
   REQUIRE(sourceSpline->getData().fitTangentsConstrained);
   const auto sourceCurve = splineCurve(*sourceSpline, 100);
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("tangent_cubic_fit_point_" + suffix);

@@ -280,17 +280,7 @@ TEST_CASE("High-degree rational open splines survive DXF and DWG round trips",
         {-7, 19}},
        {0, 0, 0, 0, 0, 0, 0, 0.45, 1, 1, 1, 1, 1, 1, 1}},
   };
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const Layout &layout : layouts) {
     INFO("degree " << layout.degree);
     RS_SplineData data{layout.degree, false};
@@ -393,14 +383,7 @@ TEST_CASE(
         {-7, 19}},
        {0, 0, 0, 0, 0, 0, 0, 0.45, 1, 1, 1, 1, 1, 1, 1}},
   };
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},     {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"}, {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"}, {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const Layout &layout : layouts) {
     INFO(layout.name);
     RS_Spline open{nullptr, RS_SplineData{layout.degree, false}};
@@ -516,17 +499,7 @@ TEST_CASE("Edited closed wrapped splines survive file save and reopen",
        nonuniform.knotslist[12] + 0.5},
       {"noncanonical-tail", noncanonical, 10, 15.25},
   };
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
 
   for (const EditCase &edit : cases) {
     INFO(edit.name << " stored knot " << edit.index);
@@ -892,17 +865,7 @@ TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
   checkSameVectors(sourcePoints->getData().splinePoints, source.m_fitPoints);
   CHECK(std::abs(sourcePoints->getData().fitTolerance - 1.0e-10) < 1.0e-20);
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("fit_point_" + suffix);
@@ -967,17 +930,7 @@ TEST_CASE("Tangent-constrained quadratic fit SPLINE preserves DXF fit data and D
     sourceCurve.push_back(jet.point);
   }
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},
-#ifdef DWGSUPPORT
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-#endif
-  };
+  const auto formats = splineRoundTripFormats();
   for (const auto &[format, suffix] : formats) {
     INFO(suffix);
     const std::string path = tempPath("tangent_quadratic_fit_point_" + suffix);

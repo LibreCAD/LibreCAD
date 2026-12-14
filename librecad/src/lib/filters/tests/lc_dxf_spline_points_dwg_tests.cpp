@@ -17,14 +17,7 @@ TEST_CASE("DWG preserves tangent-constrained spline-points as exact control spli
        {5.0, 4.0}, {6.0, 3.0}, {8.0, 0.0}},
   };
 
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineDwgFormats();
   for (const int tangentMode : {0, 1, 2}) {
     const bool constrainStart = tangentMode != 2;
     const bool constrainEnd = tangentMode != 1;
@@ -110,14 +103,7 @@ TEST_CASE("DWG preserves tangent-constrained spline-points as exact control spli
 TEST_CASE("DWG round-trips closed spline-points control geometry",
           "[dwg][filter][spline-points][closed][roundtrip]") {
   ensureSettings();
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineDwgFormats();
   for (const auto& controlPoints : closedSplinePointControlSets()) {
     INFO(controlPoints.size());
     LC_SplinePointsData data{true, true};
@@ -195,14 +181,7 @@ TEST_CASE("DWG round-trips closed spline-points control geometry",
 TEST_CASE("DWG round-trips both pieces of a cut spline-points curve",
           "[dwg][filter][spline-points][cut][roundtrip]") {
   ensureSettings();
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineDwgFormats();
   const auto sample = [](const LC_SplinePoints& spline) {
     std::vector<RS_Vector> points;
     const double end = static_cast<double>(spline.getSegmentCount());
@@ -295,14 +274,7 @@ TEST_CASE("DWG round-trips both pieces of a cut spline-points curve",
 TEST_CASE("DWG round-trips a closed spline-points curve cut at its seam",
           "[dwg][filter][spline-points][closed][cut][roundtrip]") {
   ensureSettings();
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineDwgFormats();
   const std::array<double, 3> cutFractions{0.25, 0.5, 0.75};
   const auto sample = [](const LC_SplinePoints& spline) {
     std::vector<RS_Vector> points;
@@ -374,14 +346,7 @@ TEST_CASE("DWG round-trips a closed spline-points curve cut at its seam",
 TEST_CASE("DWG writes cut fit-point splines from their authoritative control nets",
           "[dwg][filter][spline-points][fit-points][cut][roundtrip]") {
   ensureSettings();
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"},
-      {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"},
-      {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineDwgFormats();
   const std::vector<std::vector<RS_Vector>> fitPointSets{
       {{0.0, 0.0}, {2.0, 4.0}, {6.0, -1.0}, {10.0, 1.0}},
       {{0.0, 0.0}, {2.0, 4.0}, {5.0, -1.0}, {8.0, 3.0}, {11.0, 0.0}},
@@ -761,12 +726,7 @@ TEST_CASE(
     "Closed fit-point spline-points preserve geometry in file round trips",
     "[dxf][dwg][filter][spline-points][fit-points][closed][roundtrip]") {
   ensureSettings();
-  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
-      {RS2::FormatDXFRW, "dxf"},         {RS2::FormatDWG, "dwg-r2000"},
-      {RS2::FormatDWG2004, "dwg-r2004"}, {RS2::FormatDWG2007, "dwg-r2007"},
-      {RS2::FormatDWG2010, "dwg-r2010"}, {RS2::FormatDWG2013, "dwg-r2013"},
-      {RS2::FormatDWG2018, "dwg-r2018"},
-  };
+  const auto formats = splineRoundTripFormats();
   LC_SplinePointsData data{true, false};
   data.splinePoints = {
       {0.0, 0.0}, {3.0, -1.0}, {5.0, 2.0}, {3.0, 5.0}, {-1.0, 3.0}};

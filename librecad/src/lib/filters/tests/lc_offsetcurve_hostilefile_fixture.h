@@ -177,6 +177,24 @@ double periodicSplineGeometryTolerance(const RS_SplineData& expected,
            8.0 * std::numeric_limits<double>::epsilon() * coordinateScale;
 }
 
+inline RS_SplineData asymmetricRationalSpline(const std::size_t degree) {
+    constexpr std::array<double, 8> yValues{0.0, 1.5, -.4, 2.2, .3, 1.1, -1.0, .5};
+    constexpr std::array<double, 8> weights{.7, 1.5, .6, 1.8, .85, 1.3, 2.0, .9};
+    RS_SplineData data;
+    data.degree = degree;
+    data.type = RS_SplineData::SplineType::ClampedOpen;
+    data.savedOpenType = data.type;
+    for (std::size_t i = 0; i <= degree + 1; ++i) {
+        data.controlPoints.emplace_back(.8 * static_cast<double>(i) + .04 * (i % 2),
+                                        yValues[i]);
+        data.weights.push_back(weights[i]);
+    }
+    data.knotslist.insert(data.knotslist.end(), degree + 1, 0.0);
+    data.knotslist.push_back(degree == 4 ? .3 : .62);
+    data.knotslist.insert(data.knotslist.end(), degree + 1, 1.0);
+    return data;
+}
+
 struct Setup {
     const bool ready{lc::test::ensureSettings()};
     lc::test::QuietLog quiet;
