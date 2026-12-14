@@ -306,7 +306,7 @@ QG_GraphicView::QG_GraphicView(QWidget* parent, RS_Document* doc, LC_ActionConte
       m_cursorDel(new QCursor(QPixmap(":cursors/cur_del_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_cursorSelect(new QCursor(QPixmap(":cursors/cur_select_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_cursorMagnifier(new QCursor(QPixmap(":cursors/cur_glass_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
-      m_cursorHand(new QCursor(QPixmap(":cursors/cur_hand_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)), m_isSmoothScrolling(false),
+      m_cursorHand(new QCursor(QPixmap(":cursors/cur_hand_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_ucsMarkOptions{std::make_unique<LC_UCSMarkOptions>()}, m_panData{std::make_unique<AutoPanData>()},
       m_ucsHighlightData{std::make_unique<UCSHighlightData>()} {
     RS_DEBUG->print("QG_GraphicView::QG_GraphicView()..");
@@ -723,6 +723,9 @@ void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons b
 }
 
 bool QG_GraphicView::event(QEvent* event) {
+    if (event->type() == QEvent::WindowDeactivate) {
+        m_scroll = {};
+    }
     if (event->type() == QEvent::NativeGesture) {
         const auto* nge = static_cast<QNativeGestureEvent*>(event);
 
@@ -889,12 +892,54 @@ void QG_GraphicView::enterEvent(QEvent* e) {
 }
 
 void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
+    m_scroll = {};
     QWidget::focusOutEvent(e);
 }
 
 void QG_GraphicView::focusInEvent(QFocusEvent* e) {
     getEventHandler()->mouseEnterEvent();
     QWidget::focusInEvent(e);
+}
+
+QPointF QG_GraphicView::trackpadDelta(const QWheelEvent* event, bool zoom) {
+    const bool phased = event->phase() != Qt::NoScrollPhase;
+    const auto source = event->device() ? event->device()->systemId() : -1;
+    if (event->phase() == Qt::ScrollBegin || phased != m_scroll.phased || source != m_scroll.source) {
+        m_scroll = {};
+        m_scroll.phased = phased;
+        m_scroll.source = source;
+    }
+
+    // Ignore spurious angles on empty pixel updates only within a smooth gesture.
+    QPointF delta = event->pixelDelta();
+    if (zoom || !delta.isNull()) {
+        m_scroll.remainder = {};
+    }
+    if (!delta.isNull()) {
+        m_scroll.smooth = phased;
+    }
+    else if (!m_scroll.smooth) {
+        if (zoom) {
+            delta.setY(event->angleDelta().y() / 4.0);
+        }
+        else {
+            // Four angle units per pixel. Preserve signed fractions on both axes.
+            auto accumulate = [](int angle, int& remainder) {
+                const qint64 total = qint64(angle) + remainder;
+                remainder = int(total % 4);
+                return int(total / 4);
+            };
+            delta.setX(accumulate(event->angleDelta().x(), m_scroll.remainder.rx()));
+            delta.setY(accumulate(event->angleDelta().y(), m_scroll.remainder.ry()));
+        }
+    }
+    if (event->phase() == Qt::ScrollEnd) {
+        m_scroll = {};
+    }
+    if (zoom) {
+        delta.setX(0);
+    }
+    return delta;
 }
 
 /**
@@ -921,45 +966,21 @@ void QG_GraphicView::wheelEvent(QWheelEvent* e) {
 #endif
 
     if (m_device == "Trackpad") {
-        QPoint numPixels = e->pixelDelta();
-
-        // high-resolution scrolling triggers Pan instead of Zoom logic
-        m_isSmoothScrolling |= !numPixels.isNull();
-
-        if (m_isSmoothScrolling) {
-            if (e->phase() == Qt::ScrollEnd) {
-                m_isSmoothScrolling = false;
-            }
-        }
-        else // Trackpads that without high-resolution scrolling
-        // e.g. libinput-XWayland trackpads
-        {
-            numPixels = e->angleDelta() / 4;
-        }
-
-        if (!numPixels.isNull()) {
+        const bool zoom = e->modifiers() == Qt::ControlModifier;
+        const QPointF delta = trackpadDelta(e, zoom);
+        if (!delta.isNull()) {
             const QPoint oldOffset(getViewPort()->getOffsetX(), getViewPort()->getOffsetY());
             const double oldScale = getViewPort()->getFactor().x;
-            if (e->modifiers() == Qt::ControlModifier) {
-                // Hold ctrl to zoom. 1 % per pixel
-                const double v = (m_invertZoomDirection) ? (numPixels.y() / ZOOM_WHEEL_DIVISOR) : (-numPixels.y() / ZOOM_WHEEL_DIVISOR);
-                RS2::ZoomDirection direction;
-                if (v < 0) {
-                    direction = RS2::Out;
-                }
-                else {
-                    direction = RS2::In;
-                }
-
-                const double zoomFact = 1. + std::abs(v);
-                doZoom(direction, mouse, zoomFact);
+            if (zoom) {
+                const double v = (m_invertZoomDirection ? delta.y() : -delta.y()) / ZOOM_WHEEL_DIVISOR;
+                doZoom(v < 0 ? RS2::Out : RS2::In, mouse, 1.0 + std::abs(v));
             }
             else {
-                const int hDelta = (m_invertHorizontalScroll) ? -numPixels.x() : numPixels.x();
-                const int vDelta = (m_invertVerticalScroll) ? -numPixels.y() : numPixels.y();
-
-                // pan the viewport, not the scrollbars: a bar is bounded, panning is not (#2945)
-                getViewPort()->zoomPan(hDelta, vDelta);
+                // Pan the viewport directly and keep both offsets representable.
+                const int dx = LC_ViewMath::saturatingRound(m_invertHorizontalScroll ? -delta.x() : delta.x());
+                const int dy = LC_ViewMath::saturatingRound(m_invertVerticalScroll ? -delta.y() : delta.y());
+                getViewPort()->zoomPan(LC_ViewMath::saturatingRound(double(oldOffset.x()) + dx) - oldOffset.x(),
+                                       oldOffset.y() - LC_ViewMath::saturatingRound(double(oldOffset.y()) - dy));
             }
             redraw();
             refreshStretchWindow(uiEventPosition, e->buttons(), oldOffset, oldScale);
@@ -1589,6 +1610,7 @@ void QG_GraphicView::paintEvent(QPaintEvent*) {
 
 void QG_GraphicView::loadSettings() {
     RS_GraphicView::loadSettings();
+    m_scroll = {};
 
     {
         LC_GROUP_GUARD("Appearance");

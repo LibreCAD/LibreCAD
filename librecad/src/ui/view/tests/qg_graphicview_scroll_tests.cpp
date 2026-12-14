@@ -826,3 +826,124 @@ TEST_CASE("Pinch and modified scroll keep the same point under the cursor in eve
         }
     }
 }
+
+TEST_CASE("Trackpad pixel scrolling suppresses phantom angles only within the same gesture", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+    const QPoint start = offset();
+    const QPoint angle(0, 120);
+    trackpadWheel(view, {4, 6}, angle);
+    trackpadWheel(view, {}, angle);
+    CHECK(offset() == start + QPoint(4, -36));
+
+    trackpadWheel(view, {3, 5}, angle, Qt::ScrollBegin);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    trackpadWheel(view, {}, angle, Qt::ScrollMomentum);
+    CHECK(offset() == start + QPoint(7, -41));
+    trackpadWheel(view, {1, -1}, angle, Qt::ScrollEnd);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == start + QPoint(8, -70));
+
+    // Recover when the preceding gesture never supplied ScrollEnd.
+    for (auto phase : {Qt::NoScrollPhase, Qt::ScrollBegin}) {
+        trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+        const auto before = offset();
+        trackpadWheel(view, {}, angle, phase);
+        CHECK(offset() == before + QPoint(0, -30));
+    }
+    trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+    const auto before = offset();
+    view->setDeviceName("Mouse");
+    view->setDeviceName("Trackpad");
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == before + QPoint(0, -30));
+
+    QPointingDevice pad("Trackpad", 42, QInputDevice::DeviceType::TouchPad, QPointingDevice::PointerType::Finger,
+                        QInputDevice::Capability::Position, 5, 0);
+    trackpadWheel(view, {1, 0}, angle, Qt::ScrollUpdate, Qt::NoModifier, {207, 151}, &pad);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == before + QPoint(1, -60));
+}
+
+TEST_CASE("Small Trackpad angles accumulate per axis and never leak into zoom", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+    const auto start = offset();
+    const double scale = v->getFactor().x;
+    for (int sign : {1, -1}) {
+        const auto before = offset();
+        for (int i = 1; i <= 100; ++i) {
+            trackpadWheel(view, {}, {sign, -sign});
+            CHECK(offset() == before + QPoint(sign * (i / 4), sign * (i / 4)));
+        }
+        trackpadWheel(view, {}, {-100 * sign, 100 * sign});
+        CHECK(offset() == start);
+    }
+
+    trackpadWheel(view, {}, {3, -3});
+    trackpadWheel(view, {}, {-3, 3});
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {3, -3}, Qt::ScrollBegin);
+    trackpadWheel(view, {}, {}, Qt::ScrollEnd);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {2, -2});
+    QFocusEvent lost(QEvent::FocusOut);
+    QApplication::sendEvent(view, &lost);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == start);
+
+    trackpadWheel(view, {8, 0}, {}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(v->getFactor().x == scale);
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {0, -1}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.00125));
+    const auto afterZoom = offset();
+    trackpadWheel(view, {}, {3, -3});
+    CHECK(offset() == afterZoom);
+    trackpadWheel(view, {3, -2}, {}, Qt::NoScrollPhase, Qt::ShiftModifier | Qt::ControlModifier);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == afterZoom + QPoint(3, 2));
+}
+
+TEST_CASE("Trackpad inversion and modifier rules preserve ordinary wheel zoom", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    settings.horizontal.set(true);
+    settings.zoom.set(true);
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    const double scale = v->getFactor().x;
+    const QPoint start(v->getOffsetX(), v->getOffsetY());
+    trackpadWheel(view, {4, -6}, {80, -120}, Qt::NoScrollPhase, Qt::ShiftModifier);
+    CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == start + QPoint(-4, 6));
+    trackpadWheel(view, {}, {0, 80}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+
+    settings.horizontal.set(false);
+    settings.vertical.set(true);
+    settings.zoom.set(false);
+    view->loadSettings();
+    const QPoint before(v->getOffsetX(), v->getOffsetY());
+    trackpadWheel(view, {}, {16, -24});
+    CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == before + QPoint(4, -6));
+    view->setDeviceName("Mouse");
+    const double beforeWheel = v->getFactor().x;
+    trackpadWheel(view, {}, {0, 120});
+    CHECK(v->getFactor().x > beforeWheel);
+}
