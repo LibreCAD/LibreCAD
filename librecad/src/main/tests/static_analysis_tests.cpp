@@ -41,6 +41,7 @@
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
+#include "rs_actionmodifystretch.h"
 #include "rs_block.h"
 #include "rs_circle.h"
 #include "rs_coordinateevent.h"
@@ -1284,6 +1285,49 @@ private slots:
         // line 1 is still chosen
         send(QEvent::MouseButtonRelease, Qt::LeftButton, {50, 40});
         QCOMPARE(action.getStatus(), int(LineJoinAction::ResolveFirstLineTrim));
+    }
+
+    void stretchSnapsOnlyTheDisplacement()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        // Both ends of the diagonal are just outside the window and attract its corners (#3173).
+        auto* diagonal = new RS_Line(&graphic, RS_LineData({99, 99}, {141, 141}));
+        auto* line = new RS_Line(&graphic, RS_LineData({120, 120}, {200, 120}));
+        graphic.addEntity(diagonal);
+        graphic.addEntity(line);
+        RS_StaticGraphicView view(300, 300, nullptr);
+        view.setContainer(&graphic);
+        RS_SnapMode mode;
+        mode.snapEndpoint = true;
+        view.setDefaultSnapMode(mode);
+        RS_ActionModifyStretch action(graphic, view);
+        action.init();
+        auto send = [&](const RS_Vector& point, Qt::MouseButton button = Qt::LeftButton) {
+            const RS_Vector pos = view.toGui(point);
+            const auto type = button == Qt::NoButton ? QEvent::MouseMove : QEvent::MouseButtonRelease;
+            QMouseEvent event(type, QPointF(pos.x, pos.y), button, Qt::NoButton, Qt::NoModifier);
+            if (type == QEvent::MouseMove) action.mouseMoveEvent(&event);
+            else action.mouseReleaseEvent(&event);
+        };
+
+        send({100, 100});
+        send({140, 140}, Qt::NoButton);
+        auto* preview = view.getOverlayContainer(RS2::ActionPreviewEntity);
+        preview->calculateBorders();
+        QVERIFY(preview->getMin().distanceTo({100, 100}) < RS_TOLERANCE);
+        QVERIFY(preview->getMax().distanceTo({140, 140}) < RS_TOLERANCE);
+        send({140, 140});
+
+        // The same endpoints should snap the reference and target, giving an offset of (42, 42).
+        send({98, 100});
+        QVERIFY(view.getRelativeZero().distanceTo(diagonal->getStartpoint()) < RS_TOLERANCE);
+        send({142, 140});
+        QVERIFY(!diagonal->isUndone());
+        QVERIFY(line->isUndone());
+        QCOMPARE(graphic.count(), 3u);
+        QVERIFY(graphic.entityAt(2)->getStartpoint().distanceTo({162, 162}) < RS_TOLERANCE);
+        QVERIFY(graphic.entityAt(2)->getEndpoint().distanceTo({200, 120}) < RS_TOLERANCE);
     }
 
     void dwgSectionDefaults()

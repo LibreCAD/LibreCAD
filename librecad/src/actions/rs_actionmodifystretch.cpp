@@ -76,17 +76,25 @@ void RS_ActionModifyStretch::trigger() {
 
 
 
+RS_Vector RS_ActionModifyStretch::mousePoint(QMouseEvent* e) {
+    if (getStatus() == SetFirstCorner || getStatus() == SetSecondCorner) {
+        // Keep the indicator and coordinate readout at the pointer without applying snaps.
+        return snapPoint(graphicView->toGraph(e->x(), e->y()), true);
+    }
+    return snapPoint(e);
+}
+
 void RS_ActionModifyStretch::mouseMoveEvent(QMouseEvent* e) {
     RS_DEBUG->print("RS_ActionModifyStretch::mouseMoveEvent begin");
 
-    RS_Vector mouse = snapPoint(e);
+    const RS_Vector mouse = mousePoint(e);
     switch (getStatus()) {
     case SetFirstCorner:
         break;
 
     case SetSecondCorner:
 		if (pPoints->firstCorner.valid) {
-			pPoints->secondCorner = snapPoint(e);
+			pPoints->secondCorner = mouse;
 			deletePreview();
 			preview->addRectangle(pPoints->firstCorner, pPoints->secondCorner);
             drawPreview();
@@ -120,7 +128,7 @@ void RS_ActionModifyStretch::mouseMoveEvent(QMouseEvent* e) {
 
 void RS_ActionModifyStretch::mouseReleaseEvent(QMouseEvent* e) {
     if (e->button()==Qt::LeftButton) {
-        RS_CoordinateEvent ce(snapPoint(e));
+        RS_CoordinateEvent ce(mousePoint(e));
         coordinateEvent(&ce);
     } else if (e->button()==Qt::RightButton) {
         deletePreview();

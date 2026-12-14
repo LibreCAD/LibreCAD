@@ -64,6 +64,7 @@ public:
 	void updateMouseCursor() override;
 
 private:
+    RS_Vector mousePoint(QMouseEvent* e);
 	struct Points;
 	std::unique_ptr<Points> pPoints;
 };
