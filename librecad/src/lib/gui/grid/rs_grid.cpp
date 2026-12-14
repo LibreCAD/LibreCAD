@@ -389,69 +389,15 @@ RS_Vector RS_Grid::getImperialGridWidth(const RS_Vector&userGrid, const bool sca
     }
 
     if (unit == RS2::Inch) {
-    // RS_DEBUG->print("RS_Grid::update: 007");
+        // Keep the requested snap spacing whenever it fits on both axes.
+        while (m_viewport->toGuiDX(gridWidth.x) < minGridSpacing ||
+               m_viewport->toGuiDY(gridWidth.y) < minGridSpacing) {
+            // Scale both axes together, stepping from 4 inches to a foot to a yard.
+            const int inches = RS_Math::round(gridWidth.x);
+            gridWidth *= (inches >= 4 && inches < 36) ? 3 : 2;
+        }
 
-    // auto scale grid
-        //scale grid by drawing setting as well, bug#3416862
-
-            double guiGridWithX = m_viewport->toGuiDX(gridWidth.x);
-            double guiGridWithY = m_viewport->toGuiDY(gridWidth.y);
-            const bool gridSmallerThanMin = guiGridWithX < minGridSpacing || guiGridWithY < minGridSpacing;
-            if (scaleGrid || gridSmallerThanMin) {
-                do{
-                    if (RS_Math::round(gridWidth.x) >= 36) {
-                        gridWidth *= 2;
-                    } else if (RS_Math::round(gridWidth.x) >= 12) {
-                        gridWidth *= 3;
-                    } else if (RS_Math::round(gridWidth.x) >= 4) {
-                        gridWidth *= 3;
-                    } else if (RS_Math::round(gridWidth.x) >= 1) {
-                        gridWidth *= 2;
-                    } else {
-                        gridWidth *= 2;
-                    }
-                    guiGridWithX = m_viewport->toGuiDX(gridWidth.x);
-                    guiGridWithY = m_viewport->toGuiDY(gridWidth.y);
-                }
-                while (guiGridWithX < minGridSpacing  || guiGridWithY < minGridSpacing);
-            }
-
-       /* if (scaleGrid || userGrid.x <= minimumGridWidth || userGrid.y <= minimumGridWidth) {
-            if (scaleGrid || userGrid.x <= minimumGridWidth) {
-                while (graphicView->toGuiDX(gridWidth.x) < minGridSpacing) {
-                    if (RS_Math::round(gridWidth.x) >= 36) {
-                        gridWidth.x *= 2;
-                    } else if (RS_Math::round(gridWidth.x) >= 12) {
-                        gridWidth.x *= 3;
-                    } else if (RS_Math::round(gridWidth.x) >= 4) {
-                        gridWidth.x *= 3;
-                    } else if (RS_Math::round(gridWidth.x) >= 1) {
-                        gridWidth.x *= 2;
-                    } else {
-                        gridWidth.x *= 2;
-                    }
-                }
-            }
-            if (scaleGrid || userGrid.y <= minimumGridWidth) {
-                while (graphicView->toGuiDY(gridWidth.y) < minGridSpacing) {
-                    if (RS_Math::round(gridWidth.y) >= 36) {
-                        gridWidth.y *= 2;
-                    } else if (RS_Math::round(gridWidth.y) >= 12) {
-                        gridWidth.y *= 3;
-                    } else if (RS_Math::round(gridWidth.y) >= 4) {
-                        gridWidth.y *= 3;
-                    } else if (RS_Math::round(gridWidth.y) >= 1) {
-                        gridWidth.y *= 2;
-                    } else {
-                        gridWidth.y *= 2;
-                    }
-                }
-            }
-        }*/
-
-// RS_DEBUG->print("RS_Grid::update: 008");
-
-// metagrid X shows inches..
+        // Meta-grid spacing starts at one inch.
         m_metaGridWidth.x = 1.0;
 
         const int minGridSpacingX2 = minGridSpacing * 2;
