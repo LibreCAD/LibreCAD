@@ -26,6 +26,7 @@
 
 #include "qg_graphicview.h"
 
+#include <QApplication>
 #include <QGridLayout>
 #include <QMenu>
 #include <QNativeGestureEvent>
@@ -39,6 +40,7 @@
 #include <iostream>
 
 #include "lc_action_modify_move_adjust.h"
+#include "lc_action_modify_stretch.h"
 #include "lc_action_select_single.h"
 #include "lc_actioncontext.h"
 #include "lc_eventhandler.h"
@@ -304,7 +306,7 @@ QG_GraphicView::QG_GraphicView(QWidget* parent, RS_Document* doc, LC_ActionConte
       m_cursorDel(new QCursor(QPixmap(":cursors/cur_del_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_cursorSelect(new QCursor(QPixmap(":cursors/cur_select_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_cursorMagnifier(new QCursor(QPixmap(":cursors/cur_glass_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
-      m_cursorHand(new QCursor(QPixmap(":cursors/cur_hand_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)), m_isSmoothScrolling(false),
+      m_cursorHand(new QCursor(QPixmap(":cursors/cur_hand_bmp.png"), HOTSPOT_XY, HOTSPOT_XY)),
       m_ucsMarkOptions{std::make_unique<LC_UCSMarkOptions>()}, m_panData{std::make_unique<AutoPanData>()},
       m_ucsHighlightData{std::make_unique<UCSHighlightData>()} {
     RS_DEBUG->print("QG_GraphicView::QG_GraphicView()..");
@@ -701,19 +703,73 @@ bool QG_GraphicView::proceedEvent(QEvent* event) {
     return true;
 }
 
+// Carry the fractional part of the viewport origin through a gesture. Starting
+// each increment from the rounded offsets makes the drawing slide under the cursor.
+void QG_GraphicView::zoomAtPointer(const QPointF& pos, double ratio, Qt::MouseButtons buttons) {
+    auto* vp = getViewPort();
+    const auto oldFactor = vp->getFactor();
+    const double scale = std::min(oldFactor.x, oldFactor.y) * ratio;
+    const double width = vp->getWidth();
+    const double height = vp->getHeight();
+    // zoomWindow treats spans this small as degenerate.
+    if (!(scale > 0.0 && width / scale > 1.0e-6 && height / scale > 1.0e-6)) {
+        return;
+    }
+    const QPoint oldOffset(vp->getOffsetX(), vp->getOffsetY());
+    const QPointF anchor(pos.x(), height - pos.y());
+    // zoomWindow uses the smaller scale when the axes have different factors.
+    const QPointF distance = oldOffset + m_scroll.zoomRemainder - anchor;
+    const QPointF target = anchor + QPointF(distance.x() * (scale / oldFactor.x),
+                                           distance.y() * (scale / oldFactor.y));
+    vp->zoomWindow({-target.x() / scale, -target.y() / scale},
+                   {(width - target.x()) / scale, (height - target.y()) / scale});
+    const QPoint offset(vp->getOffsetX(), vp->getOffsetY());
+    const auto factorAfter = vp->getFactor();
+    if (offset != oldOffset || factorAfter.x != oldFactor.x || factorAfter.y != oldFactor.y) {
+        m_scroll.zoomRemainder = target - offset;
+        refreshStretchWindow(pos, buttons);
+    }
+}
+
+void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons) {
+    if (buttons != Qt::NoButton || isClosing() || !getDocument() || !getViewPort() || !getEventHandler() ||
+        getViewPort()->isPanning() || m_panData->panTimer ||
+        (m_relativePointWidgetHolder && m_relativePointWidgetHolder->isVisible()) ||
+        pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight()) {
+        return;
+    }
+
+    // A general mouse move could start a drag or place a point in another tool.
+    auto* stretch = dynamic_cast<LC_ActionModifyStretch*>(getCurrentAction());
+    if (stretch && stretch->isSelectingWindow()) {
+        QMouseEvent move(QEvent::MouseMove, pos, QPointF(mapToGlobal(pos.toPoint())),
+                         Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        getEventHandler()->mouseMoveEvent(&move);
+    }
+}
+
 bool QG_GraphicView::event(QEvent* event) {
+    if (event->type() == QEvent::WindowDeactivate) {
+        m_scroll = {};
+    }
     if (event->type() == QEvent::NativeGesture) {
         const auto* nge = static_cast<QNativeGestureEvent*>(event);
 
-        if (nge->gestureType() == Qt::ZoomNativeGesture) {
-            const double v = nge->value();
-            const RS2::ZoomDirection direction = std::signbit(v) ? RS2::Out : RS2::In;
-            const double factor = 1. + std::abs(v);
-
-            // It seems the NativeGestureEvent::pos() incorrectly reports global coordinates
-            const QPointF g = mapFromGlobal(nge->globalPosition().toPoint());
-            const RS_Vector mouse = getViewPort()->toWorldFromUi(g.x(), g.y());
-            doZoom(direction, mouse, factor);
+        if (nge->gestureType() == Qt::BeginNativeGesture || nge->gestureType() == Qt::EndNativeGesture) {
+            m_scroll.zoomRemainder = {};
+        }
+        if (nge->gestureType() == Qt::ZoomNativeGesture && getDocument() && getViewPort() && !isClosing() && getDefaultAction()) {
+            // Native magnification is a signed increment, including when shrinking.
+            const double scale = 1.0 + nge->value();
+            if (!std::isfinite(scale) || scale < 1.0e-6 || scale > 1.0e6 || scale == 1.0) {
+                return true;
+            }
+            m_scroll.remainder = {};
+            // Keep the local precision at fractional display scales. Some backends
+            // supply the global position in both fields.
+            const QPointF local = nge->position();
+            const QPointF global = nge->globalPosition();
+            zoomAtPointer(local == global ? mapFromGlobal(global) : local, scale, QApplication::mouseButtons());
         }
         return true;
     }
@@ -865,12 +921,51 @@ void QG_GraphicView::enterEvent(QEvent* e) {
 }
 
 void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
+    m_scroll = {};
     QWidget::focusOutEvent(e);
 }
 
 void QG_GraphicView::focusInEvent(QFocusEvent* e) {
     getEventHandler()->mouseEnterEvent();
     QWidget::focusInEvent(e);
+}
+
+QPointF QG_GraphicView::trackpadDelta(const QWheelEvent* event, bool zoom) {
+    const bool phased = event->phase() != Qt::NoScrollPhase;
+    const auto source = event->device() ? event->device()->systemId() : -1;
+    if (event->phase() == Qt::ScrollBegin || phased != m_scroll.phased || source != m_scroll.source) {
+        m_scroll = {};
+        m_scroll.phased = phased;
+        m_scroll.source = source;
+    }
+
+    // Ignore spurious angles on empty pixel updates only within a smooth gesture.
+    QPointF delta = event->pixelDelta();
+    if (zoom || !delta.isNull()) {
+        m_scroll.remainder = {};
+    }
+    if (!delta.isNull()) {
+        m_scroll.smooth = phased;
+    }
+    else if (!m_scroll.smooth) {
+        if (zoom) {
+            delta.setY(event->angleDelta().y() / 4.0);
+        }
+        else {
+            // Four angle units per pixel. Preserve signed fractions on both axes.
+            auto accumulate = [](int angle, int& remainder) {
+                const qint64 total = qint64(angle) + remainder;
+                remainder = int(total % 4);
+                return int(total / 4);
+            };
+            delta.setX(accumulate(event->angleDelta().x(), m_scroll.remainder.rx()));
+            delta.setY(accumulate(event->angleDelta().y(), m_scroll.remainder.ry()));
+        }
+    }
+    if (zoom) {
+        delta.setX(0);
+    }
+    return delta;
 }
 
 /**
@@ -884,58 +979,38 @@ void QG_GraphicView::wheelEvent(QWheelEvent* e) {
     //printf("state: %d\n", e->state());
     //printf("ctrl: %d\n", Qt::ControlButton);
 
-    if (getDocument() == nullptr) {
+    if (!getDocument() || !getViewPort() || isClosing()) {
         return;
     }
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
-    //    RS_Vector mouse = toGraph(e->position());
-    const QPointF& uiEventPosition = e->position();
-    const RS_Vector mouse = getViewPort()->toUCSFromGui(uiEventPosition.x(), uiEventPosition.y());
-#else
-    RS_Vector mouse = toGraph(e->position());
-#endif
+    const QPointF uiEventPosition = e->position();
 
     if (m_device == "Trackpad") {
-        QPoint numPixels = e->pixelDelta();
-
-        // high-resolution scrolling triggers Pan instead of Zoom logic
-        m_isSmoothScrolling |= !numPixels.isNull();
-
-        if (m_isSmoothScrolling) {
-            if (e->phase() == Qt::ScrollEnd) {
-                m_isSmoothScrolling = false;
-            }
+        const bool zoom = e->modifiers() == Qt::ControlModifier;
+        const QPointF delta = trackpadDelta(e, zoom);
+        if (!zoom) {
+            m_scroll.zoomRemainder = {};
         }
-        else // Trackpads that without high-resolution scrolling
-        // e.g. libinput-XWayland trackpads
-        {
-            numPixels = e->angleDelta() / 4;
-        }
-
-        if (!numPixels.isNull()) {
-            if (e->modifiers() == Qt::ControlModifier) {
-                // Hold ctrl to zoom. 1 % per pixel
-                const double v = (m_invertZoomDirection) ? (numPixels.y() / ZOOM_WHEEL_DIVISOR) : (-numPixels.y() / ZOOM_WHEEL_DIVISOR);
-                RS2::ZoomDirection direction;
-                if (v < 0) {
-                    direction = RS2::Out;
-                }
-                else {
-                    direction = RS2::In;
-                }
-
-                const double zoomFact = 1. + std::abs(v);
-                doZoom(direction, mouse, zoomFact);
+        if (!delta.isNull()) {
+            if (zoom) {
+                const double v = (m_invertZoomDirection ? delta.y() : -delta.y()) / ZOOM_WHEEL_DIVISOR;
+                zoomAtPointer(uiEventPosition, v < 0 ? 1.0 / (1.0 - v) : 1.0 + v, e->buttons());
             }
             else {
-                const int hDelta = (m_invertHorizontalScroll) ? -numPixels.x() : numPixels.x();
-                const int vDelta = (m_invertVerticalScroll) ? -numPixels.y() : numPixels.y();
-
-                // pan the viewport, not the scrollbars: a bar is bounded, panning is not (#2945)
-                getViewPort()->zoomPan(hDelta, vDelta);
+                const QPoint oldOffset(getViewPort()->getOffsetX(), getViewPort()->getOffsetY());
+                // Pan the viewport directly and keep both offsets representable.
+                const int dx = LC_ViewMath::saturatingRound(m_invertHorizontalScroll ? -delta.x() : delta.x());
+                const int dy = LC_ViewMath::saturatingRound(m_invertVerticalScroll ? -delta.y() : delta.y());
+                const int panX = LC_ViewMath::saturatingRound(double(oldOffset.x()) + dx) - oldOffset.x();
+                const int panY = oldOffset.y() - LC_ViewMath::saturatingRound(double(oldOffset.y()) - dy);
+                if (panX || panY) {
+                    getViewPort()->zoomPan(panX, panY);
+                    refreshStretchWindow(uiEventPosition, e->buttons());
+                }
             }
-            redraw();
+        }
+        if (e->phase() == Qt::ScrollEnd) {
+            m_scroll = {};
         }
         e->accept();
         return;
@@ -1015,6 +1090,7 @@ void QG_GraphicView::wheelEvent(QWheelEvent* e) {
 
         const RS2::ZoomDirection zoomDirection = ((angleDeltaY > 0) != m_invertZoomDirection) ? RS2::In : RS2::Out;
 
+        const RS_Vector zoomCenter = getViewPort()->toUCSFromGui(uiEventPosition.x(), uiEventPosition.y());
         const QPoint viewCenter{getWidth() / 2, getHeight() / 2};
         const QPoint delta = viewCenter - uiEventPosition.toPoint();
 
@@ -1023,7 +1099,6 @@ void QG_GraphicView::wheelEvent(QWheelEvent* e) {
             getViewPort()->zoomPan(delta.x(), delta.y());
         }
         if (!getPanOnZoom() || !getSkipFirstZoom() || (abs(delta.x()) < 32 && abs(delta.y()) < 32)) {
-            const RS_Vector& zoomCenter = mouse;
             //            LC_ERR << " Mouse "  << mouse << " Direction: " << (zoomDirection == RS2::In ? "In" : "Out");
 
             /*// todo - well, actually this is one-shot action... and it will lead to full action processing chain in action handler
@@ -1562,6 +1637,7 @@ void QG_GraphicView::paintEvent(QPaintEvent*) {
 
 void QG_GraphicView::loadSettings() {
     RS_GraphicView::loadSettings();
+    m_scroll = {};
 
     {
         LC_GROUP_GUARD("Appearance");

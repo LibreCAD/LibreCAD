@@ -163,7 +163,10 @@ public:
         return m_device;
     }
     void setDeviceName(QString deviceName) {
-        m_device = std::move(deviceName);
+        if (m_device != deviceName) {
+            m_scroll = {};
+            m_device = std::move(deviceName);
+        }
     }
     const QList<QAction*>& getRecentActions() const {return m_recentActions;}
     LC_ActionContext* getActionContext() const {return m_actionContext;}
@@ -211,6 +214,8 @@ signals:
     void xbutton1_released();
     void gridStatusChanged(QString);
 private:
+    void zoomAtPointer(const QPointF& pos, double ratio, Qt::MouseButtons buttons);
+    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons);
     QString m_device;
     QList<QAction*> m_recentActions;
 
@@ -233,8 +238,14 @@ private:
 
     double m_scrollZoomFactor = 1.137;
 
-    //! Keep tracks of if we are currently doing a high-resolution scrolling
-    bool m_isSmoothScrolling;
+    struct TrackpadScroll {
+        bool phased = false;
+        bool smooth = false;
+        QPoint remainder;
+        QPointF zoomRemainder;
+        qint64 source = -1;
+    } m_scroll;
+    QPointF trackpadDelta(const QWheelEvent* event, bool zoom);
     std::unique_ptr<LC_UCSMarkOptions> m_ucsMarkOptions;
     bool m_scrollbars{false};
     //! paint the drawing's extents as a band on the scrollbars (Appearance/ScrollBarContentBand)

@@ -27,6 +27,10 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QWidget>
+#include <QNativeGestureEvent>
+#include <QPointingDevice>
+#include "lc_action_modify_stretch.h"
+#include "lc_settingguard.h"
 
 #include "lc_navtest_support.h"
 #include "lc_viewmath.h"
@@ -692,4 +696,359 @@ TEST_CASE("Drawing view scrollbars stay left to right in a right-to-left UI", "[
     INFO("vertical bar at x " << f->vBar->geometry().x() << ", drawing width " << f->view->getWidth());
     CHECK(f->vBar->geometry().x() >= f->view->getWidth());
     delete f;
+}
+
+namespace {
+struct TrackpadSettings {
+    lc::test::SettingGuard horizontal{RS_SETTINGS, "Defaults", "WheelScrollInvertH"};
+    lc::test::SettingGuard vertical{RS_SETTINGS, "Defaults", "WheelScrollInvertV"};
+    lc::test::SettingGuard zoom{RS_SETTINGS, "Defaults", "InvertZoomDirection"};
+
+    TrackpadSettings() {
+        horizontal.set(false);
+        vertical.set(false);
+        zoom.set(false);
+    }
+};
+
+void trackpadWheel(QG_GraphicView* view, QPoint pixels, QPoint angles = {}, Qt::ScrollPhase phase = Qt::NoScrollPhase,
+                   Qt::KeyboardModifiers modifiers = Qt::NoModifier, QPoint pos = {207, 151},
+                   const QPointingDevice* device = QPointingDevice::primaryPointingDevice()) {
+    QWheelEvent wheel(QPointF(pos), QPointF(view->mapToGlobal(pos)), pixels, angles, Qt::NoButton,
+                      modifiers, phase, false, Qt::MouseEventNotSynthesized, device);
+    QApplication::sendEvent(view, &wheel);
+}
+
+void pinch(QG_GraphicView* view, double delta, QPoint pos = {207, 151},
+           Qt::NativeGestureType type = Qt::ZoomNativeGesture, bool globalAsLocal = false) {
+    QPointingDevice pad("Trackpad", 17, QInputDevice::DeviceType::TouchPad, QPointingDevice::PointerType::Finger,
+                        QInputDevice::Capability::Position, 5, 0);
+    const QPointF global = view->mapToGlobal(QPointF(pos));
+    // A backend may round the screen position independently of the local one.
+    const QPointF local = globalAsLocal ? global : QPointF(pos);
+    QNativeGestureEvent event(type, &pad, 2, local, pos, globalAsLocal ? global : global - QPointF(0.25, 0.25), delta, {});
+    QApplication::sendEvent(view, &event);
+}
+} // namespace
+
+TEST_CASE("Stretch commits the window shown under a stationary pointer after navigation", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    for (bool bars : {false, true}) {
+        for (const QString input : {"none", "pan", "pinch", "zoom"}) {
+            CAPTURE(bars, input.toStdString());
+            ViewFixture f({800, 600}, bars, nullptr);
+            auto* view = f.view;
+            view->setDeviceName("Trackpad");
+            auto* v = f.viewport();
+            auto* doc = f.graphic;
+            auto* diagonal = new RS_Line(doc, RS_Vector(99, 99), RS_Vector(141, 141));
+            auto* inside = new RS_Line(doc, RS_Vector(120, 120), RS_Vector(200, 120));
+            auto* edge = new RS_Line(doc, RS_Vector(138, 128), RS_Vector(180, 128));
+            doc->addEntity(diagonal);
+            doc->addEntity(inside);
+            doc->addEntity(edge);
+            doc->calculateBorders();
+            v->zoomAuto(false, true);
+            v->moveRelativeZero({0, 0});
+            RS_SnapMode mode;
+            mode.snapEndpoint = true;
+            mode.restriction = RS2::RestrictNothing;
+            view->setDefaultSnapMode(mode);
+            auto action = std::make_shared<LC_ActionModifyStretch>(&f.context);
+            view->setCurrentAction(action);
+            auto screen = [v](int x, int y) { return QPoint(qRound(v->toGuiX(x)), qRound(v->toGuiY(y))); };
+            auto click = [&](QPoint pos) {
+                sendMouse(view, QEvent::MouseButtonPress, pos, Qt::LeftButton, Qt::LeftButton);
+                sendMouse(view, QEvent::MouseButtonRelease, pos, Qt::LeftButton, Qt::NoButton);
+            };
+            const QPoint first = screen(100, 100);
+            const QPoint pos = screen(140, 140);
+            const auto start = v->toWorldFromUi(first.x(), first.y());
+            click(first);
+            sendMouse(view, QEvent::MouseMove, pos, Qt::NoButton, Qt::NoButton);
+            const int stage = action->getStatus();
+            if (input == "pan") trackpadWheel(view, {26, 0}, {52, 0}, Qt::ScrollUpdate, Qt::NoModifier, pos);
+            if (input == "pinch") pinch(view, 0.1, pos);
+            if (input == "zoom") trackpadWheel(view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+            if (bars) QApplication::processEvents();
+
+            REQUIRE(view->getCurrentAction() == action.get());
+            CHECK(action->getStatus() == stage);
+            CHECK(action->getSnapMode()->snapEndpoint);
+            bool canUndo = false, canRedo = false;
+            doc->collectUndoState(canUndo, canRedo);
+            CHECK_FALSE(canUndo);
+            CHECK(v->getRelativeZero().distanceTo({0, 0}) < RS_TOLERANCE);
+            auto* preview = v->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
+            REQUIRE(preview != nullptr);
+            preview->calculateBorders();
+            const auto end = v->toWorldFromUi(pos.x(), pos.y());
+            CHECK(preview->getMin().distanceTo(start) < RS_TOLERANCE);
+            CHECK(preview->getMax().distanceTo(end) < RS_TOLERANCE);
+            click(pos);
+            const int reference = action->getStatus();
+            CHECK(reference != stage);
+            trackpadWheel(view, {2, 0}, {}, Qt::ScrollUpdate, Qt::ShiftModifier, pos);
+            CHECK(action->getStatus() == reference);
+            if (input == "zoom" && bars) {
+                view->back(Qt::NoModifier);
+                QApplication::processEvents();
+                REQUIRE(view->getCurrentAction() == action.get());
+                CHECK(action->getStatus() == stage);
+                CHECK(action->getSnapMode()->snapEndpoint);
+                click(pos);
+            }
+            click(screen(99, 99));
+            click(screen(141, 141));
+            CHECK(!diagonal->isDeleted());
+            CHECK(inside->isDeleted());
+            CHECK(edge->isDeleted() == (input != "pan"));
+            REQUIRE(doc->count() >= 4);
+            CHECK(doc->entityAt(3)->getStartpoint().distanceTo({162, 162}) < RS_TOLERANCE);
+            CHECK(doc->entityAt(3)->getEndpoint().distanceTo({200, 120}) < RS_TOLERANCE);
+            REQUIRE(doc->undo());
+            CHECK(!inside->isDeleted());
+            CHECK(!edge->isDeleted());
+        }
+    }
+}
+
+TEST_CASE("Pinch and modified scroll keep the same point under the cursor in every UCS", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    const QPoint pos(207, 151);
+    for (bool bars : {false, true}) {
+        for (bool native : {false, true}) {
+            for (const auto& origin : {RS_Vector(0, 0), RS_Vector(10, 20)}) {
+                for (double rotation : {0.0, std::acos(-1.) / 6}) {
+                    CAPTURE(bars, native, origin.x, rotation);
+                    ViewFixture f({800, 600}, bars);
+                    f.view->setDeviceName("Trackpad");
+                    auto* v = f.viewport();
+                    v->createUCS(origin, rotation);
+                    v->zoomAuto(false, true);
+                    const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
+                    const double scale = f.factor();
+                    if (native) pinch(f.view, 0.1, pos, Qt::ZoomNativeGesture, true);
+                    else trackpadWheel(f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+                    CHECK(f.factor() / scale == Approx(1.1));
+                    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+                    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
+                    // Each increment is too small to round independently. Reverse it
+                    // with the reciprocal multiplier, including the final scroll packet.
+                    CountingListener listener;
+                    v->addViewportListener(&listener);
+                    for (int sign : {1, -1}) {
+                        for (int i = 0; i < 40; ++i) {
+                            if (native) {
+                                pinch(f.view, sign > 0 ? 0.005 : -0.005 / 1.005, pos);
+                            }
+                            else {
+                                const auto phase = sign < 0 && i == 39 ? Qt::ScrollEnd : Qt::ScrollUpdate;
+                                trackpadWheel(f.view, {0, -sign}, {}, phase, Qt::ControlModifier, pos);
+                            }
+                        }
+                        const double expected = sign > 0 ? 1.1 * std::pow(1.005, 40) : 1.1;
+                        CHECK(f.factor() / scale == Approx(expected));
+                        CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+                        CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
+                    }
+                    v->removeViewportListener(&listener);
+                    CHECK(listener.changed == 80);
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("Trackpad pixel scrolling suppresses phantom angles only within the same gesture", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+    const QPoint start = offset();
+    const QPoint angle(0, 120);
+    trackpadWheel(view, {4, 6}, angle);
+    trackpadWheel(view, {}, angle);
+    CHECK(offset() == start + QPoint(4, -36));
+
+    trackpadWheel(view, {3, 5}, angle, Qt::ScrollBegin);
+    pinch(view, 0, {207, 151}, Qt::BeginNativeGesture);
+    pinch(view, 0, {207, 151}, Qt::EndNativeGesture);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    trackpadWheel(view, {}, angle, Qt::ScrollMomentum);
+    CHECK(offset() == start + QPoint(7, -41));
+    trackpadWheel(view, {1, -1}, angle, Qt::ScrollEnd);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == start + QPoint(8, -70));
+
+    // Recover when the preceding gesture never supplied ScrollEnd.
+    for (auto phase : {Qt::NoScrollPhase, Qt::ScrollBegin}) {
+        trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+        const auto before = offset();
+        trackpadWheel(view, {}, angle, phase);
+        CHECK(offset() == before + QPoint(0, -30));
+    }
+    trackpadWheel(view, {0, 1}, angle, Qt::ScrollUpdate);
+    const auto before = offset();
+    view->setDeviceName("Mouse");
+    view->setDeviceName("Trackpad");
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == before + QPoint(0, -30));
+
+    QPointingDevice pad("Trackpad", 42, QInputDevice::DeviceType::TouchPad, QPointingDevice::PointerType::Finger,
+                        QInputDevice::Capability::Position, 5, 0);
+    trackpadWheel(view, {1, 0}, angle, Qt::ScrollUpdate, Qt::NoModifier, {207, 151}, &pad);
+    trackpadWheel(view, {}, angle, Qt::ScrollUpdate);
+    CHECK(offset() == before + QPoint(1, -60));
+}
+
+TEST_CASE("Small Trackpad angles accumulate per axis and never leak into zoom", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto offset = [&] { return QPoint(v->getOffsetX(), v->getOffsetY()); };
+    const auto start = offset();
+    const double scale = v->getFactor().x;
+    for (int sign : {1, -1}) {
+        const auto before = offset();
+        for (int i = 1; i <= 100; ++i) {
+            trackpadWheel(view, {}, {sign, -sign});
+            CHECK(offset() == before + QPoint(sign * (i / 4), sign * (i / 4)));
+        }
+        trackpadWheel(view, {}, {-100 * sign, 100 * sign});
+        CHECK(offset() == start);
+    }
+
+    trackpadWheel(view, {}, {3, -3});
+    trackpadWheel(view, {}, {-3, 3});
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {3, -3}, Qt::ScrollBegin);
+    trackpadWheel(view, {}, {}, Qt::ScrollEnd);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {2, -2});
+    QFocusEvent lost(QEvent::FocusOut);
+    QApplication::sendEvent(view, &lost);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == start);
+
+    trackpadWheel(view, {8, 0}, {}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(v->getFactor().x == scale);
+    CHECK(offset() == start);
+    trackpadWheel(view, {}, {0, -1}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.00125));
+    const auto afterZoom = offset();
+    trackpadWheel(view, {}, {3, -3});
+    CHECK(offset() == afterZoom);
+    trackpadWheel(view, {3, -2}, {}, Qt::NoScrollPhase, Qt::ShiftModifier | Qt::ControlModifier);
+    trackpadWheel(view, {}, {1, -1});
+    CHECK(offset() == afterZoom + QPoint(3, 2));
+
+    ViewFixture other;
+    other.view->setDeviceName("Trackpad");
+    const auto before = offset();
+    trackpadWheel(view, {}, {3, 0}, Qt::ScrollBegin);
+    trackpadWheel(other.view, {}, {2, 0});
+    trackpadWheel(view, {}, {1, 0}, Qt::ScrollEnd);
+    CHECK(offset() == before + QPoint(1, 0));
+}
+
+TEST_CASE("Trackpad inversion and modifier rules preserve ordinary wheel zoom", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    settings.horizontal.set(true);
+    settings.zoom.set(true);
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    const double scale = v->getFactor().x;
+    const QPoint start(v->getOffsetX(), v->getOffsetY());
+    trackpadWheel(view, {4, -6}, {80, -120}, Qt::NoScrollPhase, Qt::ShiftModifier);
+    CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == start + QPoint(-4, 6));
+    trackpadWheel(view, {}, {0, 80}, Qt::NoScrollPhase, Qt::ControlModifier);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+
+    settings.horizontal.set(false);
+    settings.vertical.set(true);
+    settings.zoom.set(false);
+    view->loadSettings();
+    const QPoint before(v->getOffsetX(), v->getOffsetY());
+    trackpadWheel(view, {}, {16, -24});
+    CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == before + QPoint(4, -6));
+    view->setDeviceName("Mouse");
+    const double beforeWheel = v->getFactor().x;
+    trackpadWheel(view, {}, {0, 120});
+    CHECK(v->getFactor().x > beforeWheel);
+}
+
+TEST_CASE("Native zoom uses signed increments and ignores invalid or unrelated gestures", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    const QPoint pos(207, 151);
+    const auto scale = v->getFactor().x;
+    const QPoint start(v->getOffsetX(), v->getOffsetY());
+    pinch(view, 0, pos, Qt::BeginNativeGesture);
+    pinch(view, 0.5, pos, Qt::RotateNativeGesture);
+    pinch(view, 0, pos, Qt::EndNativeGesture);
+    for (double delta : {0.0, -1.0, -1.2, -0.9999999, 1.e9, qQNaN(), qInf()}) {
+        pinch(view, delta, pos);
+        CHECK(v->getFactor().x == scale);
+        CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == start);
+    }
+
+    view->setDeviceName("Mouse");
+    pinch(view, 0.1, pos);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+    pinch(view, -1. / 11., pos);
+    CHECK(qFuzzyCompare(v->getFactor().x, scale));
+    const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
+    pinch(view, -0.1, pos);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 0.9));
+    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
+    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0 + RS_TOLERANCE);
+}
+
+TEST_CASE("Trackpad navigation leaves a pending default drag alone", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto* action = view->getDefaultAction();
+    REQUIRE(action != nullptr);
+    const int idle = action->getStatus();
+    const QPoint pos(207, 151);
+    QMouseEvent press(QEvent::MouseButtonPress, QPointF(pos), QPointF(view->mapToGlobal(pos)),
+                      Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(view, &press);
+    const int drag = action->getStatus();
+    REQUIRE(drag != idle);
+    trackpadWheel(view, {26, 0});
+    QApplication::processEvents();
+    REQUIRE(view->getCurrentAction() == action);
+    CHECK(action->getStatus() == drag);
+
+    const double scale = v->getFactor().x;
+    view->beginClose();
+    pinch(view, 0.1);
+    CHECK(v->getFactor().x == scale);
 }
