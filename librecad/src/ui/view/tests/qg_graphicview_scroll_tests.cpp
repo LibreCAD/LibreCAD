@@ -751,9 +751,9 @@ TEST_CASE("Stretch commits the window shown under a stationary pointer after nav
             RS_SnapMode mode;
             mode.snapEndpoint = true;
             mode.restriction = RS2::RestrictNothing;
+            view->setDefaultSnapMode(mode);
             auto action = std::make_shared<LC_ActionModifyStretch>(&f.context);
             view->setCurrentAction(action);
-            action->setSnapMode(mode);
             auto screen = [v](int x, int y) { return QPoint(qRound(v->toGuiX(x)), qRound(v->toGuiY(y))); };
             auto click = [&](QPoint pos) {
                 sendMouse(view, QEvent::MouseButtonPress, pos, Qt::LeftButton, Qt::LeftButton);
@@ -773,6 +773,9 @@ TEST_CASE("Stretch commits the window shown under a stationary pointer after nav
             REQUIRE(view->getCurrentAction() == action.get());
             CHECK(action->getStatus() == stage);
             CHECK(action->getSnapMode()->snapEndpoint);
+            bool canUndo = false, canRedo = false;
+            doc->collectUndoState(canUndo, canRedo);
+            CHECK_FALSE(canUndo);
             CHECK(v->getRelativeZero().distanceTo({0, 0}) < RS_TOLERANCE);
             auto* preview = v->getOverlayEntitiesContainer(RS2::ActionPreviewEntity);
             REQUIRE(preview != nullptr);
@@ -785,6 +788,14 @@ TEST_CASE("Stretch commits the window shown under a stationary pointer after nav
             CHECK(reference != stage);
             trackpadWheel(view, {2, 0}, {}, Qt::ScrollUpdate, Qt::ShiftModifier, pos);
             CHECK(action->getStatus() == reference);
+            if (input == "zoom" && bars) {
+                view->back(Qt::NoModifier);
+                QApplication::processEvents();
+                REQUIRE(view->getCurrentAction() == action.get());
+                CHECK(action->getStatus() == stage);
+                CHECK(action->getSnapMode()->snapEndpoint);
+                click(pos);
+            }
             click(screen(99, 99));
             click(screen(141, 141));
             CHECK(!diagonal->isDeleted());
@@ -916,6 +927,14 @@ TEST_CASE("Small Trackpad angles accumulate per axis and never leak into zoom", 
     trackpadWheel(view, {3, -2}, {}, Qt::NoScrollPhase, Qt::ShiftModifier | Qt::ControlModifier);
     trackpadWheel(view, {}, {1, -1});
     CHECK(offset() == afterZoom + QPoint(3, 2));
+
+    ViewFixture other;
+    other.view->setDeviceName("Trackpad");
+    const auto before = offset();
+    trackpadWheel(view, {}, {3, 0}, Qt::ScrollBegin);
+    trackpadWheel(other.view, {}, {2, 0});
+    trackpadWheel(view, {}, {1, 0}, Qt::ScrollEnd);
+    CHECK(offset() == before + QPoint(1, 0));
 }
 
 TEST_CASE("Trackpad inversion and modifier rules preserve ordinary wheel zoom", "[navigation][touchpad]") {
@@ -978,4 +997,32 @@ TEST_CASE("Native zoom uses signed increments and ignores invalid or unrelated g
     CHECK(qFuzzyCompare(v->getFactor().x / scale, 0.9));
     CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0);
     CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0);
+}
+
+TEST_CASE("Trackpad navigation leaves a pending default drag alone", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    auto* action = view->getDefaultAction();
+    REQUIRE(action != nullptr);
+    const int idle = action->getStatus();
+    const QPoint pos(207, 151);
+    QMouseEvent press(QEvent::MouseButtonPress, QPointF(pos), QPointF(view->mapToGlobal(pos)),
+                      Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(view, &press);
+    const int drag = action->getStatus();
+    REQUIRE(drag != idle);
+    trackpadWheel(view, {26, 0});
+    QApplication::processEvents();
+    REQUIRE(view->getCurrentAction() == action);
+    CHECK(action->getStatus() == drag);
+
+    const double scale = v->getFactor().x;
+    view->beginClose();
+    pinch(view, 0.1);
+    CHECK(v->getFactor().x == scale);
 }

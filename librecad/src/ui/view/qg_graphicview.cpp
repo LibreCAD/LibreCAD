@@ -706,7 +706,8 @@ bool QG_GraphicView::proceedEvent(QEvent* event) {
 void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
                                           const QPoint& oldOffset, double oldScale) {
     if (buttons != Qt::NoButton || isClosing() || !getDocument() || !getViewPort() || !getEventHandler() ||
-        getViewPort()->isPanning() || (m_relativePointWidgetHolder && m_relativePointWidgetHolder->isVisible()) ||
+        getViewPort()->isPanning() || m_panData->panTimer ||
+        (m_relativePointWidgetHolder && m_relativePointWidgetHolder->isVisible()) ||
         pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight() ||
         (oldOffset == QPoint(getViewPort()->getOffsetX(), getViewPort()->getOffsetY()) && oldScale == getViewPort()->getFactor().x)) {
         return;
