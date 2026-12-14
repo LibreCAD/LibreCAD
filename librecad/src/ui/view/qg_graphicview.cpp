@@ -733,7 +733,7 @@ bool QG_GraphicView::event(QEvent* event) {
 
             // It seems the NativeGestureEvent::pos() incorrectly reports global coordinates
             const QPointF g = mapFromGlobal(nge->globalPosition().toPoint());
-            const RS_Vector mouse = getViewPort()->toWorldFromUi(g.x(), g.y());
+            const RS_Vector mouse = getViewPort()->toUCSFromGui(g.x(), g.y());
             const QPoint oldOffset(getViewPort()->getOffsetX(), getViewPort()->getOffsetY());
             const double oldScale = getViewPort()->getFactor().x;
             doZoom(direction, mouse, factor);

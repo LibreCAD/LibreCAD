@@ -799,3 +799,30 @@ TEST_CASE("Stretch commits the window shown under a stationary pointer after nav
         }
     }
 }
+
+TEST_CASE("Pinch and modified scroll keep the same point under the cursor in every UCS", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    const QPoint pos(207, 151);
+    for (bool bars : {false, true}) {
+        for (bool native : {false, true}) {
+            for (const auto& origin : {RS_Vector(0, 0), RS_Vector(10, 20)}) {
+                for (double rotation : {0.0, std::acos(-1.) / 6}) {
+                    CAPTURE(bars, native, origin.x, rotation);
+                    ViewFixture f({800, 600}, bars);
+                    f.view->setDeviceName("Trackpad");
+                    auto* v = f.viewport();
+                    v->createUCS(origin, rotation);
+                    v->zoomAuto(false, true);
+                    const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
+                    const double scale = f.factor();
+                    if (native) pinch(f.view, 0.1, pos);
+                    else trackpadWheel(f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+                    CHECK(f.factor() / scale == Approx(1.1));
+                    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0);
+                    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0);
+                }
+            }
+        }
+    }
+}
