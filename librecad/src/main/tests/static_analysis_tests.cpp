@@ -1436,6 +1436,68 @@ private slots:
         }
     }
 
+    void trackpadZoomAnchor()
+    {
+        const QPoint pos(207, 151);
+        for (bool bars : {false, true}) {
+            for (bool native : {false, true}) {
+                TrackpadFixture f(bars);
+                f.graphic.addEntity(new RS_Line(&f.graphic, RS_Vector(0, 0), RS_Vector(100, 50)));
+                f.graphic.calculateBorders();
+                f.view.zoomAuto(false, true);
+                const auto anchor = f.view.toGraph(pos.x(), pos.y());
+                const double scale = f.view.getFactor().x;
+                if (native) pinch(&f.view, 0.1, pos);
+                else trackpadWheel(&f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+                QVERIFY(qFuzzyCompare(f.view.getFactor().x / scale, 1.1));
+                const auto projected = f.view.toGui(anchor);
+                QVERIFY(std::abs(projected.x - pos.x()) <= 1.0);
+                QVERIFY(std::abs(projected.y - pos.y()) <= 1.0);
+            }
+        }
+    }
+
+    void trackpadPanBeyondScrollbars()
+    {
+        for (bool bars : {false, true}) {
+            for (int sign : {-1, 1}) {
+                TrackpadFixture f(bars);
+                auto& view = f.view;
+                f.graphic.addEntity(new RS_Line(&f.graphic, RS_Vector(0, 0), RS_Vector(100, 50)));
+                f.graphic.calculateBorders();
+                view.zoomAuto(false, true);
+                const double scale = view.getFactor().x;
+                const QPoint start(view.getOffsetX(), view.getOffsetY());
+                for (int i = 0; i < 40; ++i) {
+                    trackpadWheel(&view, {40 * sign, 40 * sign}, {}, Qt::ScrollUpdate);
+                }
+                QCOMPARE(view.getFactor().x, scale);
+                QCOMPARE(view.getOffsetX(), start.x() + 1600 * sign);
+                QCOMPARE(view.getOffsetY(), start.y() - 1600 * sign);
+                auto scrollbars = view.findChildren<QScrollBar*>();
+                QCOMPARE(scrollbars.size(), bars ? 2 : 0);
+                for (auto* bar : scrollbars) {
+                    auto offset = [&] { return bar->orientation() == Qt::Horizontal ? -view.getOffsetX() : view.getOffsetY(); };
+                    const int before = offset();
+                    QCOMPARE(bar->value(), before);
+                    bar->triggerAction(sign > 0 ? QAbstractSlider::SliderSingleStepAdd : QAbstractSlider::SliderSingleStepSub);
+                    QCOMPARE(offset(), before + sign * bar->singleStep());
+                    QCOMPARE(bar->value(), offset());
+                    bar->setSliderDown(true);
+                    bar->setSliderPosition(bar->value() + sign * 7);
+                    bar->setSliderDown(false);
+                    QCOMPARE(offset(), before + sign * (bar->singleStep() + 7));
+                }
+                trackpadWheel(&view, {-1600 * sign, -1600 * sign}, {}, Qt::ScrollEnd);
+                for (auto* bar : scrollbars) {
+                    const int origin = bar->orientation() == Qt::Horizontal ? -start.x() : start.y();
+                    QCOMPARE(bar->value(), origin + sign * (bar->singleStep() + 7));
+                    QVERIFY(sign > 0 ? bar->minimum() > origin - 1600 : bar->maximum() < origin + 1600);
+                }
+            }
+        }
+    }
+
     void dwgSectionDefaults()
     {
         dwgSectionInfo section;

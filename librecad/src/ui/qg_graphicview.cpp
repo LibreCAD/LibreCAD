@@ -823,22 +823,12 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
                 bool inv_v = (RS_SETTINGS->readNumEntry("/WheelScrollInvertV", 0) == 1);
                 RS_SETTINGS->endGroup();
 
-                int hDelta = (inv_h) ? -numPixels.x() : numPixels.x();
-                int vDelta = (inv_v) ? -numPixels.y() : numPixels.y();
-
-                // scroll by scrollbars: issue #479 (it has its own issues)
-                if (scrollbars)
-                {
-                    hScrollBar->setValue(hScrollBar->value() - hDelta);
-                    vScrollBar->setValue(vScrollBar->value() - vDelta);
-                }
-                else
-                {
-                    setCurrentAction(new RS_ActionZoomScroll(hDelta, vDelta,
-                                                             *container, *this));
-                }
+                // Keep both axes in sync, even beyond the current scrollbar range.
+                const int dx = inv_h ? -toOffset(numPixels.x()) : toOffset(numPixels.x());
+                const int dy = inv_v ? -toOffset(numPixels.y()) : toOffset(numPixels.y());
+                zoomPan(toOffset(double(oldOffset.x()) + dx) - oldOffset.x(),
+                        oldOffset.y() - toOffset(double(oldOffset.y()) - dy));
             }
-            redraw();
             refreshStretchWindow(pos, e->buttons(), oldOffset, oldScale);
         }
         e->accept();
@@ -1016,24 +1006,31 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 
         auto factor = getFactor();
 
+        // A direct Trackpad pan may leave the drawing behind. Keep the current
+        // offset reachable so the next scrollbar step starts where the pan ended.
+        const auto setRange = [this](QScrollBar* bar, int low, int high, int value) {
+            if (low > high) return;
+            if (device == "Trackpad" && !bar->isSliderDown()) {
+                low = std::min(low, value);
+                high = std::max(high, value);
+            }
+            bar->setRange(low, high);
+        };
+
         // Deep in a zoom these leave the range of int.
         int minVal = toOffset(-getWidth()*0.75
                               + std::min(min.x, 0.)*factor.x);
         int maxVal = toOffset(-getWidth()*0.25
                               + std::max(max.x, 0.)*factor.x);
 
-        if (minVal<=maxVal) {
-            hScrollBar->setRange(minVal, maxVal);
-        }
+        setRange(hScrollBar, minVal, maxVal, -ox);
 
         minVal = toOffset(+getHeight()*0.25
                           - std::max(max.y, 0.)*factor.y);
         maxVal = toOffset(+getHeight()*0.75
                           - std::min(min.y, 0.)*factor.y);
 
-        if (minVal<=maxVal) {
-            vScrollBar->setRange(minVal, maxVal);
-        }
+        setRange(vScrollBar, minVal, maxVal, oy);
 
         hScrollBar->setPageStep(getWidth());
         vScrollBar->setPageStep(getHeight());
