@@ -765,8 +765,11 @@ bool QG_GraphicView::event(QEvent* event) {
                 return true;
             }
             m_scroll.remainder = {};
-            // Some backends report a global point for the local gesture position.
-            zoomAtPointer(mapFromGlobal(nge->globalPosition()), scale, QApplication::mouseButtons());
+            // Keep the local precision at fractional display scales. Some backends
+            // supply the global position in both fields.
+            const QPointF local = nge->position();
+            const QPointF global = nge->globalPosition();
+            zoomAtPointer(local == global ? mapFromGlobal(global) : local, scale, QApplication::mouseButtons());
         }
         return true;
     }

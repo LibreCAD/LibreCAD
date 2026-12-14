@@ -720,10 +720,13 @@ void trackpadWheel(QG_GraphicView* view, QPoint pixels, QPoint angles = {}, Qt::
 }
 
 void pinch(QG_GraphicView* view, double delta, QPoint pos = {207, 151},
-           Qt::NativeGestureType type = Qt::ZoomNativeGesture) {
+           Qt::NativeGestureType type = Qt::ZoomNativeGesture, bool globalAsLocal = false) {
     QPointingDevice pad("Trackpad", 17, QInputDevice::DeviceType::TouchPad, QPointingDevice::PointerType::Finger,
                         QInputDevice::Capability::Position, 5, 0);
-    QNativeGestureEvent event(type, &pad, 2, pos, pos, view->mapToGlobal(pos), delta, {});
+    const QPointF global = view->mapToGlobal(QPointF(pos));
+    // A backend may round the screen position independently of the local one.
+    const QPointF local = globalAsLocal ? global : QPointF(pos);
+    QNativeGestureEvent event(type, &pad, 2, local, pos, globalAsLocal ? global : global - QPointF(0.25, 0.25), delta, {});
     QApplication::sendEvent(view, &event);
 }
 } // namespace
@@ -827,7 +830,7 @@ TEST_CASE("Pinch and modified scroll keep the same point under the cursor in eve
                     v->zoomAuto(false, true);
                     const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
                     const double scale = f.factor();
-                    if (native) pinch(f.view, 0.1, pos);
+                    if (native) pinch(f.view, 0.1, pos, Qt::ZoomNativeGesture, true);
                     else trackpadWheel(f.view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
                     CHECK(f.factor() / scale == Approx(1.1));
                     CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0 + RS_TOLERANCE);
