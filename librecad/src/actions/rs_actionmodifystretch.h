@@ -54,6 +54,7 @@ public:
 	~RS_ActionModifyStretch() override;
 	
 	void init(int status=0) override;
+    bool isSelectingWindow() const { return getStatus() == SetFirstCorner || getStatus() == SetSecondCorner; }
 	void trigger() override;
 	
 	void coordinateEvent(RS_CoordinateEvent* e) override;

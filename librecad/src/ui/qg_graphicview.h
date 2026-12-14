@@ -160,6 +160,8 @@ protected:
     QMap<QString, QMenu*> menus;
 
 private:
+    void refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
+                              const QPoint& oldOffset, double oldScale);
     void addEditEntityEntry(QMouseEvent* event, QMenu& menu);
     bool antialiasing{false};
     bool scrollbars{false};

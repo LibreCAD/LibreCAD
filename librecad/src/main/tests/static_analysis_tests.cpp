@@ -41,6 +41,7 @@
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
+#include "qg_graphicview.h"
 #include "rs_actionmodifystretch.h"
 #include "rs_block.h"
 #include "rs_circle.h"
@@ -66,6 +67,33 @@
 #include "rs_system.h"
 
 namespace {
+struct TrackpadFixture {
+    RS_Graphic graphic;
+    QG_GraphicView view{nullptr, {}, &graphic};
+
+    explicit TrackpadFixture(bool bars = false) {
+        view.move(4000, 4000);
+        view.resize(800, 600);
+        if (bars) view.addScrollbars();
+        view.device = "Trackpad";
+    }
+};
+
+void trackpadWheel(QG_GraphicView* view, QPoint pixels, QPoint angles = {}, Qt::ScrollPhase phase = Qt::NoScrollPhase,
+                   Qt::KeyboardModifiers modifiers = Qt::NoModifier, QPoint pos = {207, 151}) {
+    QWheelEvent wheel(QPointF(pos), QPointF(view->mapToGlobal(pos)), pixels, angles, Qt::NoButton,
+                      modifiers, phase, false);
+    QApplication::sendEvent(view, &wheel);
+}
+
+void pinch(QG_GraphicView* view, double delta, QPoint pos = {207, 151},
+           Qt::NativeGestureType type = Qt::ZoomNativeGesture) {
+    QTouchDevice pad;
+    pad.setType(QTouchDevice::TouchPad);
+    QNativeGestureEvent event(type, &pad, pos, pos, view->mapToGlobal(pos), delta, 0, 0);
+    QApplication::sendEvent(view, &event);
+}
+
 
 class ImageAutoTranslator : public QTranslator {
 public:
@@ -1328,6 +1356,84 @@ private slots:
         QCOMPARE(graphic.count(), 3u);
         QVERIFY(graphic.entityAt(2)->getStartpoint().distanceTo({162, 162}) < RS_TOLERANCE);
         QVERIFY(graphic.entityAt(2)->getEndpoint().distanceTo({200, 120}) < RS_TOLERANCE);
+    }
+
+    void trackpadStretchWindow()
+    {
+        for (bool bars : {false, true}) {
+            for (const QString input : {"none", "pan", "pinch", "zoom"}) {
+                TrackpadFixture f(bars);
+                auto* view = &f.view;
+                auto* doc = &f.graphic;
+                auto* diagonal = new RS_Line(doc, RS_Vector(99, 99), RS_Vector(141, 141));
+                auto* inside = new RS_Line(doc, RS_Vector(120, 120), RS_Vector(200, 120));
+                auto* edge = new RS_Line(doc, RS_Vector(138, 128), RS_Vector(180, 128));
+                doc->addEntity(diagonal);
+                doc->addEntity(inside);
+                doc->addEntity(edge);
+                doc->calculateBorders();
+                view->zoomAuto(false, true);
+                view->moveRelativeZero({0, 0});
+                RS_SnapMode mode;
+                mode.snapEndpoint = true;
+                mode.restriction = RS2::RestrictNothing;
+                view->setDefaultSnapMode(mode);
+                view->setSnapRestriction(RS2::RestrictNothing);
+                auto* action = new RS_ActionModifyStretch(*doc, *view);
+                view->setCurrentAction(action);
+                auto screen = [view](int x, int y) {
+                    const auto pos = view->toGui({double(x), double(y)});
+                    return QPoint(qRound(pos.x), qRound(pos.y));
+                };
+                auto send = [&](QEvent::Type type, QPoint pos) {
+                    QMouseEvent event(type, QPointF(pos), QPointF(view->mapToGlobal(pos)),
+                                      type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
+                                      type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton, Qt::NoModifier);
+                    QApplication::sendEvent(view, &event);
+                };
+                auto click = [&](QPoint pos) {
+                    send(QEvent::MouseButtonPress, pos);
+                    send(QEvent::MouseButtonRelease, pos);
+                };
+                const QPoint first = screen(100, 100);
+                const QPoint pos = screen(140, 140);
+                const auto start = view->toGraph(first.x(), first.y());
+                click(first);
+                send(QEvent::MouseMove, pos);
+                const int stage = action->getStatus();
+                if (input == "pan") trackpadWheel(view, {26, 0}, {52, 0}, Qt::ScrollUpdate, Qt::NoModifier, pos);
+                if (input == "pinch") pinch(view, 0.1, pos);
+                if (input == "zoom") trackpadWheel(view, {0, -20}, {}, Qt::ScrollUpdate, Qt::ControlModifier, pos);
+                if (bars) QApplication::processEvents();
+
+                QVERIFY(view->getCurrentAction() == action);
+                QVERIFY(action->getStatus() == stage);
+                QVERIFY(action->getSnapMode()->snapEndpoint);
+                QVERIFY(view->getRelativeZero().distanceTo({0, 0}) < RS_TOLERANCE);
+                auto* preview = view->getOverlayContainer(RS2::ActionPreviewEntity);
+                QVERIFY(preview != nullptr);
+                preview->calculateBorders();
+                const auto end = view->toGraph(pos.x(), pos.y());
+                QVERIFY(preview->getMin().distanceTo(start) < RS_TOLERANCE);
+                QVERIFY(preview->getMax().distanceTo(end) < RS_TOLERANCE);
+                click(pos);
+                const int reference = action->getStatus();
+                QVERIFY(reference != stage);
+                trackpadWheel(view, {2, 0}, {}, Qt::ScrollUpdate, Qt::ShiftModifier, pos);
+                QVERIFY(action->getStatus() == reference);
+                click(screen(99, 99));
+                click(screen(141, 141));
+                QVERIFY(!diagonal->isUndone());
+                QVERIFY(inside->isUndone());
+                QVERIFY(edge->isUndone() == (input != "pan"));
+                QVERIFY(doc->count() >= 4);
+                QVERIFY(doc->entityAt(3)->getStartpoint().distanceTo({162, 162}) < RS_TOLERANCE);
+                QVERIFY(doc->entityAt(3)->getEndpoint().distanceTo({200, 120}) < RS_TOLERANCE);
+                QVERIFY(doc->undo());
+                QVERIFY(!inside->isUndone());
+                QVERIFY(!edge->isUndone());
+            }
+        }
     }
 
     void dwgSectionDefaults()

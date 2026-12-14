@@ -28,6 +28,7 @@
 #include <iostream>
 
 #include <QDebug>
+#include <QApplication>
 #include <QGridLayout>
 #include <QLabel>
 #include <QMenu>
@@ -46,6 +47,7 @@
 #include "rs_actiondefault.h"
 #include "rs_actionmodifydelete.h"
 #include "rs_actionmodifyentity.h"
+#include "rs_actionmodifystretch.h"
 #include "rs_actionselectsingle.h"
 #include "rs_actionzoomauto.h"
 #include "rs_actionzoomin.h"
@@ -592,12 +594,30 @@ void QG_GraphicView::mouseMoveEvent(QMouseEvent* event)
     eventHandler->mouseMoveEvent(event);
 }
 
+void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
+                                          const QPoint& oldOffset, double oldScale) {
+    if (buttons != Qt::NoButton || !container || !getEventHandler() ||
+        isPanning() || pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight() ||
+        (oldOffset == QPoint(getOffsetX(), getOffsetY()) && oldScale == getFactor().x)) {
+        return;
+    }
+
+    // Zoom can temporarily replace the active action. Only Stretch window selection
+    // can safely replay this hover without triggering a drag or placing a point.
+    auto* stretch = dynamic_cast<RS_ActionModifyStretch*>(getCurrentAction());
+    if (stretch && stretch->isSelectingWindow()) {
+        QMouseEvent move(QEvent::MouseMove, pos, QPointF(mapToGlobal(pos.toPoint())),
+                         Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        getEventHandler()->mouseMoveEvent(&move);
+    }
+}
+
 bool QG_GraphicView::event(QEvent *event)
 {
     if (event->type() == QEvent::NativeGesture) {
         QNativeGestureEvent *nge = static_cast<QNativeGestureEvent *>(event);
 
-        if (nge->gestureType() == Qt::ZoomNativeGesture) {
+        if (nge->gestureType() == Qt::ZoomNativeGesture && container && getDefaultAction()) {
             double v = nge->value();
             RS2::ZoomDirection direction;
             double factor;
@@ -613,8 +633,11 @@ bool QG_GraphicView::event(QEvent *event)
             // It seems the NativeGestureEvent::pos() incorrectly reports global coordinates
             QPoint g = mapFromGlobal(nge->globalPos());
             RS_Vector mouse = toGraph(g.x(), g.y());
+            const QPoint oldOffset(getOffsetX(), getOffsetY());
+            const double oldScale = getFactor().x;
             setCurrentAction(new RS_ActionZoomIn(*container, *this, direction,
                                                  RS2::Both, &mouse, factor));
+            refreshStretchWindow(g, QApplication::mouseButtons(), oldOffset, oldScale);
         }
 
         return true;
@@ -747,10 +770,11 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
     }
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
-    RS_Vector mouse = toGraph(e->position());
+    const QPointF pos = e->position();
 #else
-    RS_Vector mouse = toGraph(e->x(), e->y());
+    const QPointF pos = e->posF();
 #endif
+    RS_Vector mouse = toGraph(pos);
 
     if (device == "Trackpad")
     {
@@ -769,8 +793,9 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
             numPixels = e->angleDelta() / 4;
         }
 
-        if (!numPixels.isNull())
-        {
+        if (!numPixels.isNull()) {
+            const QPoint oldOffset(getOffsetX(), getOffsetY());
+            const double oldScale = getFactor().x;
             if (e->modifiers()==Qt::ControlModifier)
             {
                 RS_SETTINGS->beginGroup("/Defaults");
@@ -814,6 +839,7 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
                 }
             }
             redraw();
+            refreshStretchWindow(pos, e->buttons(), oldOffset, oldScale);
         }
         e->accept();
         return;
