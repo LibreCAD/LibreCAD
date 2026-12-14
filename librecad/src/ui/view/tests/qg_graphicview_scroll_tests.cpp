@@ -947,3 +947,35 @@ TEST_CASE("Trackpad inversion and modifier rules preserve ordinary wheel zoom", 
     trackpadWheel(view, {}, {0, 120});
     CHECK(v->getFactor().x > beforeWheel);
 }
+
+TEST_CASE("Native zoom uses signed increments and ignores invalid or unrelated gestures", "[navigation][touchpad]") {
+    REQUIRE(lc::test::application() != nullptr);
+    TrackpadSettings settings;
+    ViewFixture f;
+    auto* view = f.view;
+    view->setDeviceName("Trackpad");
+    auto* v = f.viewport();
+    v->zoomAuto(false, true);
+    const QPoint pos(207, 151);
+    const auto scale = v->getFactor().x;
+    const QPoint start(v->getOffsetX(), v->getOffsetY());
+    pinch(view, 0, pos, Qt::BeginNativeGesture);
+    pinch(view, 0.5, pos, Qt::RotateNativeGesture);
+    pinch(view, 0, pos, Qt::EndNativeGesture);
+    for (double delta : {0.0, -1.0, -1.2, -0.9999999, 1.e9, qQNaN(), qInf()}) {
+        pinch(view, delta, pos);
+        CHECK(v->getFactor().x == scale);
+        CHECK(QPoint(v->getOffsetX(), v->getOffsetY()) == start);
+    }
+
+    view->setDeviceName("Mouse");
+    pinch(view, 0.1, pos);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 1.1));
+    pinch(view, -1. / 11., pos);
+    CHECK(qFuzzyCompare(v->getFactor().x, scale));
+    const auto anchor = v->toUCSFromGui(pos.x(), pos.y());
+    pinch(view, -0.1, pos);
+    CHECK(qFuzzyCompare(v->getFactor().x / scale, 0.9));
+    CHECK(std::abs(v->toGuiX(anchor.x) - pos.x()) <= 1.0);
+    CHECK(std::abs(v->toGuiY(anchor.y) - pos.y()) <= 1.0);
+}
