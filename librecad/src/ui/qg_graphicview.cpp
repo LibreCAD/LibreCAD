@@ -596,7 +596,8 @@ void QG_GraphicView::mouseMoveEvent(QMouseEvent* event)
 void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons,
                                           const QPoint& oldOffset, double oldScale) {
     if (buttons != Qt::NoButton || !container || !getEventHandler() ||
-        isPanning() || pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight() ||
+        isPanning() || m_panData->panTimer ||
+        pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight() ||
         (oldOffset == QPoint(getOffsetX(), getOffsetY()) && oldScale == getFactor().x)) {
         return;
     }

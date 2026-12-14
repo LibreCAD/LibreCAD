@@ -1409,6 +1409,7 @@ private slots:
                 QVERIFY(view->getCurrentAction() == action);
                 QVERIFY(action->getStatus() == stage);
                 QVERIFY(action->getSnapMode()->snapEndpoint);
+                QVERIFY(!doc->hasUndoable());
                 QVERIFY(view->getRelativeZero().distanceTo({0, 0}) < RS_TOLERANCE);
                 auto* preview = view->getOverlayContainer(RS2::ActionPreviewEntity);
                 QVERIFY(preview != nullptr);
@@ -1421,6 +1422,14 @@ private slots:
                 QVERIFY(reference != stage);
                 trackpadWheel(view, {2, 0}, {}, Qt::ScrollUpdate, Qt::ShiftModifier, pos);
                 QVERIFY(action->getStatus() == reference);
+                if (input == "zoom" && bars) {
+                    view->back();
+                    QApplication::processEvents();
+                    QVERIFY(view->getCurrentAction() == action);
+                    QVERIFY(action->getStatus() == stage);
+                    QVERIFY(action->getSnapMode()->snapEndpoint);
+                    click(pos);
+                }
                 click(screen(99, 99));
                 click(screen(141, 141));
                 QVERIFY(!diagonal->isUndone());
@@ -1575,6 +1584,13 @@ private slots:
         trackpadWheel(view, {3, -2}, {}, Qt::NoScrollPhase, Qt::ShiftModifier | Qt::ControlModifier);
         trackpadWheel(view, {}, {1, -1});
         QVERIFY(offset() == afterZoom + QPoint(3, 2));
+
+        TrackpadFixture other;
+        const auto before = offset();
+        trackpadWheel(view, {}, {3, 0}, Qt::ScrollBegin);
+        trackpadWheel(&other.view, {}, {2, 0});
+        trackpadWheel(view, {}, {1, 0}, Qt::ScrollEnd);
+        QVERIFY(offset() == before + QPoint(1, 0));
     }
 
     void trackpadControls()
@@ -1635,6 +1651,25 @@ private slots:
         const auto projected = v->toGui(anchor);
         QVERIFY(std::abs(projected.x - pos.x()) <= 1.0);
         QVERIFY(std::abs(projected.y - pos.y()) <= 1.0);
+    }
+
+    void trackpadPendingDrag()
+    {
+        TrackpadFixture f;
+        auto* view = &f.view;
+        auto* action = view->getDefaultAction();
+        QVERIFY(action != nullptr);
+        const int idle = action->getStatus();
+        const QPoint pos(207, 151);
+        QMouseEvent press(QEvent::MouseButtonPress, QPointF(pos), QPointF(view->mapToGlobal(pos)),
+                          Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(view, &press);
+        const int drag = action->getStatus();
+        QVERIFY(drag != idle);
+        trackpadWheel(view, {26, 0});
+        QApplication::processEvents();
+        QVERIFY(view->getCurrentAction() == action);
+        QVERIFY(action->getStatus() == drag);
     }
 
     void dwgSectionDefaults()
