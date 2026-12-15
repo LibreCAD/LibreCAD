@@ -33,11 +33,13 @@ class BuildTool {
             foreach ($stage in 'librecad.pro', 'clean', 'release') {
                 $expected += $stage
                 Remove-Item ..\calls.txt -ErrorAction SilentlyContinue
-                & $env:ComSpec /d /c "set FAIL_AT=$stage&& build-windows.bat"
+                # Use a batch caller like the Actions cmd shell and check its exit code.
+                Set-Content .\test.cmd @("@set FAIL_AT=$stage", '@call build-windows.bat', '@exit /b %errorlevel%') -Encoding ASCII
+                & $env:ComSpec /d /c 'call test.cmd'
                 $code = $LASTEXITCODE
                 $calls = Get-Content ..\calls.txt
                 if ($code -eq 0 -or ($calls -join ',') -ne ($expected -join ',')) {
-                    throw "$toolchain continued after failure at $stage (exit $code, calls $calls)"
+                    throw "$toolchain did not propagate the failure at $stage (exit $code, calls $calls)"
                 }
                 Write-Host "PASS $toolchain stopped at $stage"
             }

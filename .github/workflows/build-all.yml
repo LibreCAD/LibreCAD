@@ -322,7 +322,8 @@ jobs:
         shell: cmd
         run: |
           pushd "${{github.workspace}}\scripts"
-          build-windows.bat
+          call build-windows.bat
+          exit /b %errorlevel%
 
       - name: Rename installer
         shell: bash
@@ -427,7 +428,8 @@ jobs:
         shell: cmd
         run: |
           pushd "${{github.workspace}}\scripts"
-          build-windows.bat
+          call build-windows.bat
+          exit /b %errorlevel%
 
       - name: Rename installer
         shell: bash
