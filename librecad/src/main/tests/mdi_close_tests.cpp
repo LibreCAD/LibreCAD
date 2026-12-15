@@ -1,21 +1,26 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <QScopeGuard>
 #include <QtTest>
 #include <QtWidgets>
 
 #include "qc_applicationwindow.h"
 #include "qc_mdiwindow.h"
+#include "qg_actionhandler.h"
 #include "qg_exitdialog.h"
 #include "qg_graphicview.h"
 #include "qg_printpreviewoptions.h"
 #include "rs_actionprintpreview.h"
 #include "rs_block.h"
 #include "rs_blocklist.h"
+#include "rs_clipboard.h"
 #include "rs_debug.h"
 #include "rs_dialogfactory.h"
 #include "rs_fontlist.h"
 #include "rs_graphic.h"
+#include "rs_layer.h"
 #include "rs_patternlist.h"
+#include "rs_polyline.h"
 #include "rs_settings.h"
 #include "rs_system.h"
 
@@ -317,6 +322,90 @@ private slots:
         QCOMPARE(graphic->getPaperScale(), 2.0);
         QVERIFY(graphic->isModified());
         QVERIFY(!graphic->hasManualPrintLayout());
+    }
+
+    // #2369: lock the layer that was active at block creation, then edit
+    // a polyline on a different layer in the block window.
+    void editPolylineInBlockWindow()
+    {
+        auto* drawing = window->slotFileNew();
+        auto* graphic = drawing->getGraphic();
+        const auto closeDrawing = qScopeGuard([drawing] {
+            RS_CLIPBOARD->clear();
+            drawing->getGraphic()->setModified(false);
+            drawing->close();
+        });
+        auto* originalLayer = graphic->getActiveLayer();
+        QVERIFY(originalLayer);
+        auto* editor = addBlockEditor(drawing);
+        QVERIFY(editor);
+        auto* block = editor->getDocument();
+        auto* workLayer = new RS_Layer("work");
+        graphic->addLayer(workLayer);
+        graphic->activateLayer(workLayer);
+        graphic->toggleLayerLock(originalLayer);
+        QVERIFY(originalLayer->isLocked());
+
+        auto* polyline = new RS_Polyline(block);
+        polyline->addVertex({0, 0});
+        polyline->addVertex({10, 0});
+        polyline->addVertex({10, 10});
+        block->addEntity(polyline);
+        QCOMPARE(polyline->getLayer(), workLayer);
+        QVERIFY(polyline->setSelected(true));
+
+        auto* view = editor->getGraphicView();
+        view->setDefaultSnapMode({});
+        view->setFactor(5);
+        view->setOffset(30, 30);
+        auto point = [view](int x, int y) {
+            return QPoint(qRound(view->toGuiX(x)), qRound(view->toGuiY(y)));
+        };
+        // Drag the shared vertex, then click to place it.
+        QTest::mousePress(view, Qt::LeftButton, {}, point(10, 0));
+        QMouseEvent drag(QEvent::MouseMove, point(12, 3), Qt::NoButton, Qt::LeftButton, {});
+        QApplication::sendEvent(view, &drag);
+        QTest::mouseRelease(view, Qt::LeftButton, {}, point(12, 3));
+        QTest::mouseClick(view, Qt::LeftButton, {}, point(12, 3));
+        QCOMPARE(block->count(), 2u);
+        auto* moved = dynamic_cast<RS_Polyline*>(block->last());
+        QVERIFY(moved);
+        QCOMPARE(moved->count(), 2u);
+        QVERIFY(moved->entityAt(0)->getEndpoint().distanceTo({12, 3}) < RS_TOLERANCE);
+        QVERIFY(moved->entityAt(1)->getStartpoint().distanceTo({12, 3}) < RS_TOLERANCE);
+        QVERIFY(block->undo());
+        QVERIFY(moved->isUndone());
+        QVERIFY(polyline->isVisible());
+
+        auto* actions = window->findChild<QG_ActionHandler*>();
+        QVERIFY(actions);
+        QVERIFY(polyline->setSelected(true));
+        QVERIFY(actions->setCurrentAction(RS2::ActionEditCopy));
+        QTest::mouseClick(view, Qt::LeftButton, {}, point(0, 0));
+        QCOMPARE(RS_CLIPBOARD->count(), 1u);
+        QVERIFY(actions->setCurrentAction(RS2::ActionEditPaste));
+        QTest::mouseClick(view, Qt::LeftButton, {}, point(20, 0));
+        auto* pasted = dynamic_cast<RS_Polyline*>(block->last());
+        QVERIFY(pasted && pasted != polyline);
+        QCOMPARE(pasted->getParent(), block);
+        QCOMPARE(pasted->getLayer(), workLayer);
+        QVERIFY(pasted->getStartpoint().distanceTo({20, 0}) < RS_TOLERANCE);
+
+        QVERIFY(actions->setCurrentAction(RS2::ActionPolylineAdd));
+        QTest::mouseClick(view, Qt::LeftButton, {}, point(22, 0)); // choose the polyline
+        QTest::mouseClick(view, Qt::LeftButton, {}, point(25, 0)); // place the node
+        view->killAllActions();
+        auto* edited = dynamic_cast<RS_Polyline*>(block->last());
+        QVERIFY(edited);
+        QCOMPARE(edited->count(), 3u);
+        QVERIFY(edited->entityAt(0)->getEndpoint().distanceTo({25, 0}) < RS_TOLERANCE);
+        QVERIFY(block->undo());
+        QVERIFY(pasted->isVisible());
+        QVERIFY(block->undo());
+        QVERIFY(pasted->isUndone());
+        QVERIFY(!block->undo());
+        QVERIFY(polyline->isVisible());
+        QCOMPARE(graphic->count(), 0u);
     }
 
     void closingADrawingDeletesItsPreviewAndBlockEditor()
