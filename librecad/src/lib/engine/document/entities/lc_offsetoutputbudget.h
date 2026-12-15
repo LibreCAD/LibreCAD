@@ -22,6 +22,7 @@
 #ifndef LC_OFFSETOUTPUTBUDGET_H
 #define LC_OFFSETOUTPUTBUDGET_H
 
+#include <algorithm>
 #include <cstddef>
 #include <vector>
 
@@ -67,6 +68,13 @@ inline constexpr std::size_t kDefaultOffsetDeepEntitiesPerRequest = 4U * kDefaul
 inline LC_OffsetSourceBudget makeDefaultOffsetSourceBudget() {
     return {kDefaultOffsetCubicPiecesPerSource, kDefaultOffsetOutputEntitiesPerSource,
             kDefaultOffsetDeepEntitiesPerSource};
+}
+
+inline LC_OffsetSourceBudget clampedOffsetSourceBudget(const LC_OffsetSourceBudget& budget) {
+    const auto hard = makeDefaultOffsetSourceBudget();
+    return {std::min(budget.maxCubicPieces, hard.maxCubicPieces),
+            std::min(budget.maxOutputEntities, hard.maxOutputEntities),
+            std::min(budget.maxDeepEntities, hard.maxDeepEntities)};
 }
 
 inline bool isValidOffsetBudget(const LC_OffsetSourceBudget& budget) {

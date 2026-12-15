@@ -27,9 +27,6 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonParseError>
-#include <QProcess>
-#include <QStandardPaths>
 #include <QStringList>
 #include <QSysInfo>
 #include <QTemporaryDir>
@@ -44,7 +41,7 @@
 #include "lc_actionhandlerfactory.h"
 #include "lc_actiontestsupport.h"
 #include "lc_offsetcurveactiontestsupport.h"
-#include "lc_filtertestsupport.h"
+#include "lc_offsetfiletestsupport.h"
 #include "../../offset_worker/lc_offsetworkerrequest.h"
 #include "../../offset_worker/lc_offsetworkerresult.h"
 #include "../../offset_worker/lc_offsetworkerclient.h"
@@ -221,22 +218,8 @@ void reopened(RS_Graphic& graphic, const LC_EllipseOffsetDefinition& expected, i
 #ifdef DWGSUPPORT
 void checkLibreDwgSpline(const QString& readerPath, const std::filesystem::path& file,
                          const RS_SplineData& expected) {
-    QProcess reader;
-    reader.start(readerPath, {"-O", "minJSON", lc::test::toQString(file)});
-    REQUIRE(reader.waitForStarted());
-    REQUIRE(reader.waitForFinished(30000));
-    INFO(reader.readAllStandardError().toStdString());
-    REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-    REQUIRE(reader.exitCode() == 0);
-    const QByteArray output = reader.readAllStandardOutput();
-    REQUIRE_FALSE(output.isEmpty());
-    QJsonParseError parseError;
-    const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
-    REQUIRE(parseError.error == QJsonParseError::NoError);
-    REQUIRE(document.isObject());
-
     QJsonObject externalSpline;
-    for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
+    for (const QJsonValue& value : lc::test::readDwgObjects(readerPath, file)) {
         const QJsonObject object = value.toObject();
         if (object.value("entity").toString() != "SPLINE" ||
             object.value("degree").toInt() != expected.degree)

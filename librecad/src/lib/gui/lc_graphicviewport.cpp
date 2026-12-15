@@ -131,10 +131,6 @@ LC_GraphicViewport::~LC_GraphicViewport() {
     m_offsetSourceHighlights.reset();
 }
 
-std::weak_ptr<void> LC_GraphicViewport::offsetSourceHighlightLifetime() const {
-    return m_offsetSourceHighlights ? m_offsetSourceHighlights->lifetime() : std::weak_ptr<void>{};
-}
-
 std::weak_ptr<void> LC_GraphicViewport::watchOffsetSourceHighlightLifetime() {
     if (!m_offsetSourceHighlights) {
         auto* container = getOverlayEntitiesContainer(RS2::OverlayGraphics::OffsetSourceHighlights);

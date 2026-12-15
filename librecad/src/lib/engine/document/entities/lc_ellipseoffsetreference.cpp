@@ -849,10 +849,10 @@ public:
         try {
             query = findCertifiedIntersections(std::move(prepared.provider), options, &entered);
         } catch (...) {
-            adoptCoreWork(budget, {}, entered);
+            budget.adoptCoreWork({}, entered);
             throw;
         }
-        if (!adoptCoreWork(budget, {}, entered) || query.status == LC_IntersectionStatus::LimitExceeded) {
+        if (!budget.adoptCoreWork({}, entered) || query.status == LC_IntersectionStatus::LimitExceeded) {
             budget.latchLimitExceeded();
             out.status = LC_IntersectionStatus::LimitExceeded;
             return finish();
@@ -1134,10 +1134,10 @@ private:
             try {
                 result = m_data->core->contract(root.handle, allowance);
             } catch (...) {
-                adoptCoreWork(m_budget, before, m_data->core->cumulativeWork());
+                m_budget.adoptCoreWork(before, m_data->core->cumulativeWork());
                 throw;
             }
-            if (!adoptCoreWork(m_budget, before, m_data->core->cumulativeWork())) { return limit(); }
+            if (!m_budget.adoptCoreWork(before, m_data->core->cumulativeWork())) { return limit(); }
             if (result.status == LC_IntersectionStatus::LimitExceeded) { return limit(); }
             if (result.status == LC_IntersectionStatus::InvalidInput) { return contradiction(); }
             if (result.status != LC_IntersectionStatus::Ok) { root.blocked = true; return false; }

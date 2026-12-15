@@ -298,17 +298,11 @@ bool readCurve(const QCborValue& v, Curve& d, Counts& c, std::size_t cap, bool m
 }
 
 LC_OffsetCheckLimits checkLimits(const Req::Request& r) {
-    auto l = r.operation.index() == 0 ? std::get<Req::Generate>(r.operation).limits.checkLimits :
+    const auto& limits = r.operation.index() == 0 ? std::get<Req::Generate>(r.operation).limits.checkLimits :
         r.operation.index() == 4 ? std::get<Req::CheckThrough>(r.operation).limits :
         r.operation.index() == 8 ? std::get<Req::ValidateSourceCache>(r.operation).limits.checkLimits :
             std::get<Req::ValidateCache>(r.operation).limits;
-    const LC_OffsetCheckLimits hard;
-    l.maxCacheSpans = std::min(l.maxCacheSpans, hard.maxCacheSpans);
-    l.maxVertices = std::min(l.maxVertices, hard.maxVertices);
-    l.maxDistancePairs = std::min(l.maxDistancePairs, hard.maxDistancePairs);
-    l.maxDepth = std::min(l.maxDepth, hard.maxDepth);
-    l.maxOrderingComparisons = std::min(l.maxOrderingComparisons, hard.maxOrderingComparisons);
-    return l;
+    return limits.clamped();
 }
 bool zero(const Geo::CheckWork& w) {
     return !w.cacheSpans && !w.vertices && !w.distancePairs && !w.deepest && !w.orderingComparisons;
@@ -318,40 +312,17 @@ bool usage(const LC_OffsetOutputUsage& u, const LC_OffsetSourceBudget& l) {
     return admitted(u) && u.cubicPieces <= l.maxCubicPieces && u.outputEntities <= l.maxOutputEntities &&
         u.deepEntities <= l.maxDeepEntities;
 }
-LC_OffsetSourceBudget outputBudget(const Req::Generate& op) {
-    auto budget = op.limits.outputBudget;
-    const auto hard = makeDefaultOffsetSourceBudget();
-    budget.maxCubicPieces = std::min(budget.maxCubicPieces, hard.maxCubicPieces);
-    budget.maxOutputEntities = std::min(budget.maxOutputEntities, hard.maxOutputEntities);
-    budget.maxDeepEntities = std::min(budget.maxDeepEntities, hard.maxDeepEntities);
-    return budget;
-}
-LC_OffsetSourceBudget outputBudget(const Req::GenerateSource& op) {
-    auto budget = op.limits.outputBudget;
-    const auto hard = makeDefaultOffsetSourceBudget();
-    budget.maxCubicPieces = std::min(budget.maxCubicPieces, hard.maxCubicPieces);
-    budget.maxOutputEntities = std::min(budget.maxOutputEntities, hard.maxOutputEntities);
-    budget.maxDeepEntities = std::min(budget.maxDeepEntities, hard.maxDeepEntities);
-    return budget;
-}
-LC_OffsetSourceBudget outputBudget(const Req::ValidateSourceCache& op) {
-    auto budget = op.limits.outputBudget;
-    const auto hard = makeDefaultOffsetSourceBudget();
-    budget.maxCubicPieces = std::min(budget.maxCubicPieces, hard.maxCubicPieces);
-    budget.maxOutputEntities = std::min(budget.maxOutputEntities, hard.maxOutputEntities);
-    budget.maxDeepEntities = std::min(budget.maxDeepEntities, hard.maxDeepEntities);
-    return budget;
-}
 LC_OffsetSourceBudget outputBudget(const Req::Request& request) {
-    if (request.operation.index() == 7) return outputBudget(std::get<Req::GenerateSource>(request.operation));
-    if (request.operation.index() == 8) return outputBudget(std::get<Req::ValidateSourceCache>(request.operation));
-    return outputBudget(std::get<Req::Generate>(request.operation));
+    const auto& op = request.operation;
+    const auto& limits = op.index() == 7 ? std::get<Req::GenerateSource>(op).limits :
+        op.index() == 8 ? std::get<Req::ValidateSourceCache>(op).limits : std::get<Req::Generate>(op).limits;
+    return clampedOffsetSourceBudget(limits.outputBudget);
 }
 bool ordinaryHeader(const Native& n, const Req::Request& r, std::size_t count) {
     if (!admitted(n.ordinaryStatus) || !admitted(n.ordinaryUsage)) return false;
     if (r.operation.index() == 7) {
         const auto& op = std::get<Req::GenerateSource>(r.operation);
-        const auto cap = outputBudget(op);
+        const auto cap = clampedOffsetSourceBudget(op.limits.outputBudget);
         const std::size_t sampleCap = op.limits.maxSamples
             ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples)
             : LC_CurveOffset::kDefaultMaxSamples;
@@ -452,11 +423,8 @@ bool readOrdinary(const QCborValue& v, Native& n, const Req::Request& r, bool ma
 }
 
 LC_OffsetSourceBudget produceBudget(const Req::Produce& op) {
-    auto cap = op.limits.perSource;
-    const auto hard = makeDefaultOffsetSourceBudget();
-    cap.maxCubicPieces = std::min(cap.maxCubicPieces, hard.maxCubicPieces);
-    cap.maxOutputEntities = std::min(cap.maxOutputEntities, hard.maxOutputEntities);
-    cap.maxDeepEntities = std::min({cap.maxDeepEntities, hard.maxDeepEntities, op.limits.maxDeepEntitiesPerRequest});
+    auto cap = clampedOffsetSourceBudget(op.limits.perSource);
+    cap.maxDeepEntities = std::min(cap.maxDeepEntities, op.limits.maxDeepEntitiesPerRequest);
     return cap;
 }
 std::size_t produceSamples(const Req::Produce& op) {
@@ -873,7 +841,7 @@ bool native(const Native& n, const Req::Request& r) {
     if (r.operation.index() == 7) return true;
     if (r.operation.index() == 8) {
         const auto& op = std::get<Req::ValidateSourceCache>(r.operation);
-        const auto cap = outputBudget(op);
+        const auto cap = clampedOffsetSourceBudget(op.limits.outputBudget);
         const std::size_t sampleCap = op.limits.maxSamples
             ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples)
             : LC_CurveOffset::kDefaultMaxSamples;
@@ -919,7 +887,7 @@ bool native(const Native& n, const Req::Request& r) {
                 n.refusal == Refusal::NotCacheRepresentable);
     }
     const auto& op = std::get<Req::Generate>(r.operation);
-    const auto budget = outputBudget(op);
+    const auto budget = clampedOffsetSourceBudget(op.limits.outputBudget);
     const auto samples = op.limits.maxSamples ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples) :
         LC_CurveOffset::kDefaultMaxSamples;
     if (n.engineRuns > 1 || bool(n.engineStatus) != (n.engineRuns == 1) ||

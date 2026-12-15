@@ -7,6 +7,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonParseError>
 #include <QProcess>
 #include <QStandardPaths>
 #include <array>
@@ -19,17 +20,25 @@ struct DrawingLane {
     const char* extension;
 
     bool isDwg() const {
-        return format == RS2::FormatDWG || format == RS2::FormatDWG2018;
+#ifdef DWGSUPPORT
+        return format == RS2::FormatDWG || format == RS2::FormatDWG2004 || format == RS2::FormatDWG2018;
+#else
+        return false;
+#endif
     }
 };
 
-inline constexpr std::array<DrawingLane, 5> drawingLanes{{
-    {RS2::FormatDXFRW14, "r14.dxf"},
-    {RS2::FormatDXFRW2000, "r2000.dxf"},
-    {RS2::FormatDWG, "r2000.dwg"},
-    {RS2::FormatDXFRW2018, "r2018.dxf"},
-    {RS2::FormatDWG2018, "r2018.dwg"},
-}};
+inline constexpr std::array drawingLanes{
+    DrawingLane{RS2::FormatDXFRW14, "r14.dxf"},
+    DrawingLane{RS2::FormatDXFRW2000, "r2000.dxf"},
+#ifdef DWGSUPPORT
+    DrawingLane{RS2::FormatDWG, "r2000.dwg"},
+#endif
+    DrawingLane{RS2::FormatDXFRW2018, "r2018.dxf"},
+#ifdef DWGSUPPORT
+    DrawingLane{RS2::FormatDWG2018, "r2018.dwg"},
+#endif
+};
 
 #ifdef DWGSUPPORT
 inline QString findDwgReader() {
@@ -37,17 +46,29 @@ inline QString findDwgReader() {
     return command.isEmpty() ? QStandardPaths::findExecutable("dwgread") : command;
 }
 
-inline QJsonArray readDwgObjects(const QString& command, const std::filesystem::path& path) {
+inline QJsonDocument readDwgDocument(const QString& command, const QString& path) {
     QProcess reader;
-    reader.start(command, {"-O", "minJSON", toQString(path)});
+    reader.start(command, {"-O", "minJSON", path});
     REQUIRE(reader.waitForStarted());
     REQUIRE(reader.waitForFinished(30000));
     INFO(reader.readAllStandardError().toStdString());
     REQUIRE(reader.exitStatus() == QProcess::NormalExit);
     REQUIRE(reader.exitCode() == 0);
-    const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
+    const QByteArray output = reader.readAllStandardOutput();
+    REQUIRE_FALSE(output.isEmpty());
+    QJsonParseError parseError;
+    const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
+    REQUIRE(parseError.error == QJsonParseError::NoError);
     REQUIRE(document.isObject());
-    return document.object().value("OBJECTS").toArray();
+    return document;
+}
+
+inline QJsonArray readDwgObjects(const QString& command, const QString& path) {
+    return readDwgDocument(command, path).object().value("OBJECTS").toArray();
+}
+
+inline QJsonArray readDwgObjects(const QString& command, const std::filesystem::path& path) {
+    return readDwgObjects(command, toQString(path));
 }
 #endif
 

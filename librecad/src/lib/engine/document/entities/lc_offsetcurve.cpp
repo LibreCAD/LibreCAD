@@ -57,24 +57,6 @@ bool normalizedDefinition(LC_EllipseOffsetDefinition &definition) {
         std::isfinite(definition.relTolerance) && definition.relTolerance > 0 && geo::normaliseBasis(definition.basis);
 }
 
-LC_OffsetCheckLimits clampedLimits(const LC_OffsetCheckLimits &limits) {
-    const LC_OffsetCheckLimits hard;
-    auto result = limits;
-    result.maxCacheSpans = std::min(limits.maxCacheSpans, hard.maxCacheSpans);
-    result.maxVertices = std::min(limits.maxVertices, hard.maxVertices);
-    result.maxDistancePairs = std::min(limits.maxDistancePairs, hard.maxDistancePairs);
-    result.maxDepth = std::min(limits.maxDepth, hard.maxDepth);
-    result.maxOrderingComparisons = std::min(limits.maxOrderingComparisons, hard.maxOrderingComparisons);
-    return result;
-}
-
-LC_OffsetSourceBudget clampedOutputBudget(const LC_OffsetSourceBudget &budget) {
-    const auto hard = makeDefaultOffsetSourceBudget();
-    return {std::min(budget.maxCubicPieces, hard.maxCubicPieces),
-            std::min(budget.maxOutputEntities, hard.maxOutputEntities),
-            std::min(budget.maxDeepEntities, hard.maxDeepEntities)};
-}
-
 bool fitsOutputBudget(const RS_Spline &cache, const LC_OffsetSourceBudget &budget) {
     if (!isValidOffsetBudget(budget) || budget.maxDeepEntities < kOffsetDeepEntitiesPerOutputSpline - 1) return false;
     geo::WorkBudget layoutBudget;
@@ -270,7 +252,7 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adopt(const RS_Entity &cache,
     auto nativeRefusal = LC_OffsetCurveRefusal::InvalidInput;
     auto normalized = definition;
     std::unique_ptr<LC_OffsetCurve> result;
-    const auto effective = clampedLimits(limits);
+    const auto effective = limits.clamped();
     if (geo::normaliseBasis(normalized.basis)) {
         RS_SplineData lineData;
         const RS_SplineData *data = cacheData(cache, lineData);
@@ -305,7 +287,7 @@ LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes
     using Refusal = LC_OffsetCurveRefusal;
     LC_OffsetCurveCreateResult result;
     auto normalized = definition;
-    const auto checkLimits = clampedLimits(limits.checkLimits);
+    const auto checkLimits = limits.checkLimits.clamped();
     geo::WorkBudget admission{checkLimits};
     if (!normalizedDefinition(normalized) || !isValidOffsetBudget(limits.outputBudget) ||
         admission.status() != geo::BudgetStatus::Ok) return result;
@@ -318,7 +300,7 @@ LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes
         options.maxSamples == 0 || options.maxIntersectionPairs == 0) return result;
     if (limits.maxSamples) options.maxSamples = std::min(limits.maxSamples, options.maxSamples);
     if (limits.maxIntersectionPairs) options.maxIntersectionPairs = std::min(limits.maxIntersectionPairs, options.maxIntersectionPairs);
-    const auto output = clampedOutputBudget(limits.outputBudget);
+    const auto output = clampedOffsetSourceBudget(limits.outputBudget);
     const auto side = (normalized.towardCentre != normalized.basis.reversed) ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
     ++result.engineRuns;
     auto made = LC_CurveOffset::createEntities(source, LC_CurveOffset::makeSideRequest(side, normalized.distance), options, output);
@@ -419,7 +401,7 @@ LC_OffsetCurveEditResult LC_OffsetCurve::commitSourcePrepared(LC_OffsetCurveCrea
 
 bool LC_OffsetCurve::checkThrough(const LC_OffsetCurve &curve, const RS_Vector &point,
     const LC_OffsetCheckLimits &limits, const geo::CheckWork &checked, geo::CheckWork &throughWork) {
-    const auto cap = clampedLimits(limits);
+    const auto cap = limits.clamped();
     const auto prior = checked;
     throughWork = {};
     if (prior.cacheSpans > cap.maxCacheSpans || prior.vertices > cap.maxVertices ||
@@ -434,7 +416,7 @@ bool LC_OffsetCurve::checkThroughCache(const RS_SplineData &cache, const double 
     const RS_Vector &point, const LC_OffsetCheckLimits &limits, geo::CheckWork &throughWork) {
     throughWork = {};
     if (!geo::isFinite2D(point) || !std::isfinite(tolerance) || !(tolerance > 0)) return false;
-    const auto cap = clampedLimits(limits);
+    const auto cap = limits.clamped();
     geo::WorkBudget budget{cap};
     geo::CacheLayoutResult layout;
     try { layout = geo::inspectCacheLayout(cache, budget); }
@@ -477,7 +459,7 @@ LC_OffsetCurveEditPreparation LC_OffsetCurve::prepareDefinition(const LC_Ellipse
     // infer one from axis lengths or a broad angular/coordinate tolerance.
     auto translated = m_definition;
     translated.basis.center = normalized.basis.center;
-    const auto output = clampedOutputBudget(limits.outputBudget);
+    const auto output = clampedOffsetSourceBudget(limits.outputBudget);
     if (sameDefinition(translated, normalized) && fitsOutputBudget(*this, output)) {
         double dx, dy;
         if (exactValue(Exact(normalized.basis.center.x) - Exact(m_definition.basis.center.x), dx, true) &&

@@ -226,18 +226,6 @@ inline bool rangeOfFour(const std::array<T, 4>& values, std::size_t& low, std::s
     return true;
 }
 
-inline bool adoptCoreWork(WorkBudget& budget, const LC_IntersectionWorkStats& before,
-                   const LC_IntersectionWorkStats& after) {
-    if (after.generatedItems < before.generatedItems || after.totalBoxPairs < before.totalBoxPairs ||
-        after.orderingComparisons < before.orderingComparisons || after.deepest() < before.deepest()) {
-        budget.latchInvalidInput();
-        return false;
-    }
-    return budget.adoptWork({0, after.generatedItems - before.generatedItems,
-        after.totalBoxPairs - before.totalBoxPairs, after.deepest(),
-        after.orderingComparisons - before.orderingComparisons});
-}
-
 inline bool cacheDerivativeControlsInFrame(const CacheSpan& span, const ReferenceFrame& frame,
                                     const double a, const double b,
                                     std::array<CacheBezierPoint, 4>& net, std::size_t& degree) {

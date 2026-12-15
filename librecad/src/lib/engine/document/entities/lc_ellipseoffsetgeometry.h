@@ -15,6 +15,7 @@
 #ifndef LC_ELLIPSEOFFSETGEOMETRY_H
 #define LC_ELLIPSEOFFSETGEOMETRY_H
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -42,6 +43,13 @@ struct LC_OffsetCheckLimits {
     std::size_t maxDistancePairs = std::size_t{1} << 20;
     unsigned maxDepth = 20;
     std::size_t maxOrderingComparisons = std::size_t{1} << 20;
+
+    LC_OffsetCheckLimits clamped() const {
+        const LC_OffsetCheckLimits hard;
+        return {std::min(maxCacheSpans, hard.maxCacheSpans), std::min(maxVertices, hard.maxVertices),
+                std::min(maxDistancePairs, hard.maxDistancePairs), std::min(maxDepth, hard.maxDepth),
+                std::min(maxOrderingComparisons, hard.maxOrderingComparisons)};
+    }
 };
 
 namespace LC_EllipseOffsetGeometry {
@@ -85,6 +93,7 @@ public:
     bool consumeOrderingComparisons(std::size_t count);
     /** Atomically add counters and retain the absolute maximum depth, even if delta aliases consumed(). */
     bool adoptWork(const CheckWork& delta);
+    bool adoptCoreWork(const LC_IntersectionWorkStats& before, const LC_IntersectionWorkStats& after);
     /** Reserve both child slots first; a popped parent is not another generated record. */
     bool admitSubdivision(SubdivisionKind kind);
     bool checkDepth(unsigned depth);

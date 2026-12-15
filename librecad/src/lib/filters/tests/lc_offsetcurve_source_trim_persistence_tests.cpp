@@ -3,6 +3,24 @@
 
 #include "lc_offsetcurve_source_actions_persistence_fixture.h"
 
+#ifdef DWGSUPPORT
+namespace {
+void checkFirstDwgFragment(const RS_Graphic& reopened, const std::filesystem::path& output,
+                           std::optional<std::uint64_t> skipSource = {}) {
+    const auto reader = lc::test::findDwgReader();
+    if (reader.isEmpty()) return;
+    for (const auto* entity : reopened) {
+        if (entity->rtti() != RS2::EntitySpline) continue;
+        const auto* spline = dynamic_cast<const RS_Spline*>(entity);
+        REQUIRE(spline);
+        if (skipSource && RS_Spline::geometryFingerprint(spline->getData()) == *skipSource) continue;
+        checkLibreDwgSpline(reader, output, spline->getData());
+        break;
+    }
+}
+}
+#endif
+
 TEST_CASE("bounded hyperbola source trims through document actions and file lanes",
           "[lc-offsetcurve][source-action][hyperbola][trim-action][persistence]"
           "[offset-trim-profile-hyperbola]") {
@@ -16,12 +34,9 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     double sourceScale = veryHighOrigin ? 1e6 : 1e5;
     if (!highOrigin) sourceScale = GENERATE(0.25, 1.0, 4.0);
     const double signedDistance = GENERATE(-0.25, 0.25) * sourceScale;
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const std::array formats{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018};
-    const int formatIndex = static_cast<int>(
-        std::find(formats.begin(), formats.end(), format) - formats.begin());
+    const int formatIndex = GENERATE(range(0, static_cast<int>(lc::test::drawingLanes.size())));
+    const auto lane = lc::test::drawingLanes[formatIndex];
+    const auto format = lane.format;
     const int profileIndex = (leftBranch ? 10 : 0) +
         (reversedParameters ? 5 : 0) + formatIndex;
     const bool pinProfile = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_HYPERBOLA_PROFILE");
@@ -34,7 +49,6 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     REQUIRE(profileValid);
     REQUIRE((!pinProfile || (requestedProfile >= 0 && requestedProfile < 20)));
     CAPTURE(profileIndex);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
     const RS_Vector origin = veryHighOrigin ? RS_Vector{1e13, -2e13}
         : highOrigin ? RS_Vector{1e12, -2e12} : RS_Vector{0, 0};
     CAPTURE(highOrigin, leftBranch, reversedParameters, ratio, sourceScale, signedDistance,
@@ -166,27 +180,16 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     RS_Graphic reopened;
     REQUIRE(lc::test::importDrawing(reopened, output, format));
     CHECK(collectFragments(reopened) == expectedFragments);
-    if (dwg) {
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-        if (!libreDwgReader.isEmpty()) {
-            for (const auto* entity : reopened) {
-                if (entity->rtti() != RS2::EntitySpline) continue;
-                const auto* spline = dynamic_cast<const RS_Spline*>(entity);
-                REQUIRE(spline);
-                checkLibreDwgSpline(libreDwgReader, output, spline->getData());
-                break;
-            }
-        }
-    }
+#ifdef DWGSUPPORT
+    if (lane.isDwg()) checkFirstDwgFragment(reopened, output);
+#endif
 }
 
 TEST_CASE("partial eccentric ellipse source trims through document actions and file lanes",
           "[lc-offsetcurve][source-action][ellipse][partial][trim-action][persistence]") {
     const bool reversed = GENERATE(false, true);
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     CAPTURE(reversed, static_cast<int>(format));
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
@@ -316,19 +319,9 @@ TEST_CASE("partial eccentric ellipse source trims through document actions and f
     RS_Graphic reopened;
     REQUIRE(lc::test::importDrawing(reopened, output, format));
     CHECK(collectFragments(reopened) == expectedFragments);
-    if (dwg) {
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-        if (!libreDwgReader.isEmpty()) {
-            for (const auto* entity : reopened) {
-                if (entity->rtti() != RS2::EntitySpline) continue;
-                const auto* spline = dynamic_cast<const RS_Spline*>(entity);
-                REQUIRE(spline);
-                checkLibreDwgSpline(libreDwgReader, output, spline->getData());
-                break;
-            }
-        }
-    }
+#ifdef DWGSUPPORT
+    if (lane.isDwg()) checkFirstDwgFragment(reopened, output);
+#endif
 }
 
 TEST_CASE("rational high-degree splines trim through document actions and file lanes",
@@ -350,12 +343,9 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
         return RS_Vector{cosine * point.x - sine * point.y + frameOrigin.x,
                          sine * point.x + cosine * point.y + frameOrigin.y};
     };
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const std::array formats{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018};
-    const int formatIndex = static_cast<int>(
-        std::find(formats.begin(), formats.end(), format) - formats.begin());
+    const int formatIndex = GENERATE(range(0, static_cast<int>(lc::test::drawingLanes.size())));
+    const auto lane = lc::test::drawingLanes[formatIndex];
+    const auto format = lane.format;
     const int profileIndex = (static_cast<int>(degree) - 4) * 15 +
         (static_cast<int>(multiplicityCase) - 1) * 5 + formatIndex;
     const bool pinProfile = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_PROFILE");
@@ -370,7 +360,6 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
     REQUIRE(profileValid);
     REQUIRE((!pinProfile || (requestedProfile >= 0 && requestedProfile < 45)));
     CAPTURE(profileIndex);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
     CAPTURE(degree, interiorMultiplicity, transformed, signedDistance, interiorKnot,
             static_cast<int>(format));
     REQUIRE(lc::test::application());
@@ -582,21 +571,9 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
     REQUIRE(lc::test::importDrawing(reopenedAgain, secondOutput, format));
     CHECK(collectFragments(reopenedAgain) == expectedFragments);
     checkLineFragment(reopenedAgain);
-    if (dwg) {
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-        if (!libreDwgReader.isEmpty()) {
-            for (const auto* entity : reopened) {
-                if (entity->rtti() != RS2::EntitySpline) continue;
-                const auto* spline = dynamic_cast<const RS_Spline*>(entity);
-                REQUIRE(spline);
-                if (trimTwo && RS_Spline::geometryFingerprint(spline->getData()) == sourceFingerprint)
-                    continue;
-                checkLibreDwgSpline(libreDwgReader, output, spline->getData());
-                break;
-            }
-        }
-    }
+#ifdef DWGSUPPORT
+    if (lane.isDwg()) checkFirstDwgFragment(reopened, output, trimTwo ? std::optional{sourceFingerprint} : std::nullopt);
+#endif
 }
 
 TEST_CASE("wrapped periodic high-degree splines trim and persist through file lanes",
@@ -620,11 +597,8 @@ TEST_CASE("wrapped periodic high-degree splines trim and persist through file la
     const int weightProfile = dimensions % 3; dimensions /= 3;
     const std::size_t degree = std::size_t{4} + std::size_t(dimensions);
     const double signedDistance = distanceIndex == 0 ? -0.02 : 0.02;
-    const std::array formats{
-        RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDWG,
-        RS2::FormatDXFRW2018, RS2::FormatDWG2018};
-    const auto format = formats.at(std::size_t(formatIndex));
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
+    const auto lane = lc::test::drawingLanes.at(formatIndex);
+    const auto format = lane.format;
     const double frameAngle = transformed == 1 ? 0.37 : transformed == 2 ? -0.29 : 0.0;
     const RS_Vector frameOrigin = transformed ? RS_Vector{2.0, -3.0} : RS_Vector{0.0, 0.0};
     const auto mapPoint = [frameAngle, frameOrigin, transformed](const RS_Vector& point) {
@@ -896,9 +870,9 @@ TEST_CASE("wrapped periodic high-degree splines trim and persist through file la
     RS_Graphic reopenedAgain;
     REQUIRE(lc::test::importDrawing(reopenedAgain, secondOutput, format));
     CHECK(collectFragments(reopenedAgain) == expectedFragments);
-    if (dwg) {
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+#ifdef DWGSUPPORT
+    if (lane.isDwg()) {
+        const QString libreDwgReader = lc::test::findDwgReader();
         if (!libreDwgReader.isEmpty()) {
             bool checkedTrimFragment = false;
             for (const auto* entity : reopened) {
@@ -915,14 +889,14 @@ TEST_CASE("wrapped periodic high-degree splines trim and persist through file la
             CHECK(checkedTrimFragment);
         }
     }
+#endif
 }
 
 TEST_CASE("I trim one closed convex polyline cache component and retain the rest",
           "[lc-offsetcurve][polyline][closed][trim-action][multi-component]") {
     const int profile = GENERATE(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18);
     const double quarterArcBulge = std::tan(M_PI / 8.0);
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto format = GENERATE(from_range(lc::test::drawingLanes)).format;
     const bool profilePinned = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_CLOSED_POLYLINE_PROFILE");
     const int requestedProfile = qEnvironmentVariableIntValue("LC_OFFSET_TRIM_CLOSED_POLYLINE_PROFILE");
     const bool formatPinned = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_CLOSED_POLYLINE_FORMAT");
@@ -1455,8 +1429,7 @@ TEST_CASE("Native Trim tangency refusal preserves the curve and undo state",
 
 TEST_CASE("Large-origin rounded polyline source updates and persists the editable offset",
           "[lc-offsetcurve][polyline][high-origin][source-update][persistence]") {
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto format = GENERATE(from_range(lc::test::drawingLanes)).format;
     CAPTURE(static_cast<int>(format));
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
@@ -1576,8 +1549,8 @@ TEST_CASE("Large-origin rounded polyline source updates and persists the editabl
 
 TEST_CASE("High-origin concave polyline source updates and persists the editable offset",
           "[lc-offsetcurve][polyline][concave][high-origin][source-update][persistence]") {
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     const double coordinate = GENERATE(1e6, 1e9);
     const double angle = GENERATE(0.0, 0.37);
     CAPTURE(static_cast<int>(format), coordinate, angle);
@@ -1678,12 +1651,9 @@ TEST_CASE("High-origin concave polyline source updates and persists the editable
           RS_Spline::geometryFingerprint(replacement->getData()));
     CHECK(LC_OffsetWorkerRequest::Values::encodeSourceGeometry(
               reopenedNative->sourceDefinition()->source) == expectedEncoding);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
 #ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-    if (dwg && !libreDwgReader.isEmpty())
-        checkLibreDwgSpline(libreDwgReader, output, reopenedNative->getData());
+    if (const auto reader = lc::test::findDwgReader(); lane.isDwg() && !reader.isEmpty())
+        checkLibreDwgSpline(reader, output, reopenedNative->getData());
 #endif
     const auto secondOutput = std::filesystem::path(directory.filePath(
         QStringLiteral("high-origin-concave-%1-second.drawing").arg(static_cast<int>(format))).toStdString());
@@ -1702,8 +1672,8 @@ TEST_CASE("High-origin concave polyline source updates and persists the editable
 
 TEST_CASE("High-origin concave polyline offsets trim and persist ordinary fragments",
           "[lc-offsetcurve][polyline][concave][high-origin][trim-action][persistence][neck-collapse]") {
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     const double coordinate = GENERATE(1e6, 1e9);
     const double angle = GENERATE(0.0, 0.37);
     const int scenario = GENERATE(0, 1, 2);
@@ -1918,10 +1888,8 @@ TEST_CASE("High-origin concave polyline offsets trim and persist ordinary fragme
     std::sort(reopenedFragments.begin(), reopenedFragments.end());
     CHECK(reopenedFragments == expectedFragments);
 #ifdef DWGSUPPORT
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-    if (dwg && !libreDwgReader.isEmpty()) {
+    const QString libreDwgReader = lc::test::findDwgReader();
+    if (lane.isDwg() && !libreDwgReader.isEmpty()) {
         for (const auto& entity : prepared.fragments)
             checkLibreDwgSpline(libreDwgReader, output, entity.data);
     }

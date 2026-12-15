@@ -30,18 +30,6 @@ double middle(const LC_Interval& value) {
     return 0.5 * value.lo() + 0.5 * value.hi();
 }
 
-bool adoptCoreWork(WorkBudget& budget, const LC_IntersectionWorkStats& before,
-                   const LC_IntersectionWorkStats& after) {
-    if (after.generatedItems < before.generatedItems || after.totalBoxPairs < before.totalBoxPairs ||
-        after.orderingComparisons < before.orderingComparisons || after.deepest() < before.deepest()) {
-        budget.latchInvalidInput();
-        return false;
-    }
-    return budget.adoptWork({0, after.generatedItems - before.generatedItems,
-        after.totalBoxPairs - before.totalBoxPairs, after.deepest(),
-        after.orderingComparisons - before.orderingComparisons});
-}
-
 LC_IntersectionStatus budgetStatus(const WorkBudget& budget) {
     return budget.status() == BudgetStatus::LimitExceeded ? LC_IntersectionStatus::LimitExceeded
                                                          : LC_IntersectionStatus::InvalidInput;
@@ -241,10 +229,10 @@ LC_CertifiedContractionResult CacheContactAnalysis::contract(const LC_CertifiedR
         out = m_impl->session->contract(handle, {budget.remainingPairs(), budget.remainingVertices(),
             budget.depthLimit(), budget.remainingOrderingComparisons()}, &entered);
     } catch (...) {
-        adoptCoreWork(budget, {}, entered);
+        budget.adoptCoreWork({}, entered);
         throw;
     }
-    if (!adoptCoreWork(budget, {}, entered) ||
+    if (!budget.adoptCoreWork({}, entered) ||
         out.status == LC_IntersectionStatus::LimitExceeded) {
         if (budget.status() == BudgetStatus::Ok) { budget.latchLimitExceeded(); }
         out.status = budgetStatus(budget);
@@ -323,11 +311,11 @@ CacheContactResult analyseCacheContacts(const CacheLayoutResult& layout, const R
     try {
         query = findCertifiedIntersections(std::move(provider), options, &entered);
     } catch (...) {
-        adoptCoreWork(budget, {}, entered);
+        budget.adoptCoreWork({}, entered);
         throw;
     }
     out.queryWork = entered;
-    if (!adoptCoreWork(budget, {}, entered)) { out.status = budgetStatus(budget); return finish(); }
+    if (!budget.adoptCoreWork({}, entered)) { out.status = budgetStatus(budget); return finish(); }
     out.status = query.status;
     if (query.status == LC_IntersectionStatus::LimitExceeded) { budget.latchLimitExceeded(); }
     if (query.status != LC_IntersectionStatus::Ok) { return finish(); }

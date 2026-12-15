@@ -564,27 +564,7 @@ inline bool LC_OffsetSourceGeometry::isWellFormedOutput() const noexcept {
 
 inline std::unique_ptr<RS_Entity> LC_OffsetSourceGeometry::makeOutputEntity(RS_EntityContainer* parent) const {
     if (!isWellFormedOutput()) return nullptr;
-    return std::visit([parent](const auto& data) -> std::unique_ptr<RS_Entity> {
-        using T = std::decay_t<decltype(data)>;
-        if constexpr (std::is_same_v<T, RS_ArcData>) return std::make_unique<RS_Arc>(parent, data);
-        else if constexpr (std::is_same_v<T, RS_CircleData>) return std::make_unique<RS_Circle>(parent, data);
-        else if constexpr (std::is_same_v<T, LC_OffsetPolylineData>) {
-            auto result = std::make_unique<RS_Polyline>(parent,
-                RS_PolylineData{data.startpoint, data.endpoint, data.closed});
-            result->setClosed(data.closed);
-            for (const auto& segment : data.segments) {
-                std::unique_ptr<RS_Entity> child = std::visit([&](const auto& value) -> std::unique_ptr<RS_Entity> {
-                    using S = std::decay_t<decltype(value)>;
-                    if constexpr (std::is_same_v<S, RS_LineData>) return std::make_unique<RS_Line>(result.get(), value);
-                    else return std::make_unique<RS_Arc>(result.get(), value);
-                }, segment);
-                result->RS_EntityContainer::addEntity(child.get());
-                child.release();
-            }
-            result->calculateBorders();
-            return result;
-        } else return nullptr;
-    }, value);
+    return makeEntityImpl(parent);
 }
 
 #endif

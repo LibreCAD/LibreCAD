@@ -28,7 +28,6 @@
 #include <cfloat>
 #include <cmath>
 #include <functional>
-#include <limits>
 #include <optional>
 #include <random>
 #include <set>
@@ -316,12 +315,6 @@ std::vector<SplitSubLoop> splitAtRepeatedVertices(
     // The leftover stack closes at stackIds[0].
     flush(stackEdge, stackV, stackIds);
     return out;
-}
-
-bool hasEndpointKey(const RS_Vector& v) {
-  if (!v.valid || !std::isfinite(v.x) || !std::isfinite(v.y)) return false;
-  const double limit = std::nextafter(static_cast<double>(std::numeric_limits<long long>::max()), 0.);
-  return std::abs(std::round(v.x * 1e8)) <= limit && std::abs(std::round(v.y * 1e8)) <= limit;
 }
 
 }  // anonymous namespace

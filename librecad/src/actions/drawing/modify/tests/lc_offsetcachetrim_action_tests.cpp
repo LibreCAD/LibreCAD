@@ -2,6 +2,7 @@
 // Trim actions on native offset caches: publication, refusals, previews, undo and polyline roots.
 
 #include "lc_offsetcachetrim_action_fixture.h"
+#include "lc_offsetfiletestsupport.h"
 
 TEST_CASE("Trim preview diagnostic trace is bounded and deduplicates states",
           "[lc-offsetcurve][trim-diagnostic]") {
@@ -510,22 +511,20 @@ TEST_CASE("T native Trim action previews commits and undoes a worker-created typ
 
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
     const auto expectedFileGeometry = live(f.graphic);
-    for (std::size_t i = 0; i < formats.size(); ++i) {
-        const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+    for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+        const auto& lane = lc::test::drawingLanes[i];
         const auto file = std::filesystem::path(directory.filePath(
-            QStringLiteral("typed-hyperbola-trim-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-        REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+            QStringLiteral("typed-hyperbola-trim-%1").arg(i) + (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
+        REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
         RS_Graphic reopened;
-        REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+        REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
         std::vector<const RS_Entity*> reopenedGeometry;
         for (auto* entity : live(reopened)) {
             CHECK(entity->rtti() != RS2::EntityOffsetCurve);
             reopenedGeometry.push_back(entity);
         }
-        CAPTURE(formats[i]);
+        CAPTURE(lane.format);
         CHECK(sameTrimGeometrySet(expectedFileGeometry, reopenedGeometry));
     }
 
@@ -540,6 +539,138 @@ TEST_CASE("T native Trim action previews commits and undoes a worker-created typ
     REQUIRE(f.graphic.redo());
     CHECK(native->isDeleted());
     for (const auto* output : fragments) CHECK_FALSE(output->isDeleted());
+}
+
+namespace {
+void checkTrimFragments(const std::vector<RS_Entity*>& fragments,
+                        const std::vector<std::string>& preview, unsigned cutterKind) {
+    std::vector<std::string> committed;
+    for (const auto* entity : fragments) committed.push_back(trimGeometry(*entity));
+    CHECK(committed == preview);
+    CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
+        return entity->rtti() == RS2::EntitySpline;
+    }));
+    CHECK(std::any_of(fragments.begin(), fragments.end(), [&](const RS_Entity* entity) {
+        return entity->rtti() == (cutterKind == 0 ? RS2::EntityArc : RS2::EntityEllipse);
+    }));
+}
+
+#ifdef DWGSUPPORT
+void checkDwgTrimFragments(const QJsonArray& objects, unsigned cutterKind) {
+    unsigned splines = 0, arcs = 0, ellipses = 0;
+    for (const auto& value : objects) {
+        const QString entity = value.toObject().value("entity").toString();
+        splines += entity == QLatin1String("SPLINE");
+        arcs += entity == QLatin1String("ARC");
+        ellipses += entity == QLatin1String("ELLIPSE");
+    }
+    CHECK(splines > 0);
+    const bool hasCutterFragments = cutterKind == 0 ? arcs > 0 : ellipses > 0;
+    CHECK(hasCutterFragments);
+}
+#endif
+
+bool closeCoordinate(double a, double b) {
+    return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
+}
+
+bool closeVector(const RS_Vector& a, const RS_Vector& b) {
+    return closeCoordinate(a.x, b.x) && closeCoordinate(a.y, b.y) && closeCoordinate(a.z, b.z);
+}
+
+bool sameConicGeometry(const RS_Entity& expected, const RS_Entity& actual, RS2::EntityType sourceType) {
+    if (expected.rtti() != actual.rtti()) return false;
+    if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Spline*>(&actual);
+        if (!b) return false;
+        const auto& x = a->getData();
+        const auto& y = b->getData();
+        if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
+            x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
+            x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
+        for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
+            if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
+        for (std::size_t i = 0; i < x.knotslist.size(); ++i)
+            if (!closeCoordinate(x.knotslist[i], y.knotslist[i])) return false;
+        for (std::size_t i = 0; i < x.weights.size(); ++i)
+            if (!closeCoordinate(x.weights[i], y.weights[i])) return false;
+        return true;
+    }
+    if (const auto* a = dynamic_cast<const RS_Arc*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Arc*>(&actual);
+        if (!b) return false;
+        const auto& x = a->getData();
+        const auto& y = b->getData();
+        return closeVector(x.center, y.center) && closeCoordinate(x.radius, y.radius) &&
+            closeCoordinate(x.angle1, y.angle1) && closeCoordinate(x.angle2, y.angle2) && x.reversed == y.reversed;
+    }
+    if (const auto* a = dynamic_cast<const RS_Ellipse*>(&expected)) {
+        const auto* b = dynamic_cast<const RS_Ellipse*>(&actual);
+        if (!b) return false;
+        const auto& x = a->getData();
+        const auto& y = b->getData();
+        if (sourceType == RS2::EntityHyperbola || x.isArc || y.isArc) {
+            if (!x.isArc || !y.isArc) return false;
+            const bool sameEnds = closeVector(a->getStartpoint(), b->getStartpoint()) &&
+                closeVector(a->getEndpoint(), b->getEndpoint());
+            const bool reversedEnds = closeVector(a->getStartpoint(), b->getEndpoint()) &&
+                closeVector(a->getEndpoint(), b->getStartpoint());
+            return closeVector(x.center, y.center) && closeCoordinate(x.majorP.magnitude(), y.majorP.magnitude()) &&
+                closeCoordinate(x.ratio, y.ratio) && closeCoordinate(a->getLength(), b->getLength()) &&
+                closeVector(a->getMiddlePoint(), b->getMiddlePoint()) && (sameEnds || reversedEnds);
+        }
+        return closeVector(x.center, y.center) && closeVector(x.majorP, y.majorP) &&
+            closeCoordinate(x.ratio, y.ratio) && closeCoordinate(x.angle1, y.angle1) && closeCoordinate(x.angle2, y.angle2) &&
+            x.reversed == y.reversed;
+    }
+    if (expected.rtti() != sourceType) return false;
+    if (const auto* a = dynamic_cast<const LC_Hyperbola*>(&expected)) {
+        const auto* b = dynamic_cast<const LC_Hyperbola*>(&actual);
+        if (!b) return false;
+        const auto& x = a->getData();
+        const auto& y = b->getData();
+        const double xAxisLength = x.majorP.magnitude();
+        const double yAxisLength = y.majorP.magnitude();
+        if (!closeVector(x.center, y.center) || !closeCoordinate(xAxisLength, yAxisLength) ||
+            !closeCoordinate(x.ratio, y.ratio) || xAxisLength == 0.0 || yAxisLength == 0.0)
+            return false;
+        const double axisAlignment = std::abs(
+            (x.majorP.x * y.majorP.x + x.majorP.y * y.majorP.y) /
+            (xAxisLength * yAxisLength));
+        if (!closeCoordinate(axisAlignment, 1.0)) return false;
+        const RS_Vector aStart = a->getStartpoint();
+        const RS_Vector aEnd = a->getEndpoint();
+        const RS_Vector bStart = b->getStartpoint();
+        const RS_Vector bEnd = b->getEndpoint();
+        const bool matchingEnds =
+            (closeVector(aStart, bStart) && closeVector(aEnd, bEnd)) ||
+            (closeVector(aStart, bEnd) && closeVector(aEnd, bStart));
+        return matchingEnds && closeVector(a->getMiddlePoint(), b->getMiddlePoint());
+    }
+    if (const auto* a = dynamic_cast<const LC_Parabola*>(&expected)) {
+        const auto* b = dynamic_cast<const LC_Parabola*>(&actual);
+        if (!b) return false;
+        for (std::size_t i = 0; i < a->getData().m_controlPoints.size(); ++i)
+            if (!closeVector(a->getData().m_controlPoints[i], b->getData().m_controlPoints[i])) return false;
+        return true;
+    }
+    return false;
+}
+
+void checkReopenedConics(const std::vector<RS_Entity*>& expectedEntities,
+                         const std::vector<RS_Entity*>& reopenedEntities, RS2::EntityType sourceType) {
+    std::vector<bool> consumed(reopenedEntities.size(), false);
+    for (const auto* expected : expectedEntities) {
+        bool found = false;
+        for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
+            if (consumed[j] || !sameConicGeometry(*expected, *reopenedEntities[j], sourceType)) continue;
+            consumed[j] = true;
+            found = true;
+            break;
+        }
+        CHECK(found);
+    }
+}
 }
 
 TEST_CASE("T Trim Two action trims a worker-created typed hyperbola against circular and elliptic cutters",
@@ -640,138 +771,32 @@ TEST_CASE("T Trim Two action trims a worker-created typed hyperbola against circ
         f.action->click(secondPick);
         REQUIRE(native->isDeleted());
         REQUIRE(cutter->isDeleted());
-        std::vector<std::string> committed;
         std::vector<RS_Entity*> fragments;
         for (auto* entity : live(f.graphic)) {
             if (entity == hyperbola) continue;
             fragments.push_back(entity);
-            committed.push_back(trimGeometry(*entity));
         }
-        CHECK(committed == preview);
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [&](const RS_Entity* entity) {
-            return entity->rtti() == (cutterKind == 0 ? RS2::EntityArc : RS2::EntityEllipse);
-        }));
+        checkTrimFragments(fragments, preview, cutterKind);
 
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
 #ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+        const auto libreDwgReader = lc::test::findDwgReader();
 #endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
-            if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Arc*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Arc*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return closeVector(x.center, y.center) && close(x.radius, y.radius) &&
-                    close(x.angle1, y.angle1) && close(x.angle2, y.angle2) && x.reversed == y.reversed;
-            }
-            if (const auto* a = dynamic_cast<const RS_Ellipse*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Ellipse*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (!x.isArc || !y.isArc) return false;
-                const bool sameEnds = closeVector(a->getStartpoint(), b->getStartpoint()) &&
-                    closeVector(a->getEndpoint(), b->getEndpoint());
-                const bool reversedEnds = closeVector(a->getStartpoint(), b->getEndpoint()) &&
-                    closeVector(a->getEndpoint(), b->getStartpoint());
-                return closeVector(x.center, y.center) && close(x.majorP.magnitude(), y.majorP.magnitude()) &&
-                    close(x.ratio, y.ratio) && close(a->getLength(), b->getLength()) &&
-                    closeVector(a->getMiddlePoint(), b->getMiddlePoint()) && (sameEnds || reversedEnds);
-            }
-            if (const auto* a = dynamic_cast<const LC_Hyperbola*>(&expected)) {
-                const auto* b = dynamic_cast<const LC_Hyperbola*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                const double xAxisLength = x.majorP.magnitude();
-                const double yAxisLength = y.majorP.magnitude();
-                if (!closeVector(x.center, y.center) || !close(xAxisLength, yAxisLength) ||
-                    !close(x.ratio, y.ratio) || xAxisLength == 0.0 || yAxisLength == 0.0)
-                    return false;
-                const double axisAlignment = std::abs(
-                    (x.majorP.x * y.majorP.x + x.majorP.y * y.majorP.y) /
-                    (xAxisLength * yAxisLength));
-                if (!close(axisAlignment, 1.0)) return false;
-                const RS_Vector aStart = a->getStartpoint();
-                const RS_Vector aEnd = a->getEndpoint();
-                const RS_Vector bStart = b->getStartpoint();
-                const RS_Vector bEnd = b->getEndpoint();
-                const bool matchingEnds =
-                    (closeVector(aStart, bStart) && closeVector(aEnd, bEnd)) ||
-                    (closeVector(aStart, bEnd) && closeVector(aEnd, bStart));
-                return matchingEnds && closeVector(a->getMiddlePoint(), b->getMiddlePoint());
-            }
-            return false;
-        };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+        for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+            const auto& lane = lc::test::drawingLanes[i];
             const auto file = std::filesystem::path(directory.filePath(
                 QStringLiteral("typed-hyperbola-trim-two-%1-%2-%3")
                     .arg(profile).arg(leftBranch ? QStringLiteral("left") : QStringLiteral("right")).arg(i) +
-                (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+                (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
+            REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
 #ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QByteArray output = reader.readAllStandardOutput();
-                REQUIRE_FALSE(output.isEmpty());
-                QJsonParseError parseError;
-                const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
-                REQUIRE(parseError.error == QJsonParseError::NoError);
-                REQUIRE(document.isObject());
-                unsigned externalSplines = 0;
-                unsigned externalArcs = 0;
-                unsigned externalEllipses = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    externalSplines += entity == QLatin1String("SPLINE");
-                    externalArcs += entity == QLatin1String("ARC");
-                    externalEllipses += entity == QLatin1String("ELLIPSE");
-                }
-                CHECK(externalSplines > 0);
-                const bool hasCutterFragments = cutterKind == 0 ? externalArcs > 0 : externalEllipses > 0;
-                CHECK(hasCutterFragments);
+            if (lane.isDwg() && !libreDwgReader.isEmpty()) {
+                checkDwgTrimFragments(lc::test::readDwgObjects(libreDwgReader, file), cutterKind);
             }
 #endif
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+            REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
             auto reopenedEntities = live(reopened);
             unsigned reopenedHyperbolas = 0;
             for (auto* entity : reopenedEntities) {
@@ -784,23 +809,13 @@ TEST_CASE("T Trim Two action trims a worker-created typed hyperbola against circ
                 CAPTURE(hyperbola->getStartpoint(), hyperbola->getEndpoint(), hyperbola->getMiddlePoint(),
                         reopenedHyperbola->getStartpoint(), reopenedHyperbola->getEndpoint(),
                         reopenedHyperbola->getMiddlePoint());
-                CHECK(sameGeometry(*hyperbola, *reopenedHyperbola));
+                CHECK(sameConicGeometry(*hyperbola, *reopenedHyperbola, RS2::EntityHyperbola));
             }
-            CAPTURE(formats[i]);
+            CAPTURE(lane.format);
             CHECK(reopenedHyperbolas == 1);
             const auto expectedEntities = live(f.graphic);
             REQUIRE(reopenedEntities.size() == expectedEntities.size());
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            checkReopenedConics(expectedEntities, reopenedEntities, RS2::EntityHyperbola);
         }
 
         REQUIRE(f.graphic.undo());
@@ -1047,136 +1062,37 @@ TEST_CASE("T Trim Two action trims a worker-created typed parabola against circu
         REQUIRE(native->isDeleted());
         REQUIRE(cutter->isDeleted());
         std::vector<RS_Entity*> fragments;
-        std::vector<std::string> committed;
         for (auto* entity : live(f.graphic)) {
             if (entity == parabola) continue;
             REQUIRE(entity->rtti() != RS2::EntityOffsetCurve);
             fragments.push_back(entity);
-            committed.push_back(trimGeometry(*entity));
         }
-        CHECK(committed == preview);
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [](const RS_Entity* entity) {
-            return entity->rtti() == RS2::EntitySpline;
-        }));
-        CHECK(std::any_of(fragments.begin(), fragments.end(), [&](const RS_Entity* entity) {
-            return entity->rtti() == (cutterKind == 0 ? RS2::EntityArc : RS2::EntityEllipse);
-        }));
+        checkTrimFragments(fragments, preview, cutterKind);
 
         QTemporaryDir directory;
         REQUIRE(directory.isValid());
-        const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-            RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
 #ifdef DWGSUPPORT
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+        const auto libreDwgReader = lc::test::findDwgReader();
 #endif
-        const auto close = [](double a, double b) {
-            return std::abs(a - b) <= 2e-10 * std::max({1.0, std::abs(a), std::abs(b)});
-        };
-        const auto closeVector = [&](const RS_Vector& a, const RS_Vector& b) {
-            return close(a.x, b.x) && close(a.y, b.y) && close(a.z, b.z);
-        };
-        const auto sameGeometry = [&](const RS_Entity& expected, const RS_Entity& actual) {
-            if (expected.rtti() != actual.rtti()) return false;
-            if (const auto* a = dynamic_cast<const RS_Spline*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Spline*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.degree != y.degree || x.m_closedFlag != y.m_closedFlag ||
-                    x.m_periodicFlag != y.m_periodicFlag || x.controlPoints.size() != y.controlPoints.size() ||
-                    x.knotslist.size() != y.knotslist.size() || x.weights.size() != y.weights.size()) return false;
-                for (std::size_t i = 0; i < x.controlPoints.size(); ++i)
-                    if (!closeVector(x.controlPoints[i], y.controlPoints[i])) return false;
-                for (std::size_t i = 0; i < x.knotslist.size(); ++i)
-                    if (!close(x.knotslist[i], y.knotslist[i])) return false;
-                for (std::size_t i = 0; i < x.weights.size(); ++i)
-                    if (!close(x.weights[i], y.weights[i])) return false;
-                return true;
-            }
-            if (const auto* a = dynamic_cast<const RS_Arc*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Arc*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                return closeVector(x.center, y.center) && close(x.radius, y.radius) &&
-                    close(x.angle1, y.angle1) && close(x.angle2, y.angle2) && x.reversed == y.reversed;
-            }
-            if (const auto* a = dynamic_cast<const RS_Ellipse*>(&expected)) {
-                const auto* b = dynamic_cast<const RS_Ellipse*>(&actual);
-                if (!b) return false;
-                const auto& x = a->getData();
-                const auto& y = b->getData();
-                if (x.isArc || y.isArc) {
-                    if (!x.isArc || !y.isArc) return false;
-                    const bool sameEnds = closeVector(a->getStartpoint(), b->getStartpoint()) &&
-                        closeVector(a->getEndpoint(), b->getEndpoint());
-                    const bool reversedEnds = closeVector(a->getStartpoint(), b->getEndpoint()) &&
-                        closeVector(a->getEndpoint(), b->getStartpoint());
-                    return closeVector(x.center, y.center) && close(x.majorP.magnitude(), y.majorP.magnitude()) &&
-                        close(x.ratio, y.ratio) && close(a->getLength(), b->getLength()) &&
-                        closeVector(a->getMiddlePoint(), b->getMiddlePoint()) && (sameEnds || reversedEnds);
-                }
-                return closeVector(x.center, y.center) && closeVector(x.majorP, y.majorP) &&
-                    close(x.ratio, y.ratio) && close(x.angle1, y.angle1) && close(x.angle2, y.angle2) &&
-                    x.reversed == y.reversed;
-            }
-            if (const auto* a = dynamic_cast<const LC_Parabola*>(&expected)) {
-                const auto* b = dynamic_cast<const LC_Parabola*>(&actual);
-                if (!b) return false;
-                for (std::size_t i = 0; i < a->getData().m_controlPoints.size(); ++i)
-                    if (!closeVector(a->getData().m_controlPoints[i], b->getData().m_controlPoints[i])) return false;
-                return true;
-            }
-            return false;
-        };
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+        for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+            const auto& lane = lc::test::drawingLanes[i];
             const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("typed-parabola-trim-two-%1").arg(i) + (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+                QStringLiteral("typed-parabola-trim-two-%1").arg(i) + (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
+            REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
 #ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                unsigned splines = 0, arcs = 0, ellipses = 0;
-                for (const QJsonValue& value : document.object().value("OBJECTS").toArray()) {
-                    const QString entity = value.toObject().value("entity").toString();
-                    splines += entity == QLatin1String("SPLINE");
-                    arcs += entity == QLatin1String("ARC");
-                    ellipses += entity == QLatin1String("ELLIPSE");
-                }
-                CHECK(splines > 0);
-                const bool hasCutterFragments = cutterKind == 0 ? arcs > 0 : ellipses > 0;
-                CHECK(hasCutterFragments);
+            if (lane.isDwg() && !libreDwgReader.isEmpty()) {
+                checkDwgTrimFragments(lc::test::readDwgObjects(libreDwgReader, file), cutterKind);
             }
 #endif
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+            REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
             const auto expectedEntities = live(f.graphic);
             const auto reopenedEntities = live(reopened);
             REQUIRE(reopenedEntities.size() == expectedEntities.size());
             CHECK(std::count_if(reopenedEntities.begin(), reopenedEntities.end(), [](const RS_Entity* entity) {
                 return entity->rtti() == RS2::EntityOffsetCurve;
             }) == 0);
-            std::vector<bool> consumed(reopenedEntities.size(), false);
-            for (const auto* expected : expectedEntities) {
-                bool found = false;
-                for (std::size_t j = 0; j < reopenedEntities.size(); ++j) {
-                    if (consumed[j] || !sameGeometry(*expected, *reopenedEntities[j])) continue;
-                    consumed[j] = true;
-                    found = true;
-                    break;
-                }
-                CHECK(found);
-            }
+            checkReopenedConics(expectedEntities, reopenedEntities, RS2::EntityParabola);
             unsigned reopenedParabolas = 0;
             for (const auto* entity : reopenedEntities) {
                 if (entity->rtti() != RS2::EntityParabola) continue;
@@ -1186,7 +1102,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed parabola against circu
                 for (std::size_t j = 0; j < sourceData.m_controlPoints.size(); ++j)
                     CHECK(closeVector(loadedParabola->getData().m_controlPoints[j], sourceData.m_controlPoints[j]));
             }
-            CAPTURE(formats[i]);
+            CAPTURE(lane.format);
             CHECK(reopenedParabolas == 1);
         }
 
@@ -1212,11 +1128,8 @@ TEST_CASE("T Update from Source preserves exact and multi-branch parabola cusp o
           "[gui][lc-offsetcurve][source-update][typed-source][parabola][cusp]") {
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
 #ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+    const auto libreDwgReader = lc::test::findDwgReader();
 #endif
     for (const double distance : {0.5, 0.51}) {
         CAPTURE(distance);
@@ -1276,34 +1189,26 @@ TEST_CASE("T Update from Source preserves exact and multi-branch parabola cusp o
         CHECK(f.graphic.undoStateEpoch() > undoEpoch);
 
         const auto cacheFingerprint = RS_Spline::geometryFingerprint(replacement->getData());
-        for (std::size_t i = 0; i < formats.size(); ++i) {
-            const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+        for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+            const auto& lane = lc::test::drawingLanes[i];
             const auto file = std::filesystem::path(directory.filePath(
                 QStringLiteral("parabola-cusp-cache-%1-%2").arg(distance).arg(i) +
-                (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+                (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
+            REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
 #ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
+            if (lane.isDwg() && !libreDwgReader.isEmpty()) {
+                lc::test::readDwgObjects(libreDwgReader, file);
             }
 #endif
             RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+            REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
             LC_OffsetCurve* loaded = nullptr;
             for (auto* entity : live(reopened)) {
                 if (entity->rtti() != RS2::EntityOffsetCurve) continue;
                 REQUIRE(loaded == nullptr);
                 loaded = dynamic_cast<LC_OffsetCurve*>(entity);
             }
-            CAPTURE(distance, formats[i]);
+            CAPTURE(distance, lane.format);
             REQUIRE(loaded);
             REQUIRE(loaded->hasGeneralizedSourceDefinition());
             REQUIRE(loaded->sourceDefinition());
@@ -1322,22 +1227,21 @@ TEST_CASE("T Update from Source preserves exact and multi-branch parabola cusp o
     }
 }
 
-TEST_CASE("T Source update preserves parabola cusp topology under similarity transforms",
-          "[gui][lc-offsetcurve][source-update][typed-source][parabola][cusp][transform]") {
+namespace {
+void checkTransformedParabolaCusp(bool asymmetric) {
+    const QString filePattern = asymmetric ? QStringLiteral("asymmetric-parabola-cusp-%1")
+                                           : QStringLiteral("parabola-cusp-similarity-%1");
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
 #ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+    const auto libreDwgReader = lc::test::findDwgReader();
 #endif
     std::size_t fileIndex = 0;
     for (const double scale : {0.1, 1.0, 10.0})
     for (const bool transformed : {false, true})
     for (const double ratio : {1.0, 1.02}) {
         CAPTURE(scale, transformed, ratio);
-        const double distance = .5 * scale * ratio;
+        const double distance = (asymmetric ? -2.25 : .5) * scale * ratio;
         const double angle = transformed ? .37 : 0.0;
         const double cosine = std::cos(angle), sine = std::sin(angle);
         const RS_Vector translation = transformed ? RS_Vector{2 * scale, -scale} : RS_Vector{};
@@ -1346,10 +1250,13 @@ TEST_CASE("T Source update preserves parabola cusp topology under similarity tra
             return RS_Vector{cosine * point.x - sine * point.y,
                              sine * point.x + cosine * point.y} + translation;
         };
-        const LC_ParabolaData sourceData{{mapPoint({-1, 1}), mapPoint({0, -1}), mapPoint({1, 1})}};
+        const LC_ParabolaData sourceData = asymmetric
+            ? LC_ParabolaData{{mapPoint({-1, 0}), mapPoint({0, 1}), mapPoint({2, 0})}}
+            : LC_ParabolaData{{mapPoint({-1, 1}), mapPoint({0, -1}), mapPoint({1, 1})}};
         Drawing<false> f;
-        RS_Ellipse seed(nullptr, RS_EllipseData{{0, 0}, {1, 0}, 1, 0, .1, false});
-        auto initial = LC_OffsetCurve::create(seed, distance, false);
+        const double seedRadius = asymmetric ? 10 * scale : 1;
+        RS_Ellipse seed(nullptr, RS_EllipseData{{0, 0}, {seedRadius, 0}, 1, 0, .1, false});
+        auto initial = LC_OffsetCurve::create(seed, std::abs(distance), asymmetric);
         REQUIRE(initial);
         auto* previous = initial.entity.release();
         f.graphic.addEntity(previous);
@@ -1357,12 +1264,13 @@ TEST_CASE("T Source update preserves parabola cusp topology under similarity tra
         f.graphic.addEntity(parabola);
         f.graphic.select(QList<RS_Entity*>{previous}, true);
 
+        const auto side = asymmetric ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
         const auto direct = LC_CurveOffset::buildDirectBranches(*parabola,
-            LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, distance),
-            LC_CurveOffset::makeDirectOptions(*parabola, distance, 1e-4),
+            LC_CurveOffset::makeSideRequest(side, std::abs(distance)),
+            LC_CurveOffset::makeDirectOptions(*parabola, std::abs(distance), 1e-4),
             LC_CurveOffset::makeDirectSourceBudget());
         REQUIRE(direct.status == LC_CurveOffsetStatus::Ok);
-        const std::size_t expectedBranches = ratio == 1.0 ? 1u : 3u;
+        const std::size_t expectedBranches = asymmetric ? 2u : (ratio == 1.0 ? 1u : 3u);
         REQUIRE(direct.branches.size() == expectedBranches);
 
         UpdateSourceProbe update(&f.context);
@@ -1395,24 +1303,15 @@ TEST_CASE("T Source update preserves parabola cusp topology under similarity tra
         CHECK(separators == expectedBranches - 1);
         const auto replacementGeometry = trimGeometry(*replacement);
         const auto cacheFingerprint = RS_Spline::geometryFingerprint(replacement->getData());
-        for (const auto format : formats) {
-            const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
+        for (const auto& lane : lc::test::drawingLanes) {
+            const auto format = lane.format;
             const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("parabola-cusp-similarity-%1").arg(fileIndex++) +
-                (dwg ? ".dwg" : ".dxf")).toStdString());
+                filePattern.arg(fileIndex++) + (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
             REQUIRE(lc::test::exportDrawing(f.graphic, file, format));
 #ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                CHECK_FALSE(document.object().value("OBJECTS").toArray().isEmpty());
+            if (lane.isDwg() && !libreDwgReader.isEmpty()) {
+                const auto objects = lc::test::readDwgObjects(libreDwgReader, file);
+                CHECK_FALSE(objects.isEmpty());
             }
 #endif
             RS_Graphic reopened;
@@ -1439,123 +1338,16 @@ TEST_CASE("T Source update preserves parabola cusp topology under similarity tra
         CHECK(trimGeometry(*replacement) == replacementGeometry);
     }
 }
+}
+
+TEST_CASE("T Source update preserves parabola cusp topology under similarity transforms",
+          "[gui][lc-offsetcurve][source-update][typed-source][parabola][cusp][transform]") {
+    checkTransformedParabolaCusp(/*asymmetric=*/false);
+}
 
 TEST_CASE("T Source update preserves opposite-side cusp topology for an asymmetric parabola",
           "[gui][lc-offsetcurve][source-update][typed-source][parabola][cusp][asymmetric]") {
-    QTemporaryDir directory;
-    REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
-#ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
-    std::size_t fileIndex = 0;
-    for (const double scale : {0.1, 1.0, 10.0})
-    for (const bool transformed : {false, true})
-    for (const double ratio : {1.0, 1.02}) {
-        CAPTURE(scale, transformed, ratio);
-        const double distance = -2.25 * scale * ratio;
-        const double angle = transformed ? .37 : 0.0;
-        const double cosine = std::cos(angle), sine = std::sin(angle);
-        const RS_Vector translation = transformed ? RS_Vector{2 * scale, -scale} : RS_Vector{};
-        const auto mapPoint = [&](RS_Vector point) {
-            point *= scale;
-            return RS_Vector{cosine * point.x - sine * point.y,
-                             sine * point.x + cosine * point.y} + translation;
-        };
-        const LC_ParabolaData sourceData{{mapPoint({-1, 0}), mapPoint({0, 1}), mapPoint({2, 0})}};
-        Drawing<false> f;
-        RS_Ellipse seed(nullptr, RS_EllipseData{{0, 0}, {10 * scale, 0}, 1, 0, .1, false});
-        auto initial = LC_OffsetCurve::create(seed, std::abs(distance), true);
-        REQUIRE(initial);
-        auto* previous = initial.entity.release();
-        f.graphic.addEntity(previous);
-        auto* parabola = new LC_Parabola(&f.graphic, sourceData);
-        f.graphic.addEntity(parabola);
-        f.graphic.select(QList<RS_Entity*>{previous}, true);
-
-        const auto direct = LC_CurveOffset::buildDirectBranches(*parabola,
-            LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Right, std::abs(distance)),
-            LC_CurveOffset::makeDirectOptions(*parabola, std::abs(distance), 1e-4),
-            LC_CurveOffset::makeDirectSourceBudget());
-        REQUIRE(direct.status == LC_CurveOffsetStatus::Ok);
-        const std::size_t expectedBranches = 2u;
-        REQUIRE(direct.branches.size() == expectedBranches);
-
-        UpdateSourceProbe update(&f.context);
-        update.init(0);
-        update.setSourceKind(LC_OffsetSourceGeometry::Kind::Parabola);
-        update.use(parabola);
-        lc::test::awaitUpdate(update);
-        REQUIRE(update.lastReport().updated == 1);
-        CHECK(update.lastReport().refused == 0);
-        CHECK(previous->isDeleted());
-        LC_OffsetCurve* replacement = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(replacement == nullptr);
-            replacement = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(replacement);
-        REQUIRE(replacement->sourceDefinition());
-        CHECK(replacement->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Parabola);
-        CHECK(replacement->sourceDefinition()->signedDistance == distance);
-        std::size_t separators = 0;
-        const auto& knots = replacement->getData().knotslist;
-        for (std::size_t i = 0; i < knots.size();) {
-            std::size_t next = i + 1;
-            while (next < knots.size() && knots[next] == knots[i]) ++next;
-            if (i > 0 && next < knots.size() && next - i == replacement->getData().degree + 1)
-                ++separators;
-            i = next;
-        }
-        CHECK(separators == expectedBranches - 1);
-        const auto replacementGeometry = trimGeometry(*replacement);
-        const auto cacheFingerprint = RS_Spline::geometryFingerprint(replacement->getData());
-        for (const auto format : formats) {
-            const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-            const auto file = std::filesystem::path(directory.filePath(
-                QStringLiteral("asymmetric-parabola-cusp-%1").arg(fileIndex++) +
-                (dwg ? ".dwg" : ".dxf")).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.graphic, file, format));
-#ifdef DWGSUPPORT
-            if (dwg && !libreDwgReader.isEmpty()) {
-                QProcess reader;
-                reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(file)});
-                REQUIRE(reader.waitForStarted());
-                REQUIRE(reader.waitForFinished(30000));
-                INFO(reader.readAllStandardError().toStdString());
-                REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                REQUIRE(reader.exitCode() == 0);
-                const QJsonDocument document = QJsonDocument::fromJson(reader.readAllStandardOutput());
-                REQUIRE(document.isObject());
-                CHECK_FALSE(document.object().value("OBJECTS").toArray().isEmpty());
-            }
-#endif
-            RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, file, format));
-            LC_OffsetCurve* loaded = nullptr;
-            for (auto* entity : live(reopened)) {
-                if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-                REQUIRE(loaded == nullptr);
-                loaded = dynamic_cast<LC_OffsetCurve*>(entity);
-            }
-            CAPTURE(scale, transformed, ratio, format);
-            REQUIRE(loaded);
-            REQUIRE(loaded->sourceDefinition());
-            CHECK(loaded->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Parabola);
-            CHECK(loaded->sourceDefinition()->signedDistance == distance);
-            CHECK(RS_Spline::geometryFingerprint(loaded->getData()) == cacheFingerprint);
-        }
-        REQUIRE(f.graphic.undo());
-        CHECK_FALSE(previous->isDeleted());
-        CHECK(replacement->isDeleted());
-        REQUIRE(f.graphic.redo());
-        CHECK(previous->isDeleted());
-        CHECK_FALSE(replacement->isDeleted());
-        CHECK(trimGeometry(*replacement) == replacementGeometry);
-    }
+    checkTransformedParabolaCusp(/*asymmetric=*/true);
 }
 
 TEST_CASE("Sinusoidal Trim Two resolves multiple roots across operand roles",
@@ -1848,24 +1640,22 @@ TEST_CASE("Closed high-segment polyline Trim Two distinguishes connected and "
     REQUIRE(line->isDeleted());
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
-    const std::array<RS2::FormatType, 5> formats{{RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018}};
     const auto expected = live(f.graphic);
-    for (std::size_t i = 0; i < formats.size(); ++i) {
-      const bool dwg = formats[i] == RS2::FormatDWG || formats[i] == RS2::FormatDWG2018;
+    for (std::size_t i = 0; i < lc::test::drawingLanes.size(); ++i) {
+      const auto& lane = lc::test::drawingLanes[i];
       const auto file = std::filesystem::path(directory.filePath(
           QStringLiteral("closed-polyline-trim-two-%1-%2-%3")
               .arg(segmentCount).arg(towardCentre).arg(i) +
-              (dwg ? ".dwg" : ".dxf")).toStdString());
-      REQUIRE(lc::test::exportDrawing(f.graphic, file, formats[i]));
+              (lane.isDwg() ? ".dwg" : ".dxf")).toStdString());
+      REQUIRE(lc::test::exportDrawing(f.graphic, file, lane.format));
       RS_Graphic reopened;
-      REQUIRE(lc::test::importDrawing(reopened, file, formats[i]));
+      REQUIRE(lc::test::importDrawing(reopened, file, lane.format));
       std::vector<const RS_Entity*> reopenedEntities;
       for (const auto* entity : live(reopened)) {
         CHECK(entity->rtti() != RS2::EntityOffsetCurve);
         reopenedEntities.push_back(entity);
       }
-      CAPTURE(towardCentre, formats[i]);
+      CAPTURE(towardCentre, lane.format);
       CHECK(sameTrimGeometrySet(expected, reopenedEntities));
     }
     REQUIRE(f.graphic.undo());

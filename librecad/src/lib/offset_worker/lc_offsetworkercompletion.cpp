@@ -131,10 +131,7 @@ LC_OffsetWorkerCompletion::ordinary(const RS_Entity& attributes) const {
     const auto foreign = LC_OffsetCurveXData::parseAndStrip(attributes.getDrwExtData(), metadataLimits);
     if (!foreign.remaining) return std::nullopt;
     const auto& limits = generate ? generate->limits : sourceGenerate->limits;
-    auto cap = makeDefaultOffsetSourceBudget();
-    cap.maxCubicPieces = std::min(cap.maxCubicPieces, limits.outputBudget.maxCubicPieces);
-    cap.maxOutputEntities = std::min(cap.maxOutputEntities, limits.outputBudget.maxOutputEntities);
-    cap.maxDeepEntities = std::min(cap.maxDeepEntities, limits.outputBudget.maxDeepEntities);
+    const auto cap = clampedOffsetSourceBudget(limits.outputBudget);
     std::vector<std::unique_ptr<RS_Entity>> entities;
     entities.reserve(result->ordinary.size());
     std::size_t deepEntities = 0;

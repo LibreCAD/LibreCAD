@@ -180,7 +180,6 @@ public:
     RS_Grid *getGrid() const;
     LC_OverlaysManager* getOverlaysManager() { return &m_overlaysManager;}
     std::shared_ptr<void> highlightOffsetSource(const RS_Entity& entity);
-    std::weak_ptr<void> offsetSourceHighlightLifetime() const;
     std::weak_ptr<void> watchOffsetSourceHighlightLifetime();
     std::weak_ptr<void> watchLifetime() const { return m_lifetimeToken; }
     bool isPanning() const {return m_panning;}

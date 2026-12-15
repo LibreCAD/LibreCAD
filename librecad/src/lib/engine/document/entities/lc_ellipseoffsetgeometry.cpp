@@ -191,6 +191,17 @@ bool WorkBudget::consumeOrderingComparisons(const std::size_t count) {
     return consume(count, m_limits.maxOrderingComparisons, m_work.orderingComparisons);
 }
 
+bool WorkBudget::adoptCoreWork(const LC_IntersectionWorkStats& before, const LC_IntersectionWorkStats& after) {
+    if (after.generatedItems < before.generatedItems || after.totalBoxPairs < before.totalBoxPairs ||
+        after.orderingComparisons < before.orderingComparisons || after.deepest() < before.deepest()) {
+        latchInvalidInput();
+        return false;
+    }
+    return adoptWork({0, after.generatedItems - before.generatedItems,
+        after.totalBoxPairs - before.totalBoxPairs, after.deepest(),
+        after.orderingComparisons - before.orderingComparisons});
+}
+
 bool WorkBudget::adoptWork(const CheckWork& delta) {
     if (m_status != BudgetStatus::Ok) {
         return false;

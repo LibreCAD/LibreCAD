@@ -2,6 +2,47 @@
 // Typed offset sources of conics and polylines through DXF and DWG save, reopen and cache promotion.
 
 #include "lc_offsetcurve_hostilefile_fixture.h"
+#include "lc_offsetfiletestsupport.h"
+
+namespace {
+constexpr lc::test::DrawingLane nativeFormats[]{
+    {RS2::FormatDXFRW2004, "r2004.dxf"},
+#ifdef DWGSUPPORT
+    {RS2::FormatDWG2004, "r2004.dwg"},
+#endif
+    {RS2::FormatDXFRW2013, "r2013.dxf"},
+    {RS2::FormatDXFRW2018, "r2018.dxf"},
+#ifdef DWGSUPPORT
+    {RS2::FormatDWG2018, "r2018.dwg"},
+#endif
+};
+
+#ifdef DWGSUPPORT
+void checkDwgSpline(const QJsonObject& external, const RS_SplineData& data) {
+    CHECK(external.value("degree").toInt() == data.degree);
+    const QJsonArray controls = external.value("ctrl_pts").toArray();
+    REQUIRE(controls.size() == static_cast<qsizetype>(data.controlPoints.size()));
+    for (qsizetype i = 0; i < controls.size(); ++i) {
+        const RS_Vector& point = data.controlPoints[static_cast<std::size_t>(i)];
+        const QJsonObject parsed = controls[i].toObject();
+        CHECK(parsed.value("x").toDouble() == Catch::Approx(point.x).margin(1e-10));
+        CHECK(parsed.value("y").toDouble() == Catch::Approx(point.y).margin(1e-10));
+    }
+}
+
+void checkDwgSplines(const QJsonArray& objects, const std::vector<const RS_Spline*>& expected) {
+    std::vector<QJsonObject> splines;
+    for (const QJsonValue& value : objects) {
+        const QJsonObject object = value.toObject();
+        if (object.value("entity").toString() == "SPLINE")
+            splines.push_back(object);
+    }
+    REQUIRE(splines.size() == expected.size());
+    for (std::size_t i = 0; i < expected.size(); ++i)
+        checkDwgSpline(splines[i], expected[i]->getData());
+}
+#endif
+} // namespace
 
 TEST_CASE("typed offset source survives real DXF and DWG file save reopen and second save",
           "[lc-offsetcurve][persistence][typed-source][file]") {
@@ -394,24 +435,9 @@ TEST_CASE("noded parabola materialization preserves crossing through native DXF 
         drawing.addEntity(entity.release());
     }
 
-    struct FileLane {
-        RS2::FormatType format;
-        const char* suffix;
-        bool dwg;
-    };
-    const std::array<FileLane, 5> formats{{
-        {RS2::FormatDXFRW2004, "r2004.dxf", false},
-        {RS2::FormatDWG2004, "r2004.dwg", true},
-        {RS2::FormatDXFRW2013, "r2013.dxf", false},
-        {RS2::FormatDXFRW2018, "r2018.dxf", false},
-        {RS2::FormatDWG2018, "r2018.dwg", true}
-    }};
-    for (const auto& lane : formats) {
-#ifndef DWGSUPPORT
-        if (lane.dwg) continue;
-#endif
-        CAPTURE(lane.suffix);
-        const QString path = QString::fromStdString(directory.file(lane.suffix).string());
+    for (const auto& lane : nativeFormats) {
+        CAPTURE(lane.extension);
+        const QString path = QString::fromStdString(directory.file(lane.extension).string());
         RS_FilterDXFRW writer;
         REQUIRE(writer.fileExport(drawing, path, lane.format));
 
@@ -447,22 +473,10 @@ TEST_CASE("trimmed typed-parabola geometry round-trips through native DXF and DW
         LC_ParabolaData{{RS_Vector{4, -3}, RS_Vector{15, 3}, RS_Vector{19, -5}}},
         LC_ParabolaData{{RS_Vector{7, -2}, RS_Vector{5, 7.25}, RS_Vector{-5, 0.5}}}
     }};
-    struct FileLane {
-        RS2::FormatType format;
-        const char* suffix;
-        bool dwg;
-    };
-    const std::array<FileLane, 5> formats{{
-        {RS2::FormatDXFRW2004, "r2004.dxf", false},
-        {RS2::FormatDWG2004, "r2004.dwg", true},
-        {RS2::FormatDXFRW2013, "r2013.dxf", false},
-        {RS2::FormatDXFRW2018, "r2018.dxf", false},
-        {RS2::FormatDWG2018, "r2018.dwg", true}
-    }};
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty())
-        libreDwgReader = QStandardPaths::findExecutable("dwgread");
+#ifdef DWGSUPPORT
+    const QString libreDwgReader = lc::test::findDwgReader();
     std::size_t independentlyReadFiles = 0;
+#endif
 
     for (std::size_t sourceIndex = 0; sourceIndex < sources.size(); ++sourceIndex) {
         LC_Parabola source{nullptr, sources[sourceIndex]};
@@ -491,15 +505,12 @@ TEST_CASE("trimmed typed-parabola geometry round-trips through native DXF and DW
                     drawing.addEntity(copy);
                 }
 
-                for (const auto& lane : formats) {
-#ifndef DWGSUPPORT
-                    if (lane.dwg) continue;
-#endif
-                    CAPTURE(lane.suffix);
+                for (const auto& lane : nativeFormats) {
+                    CAPTURE(lane.extension);
                     const QString path = QString::fromStdString(
                         directory.file(std::to_string(sourceIndex) + "-" +
                             std::to_string(static_cast<int>(side)) + "-" +
-                            std::to_string(distance) + "-" + lane.suffix).string());
+                            std::to_string(distance) + "-" + lane.extension).string());
                     RS_FilterDXFRW writer;
                     REQUIRE(writer.fileExport(drawing, path, lane.format));
 
@@ -523,41 +534,7 @@ TEST_CASE("trimmed typed-parabola geometry round-trips through native DXF and DW
                     }
 #ifdef DWGSUPPORT
                     if (lane.format == RS2::FormatDWG2018 && !libreDwgReader.isEmpty()) {
-                        QProcess reader;
-                        reader.start(libreDwgReader,
-                            {"-O", "minJSON", path});
-                        REQUIRE(reader.waitForStarted());
-                        REQUIRE(reader.waitForFinished(30000));
-                        INFO(reader.readAllStandardError().toStdString());
-                        REQUIRE(reader.exitStatus() == QProcess::NormalExit);
-                        REQUIRE(reader.exitCode() == 0);
-                        QJsonParseError parseError;
-                        const QJsonDocument document = QJsonDocument::fromJson(
-                            reader.readAllStandardOutput(), &parseError);
-                        REQUIRE(parseError.error == QJsonParseError::NoError);
-                        REQUIRE(document.isObject());
-                        std::vector<QJsonObject> externalSplines;
-                        for (const QJsonValue& value : document.object()
-                                 .value("OBJECTS").toArray()) {
-                            const QJsonObject object = value.toObject();
-                            if (object.value("entity").toString() == "SPLINE")
-                                externalSplines.push_back(object);
-                        }
-                        REQUIRE(externalSplines.size() == expected.size());
-                        for (std::size_t splineIndex = 0;
-                             splineIndex < expected.size(); ++splineIndex) {
-                            const auto& data = expected[splineIndex]->getData();
-                            const QJsonObject& external = externalSplines[splineIndex];
-                            CHECK(external.value("degree").toInt() == data.degree);
-                            const QJsonArray controls = external.value("ctrl_pts").toArray();
-                            REQUIRE(controls.size() == static_cast<qsizetype>(data.controlPoints.size()));
-                            for (qsizetype controlIndex = 0; controlIndex < controls.size(); ++controlIndex) {
-                                const RS_Vector& point = data.controlPoints[static_cast<std::size_t>(controlIndex)];
-                                const QJsonObject parsed = controls[controlIndex].toObject();
-                                CHECK(parsed.value("x").toDouble() == Catch::Approx(point.x).margin(1e-10));
-                                CHECK(parsed.value("y").toDouble() == Catch::Approx(point.y).margin(1e-10));
-                            }
-                        }
+                        checkDwgSplines(lc::test::readDwgObjects(libreDwgReader, path), expected);
                         ++independentlyReadFiles;
                     }
 #endif
@@ -608,22 +585,10 @@ TEST_CASE("trimmed bounded-hyperbola geometry round-trips through native file la
                 profiles.push_back({data, fraction * vertexRadius, scale});
         }
     }
-    struct FileLane {
-        RS2::FormatType format;
-        const char* suffix;
-        bool dwg;
-    };
-    const std::array<FileLane, 5> formats{{
-        {RS2::FormatDXFRW2004, "r2004.dxf", false},
-        {RS2::FormatDWG2004, "r2004.dwg", true},
-        {RS2::FormatDXFRW2013, "r2013.dxf", false},
-        {RS2::FormatDXFRW2018, "r2018.dxf", false},
-        {RS2::FormatDWG2018, "r2018.dwg", true}
-    }};
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty())
-        libreDwgReader = QStandardPaths::findExecutable("dwgread");
+#ifdef DWGSUPPORT
+    const QString libreDwgReader = lc::test::findDwgReader();
     std::size_t independentlyReadFiles = 0;
+#endif
 
     for (std::size_t profileIndex = 0; profileIndex < profiles.size(); ++profileIndex) {
         const auto& profile = profiles[profileIndex];
@@ -654,14 +619,11 @@ TEST_CASE("trimmed bounded-hyperbola geometry round-trips through native file la
                 drawing.addEntity(copy);
             }
 
-            for (const auto& lane : formats) {
-#ifndef DWGSUPPORT
-                if (lane.dwg) continue;
-#endif
-                CAPTURE(lane.suffix);
+            for (const auto& lane : nativeFormats) {
+                CAPTURE(lane.extension);
                 const QString path = QString::fromStdString(directory.file(
                     std::to_string(profileIndex) + "-" + std::to_string(static_cast<int>(side)) + "-" +
-                    lane.suffix).string());
+                    lane.extension).string());
                 RS_FilterDXFRW writer;
                 REQUIRE(writer.fileExport(drawing, path, lane.format));
 
@@ -690,40 +652,7 @@ TEST_CASE("trimmed bounded-hyperbola geometry round-trips through native file la
                 }
 #ifdef DWGSUPPORT
                 if (lane.format == RS2::FormatDWG2018 && !libreDwgReader.isEmpty()) {
-                    QProcess process;
-                    process.start(libreDwgReader, {"-O", "minJSON", path});
-                    REQUIRE(process.waitForStarted());
-                    REQUIRE(process.waitForFinished(30000));
-                    INFO(process.readAllStandardError().toStdString());
-                    REQUIRE(process.exitStatus() == QProcess::NormalExit);
-                    REQUIRE(process.exitCode() == 0);
-                    QJsonParseError parseError;
-                    const QJsonDocument document = QJsonDocument::fromJson(
-                        process.readAllStandardOutput(), &parseError);
-                    REQUIRE(parseError.error == QJsonParseError::NoError);
-                    REQUIRE(document.isObject());
-                    std::vector<QJsonObject> externalSplines;
-                    for (const QJsonValue& value : document.object()
-                             .value("OBJECTS").toArray()) {
-                        const QJsonObject object = value.toObject();
-                        if (object.value("entity").toString() == "SPLINE")
-                            externalSplines.push_back(object);
-                    }
-                    REQUIRE(externalSplines.size() == expected.size());
-                    for (std::size_t splineIndex = 0;
-                         splineIndex < expected.size(); ++splineIndex) {
-                        const auto& data = expected[splineIndex]->getData();
-                        const QJsonObject& external = externalSplines[splineIndex];
-                        CHECK(external.value("degree").toInt() == data.degree);
-                        const QJsonArray controls = external.value("ctrl_pts").toArray();
-                        REQUIRE(controls.size() == static_cast<qsizetype>(data.controlPoints.size()));
-                        for (qsizetype controlIndex = 0; controlIndex < controls.size(); ++controlIndex) {
-                            const RS_Vector& point = data.controlPoints[static_cast<std::size_t>(controlIndex)];
-                            const QJsonObject parsed = controls[controlIndex].toObject();
-                            CHECK(parsed.value("x").toDouble() == Catch::Approx(point.x).margin(1e-10));
-                            CHECK(parsed.value("y").toDouble() == Catch::Approx(point.y).margin(1e-10));
-                        }
-                    }
+                    checkDwgSplines(lc::test::readDwgObjects(libreDwgReader, path), expected);
                     ++independentlyReadFiles;
                 }
 #endif
@@ -784,22 +713,10 @@ TEST_CASE("trimmed spline-points geometry round-trips through native file lanes"
     profiles[9] = LC_SplinePointsData{false, false};
     profiles[9].splinePoints = {{0, 0}, {1, 1}, {1, 1}, {2, 0}, {3, 1}, {3, 1}, {4, 0}};
 
-    struct FileLane {
-        RS2::FormatType format;
-        const char* suffix;
-        bool dwg;
-    };
-    const std::array<FileLane, 5> formats{{
-        {RS2::FormatDXFRW2004, "r2004.dxf", false},
-        {RS2::FormatDWG2004, "r2004.dwg", true},
-        {RS2::FormatDXFRW2013, "r2013.dxf", false},
-        {RS2::FormatDXFRW2018, "r2018.dxf", false},
-        {RS2::FormatDWG2018, "r2018.dwg", true}
-    }};
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty())
-        libreDwgReader = QStandardPaths::findExecutable("dwgread");
+#ifdef DWGSUPPORT
+    const QString libreDwgReader = lc::test::findDwgReader();
     std::size_t independentlyReadFiles = 0;
+#endif
 
     for (std::size_t profileIndex = 0; profileIndex < profiles.size(); ++profileIndex) {
         CAPTURE(profileIndex);
@@ -829,15 +746,12 @@ TEST_CASE("trimmed spline-points geometry round-trips through native file lanes"
                     drawing.addEntity(copy);
                 }
 
-            for (const auto& lane : formats) {
-#ifndef DWGSUPPORT
-                if (lane.dwg) continue;
-#endif
-                CAPTURE(lane.suffix);
+            for (const auto& lane : nativeFormats) {
+                CAPTURE(lane.extension);
                 const QString path = QString::fromStdString(directory.file(
                     std::to_string(profileIndex) + "-" +
                     std::to_string(static_cast<int>(side)) + "-" +
-                    std::to_string(distance) + "-" + lane.suffix).string());
+                    std::to_string(distance) + "-" + lane.extension).string());
                 RS_FilterDXFRW writer;
                 REQUIRE(writer.fileExport(drawing, path, lane.format));
 
@@ -903,23 +817,10 @@ TEST_CASE("trimmed spline-points geometry round-trips through native file lanes"
                 }
 #ifdef DWGSUPPORT
                 if (lane.format == RS2::FormatDWG2018 && !libreDwgReader.isEmpty()) {
-                    QProcess process;
-                    process.start(libreDwgReader, {"-O", "minJSON", path});
-                    REQUIRE(process.waitForStarted());
-                    REQUIRE(process.waitForFinished(30000));
-                    INFO(process.readAllStandardError().toStdString());
-                    REQUIRE(process.exitStatus() == QProcess::NormalExit);
-                    REQUIRE(process.exitCode() == 0);
-                    QJsonParseError parseError;
-                    const QJsonDocument document = QJsonDocument::fromJson(
-                        process.readAllStandardOutput(), &parseError);
-                    REQUIRE(parseError.error == QJsonParseError::NoError);
-                    REQUIRE(document.isObject());
                     std::vector<QJsonObject> externalSplines;
                     std::vector<QJsonObject> externalLines;
                     std::vector<QJsonObject> externalPolylines;
-                    for (const QJsonValue& value : document.object()
-                             .value("OBJECTS").toArray()) {
+                    for (const QJsonValue& value : lc::test::readDwgObjects(libreDwgReader, path)) {
                         const QJsonObject object = value.toObject();
                         if (object.value("entity").toString() == "SPLINE")
                             externalSplines.push_back(object);
@@ -946,17 +847,7 @@ TEST_CASE("trimmed spline-points geometry round-trips through native file lanes"
                     for (const auto* expectedEntity : expected) {
                         const auto* expectedSpline = dynamic_cast<const RS_Spline*>(expectedEntity);
                         if (expectedSpline != nullptr) {
-                            const auto& data = expectedSpline->getData();
-                            const QJsonObject& external = externalSplines[externalSplineIndex++];
-                            CHECK(external.value("degree").toInt() == data.degree);
-                            const QJsonArray controls = external.value("ctrl_pts").toArray();
-                            REQUIRE(controls.size() == static_cast<qsizetype>(data.controlPoints.size()));
-                            for (qsizetype controlIndex = 0; controlIndex < controls.size(); ++controlIndex) {
-                                const RS_Vector& point = data.controlPoints[static_cast<std::size_t>(controlIndex)];
-                                const QJsonObject parsed = controls[controlIndex].toObject();
-                                CHECK(parsed.value("x").toDouble() == Catch::Approx(point.x).margin(1e-10));
-                                CHECK(parsed.value("y").toDouble() == Catch::Approx(point.y).margin(1e-10));
-                            }
+                            checkDwgSpline(externalSplines[externalSplineIndex++], expectedSpline->getData());
                         } else if (const auto* expectedLine = dynamic_cast<const RS_Line*>(expectedEntity)) {
                             const QJsonObject& external = externalLines[externalLineIndex++];
                             const QJsonArray start = external.value("start").toArray();

@@ -261,13 +261,9 @@ TEST_CASE("I Update from Source preserves every typed source through five DXF an
     const auto kind = GENERATE(SourceKind::Line, SourceKind::Arc, SourceKind::Circle, SourceKind::Ellipse,
         SourceKind::Spline, SourceKind::SplinePoints, SourceKind::Parabola,
         SourceKind::BoundedHyperbola, SourceKind::Polyline);
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDWG,
-        RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-#ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
+    const bool dwg = lane.isDwg();
     const QByteArray expectedVersion = (format == RS2::FormatDXFRW14) ? "AC1014" :
         (format == RS2::FormatDXFRW2000 || format == RS2::FormatDWG) ? "AC1015" : "AC1032";
     CAPTURE(static_cast<int>(kind), static_cast<int>(format));
@@ -348,8 +344,8 @@ TEST_CASE("I Update from Source preserves every typed source through five DXF an
     if (dwg) CHECK(header == expectedVersion);
     else { CHECK(header.contains("$ACADVER")); CHECK(header.contains(expectedVersion)); }
 #ifdef DWGSUPPORT
-    if (dwg && !libreDwgReader.isEmpty())
-        checkLibreDwgSpline(libreDwgReader, file, updated->getData());
+    if (const auto reader = lc::test::findDwgReader(); dwg && !reader.isEmpty())
+        checkLibreDwgSpline(reader, file, updated->getData());
 #endif
     CHECK(RS_Spline::geometryFingerprint(updated->getData()) != fingerprint);
     RS_Graphic loaded;
@@ -377,18 +373,14 @@ TEST_CASE("I transformed near-boundary fit-point source persists as an editable 
           "[lc-offsetcurve][i-ui][persistence][dxf][dwg][typed][fit-points][conditioning]") {
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDWG,
-        RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     const std::size_t transformIndex = GENERATE(std::size_t{0}, std::size_t{1}, std::size_t{2});
     const std::size_t profileIndex = GENERATE(std::size_t{0}, std::size_t{1}, std::size_t{2}, std::size_t{3},
         std::size_t{4}, std::size_t{5}, std::size_t{6}, std::size_t{7}, std::size_t{8}, std::size_t{9});
     const bool closed = (profileIndex >= 4 && profileIndex <= 7) || profileIndex == 9;
     const bool towardCentre = GENERATE(false, true);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-#ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
+    const bool dwg = lane.isDwg();
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
     RS_Graphic graphic;
@@ -491,8 +483,8 @@ TEST_CASE("I transformed near-boundary fit-point source persists as an editable 
     const auto path = std::filesystem::path(file.toStdString());
     REQUIRE(lc::test::exportDrawing(graphic, path, format));
 #ifdef DWGSUPPORT
-    if (dwg && !libreDwgReader.isEmpty())
-        checkLibreDwgSpline(libreDwgReader, path, updated->getData());
+    if (const auto reader = lc::test::findDwgReader(); dwg && !reader.isEmpty())
+        checkLibreDwgSpline(reader, path, updated->getData());
 #endif
     RS_Graphic reopenedGraphic;
     REQUIRE(lc::test::importDrawing(reopenedGraphic, path, format));
@@ -519,13 +511,9 @@ TEST_CASE("I thin hyperbola cusp-boundary source persists as an editable offset"
     const bool towardCentre = GENERATE(false, true);
     const double fraction = GENERATE(.5, 1.0, 1.5);
     const std::size_t transformIndex = GENERATE(std::size_t{0}, std::size_t{1}, std::size_t{2});
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDWG,
-        RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-#ifdef DWGSUPPORT
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
-#endif
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
+    const bool dwg = lane.isDwg();
     QTemporaryDir directory;
     REQUIRE(directory.isValid());
     RS_Graphic graphic;
@@ -605,8 +593,8 @@ TEST_CASE("I thin hyperbola cusp-boundary source persists as an editable offset"
     const auto path = std::filesystem::path(file.toStdString());
     REQUIRE(lc::test::exportDrawing(graphic, path, format));
 #ifdef DWGSUPPORT
-    if (dwg && !libreDwgReader.isEmpty())
-        checkLibreDwgSpline(libreDwgReader, path, updated->getData());
+    if (const auto reader = lc::test::findDwgReader(); dwg && !reader.isEmpty())
+        checkLibreDwgSpline(reader, path, updated->getData());
 #endif
     RS_Graphic reopenedGraphic;
     REQUIRE(lc::test::importDrawing(reopenedGraphic, path, format));
@@ -634,11 +622,8 @@ TEST_CASE("I trimmed every typed source family to plain fragments",
         ? GENERATE(0u, 1u, 2u, 3u, 4u, 5u, 6u) : 0u;
     const unsigned parabolaClusterProfile =
         kind == SourceKind::Parabola && parabolaVariant == 6 ? GENERATE(0u, 1u, 2u) : 0u;
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     CAPTURE(kind);
     CAPTURE(fitPointVariant);
     CAPTURE(parabolaVariant);
@@ -909,16 +894,16 @@ TEST_CASE("I trimmed every typed source family to plain fragments",
     REQUIRE(reopenedFragments.size() == 1);
     CHECK(RS_Spline::geometryFingerprint(reopenedFragments.front()->getData()) ==
           RS_Spline::geometryFingerprint(trimmed));
-    if (dwg && !libreDwgReader.isEmpty()) checkLibreDwgSpline(libreDwgReader, output, trimmed);
+#ifdef DWGSUPPORT
+    if (const auto reader = lc::test::findDwgReader(); lane.isDwg() && !reader.isEmpty())
+        checkLibreDwgSpline(reader, output, trimmed);
+#endif
 }
 
 TEST_CASE("I persist closed mixed-bulge polyline updates and trim one cache component",
           "[lc-offsetcurve][source-action][polyline][closed][persistence][trim-action]") {
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
-    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-    if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
     CAPTURE(static_cast<int>(format));
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
@@ -1003,7 +988,10 @@ TEST_CASE("I persist closed mixed-bulge polyline updates and trim one cache comp
           expectedEncoding);
     CHECK(RS_Spline::geometryFingerprint(reopenedCurve->getData()) ==
           RS_Spline::geometryFingerprint(replacement->getData()));
-    if (dwg && !libreDwgReader.isEmpty()) checkLibreDwgSpline(libreDwgReader, output, reopenedCurve->getData());
+#ifdef DWGSUPPORT
+    if (const auto reader = lc::test::findDwgReader(); lane.isDwg() && !reader.isEmpty())
+        checkLibreDwgSpline(reader, output, reopenedCurve->getData());
+#endif
 
     REQUIRE(graphic.removeEntity(source));
     double parameterStart = 0.0;
@@ -1094,8 +1082,7 @@ TEST_CASE("I persist closed mixed-bulge polyline updates and trim one cache comp
 TEST_CASE("I replace and persist a reversed rounded polyline source",
           "[lc-offsetcurve][source-action][polyline][reversed][persistence]") {
     const bool reversedTraversal = GENERATE(false, true);
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
+    const auto format = GENERATE(from_range(lc::test::drawingLanes)).format;
     CAPTURE(reversedTraversal, static_cast<int>(format));
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
@@ -1230,9 +1217,9 @@ TEST_CASE("translated rounded polyline action matches an independent worker requ
     const RS_Vector origin = GENERATE(RS_Vector{1e6, -1e6}, RS_Vector{1e9, -1e9});
     const double signedDistance = GENERATE(-.25, .25);
     const bool reversedTraversal = GENERATE(false, true);
-    const auto format = GENERATE(RS2::FormatDXFRW14, RS2::FormatDXFRW2000,
-        RS2::FormatDWG, RS2::FormatDXFRW2018, RS2::FormatDWG2018);
-    const bool dwg = format == RS2::FormatDWG || format == RS2::FormatDWG2018;
+    const auto lane = GENERATE(from_range(lc::test::drawingLanes));
+    const auto format = lane.format;
+    const bool dwg = lane.isDwg();
     CAPTURE(origin.x, origin.y, signedDistance, reversedTraversal, static_cast<int>(format), dwg);
     REQUIRE(lc::test::application());
     lc::test::QuietLog quiet;
@@ -1458,9 +1445,9 @@ TEST_CASE("translated rounded polyline action matches an independent worker requ
     }
     std::sort(reopenedTrimmed.begin(), reopenedTrimmed.end());
     CHECK(reopenedTrimmed == expectedTrimmed);
+#ifdef DWGSUPPORT
     if (dwg) {
-        QString libreDwgReader = qEnvironmentVariable("DWGREAD");
-        if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
+        const QString libreDwgReader = lc::test::findDwgReader();
         if (!libreDwgReader.isEmpty()) {
             bool checkedTrimFragment = false;
             for (const auto* entity : reopened) {
@@ -1477,4 +1464,5 @@ TEST_CASE("translated rounded polyline action matches an independent worker requ
             CHECK(checkedTrimFragment);
         }
     }
+#endif
 }
