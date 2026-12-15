@@ -759,9 +759,9 @@ RS_Line* RS_Creation::createLineRelAngle(const RS_Vector& coord, const RS_Entity
     return ret;
 }
 
-RS_Block* RS_Creation::createBlock(const RS_BlockData* data, const RS_Vector& referencePoint, const QList<RS_Entity*>& selectedEntities) {
-    // start undo cycle for the container if we're deleting the existing entities
-    auto* block = new RS_Block(nullptr, RS_BlockData(*data));
+RS_Block* RS_Creation::createBlock(RS_Graphic& graphic, const RS_BlockData& data, const RS_Vector& referencePoint,
+                                   const QList<RS_Entity*>& selectedEntities) {
+    auto* block = new RS_Block(&graphic, data);
 
     // copy entities into a block
     for (const auto e : selectedEntities) {
