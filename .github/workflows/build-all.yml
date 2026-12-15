@@ -3,8 +3,8 @@ on:
   push:
     branches:
       - master
-  # Run the lightweight change detector for every PR so the MSIX check is
-  # always reported; expensive Windows jobs run only for package inputs.
+  # Report the MSIX check on every PR. Run Windows builds for packaging
+  # inputs and changes to the plugins shipped with LibreCAD.
   pull_request:
     branches: [master]
 
@@ -49,7 +49,9 @@ jobs:
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if grep -Eq '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
+          if grep -Eq \
+              -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
+              -e '^(plugins/(.*\.(cpp|h|json|rc)|(.*/)?CMakeLists\.txt)|librecad/src/plugins/(document_interface|qc_plugininterface)\.h)$' <<< "$files"; then
             echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
           else
@@ -757,8 +759,9 @@ jobs:
           # entry point without a certificate.  Developer Mode is already on for
           # every GitHub Windows image.
           $x64 = Get-ChildItem msix-x64 -File | Where-Object { $_.Extension -eq '.msix' } | Select-Object -First 1
-          $staged = Join-Path $env:RUNNER_TEMP 'msix-register'
-          if (Test-Path $staged) { Remove-Item $staged -Recurse -Force }
+          # Appx registration fails on ReFS, which can host RUNNER_TEMP.
+          # Stage the unpacked package on the system volume as in 2.2.1.
+          $staged = Join-Path $env:LOCALAPPDATA ([IO.Path]::GetRandomFileName())
           # Expand-Archive only accepts a .zip extension; the ZIP API does not care.
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           [System.IO.Compression.ZipFile]::ExtractToDirectory($x64.FullName, $staged)
@@ -788,6 +791,7 @@ jobs:
           Write-Host "Converted $($sample.Name) to PNG"
 
           Remove-AppxPackage -Package $installed.PackageFullName
+          Remove-Item -LiteralPath $staged -Recurse -Force
         # Windows PowerShell, not pwsh: the Appx module is built on WinRT and
         # fails to load in PowerShell 7 with 0x80131539.
         shell: powershell

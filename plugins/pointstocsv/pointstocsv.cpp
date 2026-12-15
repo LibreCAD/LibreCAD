@@ -105,7 +105,7 @@ lc_Exptocsvdlg::lc_Exptocsvdlg(QWidget *parent, Document_Interface *doc) :  QDia
         connect(comboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), [=]() {
             // Handle the combo box selection change here
             if (comboBox->currentIndex() >= 0)
-                setSelectedType(static_cast<enum DPI::ETYPE>(comboBox->currentData().toInt()));
+                setSelectedType(static_cast<decltype(selectedType)>(comboBox->currentData().toInt()));
         });
 
         connect(selectButton, &QPushButton::clicked, [=]() {
@@ -210,7 +210,7 @@ void lc_Exptocsvdlg::setSelectedType(enum DPI::ETYPE type){
 void lc_Exptocsvdlg::selectEntities(QComboBox *comboBox, Document_Interface *doc){
     if(selectedType==DPI::UNKNOWN){
         if (comboBox->currentIndex() >= 0)
-            setSelectedType(static_cast<enum DPI::ETYPE>(comboBox->currentData().toInt()));
+            setSelectedType(static_cast<decltype(selectedType)>(comboBox->currentData().toInt()));
     }
 
     //Hide the dialog
