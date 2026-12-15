@@ -61,7 +61,7 @@ bool RS_ActionBlocksCreate::doTriggerModifications(LC_DocumentModificationBatch&
         const RS_BlockData d = RS_DIALOGFACTORY->requestNewBlockDialog(blockList, tr("Create Block"));
 
         if (!d.name.isEmpty()) {
-            RS_Block* block = RS_Creation::createBlock(&d, *m_referencePoint, m_selectedEntities);
+            RS_Block* block = RS_Creation::createBlock(*m_graphic, d, *m_referencePoint, m_selectedEntities);
             const RS_InsertData insertData(d.name, *m_referencePoint, RS_Vector(1.0, 1.0), 0.0, 1, 1, RS_Vector(0.0, 0.0));
             const auto insert = new RS_Insert(m_document, insertData);
             m_graphic->addBlock(block);

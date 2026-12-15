@@ -79,7 +79,8 @@ namespace RS_Creation {
     std::unique_ptr<RS_Line> createLineOrthTan(const RS_Vector& coord, const RS_Line* normal, RS_Entity* circle, RS_Vector& alternativeTangent);
     std::vector<std::unique_ptr<RS_Line>> createTangent2(const RS_Entity* circle1, const RS_Entity* circle2);
     RS_Line* createLineRelAngle(const RS_Vector& coord, const RS_Entity* entity, double angle, double length);
-    RS_Block* createBlock(const RS_BlockData* data, const RS_Vector& referencePoint, const QList<RS_Entity*>& selectedEntities);
+    RS_Block* createBlock(RS_Graphic& graphic, const RS_BlockData& data, const RS_Vector& referencePoint,
+                          const QList<RS_Entity*>& selectedEntities);
 }
 
 #endif
