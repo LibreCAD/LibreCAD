@@ -52,6 +52,9 @@ RS_Block::RS_Block(RS_EntityContainer* parent,
                    const RS_BlockData& d)
         : RS_Document(parent), data(d) {
 
+    // A block definition is a document. Locking or deleting the layer
+    // active at creation must not affect edits on other layers (#2369).
+    setLayer(nullptr);
     pen = RS_Pen(RS_Color(128,128,128), RS2::Width01, RS2::SolidLine);
 }
 

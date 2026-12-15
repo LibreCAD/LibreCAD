@@ -62,6 +62,12 @@ public:
 
 	RS_Entity* clone() const override;
 
+    // Moving a polyline between documents must keep its segments parented
+    // to the polyline so that node editing still works after paste (#2369).
+    void reparent(RS_EntityContainer* parent) override {
+        RS_Entity::reparent(parent);
+    }
+
     /**	@return RS2::EntityPolyline */
 	RS2::EntityType rtti() const  override{
         return RS2::EntityPolyline;
