@@ -308,7 +308,7 @@ validation in §5.
 
 ## Recent published commit snapshots
 
-Every row below has the same complete progress vector, preserved verbatim from its commit body. The detailed source and validation receipts remain in the active plan and earlier archive rows.
+Every row in the first table has the same complete progress vector, preserved verbatim from its commit body. The detailed source and validation receipts remain in the active plan and earlier archive rows.
 
 ```text
 Progress after this commit: changed milestones = none; changed subplans = none; §1 9/9 (100.0%); §2.1 4/9 (44.4%); §2.2 0/9 (0.0%); §2.3 0/6
@@ -378,6 +378,92 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `3ec6ab3d368e5e923ecb5dd2f1a3569b50d506aa` | `859bfc3af26fe62370a55bf3dec86010d3ec14c4` | Docs: refine hatch geometry precision handoff | 26/63 (41.3%) | 7/21 (33.3%) |
 | `d7483ad30dfe451970da43d3a67182db2437624e` | `3ec6ab3d368e5e923ecb5dd2f1a3569b50d506aa` | Docs: archive completed receipts and refine import staging | 26/63 (41.3%) | 7/21 (33.3%) |
+
+### Integration and refactoring through #3371
+
+2026-12-15. These first-parent commits continue the preceding table. The
+first 67 were published on #3193 through `0e10923d9`. The last merge is
+included with this plan update. The preceding full section, gate, packet
+and subplan vector applies to **every row**, with D 0/8 (0.0%) and H 0/5
+(0.0%). Closeout remains 26/63 (41.3%) and 7/21 gates (33.3%).
+
+This is a retrospective assessment. Each SHA links to the original change
+and its commit message. Where a message omits the vector or test results,
+no additional credit is inferred. The [plan](plan_offset_curve_2961.md#candidate-status)
+records the previous head's hosted checks and the merged source's local
+[verification and limitations](plan_offset_curve_2961.md#focused-verification).
+Merge parents appear in order, with the previous PR head first.
+
+| Commit and record | Parent(s) | Subject |
+| --- | --- | --- |
+| [`ea16e1fd96532910ddaab6f1150a471db2629e87`](https://github.com/LibreCAD/LibreCAD/commit/ea16e1fd96532910ddaab6f1150a471db2629e87) | `d7483ad30dfe451970da43d3a67182db2437624e` | Docs: archive receipts and detail import refusal |
+| [`77f3469398ce45ea5291c05c84ec0ba2a0a74862`](https://github.com/LibreCAD/LibreCAD/commit/77f3469398ce45ea5291c05c84ec0ba2a0a74862) | `ea16e1fd96532910ddaab6f1150a471db2629e87` | Fix CI portability for spline and replacement tests |
+| [`2f83d99bcc787139729acc985c1f7e032a417b23`](https://github.com/LibreCAD/LibreCAD/commit/2f83d99bcc787139729acc985c1f7e032a417b23) | `77f3469398ce45ea5291c05c84ec0ba2a0a74862` | Fix offset transform regressions found in CI |
+| [`eeb717e7f92afcaadcc4c8f858fb5cdf570bbe72`](https://github.com/LibreCAD/LibreCAD/commit/eeb717e7f92afcaadcc4c8f858fb5cdf570bbe72) | `2f83d99bcc787139729acc985c1f7e032a417b23` | Fix MSVC access in replacement failure test |
+| [`14e6dce35d90b48c852c4d8e9e82c68f0e51ff6b`](https://github.com/LibreCAD/LibreCAD/commit/14e6dce35d90b48c852c4d8e9e82c68f0e51ff6b) | `eeb717e7f92afcaadcc4c8f858fb5cdf570bbe72` | Refuse unqualified offset snapshot source types |
+| [`e6c8cd5f4ac5a2dff2512a95502f22666878d632`](https://github.com/LibreCAD/LibreCAD/commit/e6c8cd5f4ac5a2dff2512a95502f22666878d632) | `14e6dce35d90b48c852c4d8e9e82c68f0e51ff6b` | Guard offset snapshot document lifetimes |
+| [`80265b84968a4bc05dda8d37e76b3587adf3d24a`](https://github.com/LibreCAD/LibreCAD/commit/80265b84968a4bc05dda8d37e76b3587adf3d24a) | `e6c8cd5f4ac5a2dff2512a95502f22666878d632` | Stage synchronous offset batch before publication |
+| [`a55e51739fdd078d696aa066414f7c6de1c63535`](https://github.com/LibreCAD/LibreCAD/commit/a55e51739fdd078d696aa066414f7c6de1c63535) | `80265b84968a4bc05dda8d37e76b3587adf3d24a` | Close R12 test input before removing the file |
+| [`6cbd972dd7bef1c21839c1144a90e4213b4e6828`](https://github.com/LibreCAD/LibreCAD/commit/6cbd972dd7bef1c21839c1144a90e4213b4e6828) | `a55e51739fdd078d696aa066414f7c6de1c63535`<br>`5cb41b6868194f20578c61a8eef293ae840d4688` | Merge master and reconcile spline translation tests |
+| [`8b5e985a190b1ff7c6ae96b754b009f3586ec1d6`](https://github.com/LibreCAD/LibreCAD/commit/8b5e985a190b1ff7c6ae96b754b009f3586ec1d6) | `6cbd972dd7bef1c21839c1144a90e4213b4e6828` | Fix MSVC entity type dispatch in CSV plugin |
+| [`62958eb546c31b046600639a946541bed97b863c`](https://github.com/LibreCAD/LibreCAD/commit/62958eb546c31b046600639a946541bed97b863c) | `8b5e985a190b1ff7c6ae96b754b009f3586ec1d6` | Initialize Offset action test settings |
+| [`4698d3b22568817cb684a05eb0b3cc5af85ec7bc`](https://github.com/LibreCAD/LibreCAD/commit/4698d3b22568817cb684a05eb0b3cc5af85ec7bc) | `62958eb546c31b046600639a946541bed97b863c` | Preserve returned offsets when adoption fails |
+| [`d77fcd4dfa058053d76c0741826c04d6c2b1c6c1`](https://github.com/LibreCAD/LibreCAD/commit/d77fcd4dfa058053d76c0741826c04d6c2b1c6c1) | `4698d3b22568817cb684a05eb0b3cc5af85ec7bc` | Run Offset fault and test-order checks in DWG verification |
+| [`1727a9dcee81fd8c4101d6a40e8e697928b7767a`](https://github.com/LibreCAD/LibreCAD/commit/1727a9dcee81fd8c4101d6a40e8e697928b7767a) | `d77fcd4dfa058053d76c0741826c04d6c2b1c6c1` | Preserve parallel-curve output on allocation failure |
+| [`5e28dc40a64da80cbf7435a933aa95926cf75131`](https://github.com/LibreCAD/LibreCAD/commit/5e28dc40a64da80cbf7435a933aa95926cf75131) | `1727a9dcee81fd8c4101d6a40e8e697928b7767a` | Allow platform variation in redo allocation census |
+| [`804b1d5fb2c983eee5cc2cc0968dff33c0f1e079`](https://github.com/LibreCAD/LibreCAD/commit/804b1d5fb2c983eee5cc2cc0968dff33c0f1e079) | `5e28dc40a64da80cbf7435a933aa95926cf75131` | Avoid building unused Boost libraries in macOS CI |
+| [`d12ab6507c99a75ec4c047525e0d7db76ae6c660`](https://github.com/LibreCAD/LibreCAD/commit/d12ab6507c99a75ec4c047525e0d7db76ae6c660) | `804b1d5fb2c983eee5cc2cc0968dff33c0f1e079` | Invalidate offset preview results after in-place source edits |
+| [`eedca0f12da7a2bc64e92854470164f1aa812db8`](https://github.com/LibreCAD/LibreCAD/commit/eedca0f12da7a2bc64e92854470164f1aa812db8) | `d12ab6507c99a75ec4c047525e0d7db76ae6c660` | Exercise same-side preview refusal through a shared Offset view fixture |
+| [`95583cd348824a6fa36b4bdd1a3c8e3ca07be857`](https://github.com/LibreCAD/LibreCAD/commit/95583cd348824a6fa36b4bdd1a3c8e3ca07be857) | `eedca0f12da7a2bc64e92854470164f1aa812db8` | Record offset preview verification and remaining publication checks |
+| [`0389d323775189d73309ea72d1512ca6da83c15f`](https://github.com/LibreCAD/LibreCAD/commit/0389d323775189d73309ea72d1512ca6da83c15f) | `95583cd348824a6fa36b4bdd1a3c8e3ca07be857` | MSIX: package the offset worker beside LibreCAD.exe |
+| [`44eb2555fa5aed3ab2787a1cdeae80bbd6c74b73`](https://github.com/LibreCAD/LibreCAD/commit/44eb2555fa5aed3ab2787a1cdeae80bbd6c74b73) | `0389d323775189d73309ea72d1512ca6da83c15f` | Trim and Offset: no scan per lookup, no document size cap |
+| [`eb39254ba2d220584b57bbc6920ce627ba174d56`](https://github.com/LibreCAD/LibreCAD/commit/eb39254ba2d220584b57bbc6920ce627ba174d56) | `44eb2555fa5aed3ab2787a1cdeae80bbd6c74b73` | Offset: one test for a source the document lists itself |
+| [`9761f0a16a18b5a34c22817e7e1092d7e574ba37`](https://github.com/LibreCAD/LibreCAD/commit/9761f0a16a18b5a34c22817e7e1092d7e574ba37) | `eb39254ba2d220584b57bbc6920ce627ba174d56` | AppImage: package the offset worker beside the main executable |
+| [`cce52b324d2fe74559b85a38a41d398241976641`](https://github.com/LibreCAD/LibreCAD/commit/cce52b324d2fe74559b85a38a41d398241976641) | `9761f0a16a18b5a34c22817e7e1092d7e574ba37` | Offset import: open large drawings instead of refusing them |
+| [`ff19df1500e438c6ae0df0f4e222fc82c89a8fe7`](https://github.com/LibreCAD/LibreCAD/commit/ff19df1500e438c6ae0df0f4e222fc82c89a8fe7) | `cce52b324d2fe74559b85a38a41d398241976641` | Offset and Trim: capture sources in a drawing of any size |
+| [`bca7d970fdea78ad0e9217c94b38b3c01ba3972b`](https://github.com/LibreCAD/LibreCAD/commit/bca7d970fdea78ad0e9217c94b38b3c01ba3972b) | `ff19df1500e438c6ae0df0f4e222fc82c89a8fe7` | Offset import: validate carriers in batches, one helper process each |
+| [`d6f8c09ca6f4fb4606c9661989d7e178b069be01`](https://github.com/LibreCAD/LibreCAD/commit/d6f8c09ca6f4fb4606c9661989d7e178b069be01) | `bca7d970fdea78ad0e9217c94b38b3c01ba3972b` | Offset import: validate a synchronous read without a nested event loop |
+| [`7ed70b22008a020e949d62dccd4c47edb3e4abd2`](https://github.com/LibreCAD/LibreCAD/commit/7ed70b22008a020e949d62dccd4c47edb3e4abd2) | `d6f8c09ca6f4fb4606c9661989d7e178b069be01`<br>`ae39fe63a1baf5fd1fdacc3e663e8eb7ebcca85b` | Merge remote-tracking branch 'origin/master' into review/pr3193-fixes |
+| [`80d5da94bf5057e9cd3a63e427c8a1153b6705a3`](https://github.com/LibreCAD/LibreCAD/commit/80d5da94bf5057e9cd3a63e427c8a1153b6705a3) | `7ed70b22008a020e949d62dccd4c47edb3e4abd2` | Offset docs: keep triage receipts at their commit, not in the tree |
+| [`aa18ae3c5d444bf3da4ad041a4dc9a5ceeac4cd4`](https://github.com/LibreCAD/LibreCAD/commit/aa18ae3c5d444bf3da4ad041a4dc9a5ceeac4cd4) | `80d5da94bf5057e9cd3a63e427c8a1153b6705a3` | Modification: move Offset batch preparation and stored-cache Trim out |
+| [`03b0009498b358120c197314cad4965b73e2aded`](https://github.com/LibreCAD/LibreCAD/commit/03b0009498b358120c197314cad4965b73e2aded) | `aa18ae3c5d444bf3da4ad041a4dc9a5ceeac4cd4` | DXF filter: offset carrier import in its own file, counted once |
+| [`6ed753c03fdecaf421fccf3f28bfcb936483d0fa`](https://github.com/LibreCAD/LibreCAD/commit/6ed753c03fdecaf421fccf3f28bfcb936483d0fa) | `03b0009498b358120c197314cad4965b73e2aded` | Ellipse offset geometry: one file per stage of the proof |
+| [`66fc18895c2d5c4b5e5135ed3c87e90763a48e2f`](https://github.com/LibreCAD/LibreCAD/commit/66fc18895c2d5c4b5e5135ed3c87e90763a48e2f) | `6ed753c03fdecaf421fccf3f28bfcb936483d0fa` | Curve offset: one file per engine stage behind an internal interface |
+| [`405d01ee10bfa664ac56dfc7030e1ae4d7cb2f14`](https://github.com/LibreCAD/LibreCAD/commit/405d01ee10bfa664ac56dfc7030e1ae4d7cb2f14) | `66fc18895c2d5c4b5e5135ed3c87e90763a48e2f` | Curve intersection: the strict solver and certified sessions in their own file |
+| [`39d24a26e698c581fd66a99c41c960290993353b`](https://github.com/LibreCAD/LibreCAD/commit/39d24a26e698c581fd66a99c41c960290993353b) | `405d01ee10bfa664ac56dfc7030e1ae4d7cb2f14` | Spline points: fit-tangent verification in its own file |
+| [`22cae9a3d7cf9d58568934621667edb608d7bb4e`](https://github.com/LibreCAD/LibreCAD/commit/22cae9a3d7cf9d58568934621667edb608d7bb4e) | `39d24a26e698c581fd66a99c41c960290993353b` | Offset tests: one file per topic, with a shared fixture each |
+| [`96bfc3343d9a97aa9b6fc615925e957422c7cf24`](https://github.com/LibreCAD/LibreCAD/commit/96bfc3343d9a97aa9b6fc615925e957422c7cf24) | `22cae9a3d7cf9d58568934621667edb608d7bb4e` | Offset dialog and engine tests: one file per topic |
+| [`3e0eaa9c726d029c74f7f5069f41eab3ff40dc37`](https://github.com/LibreCAD/LibreCAD/commit/3e0eaa9c726d029c74f7f5069f41eab3ff40dc37) | `96bfc3343d9a97aa9b6fc615925e957422c7cf24` | CI: run the format checks for every split Trim action test file |
+| [`235b4c75d096fd332ffb7f0692608b4c1d3377f4`](https://github.com/LibreCAD/LibreCAD/commit/235b4c75d096fd332ffb7f0692608b4c1d3377f4) | `3e0eaa9c726d029c74f7f5069f41eab3ff40dc37` | Offset docs: point checkCache at the file it moved to |
+| [`44d8e2d47e0c3cda093c81dc41679ae677dd2c73`](https://github.com/LibreCAD/LibreCAD/commit/44d8e2d47e0c3cda093c81dc41679ae677dd2c73) | `235b4c75d096fd332ffb7f0692608b4c1d3377f4` | Spline tests: fit points and moves in their own files |
+| [`478126f5f6307e8d91f14aa44e93d76846d1bd11`](https://github.com/LibreCAD/LibreCAD/commit/478126f5f6307e8d91f14aa44e93d76846d1bd11) | `44d8e2d47e0c3cda093c81dc41679ae677dd2c73` | Invalidate Offset source snapshots when document membership changes |
+| [`e845ba8cfcc370fdfc16c6aaf4b9b095f781cf13`](https://github.com/LibreCAD/LibreCAD/commit/e845ba8cfcc370fdfc16c6aaf4b9b095f781cf13) | `478126f5f6307e8d91f14aa44e93d76846d1bd11` | Publish Offset previews as one frame and retire borrowed overlays first |
+| [`86396007e29eda71517497133988e7519047fd1b`](https://github.com/LibreCAD/LibreCAD/commit/86396007e29eda71517497133988e7519047fd1b) | `e845ba8cfcc370fdfc16c6aaf4b9b095f781cf13` | Keep offset source metadata and enforce the import deadline |
+| [`460c3beed2d24027c97bd87316b5a6698dceeab7`](https://github.com/LibreCAD/LibreCAD/commit/460c3beed2d24027c97bd87316b5a6698dceeab7) | `86396007e29eda71517497133988e7519047fd1b` | Share the DXF and DWG cache fixtures and group the import cases |
+| [`1476c9f7e59b000991f2c8ad623b80930c1db3b6`](https://github.com/LibreCAD/LibreCAD/commit/1476c9f7e59b000991f2c8ad623b80930c1db3b6) | `460c3beed2d24027c97bd87316b5a6698dceeab7` | Keep large Offset publication fixtures linear in Debug |
+| [`c785da4a29aa5e9039c0be77ad2a1281a395821e`](https://github.com/LibreCAD/LibreCAD/commit/c785da4a29aa5e9039c0be77ad2a1281a395821e) | `1476c9f7e59b000991f2c8ad623b80930c1db3b6` | Stop Update from Source when an entity callback changes the action |
+| [`9728bd1bede79f660adfa12cbbaa1df577f0621f`](https://github.com/LibreCAD/LibreCAD/commit/9728bd1bede79f660adfa12cbbaa1df577f0621f) | `c785da4a29aa5e9039c0be77ad2a1281a395821e` | Refresh Offset publication and import verification in the closeout plan |
+| [`fe992b7197143362d437e948bb50264b007adcc7`](https://github.com/LibreCAD/LibreCAD/commit/fe992b7197143362d437e948bb50264b007adcc7) | `9728bd1bede79f660adfa12cbbaa1df577f0621f` | Keep the macOS worker fault fixture small enough for repeated launches |
+| [`17667274b09f88f30fef350a8bd71ab64437879a`](https://github.com/LibreCAD/LibreCAD/commit/17667274b09f88f30fef350a8bd71ab64437879a) | `fe992b7197143362d437e948bb50264b007adcc7` | Offset import tests: hyperbola caches generated the way the worker does |
+| [`9ffff4c65dae11c5d02bdae4c6969308db2ecfc7`](https://github.com/LibreCAD/LibreCAD/commit/9ffff4c65dae11c5d02bdae4c6969308db2ecfc7) | `17667274b09f88f30fef350a8bd71ab64437879a` | Spline points: offsets and intersections in their own files |
+| [`fca8aa136cd93886045aaaeaced3936ca615dfc1`](https://github.com/LibreCAD/LibreCAD/commit/fca8aa136cd93886045aaaeaced3936ca615dfc1) | `9ffff4c65dae11c5d02bdae4c6969308db2ecfc7` | DXF filter: DWG data-storage replay and export admission in their own files |
+| [`347f6011938c68256267cf29ad2f559d1a3b96bd`](https://github.com/LibreCAD/LibreCAD/commit/347f6011938c68256267cf29ad2f559d1a3b96bd) | `fca8aa136cd93886045aaaeaced3936ca615dfc1` | Spline: its evaluation for the offset engine in its own file |
+| [`0506e28922b776d0ad74ef0738e3e4fb554f2cac`](https://github.com/LibreCAD/LibreCAD/commit/0506e28922b776d0ad74ef0738e3e4fb554f2cac) | `347f6011938c68256267cf29ad2f559d1a3b96bd` | Offset tests: three more oversized test files by topic |
+| [`f17af4409a2ea5b3e37f803464ae31554cc1cf10`](https://github.com/LibreCAD/LibreCAD/commit/f17af4409a2ea5b3e37f803464ae31554cc1cf10) | `0506e28922b776d0ad74ef0738e3e4fb554f2cac` | Fix retained dimension test after entity iterators became read-only |
+| [`2c76ea6f26e2e157329c86aa727a4c0c1aec57b7`](https://github.com/LibreCAD/LibreCAD/commit/2c76ea6f26e2e157329c86aa727a4c0c1aec57b7) | `f17af4409a2ea5b3e37f803464ae31554cc1cf10` | Offset: do not clear the overlays of a view being destroyed |
+| [`2a3a4fcfd2edc08b2632a624805938832fa36c3e`](https://github.com/LibreCAD/LibreCAD/commit/2a3a4fcfd2edc08b2632a624805938832fa36c3e) | `2c76ea6f26e2e157329c86aa727a4c0c1aec57b7`<br>`b2a9074afadddec9aef3415d00f1c8786b7ac535` | Merge master into the offset curve PR |
+| [`45ad76010370f0114fe86bb8dac75fc9292cf7a7`](https://github.com/LibreCAD/LibreCAD/commit/45ad76010370f0114fe86bb8dac75fc9292cf7a7) | `2a3a4fcfd2edc08b2632a624805938832fa36c3e` | Test reflected INSERT conics with and without fused arithmetic |
+| [`95e3c7385ff578d47509447da59404219fd8f8c1`](https://github.com/LibreCAD/LibreCAD/commit/95e3c7385ff578d47509447da59404219fd8f8c1) | `45ad76010370f0114fe86bb8dac75fc9292cf7a7`<br>`bd7af7b4849dc6b9523b75bba23a0b269a8201fb` | Merge master and preserve the Offset clipboard result alongside line type export |
+| [`36230c2a266b66685ea0237d8b86f1a0f5a1d6d0`](https://github.com/LibreCAD/LibreCAD/commit/36230c2a266b66685ea0237d8b86f1a0f5a1d6d0) | `95e3c7385ff578d47509447da59404219fd8f8c1` | Share Offset edit frame and ordered selection checks |
+| [`bcef56f83217f075ce34bbbdbf0c36c7f1c0fe5f`](https://github.com/LibreCAD/LibreCAD/commit/bcef56f83217f075ce34bbbdbf0c36c7f1c0fe5f) | `36230c2a266b66685ea0237d8b86f1a0f5a1d6d0`<br>`4324bdfdf408edeb768855fae7df1dbe0bdfdc64` | Merge master through #3365 into the Offset worker branch |
+| [`dd9b1ef41be109fb45b73486637d7c6190bff462`](https://github.com/LibreCAD/LibreCAD/commit/dd9b1ef41be109fb45b73486637d7c6190bff462) | `bcef56f83217f075ce34bbbdbf0c36c7f1c0fe5f` | Split DXF/DWG filter and Offset tests by topic |
+| [`0fb5d779937b09810c46eb060120ff1186809de5`](https://github.com/LibreCAD/LibreCAD/commit/0fb5d779937b09810c46eb060120ff1186809de5) | `dd9b1ef41be109fb45b73486637d7c6190bff462` | Separate DWG object selection, replay and class writes |
+| [`7610a9461d0e14b0be218ce9d89cdbf189b4e234`](https://github.com/LibreCAD/LibreCAD/commit/7610a9461d0e14b0be218ce9d89cdbf189b4e234) | `0fb5d779937b09810c46eb060120ff1186809de5` | Share spline cases across the split DXF and DWG tests |
+| [`828955d91fadcdfa73771820a3a73ed36d49db5d`](https://github.com/LibreCAD/LibreCAD/commit/828955d91fadcdfa73771820a3a73ed36d49db5d) | `7610a9461d0e14b0be218ce9d89cdbf189b4e234`<br>`5f57566d1c98f936fdde6a56e7bd304b83a5164b` | Merge master through #3366 into the Offset worker branch |
+| [`611455b4e8a5b016ef05e3ee5c518d9810f4ff07`](https://github.com/LibreCAD/LibreCAD/commit/611455b4e8a5b016ef05e3ee5c518d9810f4ff07) | `828955d91fadcdfa73771820a3a73ed36d49db5d` | Share Offset geometry and file checks and split parabola and DWG receipt code |
+| [`0ab0666e7307dd33ab6299560262836bb4e0eaab`](https://github.com/LibreCAD/LibreCAD/commit/0ab0666e7307dd33ab6299560262836bb4e0eaab) | `611455b4e8a5b016ef05e3ee5c518d9810f4ff07`<br>`376d5f87efc0e20b52e1cabc74cc6170283e10d7` | Merge master through #3368 into the Offset worker branch |
+| [`0e10923d9d71fb63f5c08da485448f15bbbe35ed`](https://github.com/LibreCAD/LibreCAD/commit/0e10923d9d71fb63f5c08da485448f15bbbe35ed) | `0ab0666e7307dd33ab6299560262836bb4e0eaab`<br>`3c21806b05bc247ee6f06245b907347311b516e5` | Merge master through #3370 into the Offset worker branch |
+| [`5459d9fc5e5c1769ecec284020db5f253cf0d436`](https://github.com/LibreCAD/LibreCAD/commit/5459d9fc5e5c1769ecec284020db5f253cf0d436) | `0e10923d9d71fb63f5c08da485448f15bbbe35ed`<br>`99aac5b0881157e542d6710b4e35be84a2cd8559` | Merge master through #3371 and drop the redundant CSV plugin fix |
 
 ## Earlier progress procedure (superseded)
 
