@@ -32,3 +32,6 @@ jobs:
       - name: Test installer version parsing
         shell: powershell
         run: ./scripts/tests/installer-version-tests.ps1
+      - name: Stop before packaging a failed Windows build
+        shell: powershell
+        run: ./scripts/tests/windows-build-failure-tests.ps1

@@ -8,8 +8,8 @@ on:
       - 'v*'
       - '*_rc[0-9]*'
       - '*-rc[0-9]*'
-  # Run the lightweight change detector for every PR so the MSIX check is
-  # always reported; expensive Windows jobs run only for package inputs.
+  # Report the MSIX check on every PR. Run Windows builds for packaging
+  # inputs and changes to the plugins shipped with LibreCAD.
   pull_request:
     branches:
       - 2.2.1
@@ -46,7 +46,9 @@ jobs:
           if ! files=$(git diff --name-only HEAD^1 HEAD); then
             echo '::warning::Could not inspect the PR diff; running the MSIX check.'
             echo 'changed=true' >> "$GITHUB_OUTPUT"
-          elif grep -Eq '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
+          elif grep -Eq \
+              -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
+              -e '^(plugins/.*\.(cpp|h|json|pro)|librecad/src/plugins/(document_interface|qc_plugininterface)\.h)$' <<< "$files"; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=false' >> "$GITHUB_OUTPUT"
@@ -320,7 +322,8 @@ jobs:
         shell: cmd
         run: |
           pushd "${{github.workspace}}\scripts"
-          build-windows.bat
+          call build-windows.bat
+          exit /b %errorlevel%
 
       - name: Rename installer
         shell: bash
@@ -425,7 +428,8 @@ jobs:
         shell: cmd
         run: |
           pushd "${{github.workspace}}\scripts"
-          build-windows.bat
+          call build-windows.bat
+          exit /b %errorlevel%
 
       - name: Rename installer
         shell: bash

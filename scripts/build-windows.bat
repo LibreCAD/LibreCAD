@@ -5,22 +5,23 @@ call set-windows-env.bat
 
 pushd ..
 
+rem Plugins build after LibreCAD.exe. Stop on failure even if the executable exists.
 rem Detect if MSVC environment is active (cl.exe available)
 where cl >nul 2>nul
 if %errorlevel% equ 0 (
     echo Building with MSVC
-    qmake.exe librecad.pro -r CONFIG+=release
+    qmake.exe librecad.pro -r CONFIG+=release || (popd & exit /b 1)
     if not _%1==_NoClean (
-        nmake clean
+        nmake clean || (popd & exit /b 1)
     )
-    nmake release
+    nmake release || (popd & exit /b 1)
 ) else (
     echo Building with MinGW
-    qmake.exe librecad.pro -r -spec win32-g++
+    qmake.exe librecad.pro -r -spec win32-g++ || (popd & exit /b 1)
     if not _%1==_NoClean (
-        mingw32-make.exe clean
+        mingw32-make.exe clean || (popd & exit /b 1)
     )
-    mingw32-make.exe release -j4
+    mingw32-make.exe release -j4 || (popd & exit /b 1)
 )
 
 if NOT exist windows\LibreCAD.exe (
