@@ -47,6 +47,17 @@ RS_SplineData cache(std::vector<RS_Vector> points, std::size_t degree = 1,
     return data;
 }
 
+RS_SplineData denseCircleCache(std::size_t segmentCount, double radius) {
+    std::vector<RS_Vector> points;
+    points.reserve(segmentCount + 1);
+    for (std::size_t i = 0; i < segmentCount; ++i) {
+        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
+        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
+    }
+    points.push_back(points.front());
+    return cache(std::move(points));
+}
+
 void reversed(RS_SplineData& data) { std::reverse(data.controlPoints.begin(), data.controlPoints.end()); }
 bool label(const Trim::Endpoint& e, Trim::EndLabel bit) { return (e.labels & unsigned(bit)) != 0; }
 void near(const RS_Vector& actual, const RS_Vector& expected, double error = 2e-10) {
@@ -310,14 +321,7 @@ TEST_CASE("Dense closed cache trims against a transverse circle boundary", tags)
     const std::size_t segmentCount = GENERATE(64u, 128u, 256u, 512u, 1024u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Circle cutter{nullptr, {{10.0, 0.0}, 10.0}};
 
@@ -338,14 +342,7 @@ TEST_CASE("Dense closed cache trims against a rotated eccentric ellipse", tags) 
     const std::size_t segmentCount = GENERATE(128u, 512u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     const double rotation = pi / 12;
     RS_Ellipse cutter{nullptr, {{10.0, 0.0},
@@ -369,14 +366,7 @@ TEST_CASE("Dense closed cache trims against a narrow rotated ellipse", tags) {
     const double ratio = GENERATE(0.05, 0.1, 0.2);
     CAPTURE(segmentCount, ratio);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     const double rotation = pi / 12;
     RS_Ellipse cutter{nullptr, {{10.0, 0.0},
@@ -399,14 +389,7 @@ TEST_CASE("Dense closed cache trims against a bounded eccentric ellipse arc", ta
     const std::size_t segmentCount = GENERATE(128u, 512u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     const double rotation = pi / 12;
     for (const bool reversed : {false, true}) {
@@ -468,14 +451,7 @@ TEST_CASE("Dense cache tangency at a source vertex refuses without output", tags
     const std::size_t segmentCount = GENERATE(64u, 128u, 256u, 512u, 1024u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Circle cutter{nullptr, {{20.0, 0.0}, 10.0}};
 
@@ -491,14 +467,7 @@ TEST_CASE("Dense cache retains a proved near-tangent conic crossing", tags) {
     const std::size_t segmentCount = GENERATE(64u, 128u, 256u, 512u, 1024u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Circle cutter{nullptr, {{19.9, 0.0}, 10.0}};
 
@@ -520,14 +489,7 @@ TEST_CASE("Dense cache refuses ellipse tangency at a source vertex atomically", 
     const double ratio = GENERATE(0.05, 0.1, 0.2);
     CAPTURE(segmentCount, ratio);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Ellipse cutter{nullptr, {{20.0, 0.0}, {10.0, 0.0}, ratio, 0.0, 0.0, false}};
 
@@ -545,14 +507,7 @@ TEST_CASE("Dense cache retains two proved near-tangent ellipse crossings", tags)
     const double inset = GENERATE(0.01, 0.1);
     CAPTURE(segmentCount, ratio, inset);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Ellipse cutter{nullptr, {{20.0 - inset, 0.0}, {10.0, 0.0}, ratio, 0.0, 0.0, false}};
 
@@ -622,14 +577,7 @@ TEST_CASE("Dense ellipse secants remain provable beyond the source chord sagitta
     constexpr double radius = 10.0;
     const double vertexSagitta = radius * (1.0 - std::cos(pi / segmentCount));
     const double inset = sagittaScale * vertexSagitta;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     RS_Ellipse cutter{nullptr, {{20.0 - inset, 0.0}, {radius, 0.0}, ratio, 0.0, 0.0, false}};
 
@@ -758,15 +706,7 @@ TEST_CASE("Dense eccentric-ellipse arc Trim scales across normalized coordinates
     const double scale = GENERATE(1e-6, 1.0, 1e6);
     CAPTURE(scale);
     constexpr std::size_t segmentCount = 512;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(10.0 * scale * std::cos(angle),
-                            10.0 * scale * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, 10.0 * scale);
     const auto before = data;
     const double rotation = pi / 12;
     RS_Ellipse cutter{nullptr, {{10.0 * scale, 0.0},
@@ -832,14 +772,7 @@ TEST_CASE("Dense cache trims against an eccentric ellipse arc crossing its angul
     const std::size_t segmentCount = GENERATE(128u, 512u, 2048u);
     CAPTURE(segmentCount);
     constexpr double radius = 10.0;
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(radius * std::cos(angle), radius * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, radius);
     const auto before = data;
     const double rotation = pi / 12;
     const double wrappedEnd = 8.2 - 2 * pi;
@@ -866,14 +799,7 @@ TEST_CASE("Dense cache trims against an eccentric ellipse arc crossing its angul
 TEST_CASE("Dense cache trim refuses near-full ellipse arc cutters atomically", tags) {
     const std::size_t segmentCount = GENERATE(128u, 512u, 2048u);
     CAPTURE(segmentCount);
-    std::vector<RS_Vector> points;
-    points.reserve(segmentCount + 1);
-    for (std::size_t i = 0; i < segmentCount; ++i) {
-        const double angle = 2 * pi * static_cast<double>(i) / segmentCount;
-        points.emplace_back(10.0 * std::cos(angle), 10.0 * std::sin(angle));
-    }
-    points.push_back(points.front());
-    const auto data = cache(std::move(points));
+    const auto data = denseCircleCache(segmentCount, 10.0);
     const auto before = data;
     RS_EllipseData cutterData;
     cutterData.center = {10.0, 0.0};

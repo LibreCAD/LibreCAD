@@ -90,7 +90,7 @@ extractHatchExtrusionSidecar(const RS_Entity *entity) {
   return sidecar;
 }
 
-void removeHatchExtrusionSidecar(DRW_Entity &entity) {
+void removeSidecarGroup(DRW_Entity &entity, const char *target) {
   std::vector<std::shared_ptr<DRW_Variant>> filtered;
   bool inGroup = false;
   for (const auto &value : entity.extData) {
@@ -98,7 +98,7 @@ void removeHatchExtrusionSidecar(DRW_Entity &entity) {
       std::string marker;
       inGroup = readXDataString(value.get(), 1001, marker) ==
                     XDataReadResult::Valid &&
-                marker == kHatchExtrusionMarker;
+                marker == target;
       if (inGroup)
         continue;
     }
@@ -154,24 +154,6 @@ extractImageFrameSidecar(const RS_Entity *entity) {
   if (!gotInsertion || !gotUVector || !gotVVector)
     return std::nullopt;
   return sidecar;
-}
-
-void removeImageFrameSidecar(DRW_Entity &entity) {
-  std::vector<std::shared_ptr<DRW_Variant>> filtered;
-  bool inGroup = false;
-  for (const auto &value : entity.extData) {
-    if (value && value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kImageFrameMarker;
-      if (inGroup)
-        continue;
-    }
-    if (!inGroup)
-      filtered.push_back(value);
-  }
-  entity.extData = std::move(filtered);
 }
 
 struct TextOcsSidecar {
@@ -234,24 +216,6 @@ std::optional<TextOcsSidecar> extractTextOcsSidecar(const RS_Entity *entity) {
   return sidecar;
 }
 
-void removeTextOcsSidecar(DRW_Entity &entity) {
-  std::vector<std::shared_ptr<DRW_Variant>> filtered;
-  bool inGroup = false;
-  for (const auto &value : entity.extData) {
-    if (value && value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kTextOcsMarker;
-      if (inGroup)
-        continue;
-    }
-    if (!inGroup)
-      filtered.push_back(value);
-  }
-  entity.extData = std::move(filtered);
-}
-
 struct MTextOcsSidecar {
   double elevation = 0.0;
   DRW_Coord xAxis;
@@ -301,24 +265,6 @@ std::optional<MTextOcsSidecar> extractMTextOcsSidecar(const RS_Entity *entity) {
   if (!gotElevation || !gotXAxis || !gotExtrusion)
     return std::nullopt;
   return sidecar;
-}
-
-void removeMTextOcsSidecar(DRW_Entity &entity) {
-  std::vector<std::shared_ptr<DRW_Variant>> filtered;
-  bool inGroup = false;
-  for (const auto &value : entity.extData) {
-    if (value && value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kMTextOcsMarker;
-      if (inGroup)
-        continue;
-    }
-    if (!inGroup)
-      filtered.push_back(value);
-  }
-  entity.extData = std::move(filtered);
 }
 
 // Fill the clamped uniform knot vector a control-point spline must carry.
@@ -548,7 +494,7 @@ void RS_FilterDXFRW::writeMText(const RS_MText *t) {
       text->basePoint.z = ocs->elevation;
       text->extPoint = ocs->extrusion;
       storedXAxis = ocs->xAxis;
-      removeMTextOcsSidecar(*text);
+      removeSidecarGroup(*text, kMTextOcsMarker);
     } else if (t->ownerLineage() != 0) {
       // A block attribute no INSERT claims is written on its own, in the
       // plane of the MTEXT it was read with.
@@ -670,7 +616,7 @@ void RS_FilterDXFRW::writeText(RS_Text *t) {
     text.secPoint.z = ocs->alignmentElevation;
     text.extPoint = ocs->extrusion;
     text.thickness = ocs->thickness;
-    removeTextOcsSidecar(text);
+    removeSidecarGroup(text, kTextOcsMarker);
   }
   if (t->ownerLineage() != 0) {
     // A block attribute no INSERT claims is written on its own, in the plane
@@ -1062,7 +1008,7 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch *h) {
   if (const auto ocs = extractHatchExtrusionSidecar(h)) {
     ha.basePoint.z = ocs->elevation;
     ha.extPoint = ocs->extrusion;
-    removeHatchExtrusionSidecar(ha);
+    removeSidecarGroup(ha, kHatchExtrusionMarker);
   }
   ha.solid = h->isSolid();
   ha.scale = h->getScale();
@@ -1160,7 +1106,7 @@ void RS_FilterDXFRW::writeImage(const RS_Image *i) {
     image.basePoint.z = frame->insertion.z;
     image.secPoint.z = frame->uVector.z;
     image.vVector.z = frame->vVector.z;
-    removeImageFrameSidecar(image);
+    removeSidecarGroup(image, kImageFrameMarker);
   }
 
   image.basePoint.x = i->getInsertionPoint().x;
