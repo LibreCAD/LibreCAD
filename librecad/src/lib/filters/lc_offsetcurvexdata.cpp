@@ -431,7 +431,6 @@ QCborArray tangentVector(const RS_Vector &value) {
 
 std::optional<std::vector<std::uint8_t>> encodeTypedSource(
     const LC_OffsetSourceDefinition &source) {
-    if (!source.isWellFormed()) return std::nullopt;
     const auto fields = LC_OffsetWorkerRequest::Values::encodeSourceDefinition(source);
     if (!fields) return std::nullopt;
     QCborValue encoded(*fields);

@@ -308,8 +308,6 @@ protected:
     friend class LC_OffsetCurvePublication;
     friend class RS_Selection;
 private:
-    friend class LC_GraphicViewport;
-    std::weak_ptr<void> lifetimeToken() const { return m_lifetimeToken; }
     std::shared_ptr<void> m_lifetimeToken = std::make_shared<int>(0);
 };
 #endif

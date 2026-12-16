@@ -35,6 +35,11 @@ double mid(const I& a) {
     // Halving a positive subnormal singleton can round both terms to zero.
     return a.lo() == a.hi() ? a.lo() : a.lo() * .5 + a.hi() * .5;
 }
+double ulp(const double value) {
+    const double lower = std::nextafter(value, -INFINITY);
+    const double upper = std::nextafter(value, INFINITY);
+    return std::isfinite(upper) ? std::max(value - lower, upper - value) : value - lower;
+}
 bool same(const RS_Vector& a, const RS_Vector& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 bool singleton(const I& a) { return finite(a) && a.lo() == a.hi(); }
 bool exactParameter(const I& a, double value) { return singleton(a) && a.lo() == value; }
@@ -363,11 +368,6 @@ I cacheCutRootError(const Geo::CacheSpan& span, const Geo::ReferenceFrame& frame
         roundingY = roundingError(point[0][1], roundedY) / scale;
     } else {
         // Keep the established conservative allowance for higher-degree spans.
-        const auto ulp = [](const double value) {
-            const double lower = std::nextafter(value, -INFINITY);
-            const double upper = std::nextafter(value, INFINITY);
-            return std::isfinite(upper) ? std::max(value - lower, upper - value) : value - lower;
-        };
         roundingX = I::point(4) * I::point(ulp(roundedX)) / scale;
         roundingY = I::point(4) * I::point(ulp(roundedY)) / scale;
     }
@@ -1505,11 +1505,6 @@ std::vector<Root> roots(Context& c, const Input& input, const Curves& curves,
             const auto error = arithmeticAllowance((*input.source)[id], input.frame);
             const auto cutterId = snapshot->event.isolation.segmentB;
             const double localMiddle = mid(u), globalMiddle = double(id) + localMiddle;
-            const auto ulp = [](const double value) {
-                const double lower = std::nextafter(value, -INFINITY);
-                const double upper = std::nextafter(value, INFINITY);
-                return std::isfinite(upper) ? std::max(value - lower, upper - value) : value - lower;
-            };
             // A finite-line scalar contraction tightens the source interval
             // when global parameters lose local precision or session contraction
             // cannot refine an already-certified transverse root.
@@ -1969,11 +1964,6 @@ Endpoint endpoint(const Input& input, const std::vector<Root>& roots, const Boun
             fail(Refusal::Arithmetic);
         }
         const auto allowance = arithmeticAllowance((*input.source)[id], input.frame);
-        const auto ulp = [](double value) {
-            const double lower = std::nextafter(value, -INFINITY);
-            const double upper = std::nextafter(value, INFINITY);
-            return std::isfinite(upper) ? std::max(value - lower, upper - value) : value - lower;
-        };
         if (root.lineContracted || root.conicContracted) {
             if (!rawBound(span, input.frame, u.lo(), u.hi(), rx, ry, dx, dy)) fail(Refusal::Arithmetic);
             I pointRoundingAllowance;

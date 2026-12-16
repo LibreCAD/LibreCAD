@@ -315,7 +315,7 @@ bool usage(const LC_OffsetOutputUsage& u, const LC_OffsetSourceBudget& l) {
 LC_OffsetSourceBudget outputBudget(const Req::Request& request) {
     const auto& op = request.operation;
     const auto& limits = op.index() == 7 ? std::get<Req::GenerateSource>(op).limits :
-        op.index() == 8 ? std::get<Req::ValidateSourceCache>(op).limits : std::get<Req::Generate>(op).limits;
+        std::get<Req::Generate>(op).limits;
     return clampedOffsetSourceBudget(limits.outputBudget);
 }
 bool ordinaryHeader(const Native& n, const Req::Request& r, std::size_t count) {

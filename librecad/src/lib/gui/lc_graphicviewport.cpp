@@ -166,7 +166,7 @@ void LC_GraphicViewport::setDocument(RS_Document *c) {
         m_offsetSourceHighlights.reset();
     }
     m_document = c;
-    m_documentLifetime = c ? c->lifetimeToken() : std::weak_ptr<void>{};
+    m_documentLifetime = c ? c->watchLifetime() : std::weak_ptr<void>{};
     RS_Graphic* g = nullptr;
     if (m_document->rtti() == RS2::EntityGraphic){
         g = static_cast<RS_Graphic*>(c);

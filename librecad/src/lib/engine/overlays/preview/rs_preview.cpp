@@ -107,6 +107,22 @@ std::unique_ptr<RS_Entity> admittedPreviewEntity(const RS_Entity* entity) {
         RS_DEBUG->print(RS_Debug::D_WARNING, "RS_Preview: Native routing scan limit reached");
     return copy;
 }
+
+template<typename List>
+void addPreviewEntities(RS_Preview& preview, const List& list, unsigned int limit) {
+    unsigned int count = 0;
+    for (auto* entity : list) {
+        if (!entity) continue;
+        if (count > limit) {
+            delete entity;
+            continue;
+        }
+        auto admitted = admittedPreviewEntity(entity);
+        if (!admitted) continue;
+        count += admitted->countDeep();
+        preview.addEntity(admitted.release());
+    }
+}
 }
 
 /**
@@ -341,37 +357,11 @@ void RS_Preview::addClonesFromList(const QList<RS_Entity*>& list) {
 }
 
 void RS_Preview::addAllFromList(const QList<RS_Entity*>& list) {
-    unsigned int c = 0;
-    for (const auto e: list) {
-        if (e == nullptr) {
-            continue;
-        }
-        if (c > m_maxEntities) {
-            delete e;                       // adopted or released, never dropped
-            continue;
-        }
-        auto admitted = admittedPreviewEntity(e);
-        if (!admitted) continue;
-        c += admitted->countDeep();
-        addEntity(admitted.release());
-    }
+    addPreviewEntities(*this, list, m_maxEntities);
 }
 
 void RS_Preview::addAllFromList(const std::list<RS_Entity*>& list) {
-    unsigned int c = 0;
-    for (const auto e: list) {
-        if (e == nullptr) {
-            continue;
-        }
-        if (c > m_maxEntities) {
-            delete e;
-            continue;
-        }
-        auto admitted = admittedPreviewEntity(e);
-        if (!admitted) continue;
-        c += admitted->countDeep();
-        addEntity(admitted.release());
-    }
+    addPreviewEntities(*this, list, m_maxEntities);
 }
 
 /**

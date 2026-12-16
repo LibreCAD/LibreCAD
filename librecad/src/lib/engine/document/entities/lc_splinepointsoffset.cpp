@@ -50,6 +50,13 @@ namespace {
         return vRes;
     }
 
+    bool appendOffsetSample(LC_SplinePointsData& output, const RS_Vector& point,
+                            const RS_Vector& tangent, double distance) {
+        if (!tangent.valid) return false; // skipping the sample would change the shape silently
+        output.splinePoints.emplace_back(point.x - distance * tangent.y, point.y + distance * tangent.x);
+        return true;
+    }
+
 } // namespace
 
 LC_SplinePointsData gddLineOffset(const RS_Vector& vx1, const RS_Vector& vx2, const double distance) {
@@ -71,7 +78,7 @@ LC_SplinePointsData gddLineOffset(const RS_Vector& vx1, const RS_Vector& vx2, co
 bool LC_SplinePoints::offsetCut(const double dDist) {
     const size_t n = m_data.controlPoints.size();
     RS_Vector vStart(false), vEnd(false), vControl(false);
-    RS_Vector vPoint(false), vTan(false);
+    RS_Vector vPoint(false);
     LC_SplinePointsData spd(m_data.closed, false);
 
     if (m_data.closed) {
@@ -84,11 +91,7 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
         vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = midpoint(m_data.controlPoints.at(i - 1), m_data.controlPoints.at(i));
@@ -96,19 +99,11 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-            vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
         }
 
         vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
     }
     else {
         vStart = m_data.controlPoints.at(0);
@@ -128,24 +123,12 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
         vControl = vEnd;
         vEnd = m_data.controlPoints.at(2);
         if (n < 4) {
-            vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vStart.x - dDist * vTan.y, vStart.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vStart, getQuadDir(vStart, vControl, vEnd, 0.0), dDist)) return false;
 
             vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-            vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
 
-            vTan = getQuadDir(vStart, vControl, vEnd, 1.0);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vEnd.x - dDist * vTan.y, vEnd.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vEnd, getQuadDir(vStart, vControl, vEnd, 1.0), dDist)) return false;
 
             m_data = spd;
             update();
@@ -155,18 +138,10 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
 
         vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vStart.x - dDist * vTan.y, vStart.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vStart, getQuadDir(vStart, vControl, vEnd, 0.0), dDist)) return false;
 
         vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
@@ -174,11 +149,7 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-            vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
         }
 
         vStart = vEnd;
@@ -186,17 +157,9 @@ bool LC_SplinePoints::offsetCut(const double dDist) {
         vEnd = m_data.controlPoints.at(n - 1);
 
         vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, 0.5), dDist)) return false;
 
-        vTan = getQuadDir(vStart, vControl, vEnd, 1.0);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vEnd.x - dDist * vTan.y, vEnd.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vEnd, getQuadDir(vStart, vControl, vEnd, 1.0), dDist)) return false;
     }
     m_data = spd;
     update();
@@ -209,7 +172,7 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
     const size_t n = m_data.controlPoints.size();
     double dt;
     RS_Vector vStart(false), vEnd(false), vControl(false);
-    RS_Vector vPoint(false), vTan(false);
+    RS_Vector vPoint(false);
     LC_SplinePointsData spd(m_data.closed, m_data.cut);
 
     double dl1, dl2;
@@ -229,11 +192,7 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
         vControl = m_data.controlPoints.at(0);
         vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
-        vTan = getQuadDir(vStart, vControl, vEnd, dt);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
 
         for (size_t i = 1; i < n - 1; i++) {
             vPoint = m_data.splinePoints.at(i);
@@ -246,12 +205,7 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
             vControl = m_data.controlPoints.at(i);
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
-            vTan = getQuadDir(vStart, vControl, vEnd, dt);
-
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
         }
 
         vPoint = m_data.splinePoints.at(iPoints - 1);
@@ -259,11 +213,7 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
         dl2 = (vPoint - m_data.splinePoints.at(0)).magnitude();
         dt = dl1 / (dl1 + dl2);
 
-        vTan = getQuadDir(vStart, vControl, vEnd, dt);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
     }
     else {
         vStart = m_data.controlPoints.at(0);
@@ -287,23 +237,11 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
             dl2 = (vEnd - vPoint).magnitude();
             dt = dl1 / (dl1 + dl2);
 
-            vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vStart.x - dDist * vTan.y, vStart.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vStart, getQuadDir(vStart, vControl, vEnd, 0.0), dDist)) return false;
 
-            vTan = getQuadDir(vStart, vControl, vEnd, dt);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
 
-            vTan = getQuadDir(vStart, vControl, vEnd, 1.0);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vEnd.x - dDist * vTan.y, vEnd.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vEnd, getQuadDir(vStart, vControl, vEnd, 1.0), dDist)) return false;
 
             m_data = spd;
             return true;
@@ -311,21 +249,13 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
 
         vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
-        vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vStart.x - dDist * vTan.y, vStart.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vStart, getQuadDir(vStart, vControl, vEnd, 0.0), dDist)) return false;
 
         dl1 = (vPoint - m_data.splinePoints.at(0)).magnitude();
         dl2 = (m_data.splinePoints.at(2) - vPoint).magnitude();
         dt = dl1 / (dl1 + dl2 / 2.0);
 
-        vTan = getQuadDir(vStart, vControl, vEnd, dt);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
 
         for (size_t i = 2; i < n - 2; i++) {
             vPoint = m_data.splinePoints.at(i);
@@ -338,11 +268,7 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
             vControl = m_data.controlPoints.at(i);
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
-            vTan = getQuadDir(vStart, vControl, vEnd, dt);
-            if (!vTan.valid) {
-                return false; // skipping the sample would change the shape silently
-            }
-            spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+            if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
         }
 
         vPoint = m_data.splinePoints.at(n - 2);
@@ -355,17 +281,9 @@ bool LC_SplinePoints::offsetSpline(const double dDist) {
         vControl = m_data.controlPoints.at(n - 2);
         vEnd = m_data.controlPoints.at(n - 1);
 
-        vTan = getQuadDir(vStart, vControl, vEnd, dt);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vPoint, getQuadDir(vStart, vControl, vEnd, dt), dDist)) return false;
 
-        vTan = getQuadDir(vStart, vControl, vEnd, 1.0);
-        if (!vTan.valid) {
-            return false; // skipping the sample would change the shape silently
-        }
-        spd.splinePoints.emplace_back(vEnd.x - dDist * vTan.y, vEnd.y + dDist * vTan.x);
+        if (!appendOffsetSample(spd, vEnd, getQuadDir(vStart, vControl, vEnd, 1.0), dDist)) return false;
     }
     m_data = spd;
     return true;
