@@ -851,454 +851,140 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
     std::vector<std::size_t> reversed100To1ExteriorPickFixtures;
     std::vector<std::size_t> reversed1000To1ExteriorPickFixtures;
     std::vector<std::size_t> reversed1000To1InteriorPickFixtures;
-    const std::array<RS_EllipseData, 79> thinCuspEllipses{{
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false},
-        {{100.0, -100.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {0.0, 100.0}, 1e-4, 0.0, 0.0, false},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.2, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-4, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.2, -0.2, true},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-4, 0.2, -0.2, true},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-3, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-3, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-3, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, -0.2, 0.2, false},
-        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.0, 0.0, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false},
-        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-4, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.2, -0.2, true},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-1, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-1, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-1, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.5, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.5, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.5, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 2.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 2.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 2.0 / 3.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.8, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.8, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 0.8, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 10.0 / 11.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 10.0 / 11.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 10.0 / 11.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 20.0 / 21.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 20.0 / 21.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 20.0 / 21.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 40.0 / 41.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 40.0 / 41.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 40.0 / 41.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 80.0 / 81.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 80.0 / 81.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 80.0 / 81.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, 0.2, -0.2, true},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 160.0 / 161.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 160.0 / 161.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 160.0 / 161.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 320.0 / 321.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 320.0 / 321.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 320.0 / 321.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 640.0 / 641.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 640.0 / 641.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 640.0 / 641.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1280.0 / 1281.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1280.0 / 1281.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1280.0 / 1281.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0, -0.2, 0.2, false},
-        {{100.0, -100.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1.0, -0.2, 0.2, false},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-3, 0.2, -0.2, true},
-        {{1e4, -1e4}, {100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)}, 1e-3, 0.2, 0.0, true},
-        {{1e6, -1e6}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-3, 0.2, 0.0, true},
-        {{1e6, -1e6}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, 0.2, 0.0, true},
-        {{1e6, -1e6}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.2, 0.0, true},
-        {{1e7, -1e7}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-2, 0.2, 0.0, true},
-        {{1e7, -1e7}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-3, 0.2, 0.0, true},
-        {{1e6, -1e6}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.2, 0.0, true},
+    struct CuspProfile {
+        RS_EllipseData ellipse;
+        std::vector<double> distances;
+        std::size_t vanishedBranches = 0;
+    };
+    const RS_Vector axis30{100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)};
+    const RS_Vector axis45{100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)};
+    const std::array<CuspProfile, 79> cuspProfiles{{
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{100.0, -100.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}, {1.0e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, axis45, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {0.0, 100.0}, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{1e4, -1e4}, axis30, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {-1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.2, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {-0.5e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, -0.2, 0.2, false}, {1.0e-6}},
+        {{{100.0, -100.0}, axis30, 1e-4, 0.2, -0.2, true}, {-1.0e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, 0.2, -0.2, true}, {-1.0e-6}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {0.9e-4}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {1.0e-4}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {1.1e-4}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {0.9e-2}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {1.0e-2}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {1.1e-2}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {0.9e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {1.0e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {0.9e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {1.0e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, -0.2, 0.2, false}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{100.0, -100.0}, axis30, 1e-4, 0.2, -0.2, true}, {-0.9e-6, -1.0e-6, -1.1e-6}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {0.9}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {1.0}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {1.1}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {0.9 * 100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {1.1 * 100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {22.5}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {25.0}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {27.5}, 3},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {40.0}},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {400.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {440.0 / 9.0}, 1},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {57.6}},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {64.0}},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {70.4}, 1},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {9000.0 / 121.0}},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {11000.0 / 121.0}, 1},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {10000.0 / 121.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {36000.0 / 441.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {40000.0 / 441.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {44000.0 / 441.0}, 1},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {144000.0 / 1681.0}},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {160000.0 / 1681.0}},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {176000.0 / 1681.0}, 1},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {576000.0 / 6561.0}},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {640000.0 / 6561.0}},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {704000.0 / 6561.0}, 1},
+        {{{100.0, -100.0}, axis30, 1e-2, 0.2, -0.2, true}, {2304000.0 / 25921.0}},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {2560000.0 / 25921.0}},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {2816000.0 / 25921.0}, 1},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {9216000.0 / 103041.0}},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {10240000.0 / 103041.0}},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {11264000.0 / 103041.0}, 1},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {36864000.0 / 410881.0}},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {40960000.0 / 410881.0}},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {45056000.0 / 410881.0}, 1},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {147456000.0 / 1640961.0}},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {163840000.0 / 1640961.0}},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {180224000.0 / 1640961.0}, 1},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {90.0}},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {100.0}},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {110.0}, 1},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e4, -1e4}, axis45, 1e-3, 0.2, -0.2, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e4, -1e4}, axis45, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-2, 0.2, 0.0, true}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e6, -1e6}, axis30, 1e-4, 0.2, 0.0, true}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{1e7, -1e7}, axis30, 1e-2, 0.2, 0.0, true}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e7, -1e7}, axis30, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-4, 0.2, 0.0, true}, {0.9e-6, 1.0e-6, 1.1e-6}},
     }};
-    for (std::size_t profile = 0; profile < thinCuspEllipses.size(); ++profile) {
-        const RS_EllipseData& ellipse = thinCuspEllipses[profile];
-        std::vector<double> cuspDistances;
-        switch (profile) {
-            case 0:
-                cuspDistances = {0.9e-6, 1.0e-6, 1.1e-6};
-                break;
-            case 1:
-                cuspDistances = {1.0e-6};
-                break;
-            case 7:
-            case 8:
-                cuspDistances = {1.1e-6};
-                break;
-            case 9:
-                cuspDistances = {-1.1e-6};
-                break;
-            case 11:
-                cuspDistances = {-0.5e-6};
-                break;
-            case 12:
-                cuspDistances = {1.0e-6};
-                break;
-            case 13:
-            case 14:
-                cuspDistances = {-1.0e-6};
-                break;
-            case 15:
-                cuspDistances = {0.9e-4};
-                break;
-            case 16:
-                cuspDistances = {1.0e-4};
-                break;
-            case 17:
-                cuspDistances = {1.1e-4};
-                break;
-            case 18:
-                cuspDistances = {0.9e-2};
-                break;
-            case 19:
-                cuspDistances = {1.0e-2};
-                break;
-            case 20:
-                cuspDistances = {1.1e-2};
-                break;
-            case 21:
-                cuspDistances = {0.9e-6};
-                break;
-            case 22:
-                cuspDistances = {1.0e-6};
-                break;
-            case 23:
-                cuspDistances = {1.1e-6};
-                break;
-            case 24:
-                cuspDistances = {0.9e-6};
-                break;
-            case 25:
-                cuspDistances = {1.0e-6};
-                break;
-            case 26:
-                cuspDistances = {0.9e-6, 1.0e-6, 1.1e-6};
-                break;
-            case 27:
-                cuspDistances = {-0.9e-6, -1.0e-6, -1.1e-6};
-                break;
-            case 28:
-                cuspDistances = {0.9};
-                break;
-            case 29:
-                cuspDistances = {1.0};
-                break;
-            case 30:
-                cuspDistances = {1.1};
-                break;
-            case 31:
-                cuspDistances = {0.9 * 100.0 / 9.0};
-                break;
-            case 32:
-                cuspDistances = {100.0 / 9.0};
-                break;
-            case 33:
-                cuspDistances = {1.1 * 100.0 / 9.0};
-                break;
-            case 34:
-                cuspDistances = {22.5};
-                break;
-            case 35:
-                cuspDistances = {25.0};
-                break;
-            case 36:
-                cuspDistances = {27.5};
-                break;
-            case 37:
-                cuspDistances = {40.0};
-                break;
-            case 38:
-                cuspDistances = {400.0 / 9.0};
-                break;
-            case 39:
-                cuspDistances = {440.0 / 9.0};
-                break;
-            case 40:
-                cuspDistances = {57.6};
-                break;
-            case 41:
-                cuspDistances = {64.0};
-                break;
-            case 42:
-                cuspDistances = {70.4};
-                break;
-            case 43:
-                cuspDistances = {9000.0 / 121.0};
-                break;
-            case 44:
-                cuspDistances = {11000.0 / 121.0};
-                break;
-            case 45:
-                cuspDistances = {10000.0 / 121.0};
-                break;
-            case 46:
-                cuspDistances = {36000.0 / 441.0};
-                break;
-            case 47:
-                cuspDistances = {40000.0 / 441.0};
-                break;
-            case 48:
-                cuspDistances = {44000.0 / 441.0};
-                break;
-            case 49:
-                cuspDistances = {144000.0 / 1681.0};
-                break;
-            case 50:
-                cuspDistances = {160000.0 / 1681.0};
-                break;
-            case 51:
-                cuspDistances = {176000.0 / 1681.0};
-                break;
-            case 52:
-                cuspDistances = {576000.0 / 6561.0};
-                break;
-            case 53:
-                cuspDistances = {640000.0 / 6561.0};
-                break;
-            case 54:
-                cuspDistances = {704000.0 / 6561.0};
-                break;
-            case 55:
-                cuspDistances = {2304000.0 / 25921.0};
-                break;
-            case 56:
-                cuspDistances = {2560000.0 / 25921.0};
-                break;
-            case 57:
-                cuspDistances = {2816000.0 / 25921.0};
-                break;
-            case 58:
-                cuspDistances = {9216000.0 / 103041.0};
-                break;
-            case 59:
-                cuspDistances = {10240000.0 / 103041.0};
-                break;
-            case 60:
-                cuspDistances = {11264000.0 / 103041.0};
-                break;
-            case 61:
-                cuspDistances = {36864000.0 / 410881.0};
-                break;
-            case 62:
-                cuspDistances = {40960000.0 / 410881.0};
-                break;
-            case 63:
-                cuspDistances = {45056000.0 / 410881.0};
-                break;
-            case 64:
-                cuspDistances = {147456000.0 / 1640961.0};
-                break;
-            case 65:
-                cuspDistances = {163840000.0 / 1640961.0};
-                break;
-            case 66:
-                cuspDistances = {180224000.0 / 1640961.0};
-                break;
-            case 67:
-                cuspDistances = {90.0};
-                break;
-            case 68:
-                cuspDistances = {100.0};
-                break;
-            case 69:
-                cuspDistances = {110.0};
-                break;
-            case 70:
-                cuspDistances = {0.9e-2, 1.0e-2, 1.1e-2};
-                break;
-            case 71:
-                cuspDistances = {0.9e-4, 1.0e-4, 1.1e-4};
-                break;
-            case 72:
-                cuspDistances = {0.9e-4, 1.0e-4, 1.1e-4};
-                break;
-            case 73:
-                cuspDistances = {0.9e-4, 1.0e-4, 1.1e-4};
-                break;
-            case 74:
-                cuspDistances = {0.9e-2, 1.0e-2, 1.1e-2};
-                break;
-            case 75:
-                cuspDistances = {0.9e-6, 1.0e-6, 1.1e-6};
-                break;
-            case 76:
-                cuspDistances = {0.9e-2, 1.0e-2, 1.1e-2};
-                break;
-            case 77:
-                cuspDistances = {0.9e-4, 1.0e-4, 1.1e-4};
-                break;
-            case 78:
-                cuspDistances = {0.9e-6, 1.0e-6, 1.1e-6};
-                break;
-            default:
-                cuspDistances = {0.5e-6};
-                break;
-        }
-        for (const double cuspDistance : cuspDistances) {
-            const std::size_t fixture = sources.size();
-            sources.emplace_back(LC_OffsetSourceGeometry{ellipse});
-            thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-            if (profile == 36) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 3);
-            }
-            else if (profile == 39) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 42) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 44) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 48) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 51) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 54) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 57) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 60) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 63) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 66) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 69) {
-                expectedVanishingThinCuspFixtures.emplace_back(fixture, 1);
-            }
-            else if (profile == 68) {
+    const auto appendCusp = [&](const CuspProfile& profile, double distance) {
+        const std::size_t fixture = sources.size();
+        sources.emplace_back(LC_OffsetSourceGeometry{profile.ellipse});
+        thinEllipseCuspFixtures.emplace_back(fixture, distance);
+        return fixture;
+    };
+    const auto appendCuspProfile = [&](std::size_t index) {
+        const auto& profile = cuspProfiles[index];
+        for (const double distance : profile.distances) {
+            const auto fixture = appendCusp(profile, distance);
+            if (profile.vanishedBranches)
+                expectedVanishingThinCuspFixtures.emplace_back(fixture, profile.vanishedBranches);
+            else if (index == 68)
                 expectedSingularThinCuspFixtures.push_back(fixture);
-            }
-            else if (profile == 75 && cuspDistance >= 1.0e-6) {
+            else if ((index == 75 || index == 78) && distance >= 1.0e-6)
                 expectedAmbiguousTopologyProduceFixtures.push_back(fixture);
-            }
-            else if (profile == 78 && cuspDistance >= 1.0e-6) {
-                expectedAmbiguousTopologyProduceFixtures.push_back(fixture);
-            }
         }
-    }
-    for (const double cuspDistance : {0.9e-2, 1.0e-2, 1.1e-2}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[70]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed100To1InteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[71]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[71]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1InteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[72]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[72]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1InteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[73]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[73]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1InteriorPickFixtures.push_back(fixture);
-        if (cuspDistance == 1.0e-4)
-            platformDependentAmbiguousTopologyProduceFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-2, 1.0e-2, 1.1e-2}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[74]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed100To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-2, 1.0e-2, 1.1e-2}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[74]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed100To1InteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-6, 1.0e-6, 1.1e-6}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[75]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-6, 1.0e-6, 1.1e-6}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[75]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        if (cuspDistance >= 1.0e-6)
-            expectedAmbiguousTopologyProduceFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-2, 1.0e-2, 1.1e-2}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[76]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed100To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-2, 1.0e-2, 1.1e-2}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[76]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed100To1InteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[77]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1ExteriorPickFixtures.push_back(fixture);
-    }
-    for (const double cuspDistance : {0.9e-4, 1.0e-4, 1.1e-4}) {
-        const std::size_t fixture = sources.size();
-        sources.emplace_back(LC_OffsetSourceGeometry{thinCuspEllipses[77]});
-        thinEllipseCuspFixtures.emplace_back(fixture, cuspDistance);
-        reversed1000To1InteriorPickFixtures.push_back(fixture);
-    }
+    };
+    for (std::size_t index = 0; index < cuspProfiles.size(); ++index)
+        appendCuspProfile(index);
+
+    const auto appendReversedPicks = [&](std::size_t index, std::vector<std::size_t>& picks,
+                                         bool mayRefuseAtCusp = false) {
+        const auto& profile = cuspProfiles[index];
+        for (const double distance : profile.distances) {
+            const auto fixture = appendCusp(profile, distance);
+            picks.push_back(fixture);
+            if (mayRefuseAtCusp && distance == 1.0e-4)
+                platformDependentAmbiguousTopologyProduceFixtures.push_back(fixture);
+        }
+    };
+    appendReversedPicks(70, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(71, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(71, reversed1000To1InteriorPickFixtures);
+    appendReversedPicks(72, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(72, reversed1000To1InteriorPickFixtures);
+    appendReversedPicks(73, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(73, reversed1000To1InteriorPickFixtures, /*mayRefuseAtCusp=*/true);
+    appendReversedPicks(74, reversed100To1ExteriorPickFixtures);
+    appendReversedPicks(74, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(75, reversed1000To1ExteriorPickFixtures);
+    appendCuspProfile(75); // Repeat the center pick after the exterior pick.
+    appendReversedPicks(76, reversed100To1ExteriorPickFixtures);
+    appendReversedPicks(76, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(77, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(77, reversed1000To1InteriorPickFixtures);
     const std::size_t translatedThinEllipseFixture = sources.size();
     sources.emplace_back(LC_OffsetSourceGeometry{RS_EllipseData{{1e8, -1e8}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}});
     thinEllipseFixtures.emplace_back(translatedThinEllipseFixture, 0.1);

@@ -191,13 +191,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed line offset against a 
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Line);
 
@@ -301,13 +295,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed arc offset against a l
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Arc);
         CHECK(native->definition().distance == offsetDistance);
@@ -405,13 +393,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed circle offset against 
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Circle);
 
@@ -734,13 +716,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
         }
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         CHECK(native->hasEditableDefinition());
         CHECK_FALSE(native->sourceDefinition());
         CHECK(native->definition().distance == offsetDistance);
@@ -968,14 +944,7 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
     REQUIRE(update.lastReport().updated == 1);
     REQUIRE(previous->isDeleted());
 
-    LC_OffsetCurve *native = nullptr;
-    for (auto *entity : live(f.graphic)) {
-      if (entity->rtti() != RS2::EntityOffsetCurve)
-        continue;
-      REQUIRE(native == nullptr);
-      native = dynamic_cast<LC_OffsetCurve *>(entity);
-    }
-    REQUIRE(native);
+    auto *native = onlyLiveOffset(f.graphic);
     CHECK(native->definition().distance == offsetDistance);
     CHECK(native->definition().towardCentre == towardCentre);
 
@@ -1556,13 +1525,7 @@ TEST_CASE("T Trim Two action trims worker-created typed spline and spline-points
              << " outcomes=" << updateOutcomes.join(QStringLiteral("; ")).toStdString());
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->hasGeneralizedSourceDefinition());
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == kind);
@@ -1857,13 +1820,7 @@ TEST_CASE("T Trim Two action trims worker-created mixed-bulge and high-segment p
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->hasGeneralizedSourceDefinition());
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Polyline);

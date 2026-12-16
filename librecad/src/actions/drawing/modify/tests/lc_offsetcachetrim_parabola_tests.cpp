@@ -260,14 +260,7 @@ TEST_CASE("T Trim Two trims reconstructed parabolas across transformed frames "
     REQUIRE(update.lastReport().updated == 1);
     REQUIRE(previous->isDeleted());
 
-    LC_OffsetCurve *native = nullptr;
-    for (RS_Entity *entity : live(f.graphic)) {
-      if (entity->rtti() != RS2::EntityOffsetCurve)
-        continue;
-      REQUIRE(native == nullptr);
-      native = dynamic_cast<LC_OffsetCurve *>(entity);
-    }
-    REQUIRE(native);
+    auto *native = onlyLiveOffset(f.graphic);
     REQUIRE(native->sourceDefinition());
     REQUIRE(native->sourceDefinition()->source.kind() ==
             LC_OffsetSourceGeometry::Kind::Parabola);
@@ -821,14 +814,7 @@ TEST_CASE("T Trim Two trims an endpoint-tangent parabola",
   REQUIRE(update.lastReport().updated == 1);
   REQUIRE(previous->isDeleted());
 
-  LC_OffsetCurve *native = nullptr;
-  for (RS_Entity *entity : live(f.graphic)) {
-    if (entity->rtti() != RS2::EntityOffsetCurve)
-      continue;
-    REQUIRE(native == nullptr);
-    native = dynamic_cast<LC_OffsetCurve *>(entity);
-  }
-  REQUIRE(native);
+  auto *native = onlyLiveOffset(f.graphic);
   REQUIRE(native->sourceDefinition());
   CHECK(native->sourceDefinition()->source.kind() ==
         LC_OffsetSourceGeometry::Kind::Parabola);
@@ -1508,13 +1494,7 @@ TEST_CASE("T Trim Two trims exact-stall and multi-branch cusp caches",
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Parabola);
         CHECK(native->sourceDefinition()->signedDistance == distance);
@@ -1699,13 +1679,7 @@ TEST_CASE("T Trim Two preserves transformed beyond-cusp parabola branches",
         update.use(parabola);
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->signedDistance == distance);
 
@@ -1828,13 +1802,7 @@ TEST_CASE("T Trim Two trims exact and beyond-cusp asymmetric branches",
         update.use(parabola);
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->signedDistance == distance);
         const auto direct = LC_CurveOffset::buildDirectBranches(*parabola,

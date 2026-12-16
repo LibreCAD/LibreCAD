@@ -610,6 +610,16 @@ RS_Line* line(RS_Graphic& g, RS_Vector a = {-3, .3}, RS_Vector b = {3, .3}) {
 std::vector<RS_Entity*> live(RS_Graphic& g) {
     std::vector<RS_Entity*> out; for (auto* e : g) if (e && !e->isDeleted()) out.push_back(e); return out;
 }
+inline LC_OffsetCurve* onlyLiveOffset(RS_Graphic& graphic) {
+    LC_OffsetCurve* native = nullptr;
+    for (auto* entity : live(graphic)) {
+        if (entity->rtti() != RS2::EntityOffsetCurve) continue;
+        REQUIRE(native == nullptr);
+        native = dynamic_cast<LC_OffsetCurve*>(entity);
+    }
+    REQUIRE(native);
+    return native;
+}
 bool canUndo(RS_Graphic& g) { bool a = false, b = false; g.collectUndoState(a, b); return a; }
 void plain(const RS_Entity& e, const LC_OffsetCurve& source) {
     REQUIRE(e.rtti() == RS2::EntitySpline); CHECK(e.getParent() == source.getParent());

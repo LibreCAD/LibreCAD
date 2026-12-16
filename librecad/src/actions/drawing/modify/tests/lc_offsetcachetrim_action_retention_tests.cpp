@@ -603,13 +603,7 @@ TEST_CASE("T Trim Two trims worker-created high-origin typed source families",
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
 
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == sourceKind);
         const double signedDistance = towardCentre ? -distance : distance;
@@ -820,13 +814,7 @@ TEST_CASE("T Update from Source preserves ordinary branches for a high-origin po
     REQUIRE(previous->isDeleted());
     CHECK_FALSE(source->isDeleted());
 
-    LC_OffsetCurve* native = nullptr;
-    for (auto* entity : live(f.graphic)) {
-        if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-        REQUIRE(native == nullptr);
-        native = dynamic_cast<LC_OffsetCurve*>(entity);
-    }
-    REQUIRE(native);
+    auto* native = onlyLiveOffset(f.graphic);
     REQUIRE(native->hasGeneralizedSourceDefinition());
     REQUIRE(native->sourceDefinition());
     CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Polyline);
@@ -959,13 +947,7 @@ TEST_CASE("T Trim trims a high-origin closed polyline cache on both offset sides
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
 
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->hasGeneralizedSourceDefinition());
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Polyline);
@@ -1217,13 +1199,7 @@ TEST_CASE("T Trim Two trims a high-origin closed polyline cache across its cutte
             REQUIRE(update.lastReport().updated == 1);
             REQUIRE(previous->isDeleted());
 
-            LC_OffsetCurve* native = nullptr;
-            for (auto* entity : live(f.graphic)) {
-                if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-                REQUIRE(native == nullptr);
-                native = dynamic_cast<LC_OffsetCurve*>(entity);
-            }
-            REQUIRE(native);
+            auto* native = onlyLiveOffset(f.graphic);
             const auto breaks = native->getBreakParameters();
             REQUIRE(breaks.size() >= 2);
             const RS_Vector nativePick = native->getPointAt(

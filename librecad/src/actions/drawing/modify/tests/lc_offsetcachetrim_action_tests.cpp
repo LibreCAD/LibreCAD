@@ -457,13 +457,7 @@ TEST_CASE("T native Trim action previews commits and undoes a worker-created typ
     lc::test::awaitUpdate(update);
     REQUIRE(update.lastReport().updated == 1);
     REQUIRE(previous->isDeleted());
-    LC_OffsetCurve* native = nullptr;
-    for (auto* entity : live(f.graphic)) {
-        if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-        REQUIRE(native == nullptr);
-        native = dynamic_cast<LC_OffsetCurve*>(entity);
-    }
-    REQUIRE(native);
+    auto* native = onlyLiveOffset(f.graphic);
     REQUIRE(native->hasGeneralizedSourceDefinition());
     REQUIRE(native->sourceDefinition());
     CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::BoundedHyperbola);
@@ -709,13 +703,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed hyperbola against circ
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->hasGeneralizedSourceDefinition());
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::BoundedHyperbola);
@@ -1003,13 +991,7 @@ TEST_CASE("T Trim Two action trims a worker-created typed parabola against circu
         lc::test::awaitUpdate(update);
         REQUIRE(update.lastReport().updated == 1);
         REQUIRE(previous->isDeleted());
-        LC_OffsetCurve* native = nullptr;
-        for (auto* entity : live(f.graphic)) {
-            if (entity->rtti() != RS2::EntityOffsetCurve) continue;
-            REQUIRE(native == nullptr);
-            native = dynamic_cast<LC_OffsetCurve*>(entity);
-        }
-        REQUIRE(native);
+        auto* native = onlyLiveOffset(f.graphic);
         REQUIRE(native->hasGeneralizedSourceDefinition());
         REQUIRE(native->sourceDefinition());
         CHECK(native->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Parabola);
@@ -1513,14 +1495,7 @@ TEST_CASE("Closed high-segment polyline Trim Two distinguishes connected and "
     for (const auto& outcome : update.lastReport().outcomes) INFO(outcome.refusal.toStdString());
     REQUIRE(update.lastReport().updated == 1);
 
-    LC_OffsetCurve *native = nullptr;
-    for (auto *entity : live(f.graphic)) {
-      if (entity->rtti() != RS2::EntityOffsetCurve)
-        continue;
-      REQUIRE(native == nullptr);
-      native = dynamic_cast<LC_OffsetCurve *>(entity);
-    }
-    REQUIRE(native);
+    auto *native = onlyLiveOffset(f.graphic);
     REQUIRE(native->sourceDefinition());
     CHECK(native->sourceDefinition()->source.kind() ==
           LC_OffsetSourceGeometry::Kind::Polyline);
