@@ -648,11 +648,26 @@ TEST_CASE("Worker native array and producer usage ceilings admit exact boundarie
         if (field == 2) ++value.attemptedOutputUsage.deepEntities;
         CHECK_FALSE(Reply::encode(reply(limited, value), limited));
     }
-    auto limited = nativeRequest(); std::get<Req::Generate>(limited.operation).limits.maxSamples = 3;
-    Reply::Native failed; failed.refusal = Refusal::Engine; failed.engineRuns = 1; failed.engineStatus = Status::LimitExceeded;
-    failed.sampleUnits = 4; roundtrip(limited, reply(limited, failed));
-    failed.sampleUnits = 5; CHECK_FALSE(Reply::encode(reply(limited, failed), limited));
-    failed.sampleUnits = 4; failed.engineStatus = Status::FitFailed; CHECK_FALSE(Reply::encode(reply(limited, failed), limited));
+    LC_OffsetRunLimits limits;
+    limits.maxSamples = 3;
+    const LC_OffsetSourceDefinition source{LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {10, 0}}}, .5, 1e-4, false};
+    const auto checkSamples = [](const Req::Request& limited, Refusal refusal) {
+        CAPTURE(limited.operation.index());
+        Reply::Native failed;
+        failed.refusal = refusal;
+        failed.engineRuns = 1;
+        failed.engineStatus = Status::LimitExceeded;
+        failed.sampleUnits = 4;
+        roundtrip(limited, reply(limited, failed));
+        failed.sampleUnits = 5;
+        CHECK_FALSE(Reply::encode(reply(limited, failed), limited));
+        failed.sampleUnits = 4;
+        failed.engineStatus = Status::FitFailed;
+        CHECK_FALSE(Reply::encode(reply(limited, failed), limited));
+    };
+    checkSamples({token(), Req::Generate{definition(), limits, {}}}, Refusal::Engine);
+    checkSamples({token(), Req::GenerateSource{source, limits}}, Refusal::Engine);
+    checkSamples({token(), Req::ValidateSourceCache{cache(), source, limits}}, Refusal::NotCacheRepresentable);
 }
 
 TEST_CASE("Worker native cache syntax is strict and does not repair latent fields", tags) {

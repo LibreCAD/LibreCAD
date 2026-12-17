@@ -318,19 +318,23 @@ LC_OffsetSourceBudget outputBudget(const Req::Request& request) {
         std::get<Req::Generate>(op).limits;
     return clampedOffsetSourceBudget(limits.outputBudget);
 }
+std::size_t sampleLimit(std::size_t requested) {
+    return requested ? std::min(requested, LC_CurveOffset::kDefaultMaxSamples) : LC_CurveOffset::kDefaultMaxSamples;
+}
+bool validSamples(const Native& n, const LC_OffsetRunLimits& limits) {
+    const auto cap = sampleLimit(limits.maxSamples);
+    // The engine counts the probe that trips the limit.
+    return n.sampleUnits <= cap || (n.engineStatus == Status::LimitExceeded && n.sampleUnits == cap + 1);
+}
 bool ordinaryHeader(const Native& n, const Req::Request& r, std::size_t count) {
     if (!admitted(n.ordinaryStatus) || !admitted(n.ordinaryUsage)) return false;
     if (r.operation.index() == 7) {
         const auto& op = std::get<Req::GenerateSource>(r.operation);
         const auto cap = clampedOffsetSourceBudget(op.limits.outputBudget);
-        const std::size_t sampleCap = op.limits.maxSamples
-            ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples)
-            : LC_CurveOffset::kDefaultMaxSamples;
         if (count > cap.maxOutputEntities || n.curve || n.changed || n.engineRuns > 1 ||
             bool(n.engineStatus) != (n.engineRuns == 1) || !zero(n.checkWork) || !zero(n.throughWork) ||
             !usage(n.attemptedOutputUsage, cap) || !usage(n.outputUsage, cap) ||
-            n.sampleUnits > sampleCap + 1 ||
-            (n.sampleUnits > sampleCap && n.engineStatus != Status::LimitExceeded))
+            !validSamples(n, op.limits))
             return false;
         if (!n.engineRuns) {
             return !n.engineStatus && n.ordinaryStatus == OrdinaryStatus::None && !count &&
@@ -428,8 +432,7 @@ LC_OffsetSourceBudget produceBudget(const Req::Produce& op) {
     return cap;
 }
 std::size_t produceSamples(const Req::Produce& op) {
-    return op.limits.maxSamples ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples) :
-        LC_CurveOffset::kDefaultMaxSamples;
+    return sampleLimit(op.limits.maxSamples);
 }
 std::size_t producePairs(const Req::Produce& op) {
     return op.limits.maxIntersectionPairs ? std::min(op.limits.maxIntersectionPairs, LC_CurveOffset::kDefaultMaxIntersectionPairs) :
@@ -842,14 +845,11 @@ bool native(const Native& n, const Req::Request& r) {
     if (r.operation.index() == 8) {
         const auto& op = std::get<Req::ValidateSourceCache>(r.operation);
         const auto cap = clampedOffsetSourceBudget(op.limits.outputBudget);
-        const std::size_t sampleCap = op.limits.maxSamples
-            ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples)
-            : LC_CurveOffset::kDefaultMaxSamples;
         const bool accepted = n.refusal == Refusal::None;
         if (n.curve || n.changed != accepted || n.checkReason || !zero(n.checkWork) || !zero(n.throughWork) ||
             n.engineRuns > 1 || bool(n.engineStatus) != (n.engineRuns == 1) ||
             !usage(n.attemptedOutputUsage, cap) || !zero(n.outputUsage) || !zero(n.ordinaryUsage) ||
-            n.ordinaryStatus != OrdinaryStatus::None || !n.ordinary.empty() || n.sampleUnits > sampleCap)
+            n.ordinaryStatus != OrdinaryStatus::None || !n.ordinary.empty() || !validSamples(n, op.limits))
             return false;
         if (!n.engineRuns) return !n.engineStatus && !accepted && !n.sampleUnits &&
             zero(n.attemptedOutputUsage) && n.attemptedDeepCountComplete &&
@@ -888,21 +888,18 @@ bool native(const Native& n, const Req::Request& r) {
     }
     const auto& op = std::get<Req::Generate>(r.operation);
     const auto budget = clampedOffsetSourceBudget(op.limits.outputBudget);
-    const auto samples = op.limits.maxSamples ? std::min(op.limits.maxSamples, LC_CurveOffset::kDefaultMaxSamples) :
-        LC_CurveOffset::kDefaultMaxSamples;
     if (n.engineRuns > 1 || bool(n.engineStatus) != (n.engineRuns == 1) ||
         !usage(n.attemptedOutputUsage, budget) || !usage(n.outputUsage, budget) ||
-        n.sampleUnits > samples + 1 || (!op.throughPoint && !zero(t)) ||
+        !validSamples(n, op.limits) || (!op.throughPoint && !zero(t)) ||
         (!zero(t) && n.checkReason != Reason::None)) return false;
-    if ((!n.attemptedDeepCountComplete && (!n.attemptedOutputUsage.outputEntities ||
-        (n.engineStatus != Status::LimitExceeded && n.engineStatus != Status::FitFailed))) ||
-        (n.sampleUnits > samples && n.engineStatus != Status::LimitExceeded)) return false;
+    if (!n.attemptedDeepCountComplete && (!n.attemptedOutputUsage.outputEntities ||
+        (n.engineStatus != Status::LimitExceeded && n.engineStatus != Status::FitFailed))) return false;
     if (!n.engineStatus) return !success && !n.checkReason && zero(t) && zero(n.attemptedOutputUsage) &&
         n.attemptedDeepCountComplete && zero(n.outputUsage) && !n.sampleUnits &&
         (n.refusal == Refusal::InvalidInput || n.refusal == Refusal::TooSmall);
     if (*n.engineStatus != Status::Ok) return n.refusal == Refusal::Engine && !n.checkReason &&
         zero(t) && zero(n.outputUsage);
-    if (n.refusal == Refusal::Engine || !n.attemptedDeepCountComplete || n.sampleUnits > samples) return false;
+    if (n.refusal == Refusal::Engine || !n.attemptedDeepCountComplete) return false;
     if (n.refusal == Refusal::InvalidInput || n.refusal == Refusal::TooSmall ||
         n.refusal == Refusal::Undefined || n.refusal == Refusal::Inconsistent) return false;
     if ((n.refusal == Refusal::NothingLeft || n.refusal == Refusal::SeveralPieces) && n.checkReason) return false;
