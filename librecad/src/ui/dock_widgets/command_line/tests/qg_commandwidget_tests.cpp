@@ -21,6 +21,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QKeyEvent>
 #include <QString>
 
 #include "lc_actiontestsupport.h"
@@ -72,4 +73,25 @@ TEST_CASE("Typed coordinates are not reported as unknown commands", "[gui][comma
     widget.teHistory->clear();
     widget.handleCommand(QString());
     CHECK(widget.teHistory->toPlainText().isEmpty());
+}
+
+TEST_CASE("The keycode command and kc toggle the command widget's menu action", "[gui][command_line][2356]") {
+    (void)lc::test::application();
+    QG_CommandWidget widget(nullptr, nullptr, "command_widget");
+    auto* toggle = widget.findChild<QAction*>("keycode_action");
+    REQUIRE(toggle != nullptr);
+    toggle->setChecked(false);
+
+    widget.handleCommand("keycode");
+    REQUIRE(toggle->isChecked());
+    for (const auto key : {Qt::Key_K, Qt::Key_C}) {
+        QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier, QString(QChar(key)).toLower());
+        QApplication::sendEvent(widget.leCommand, &press);
+    }
+    CHECK_FALSE(toggle->isChecked());
+    CHECK(widget.leCommand->text().isEmpty());
+    widget.handleCommand("KC");
+    CHECK(toggle->isChecked());
+    CHECK_FALSE(widget.teHistory->toPlainText().contains("Unknown command"));
+    toggle->setChecked(false);
 }
