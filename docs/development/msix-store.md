@@ -39,9 +39,11 @@ installers, and they are not attached to the `continuous` release. Microsoft
 signs a package after it passes Store certification, so the Store route needs
 no certificate and no private key in GitHub Actions.
 
-`master` builds **LibreCAD-beta**. The `2.2.1` branch builds **LibreCAD**
-(stable) for x64. The [stable submission workflow](#stable-221-submissions)
-runs on `master` and selects the package built on `2.2.1`.
+This guide covers **LibreCAD-beta**, built and submitted from `master`.
+The `2.2.1` branch builds **LibreCAD** (stable) for x64. Its
+[Store workflow](https://github.com/LibreCAD/LibreCAD/blob/2.2.1/.github/workflows/msix-store-submit.yml)
+and [stable guide](https://github.com/LibreCAD/LibreCAD/blob/2.2.1/docs/development/msix-store.md)
+live on that branch.
 
 ## What the package contains
 
@@ -116,8 +118,8 @@ product. They are case, space and punctuation sensitive; copy them verbatim:
 | `Package/Properties/PublisherDisplayName` | Package/Properties/PublisherDisplayName |
 | `Package/Properties/DisplayName` | A name reserved for the product, exactly |
 
-`build-msix.ps1` sets `DisplayName` to the package name, so each product must
-reserve its exact name, **`LibreCAD-beta`** or **`LibreCAD`**. Check
+`build-msix.ps1` sets `DisplayName` to the package name, so the product must
+have **`LibreCAD-beta`** among its reserved names, spelled exactly so. Check
 the list under **Product management > Product identity** (or **Manage app
 names**) before the first upload; a package whose `DisplayName` is not a
 reserved name is rejected at upload.
@@ -134,9 +136,7 @@ values set; a fork that wants a submittable package needs its own.
 | `MICROSOFT_STORE_BETA_IDENTITY_NAME` | `build-all.yml` | Package/Identity/Name of LibreCAD-beta |
 | `MICROSOFT_STORE_PUBLISHER` | `build-all.yml` | Package/Identity/Publisher, `CN=<GUID>` |
 | `MICROSOFT_STORE_PUBLISHER_DISPLAY_NAME` | `build-all.yml` | Package/Properties/PublisherDisplayName |
-| `MICROSOFT_STORE_BETA_PRODUCT_ID` | `msix-store-submit.yml` on `master` | Store ID of LibreCAD-beta |
-| `MICROSOFT_STORE_IDENTITY_NAME` | `msix-stable-router.yml`, stable build and manual submission on `2.2.1` | Package/Identity/Name of LibreCAD |
-| `MICROSOFT_STORE_PRODUCT_ID` | `msix-stable-router.yml`, manual submission on `2.2.1` | Store ID of LibreCAD |
+| `MICROSOFT_STORE_BETA_PRODUCT_ID` | `msix-store-submit.yml` | Store ID of LibreCAD-beta: 12 letters and digits, such as `9NBLGGH4NNS1` |
 
 `msstore --appId` takes the 12-character Store ID, not the Partner Center
 product GUID; the submit job refuses any other format.
@@ -147,8 +147,8 @@ still exercises the packaging, and the submit job refuses such a bundle.
 
 ### The `microsoft-store` environment
 
-On `master`, `msix-store-submit.yml` uses `microsoft-store` as the beta
-release gate. In **Settings > Environments > microsoft-store**, set up
+`msix-store-submit.yml` runs in the `microsoft-store` environment, which is
+the release gate. In **Settings > Environments > microsoft-store**, set up
 the gate before adding any secret: with secrets and no gate, anyone with
 write access could publish from any branch.
 
@@ -186,9 +186,6 @@ None of this is needed for the first submission, which is made by hand.
 ## First submission
 
 The first submission of a product is always made by hand in Partner Center.
-The steps below cover LibreCAD-beta. See the
-[stable branch guide](https://github.com/LibreCAD/LibreCAD/blob/2.2.1/docs/development/msix-store.md)
-for LibreCAD.
 Certification takes up to three business days, and the review of the
 `runFullTrust` capability can add to that.
 
@@ -413,51 +410,16 @@ through the **Submit MSIX to Microsoft Store** workflow below.
      process the commit, and writes the submission's state and a Partner
      Center link to the job summary.
 
-  Check the summary for a skipped upload or a commit still in progress.
-  A commit can fail after polling ends. Certification can take up to three
-  business days.
-
-### Stable 2.2.1 submissions
-
-**Submit stable MSIX to Microsoft Store** (`msix-stable-router.yml` on
-`master`) selects a successful push build of the current `2.2.1` head and
-checks `PackageWindowsMsix`. Automatic runs never delete a submission. They
-check again daily and skip versions already published or older.
-
-The router uses the Microsoft Store submission API directly with the three
-`AZURE_AD_*` secrets in `microsoft-store-stable`. Keep `SELLER_ID` for the
-separate CLI workflow on `2.2.1` that handles manual release submissions.
-Allow both branches in this environment and retain reviewer approvals. The
-workflows share a concurrency group. Avoid concurrent Partner Center edits.
-
-#### Inspect or replace a failed commit
-
-1. In **Actions > Submit stable MSIX to Microsoft Store > Run workflow**,
-   choose `master`. Select `inspect` and enter only the exact `submission_id`.
-   This reads the status and error codes even if the build has expired.
-   A failed submission makes the run fail. Read the job summary for the
-   replacement checks and use Partner Center for the full error text.
-2. Review the cause before replacing a `CommitFailed` submission. Choose a
-   successful **Continuous build** push run for the current `2.2.1` head.
-   Check its `winMsixWackReport` for required test failures. Unzip
-   `winMsixBundle` and verify the SHA-256 of the `.msixupload` file against
-   the enclosed `.msixupload.sha256` file.
-3. Run the same workflow on `master` with `replace_failed`, the inspected
-   `submission_id`, the build's `run_id` and the file hash as `upload_sha256`.
-   Replacement requires the WACK report and passing required tests. The
-   workflow rechecks the pending ID and `CommitFailed` state immediately
-   before deleting that submission and creating its replacement.
-4. Use `inspect` with the new ID to follow certification and publication.
-   A successful commit can still fail during certification. Confirm the
-   published ID and package version in the summary. If a write fails, check
-   the Store state before retrying. Deletion and creation are separate
-   requests, so the previous draft cannot be restored automatically.
+  A green job means the commit went through, not that the submission passed
+  certification, which can take up to three business days. If the commit was
+  still being processed when the job stopped waiting, the job warns, and the
+  commit can still fail; Partner Center shows the outcome.
 
 ### What each submission does to the product
 
-- A new submission starts as a copy of the last published one. The new
-  `.msixupload` replaces the previous `.msixupload`. The CLI replaces a
-  package of the same file type only, so
+- Each run creates a new submission as a copy of the last published one and
+  changes only its packages: the new `.msixupload` replaces the previous
+  `.msixupload`. The CLI replaces a package of the same file type only, so
   the first submission must upload the `.msixupload` too, as above; a bare
   `.msixbundle` uploaded there would stay in every later submission.
   Everything else carries over: the listing fields of step 7 including its
@@ -489,7 +451,7 @@ rejected at upload fails during packaging instead.
 
 ## Certification testing
 
-`PackageWindowsMsix` runs the following checks without a certificate.
+`PackageWindowsMsix` runs two checks that need no certificate:
 
 - It registers the unpacked x64 layout with `Add-AppxPackage -Register`, which
   exercises the manifest, identity and entry point. Developer Mode is already
