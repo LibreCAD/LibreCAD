@@ -146,7 +146,7 @@ void LC_ActionDrawCircleCenterPoint::updateActionPrompt() {
             updatePromptTRCancel(tr("Specify center"), MOD_SHIFT_RELATIVE_ZERO);
             break;
         case SetRadius:
-            updatePromptTRBack(tr("Specify point on circle"), isRelativeZeroOffCenter() ? MOD_SHIFT_RELATIVE_ZERO : MOD_NONE);
+            updatePromptTRBack(tr("Specify point on circle or enter radius"), isRelativeZeroOffCenter() ? MOD_SHIFT_RELATIVE_ZERO : MOD_NONE);
             break;
         default:
             updatePrompt();
