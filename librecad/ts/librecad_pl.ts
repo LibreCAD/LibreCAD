@@ -665,8 +665,8 @@ odległość między punktami =%2 jest większa niż średnica =%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Określić punkt na okręgu</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Wskaż punkt na okręgu lub wprowadź promień</translation>
     </message>
 </context>
 <context>

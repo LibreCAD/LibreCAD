@@ -665,8 +665,8 @@ attālums starp punktiem=%2 ir lielāks nekā diametrs=%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Norādīt punktu uz apļa</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Norādiet punktu uz riņķa līnijas vai ievadiet rādiusu</translation>
     </message>
 </context>
 <context>

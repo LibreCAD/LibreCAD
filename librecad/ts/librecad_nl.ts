@@ -665,8 +665,8 @@ afstand tussen punten=%2 is groter dan diameter= %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Punt op cirkel specificeren</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Geef een punt op de cirkel op of voer de straal in</translation>
     </message>
 </context>
 <context>

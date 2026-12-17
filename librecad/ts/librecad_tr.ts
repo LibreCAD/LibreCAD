@@ -667,8 +667,8 @@ noktalar arasındaki mesafe=%2 çap=%3 den daha büyük</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Çemberde noktayı belirtin</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Çember üzerinde bir nokta belirtin veya yarıçapı girin</translation>
     </message>
 </context>
 <context>

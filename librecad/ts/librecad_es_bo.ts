@@ -665,7 +665,7 @@ distancia entre puntos=%2 es mayor que el diámetro= %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="149"/>
-        <source>Specify point on circle</source>
+        <source>Specify point on circle or enter radius</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

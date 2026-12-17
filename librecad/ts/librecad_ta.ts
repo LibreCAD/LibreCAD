@@ -665,8 +665,8 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">வட்டத்தின் மீதுள்ள புள்ளியை குறிப்பிடவும்</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">வட்டத்தின் மீது ஒரு புள்ளியைக் குறிப்பிடவும் அல்லது ஆரத்தை உள்ளிடவும்</translation>
     </message>
 </context>
 <context>

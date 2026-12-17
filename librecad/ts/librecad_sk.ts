@@ -665,8 +665,8 @@ vzdialenosť medzi bodmi =%2 je väčšia ako priemer= %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Uveďte bod v kružnici</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Zadajte bod na kružnici alebo zadajte polomer</translation>
     </message>
 </context>
 <context>
