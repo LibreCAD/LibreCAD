@@ -346,9 +346,12 @@ def parse_reader_dispatch(libdwgr: str) -> dict[str, str]:
 
 def parse_writer_dispatch(libdwgr: str) -> dict[str, str]:
     """Return the source-declared DWG writer class for each DRW version."""
-    block = extract_function_exact(libdwgr, "bool dwgRW::write")
+    # write() and writeVerified() share writeImpl(). Older sources dispatch in write().
+    block = extract_function_exact(libdwgr, "bool dwgRW::writeImpl")
     if not block:
-        raise SystemExit("error: cannot find dwgRW::write")
+        block = extract_function_exact(libdwgr, "bool dwgRW::write")
+    if not block:
+        raise SystemExit("error: cannot find dwgRW::writeImpl or dwgRW::write")
 
     allowed = set(re.findall(r"\bver\s*!=\s*DRW::([A-Z0-9_]+)", block))
     dispatch: dict[str, str] = {}

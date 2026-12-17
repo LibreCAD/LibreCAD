@@ -41,14 +41,6 @@ by itself prove a reader, writer, or conversion is complete.
 
 | fixture id | format | version | evidence role | feature families | expected diagnostics | oracle policy |
 | --- | --- | --- | --- | --- | --- | --- |
-| dwg-ac1015-constructionline | DWG | AC1015 | reader | dwg, reader, xline | read:BAD_NONE, xline:typed | - |
-| dwg-ac1018-constructionline | DWG | AC1018 | reader | dwg, reader, xline | read:BAD_NONE, xline:typed | - |
-| dwg-ac1021-acsh | DWG | AC1021 | reader | dwg, reader, acsh | read:BAD_NONE, acsh:typed | - |
-| dwg-ac1024-constructionline | DWG | AC1024 | reader | dwg, reader, xline | read:BAD_NONE, xline:typed | - |
-| dwg-ac1027-constructionline | DWG | AC1027 | reader | dwg, reader, xline | read:BAD_NONE, xline:typed | - |
-| dwg-ac1027-datastorage-modeler | DWG | AC1027 | both | dwg, r2013, datastorage, acis, modeler, 3dsolid, region | read:BAD_NONE, datastorage:section=AcDb:AcDsPrototype_1b, datastorage:records=4, datastorage:linked-modelers=3, datastorage:orphans=1, object-parse-warnings=3 | libredwg:open |
-| dwg-ac1032-constructionline | DWG | AC1032 | reader | dwg, reader, xline | read:BAD_NONE, xline:typed | - |
-| dwg-ac1032-datastorage-modeler | DWG | AC1032 | both | dwg, r2018, datastorage, acis, modeler, 3dsolid, region | read:BAD_NONE, datastorage:section=AcDb:AcDsPrototype_1b, datastorage:records=4, datastorage:linked-modelers=3, datastorage:orphans=1 | libredwg:open |
 | dxf-ac1021-block-record-preview | DXF | AC1021 | both | dxf, block-record, binary-310 | read:BAD_NONE, block-record-preview:typed | ezdxf:audit |
 | dxf-ac1021-classes-raw-entity | DXF | AC1021 | both | dxf, classes, raw-entity | read:BAD_NONE, classes:instance-count-recomputed | ezdxf:audit |
 | dxf-ac1021-eed-binary | DXF | AC1021 | both | dxf, eed, xdata, binary-1004 | read:BAD_NONE, eed-binary:two-items | ezdxf:audit |
