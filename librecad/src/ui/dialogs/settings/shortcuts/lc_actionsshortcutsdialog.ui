@@ -10,9 +10,6 @@
     <height>426</height>
    </rect>
   </property>
-  <property name="windowTitle">
-   <string>Keyboard Shortcuts</string>
-  </property>
   <property name="windowIcon">
    <iconset resource="../../../../../res/icons/icons.qrc">
     <normaloff>:/icons/shortcuts_settings.lci</normaloff>:/icons/shortcuts_settings.lci</iconset>

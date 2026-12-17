@@ -33,6 +33,8 @@
 LC_ActionsShortcutsDialog::LC_ActionsShortcutsDialog(QWidget* parent, LC_ActionGroupManager* pManager)
     : LC_Dialog(parent, "Shortcuts"), ui(new Ui::LC_ActionsShortcutsDialog), m_actionGroupManager(pManager) {
     ui->setupUi(this);
+    // Use the same translation as the Options menu action.
+    setWindowTitle(QCoreApplication::translate("LC_ActionFactory", "Keyboard Shortcuts"));
     createMappingModel();
     initTreeView();
 
