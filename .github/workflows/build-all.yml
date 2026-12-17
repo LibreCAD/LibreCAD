@@ -705,6 +705,21 @@ jobs:
             snapAssets/LibreCAD*.snap
             LICENSE
 
+  SubmitStable:
+    # Use the workflow and package from this push, including on a retry.
+    needs: [PackageWindowsMsix, UpdateAssets]
+    if: >-
+      github.repository == 'LibreCAD/LibreCAD' && github.event_name == 'push' &&
+      github.ref == 'refs/heads/2.2.1'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/msix-store-submit.yml
+    secrets:
+      AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+      AZURE_AD_APPLICATION_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+      AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+
   ReleaseAssets:
     if: ${{ github.event_name == 'push' && github.repository_owner == 'LibreCAD' && startsWith(github.ref, 'refs/tags/') }}
     needs: [BuildLinux, BuildLinuxAarch64, BuildMacOS, BuildMacOSArm64, BuildWindows, BuildWindows64, BuildSnap]

@@ -20,75 +20,95 @@
 # USA.
 # ********************************************************************************
 
-# Submits an MSIX bundle built by "Continuous build" on 2.2.1 to the stable
-# LibreCAD product of the Microsoft Store.  Master's copy of this file
-# submits master's builds to LibreCAD-beta; this one runs only when it is
-# dispatched on 2.2.1 ("Use workflow from: 2.2.1"), since GitHub starts a
-# workflow_run workflow only from the default branch's file.
-#
-# The Store signs a submission after certification, so the bundle this takes
-# is deliberately unsigned. A release is submitted by hand: dispatch this on
-# 2.2.1 with the run ID of the tag build of the release, and a reviewer of the
-# microsoft-store-stable environment approves the job. Certification can take
-# up to three business days; only one submission can be in progress at a time.
-# The first submission is made by hand in Partner Center.
-#
-# Setup, and what a run does to the product in Partner Center:
-# docs/development/msix-store.md.
-
+# Called locally by the 2.2.1 push build. Manual releases, retries and
+# inspection use this same file dispatched on the 2.2.1 branch.
 name: Submit MSIX to Microsoft Store
 
 on:
+  workflow_call:
+    secrets:
+      AZURE_AD_TENANT_ID:
+        required: true
+      AZURE_AD_APPLICATION_CLIENT_ID:
+        required: true
+      AZURE_AD_APPLICATION_SECRET:
+        required: true
   workflow_dispatch:
     inputs:
-      run_id:
-        description: 'Run ID of the "Continuous build" run of a v2.2.1.N release tag to submit (its winMsixBundle artifact)'
+      operation:
+        description: Submit a build, inspect an ID or replace one failed commit
+        type: choice
+        options: [submit, inspect, replace_failed]
+        default: submit
         required: true
+      run_id:
+        description: Continuous build run ID (required except for inspection)
+        type: string
+      submission_id:
+        description: Exact stable submission ID for inspect or replace_failed
+        type: string
+      upload_sha256:
+        description: SHA-256 of the .msixupload file (required for replace_failed)
         type: string
       no_commit:
-        description: 'Only upload to a draft submission; do not send it to certification'
-        type: boolean
-        default: false
-      replace_pending:
-        description: 'Delete a submission already in progress (a draft, in certification or held for release) and submit this one instead'
+        description: For submit only, leave the uploaded draft uncommitted
         type: boolean
         default: false
       ignore_wack:
-        description: 'Submit even if the App Certification Kit reported a failing required test'
+        description: For submit only, allow a failed required certification test
         type: boolean
         default: false
       allow_branch_build:
-        description: 'Accept a push build of the head of 2.2.1 instead of a release tag build'
+        description: For submit, accept the current 2.2.1 branch build instead of a release tag
         type: boolean
         default: false
-
-# The stable and beta products do not share a submission, so they do not wait
-# for each other.
-concurrency: microsoft-store-submission-stable
+  pull_request:
+    branches: [2.2.1]
+    paths:
+      - '.github/workflows/build-all.yml'
+      - '.github/workflows/msix-store-submit.yml'
+      - 'scripts/stable_store.py'
+      - 'scripts/tests/test_stable_store.py'
+      - 'scripts/tests/msix-store-build-guard-tests.rb'
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
-  submit:
-    if: github.repository_owner == 'LibreCAD' && github.ref == 'refs/heads/2.2.1'
+  test-store:
+    if: github.event_name == 'pull_request'
     runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python -I -B scripts/tests/test_stable_store.py
+      - run: ruby scripts/tests/msix-store-build-guard-tests.rb
+
+  submit:
+    if: >-
+      github.repository == 'LibreCAD/LibreCAD' && github.ref == 'refs/heads/2.2.1' &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    runs-on: windows-2022
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: microsoft-store-submission-stable
+      queue: max
     environment: microsoft-store-stable
-    # The commit can stay at CommitStarted for over an hour (msstore-cli#29).
     timeout-minutes: 90
     env:
       MICROSOFT_STORE_PRODUCT_ID: ${{ vars.MICROSOFT_STORE_PRODUCT_ID }}
+      OPERATION: ${{ github.event_name == 'push' && 'automatic' || inputs.operation }}
+      RUN_ID: ${{ github.event_name == 'push' && github.run_id || inputs.run_id }}
+      SUBMISSION_ID: ${{ inputs.submission_id }}
+      EXPECTED_SHA256: ${{ inputs.upload_sha256 }}
     steps:
       - name: Check the Store configuration
-        # First, so that a missing secret fails in seconds and by name.  An
-        # unset secret reaches the script as an empty string, and msstore
-        # parses the tenant and client IDs as GUIDs, so it would reject an
-        # empty one with a message about its option, not about the secret.
-        # The values themselves are never printed.
         run: |
           $problems = @()
-          foreach ($name in 'AZURE_AD_TENANT_ID', 'AZURE_AD_APPLICATION_CLIENT_ID', 'AZURE_AD_APPLICATION_SECRET', 'SELLER_ID') {
+          foreach ($name in 'AZURE_AD_TENANT_ID', 'AZURE_AD_APPLICATION_CLIENT_ID', 'AZURE_AD_APPLICATION_SECRET') {
             $value = [Environment]::GetEnvironmentVariable($name)
             if ([string]::IsNullOrWhiteSpace($value)) {
               $problems += "The secret $name is empty or missing in the microsoft-store-stable environment."
@@ -114,62 +134,85 @@ jobs:
           AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
           AZURE_AD_APPLICATION_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
           AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
-          SELLER_ID: ${{ secrets.SELLER_ID }}
           IDENTITY_NAME: ${{ vars.MICROSOFT_STORE_IDENTITY_NAME }}
 
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/stable_store.py
+          sparse-checkout-cone-mode: false
+
       - name: Check the build run
+        if: env.OPERATION != 'inspect'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOW_BRANCH_BUILD: ${{ inputs.allow_branch_build }}
         run: |
-          # The input reaches the script through the environment, never as
-          # script text.  Only a push run of build-all.yml of this repository
-          # is accepted, since a pull request run can upload an artifact of the
-          # same name: the run of a v2.2.1.N release tag that still names the
-          # commit it built, or, with allow_branch_build, a run of the current
-          # head of 2.2.1.
-          if ($env:RUN_ID -notmatch '^[0-9]+$') { throw "run_id must be a numeric run ID, not '$env:RUN_ID'." }
+          # A called workflow shares the caller's in-progress run. A manual
+          # dispatch must independently verify a completed trusted push.
+          if ($env:RUN_ID -notmatch '^[0-9]+$') { throw 'A numeric build run ID is required.' }
           $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $run) { throw "Run $env:RUN_ID was not found." }
-          if ($run.path -notlike '.github/workflows/build-all.yml*' -or $run.event -ne 'push' -or
-              $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY) {
-            throw "Run $env:RUN_ID is not a push run of build-all.yml in this repository ($($run.path), $($run.event), $($run.head_repository.full_name))."
+          if ($LASTEXITCODE -ne 0 -or "$($run.id)" -ne $env:RUN_ID -or
+              $run.path -ne '.github/workflows/build-all.yml' -or $run.event -ne 'push' -or
+              $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY -or
+              $run.head_sha -notmatch '^[0-9a-fA-F]{40}$') {
+            throw 'Expected a trusted Continuous build push.'
           }
-          if ($run.head_branch -match '^v2\.2\.1\.[0-9]+$') {
-            # The run of a tag push names the tag as its branch.  An annotated
-            # tag points at a tag object, which points at the commit.
+          $automatic = $env:GITHUB_EVENT_NAME -eq 'push'
+          if ($automatic) {
+            if ($env:RUN_ID -ne $env:GITHUB_RUN_ID -or $run.head_sha -ne $env:GITHUB_SHA -or
+                $run.status -ne 'in_progress' -or $env:OPERATION -ne 'automatic') {
+              throw 'The build must be the calling push run.'
+            }
+          } elseif ($env:GITHUB_EVENT_NAME -ne 'workflow_dispatch' -or $run.status -ne 'completed') {
+            throw 'Manual submissions need a completed build.'
+          }
+
+          $jobs = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID/jobs?per_page=100" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read build jobs.' }
+          $passed = @($jobs.jobs | Where-Object conclusion -eq 'success' | ForEach-Object name)
+          if ('PackageWindowsMsix' -notin $passed) { throw 'MSIX packaging did not succeed.' }
+          # Allow a manual retry when the Store job itself failed the build.
+          if ($automatic -or $run.conclusion -ne 'success') {
+            $failed = @($jobs.jobs | Where-Object conclusion -eq 'failure' | ForEach-Object name)
+            if ('UpdateAssets' -notin $passed -or (!$automatic -and
+                ($run.conclusion -ne 'failure' -or $failed.Count -ne 1 -or $failed[0] -ne 'SubmitStable / submit'))) {
+              throw 'The build did not succeed.'
+            }
+          }
+
+          if ($run.head_branch -match '^v2\.2\.1\.[0-9]+$' -and $env:OPERATION -eq 'submit') {
             $ref = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/$($run.head_branch)" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or -not $ref) { throw "The tag $($run.head_branch) was not found." }
+            if ($LASTEXITCODE -ne 0) { throw 'Could not resolve release tag.' }
             $target = $ref.object
             if ($target.type -eq 'tag') {
               $target = (gh api "repos/$env:GITHUB_REPOSITORY/git/tags/$($target.sha)" | ConvertFrom-Json).object
             }
-            if ($target.sha -ne $run.head_sha) {
-              throw "The tag $($run.head_branch) now names $($target.sha), not $($run.head_sha), which run $env:RUN_ID built."
+            if ($LASTEXITCODE -ne 0 -or $target.type -ne 'commit' -or $target.sha -ne $run.head_sha) {
+              throw 'The release tag no longer names the built commit.'
             }
-            Write-Host "Run $env:RUN_ID built the release tag $($run.head_branch) ($($run.head_sha))."
-          } elseif ($run.head_branch -eq '2.2.1' -and $env:ALLOW_BRANCH_BUILD -eq 'true') {
+          } elseif ($run.head_branch -eq '2.2.1' -and
+                    ($automatic -or $env:OPERATION -eq 'replace_failed' -or $env:ALLOW_BRANCH_BUILD -eq 'true')) {
             $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/2.2.1" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or -not $branch) { throw 'Could not read the head of 2.2.1.' }
-            if ($run.head_sha -ne $branch.commit.sha) {
-              throw "Run $env:RUN_ID is for $($run.head_sha), but 2.2.1 is now $($branch.commit.sha); refusing to submit a stale build."
+            if ($LASTEXITCODE -ne 0 -or $branch.commit.sha -notmatch '^[0-9a-fA-F]{40}$') {
+              throw 'Could not verify the current 2.2.1 head.'
             }
-            Write-Host "::warning::Run $env:RUN_ID is a build of the head of 2.2.1, not of a release tag (allow_branch_build)."
+            # Installing this workflow advances 2.2.1. Preserve exactly the
+            # reviewed 2.2.4249.0 upload for the failed 2.2.4227.0 submission.
+            $incident = $env:OPERATION -eq 'replace_failed' -and $env:SUBMISSION_ID -eq '1152921505702705672'
+            if ($incident -and !($env:RUN_ID -eq '49664899364' -and
+              $run.head_sha -eq 'f019515ed98e28f5f9b1439c2495cdb946eb8a9c' -and
+              $env:EXPECTED_SHA256 -eq 'd866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f')) {
+              throw 'The failed 2.2.4227.0 submission can only be replaced by the reviewed 2.2.4249.0 build.'
+            }
+            if ($run.head_sha -ne $branch.commit.sha -and !$incident) { throw 'Refusing a stale build.' }
           } else {
-            throw "Run $env:RUN_ID built '$($run.head_branch)', which is neither a v2.2.1.N release tag nor, with allow_branch_build, the 2.2.1 branch."
+            throw 'Expected a stable release tag or an explicitly allowed 2.2.1 push.'
           }
-
-          $runJobs = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID/jobs?per_page=100" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $runJobs) { throw "Could not inspect jobs for run $env:RUN_ID." }
-          $packageJob = $runJobs.jobs | Where-Object { $_.name -eq 'PackageWindowsMsix' } | Select-Object -First 1
-          if (-not $packageJob -or $packageJob.conclusion -ne 'success') {
-            $result = if ($packageJob) { $packageJob.conclusion } else { 'not found' }
-            throw "Run $env:RUN_ID cannot be submitted: PackageWindowsMsix concluded '$result'."
-          }
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          ALLOW_BRANCH_BUILD: ${{ inputs.allow_branch_build }}
 
       - name: Download the bundle
+        if: env.OPERATION != 'inspect'
         run: |
           gh run download $env:RUN_ID --repo "$env:GITHUB_REPOSITORY" --name winMsixBundle --dir msix-bundle
           if ($LASTEXITCODE -ne 0) {
@@ -182,38 +225,13 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-
-      - name: Check the App Certification Kit report
-        run: |
-          $report = Get-ChildItem wack -Recurse -File -Filter 'wack-report.xml' -ErrorAction SilentlyContinue |
-            Select-Object -First 1
-          if (-not $report) {
-            Write-Host '::warning::No App Certification Kit report for this run; Store certification runs the kit anyway.'
-            exit 0
-          }
-          [xml]$xml = Get-Content -LiteralPath $report.FullName -Raw
-          $failed = @($xml.SelectNodes('//TEST[normalize-space(RESULT)="FAIL"]'))
-          foreach ($test in $failed) {
-            Write-Host "App Certification Kit test failed: $($test.NAME) (optional: $($test.OPTIONAL))"
-          }
-          $required = @($failed | Where-Object { $_.OPTIONAL -ne 'TRUE' })
-          Write-Host "App Certification Kit: overall $($xml.REPORT.OVERALL_RESULT), $($failed.Count) failing test(s), $($required.Count) of them required."
-          if ($required.Count -gt 0) {
-            if ($env:IGNORE_WACK -ne 'true') {
-              throw 'A required App Certification Kit test failed; fix it, or re-run with ignore_wack.'
-            }
-            Write-Host '::warning::Submitting despite a failing required App Certification Kit test (ignore_wack).'
-          }
-        shell: pwsh
-        env:
-          IGNORE_WACK: ${{ inputs.ignore_wack }}
 
       - name: Refuse other identities
+        if: env.OPERATION != 'inspect'
         run: |
-          $upload = Get-ChildItem msix-bundle -File |
-            Where-Object { $_.Extension -eq '.msixupload' } | Select-Object -First 1
-          if (-not $upload) { throw 'The run did not produce a .msixupload artifact.' }
+          $uploads = @(Get-ChildItem msix-bundle -File | Where-Object Extension -eq '.msixupload')
+          if ($uploads.Count -ne 1) { throw 'Expected exactly one .msixupload artifact.' }
+          $upload = $uploads[0]
 
           # The bundle carries whatever identity the build job used.  A build
           # made without the repository variables set is not submittable.
@@ -223,14 +241,15 @@ jobs:
           # Expand-Archive only accepts a .zip extension; the ZIP API does not care.
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           [System.IO.Compression.ZipFile]::ExtractToDirectory($upload.FullName, $uploadContents)
-          $bundle = Get-ChildItem $uploadContents -File |
-            Where-Object { $_.Extension -eq '.msixbundle' } | Select-Object -First 1
-          if (-not $bundle) { throw 'The .msixupload holds no .msixbundle.' }
+          $bundles = @(Get-ChildItem $uploadContents -File | Where-Object Extension -eq '.msixbundle')
+          if ($bundles.Count -ne 1) { throw 'Expected exactly one .msixbundle.' }
+          $bundle = $bundles[0]
           $staged = Join-Path $env:RUNNER_TEMP 'bundle-inspect'
           if (Test-Path $staged) { Remove-Item $staged -Recurse -Force }
           [System.IO.Compression.ZipFile]::ExtractToDirectory($bundle.FullName, $staged)
-          $inner = Get-ChildItem $staged -File | Where-Object { $_.Extension -eq '.msix' } | Select-Object -First 1
-          if (-not $inner) { throw 'The bundle holds no .msix package.' }
+          $packages = @(Get-ChildItem $staged -File | Where-Object Extension -eq '.msix')
+          if ($packages.Count -ne 1) { throw 'Expected exactly one stable .msix package.' }
+          $inner = $packages[0]
           $unpacked = Join-Path $staged 'package'
           [System.IO.Compression.ZipFile]::ExtractToDirectory($inner.FullName, $unpacked)
           [xml]$manifest = Get-Content -LiteralPath (Join-Path $unpacked 'AppxManifest.xml') -Raw
@@ -239,6 +258,9 @@ jobs:
           Write-Host "Identity Name=$($identity.Name) Publisher=$($identity.Publisher) Version=$($identity.Version)"
           # Only the stable product's identity: neither a placeholder nor the
           # LibreCAD-beta identity goes to this product.
+          if ($identity.ProcessorArchitecture -ne 'x64' -or $identity.Version -notmatch '^2\.2\.[0-9]+\.0$') {
+            throw 'Expected a stable x64 LibreCAD package with revision zero.'
+          }
           if ($identity.Name -ne $env:IDENTITY_NAME) {
             throw "The bundle carries the identity '$($identity.Name)', not MICROSOFT_STORE_IDENTITY_NAME ('$env:IDENTITY_NAME'). A build made before the variable was set carries the placeholder; rebuild."
           }
@@ -255,135 +277,60 @@ jobs:
           IDENTITY_NAME: ${{ vars.MICROSOFT_STORE_IDENTITY_NAME }}
           PUBLISHER: ${{ vars.MICROSOFT_STORE_PUBLISHER }}
 
-      - name: Set up the Store CLI
-        # Both pinned: with the default 'latest', msstore 0.4.0 and 0.4.1 broke
-        # every upload (msstore-cli#154, #162).  Update after reading the notes.
-        uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 # v1.4
-        with:
-          version: v0.4.3
-
-      - name: Configure the Store CLI
+      - name: Check the App Certification Kit report
+        if: env.OPERATION != 'inspect'
         run: |
-          msstore reconfigure `
-            --tenantId "$env:AZURE_AD_TENANT_ID" `
-            --sellerId "$env:SELLER_ID" `
-            --clientId "$env:AZURE_AD_APPLICATION_CLIENT_ID" `
-            --clientSecret "$env:AZURE_AD_APPLICATION_SECRET"
-          if ($LASTEXITCODE -ne 0) { throw "msstore reconfigure failed with exit code $LASTEXITCODE." }
-          # Telemetry is on by default and includes the seller ID.
-          msstore settings --enableTelemetry false
-          if ($LASTEXITCODE -ne 0) { throw "msstore settings failed with exit code $LASTEXITCODE." }
+          $report = Get-ChildItem wack -Recurse -File -Filter 'wack-report.xml' -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if (-not $report) {
+            if ($env:OPERATION -eq 'replace_failed') { throw 'Replacement requires an App Certification Kit report.' }
+            Write-Host '::warning::No App Certification Kit report for this run; Store certification runs the kit anyway.'
+            exit 0
+          }
+          [xml]$xml = Get-Content -LiteralPath $report.FullName -Raw
+          $tests = @($xml.SelectNodes('//TEST'))
+          if ($env:OPERATION -eq 'replace_failed') {
+            if ($xml.REPORT.APP_NAME -ne $env:IDENTITY_NAME -or $xml.REPORT.APP_VERSION -ne $env:package_version -or
+                $xml.REPORT.PARTIAL_RUN -ne 'FALSE' -or $xml.REPORT.OVERALL_RESULT -notin 'PASS', 'WARNING' -or
+                !$tests.Count -or ($tests | Where-Object { ([string]$_.SelectSingleNode('RESULT').InnerText).Trim() -notin 'PASS', 'WARNING', 'FAIL' })) {
+              throw 'Expected a complete App Certification Kit report for this package.'
+            }
+          }
+          $failed = @($tests | Where-Object { ([string]$_.SelectSingleNode('RESULT').InnerText).Trim() -eq 'FAIL' })
+          foreach ($test in $failed) {
+            Write-Host "App Certification Kit test failed: $($test.NAME) (optional: $($test.OPTIONAL))"
+          }
+          $required = @($failed | Where-Object { $_.OPTIONAL -ne 'TRUE' })
+          Write-Host "App Certification Kit: overall $($xml.REPORT.OVERALL_RESULT), $($failed.Count) failing test(s), $($required.Count) of them required."
+          if ($required.Count -gt 0) {
+            if ($env:OPERATION -ne 'submit' -or $env:IGNORE_WACK -ne 'true') {
+              throw 'A required App Certification Kit test failed.'
+            }
+            Write-Host '::warning::Manual submission overrides a required test failure.'
+          }
         shell: pwsh
+        env:
+          IDENTITY_NAME: ${{ vars.MICROSOFT_STORE_IDENTITY_NAME }}
+          IGNORE_WACK: ${{ inputs.ignore_wack }}
+
+      - name: Recheck the stable branch
+        if: env.OPERATION != 'inspect'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/2.2.1" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $env:GITHUB_SHA -notmatch '^[0-9a-fA-F]{40}$' -or
+              $branch.commit.sha -ne $env:GITHUB_SHA) {
+            throw 'The stable branch moved during validation. Start a new run.'
+          }
+
+      - name: Check or submit the stable package by submission ID
+        run: python -I -B scripts/stable_store.py
         env:
           AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
           AZURE_AD_APPLICATION_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
           AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
-          SELLER_ID: ${{ secrets.SELLER_ID }}
-
-      - name: Check for a submission in progress
-        run: |
-          # msstore publish deletes a submission in progress without looking at
-          # it, even one in certification or held for release.
-          # Retry this read in case Partner Center temporarily fails to respond.
-          $app = $null
-          foreach ($delay in 0, 15, 45) {
-            if ($delay -gt 0) { Start-Sleep -Seconds $delay }
-            $response = msstore apps get "$env:MICROSOFT_STORE_PRODUCT_ID"
-            $exitCode = $LASTEXITCODE
-            if ($exitCode -eq 0 -and $response) {
-              $app = $response | ConvertFrom-Json
-              if ($env:MICROSOFT_STORE_PRODUCT_ID -ne $app.Id -or
-                  -not $app.PSObject.Properties['PendingApplicationSubmission']) {
-                throw 'msstore apps get did not return the expected Store product and submission state.'
-              }
-              break
-            }
-            Write-Host "::warning::msstore apps get did not return a product (exit code $exitCode)."
-          }
-          if (-not $app) { throw "msstore apps get failed after 3 attempts (last exit code $exitCode)." }
-          if ($null -eq $app.PendingApplicationSubmission) {
-            Write-Host 'No submission in progress.'
-            exit 0
-          }
-          $pendingId = $app.PendingApplicationSubmission.Id
-          if ([string]::IsNullOrWhiteSpace($pendingId)) {
-            throw 'The pending Store submission has no ID.'
-          }
-          $pending = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-          $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$pendingId"
-          if ($env:REPLACE_PENDING -ne 'true') {
-            throw "Submission $pendingId is in progress with status '$($pending.status)': $url. Wait until it is published or delete it in Partner Center, or re-run with replace_pending."
-          }
-          Write-Host "::warning::Replacing submission $pendingId (status '$($pending.status)'), as replace_pending asks."
-        shell: pwsh
-        env:
-          REPLACE_PENDING: ${{ inputs.replace_pending }}
-
-      - name: Upload to a draft submission
-        id: upload
-        run: |
-          # Never add -v: at that level msstore logs the submission's writable
-          # upload URL, and this repository's logs are public.  --priceId keeps
-          # the product free when the Store reports no usable price.
-          msstore publish "$env:upload_path" --appId "$env:MICROSOFT_STORE_PRODUCT_ID" --noCommit --priceId Free
-          if ($LASTEXITCODE -ne 0) { throw "msstore publish failed with exit code $LASTEXITCODE." }
-        shell: pwsh
-
-      - name: Send the submission to certification
-        id: commit
-        if: ${{ !inputs.no_commit }}
-        # A separate process from the upload: msstore never refreshes its
-        # one-hour token.
-        run: |
-          msstore submission publish "$env:MICROSOFT_STORE_PRODUCT_ID"
-          if ($LASTEXITCODE -ne 0) { throw "msstore submission publish failed with exit code $LASTEXITCODE." }
-        shell: pwsh
-
-      - name: Wait for the commit
-        if: ${{ !inputs.no_commit }}
-        # Waits for the commit only, not for certification, which takes days;
-        # a commit can take over an hour, and the next step reports whatever
-        # state the submission has reached.
-        timeout-minutes: 60
-        continue-on-error: true
-        run: |
-          msstore submission poll "$env:MICROSOFT_STORE_PRODUCT_ID"
-          if ($LASTEXITCODE -ne 0) { throw "msstore submission poll failed with exit code $LASTEXITCODE." }
-        shell: pwsh
-
-      - name: Report the submission
-        if: ${{ !cancelled() && ((inputs.no_commit && steps.upload.outcome == 'success') || steps.commit.outcome == 'success') }}
-        run: |
-          $submission = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $submission) { throw "msstore submission get failed with exit code $LASTEXITCODE." }
-          $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$($submission.id)"
-          $committing = ($env:NO_COMMIT -ne 'true') -and ($submission.status -in @('PendingCommit', 'CommitStarted'))
-          $state = if ($env:NO_COMMIT -eq 'true') { 'draft, not sent to certification (no_commit)' } else { $submission.status }
-          $note = if ($env:NO_COMMIT -eq 'true') {
-            'Send the draft on with `msstore submission publish <product id>`, or delete it in Partner Center.'
-          } elseif ($committing) {
-            'The Store is still processing the commit, which can still fail; check the submission in Partner Center.'
-          } else {
-            'Certification can take up to three business days; Partner Center shows its progress.'
-          }
-          @(
-            '### Microsoft Store submission'
-            ''
-            "- Source: run [$env:RUN_ID]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID), package version $env:package_version"
-            "- Submission: [$($submission.id)]($url), $state"
-            ''
-            $note
-          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-          Write-Host "Submission $($submission.id): $state ($url)"
-          if ($submission.status -like '*Failed' -or $submission.status -eq 'Canceled') {
-            $submission.statusDetails | ConvertTo-Json -Depth 8 | Write-Host
-            throw "The submission is $($submission.status)."
-          }
-          if ($committing) {
-            $submission.statusDetails | ConvertTo-Json -Depth 8 | Write-Host
-            Write-Host "::warning::Submission $($submission.id) is still $($submission.status); the commit can still fail: $url"
-          }
-        shell: pwsh
-        env:
+          IDENTITY_NAME: ${{ vars.MICROSOFT_STORE_IDENTITY_NAME }}
+          PUBLISHER: ${{ vars.MICROSOFT_STORE_PUBLISHER }}
           NO_COMMIT: ${{ inputs.no_commit }}
-          RUN_ID: ${{ inputs.run_id }}

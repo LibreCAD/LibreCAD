@@ -24,11 +24,9 @@
 
 # Microsoft Store MSIX (2.2.1)
 
-The 2.2.1 branch builds the **stable** LibreCAD package for the Microsoft
-Store, as master builds the LibreCAD-beta package; the two are separate Store
-products with their own identities, so Windows can install both side by side.
-This page is master's `docs/development/msix-store.md` for what 2.2.1 does
-differently.
+The `2.2.1` branch builds and submits **LibreCAD** (stable) to the Microsoft
+Store. `master` handles **LibreCAD-beta**. Their separate Store identities
+let Windows install both products side by side.
 
 ## What CI builds
 
@@ -66,8 +64,8 @@ account. Without these variables a build uses the placeholder identity
 `LibreCAD.Development` and publisher `CN=LibreCAD Development`, so CI still
 exercises the packaging; Partner Center refuses such a package.
 
-`msix-store-submit.yml` submits a release's bundle to the Store, as
-described under Submitting a release below.
+See [Submitting a release](#submitting-a-release) for automatic updates,
+manual retries and inspection.
 
 ## One-time setup
 
@@ -99,33 +97,23 @@ build job needs them before any protected job starts.
 | `MICROSOFT_STORE_PUBLISHER` | `build-all.yml`, `msix-store-submit.yml` | Package/Identity/Publisher, `CN=<GUID>`; already set for LibreCAD-beta |
 | `MICROSOFT_STORE_PUBLISHER_DISPLAY_NAME` | `build-all.yml` | Package/Properties/PublisherDisplayName; already set for LibreCAD-beta |
 
-`msstore --appId` takes the 12-character Store ID, not the Partner Center
-product GUID; the submit job refuses any other format.
+Use the 12-character Store ID from Partner Center for `MICROSOFT_STORE_PRODUCT_ID`.
 
 ### The `microsoft-store-stable` environment
 
-`msix-store-submit.yml` runs in the `microsoft-store-stable` environment,
-which is the release gate. In **Settings > Environments >
-microsoft-store-stable**, set up the gate before adding any secret:
+In **Settings > Environments > microsoft-store-stable**, configure the
+release gate before adding secrets.
 
-1. Under **Deployment protection rules**, turn on **Required reviewers** and
-   add the maintainers who may publish.
-2. Under **Deployment branches and tags**, choose **Selected branches and
-   tags** and allow `2.2.1` only. A dispatch runs on the branch picked in the
-   dialog, so this keeps other branches from submitting.
-3. Add the **environment secrets** of the `microsoft-store` environment, with
-   the same values: `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID`,
-   `AZURE_AD_APPLICATION_SECRET`, `SELLER_ID`. The Entra application has the
-   Manager role for the whole account, so it covers this product too. Its
-   client secret expires; rotate it in both environments.
+1. Configure **Required reviewers** for maintainers who approve releases.
+2. Under **Deployment branches and tags**, allow only the `2.2.1` branch.
+   When migrating, retire the stable router on `master` first, then remove
+   the `master` permission here. Merging a workflow does not change this rule.
+3. Set `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID` and
+   `AZURE_AD_APPLICATION_SECRET` for the Entra application with the Manager
+   role in Partner Center. Rotate the client secret before it expires.
 
-The first step of the submit job checks that all four secrets are set, that
-the tenant and client IDs are GUIDs, that `MICROSOFT_STORE_PRODUCT_ID` is a
-Store ID and that `MICROSOFT_STORE_IDENTITY_NAME` is set, and stops with a
-list of what is wrong before it downloads anything.
-
-The CLI updates published, free products only, so the first submission is
-made by hand.
+The stable workflow uses the Store submission API directly. It needs
+neither the Store CLI nor `SELLER_ID`.
 
 ## First submission
 
@@ -151,49 +139,62 @@ The privacy policy is master's `PRIVACY.md`, as for LibreCAD-beta.
 
 ## Submitting a release
 
-After a `v2.2.1.N` tag has built green:
-1. Open **Actions > Submit MSIX to Microsoft Store > Run workflow**.
-2. Choose **Use workflow from: 2.2.1**.
-3. Give the run ID of that tag's **Continuous build** run, the one whose
-   branch is the tag.
-4. A reviewer of `microsoft-store-stable` approves the job.
+On a push to `2.2.1`, **Continuous build** calls the branch's
+[`msix-store-submit.yml`](../../.github/workflows/msix-store-submit.yml)
+after `PackageWindowsMsix` and `UpdateAssets` succeed. It checks the current
+branch head, package identity, publisher and checksum. It skips versions
+already published or older. If a submission is pending it reports that ID
+and leaves it intact. Automatic runs never delete submissions.
 
-The job:
-1. accepts only a push run of `build-all.yml` in this repository whose
-   `PackageWindowsMsix` succeeded:
-   - the run of a `v2.2.1.N` tag that still names the commit it built;
-   - or, with `allow_branch_build`, a run of the current head of `2.2.1`;
-2. refuses a bundle whose identity is not `MICROSOFT_STORE_IDENTITY_NAME` and
-   `MICROSOFT_STORE_PUBLISHER`: a placeholder or a LibreCAD-beta bundle;
-3. refuses the run if its App Certification Kit report has a failing required
-   test (`ignore_wack` overrides);
-4. refuses to start while another submission of the product is in progress,
-   whatever its state (`replace_pending` deletes it instead);
-5. uploads the `.msixupload` to a new draft with the msstore CLI pinned as on
-   master; `no_commit` stops here and leaves the draft, which
-   `msstore submission publish <product id>` sends on later;
-6. sends the draft to certification, waits up to an hour for the Store to
-   process the commit, and writes the submission's state and a Partner Center
-   link to the job summary.
+New drafts copy the last publication, replace the package and retain free
+pricing and immediate publication after certification. The stable branch
+has no scheduled retry. For manual operations open **Actions > Submit MSIX
+to Microsoft Store > Run workflow**, select **2.2.1** and request approval
+from a `microsoft-store-stable` reviewer.
 
-A green job means the commit went through, not that the submission passed
-certification, which can take up to three business days.
+- **Release a tag.** Choose `submit` and give the `run_id` of the completed
+  `v2.2.1.N` push build. The tag must still point to the built commit.
+- **Retry the current branch build.** Choose `submit`, give its `run_id`
+  and enable `allow_branch_build`. A completed build is eligible even if
+  only `SubmitStable / submit` failed and packaging and asset updates passed.
+- **Manual `submit` only.** `no_commit` uploads a draft without committing it.
+  `ignore_wack` overrides a required Windows App Certification Kit (WACK)
+  failure. Leave both off for normal submissions.
 
-Master's copy of `msix-store-submit.yml` handles LibreCAD-beta. GitHub starts
-a `workflow_run` workflow only from the default branch's file, so 2.2.1's
-copy is never started by a build; it runs when dispatched on 2.2.1.
+### Inspect and recover a failed commit
 
-## What each submission does to the product
+1. Choose `inspect` with only the exact `submission_id`. This is read-only
+   and needs no build or artifact. A pending failure may belong to an older
+   build. Compare the failed submission's package names and error codes
+   with the last published ID and version in the summary. Follow the
+   Partner Center link for details. `CommitFailed` makes the job fail even
+   when the read-only replacement checks pass.
+2. Review the failure before replacing anything. Only the current pending
+   `CommitFailed` submission is eligible. Choose a newer package than the
+   published version from the current `2.2.1` push build. It must have a
+   complete matching WACK report with no required failures.
+3. Start a fresh `replace_failed` dispatch with the inspected `submission_id`,
+   build `run_id` and `upload_sha256`. Hash the `.msixupload` file inside
+   `winMsixBundle` and compare it with the enclosed `.msixupload.sha256`.
+   The workflow rechecks the pending ID and `CommitFailed` status immediately
+   before deleting that ID. Deletion and creation are separate writes.
+   If either fails, check Partner Center before retrying.
+4. Inspect the new submission ID until the summary shows `Published` for
+   that ID and lists the expected package version under **Published versions**.
+   If the commit is unconfirmed after 45 minutes, inspect the same ID
+   before retrying. It can still fail after polling ends.
 
-As on master:
-- **A submission copies the last published one** and replaces its packages
-  with the new `.msixupload`. The CLI also sets the base price to `Free`.
-- **Everything else carries over:** the listing, markets, the audience, the
-  and publishing hold option. Change those in Partner Center, not through CI.
-- **The product must stay free:** the CLI updates free products only.
-- **Gradual rollout:** after a submission with one, the next run fails until
-  the rollout is finalized or halted
-  (`msstore submission rollout finalize|halt <product id>`).
+**Reviewed recovery exception.** Merging this workflow advances `2.2.1`.
+Only `replace_failed` may still use the reviewed `2.2.4249.0` package after
+that merge. All four values below must match. Every other branch build
+must still match the current head.
+
+| Field | Pinned value |
+| --- | --- |
+| Failed `submission_id` | `1152921505702705672` |
+| Build `run_id` | `49664899364` |
+| Built commit | `f019515ed98e28f5f9b1439c2495cdb946eb8a9c` |
+| `upload_sha256` | `d866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f` |
 
 ## What the package contains
 
