@@ -27,6 +27,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).with_name("dwg_cross_read_parity_inventory.py")
@@ -50,6 +51,17 @@ class CrossReadParityInventoryTests(unittest.TestCase):
         self.assertEqual(MODULE.callback_for("LINE", callbacks), "addLine")
         self.assertEqual(MODULE.callback_for("DIMENSION_LINEAR", callbacks), "addDimLinear")
         self.assertIsNone(MODULE.callback_for("UNKNOWN", callbacks))
+
+    def test_resolve_each_route_once_and_keep_unmatched_callbacks(self) -> None:
+        root = SCRIPT.resolve().parents[1]
+        with patch.object(MODULE, "interface_callbacks", return_value={"addLine", "addUnmatched"}), \
+             patch.object(MODULE, "callback_for", wraps=MODULE.callback_for) as resolve:
+            rows = MODULE.build_rows(root, None, {})
+        named = [row for row in rows if row.format != "interface-callback"]
+        self.assertIn("LINE", {row.name for row in named})
+        self.assertEqual(resolve.call_count, len(named))
+        self.assertEqual([row.name for row in rows if row.format == "interface-callback"],
+                         ["addUnmatched"])
 
     def test_inline_override_is_counted(self) -> None:
         header = "void addAppId(const DRW_AppId& /*data*/) override{}\n"
@@ -102,7 +114,8 @@ class CrossReadParityInventoryTests(unittest.TestCase):
             for path in (util, reader, objects):
                 path.parent.mkdir(parents=True, exist_ok=True)
             util.write_text(
-                "enum Entity { LINE = 19 };\n"
+                "// enum Entity { WRONG };\n"
+                "enum Entity { LINE = 19, ARC, /* skip = 5 } */ CIRCLE = 0x15 };\n"
                 "enum Object { DICTIONARY = 42 };\n",
                 encoding="utf-8",
             )
@@ -121,11 +134,15 @@ class CrossReadParityInventoryTests(unittest.TestCase):
                 "}\n",
                 encoding="utf-8",
             )
-            names, entity_ids, object_ids = MODULE.local_dwg_routes(root)
+            names, entity_ids, object_ids, shell_ids = MODULE.local_dwg_routes(root)
+            self.assertEqual([names.get(i) for i in (19, 20, 21)], ["LINE", "ARC", "CIRCLE"])
+            self.assertIn(19, entity_ids)
+            self.assertIn(42, object_ids)
             self.assertEqual(names[1127], "AEC_WALL")
             self.assertEqual(names[1128], "AEC_WALL_STYLE")
             self.assertIn(1127, entity_ids)
             self.assertIn(1128, object_ids)
+            self.assertEqual(shell_ids, {1127, 1128})
 
     def test_missing_reference_still_generates_a_report(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -137,7 +154,7 @@ class CrossReadParityInventoryTests(unittest.TestCase):
                 "", encoding="utf-8"
             )
             (root / "libraries/libdxfrw/src/drw_interface.h").write_text(
-                "virtual void addLine(const X&);\n", encoding="utf-8"
+                "virtual void addLine(const X&);\nvirtual void addArc(const X&);\n", encoding="utf-8"
             )
             (root / "librecad/src/lib/filters/rs_filterdxfrw.cpp").write_text(
                 "void RS_FilterDXFRW::addLine(const X&) {}\n", encoding="utf-8"
@@ -151,16 +168,18 @@ class CrossReadParityInventoryTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (root / "libraries/libdxfrw/src/intern/dwgutil.h").write_text(
-                "enum Entity { LINE = 19 };\nenum Object { DICTIONARY = 42 };\n",
+                "enum Entity { LINE = 19, ARC };\nenum Object { DICTIONARY = 42 };\n",
                 encoding="utf-8",
             )
             (root / "libraries/libdxfrw/src/intern/dwgreader.cpp").write_text(
                 "bool dwgReader::readDwgEntity() { case dwgType::LINE: break; }\n"
-                "bool dwgReader::readDwgObject() { }\n",
+                "bool dwgReader::readDwgObject() { return false; }\n",
                 encoding="utf-8",
             )
             rows = MODULE.build_rows(root, None, {})
-            self.assertTrue(any(row.name == "LINE" and row.lib_dispatched for row in rows))
+            by_name = {row.name: row for row in rows}
+            self.assertTrue(by_name["LINE"].lib_dispatched)
+            self.assertFalse(by_name["ARC"].lib_dispatched)
             self.assertTrue(all(row.dwg_registered is False for row in rows))
 
 
