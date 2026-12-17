@@ -24,6 +24,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QComboBox>
 #include <QDateTimeEdit>
 #include <QDoubleSpinBox>
 #include <QKeyEvent>
@@ -37,6 +38,8 @@
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
+#include "qg_dimoptions.h"
+#include "rs_actiondimaligned.h"
 #include "lc_dialog.h"
 
 namespace {
@@ -184,6 +187,31 @@ TEST_CASE("Dialog spin boxes select their numeric value on a focusing click", "[
         f.integer.interpretText();
         CHECK(f.integer.value() == 24);
     }
+}
+
+TEST_CASE("A dimension symbol keeps an automatic measurement", "[gui][dialog][dimension][1554]") {
+    lc::test::ActionFixture<RS_ActionDimAligned> f;
+    QG_DimOptions options(&f.m_graphic);
+    options.setAction(f.m_action.get());
+    auto* symbols = options.findChild<QComboBox*>("cbSymbol");
+    auto* label = options.findChild<QLineEdit*>("leLabel");
+    REQUIRE(symbols != nullptr);
+    REQUIRE(label != nullptr);
+
+    label->clear();
+    symbols->setCurrentText(QStringLiteral("⌀"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("⌀<>"));
+    label->clear();
+    symbols->setCurrentText(QStringLiteral("°"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("<>°"));
+
+    label->setText("A B");
+    label->setCursorPosition(1);
+    symbols->setCurrentText(QStringLiteral("±"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("A± B"));
 }
 
 TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][numeric]") {
