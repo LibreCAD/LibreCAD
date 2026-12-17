@@ -28,6 +28,7 @@
 #include <QDoubleSpinBox>
 #include <QKeyEvent>
 #include <QKeySequence>
+#include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
 #include <QMouseEvent>
@@ -38,6 +39,7 @@
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
 #include "lc_dialog.h"
+#include "qg_snapmiddleoptions.h"
 
 namespace {
 struct DialogFixture {
@@ -329,4 +331,22 @@ TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][
         QApplication::processEvents();
         CHECK(f.number.children().size() == children);
     }
+}
+
+TEST_CASE("Snap Middle fits its label and a two-digit point count at large font sizes", "[gui][dialog][2599]") {
+    (void)lc::test::application();
+    QG_SnapMiddleOptions options(nullptr);
+    auto* label = options.findChild<QLabel*>("lDist");
+    auto* count = options.findChild<QSpinBox*>("sbMiddlePoints");
+    REQUIRE(label != nullptr);
+    REQUIRE(count != nullptr);
+    auto font = options.font();
+    font.setPixelSize(24);
+    options.setFont(font);
+    count->setValue(99);
+    options.adjustSize();
+
+    CHECK(label->width() >= label->sizeHint().width());
+    CHECK(count->width() >= count->sizeHint().width());
+    CHECK(options.height() >= count->sizeHint().height());
 }
