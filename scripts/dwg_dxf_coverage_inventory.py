@@ -37,6 +37,9 @@ from pathlib import Path
 
 from dwg_inventory_common import (
     candidate_names,
+    dwg_reader_bodies,
+    extract_cpp_enum_cases,
+    extract_cpp_enum_values,
     extract_function,
     family_for,
     local_reader_surfaces,
@@ -192,39 +195,14 @@ def local_fixed_dwg_ids(repo: Path) -> tuple[set[int], set[int]]:
     base_header = read_text(repo / "libraries/libdxfrw/src/drw_base.h")
     objects_header = read_text(repo / "libraries/libdxfrw/src/drw_objects.h")
 
-    def enum_values(namespace: str, enum_name: str) -> dict[str, int]:
-        match = re.search(
-            rf"namespace\s+{namespace}\s*\{{\s*enum\s+{enum_name}\s*\{{(.*?)\n\s*\}};",
-            util,
-            re.S,
-        )
-        if not match:
-            return {}
-        return {
-            name: int(value)
-            for name, value in re.findall(
-                r"\b([A-Za-z0-9_]+)\s*=\s*(-?\d+)", match.group(1)
-            )
-        }
-
-    entity_values = enum_values("dwgType", "Entity")
-    object_values = enum_values("dwgObjType", "Object")
-    entities = extract_function(source, "bool dwgReader::readDwgEntity(")
-    objects = extract_function(source, "bool dwgReader::readDwgObject(")
+    entity_values = extract_cpp_enum_values(util, "Entity")
+    object_values = extract_cpp_enum_values(util, "Object")
+    entities, objects = dwg_reader_bodies(source)
     blocks = extract_function(source, "bool dwgReader::readDwgBlocks(")
     legacy_polyline = extract_function(
         source, "DwgMappedEntityOutcome dwgReader::stageLegacyPolylineChain("
     )
     tables = extract_function(source, "bool dwgReader::readDwgTables(")
-
-    def cases(function: str, namespace: str, values: dict[str, int]) -> set[int]:
-        return {
-            values[name]
-            for name in re.findall(
-                rf"\bcase\s+{namespace}::([A-Za-z0-9_]+)\s*:", function
-            )
-            if name in values
-        }
 
     def referenced_entity_types(function: str) -> set[int]:
         return {
@@ -288,11 +266,11 @@ def local_fixed_dwg_ids(repo: Path) -> tuple[set[int], set[int]]:
         return table_types
 
     return (
-        cases(entities, "dwgType", entity_values)
+        extract_cpp_enum_cases(entities, "dwgType", entity_values)
         | referenced_entity_types(blocks)
         | referenced_entity_types(legacy_polyline),
-        cases(objects, "dwgObjType", object_values)
-        | cases(entities, "dwgObjType", object_values)
+        extract_cpp_enum_cases(objects, "dwgObjType", object_values)
+        | extract_cpp_enum_cases(entities, "dwgObjType", object_values)
         | table_object_types(),
     )
 
@@ -369,14 +347,14 @@ def local_status(domain: str, name: str, surfaces: dict[str, object]) -> str:
         if names_match(name, surfaces["dxf_objects"]):
             return "typed-dispatch"
         return "raw-preserved" if surfaces["has_dxf_raw_object"] else "unsupported"
-    if (has_dynamic_block_route(name, surfaces)
-            or has_associative_route(name, surfaces)
-            or has_acsh_history_route(name, surfaces)):
-        return "typed-custom"
     if names_match(name, surfaces["dwg_typed_names"]):
         return "typed-custom"
     if names_match(name, surfaces["dwg_validated_raw_custom_object_names"]):
         return "raw-preserved"
+    if (has_dynamic_block_route(name, surfaces)
+            or has_associative_route(name, surfaces)
+            or has_acsh_history_route(name, surfaces)):
+        return "family-route"
     if (names_match(name, surfaces["dwg_names"])
             or names_match(name, surfaces["class_names"])):
         return "raw-or-classed"
@@ -384,11 +362,10 @@ def local_status(domain: str, name: str, surfaces: dict[str, object]) -> str:
 
 
 def registration_rows(
-    repo: Path,
     references: list[Path],
     reference_surfaces: list[dict[str, set[str]]],
+    surfaces: dict[str, object],
 ) -> list[tuple[str, str, str, str, str, str, str]]:
-    surfaces = local_reader_surfaces(repo)
     local_entities = set(surfaces["dxf_entities"])
     local_objects = set(surfaces["dxf_objects"])
     ref_entities = set().union(*(surface["dxf_entities"] for surface in reference_surfaces)) if references else set()
@@ -410,9 +387,10 @@ def registration_rows(
     return rows
 
 
-def fixed_rows(repo: Path, references: list[Path]) -> list[tuple[str, str, str, str, str, str, str]]:
-    surfaces = local_reader_surfaces(repo)
-    local_entity_ids, local_object_ids = local_fixed_dwg_ids(repo)
+def fixed_rows(
+    references: list[Path], surfaces: dict[str, object], fixed_ids_by_kind: tuple[set[int], set[int]]
+) -> list[tuple[str, str, str, str, str, str, str]]:
+    local_entity_ids, local_object_ids = fixed_ids_by_kind
     fixed_shell_types = (
         set(surfaces["dwg_fixed_entity_shell_types"])
         | set(surfaces["dwg_fixed_object_shell_types"])
@@ -452,7 +430,8 @@ def render(repo: Path, references: list[Path]) -> str:
     surfaces = local_reader_surfaces(repo)
     callback_count, override_count = interface_callbacks(repo)
     reference_surfaces = [reference_names(root) for root in references]
-    rows = fixed_rows(repo, references) + registration_rows(repo, references, reference_surfaces)
+    fixed = local_fixed_dwg_ids(repo)
+    rows = fixed_rows(references, surfaces, fixed) + registration_rows(references, reference_surfaces, surfaces)
     readers, writers, _ = dispatch_by_code(repo)
 
     version_lines = [
@@ -486,7 +465,7 @@ def render(repo: Path, references: list[Path]) -> str:
             "",
             f"- DWG fixed ID probes (legacy/common): entities **{len(surfaces['dwg_entity_cases'])}**, objects/tables **{len(surfaces['dwg_object_cases'])}**",
             f"- DWG named/custom routes: **{len(surfaces['dwg_names'])}**",
-            f"- DWG named fixed entity/object cases: **{sum(len(ids) for ids in local_fixed_dwg_ids(repo))}**",
+            f"- DWG named fixed entity/object cases: **{sum(len(ids) for ids in fixed)}**",
             f"- DWG validated fixed entity shells: **{len(surfaces['dwg_fixed_entity_shell_types'])}**",
             f"- DWG validated fixed object shells: **{len(surfaces['dwg_fixed_object_shell_types'])}**",
             f"- DXF entity names: **{len(surfaces['dxf_entities'])}**",
@@ -508,6 +487,7 @@ def render(repo: Path, references: list[Path]) -> str:
             "",
             "- `typed-*`: an explicit local parser/route was found in the dispatch surface.",
             "- `raw-preserved`: a checked DXF or DWG raw carrier path retains the record for same-version replay.",
+            "- `family-route`: family dispatch exists, but a typed callback for this class is unconfirmed.",
             "- `raw-or-classed`: a named DWG/custom route or class shell exists; fixture proof is still required.",
             "- `unsupported`: no local route was found by this inventory.",
             "- `fixture-needed`: source registration alone does not close a feature claim.",
