@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Action Shortcuts Mappings</string>
+   <string>Keyboard Shortcuts</string>
   </property>
   <property name="windowIcon">
    <iconset resource="../../../../../res/icons/icons.qrc">
