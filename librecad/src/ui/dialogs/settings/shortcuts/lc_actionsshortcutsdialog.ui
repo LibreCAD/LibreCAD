@@ -209,6 +209,9 @@
         </item>
         <item>
          <widget class="QLineEdit" name="leFilter">
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
           <property name="toolTip">
            <string>Filtering actions by name</string>
           </property>

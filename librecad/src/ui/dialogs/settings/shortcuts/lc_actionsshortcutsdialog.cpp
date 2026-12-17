@@ -255,8 +255,32 @@ void LC_ActionsShortcutsDialog::doSelectItem(const QModelIndex& itemIndex) {
 void LC_ActionsShortcutsDialog::onFilteringMaskChanged() {
     const QString mask = ui->leFilter->text();
     const bool highlightMode = ui->cbMatchHighlight->isChecked();
+    auto* tree = ui->tvMappingsTree;
+    const auto current = tree->currentIndex();
+    const bool clearing = mask.isEmpty() && m_mappingTreeModel->isRegexpApplied() && current.isValid();
+    // Filtering rebuilds the tree items. Only the shortcut records survive the reset.
+    const auto* shortcut = clearing && m_currentItem ? m_currentItem->getShortcutInfo() : nullptr;
+    const auto group = clearing ? (shortcut ? current.parent() : current).data(Qt::UserRole) : QVariant{};
+
     m_mappingTreeModel->setFilteringRegexp(mask, highlightMode);
     rebuildModel(false);
+    if (!clearing) return;
+
+    for (int i = 0; i < m_mappingTreeModel->rowCount({}); ++i) {
+        const auto category = m_mappingTreeModel->index(i, 0, {});
+        if (category.data(Qt::UserRole) != group) continue;
+        if (!shortcut) {
+            tree->setCurrentIndex(category);
+            return;
+        }
+        for (int j = 0; j < m_mappingTreeModel->rowCount(category); ++j) {
+            const auto child = m_mappingTreeModel->index(j, 0, category);
+            if (m_mappingTreeModel->getItemForIndex(child)->getShortcutInfo() == shortcut) {
+                tree->setCurrentIndex(child);
+                return;
+            }
+        }
+    }
 }
 
 void LC_ActionsShortcutsDialog::onRecordButtonToggled(const bool on) {
