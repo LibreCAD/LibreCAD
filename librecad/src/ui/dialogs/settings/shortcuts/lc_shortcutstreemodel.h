@@ -49,7 +49,7 @@ public:
     bool isRegexpApplied() const{return m_hasRegexp;}
     void setFilteringRegexp(const QString &regexp, bool highlightMode);
     LC_ShortcutTreeItem *getItemForIndex(const QModelIndex &index) const;
-    void rebuildModel(LC_ActionGroupManager *pManager);
+    QModelIndex rebuildModel(LC_ActionGroupManager* manager, const QModelIndex& selection = {});
     QModelIndexList getPersistentIndexList() const;
     void resetAllToDefault();
     int translateColumn(int column) const;

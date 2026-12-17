@@ -114,7 +114,7 @@ void LC_ActionsShortcutsDialog::onTreeViewSelectionChanged(const QItemSelection&
     const QModelIndexList& indexesList = selected.indexes();
     if (!indexesList.isEmpty()) {
         const QModelIndex& firstIndex = indexesList.first();
-        doSelectItem(firstIndex);
+        selectItem(m_mappingTreeModel->getItemForIndex(firstIndex));
     }
 }
 
@@ -229,8 +229,7 @@ void LC_ActionsShortcutsDialog::onResetAllClicked() {
 void LC_ActionsShortcutsDialog::onTreeDoubleClicked(const QModelIndex& index) {
     if (index.isValid()) {
         LC_ShortcutTreeItem* item = m_mappingTreeModel->getItemForIndex(index);
-        const QModelIndex& parentIndex = m_mappingTreeModel->parent(index);
-        selectItem(item, index.row(), parentIndex.row());
+        selectItem(item);
         if (item->isGroup()) {
             ui->tvMappingsTree->expandRecursively(index, 1);
         }
@@ -242,45 +241,16 @@ void LC_ActionsShortcutsDialog::onTreeDoubleClicked(const QModelIndex& index) {
 
 void LC_ActionsShortcutsDialog::onTreeClicked(const QModelIndex& itemIndex) {
     if (itemIndex.isValid()) {
-        doSelectItem(itemIndex);
+        selectItem(m_mappingTreeModel->getItemForIndex(itemIndex));
     }
-}
-
-void LC_ActionsShortcutsDialog::doSelectItem(const QModelIndex& itemIndex) {
-    LC_ShortcutTreeItem* layerItem = m_mappingTreeModel->getItemForIndex(itemIndex);
-    const QModelIndex& parentIndex = m_mappingTreeModel->parent(itemIndex);
-    selectItem(layerItem, itemIndex.row(), parentIndex.row());
 }
 
 void LC_ActionsShortcutsDialog::onFilteringMaskChanged() {
     const QString mask = ui->leFilter->text();
     const bool highlightMode = ui->cbMatchHighlight->isChecked();
-    auto* tree = ui->tvMappingsTree;
-    const auto current = tree->currentIndex();
-    const bool clearing = mask.isEmpty() && m_mappingTreeModel->isRegexpApplied() && current.isValid();
-    // Filtering rebuilds the tree items. Only the shortcut records survive the reset.
-    const auto* shortcut = clearing && m_currentItem ? m_currentItem->getShortcutInfo() : nullptr;
-    const auto group = clearing ? (shortcut ? current.parent() : current).data(Qt::UserRole) : QVariant{};
-
+    const bool clearing = mask.trimmed().isEmpty() && m_mappingTreeModel->isRegexpApplied();
     m_mappingTreeModel->setFilteringRegexp(mask, highlightMode);
-    rebuildModel(false);
-    if (!clearing) return;
-
-    for (int i = 0; i < m_mappingTreeModel->rowCount({}); ++i) {
-        const auto category = m_mappingTreeModel->index(i, 0, {});
-        if (category.data(Qt::UserRole) != group) continue;
-        if (!shortcut) {
-            tree->setCurrentIndex(category);
-            return;
-        }
-        for (int j = 0; j < m_mappingTreeModel->rowCount(category); ++j) {
-            const auto child = m_mappingTreeModel->index(j, 0, category);
-            if (m_mappingTreeModel->getItemForIndex(child)->getShortcutInfo() == shortcut) {
-                tree->setCurrentIndex(child);
-                return;
-            }
-        }
-    }
+    rebuildModel(clearing);
 }
 
 void LC_ActionsShortcutsDialog::onRecordButtonToggled(const bool on) {
@@ -295,12 +265,10 @@ void LC_ActionsShortcutsDialog::showIOInfoDialog(const bool forImport, const boo
     msgBox.exec();
 }
 
-void LC_ActionsShortcutsDialog::selectItem(LC_ShortcutTreeItem* item, const int row, const int parentRow) {
+void LC_ActionsShortcutsDialog::selectItem(LC_ShortcutTreeItem* item) {
     if (item == nullptr || item->isGroup()) {
         ui->gbShortcut->setVisible(false);
         m_currentItem = nullptr;
-        m_selectedRow = -1;
-        m_selectedParentRow = -1;
     }
     else {
         ui->gbShortcut->setVisible(true);
@@ -311,8 +279,6 @@ void LC_ActionsShortcutsDialog::selectItem(LC_ShortcutTreeItem* item, const int 
         ui->lblActionIcon->setPixmap(item->getIcon().pixmap(height, height));
         ui->leKeySequence->setText(item->getShortcutViewString());
         m_currentItem = item;
-        m_selectedRow = row;
-        m_selectedParentRow = parentRow;
     }
 }
 
@@ -326,24 +292,15 @@ void LC_ActionsShortcutsDialog::rebuildModel(const bool restoreSelection) {
     QScrollBar* verticalScrollBar = treeView->verticalScrollBar();
     const int yPos = verticalScrollBar->value();
 
-    m_mappingTreeModel->rebuildModel(m_actionGroupManager);
-
-    if (restoreSelection) {
-        QItemSelectionModel* selectionModel = treeView->selectionModel();
-        const QModelIndex& parentIndex = m_mappingTreeModel->index(m_selectedParentRow, 0, QModelIndex());
-        if (parentIndex.isValid()) {
-            const QModelIndex& index = m_mappingTreeModel->index(m_selectedRow, 0, parentIndex);
-            selectionModel->select(index, QItemSelectionModel::Select | QItemSelectionModel::Rows);
-        }
-        else {
-            selectItem(nullptr, -1, -1);
-        }
-    }
-    else {
-        selectItem(nullptr, -1, -1);
-    }
+    const auto selected = restoreSelection ? treeView->selectionModel()->selectedRows().value(0) : QModelIndex{};
+    selectItem(nullptr);
+    const auto restored = m_mappingTreeModel->rebuildModel(m_actionGroupManager, selected);
     treeView->expandAll();
     verticalScrollBar->setValue(yPos);
+    if (restored.isValid()) {
+        treeView->setCurrentIndex(restored);
+        treeView->scrollTo(restored);
+    }
     treeView->viewport()->update();
 }
 

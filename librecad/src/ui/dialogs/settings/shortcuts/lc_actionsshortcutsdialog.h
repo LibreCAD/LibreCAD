@@ -62,15 +62,13 @@ protected:
     LC_ShortcutsTreeModel *m_mappingTreeModel;
     LC_ActionGroupManager *m_actionGroupManager;
     LC_ShortcutTreeItem* m_currentItem = nullptr;
-    int m_selectedRow = -1;
-    int m_selectedParentRow = -1;
     QKeySequence m_editingKeySequence;
     QString keySequenceToEditString(const QKeySequence &sequence) const;
     void initTreeView() const;
     void createMappingModel();
     void onTreeDoubleClicked(const QModelIndex& index);
     void onTreeClicked(const QModelIndex& itemIndex);
-    void selectItem(LC_ShortcutTreeItem *item, int row, int parentRow);
+    void selectItem(LC_ShortcutTreeItem* item);
     void editItem(LC_ShortcutTreeItem *item) const;
     bool keySequenceIsValid(const QKeySequence &sequence) const;
     void rebuildModel(bool restoreSelection);
@@ -79,7 +77,6 @@ protected:
     void applyRecordedKeySequence();
     void reportSaveResult(int saveResult) const;
     void reportLoadResult(int loadResult) const;
-    void doSelectItem(const QModelIndex &itemIndex);
 };
 
 #endif

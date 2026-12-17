@@ -31,13 +31,67 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMouseEvent>
+#include <QPushButton>
 #include <QSpinBox>
+#include <QTreeView>
 #include <QVBoxLayout>
 
+#include "lc_actiongroup.h"
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
 #include "lc_dialog.h"
+
+TEST_CASE("Clearing a shortcut filter keeps the selected action or category visible", "[gui][dialog][shortcuts][2395]") {
+    (void)lc::test::application();
+    LC_ActionGroupManager actions(nullptr);
+    LC_ActionGroup first(&actions, "a", "A", "First", nullptr);
+    LC_ActionGroup last(&actions, "z", "Z", "Last", nullptr);
+    for (int i = 0; i < 30; ++i) {
+        const auto name = QStringLiteral("Other%1").arg(i);
+        first.addAction(name)->setObjectName(name);
+    }
+    last.addAction("Circle")->setObjectName("DrawCircle");
+    last.addAction("Line")->setObjectName("DrawLine");
+    LC_ActionsShortcutsDialog dialog(nullptr, &actions);
+    auto* filter = dialog.findChild<QLineEdit*>("leFilter");
+    auto* tree = dialog.findChild<QTreeView*>("tvMappingsTree");
+    REQUIRE(filter != nullptr);
+    REQUIRE(filter->isClearButtonEnabled());
+    REQUIRE(tree != nullptr);
+    dialog.show();
+    QApplication::processEvents();
+    filter->setText("lin");
+    auto* model = tree->model();
+    REQUIRE(model->rowCount() == 1);
+    const auto group = model->index(0, 0);
+    REQUIRE(model->rowCount(group) == 1);
+
+    SECTION("category") {
+        tree->setCurrentIndex(group);
+        filter->clear();
+        CHECK(tree->currentIndex().data(Qt::UserRole).toString() == "Last");
+    }
+    SECTION("action after resetting its shortcut") {
+        tree->setCurrentIndex(model->index(0, 0, group));
+        auto* reset = dialog.findChild<QPushButton*>("btnReset");
+        REQUIRE(reset != nullptr);
+        reset->click();
+        filter->clear();
+        CHECK(tree->currentIndex().data(Qt::UserRole).toString() == "Line");
+    }
+    SECTION("no selection") {
+        filter->setText("no match");
+        filter->clear();
+        CHECK_FALSE(tree->selectionModel()->hasSelection());
+        return;
+    }
+    QApplication::processEvents();
+    CHECK(tree->selectionModel()->isSelected(tree->currentIndex()));
+    CHECK(tree->viewport()->rect().intersects(tree->visualRect(tree->currentIndex())));
+    filter->setText("circle");
+    CHECK_FALSE(tree->selectionModel()->hasSelection());
+}
 
 namespace {
 struct DialogFixture {

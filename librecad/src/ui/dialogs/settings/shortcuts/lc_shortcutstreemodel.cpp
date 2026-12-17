@@ -37,7 +37,15 @@ LC_ShortcutsTreeModel::~LC_ShortcutsTreeModel() {
     qDeleteAll(m_shortcuts);
 }
 
-void LC_ShortcutsTreeModel::rebuildModel(LC_ActionGroupManager *pManager){
+QModelIndex LC_ShortcutsTreeModel::rebuildModel(LC_ActionGroupManager* pManager, const QModelIndex& selection) {
+    // Only the shortcut records survive the reset. Every visible group has at
+    // least one action, so its first action also identifies the group.
+    const auto* selected = getItemForIndex(selection);
+    const bool restoreGroup = selected && selected->isGroup();
+    const auto* actionToRestore = restoreGroup ? selected->child(0) : selected;
+    const auto* shortcutToRestore = actionToRestore ? actionToRestore->getShortcutInfo() : nullptr;
+    LC_ShortcutTreeItem* restored = nullptr;
+
     beginResetModel();
     auto* root = new LC_ShortcutTreeItem(nullptr, QIcon(), "", "");
 
@@ -91,6 +99,9 @@ void LC_ShortcutsTreeModel::rebuildModel(LC_ActionGroupManager *pManager){
                 }
                 LC_ShortcutTreeItem *child = groupChild->addChild(action, shortcutInfo);
                 child->setMatched(hasRegexpMatch);
+                if (shortcutInfo == shortcutToRestore) {
+                    restored = restoreGroup ? groupChild : child;
+                }
             }
             if (groupChild->childCount() > 0) {
                 root->addChild(groupChild);
@@ -104,6 +115,7 @@ void LC_ShortcutsTreeModel::rebuildModel(LC_ActionGroupManager *pManager){
     setRootItem(root);
     endResetModel();
     dataChanged(QModelIndex(), QModelIndex());
+    return restored ? createIndex(restored->row(), 0, restored) : QModelIndex{};
 }
 
 Qt::ItemFlags LC_ShortcutsTreeModel::flags(const QModelIndex &index) const {
