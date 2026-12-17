@@ -24,6 +24,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'jurplel/install-qt-action@v4.5.0'
         - 'microsoft/setup-msbuild@v2.0.0'
+    '.github/workflows/msix-stable-recovery.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/msix-stable-router.yml':
         - 'actions/checkout@v4'
         - 'microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0'

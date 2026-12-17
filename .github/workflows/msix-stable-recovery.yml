@@ -1,0 +1,70 @@
+name: Recover LibreCAD 2.2.4249.0 in Microsoft Store
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/msix-stable-recovery.yml'
+      - 'scripts/msix/recover_stable.py'
+      - 'scripts/msix/verify_recovery_bundle.py'
+      - 'scripts/tests/test_msix_recovery.py'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Only recover changes the Store. It replaces the failed submission once.
+        type: choice
+        required: true
+        default: inspect
+        options: [inspect, recover, monitor]
+      submission_id:
+        description: Enter 1152921505702705672 for inspect or recover, or the new ID for monitor.
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise recovery with a simulated Store
+        run: python3 -I -B scripts/tests/test_msix_recovery.py -v
+
+  stable:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'LibreCAD/LibreCAD' &&
+      github.ref == 'refs/heads/master' && github.ref_protected &&
+      (inputs.operation != 'recover' || github.run_attempt == 1)
+    needs: test
+    environment: microsoft-store-stable
+    concurrency:
+      group: microsoft-store-submission-stable
+      queue: max
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/msix
+      - name: Verify the original build, certification report and upload
+        if: inputs.operation != 'monitor'
+        run: python3 -I -B scripts/msix/verify_recovery_bundle.py "$RUNNER_TEMP/LibreCAD-2.2.4249.0-windows.msixupload"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check the stable product and run the selected operation
+        run: python3 -I -B scripts/msix/recover_stable.py
+        env:
+          OPERATION: ${{ inputs.operation }}
+          SUBMISSION_ID: ${{ inputs.submission_id }}
+          AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+          AZURE_AD_APPLICATION_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
