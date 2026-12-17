@@ -2003,8 +2003,11 @@ void LC_LayerTreeWidget::invokeLayerAddDialog(LC_LayerTreeItem *parentItem, int 
     // prepare parent path
     QString name = "";
     QString path = "";
-    if (parentItem != nullptr){
-        name = QString(parentItem->getName());
+    if (dialogMode == LC_LayerDialogEx::MODE_ADD_CHILD_LAYER) {
+        path = parentItem->getFullName();
+    }
+    else if (parentItem != nullptr) {
+        name = parentItem->getName();
         path = m_layerTreeModel->generateLayersDisplayPathString(parentItem);
     }
 

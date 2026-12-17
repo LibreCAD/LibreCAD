@@ -26,6 +26,7 @@
 #include <QAbstractButton>
 #include <QAbstractItemModel>
 #include <QCheckBox>
+#include <QDialog>
 #include <QItemSelectionModel>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -294,4 +295,37 @@ TEST_CASE("Duplicating a whole layer preserves its entities' pens", "[gui][layer
     CHECK(graphic.entityAt(1)->getPen(false) == pen);
     CHECK(line->getLayer(false) == source);
     CHECK(line->getPen(false) == pen);
+}
+
+TEST_CASE("Add Child Layer keeps the full parent path out of the name field", "[gui][layers][2146]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* parent = new RS_Layer(QStringLiteral("Walls"));
+    graphic.addLayer(parent);
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    LayerTree tree;
+    tree.setGraphicView(&view);
+    selectLayer(tree, parent);
+
+    QString path;
+    QString name;
+    bool foundFields = false;
+    QTimer::singleShot(0, &tree, [&] {
+        if (auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+            auto* parentField = dialog->findChild<QLineEdit*>("leParentPath");
+            auto* nameField = dialog->findChild<QLineEdit*>("leName");
+            if (parentField && nameField) {
+                foundFields = true;
+                path = parentField->text();
+                name = nameField->text();
+            }
+            dialog->reject();
+        }
+    });
+    tree.addChildLayerForSelectedItem();
+    REQUIRE(foundFields);
+    CHECK(path == "Walls");
+    CHECK(name.isEmpty());
 }
