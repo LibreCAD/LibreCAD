@@ -1,0 +1,60 @@
+# This file is part of the LibreCAD project, a 2D CAD program.
+# Copyright (C) 2026 LibreCAD (librecad.org)
+# Copyright (C) 2026 Dongxu Li (github.com/dxli)
+#
+# This program is free software; you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by the Free
+# Software Foundation; either version 2, or (at your option) any later version.
+# This program is distributed WITHOUT ANY WARRANTY; without even the implied
+# warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License along
+# with this program. If not, see <https://www.gnu.org/licenses/>.
+
+name: DWG inventory
+
+on:
+  push:
+    branches: [master]
+    paths: &inventory_paths
+      - '.github/workflows/dwg-inventory.yml'
+      - 'scripts/dwg*inventory*.py'
+      - 'scripts/writer_support_inventory.py'
+      - 'scripts/generate_gap_report.py'
+      - 'scripts/test_dwg_*.py'
+      - 'libraries/libdxfrw/src/drw_base.h'
+      - 'libraries/libdxfrw/src/drw_interface.h'
+      - 'libraries/libdxfrw/src/drw_objects.h'
+      - 'librecad/src/lib/filters/rs_filterdxfrw.h'
+      - 'librecad/src/lib/filters/rs_filterdxfrw.cpp'
+      - 'librecad/src/lib/filters/lc_filterdxfrw*.cpp'
+      - 'libraries/libdxfrw/src/intern/dwgreader.cpp'
+      - 'libraries/libdxfrw/src/intern/dwgwriter15.cpp'
+      - 'libraries/libdxfrw/src/intern/dwgutil.h'
+      - 'libraries/libdxfrw/src/libdwgr.cpp'
+      - 'libraries/libdxfrw/src/libdxfrw.cpp'
+      - 'libraries/libdxfrw/DWG_VERSION_SUPPORT_STATUS.md'
+      - 'libraries/libdxfrw/DWG_DXF_WRITER_SUPPORT_STATUS.md'
+      - 'libraries/libdxfrw/DWG_REFERENCE_COVERAGE_STATUS.md'
+      - 'tests/fixtures/fixture_manifest.json'
+      - 'docs/gap-report.md'
+  pull_request:
+    branches: [master]
+    paths: *inventory_paths
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test source discovery and check generated reports
+        run: |
+          python3 -B -m unittest discover -s scripts -p 'test_dwg_*.py'
+          python3 -B scripts/dwg_version_inventory.py --check
+          python3 -B scripts/writer_support_inventory.py --check
+          python3 -B scripts/generate_gap_report.py --check

@@ -39,7 +39,14 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from dwg_inventory_common import filter_sources
+from dwg_inventory_common import (
+    DWG_NAME_ALIASES,
+    dwg_reader_bodies,
+    extract_cpp_enum_cases,
+    extract_cpp_enum_values,
+    extract_function,
+    filter_sources,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,86 +79,34 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
+PARITY_ALIASES = {
+    **DWG_NAME_ALIASES,
+    "NURBSSURFACE": "NURBSURFACE",
+    "DICTIONARYWITHDEFAULT": "ACDBDICTIONARYWDFLT",
+    "DIMENSIONASSOCIATION": "DIMASSOC",
+    "EVALUATIONGRAPH": "ACAD_EVALUATION_GRAPH",
+    "POINTCLOUDDEFINITION": "POINTCLOUDDEF",
+    "POINTCLOUDDEFINITIONEX": "POINTCLOUDDEFEX",
+    "POINTCLOUDDEFREACTOR": "POINTCLOUDDEF_REACTOR",
+    "POINTCLOUDDEFREACTOREX": "POINTCLOUDDEF_REACTOR_EX",
+    "DIM_ALIGNED": "DIMENSION_ALIGNED",
+    "DIM_ANGULAR": "DIMENSION_ANGULAR",
+    "DIM_ANGULAR3P": "DIMENSION_ANGULAR3P",
+    "DIM_DIAMETRIC": "DIMENSION_DIAMETRIC",
+    "DIM_LINEAR": "DIMENSION_LINEAR",
+    "DIM_ORDINATE": "DIMENSION_ORDINATE",
+    "DIM_RADIAL": "DIMENSION_RADIAL",
+    "DIMENSION_RADIUS": "DIMENSION_RADIAL",
+    "LWPLINE": "LWPOLYLINE",
+    "BINRECORD": "AECDBBINRECORD",
+    "AECBDBINRECORD": "AECDBBINRECORD",
+    "AEC_CLEANUP_GROUP_DEF": "AEC_CLEANUP_GROUP",
+}
+
+
 def normalize(name: str) -> str:
     value = name.strip().upper()
-    aliases = {
-        "_3DFACE": "3DFACE",
-        "FACE3D": "3DFACE",
-        "SOLID3D": "3DSOLID",
-        "_3DSOLID": "3DSOLID",
-        "MLEADER": "MULTILEADER",
-        "NURBSURFACE": "NURBSURFACE",
-        "NURBSSURFACE": "NURBSURFACE",
-        "DICTIONARYWDFLT": "ACDBDICTIONARYWDFLT",
-        "DICTIONARYWITHDEFAULT": "ACDBDICTIONARYWDFLT",
-        "DIMENSIONASSOCIATION": "DIMASSOC",
-        "EVALUATIONGRAPH": "ACAD_EVALUATION_GRAPH",
-        "POINTCLOUDDEFINITION": "POINTCLOUDDEF",
-        "POINTCLOUDDEFINITIONEX": "POINTCLOUDDEFEX",
-        "POINTCLOUDDEFREACTOR": "POINTCLOUDDEF_REACTOR",
-        "POINTCLOUDDEFREACTOREX": "POINTCLOUDDEF_REACTOR_EX",
-        "NAVISWORKSMODELDEF": "NAVISWORKSMODELDEF",
-        "PLACEHOLDER": "ACDBPLACEHOLDER",
-        "PDFREFERENCE": "PDFUNDERLAY",
-        "DGNREFERENCE": "DGNUNDERLAY",
-        "DWFREFERENCE": "DWFUNDERLAY",
-        "TABLE": "ACAD_TABLE",
-        "DIM_ALIGNED": "DIMENSION_ALIGNED",
-        "DIM_ANGULAR": "DIMENSION_ANGULAR",
-        "DIM_ANGULAR3P": "DIMENSION_ANGULAR3P",
-        "DIM_DIAMETRIC": "DIMENSION_DIAMETRIC",
-        "DIM_LINEAR": "DIMENSION_LINEAR",
-        "DIM_ORDINATE": "DIMENSION_ORDINATE",
-        "DIM_RADIAL": "DIMENSION_RADIAL",
-        "DIMENSION_ANG_2_LN": "DIMENSION_ANG2LN",
-        "DIMENSION_ANG_3_PT": "DIMENSION_ANG3PT",
-        "DIMENSION_RADIUS": "DIMENSION_RADIAL",
-        "BLOCK_HEADER": "BLOCK_RECORD",
-        "BLOCK_CONTROL_OBJ": "BLOCK_CONTROL",
-        "LAYER_CONTROL_OBJ": "LAYER_CONTROL",
-        "STYLE_CONTROL_OBJ": "STYLE_CONTROL",
-        "LTYPE_CONTROL_OBJ": "LTYPE_CONTROL",
-        "VIEW_CONTROL_OBJ": "VIEW_CONTROL",
-        "UCS_CONTROL_OBJ": "UCS_CONTROL",
-        "VPORT_CONTROL_OBJ": "VPORT_CONTROL",
-        "APPID_CONTROL_OBJ": "APPID_CONTROL",
-        "DIMSTYLE_CONTROL_OBJ": "DIMSTYLE_CONTROL",
-        "VP_ENT_HDR_CTRL_OBJ": "VX_CONTROL",
-        "VP_ENT_HDR": "VX_TABLE_RECORD",
-        "LWPLINE": "LWPOLYLINE",
-        "BINRECORD": "AECDBBINRECORD",
-        "AECBDBINRECORD": "AECDBBINRECORD",
-        "AEC_CLEANUP_GROUP_DEF": "AEC_CLEANUP_GROUP",
-    }
-    return aliases.get(value, value)
-
-
-def candidates(name: str) -> set[str]:
-    value = normalize(name)
-    result = {value}
-    if value.startswith("ACDB"):
-        result.add(value[4:])
-    else:
-        result.add("ACDB" + value)
-    return result
-
-
-def extract_function(text: str, signature: str) -> str:
-    start = text.find(signature)
-    if start < 0:
-        return ""
-    brace = text.find("{", start)
-    if brace < 0:
-        return ""
-    depth = 0
-    for index in range(brace, len(text)):
-        if text[index] == "{":
-            depth += 1
-        elif text[index] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[start:index + 1]
-    return text[start:]
+    return PARITY_ALIASES.get(value, value)
 
 
 def interface_callbacks(text: str) -> set[str]:
@@ -167,47 +122,14 @@ def filter_overrides(cpp: str, header: str) -> set[str]:
     )
 
 
-def enum_values(text: str, enum_name: str) -> dict[str, int]:
-    match = re.search(
-        rf"enum\s+{re.escape(enum_name)}\s*\{{(.*?)\n\s*\}};", text, re.S
-    )
-    if not match:
-        return {}
-    values: dict[str, int] = {}
-    current = -1
-    for raw in match.group(1).splitlines():
-        line = raw.split("//", 1)[0].strip().rstrip(",")
-        if not line:
-            continue
-        item = re.match(r"([A-Za-z0-9_]+)\s*=\s*(-?\d+)", line)
-        if item:
-            current = int(item.group(2))
-            values[item.group(1)] = current
-            continue
-        item = re.match(r"([A-Za-z0-9_]+)", line)
-        if item:
-            current += 1
-            values[item.group(1)] = current
-    return values
-
-
-def local_dwg_routes(root: Path) -> tuple[dict[int, str], set[int], set[int]]:
+def local_dwg_routes(root: Path) -> tuple[dict[int, str], set[int], set[int], set[int]]:
+    """Return fixed names and entity, object and raw-only IDs."""
     util = read(root / "libraries/libdxfrw/src/intern/dwgutil.h")
     reader = read(root / "libraries/libdxfrw/src/intern/dwgreader.cpp")
     objects_header = read(root / "libraries/libdxfrw/src/drw_objects.h")
-    entities = enum_values(util, "Entity")
-    objects = enum_values(util, "Object")
-    entity_fn = extract_function(reader, "bool dwgReader::readDwgEntity(")
-    object_fn = extract_function(reader, "bool dwgReader::readDwgObject(")
-
-    def dispatched(fn: str, namespace: str, values: dict[str, int]) -> set[int]:
-        return {
-            values[name]
-            for name in re.findall(
-                rf"\bcase\s+{namespace}::([A-Za-z0-9_]+)\s*:", fn
-            )
-            if name in values
-        }
+    entities = extract_cpp_enum_values(util, "Entity")
+    objects = extract_cpp_enum_values(util, "Object")
+    entity_fn, object_fn = dwg_reader_bodies(reader)
 
     names = {value: normalize(name) for name, value in {**entities, **objects}.items()}
     constants = {
@@ -231,14 +153,15 @@ def local_dwg_routes(root: Path) -> tuple[dict[int, str], set[int], set[int]]:
                 routes[type_id] = normalize(name)
         return routes
 
-    entity_shells = shell_routes("static const char* fixedEntityShellName")
-    object_shells = shell_routes("static const char* fixedObjectShellName")
+    entity_shells = shell_routes("fixedEntityShellName(")
+    object_shells = shell_routes("fixedObjectShellName(")
     names.update(entity_shells)
     names.update(object_shells)
     return (
         names,
-        dispatched(entity_fn, "dwgType", entities) | set(entity_shells),
-        dispatched(object_fn, "dwgObjType", objects) | set(object_shells),
+        extract_cpp_enum_cases(entity_fn, "dwgType", entities) | set(entity_shells),
+        extract_cpp_enum_cases(object_fn, "dwgObjType", objects) | set(object_shells),
+        set(entity_shells) | set(object_shells),
     )
 
 
@@ -387,50 +310,55 @@ def object_json_key(name: str) -> str | None:
     return aliases.get(normalize(name))
 
 
-def callback_for(name: str, callbacks: set[str]) -> str | None:
-    explicit = {
-        "3DFACE": "add3dFace",
-        "3DSOLID": "addModelerGeometry",
-        "ACAD_TABLE": "addTable",
-        "ACDBDICTIONARYWDFLT": "addDictionaryWithDefault",
-        "ACDBPLACEHOLDER": "addAcDbPlaceholder",
-        "ARC_DIMENSION": "addDimArc",
-        "DIMASSOC": "addDimensionAssociation",
-        "DICTIONARY": "addDictionary",
-        "DICTIONARYVAR": "addDictionaryVar",
-        "EVALUATION_GRAPH": "addEvaluationGraph",
-        "DIMENSION_ALIGNED": "addDimAlign",
-        "DIMENSION_LINEAR": "addDimLinear",
-        "DIMENSION_ORDINATE": "addDimOrdinate",
-        "DIMENSION_RADIAL": "addDimRadial",
-        "DIMENSION_DIAMETRIC": "addDimDiametric",
-        "DIMENSION_ANGULAR": "addDimAngular",
-        "DIMENSION_ANGULAR3P": "addDimAngular3P",
-        "LARGE_RADIAL_DIMENSION": "addDimRadial",
-        "IMAGEDEFREACTOR": "addImageDefinitionReactor",
-        "MULTILEADER": "addMLeader",
-        "NAVISWORKSMODEL": "addNavisworksModel",
-        "NAVISWORKSMODELDEF": "addNavisworksModelDef",
-        "POINTCLOUD": "addPointCloud",
-        "POINTCLOUDEX": "addPointCloudEx",
-        "POINTCLOUDDEF": "addPointCloudDef",
-        "POINTCLOUDDEFEX": "addPointCloudDef",
-        "POINTCLOUDDEF_REACTOR": "addPointCloudDef",
-        "POINTCLOUDDEF_REACTOR_EX": "addPointCloudDef",
-        "POINTCLOUDCOLORMAP": "addPointCloudColorMap",
-        "SECTIONOBJECT": "addSectionObject",
-        "XRECORD": "addXRecord",
-        "IMAGEDEFREACTOR": "addImageDefinitionReactor",
-    }
+EXPLICIT_CALLBACKS = {
+    "3DFACE": "add3dFace",
+    "3DSOLID": "addModelerGeometry",
+    "ACAD_TABLE": "addTable",
+    "ACDBDICTIONARYWDFLT": "addDictionaryWithDefault",
+    "ACDBPLACEHOLDER": "addAcDbPlaceholder",
+    "ARC_DIMENSION": "addDimArc",
+    "DIMASSOC": "addDimensionAssociation",
+    "DICTIONARY": "addDictionary",
+    "DICTIONARYVAR": "addDictionaryVar",
+    "EVALUATION_GRAPH": "addEvaluationGraph",
+    "DIMENSION_ALIGNED": "addDimAlign",
+    "DIMENSION_LINEAR": "addDimLinear",
+    "DIMENSION_ORDINATE": "addDimOrdinate",
+    "DIMENSION_RADIAL": "addDimRadial",
+    "DIMENSION_DIAMETRIC": "addDimDiametric",
+    "DIMENSION_ANGULAR": "addDimAngular",
+    "DIMENSION_ANGULAR3P": "addDimAngular3P",
+    "LARGE_RADIAL_DIMENSION": "addDimRadial",
+    "IMAGEDEFREACTOR": "addImageDefinitionReactor",
+    "MULTILEADER": "addMLeader",
+    "NAVISWORKSMODEL": "addNavisworksModel",
+    "NAVISWORKSMODELDEF": "addNavisworksModelDef",
+    "POINTCLOUD": "addPointCloud",
+    "POINTCLOUDEX": "addPointCloudEx",
+    "POINTCLOUDDEF": "addPointCloudDef",
+    "POINTCLOUDDEFEX": "addPointCloudDef",
+    "POINTCLOUDDEF_REACTOR": "addPointCloudDef",
+    "POINTCLOUDDEF_REACTOR_EX": "addPointCloudDef",
+    "POINTCLOUDCOLORMAP": "addPointCloudColorMap",
+    "SECTIONOBJECT": "addSectionObject",
+    "XRECORD": "addXRecord",
+}
+
+
+def callback_index(callbacks: set[str]) -> dict[str, str]:
+    by_name = {}
+    for callback in sorted(callbacks):
+        by_name.setdefault(normalize(callback[3:]).replace("_", ""), callback)
+    return by_name
+
+
+def callback_for(name: str, callbacks: set[str] | dict[str, str]) -> str | None:
     canonical = normalize(name)
-    if canonical in explicit:
-        return explicit[canonical]
-    compact = canonical.replace("_", "")
-    for callback in callbacks:
-        candidate = normalize(callback[3:]).replace("_", "")
-        if candidate == compact:
-            return callback
-    return None
+    if canonical in EXPLICIT_CALLBACKS:
+        return EXPLICIT_CALLBACKS[canonical]
+    if isinstance(callbacks, set):
+        callbacks = callback_index(callbacks)
+    return callbacks.get(canonical.replace("_", ""))
 
 
 def seed_for(seed: dict[str, dict[str, str]], name: str, callback: str | None) -> dict[str, str]:
@@ -452,12 +380,8 @@ def build_rows(root: Path, dwg_parser: Path | None, seed: dict[str, dict[str, st
         read(root / "librecad/src/lib/filters/rs_filterdxfrw.h"),
     )
     local_dxf_entities, local_dxf_objects = local_dxf_routes(root)
-    local_fixed, local_entity_ids, local_object_ids = local_dwg_routes(root)
-    local_dwg_names = {
-        local_fixed[type_id]
-        for type_id in local_entity_ids | local_object_ids
-        if type_id in local_fixed
-    }
+    local_fixed, local_entity_ids, local_object_ids, shell_ids = local_dwg_routes(root)
+    local_dwg_ids = local_entity_ids | local_object_ids
     local_classes = local_class_names(root)
 
     ref_dxf_entities: set[str] = set()
@@ -484,41 +408,42 @@ def build_rows(root: Path, dwg_parser: Path | None, seed: dict[str, dict[str, st
         | ref_classes
     )
 
+    # Keep the first number for each name, with local definitions taking
+    # precedence over the reference for a shared number.
+    fixed_by_name: dict[str, str] = {}
+    for number, value in {**ref_fixed, **local_fixed}.items():
+        fixed_by_name.setdefault(value, str(number))
+    ref_fixed_names = set(ref_fixed.values())
+    callbacks = callback_index(iface)
+    mapped_callbacks: set[str] = set()
     rows: list[RouteRow] = []
     for name in sorted(names):
         canonical = normalize(name)
-        fixed = next(
-            (str(number) for number, value in {**ref_fixed, **local_fixed}.items()
-             if value == canonical),
-            "",
-        )
-        callback = callback_for(canonical, iface)
+        fixed = fixed_by_name.get(canonical, "")
+        callback = callback_for(canonical, callbacks)
+        if callback:
+            mapped_callbacks.add(callback)
         callback_override = callback in overrides if callback else False
         is_entity = canonical in local_dxf_entities or canonical in ref_dxf_entities
         is_object = canonical in local_dxf_objects or canonical in ref_dxf_objects
         if fixed:
             type_id = int(fixed)
             fmt = "dwg-fixed-entity" if type_id < 42 or type_id in local_entity_ids else "dwg-fixed-object"
-        elif is_entity:
-            fmt = "dxf-entity"
-        elif is_object:
-            fmt = "dxf-object"
+            # An interface callback does not establish a typed DWG reader.
+            local_typed_route = type_id in local_dwg_ids and type_id not in shell_ids
+            local_route = type_id in local_dwg_ids or canonical in local_classes
         else:
-            fmt = "dwg-custom"
-        local_typed_route = (
-            canonical in local_dxf_entities
-            or canonical in local_dxf_objects
-            or canonical in local_dwg_names
-            or callback is not None
-        )
-        local_route = (
-            local_typed_route
-            or canonical in local_classes
-        )
+            fmt = "dxf-entity" if is_entity else "dxf-object" if is_object else "dwg-custom"
+            local_typed_route = (
+                canonical in local_dxf_entities
+                or canonical in local_dxf_objects
+                or callback is not None
+            )
+            local_route = local_typed_route or canonical in local_classes
         reference_typed_route = (
             canonical in ref_dxf_entities
             or canonical in ref_dxf_objects
-            or canonical in ref_fixed.values()
+            or canonical in ref_fixed_names
         )
         reference_route = reference_typed_route or canonical in ref_classes
         default_json: bool | None
@@ -552,9 +477,7 @@ def build_rows(root: Path, dwg_parser: Path | None, seed: dict[str, dict[str, st
     # Keep interface callbacks visible even where no canonical name can be
     # inferred (for example the generic background callback). These rows are
     # explicitly marked as callbacks and do not masquerade as DXF names.
-    for callback in sorted(iface):
-        if any(callback_for(row.name, iface) == callback for row in rows):
-            continue
+    for callback in sorted(iface - mapped_callbacks):
         srow = seed.get(callback, {})
         rows.append(RouteRow(
             format="interface-callback",

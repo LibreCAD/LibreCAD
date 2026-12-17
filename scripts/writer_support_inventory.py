@@ -35,8 +35,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dwg_inventory_common import (
+    VersionInfo,
     dwg_writer_dispatch,
-    family_for,
     markdown_cell,
     normalize_name,
     parse_versions,
@@ -101,13 +101,6 @@ DXF_TYPED_WRITERS = {
 }
 
 
-def code_order(repo: Path, version_code: str) -> int:
-    for version in parse_versions(repo):
-        if version.code == version_code:
-            return version.order
-    return 999
-
-
 def parse_reference_features(path: Path) -> list[tuple[str, str]]:
     if not path.is_file():
         return []
@@ -134,27 +127,26 @@ def feature_writer_mode(
     format_name: str,
     version_code: str,
     feature: str,
-    libdxfrw_text: str,
+    symbols: set[str],
     dwg_writers: dict[str, str],
 ) -> tuple[str, str, str, str]:
-    normalized = normalize_name(feature)
     if format_name == "DXF":
-        func = DXF_TYPED_WRITERS.get(normalized)
-        if func and func in libdxfrw_text:
+        func = DXF_TYPED_WRITERS.get(normalize_name(feature))
+        if func and func in symbols:
             return ("native-typed", "version-gated typed DXF writer", "not-needed", "libdxfrw reread + ezdxf audit")
-        if "writeRawDxfObject" in libdxfrw_text:
+        if "writeRawDxfObject" in symbols:
             return ("dxf-raw-shell", "preserve shell or block unsupported downgrade", "same-format raw groups", "libdxfrw reread + ezdxf audit")
         return ("blocked", "fail with diagnostic", "none", "unit test diagnostic")
 
-    if version_code in dwg_writers and "writeRawDwgObject" in libdxfrw_text:
+    if version_code in dwg_writers and "writeRawDwgObject" in symbols:
         return ("raw-replay", "same-version only; cross-version blocked", "same-version raw object", "libdxfrw reread + optional dwgread/ODA")
     return ("blocked", "fail with diagnostic", "none", "unit test diagnostic")
 
 
 def add_core_rows(
-    repo: Path, text: str, rows: list[WriterRow], dwg_writers: dict[str, str]
+    versions: list[VersionInfo], symbols: set[str], rows: list[WriterRow], dwg_writers: dict[str, str]
 ) -> None:
-    for version in parse_versions(repo):
+    for version in versions:
         if version.code in dwg_writers:
             rows.append(
                 WriterRow(
@@ -173,7 +165,7 @@ def add_core_rows(
                     advertised="yes",
                 )
             )
-            if "writeRawDwgObject" in text:
+            if "writeRawDwgObject" in symbols:
                 rows.append(
                     WriterRow(
                         format="DWG",
@@ -210,7 +202,7 @@ def add_core_rows(
                 )
             )
 
-    for version in parse_versions(repo):
+    for version in versions:
         if version.code not in DXF_WRITE_VERSIONS:
             continue
         for mode in ("DXF-ASCII", "DXF-Binary"):
@@ -237,25 +229,24 @@ def build_rows(repo: Path) -> list[WriterRow]:
     libdxfrw = read_text(repo / "libraries/libdxfrw/src/libdxfrw.cpp")
     libdwgr = read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
     text = libdxfrw + "\n" + libdwgr
-    dwg_writers = dwg_writer_dispatch(repo)
-    rows: list[WriterRow] = []
-    add_core_rows(repo, text, rows, dwg_writers)
-
+    versions = parse_versions(repo)
+    order = {version.code: version.order for version in versions}
+    dwg_writers = dwg_writer_dispatch(repo, versions=versions, libdwgr=libdwgr)
     features = parse_reference_features(repo / "libraries/libdxfrw/DWG_REFERENCE_COVERAGE_STATUS.md")
-    writer_versions = [
-        version.code
-        for version in parse_versions(repo)
-        if version.code in dwg_writers
-    ]
-    dxf_versions = [
-        version.code
-        for version in parse_versions(repo)
-        if version.code in DXF_WRITE_VERSIONS
-    ]
+
+    # Scan the combined sources once per relevant symbol, independent of the
+    # number of versions and output modes. Never share results between repos.
+    candidates = {"writeRawDwgObject", "writeRawDxfObject"}
+    candidates.update(DXF_TYPED_WRITERS[name] for _, name in features if name in DXF_TYPED_WRITERS)
+    symbols = {name for name in candidates if name in text}
+    rows: list[WriterRow] = []
+    add_core_rows(versions, symbols, rows, dwg_writers)
+    writer_versions = [v.code for v in versions if v.code in dwg_writers]
+    dxf_versions = [v.code for v in versions if v.code in DXF_WRITE_VERSIONS]
     for family, feature in features:
         for version in writer_versions:
             mode, downgrade, raw, oracle = feature_writer_mode(
-                "DWG", version, feature, text, dwg_writers
+                "DWG", version, feature, symbols, dwg_writers
             )
             rows.append(
                 WriterRow(
@@ -277,7 +268,7 @@ def build_rows(repo: Path) -> list[WriterRow]:
         for version in dxf_versions:
             for output_mode in ("DXF-ASCII", "DXF-Binary"):
                 mode, downgrade, raw, oracle = feature_writer_mode(
-                    "DXF", version, feature, text, dwg_writers
+                    "DXF", version, feature, symbols, dwg_writers
                 )
                 rows.append(
                     WriterRow(
@@ -296,7 +287,9 @@ def build_rows(repo: Path) -> list[WriterRow]:
                         advertised="no",
                     )
                 )
-    return sorted(rows, key=lambda row: (row.format, code_order(repo, row.target_version), row.output_mode, row.family, row.feature_name))
+    return sorted(rows, key=lambda row: (
+        row.format, order.get(row.target_version, 999), row.output_mode, row.family, row.feature_name
+    ))
 
 
 def render(rows: list[WriterRow], repo: Path) -> str:

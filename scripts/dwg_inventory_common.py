@@ -117,14 +117,13 @@ def extract_function_exact(text: str, signature: str) -> str:
     list. Require the opening parenthesis immediately after such a signature
     so ``foo`` cannot accidentally select ``foobar``.
     """
-    match = re.search(
-        rf"(?<![A-Za-z0-9_]){re.escape(signature)}\s*\(", text
-    )
+    pattern = r"\s+".join(map(re.escape, signature.split()))
+    match = re.search(rf"(?<![A-Za-z0-9_]){pattern}\s*\(", text)
     if match is None:
         return ""
     body_start = text.find("{", match.end())
-    if body_start < 0:
-        return ""
+    if body_start < 0 or ";" in text[match.end():body_start]:
+        raise SystemExit(f"error: incomplete definition of {signature}")
     depth = 0
     for index in range(body_start, len(text)):
         ch = text[index]
@@ -134,7 +133,25 @@ def extract_function_exact(text: str, signature: str) -> str:
             depth -= 1
             if depth == 0:
                 return text[match.start() : index + 1]
-    return text[match.start() :]
+    raise SystemExit(f"error: unterminated body of {signature}")
+
+
+def dwg_reader_bodies(source: str) -> tuple[str, str]:
+    """Select the actual reader implementations, excluding wrappers and plural loops."""
+    # Ignore disabled examples, while retaining quoted class and record names.
+    source = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/',
+                    lambda m: m[0] if m[0].startswith('"') else " ", source, flags=re.S)
+    entity = extract_function_exact(source, "bool dwgReader::readDwgEntityWithOutput")
+    if not entity:
+        entity = extract_function_exact(source, "bool dwgReader::readDwgEntity")
+        if re.search(r"\breadDwgEntityWithOutput\s*\(", entity):
+            raise SystemExit("error: missing dwgReader::readDwgEntityWithOutput implementation")
+    if not entity or re.search(r"\{\s*\}$", entity):
+        raise SystemExit("error: missing dwgReader::readDwgEntity implementation")
+    obj = extract_function_exact(source, "bool dwgReader::readDwgObject")
+    if not obj or re.search(r"\{\s*\}$", obj):
+        raise SystemExit("error: missing dwgReader::readDwgObject implementation")
+    return entity, obj
 
 
 def extract_cpp_cases(block: str) -> set[int]:
@@ -142,16 +159,20 @@ def extract_cpp_cases(block: str) -> set[int]:
 
 
 def extract_cpp_enum_values(text: str, enum_name: str) -> dict[str, int]:
-    """Return explicitly assigned integer values from a named C++ enum."""
+    """Resolve explicit and consecutive values in a DWG type enum."""
+    text = re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.S)
     match = re.search(rf"\benum\s+{re.escape(enum_name)}\s*\{{(.*?)\}}", text, re.S)
     if not match:
         return {}
-    return {
-        name: int(value)
-        for name, value in re.findall(
-            r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\d+)", match.group(1)
-        )
-    }
+    values: dict[str, int] = {}
+    value = -1
+    for item in match[1].split(","):
+        if not item.strip():
+            continue
+        name, _, number = item.partition("=")
+        value = int(number, 0) if number else value + 1
+        values[name.strip()] = value
+    return values
 
 
 def extract_cpp_enum_cases(
@@ -195,58 +216,57 @@ def extract_cpp_string_names(block: str) -> set[str]:
 
 
 def extract_dwg_typed_names(block: str) -> set[str]:
-    """Find custom DWG class names whose branch emits a typed callback.
-
-    Fixed object IDs use ``case`` labels, while post-R13 custom classes are
-    selected from ``recName``/``className``.  A name alone is insufficient: the
-    raw fallback names a class too, but emits only ``addUnsupportedObject``.
-    Restrict this surface to nearby branches that call ``intfa.add...``.
-    """
-    lines = block.splitlines()
+    """Only count callbacks inside the named branch, never its next neighbor."""
     typed: set[str] = set()
-    name_pattern = re.compile(r"\b(?:rn|recName|className)\s*==\s*\"([^\"]+)\"")
-    for index, line in enumerate(lines):
-        names = name_pattern.findall(line)
-        if not names:
+    names = re.compile(r'\b(?:rn|recName|className)\s*==\s*"([^"]+)"')
+    callback = re.compile(
+        r"\bintfa\.(add\w+)\s*\(|\boutput\.appendValue\s*\([^;]*?&DRW_Interface::(add\w+)"
+    )
+    for match in re.finditer(r"\bif\s*\(([^;{}]*)\)\s*\{", block):
+        branch_names = names.findall(match[1])
+        if not branch_names:
             continue
-        if any("intfa.add" in candidate for candidate in lines[index : index + 20]):
-            typed.update(names)
+        body = extract_function(block[match.start():], match[0])
+        if any((direct or staged) not in {"addUnsupportedObject", "addRawDxfEntity", "addRawDxfObject"}
+               for direct, staged in callback.findall(body)):
+            typed.update(branch_names)
     return typed
 
 
+DWG_NAME_ALIASES = {
+    "FACE3D": "3DFACE",
+    "_3DFACE": "3DFACE",
+    "SOLID3D": "3DSOLID",
+    "_3DSOLID": "3DSOLID",
+    "DIMENSION_ANG_2_LN": "DIMENSION_ANG2LN",
+    "DIMENSION_ANG_3_PT": "DIMENSION_ANG3PT",
+    "BLOCK_HEADER": "BLOCK_RECORD",
+    "BLOCK_CONTROL_OBJ": "BLOCK_CONTROL",
+    "LAYER_CONTROL_OBJ": "LAYER_CONTROL",
+    "STYLE_CONTROL_OBJ": "STYLE_CONTROL",
+    "LTYPE_CONTROL_OBJ": "LTYPE_CONTROL",
+    "VIEW_CONTROL_OBJ": "VIEW_CONTROL",
+    "UCS_CONTROL_OBJ": "UCS_CONTROL",
+    "VPORT_CONTROL_OBJ": "VPORT_CONTROL",
+    "APPID_CONTROL_OBJ": "APPID_CONTROL",
+    "DIMSTYLE_CONTROL_OBJ": "DIMSTYLE_CONTROL",
+    "VP_ENT_HDR_CTRL_OBJ": "VX_CONTROL",
+    "VP_ENT_HDR": "VX_TABLE_RECORD",
+    "PLACEHOLDER": "ACDBPLACEHOLDER",
+    "TABLE": "ACAD_TABLE",
+    "MLEADER": "MULTILEADER",
+    "PDFREFERENCE": "PDFUNDERLAY",
+    "DGNREFERENCE": "DGNUNDERLAY",
+    "DWFREFERENCE": "DWFUNDERLAY",
+    "DICTIONARYWDFLT": "ACDBDICTIONARYWDFLT",
+}
+
+
 def normalize_name(name: str) -> str:
-    name = name.strip().upper()
-    name = name.removeprefix("DWG_TYPE_")
-    replacements = {
-        "FACE3D": "3DFACE",
-        "_3DFACE": "3DFACE",
-        "SOLID3D": "3DSOLID",
-        "_3DSOLID": "3DSOLID",
-        "DIMENSION_ANG_2_LN": "DIMENSION_ANG2LN",
-        "DIMENSION_ANG_3_PT": "DIMENSION_ANG3PT",
-        "BLOCK_HEADER": "BLOCK_RECORD",
-        "BLOCK_CONTROL_OBJ": "BLOCK_CONTROL",
-        "LAYER_CONTROL_OBJ": "LAYER_CONTROL",
-        "STYLE_CONTROL_OBJ": "STYLE_CONTROL",
-        "LTYPE_CONTROL_OBJ": "LTYPE_CONTROL",
-        "VIEW_CONTROL_OBJ": "VIEW_CONTROL",
-        "UCS_CONTROL_OBJ": "UCS_CONTROL",
-        "VPORT_CONTROL_OBJ": "VPORT_CONTROL",
-        "APPID_CONTROL_OBJ": "APPID_CONTROL",
-        "DIMSTYLE_CONTROL_OBJ": "DIMSTYLE_CONTROL",
-        "VP_ENT_HDR_CTRL_OBJ": "VX_CONTROL",
-        "VP_ENT_HDR": "VX_TABLE_RECORD",
-        "PLACEHOLDER": "ACDBPLACEHOLDER",
-        "PROXY_ENTITY": "ACAD_PROXY_ENTITY",
-        "PROXY_OBJECT": "ACAD_PROXY_OBJECT",
-        "TABLE": "ACAD_TABLE",
-        "MLEADER": "MULTILEADER",
-        "PDFREFERENCE": "PDFUNDERLAY",
-        "DGNREFERENCE": "DGNUNDERLAY",
-        "DWFREFERENCE": "DWFUNDERLAY",
-        "DICTIONARYWDFLT": "ACDBDICTIONARYWDFLT",
-    }
-    return replacements.get(name, name)
+    name = name.strip().upper().removeprefix("DWG_TYPE_")
+    if name in {"PROXY_ENTITY", "PROXY_OBJECT"}:
+        return "ACAD_" + name
+    return DWG_NAME_ALIASES.get(name, name)
 
 
 def candidate_names(name: str) -> set[str]:
@@ -351,45 +371,94 @@ def parse_reader_dispatch(libdwgr: str) -> dict[str, str]:
 
 
 def parse_writer_dispatch(libdwgr: str) -> dict[str, str]:
-    """Return the source-declared DWG writer class for each DRW version."""
-    # write() and writeVerified() share writeImpl(). Older sources dispatch in write().
-    block = extract_function_exact(libdwgr, "bool dwgRW::writeImpl")
+    """Read the guarded if/else chain, rejecting unrecognized dispatch shapes."""
+    # Comments and string literals can contain C++ examples or unmatched braces.
+    source = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', " ", libdwgr, flags=re.S)
+    name = "bool dwgRW::writeImpl"
+    block = extract_function_exact(source, name)
     if not block:
-        block = extract_function_exact(libdwgr, "bool dwgRW::write")
+        name = "bool dwgRW::write"
+        block = extract_function_exact(source, name)
     if not block:
         raise SystemExit("error: cannot find dwgRW::writeImpl or dwgRW::write")
 
-    allowed = set(re.findall(r"\bver\s*!=\s*DRW::([A-Z0-9_]+)", block))
-    dispatch: dict[str, str] = {}
-    for enum_name, writer in re.findall(
-        r"\bver\s*==\s*DRW::([A-Z0-9_]+)\)\s*\n\s*writer\s*=\s*std::make_unique<\s*(dwgWriter[0-9]+)\s*>",
-        block,
-    ):
-        dispatch[enum_name] = writer
-    fallback_writers = re.findall(
-        r"\belse\s*\n\s*writer\s*=\s*std::make_unique<\s*(dwgWriter[0-9]+)\s*>",
-        block,
+    def invalid(reason: str) -> SystemExit:
+        return SystemExit(f"error: {name}: {reason}")
+
+    # Older direct writers returned false without setting error.
+    term = r"ver\s*!=\s*DRW::[A-Z0-9_]+"
+    rejection = r"\{\s*error\s*=\s*DRW::BAD_VERSION\s*;\s*return\s+false\s*;\s*\}"
+    if name == "bool dwgRW::write":
+        rejection = rf"(?:{rejection}|return\s+false\s*;)"
+    guard = re.search(rf"\bif\s*\(\s*({term}(?:\s*&&\s*{term})*)\s*\)\s*{rejection}", block)
+    if not guard:
+        raise invalid("missing or unrecognized version guard")
+    allowed: set[str] = set()
+    for version in re.findall(r"DRW::([A-Z0-9_]+)", guard[1]):
+        if version in allowed:
+            raise invalid(f"duplicate version guard for {version}")
+        allowed.add(version)
+
+    condition = re.compile(r"\bif\s*\(\s*ver\s*==\s*DRW::([A-Z0-9_]+)\s*\)")
+    assignment = re.compile(
+        r"\s*(\{)?\s*writer\s*=\s*std::make_unique\s*<\s*(dwgWriter[0-9]+)\s*>"
+        r"\s*\([^();{}]*\)\s*;\s*(?(1)\}\s*)"
     )
-    if fallback_writers:
-        fallback = fallback_writers[-1]
-        for enum_name in sorted(allowed - set(dispatch)):
-            dispatch[enum_name] = fallback
+    otherwise = re.compile(r"else\b\s*")
+    branch = condition.search(block, guard.end())
+    if not branch:
+        raise invalid("missing writer selection")
+    pos = branch.start()
+    dispatch: dict[str, str] = {}
+    while True:
+        if branch:
+            version = branch[1]
+            if version not in allowed or version in dispatch:
+                raise invalid(f"unexpected or duplicate writer branch for {version}")
+            pos = branch.end()
+        else:
+            # Only the single residual version can take the final else. A
+            # skipped branch must never silently inherit another writer.
+            remaining = allowed - dispatch.keys()
+            if len(remaining) != 1:
+                raise invalid(f"ambiguous fallback for {sorted(remaining)}")
+            (version,) = remaining
+        constructor = assignment.match(block, pos)
+        if not constructor:
+            raise invalid(f"invalid writer assignment for {version}")
+        if constructor[2] in dispatch.values():
+            previous = next(v for v, writer in dispatch.items() if writer == constructor[2])
+            raise invalid(f"{previous} and {version} both select {constructor[2]}")
+        dispatch[version] = constructor[2]
+        pos = constructor.end()
+        next_branch = otherwise.match(block, pos)
+        if not next_branch:
+            break
+        if not branch:
+            raise invalid("multiple fallback branches")
+        pos = next_branch.end()
+        branch = condition.match(block, pos)
+
+    if missing := allowed - dispatch.keys():
+        raise invalid(f"missing writer for {sorted(missing)}")
+    if len(re.findall(r"\bwriter\s*=(?!=)", block)) != len(dispatch):
+        raise invalid("writer assignment outside the dispatch chain")
     return dispatch
 
 
-def dwg_writer_dispatch(repo: Path) -> dict[str, str]:
-    """Map version codes to the writer classes selected by live source."""
-    code_by_enum = {
-        version.enum_name: version.code for version in parse_versions(repo)
-    }
-    dispatch = parse_writer_dispatch(
-        read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
-    )
-    return {
-        code_by_enum[enum_name]: writer
-        for enum_name, writer in dispatch.items()
-        if enum_name in code_by_enum
-    }
+def dwg_writer_dispatch(
+    repo: Path, *, versions: list[VersionInfo] | None = None, libdwgr: str | None = None
+) -> dict[str, str]:
+    """Map source enums to version codes without silently dropping unknown ones."""
+    if versions is None:
+        versions = parse_versions(repo)
+    if libdwgr is None:
+        libdwgr = read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
+    code_by_enum = {version.enum_name: version.code for version in versions}
+    dispatch = parse_writer_dispatch(libdwgr)
+    if unknown := dispatch.keys() - code_by_enum.keys():
+        raise SystemExit(f"error: dwgRW::write dispatch has unknown versions {sorted(unknown)}")
+    return {code_by_enum[name]: writer for name, writer in dispatch.items()}
 
 
 def local_reader_surfaces(repo: Path) -> dict[str, set[str] | set[int] | bool]:
@@ -399,8 +468,7 @@ def local_reader_surfaces(repo: Path) -> dict[str, set[str] | set[int] | bool]:
     dwg_util = read_text(repo / "libraries/libdxfrw/src/intern/dwgutil.h")
     objects_header = read_text(repo / "libraries/libdxfrw/src/drw_objects.h")
 
-    entity_fn = extract_function(dwg_reader, "bool dwgReader::readDwgEntity(")
-    object_fn = extract_function(dwg_reader, "bool dwgReader::readDwgObject(")
+    entity_fn, object_fn = dwg_reader_bodies(dwg_reader)
     context_kind_fn = extract_function(
         dwg_reader, "bool objectContextKindFromClassNames("
     )
@@ -489,7 +557,7 @@ def local_reader_surfaces(repo: Path) -> dict[str, set[str] | set[int] | bool]:
     if (object_shell_bounds
             and "struct RawObjectShell" in dwg_reader
             and "isFixedObjectShellType(oType)" in entity_fn
-            and "isFixedObjectShellType(oType)" in object_fn):
+            and "classification.fixedObjectShell" in object_fn):
         first, last = (int(value) for value in object_shell_bounds.groups())
         fixed_object_shell_types = set(range(first, last + 1))
         aec_object_bounds = re.search(
@@ -519,8 +587,8 @@ def local_reader_surfaces(repo: Path) -> dict[str, set[str] | set[int] | bool]:
     fixed_shell_name_functions = "\n".join(
         extract_function(objects_header, signature)
         for signature in (
-            "static const char* fixedEntityShellName",
-            "static const char* fixedObjectShellName",
+            "fixedEntityShellName(",
+            "fixedObjectShellName(",
         )
     )
     fixed_shell_names = normalized_set(
