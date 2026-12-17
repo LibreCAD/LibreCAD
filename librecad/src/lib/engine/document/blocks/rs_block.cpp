@@ -67,6 +67,9 @@ bool RS_BlockData::isValid() const {
  */
 RS_Block::RS_Block(RS_EntityContainer* parent, const RS_BlockData& blockData)
     : RS_Document(parent), m_data(blockData) {
+    // A block definition is a document. Locking or deleting the layer
+    // active at creation must not affect edits on other layers (#2369).
+    setLayer(nullptr);
     setPen(blockDefinitionPreviewPen());
 }
 

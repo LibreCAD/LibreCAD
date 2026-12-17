@@ -57,6 +57,7 @@
 #include "rs_layerlistlistener.h"
 #include "rs_line.h"
 #include "rs_modification.h"
+#include "rs_polyline.h"
 
 namespace {
 
@@ -449,11 +450,7 @@ TEST_CASE("An insert in a pasted block keeps no layer of the drawing it was copi
           == destination.m_graphic.findLayer(QStringLiteral("WALLS")));
 }
 
-// RS_ActionBlocksCreate makes a block of a selection with
-// RS_Creation::createBlock(), which gives it no parent: nothing then tells
-// which drawing's layers its entities are on, so they cannot be put on the
-// destination's layers of the same names. They must not keep the source's.
-TEST_CASE("A pasted block that was made from a selection keeps no layer of the drawing it was copied from",
+TEST_CASE("A pasted block made from a selection uses the destination's layers of the same names",
           "[layers][ownership][copy]") {
     Drawing source;
     RS_Layer* walls = source.addLayer(QStringLiteral("WALLS"));
@@ -461,12 +458,78 @@ TEST_CASE("A pasted block that was made from a selection keeps no layer of the d
     line->setLayer(walls);
     source.m_graphic.addEntity(line);
     const RS_BlockData made(QStringLiteral("MADE"), RS_Vector{0, 0}, false);
-    source.m_graphic.addBlock(RS_Creation::createBlock(&made, RS_Vector{0, 0}, {line}));
+    source.m_graphic.addBlock(RS_Creation::createBlock(source.m_graphic, made, RS_Vector{0, 0}, {line}));
 
     Drawing destination;
     copyAndPaste(source, source.addInsert(QStringLiteral("MADE"), walls), destination);
     checkOwnLayers(*RS_CLIPBOARD->getGraphic());
     checkOwnLayers(destination.m_graphic);
+    const auto* pasted = destination.m_graphic.findBlock(QStringLiteral("MADE"));
+    REQUIRE(pasted != nullptr);
+    REQUIRE(pasted->count() == 1);
+    const auto* ownWalls = destination.m_graphic.findLayer(QStringLiteral("WALLS"));
+    REQUIRE(ownWalls != nullptr);
+    CHECK(pasted->entityAt(0)->getLayer(false) == ownWalls);
+}
+
+TEST_CASE("A block made from a selection can paste and edit a polyline on an unlocked layer", "[layers][block][copy]") {
+    Drawing drawing;
+    auto& graphic = drawing.m_graphic;
+    auto* original = graphic.getActiveLayer();
+    REQUIRE(original != nullptr);
+    auto* work = drawing.addLayer(QStringLiteral("WORK"));
+    REQUIRE(work != nullptr);
+    auto* polyline = new RS_Polyline(&graphic);
+    polyline->addVertex(RS_Vector{0, 0});
+    polyline->addVertex(RS_Vector{10, 0});
+    polyline->addVertex(RS_Vector{10, 10});
+    polyline->setLayer(work);
+    graphic.addEntity(polyline);
+
+    const RS_BlockData data(QStringLiteral("PROFILE"), RS_Vector{0, 0}, false);
+    auto* block = RS_Creation::createBlock(graphic, data, RS_Vector{0, 0}, {polyline});
+    REQUIRE(graphic.addBlock(block));
+    REQUIRE(block->getGraphic() == &graphic);
+    CHECK(block->getLayerList() == graphic.getLayerList());
+    REQUIRE(graphic.activateLayer(work));
+    graphic.toggleLayerLock(original);
+    REQUIRE(original->isLocked());
+    CHECK_FALSE(block->isLocked());
+
+    lc::test::TestGraphicView editor;
+    editor.setDocument(block);
+    QList<RS_Entity*> selection{block->entityAt(0)};
+    block->select(selection);
+    LC_CopyUtils::copy(RS_Vector{0, 0}, selection, block->getGraphic());
+    REQUIRE(block->undoableModify(editor.getViewPort(), [&](LC_DocumentModificationBatch& ctx) {
+        LC_CopyUtils::paste(LC_CopyUtils::RS_PasteData(RS_Vector{20, 0}), block->getGraphic(), ctx);
+        ctx.dontSetActiveLayerAndPen();
+        return true;
+    }));
+    REQUIRE(block->count() == 2);
+    auto* copy = dynamic_cast<RS_Polyline*>(block->entityAt(1));
+    REQUIRE(copy != nullptr);
+    CHECK(copy->getParent() == block);
+    CHECK(copy->getLayer() == work);
+    REQUIRE(copy->count() == 2);
+    CHECK(copy->getStartpoint() == RS_Vector(20, 0));
+    auto* segment = dynamic_cast<RS_Line*>(copy->entityAt(0));
+    REQUIRE(segment != nullptr);
+    REQUIRE(segment->getParent() == copy);
+
+    RS_Polyline* edited = nullptr;
+    REQUIRE(block->undoableModify(editor.getViewPort(), [&](LC_DocumentModificationBatch& ctx) {
+        edited = RS_Modification::addPolylineNode(copy, *segment, RS_Vector{25, 0}, ctx);
+        return edited != nullptr;
+    }));
+    REQUIRE(edited->count() == 3);
+    CHECK(edited->entityAt(0)->getEndpoint() == RS_Vector(25, 0));
+    REQUIRE(block->undo());
+    CHECK_FALSE(edited->isAlive());
+    CHECK(copy->isAlive());
+    REQUIRE(block->undo());
+    CHECK_FALSE(copy->isAlive());
+    CHECK(graphic.count() == 1);
 }
 
 TEST_CASE("A library insert keeps nothing of the library drawing's layers", "[layers][ownership][copy]") {

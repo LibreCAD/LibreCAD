@@ -48,6 +48,8 @@ class DwgVersionInventoryTests(unittest.TestCase):
         source = """
 bool dwgRW::writeObjectTransaction() { return false; }
 bool dwgRW::write(DRW_Interface *, DRW::Version ver, bool) {
+    if (ver != DRW::AC1015 && ver != DRW::AC1032)
+        return false;
     if (ver == DRW::AC1032)
         writer = std::make_unique<dwgWriter32>();
     else
@@ -57,6 +59,10 @@ bool dwgRW::write(DRW_Interface *, DRW::Version ver, bool) {
         block = extract_function_exact(source, "bool dwgRW::write")
         self.assertIn("dwgWriter32", block)
         self.assertNotIn("writeObjectTransaction", block)
+        self.assertEqual(
+            parse_writer_dispatch(source),
+            {"AC1015": "dwgWriter15", "AC1032": "dwgWriter32"},
+        )
 
     def test_live_writer_dispatch_maps_all_supported_modern_versions(self) -> None:
         source = (
