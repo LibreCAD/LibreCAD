@@ -34,6 +34,7 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include "lc_actiongroup.h"
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
@@ -105,6 +106,30 @@ void key(QWidget& widget, int code, Qt::KeyboardModifiers modifiers = Qt::NoModi
         QApplication::sendEvent(&widget, &event);
     }
 }
+}
+
+TEST_CASE("Down moves from the shortcuts filter into the results", "[gui][dialog][shortcuts][2389]") {
+    (void)lc::test::application();
+    LC_ActionGroupManager actions(nullptr);
+    LC_ActionGroup group(&actions, "draw", "Draw", "Draw", nullptr);
+    group.addAction("Line")->setObjectName("DrawLine");
+    LC_ActionsShortcutsDialog dialog(nullptr, &actions);
+    auto* filter = dialog.findChild<QLineEdit*>("leFilter");
+    auto* tree = dialog.findChild<QWidget*>("tvMappingsTree");
+    REQUIRE(filter != nullptr);
+    REQUIRE(tree != nullptr);
+    dialog.show();
+    dialog.activateWindow();
+    QApplication::processEvents();
+
+    for (const QString& query : QStringList{"", "lin", "no match"}) {
+        CAPTURE(query);
+        filter->setFocus();
+        filter->setText(query);
+        key(*filter, Qt::Key_Down);
+        CHECK(tree->hasFocus() == (query != "no match"));
+        CHECK(filter->text() == query);
+    }
 }
 
 TEST_CASE("Find selects the shortcut dialog's filter text", "[gui][dialog][shortcuts][3131]") {

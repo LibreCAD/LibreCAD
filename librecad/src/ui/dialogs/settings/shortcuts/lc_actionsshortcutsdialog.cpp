@@ -89,6 +89,14 @@ void LC_ActionsShortcutsDialog::initTreeView() const {
     // Issue #2333: restore full keyboard navigation
     treeView->setFocusPolicy(Qt::StrongFocus);
 
+    auto* enterResults = new QShortcut(QKeySequence(Qt::Key_Down), ui->leFilter);
+    enterResults->setContext(Qt::WidgetShortcut);
+    connect(enterResults, &QShortcut::activated, treeView, [treeView] {
+        if (treeView->model()->rowCount() > 0) {
+            treeView->setFocus(Qt::ShortcutFocusReason);
+        }
+    });
+
     treeView->setMinimumHeight(180);
     treeView->setDragDropMode(QAbstractItemView::NoDragDrop);
     treeView->setDragEnabled(false);
