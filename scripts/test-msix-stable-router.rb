@@ -19,6 +19,7 @@ Dir.mktmpdir('stable-store-router-') do |dir|
   File.write(gh, <<~'MOCK')
     #!/usr/bin/env ruby
     require 'json'
+    File.write(ENV.fetch('GH_MARKER'), '') if ENV['OPERATION'] == 'inspect'
     abort 'unexpected gh call' unless ARGV[0] == 'api'
     endpoint = ARGV.last
     abort 'simulated GitHub API failure' if endpoint.include?(ENV.fetch('FAIL_ENDPOINT', '\0'))
@@ -34,9 +35,11 @@ Dir.mktmpdir('stable-store-router-') do |dir|
   MOCK
   File.chmod(0o755, gh)
   log = File.join(dir, 'dispatch.json')
+  marker = File.join(dir, 'inspected-build')
   defaults = {
     'PATH' => "#{dir}:#{ENV.fetch('PATH')}", 'GITHUB_REPOSITORY' => 'LibreCAD/LibreCAD',
     'EVENT_NAME' => 'workflow_run', 'EVENT_RUN_ID' => '123', 'GITHUB_OUTPUT' => log,
+    'OPERATION' => '', 'SUBMISSION_ID' => '', 'EXPECTED_SHA256' => '', 'GH_MARKER' => marker,
     'GITHUB_STEP_SUMMARY' => File.join(dir, 'summary'),
     'BRANCH_JSON' => JSON.dump(commit: {sha: head}), 'RUNS_JSON' => JSON.dump(workflow_runs: [run]),
     'RUN_JSON' => JSON.dump(run), 'JOBS_JSON' => JSON.dump(jobs),
@@ -60,11 +63,32 @@ Dir.mktmpdir('stable-store-router-') do |dir|
     ['invalid run ID', {'EVENT_RUN_ID' => 'x'}, false, false],
     ['GitHub API failure', {'FAIL_ENDPOINT' => '/branches/'}, false, false]
   ]
+  dispatch = {'EVENT_NAME' => 'workflow_dispatch', 'SUBMISSION_ID' => '1152921505702705672'}
+  inspect = dispatch.merge('OPERATION' => 'inspect', 'EVENT_RUN_ID' => '')
+  replace = dispatch.merge('OPERATION' => 'replace_failed', 'EXPECTED_SHA256' => 'ab' * 32)
+  # A skipped push build must fail an explicit replacement request.
+  cases += cases.filter_map do |label, override, _, dispatched|
+    next if dispatched || override.key?('EVENT_NAME')
+    ["replace: #{label}", replace.merge(override), false, false]
+  end
+  cases += [
+    ['inspect without a build', inspect, true, false],
+    ['inspect without submission ID', inspect.merge('SUBMISSION_ID' => ''), false, false],
+    ['replace current build', replace, true, true],
+    ['unknown operation', replace.merge('OPERATION' => 'replace'), false, false],
+    ['invalid submission ID', replace.merge('SUBMISSION_ID' => '123x'), false, false],
+    ['missing build ID', replace.merge('EVENT_RUN_ID' => ''), false, false],
+    ['short digest', replace.merge('EXPECTED_SHA256' => 'a' * 63), false, false],
+    ['invalid digest', replace.merge('EXPECTED_SHA256' => 'z' * 64), false, false]
+  ]
   cases.each do |label, override, success, dispatched|
     File.write(log, '')
     output, error, status = Open3.capture3(defaults.merge(override), 'bash', '-euo', 'pipefail', '-c', script)
     result = File.read(log)
-    abort "#{label}: unexpected result: #{output}\n#{error}" unless status.success? == success && result.include?('run_id=123') == dispatched
+    abort "#{label}: inspect contacted GitHub" if File.exist?(marker)
+    unless status.exitstatus == (success ? 0 : 1) && result == (dispatched ? "run_id=123\n" : '')
+      abort "#{label}: unexpected result #{result.inspect} (exit #{status.exitstatus}): #{output}\n#{error}"
+    end
     if ['missing artifact', 'expired artifact'].include?(label)
       abort "#{label}: missing rebuild warning" unless output.include?('rebuild the current 2.2.1 head')
     end
