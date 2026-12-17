@@ -247,11 +247,9 @@ def build_report(repo: Path) -> str:
     writer_path = repo / WRITER_INPUT
     version_path = repo / VERSION_INPUT
     gaps = reference_gaps(reference_path)
-    writer_versions = tuple(
-        version.code
-        for version in parse_versions(repo)
-        if version.code in dwg_writer_dispatch(repo)
-    )
+    source_versions = parse_versions(repo)
+    dispatch = dwg_writer_dispatch(repo, versions=source_versions)
+    writer_versions = tuple(v.code for v in source_versions if v.code in dispatch)
     writers = writer_states(writer_path, writer_versions)
     versions = version_rows(version_path)
     fixtures = default_fixture_rows(repo)

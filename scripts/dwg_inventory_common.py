@@ -111,14 +111,13 @@ def extract_function_exact(text: str, signature: str) -> str:
     list. Require the opening parenthesis immediately after such a signature
     so ``foo`` cannot accidentally select ``foobar``.
     """
-    match = re.search(
-        rf"(?<![A-Za-z0-9_]){re.escape(signature)}\s*\(", text
-    )
+    pattern = r"\s+".join(map(re.escape, signature.split()))
+    match = re.search(rf"(?<![A-Za-z0-9_]){pattern}\s*\(", text)
     if match is None:
         return ""
     body_start = text.find("{", match.end())
-    if body_start < 0:
-        return ""
+    if body_start < 0 or ";" in text[match.end():body_start]:
+        raise SystemExit(f"error: incomplete definition of {signature}")
     depth = 0
     for index in range(body_start, len(text)):
         ch = text[index]
@@ -128,7 +127,7 @@ def extract_function_exact(text: str, signature: str) -> str:
             depth -= 1
             if depth == 0:
                 return text[match.start() : index + 1]
-    return text[match.start() :]
+    raise SystemExit(f"error: unterminated body of {signature}")
 
 
 def extract_cpp_cases(block: str) -> set[int]:
@@ -345,45 +344,94 @@ def parse_reader_dispatch(libdwgr: str) -> dict[str, str]:
 
 
 def parse_writer_dispatch(libdwgr: str) -> dict[str, str]:
-    """Return the source-declared DWG writer class for each DRW version."""
-    # write() and writeVerified() share writeImpl(). Older sources dispatch in write().
-    block = extract_function_exact(libdwgr, "bool dwgRW::writeImpl")
+    """Read the guarded if/else chain, rejecting unrecognized dispatch shapes."""
+    # Comments and string literals can contain C++ examples or unmatched braces.
+    source = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', " ", libdwgr, flags=re.S)
+    name = "bool dwgRW::writeImpl"
+    block = extract_function_exact(source, name)
     if not block:
-        block = extract_function_exact(libdwgr, "bool dwgRW::write")
+        name = "bool dwgRW::write"
+        block = extract_function_exact(source, name)
     if not block:
         raise SystemExit("error: cannot find dwgRW::writeImpl or dwgRW::write")
 
-    allowed = set(re.findall(r"\bver\s*!=\s*DRW::([A-Z0-9_]+)", block))
-    dispatch: dict[str, str] = {}
-    for enum_name, writer in re.findall(
-        r"\bver\s*==\s*DRW::([A-Z0-9_]+)\)\s*\n\s*writer\s*=\s*std::make_unique<\s*(dwgWriter[0-9]+)\s*>",
-        block,
-    ):
-        dispatch[enum_name] = writer
-    fallback_writers = re.findall(
-        r"\belse\s*\n\s*writer\s*=\s*std::make_unique<\s*(dwgWriter[0-9]+)\s*>",
-        block,
+    def invalid(reason: str) -> SystemExit:
+        return SystemExit(f"error: {name}: {reason}")
+
+    # Older direct writers returned false without setting error.
+    term = r"ver\s*!=\s*DRW::[A-Z0-9_]+"
+    rejection = r"\{\s*error\s*=\s*DRW::BAD_VERSION\s*;\s*return\s+false\s*;\s*\}"
+    if name == "bool dwgRW::write":
+        rejection = rf"(?:{rejection}|return\s+false\s*;)"
+    guard = re.search(rf"\bif\s*\(\s*({term}(?:\s*&&\s*{term})*)\s*\)\s*{rejection}", block)
+    if not guard:
+        raise invalid("missing or unrecognized version guard")
+    allowed: set[str] = set()
+    for version in re.findall(r"DRW::([A-Z0-9_]+)", guard[1]):
+        if version in allowed:
+            raise invalid(f"duplicate version guard for {version}")
+        allowed.add(version)
+
+    condition = re.compile(r"\bif\s*\(\s*ver\s*==\s*DRW::([A-Z0-9_]+)\s*\)")
+    assignment = re.compile(
+        r"\s*(\{)?\s*writer\s*=\s*std::make_unique\s*<\s*(dwgWriter[0-9]+)\s*>"
+        r"\s*\([^();{}]*\)\s*;\s*(?(1)\}\s*)"
     )
-    if fallback_writers:
-        fallback = fallback_writers[-1]
-        for enum_name in sorted(allowed - set(dispatch)):
-            dispatch[enum_name] = fallback
+    otherwise = re.compile(r"else\b\s*")
+    branch = condition.search(block, guard.end())
+    if not branch:
+        raise invalid("missing writer selection")
+    pos = branch.start()
+    dispatch: dict[str, str] = {}
+    while True:
+        if branch:
+            version = branch[1]
+            if version not in allowed or version in dispatch:
+                raise invalid(f"unexpected or duplicate writer branch for {version}")
+            pos = branch.end()
+        else:
+            # Only the single residual version can take the final else. A
+            # skipped branch must never silently inherit another writer.
+            remaining = allowed - dispatch.keys()
+            if len(remaining) != 1:
+                raise invalid(f"ambiguous fallback for {sorted(remaining)}")
+            (version,) = remaining
+        constructor = assignment.match(block, pos)
+        if not constructor:
+            raise invalid(f"invalid writer assignment for {version}")
+        if constructor[2] in dispatch.values():
+            previous = next(v for v, writer in dispatch.items() if writer == constructor[2])
+            raise invalid(f"{previous} and {version} both select {constructor[2]}")
+        dispatch[version] = constructor[2]
+        pos = constructor.end()
+        next_branch = otherwise.match(block, pos)
+        if not next_branch:
+            break
+        if not branch:
+            raise invalid("multiple fallback branches")
+        pos = next_branch.end()
+        branch = condition.match(block, pos)
+
+    if missing := allowed - dispatch.keys():
+        raise invalid(f"missing writer for {sorted(missing)}")
+    if len(re.findall(r"\bwriter\s*=(?!=)", block)) != len(dispatch):
+        raise invalid("writer assignment outside the dispatch chain")
     return dispatch
 
 
-def dwg_writer_dispatch(repo: Path) -> dict[str, str]:
-    """Map version codes to the writer classes selected by live source."""
-    code_by_enum = {
-        version.enum_name: version.code for version in parse_versions(repo)
-    }
-    dispatch = parse_writer_dispatch(
-        read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
-    )
-    return {
-        code_by_enum[enum_name]: writer
-        for enum_name, writer in dispatch.items()
-        if enum_name in code_by_enum
-    }
+def dwg_writer_dispatch(
+    repo: Path, *, versions: list[VersionInfo] | None = None, libdwgr: str | None = None
+) -> dict[str, str]:
+    """Map source enums to version codes without silently dropping unknown ones."""
+    if versions is None:
+        versions = parse_versions(repo)
+    if libdwgr is None:
+        libdwgr = read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
+    code_by_enum = {version.enum_name: version.code for version in versions}
+    dispatch = parse_writer_dispatch(libdwgr)
+    if unknown := dispatch.keys() - code_by_enum.keys():
+        raise SystemExit(f"error: dwgRW::write dispatch has unknown versions {sorted(unknown)}")
+    return {code_by_enum[name]: writer for name, writer in dispatch.items()}
 
 
 def local_reader_surfaces(repo: Path) -> dict[str, set[str] | set[int] | bool]:
