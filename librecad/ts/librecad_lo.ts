@@ -3655,7 +3655,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>ເກາະຈັບຕາຕະລາງ</translation>
     </message>
     <message>
@@ -3665,12 +3665,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="431"></location>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>ເກາະຈັບທີ່ຈຸດປາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="432"></location>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>ເກາະຈັບທີ່ອົງປະກອບ</translation>
     </message>
     <message>

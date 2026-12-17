@@ -2819,7 +2819,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>Tartunta ruudukkoon</translation>
     </message>
     <message>
@@ -3822,12 +3822,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>Tartunta päätepisteisiin</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>Tartunta kohteeseen</translation>
     </message>
     <message>

@@ -298,6 +298,9 @@ const ExpectedString RELATIVE_ASSISTANT_STRINGS[] = {
 
 // Visual-snap and relative-point controls shown in the interface.
 const ExpectedString SNAP_RELATIVE_ACTION_STRINGS[] = {
+    {"LC_ActionFactory", "Snap Grid", ACTION_FACTORY},
+    {"LC_ActionFactory", "Snap Endpoints", ACTION_FACTORY},
+    {"LC_ActionFactory", "Snap Entity", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Dynamic Distance Circles", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Distance Tangentials", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Angle Rays", ACTION_FACTORY},
