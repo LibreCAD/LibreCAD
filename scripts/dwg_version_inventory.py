@@ -35,11 +35,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dwg_inventory_common import (
-    extract_function_exact,
+    VersionInfo,
+    dwg_writer_dispatch,
     markdown_cell,
     parse_reader_dispatch,
     parse_versions,
-    parse_writer_dispatch,
     read_text,
     repo_root_from_script,
     write_or_check,
@@ -94,8 +94,11 @@ def infer_fixture_ids(version_code: str) -> tuple[str, str]:
     return positive, negative
 
 
-def dispatch_by_code(repo: Path) -> tuple[dict[str, str], dict[str, str], bool]:
-    versions = parse_versions(repo)
+def dispatch_by_code(
+    repo: Path, versions: list[VersionInfo] | None = None
+) -> tuple[dict[str, str], dict[str, str], bool]:
+    if versions is None:
+        versions = parse_versions(repo)
     code_by_enum = {version.enum_name: version.code for version in versions}
     libdwgr = read_text(repo / "libraries/libdxfrw/src/libdwgr.cpp")
     reader_by_code = {
@@ -103,18 +106,15 @@ def dispatch_by_code(repo: Path) -> tuple[dict[str, str], dict[str, str], bool]:
         for enum_name, reader in parse_reader_dispatch(libdwgr).items()
         if enum_name in code_by_enum and reader != "unsupported"
     }
-    writer_by_code = {
-        code_by_enum[enum_name]: writer
-        for enum_name, writer in parse_writer_dispatch(libdwgr).items()
-        if enum_name in code_by_enum
-    }
+    writer_by_code = dwg_writer_dispatch(repo, versions=versions, libdwgr=libdwgr)
     return reader_by_code, writer_by_code, "BAD_VERSION" in libdwgr
 
 
 def build_rows(repo: Path) -> list[VersionRow]:
-    readers, writers, has_bad_version = dispatch_by_code(repo)
+    versions = parse_versions(repo)
+    readers, writers, has_bad_version = dispatch_by_code(repo, versions)
     rows: list[VersionRow] = []
-    for version in parse_versions(repo):
+    for version in versions:
         reader = readers.get(version.code, "unsupported")
         writer = writers.get(version.code, "unsupported")
         positive, negative = infer_fixture_ids(version.code)
