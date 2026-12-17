@@ -84,13 +84,21 @@ TEST_CASE("The keycode command and kc toggle the command widget's menu action", 
 
     widget.handleCommand("keycode");
     REQUIRE(toggle->isChecked());
-    for (const auto key : {Qt::Key_K, Qt::Key_C}) {
-        QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier, QString(QChar(key)).toLower());
+    for (const auto key : QStringLiteral("kc")) {
+        QKeyEvent press(QEvent::KeyPress, key.toUpper().unicode(), Qt::NoModifier, QString(key));
         QApplication::sendEvent(widget.leCommand, &press);
     }
     CHECK_FALSE(toggle->isChecked());
     CHECK(widget.leCommand->text().isEmpty());
-    widget.handleCommand("KC");
+    widget.leCommand->setText("KC");
+    QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+    QApplication::sendEvent(widget.leCommand, &enter);
+    REQUIRE(toggle->isChecked());
+
+    // Recalling the command must not execute it again.
+    QKeyEvent previous(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+    QApplication::sendEvent(widget.leCommand, &previous);
+    CHECK(widget.leCommand->text() == "KC");
     CHECK(toggle->isChecked());
     CHECK_FALSE(widget.teHistory->toPlainText().contains("Unknown command"));
     toggle->setChecked(false);

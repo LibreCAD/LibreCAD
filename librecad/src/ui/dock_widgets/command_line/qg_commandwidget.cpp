@@ -191,6 +191,14 @@ void QG_CommandWidget::appendHistory(const QString& msg) const {
     teHistory->append(msg);
 }
 
+namespace {
+bool isKeycodeToggle(const QString& cmd) {
+    // A user-defined alias must still reach the normal action handler.
+    return (cmd.compare("keycode", Qt::CaseInsensitive) == 0 || cmd.compare("kc", Qt::CaseInsensitive) == 0)
+        && RS_COMMANDS->cmdToAction(cmd, false) == RS2::ActionNone;
+}
+}
+
 void QG_CommandWidget::handleCommand(QString cmd) const {
     cmd = cmd.simplified();
     bool isAction = false;
@@ -198,7 +206,7 @@ void QG_CommandWidget::handleCommand(QString cmd) const {
         appendHistory(cmd);
     }
 
-    if (cmd.compare("keycode", Qt::CaseInsensitive) == 0 || cmd.compare("kc", Qt::CaseInsensitive) == 0) {
+    if (isKeycodeToggle(cmd)) {
         m_keycodeAction->toggle();
         isAction = true;
     }
@@ -329,8 +337,10 @@ void QG_CommandWidget::chooseCommandFile() {
 }
 
 void QG_CommandWidget::handleKeycode(const QString& code) const {
-    if (code.compare("kc", Qt::CaseInsensitive) == 0) {
-        handleCommand(code);
+    if (isKeycodeToggle(code)) {
+        appendHistory(code);
+        m_keycodeAction->toggle();
+        leCommand->clear();
     }
     else if (m_actionHandler && m_actionHandler->keycode(code)) {
         leCommand->clear();
