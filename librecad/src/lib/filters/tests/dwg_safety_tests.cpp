@@ -7263,7 +7263,7 @@ TEST_CASE("DWG R2007 page CRC mismatch is surfaced", "[dwg][safety]") {
     CHECK(diagnostic.observed == crc);
 }
 
-TEST_CASE("DWG R2007 integrity diagnostics are exposed", "[dwg][safety]") {
+TEST_CASE("DWG R2007 reports a CLASSES CRC separately from page integrity", "[dwg][safety]") {
     const auto source = localFixture("visualstyle_r2007.dwg");
     if (!std::filesystem::is_regular_file(source)) {
         SKIP("visualstyle_r2007.dwg fixture absent; skipping");
@@ -7271,15 +7271,16 @@ TEST_CASE("DWG R2007 integrity diagnostics are exposed", "[dwg][safety]") {
     DwgReadProbe interface;
     dwgRW reader(source.string().c_str());
     REQUIRE(reader.read(&interface, true));
-    CHECK(reader.getR2007CrcMismatch() > 0u);
+    CHECK(reader.getR2007CrcMismatch() == 0u);
+    CHECK(reader.getClassesCrcMismatch() == 1u);
     const auto diagnostics = reader.getIntegrityDiagnostics();
-    REQUIRE_FALSE(diagnostics.empty());
-    CHECK(std::all_of(diagnostics.cbegin(), diagnostics.cend(),
-                      [](const DwgIntegrityDiagnostic& diagnostic) {
-                          return diagnostic.version == DRW::AC1021
-                              && diagnostic.severity
-                                  == DwgIntegritySeverity::Warning;
-                      }));
+    REQUIRE(diagnostics.size() == 1);
+    const auto &warning = diagnostics.front();
+    CHECK(warning.kind == DwgIntegrityCheckKind::ClassesCrc);
+    CHECK(warning.phase == DwgIntegrityPhase::SectionParser);
+    CHECK(warning.version == DRW::AC1021);
+    CHECK(warning.severity == DwgIntegritySeverity::Warning);
+    CHECK(warning.expected != warning.observed);
 }
 
 TEST_CASE("DWG R2004 page-map gaps are not resolvable pages",
