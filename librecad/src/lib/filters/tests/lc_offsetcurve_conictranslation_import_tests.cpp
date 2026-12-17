@@ -1,7 +1,7 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Ellipse and hyperbola typed sources and caches across scales and translations through file import.
 
-#include "lc_offsetcurve_hostilefile_fixture.h"
+#include "lc_offsetcurve_cacheimport_fixture.h"
 
 TEST_CASE("translated ellipse scale matrix preserves typed source and cache through file import",
           "[lc-offsetcurve][import-session][typed-source][ellipse][precision][combined]") {
@@ -38,18 +38,6 @@ TEST_CASE("translated ellipse scale matrix preserves typed source and cache thro
         RS_EllipseData{{0, 0}, {1, std::sqrt(3.0)}, .2, tau - .2, M_PI + .2, true},
         RS_EllipseData{{0, 0}, {2, 0}, .01, 0, tau, false},
         RS_EllipseData{{0, 0}, {2, 0}, .001, 0, tau, false}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     constexpr std::array<double, 3> scales{1e-3, 1.0, 1e12};
     constexpr std::array<double, 3> translationRatios{1e6, 1e9, 1e12};
     constexpr std::array<double, 4> ordinaryDistances{-.4, -.1, .1, .4};
@@ -173,7 +161,7 @@ TEST_CASE("translated ellipse scale matrix preserves typed source and cache thro
 
                 RS_Spline expectedSpline{nullptr, *translatedCache};
                 bool allLanesAdmitted = true;
-                for (const auto& fileFormat : formats) {
+                for (const auto& fileFormat : cacheFormats) {
 #ifndef DWGSUPPORT
                     if (fileFormat.dwg) continue;
 #endif
@@ -393,17 +381,6 @@ TEST_CASE("translated hyperbola imports preserve local cache and typed source",
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-                                         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-                                         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-                                         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-                                         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     std::size_t promotedCases = 0;
     std::size_t fallbackCases = 0;
 
@@ -451,7 +428,7 @@ TEST_CASE("translated hyperbola imports preserve local cache and typed source",
             else
                 ++fallbackCases;
 
-            for (const auto& format : formats) {
+            for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                 if (format.dwg)
                     continue;
@@ -552,17 +529,6 @@ TEST_CASE("combined scale and translation hyperbola imports preserve typed cache
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-                                         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-                                         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-                                         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-                                         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     constexpr std::array<double, 4> scales{1e-3, 1.0, 1e3, 1e12};
     constexpr std::array<double, 6> normalizedDistances{-1.05, 1.05, -1.08, 1.08, -1.09, 1.09};
     std::array<std::size_t, scales.size()> promotedByScale{};
@@ -618,7 +584,7 @@ TEST_CASE("combined scale and translation hyperbola imports preserve typed cache
                 else
                     ++fallbackByScale[scaleIndex];
 
-                for (const auto& format : formats) {
+                for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                     if (format.dwg)
                         continue;
@@ -720,17 +686,6 @@ TEST_CASE("hyperbola relative-translation boundaries round-trip admissible cache
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-                                         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-                                         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-                                         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-                                         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     constexpr std::array<double, 3> scales{1e-3, 1.0, 1e12};
     constexpr std::array<double, 3> translationRatios{1e6, 1e9, 1e12};
     constexpr std::array<double, 6> normalizedDistances{-1.05, 1.05, -1.08, 1.08, -1.09, 1.09};
@@ -804,7 +759,7 @@ TEST_CASE("hyperbola relative-translation boundaries round-trip admissible cache
                     const bool shouldPromote = materialized.entities.size() == 1;
                     ++importedByCell[scaleIndex][ratioIndex];
 
-                    for (const auto& format : formats) {
+                    for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                         if (format.dwg)
                             continue;

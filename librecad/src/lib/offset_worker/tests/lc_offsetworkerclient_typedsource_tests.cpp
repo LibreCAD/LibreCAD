@@ -679,6 +679,17 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
     const std::size_t rotatedWideAxisOverCuspReversedEllipseArcFixture = sources.size();
     sources.emplace_back(LC_OffsetSourceGeometry{RS_EllipseData{
         {1.0e4, -2.0e4}, {4.0 * std::cos(M_PI / 7.0), 4.0 * std::sin(M_PI / 7.0)}, 1.5, 0.2, -0.2, true}});
+    const auto wideCuspDistance = [&](std::size_t fixture) -> std::optional<double> {
+        constexpr double cusp = 16.0 / 6.0;
+        if (fixture == rotatedWideAxisAtCuspEllipseFixture || fixture == rotatedWideAxisAtCuspEllipseArcFixture ||
+            fixture == rotatedWideAxisAtCuspReversedEllipseArcFixture) return cusp;
+        if (fixture == rotatedWideAxisOverCuspEllipseFixture || fixture == rotatedWideAxisOverCuspEllipseArcFixture ||
+            fixture == rotatedWideAxisOverCuspReversedEllipseArcFixture) return 1.1 * cusp;
+        if (fixture == rotatedWideAxisNearCuspEllipseFixture || fixture == rotatedWideAxisOutwardNearCuspEllipseFixture ||
+            fixture == rotatedWideAxisNearCuspEllipseArcFixture || fixture == rotatedWideAxisReversedNearCuspEllipseArcFixture)
+            return 2.4;
+        return std::nullopt;
+    };
     const std::size_t tangentFitPointFixture = sources.size();
     sources.emplace_back(LC_OffsetSourceGeometry{tangentFitPoints});
     const std::size_t reversedTangentFitPointFixture = sources.size();
@@ -1172,6 +1183,7 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
         const auto degreeMinusOneMultiplicity = std::find_if(
             degreeMinusOneMultiplicityFixtures.begin(), degreeMinusOneMultiplicityFixtures.end(),
             [i](const DegreeMinusOneMultiplicityFixture& fixture) { return fixture.index == i; });
+        const auto wideCusp = wideCuspDistance(i);
         const double sourceDistance = negativeSplinePoints                                                      ? -.25
             : i >= scaledLineFixtureStart && i < scaledLineFixtureEnd
             ? scaledLineDistances[i - scaledLineFixtureStart]
@@ -1189,16 +1201,7 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
             : i == nearParallelParabolaFixture                                           ? .01
             : i == rotatedWideAxisEllipseArcFixture ||
                   i == rotatedWideAxisReversedEllipseArcFixture                          ? .1
-            : i == rotatedWideAxisNearCuspEllipseFixture                                 ? 2.4
-            : i == rotatedWideAxisAtCuspEllipseFixture                                   ? 16.0 / 6.0
-            : i == rotatedWideAxisOverCuspEllipseFixture                                 ? 1.1 * (16.0 / 6.0)
-            : i == rotatedWideAxisOutwardNearCuspEllipseFixture                          ? 2.4
-            : i == rotatedWideAxisNearCuspEllipseArcFixture                              ? 2.4
-            : i == rotatedWideAxisReversedNearCuspEllipseArcFixture                      ? 2.4
-            : i == rotatedWideAxisAtCuspEllipseArcFixture                                ? 16.0 / 6.0
-            : i == rotatedWideAxisOverCuspEllipseArcFixture                              ? 1.1 * (16.0 / 6.0)
-            : i == rotatedWideAxisAtCuspReversedEllipseArcFixture                        ? 16.0 / 6.0
-            : i == rotatedWideAxisOverCuspReversedEllipseArcFixture                      ? 1.1 * (16.0 / 6.0)
+            : wideCusp                                                                   ? *wideCusp
             : i == largeOriginParabolaFixture                                            ? 2500.0
             : i == translatedSmallParabolaFixture                                        ? 0.00025
             : i == smallLargeOriginParabolaFixture                                       ? 0.0005
@@ -1321,17 +1324,7 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
             scaledCircle != scaledCircleFixtures.end() || thinEllipse != thinEllipseFixtures.end() ||
             thinEllipseCusp != thinEllipseCuspFixtures.end() || thinEllipseArc != thinEllipseArcFixtures.end() ||
             i == rotatedWideAxisEllipseFixture || i == rotatedWideAxisEllipseArcFixture ||
-            i == rotatedWideAxisReversedEllipseArcFixture ||
-            i == rotatedWideAxisNearCuspEllipseFixture ||
-            i == rotatedWideAxisAtCuspEllipseFixture ||
-            i == rotatedWideAxisOverCuspEllipseFixture ||
-            i == rotatedWideAxisOutwardNearCuspEllipseFixture ||
-            i == rotatedWideAxisNearCuspEllipseArcFixture ||
-            i == rotatedWideAxisReversedNearCuspEllipseArcFixture ||
-            i == rotatedWideAxisAtCuspEllipseArcFixture ||
-            i == rotatedWideAxisOverCuspEllipseArcFixture ||
-            i == rotatedWideAxisAtCuspReversedEllipseArcFixture ||
-            i == rotatedWideAxisOverCuspReversedEllipseArcFixture)
+            i == rotatedWideAxisReversedEllipseArcFixture || wideCusp)
             REQUIRE(cacheRepresentable);
         CHECK(static_cast<bool>(editable) == cacheRepresentable);
         if (cacheRepresentable) {
@@ -1434,17 +1427,7 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
                           tangentTolerance);
                 }
                 else if (i == rotatedWideAxisEllipseFixture || i == rotatedWideAxisEllipseArcFixture ||
-                         i == rotatedWideAxisReversedEllipseArcFixture ||
-                         i == rotatedWideAxisNearCuspEllipseFixture ||
-                         i == rotatedWideAxisAtCuspEllipseFixture ||
-                         i == rotatedWideAxisOverCuspEllipseFixture ||
-                         i == rotatedWideAxisOutwardNearCuspEllipseFixture ||
-                         i == rotatedWideAxisNearCuspEllipseArcFixture ||
-                         i == rotatedWideAxisReversedNearCuspEllipseArcFixture ||
-                         i == rotatedWideAxisAtCuspEllipseArcFixture ||
-                         i == rotatedWideAxisOverCuspEllipseArcFixture ||
-                         i == rotatedWideAxisAtCuspReversedEllipseArcFixture ||
-                         i == rotatedWideAxisOverCuspReversedEllipseArcFixture) {
+                         i == rotatedWideAxisReversedEllipseArcFixture || wideCusp) {
                     const auto* actual = std::get_if<RS_EllipseData>(
                         &editable->sourceDefinition()->source.value);
                     const auto* expected = std::get_if<RS_EllipseData>(
@@ -1776,7 +1759,7 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
             offset.coord = ellipse.center + ellipse.majorP + majorDirection * offset.distance;
             offset.sideFallback = offset.coord;
         }
-        if (i == rotatedWideAxisEllipseArcFixture) {
+        if (i == rotatedWideAxisEllipseArcFixture || i == rotatedWideAxisReversedEllipseArcFixture) {
             const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
             const double major = ellipse.majorP.magnitude();
             const double parameter = (ellipse.angle1 + ellipse.angle2) / 2.0;
@@ -1791,36 +1774,9 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
             offset.coord = point + outward * offset.distance;
             offset.sideFallback = offset.coord;
         }
-        if (i == rotatedWideAxisReversedEllipseArcFixture) {
+        if (const auto distance = wideCuspDistance(i)) {
             const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
-            const double major = ellipse.majorP.magnitude();
-            const double parameter = (ellipse.angle1 + ellipse.angle2) / 2.0;
-            const RS_Vector majorUnit = ellipse.majorP / major;
-            const RS_Vector minorUnit{-majorUnit.y, majorUnit.x};
-            const RS_Vector minorP = minorUnit * (major * ellipse.ratio);
-            const RS_Vector point = ellipse.center + ellipse.majorP * std::cos(parameter) + minorP * std::sin(parameter);
-            const RS_Vector outward =
-                (majorUnit * (major * ellipse.ratio * std::cos(parameter)) +
-                 minorUnit * (major * std::sin(parameter))).normalized();
-            offset.distance = 0.1;
-            offset.coord = point + outward * offset.distance;
-            offset.sideFallback = offset.coord;
-        }
-        if (i == rotatedWideAxisNearCuspEllipseFixture ||
-            i == rotatedWideAxisAtCuspEllipseFixture ||
-            i == rotatedWideAxisOverCuspEllipseFixture ||
-            i == rotatedWideAxisOutwardNearCuspEllipseFixture ||
-            i == rotatedWideAxisNearCuspEllipseArcFixture ||
-            i == rotatedWideAxisReversedNearCuspEllipseArcFixture ||
-            i == rotatedWideAxisAtCuspEllipseArcFixture ||
-            i == rotatedWideAxisOverCuspEllipseArcFixture ||
-            i == rotatedWideAxisAtCuspReversedEllipseArcFixture ||
-            i == rotatedWideAxisOverCuspReversedEllipseArcFixture) {
-            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
-            offset.distance = i == rotatedWideAxisNearCuspEllipseFixture ? 2.4
-                : i == rotatedWideAxisAtCuspEllipseFixture ? 16.0 / 6.0
-                : i == rotatedWideAxisOverCuspEllipseFixture ? 1.1 * (16.0 / 6.0)
-                : 2.4;
+            offset.distance = *distance;
             offset.coord = i == rotatedWideAxisOutwardNearCuspEllipseFixture
                 ? ellipse.center + ellipse.majorP.normalized() * (ellipse.majorP.magnitude() + offset.distance)
                 : ellipse.center;

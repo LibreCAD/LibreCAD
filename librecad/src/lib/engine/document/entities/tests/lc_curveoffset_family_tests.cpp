@@ -1009,10 +1009,8 @@ TEST_CASE("Typed parabola offsets remain exact after an affine shape transform",
     }
 }
 
-TEST_CASE("Large-origin scaled parabola offsets retain exact normals", "[curve-offset][direct][parabola][oracle][precision]") {
-    constexpr double scale = 1e4;
-    const RS_Vector origin{1e6, -2e6};
-    const LC_ParabolaData data{{origin, origin + RS_Vector{5.0 * scale, 10.0 * scale}, origin + RS_Vector{10.0 * scale, 0.0}}};
+namespace {
+void checkScaledParabolaNormals(const LC_ParabolaData& data, double scale) {
     REQUIRE(data.isValid());
     const LC_Parabola source{nullptr, data};
     const auto typedSource = LC_OffsetSourceGeometry::capture(source);
@@ -1033,28 +1031,30 @@ TEST_CASE("Large-origin scaled parabola offsets retain exact normals", "[curve-o
     }
 }
 
+template<typename Spline>
+void checkDirectSplineOffset(const Spline& source, LC_CurveOffsetSide side, double distance) {
+    const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+    const auto result = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(side, distance), options,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    CHECK(maxDeviation(result, evaluator(source)) <=
+          options.tolerance.requestedGeometry);
+}
+} // namespace
+
+TEST_CASE("Large-origin scaled parabola offsets retain exact normals", "[curve-offset][direct][parabola][oracle][precision]") {
+    constexpr double scale = 1e4;
+    const RS_Vector origin{1e6, -2e6};
+    const LC_ParabolaData data{{origin, origin + RS_Vector{5.0 * scale, 10.0 * scale}, origin + RS_Vector{10.0 * scale, 0.0}}};
+    checkScaledParabolaNormals(data, scale);
+}
+
 TEST_CASE("Translated small-scale parabola offsets retain exact normals", "[curve-offset][direct][parabola][oracle][precision]") {
     constexpr double scale = 1e-3;
     const RS_Vector origin{10.0, -20.0};
     const LC_ParabolaData data{{origin, origin + RS_Vector{5.0 * scale, 10.0 * scale}, origin + RS_Vector{10.0 * scale, 0.0}}};
-    REQUIRE(data.isValid());
-    const LC_Parabola source{nullptr, data};
-    const auto typedSource = LC_OffsetSourceGeometry::capture(source);
-    REQUIRE(typedSource);
-    CHECK(typedSource->kind() == LC_OffsetSourceGeometry::Kind::Parabola);
-
-    const EvalFn exactCurve = evaluator(source);
-    for (const double normalizedDistance : {0.05, 0.25}) {
-        const double distance = normalizedDistance * scale;
-        for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-            CAPTURE(normalizedDistance, distance, side);
-            const auto result = offsetToSide(source, side, distance);
-            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            REQUIRE_FALSE(result.branches.empty());
-            CHECK(maxDeviation(result, exactCurve) <= options.tolerance.requestedGeometry);
-        }
-    }
+    checkScaledParabolaNormals(data, scale);
 }
 
 TEST_CASE("Small parabola at a large origin retains exact offset normals",
@@ -1064,24 +1064,7 @@ TEST_CASE("Small parabola at a large origin retains exact offset normals",
     const LC_ParabolaData data{{origin,
         origin + RS_Vector{5.0 * scale, 10.0 * scale},
         origin + RS_Vector{10.0 * scale, 0.0}}};
-    REQUIRE(data.isValid());
-    const LC_Parabola source{nullptr, data};
-    const auto typedSource = LC_OffsetSourceGeometry::capture(source);
-    REQUIRE(typedSource);
-    CHECK(typedSource->kind() == LC_OffsetSourceGeometry::Kind::Parabola);
-
-    const EvalFn exactCurve = evaluator(source);
-    for (const double normalizedDistance : {0.05, 0.25}) {
-        const double distance = normalizedDistance * scale;
-        for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-            CAPTURE(normalizedDistance, distance, side);
-            const auto result = offsetToSide(source, side, distance);
-            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            REQUIRE_FALSE(result.branches.empty());
-            CHECK(maxDeviation(result, exactCurve) <= options.tolerance.requestedGeometry);
-        }
-    }
+    checkScaledParabolaNormals(data, scale);
 }
 
 TEST_CASE("Rotated small parabola at a large origin retains exact offset normals",
@@ -1093,24 +1076,7 @@ TEST_CASE("Rotated small parabola at a large origin retains exact offset normals
         return origin + (point * scale).rotated(angle);
     };
     const LC_ParabolaData data{{transform({0.0, 0.0}), transform({5.0, 10.0}), transform({10.0, 0.0})}};
-    REQUIRE(data.isValid());
-    const LC_Parabola source{nullptr, data};
-    const auto typedSource = LC_OffsetSourceGeometry::capture(source);
-    REQUIRE(typedSource);
-    CHECK(typedSource->kind() == LC_OffsetSourceGeometry::Kind::Parabola);
-
-    const EvalFn exactCurve = evaluator(source);
-    for (const double normalizedDistance : {0.05, 0.25}) {
-        const double distance = normalizedDistance * scale;
-        for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-            CAPTURE(normalizedDistance, distance, side);
-            const auto result = offsetToSide(source, side, distance);
-            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            REQUIRE_FALSE(result.branches.empty());
-            CHECK(maxDeviation(result, exactCurve) <= options.tolerance.requestedGeometry);
-        }
-    }
+    checkScaledParabolaNormals(data, scale);
 }
 
 TEST_CASE("Reversed parabola traversal retains exact offset normals",
@@ -1495,13 +1461,7 @@ TEST_CASE("Tangent-constrained rational and polynomial splines follow their exac
             for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left,
                                                    LC_CurveOffsetSide::Right}) {
                 CAPTURE(sourceIndex, distance, side);
-                const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-                const auto result = LC_CurveOffset::buildDirectBranches(
-                    source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                    LC_CurveOffset::makeDirectSourceBudget());
-                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-                CHECK(maxDeviation(result, evaluator(source)) <=
-                      options.tolerance.requestedGeometry);
+                checkDirectSplineOffset(source, side, distance);
             }
         }
     }
@@ -1527,13 +1487,7 @@ TEST_CASE("Tangent-constrained spline-points follow their exact offset normals",
         for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left,
                                                LC_CurveOffsetSide::Right}) {
             CAPTURE(distance, side);
-            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-            const auto result = LC_CurveOffset::buildDirectBranches(
-                source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                LC_CurveOffset::makeDirectSourceBudget());
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            CHECK(maxDeviation(result, evaluator(source)) <=
-                  options.tolerance.requestedGeometry);
+            checkDirectSplineOffset(source, side, distance);
         }
     }
 }
@@ -1558,13 +1512,7 @@ TEST_CASE("Clamped rational degree-four through degree-six splines follow exact 
             for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left,
                                                    LC_CurveOffsetSide::Right}) {
                 CAPTURE(distance, side);
-                const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-                const auto result = LC_CurveOffset::buildDirectBranches(
-                    source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                    LC_CurveOffset::makeDirectSourceBudget());
-                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-                CHECK(maxDeviation(result, evaluator(source)) <=
-                      options.tolerance.requestedGeometry);
+                checkDirectSplineOffset(source, side, distance);
             }
         }
     }
@@ -1593,13 +1541,7 @@ TEST_CASE("Multi-span rational degree-four through degree-six splines follow exa
             for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left,
                                                    LC_CurveOffsetSide::Right}) {
                 CAPTURE(distance, side);
-                const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-                const auto result = LC_CurveOffset::buildDirectBranches(
-                    source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                    LC_CurveOffset::makeDirectSourceBudget());
-                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-                CHECK(maxDeviation(result, evaluator(source)) <=
-                      options.tolerance.requestedGeometry);
+                checkDirectSplineOffset(source, side, distance);
             }
         }
     }
@@ -1639,13 +1581,7 @@ TEST_CASE("Degree-multiplicity rational spline joins remain bounded on both offs
                                                LC_CurveOffsetSide::Right}) {
             const double distance = 0.1;
             CAPTURE(side, distance);
-            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-            const auto result = LC_CurveOffset::buildDirectBranches(
-                source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                LC_CurveOffset::makeDirectSourceBudget());
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            CHECK(maxDeviation(result, evaluator(source)) <=
-                  options.tolerance.requestedGeometry);
+            checkDirectSplineOffset(source, side, distance);
         }
     }
 }
@@ -1669,13 +1605,7 @@ TEST_CASE("Closed periodic cubic splines follow exact offset normals at their se
                                            LC_CurveOffsetSide::Right}) {
         CAPTURE(side);
         const double distance = 0.2;
-        const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
-        const auto result = LC_CurveOffset::buildDirectBranches(
-            source, LC_CurveOffset::makeSideRequest(side, distance), options,
-            LC_CurveOffset::makeDirectSourceBudget());
-        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-        CHECK(maxDeviation(result, evaluator(source)) <=
-              options.tolerance.requestedGeometry);
+        checkDirectSplineOffset(source, side, distance);
     }
 }
 

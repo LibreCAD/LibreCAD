@@ -1,7 +1,7 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Polyline, bulge and OCS import geometry, and which imported polylines may be offset sources.
 
-#include "lc_offsetcurve_hostilefile_fixture.h"
+#include "lc_offsetcurve_cacheimport_fixture.h"
 
 TEST_CASE("bulged LWPOLYLINE import preserves signed arc geometry for offset source capture",
           "[lc-offsetcurve][import-session][typed-source][polyline][bulge]") {
@@ -99,44 +99,9 @@ TEST_CASE("closed major-minor bulge imports generate and validate typed offset c
     raw.addVertex(DRW_Vertex2D(10, 10, 0));
     raw.addVertex(DRW_Vertex2D(0, 10, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     LC_OffsetWorkerClient worker;
     qint64 requestId = 1;
-    const auto runWorker = [&](req::Request request) {
-        std::optional<LC_OffsetWorkerClient::Outcome> outcome;
-        REQUIRE(worker.submit(request, LC_OffsetWorkerClient::Mode::Commit,
-            [&](LC_OffsetWorkerClient::Outcome completed) { outcome.emplace(std::move(completed)); }));
-        QElapsedTimer elapsed;
-        elapsed.start();
-        while (!outcome) {
-            REQUIRE(elapsed.elapsed() < LC_OffsetWorkerClient::Deadlines::commit + 5000);
-            QCoreApplication::processEvents(QEventLoop::AllEvents);
-            QThread::msleep(1);
-        }
-        REQUIRE(outcome->status == LC_OffsetWorkerClient::Status::Completed);
-        REQUIRE(outcome->completed);
-        CHECK(outcome->completed->isJoined());
-        CHECK(worker.healthyAndIdle());
-        return std::move(outcome->completed);
-    };
-    const auto asSpline = [](const req::Cutter& item) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&item)) return *spline;
-        const auto& segment = std::get<req::Segment>(item);
-        RS_SplineData line{1, false};
-        line.controlPoints = {segment.start, segment.end};
-        line.knotslist = {0, 0, 1, 1};
-        line.weights = {1, 1};
-        return line;
-    };
-
-    for (const auto& format : formats) {
+    for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
         if (format.dwg) continue;
 #endif
@@ -171,7 +136,7 @@ TEST_CASE("closed major-minor bulge imports generate and validate typed offset c
         for (const double signedDistance : {-0.25, 0.25}) {
             CAPTURE(signedDistance);
             const LC_OffsetSourceDefinition definition{*source, signedDistance, 1e-4, false};
-            const auto generationCompletion = runWorker({
+            const auto generationCompletion = runImportWorker(worker, {
                 {requestId++, 1, 1, 1}, req::GenerateSource{definition, {}}});
             const auto& generationReply = generationCompletion->reply();
             REQUIRE(generationReply.failure == result::Failure::None);
@@ -184,7 +149,7 @@ TEST_CASE("closed major-minor bulge imports generate and validate typed offset c
             for (const auto& item : generated.ordinary) {
                 auto cache = asSpline(item);
                 const auto fingerprint = RS_Spline::geometryFingerprint(cache);
-                const auto validationCompletion = runWorker({
+                const auto validationCompletion = runImportWorker(worker, {
                     {requestId++, 1, 1, 1}, req::ValidateSourceCache{cache, definition, {}}});
                 const auto& validationReply = validationCompletion->reply();
                 REQUIRE(validationReply.failure == result::Failure::None);

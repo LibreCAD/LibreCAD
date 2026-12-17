@@ -45,6 +45,38 @@ DRW_ImageDefinitionReactor imageDefinitionReactorFromMetadata(
   return reactor;
 }
 
+struct AnnotationFrame {
+  std::array<std::optional<DRW_Coord>, 3> points;
+  std::optional<double> thickness;
+};
+
+AnnotationFrame readAnnotationFrame(const RS_Entity *entity, const char *target) {
+  // Keep the last valid value of each field across matching marker groups.
+  AnnotationFrame frame;
+  if (!entity || !entity->hasDrwExtData())
+    return frame;
+  bool inGroup = false;
+  for (const auto &value : entity->getDrwExtData()) {
+    if (!value)
+      continue;
+    const int code = value->code();
+    if (code == 1001) {
+      std::string marker;
+      inGroup = readXDataMarker(value.get(), marker) == XDataReadResult::Valid &&
+                marker == target;
+    } else if (inGroup && code >= 1010 && code <= 1012) {
+      DRW_Coord point;
+      if (readXDataCoord(value.get(), code, point) == XDataReadResult::Valid)
+        frame.points[code - 1010] = point;
+    } else if (inGroup && code == 1040) {
+      double thickness;
+      if (readXDataDouble(value.get(), code, thickness) == XDataReadResult::Valid)
+        frame.thickness = thickness;
+    }
+  }
+  return frame;
+}
+
 struct HatchExtrusionSidecar {
   double elevation = 0.0;
   DRW_Coord extrusion{0.0, 0.0, 1.0};
@@ -52,42 +84,10 @@ struct HatchExtrusionSidecar {
 
 std::optional<HatchExtrusionSidecar>
 extractHatchExtrusionSidecar(const RS_Entity *entity) {
-  if (!entity || !entity->hasDrwExtData())
+  const auto frame = readAnnotationFrame(entity, kHatchExtrusionMarker);
+  if (!frame.points[0] || !frame.points[1])
     return std::nullopt;
-
-  HatchExtrusionSidecar sidecar;
-  bool inGroup = false;
-  bool gotElevation = false;
-  bool gotExtrusion = false;
-  for (const auto &value : entity->getDrwExtData()) {
-    if (!value)
-      continue;
-    if (value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kHatchExtrusionMarker;
-      continue;
-    }
-    if (!inGroup)
-      continue;
-    if (value->code() == 1010) {
-      DRW_Coord point;
-      if (readXDataCoord(value.get(), 1010, point) == XDataReadResult::Valid) {
-        sidecar.elevation = point.z;
-        gotElevation = true;
-      }
-    } else if (value->code() == 1011) {
-      DRW_Coord normal;
-      if (readXDataCoord(value.get(), 1011, normal) == XDataReadResult::Valid) {
-        sidecar.extrusion = normal;
-        gotExtrusion = true;
-      }
-    }
-  }
-  if (!gotElevation || !gotExtrusion)
-    return std::nullopt;
-  return sidecar;
+  return HatchExtrusionSidecar{frame.points[0]->z, *frame.points[1]};
 }
 
 void removeSidecarGroup(DRW_Entity &entity, const char *target) {
@@ -116,44 +116,10 @@ struct ImageFrameSidecar {
 
 std::optional<ImageFrameSidecar>
 extractImageFrameSidecar(const RS_Entity *entity) {
-  if (!entity || !entity->hasDrwExtData())
+  const auto frame = readAnnotationFrame(entity, kImageFrameMarker);
+  if (!frame.points[0] || !frame.points[1] || !frame.points[2])
     return std::nullopt;
-
-  ImageFrameSidecar sidecar;
-  bool gotInsertion = false;
-  bool gotUVector = false;
-  bool gotVVector = false;
-  bool inGroup = false;
-  for (const auto &value : entity->getDrwExtData()) {
-    if (!value)
-      continue;
-    if (value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kImageFrameMarker;
-      continue;
-    }
-    if (!inGroup || value->code() < 1010 || value->code() > 1012)
-      continue;
-    DRW_Coord point;
-    if (readXDataCoord(value.get(), value->code(), point) !=
-        XDataReadResult::Valid)
-      continue;
-    if (value->code() == 1010) {
-      sidecar.insertion = point;
-      gotInsertion = true;
-    } else if (value->code() == 1011) {
-      sidecar.uVector = point;
-      gotUVector = true;
-    } else {
-      sidecar.vVector = point;
-      gotVVector = true;
-    }
-  }
-  if (!gotInsertion || !gotUVector || !gotVVector)
-    return std::nullopt;
-  return sidecar;
+  return ImageFrameSidecar{*frame.points[0], *frame.points[1], *frame.points[2]};
 }
 
 struct TextOcsSidecar {
@@ -164,56 +130,11 @@ struct TextOcsSidecar {
 };
 
 std::optional<TextOcsSidecar> extractTextOcsSidecar(const RS_Entity *entity) {
-  if (!entity || !entity->hasDrwExtData())
+  const auto frame = readAnnotationFrame(entity, kTextOcsMarker);
+  if (!frame.points[0] || !frame.points[1] || !frame.points[2] || !frame.thickness)
     return std::nullopt;
-  TextOcsSidecar sidecar;
-  bool gotBase = false;
-  bool gotAlignment = false;
-  bool gotExtrusion = false;
-  bool gotThickness = false;
-  bool inGroup = false;
-  for (const auto &value : entity->getDrwExtData()) {
-    if (!value)
-      continue;
-    if (value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kTextOcsMarker;
-      continue;
-    }
-    if (!inGroup)
-      continue;
-    if (value->code() == 1010) {
-      DRW_Coord point;
-      if (readXDataCoord(value.get(), 1010, point) == XDataReadResult::Valid) {
-        sidecar.baseElevation = point.z;
-        gotBase = true;
-      }
-    } else if (value->code() == 1011) {
-      DRW_Coord point;
-      if (readXDataCoord(value.get(), 1011, point) == XDataReadResult::Valid) {
-        sidecar.alignmentElevation = point.z;
-        gotAlignment = true;
-      }
-    } else if (value->code() == 1012) {
-      DRW_Coord normal;
-      if (readXDataCoord(value.get(), 1012, normal) == XDataReadResult::Valid) {
-        sidecar.extrusion = normal;
-        gotExtrusion = true;
-      }
-    } else if (value->code() == 1040) {
-      double thickness = 0.0;
-      if (readXDataDouble(value.get(), 1040, thickness) ==
-          XDataReadResult::Valid) {
-        sidecar.thickness = thickness;
-        gotThickness = true;
-      }
-    }
-  }
-  if (!gotBase || !gotAlignment || !gotExtrusion || !gotThickness)
-    return std::nullopt;
-  return sidecar;
+  return TextOcsSidecar{frame.points[0]->z, frame.points[1]->z,
+                        *frame.points[2], *frame.thickness};
 }
 
 struct MTextOcsSidecar {
@@ -223,48 +144,10 @@ struct MTextOcsSidecar {
 };
 
 std::optional<MTextOcsSidecar> extractMTextOcsSidecar(const RS_Entity *entity) {
-  if (!entity || !entity->hasDrwExtData())
+  const auto frame = readAnnotationFrame(entity, kMTextOcsMarker);
+  if (!frame.points[0] || !frame.points[1] || !frame.points[2])
     return std::nullopt;
-  MTextOcsSidecar sidecar;
-  bool gotElevation = false;
-  bool gotXAxis = false;
-  bool gotExtrusion = false;
-  bool inGroup = false;
-  for (const auto &value : entity->getDrwExtData()) {
-    if (!value)
-      continue;
-    if (value->code() == 1001) {
-      std::string marker;
-      inGroup = readXDataString(value.get(), 1001, marker) ==
-                    XDataReadResult::Valid &&
-                marker == kMTextOcsMarker;
-      continue;
-    }
-    if (!inGroup)
-      continue;
-    if (value->code() == 1010) {
-      DRW_Coord point;
-      if (readXDataCoord(value.get(), 1010, point) == XDataReadResult::Valid) {
-        sidecar.elevation = point.z;
-        gotElevation = true;
-      }
-    } else if (value->code() == 1011) {
-      DRW_Coord axis;
-      if (readXDataCoord(value.get(), 1011, axis) == XDataReadResult::Valid) {
-        sidecar.xAxis = axis;
-        gotXAxis = true;
-      }
-    } else if (value->code() == 1012) {
-      DRW_Coord normal;
-      if (readXDataCoord(value.get(), 1012, normal) == XDataReadResult::Valid) {
-        sidecar.extrusion = normal;
-        gotExtrusion = true;
-      }
-    }
-  }
-  if (!gotElevation || !gotXAxis || !gotExtrusion)
-    return std::nullopt;
-  return sidecar;
+  return MTextOcsSidecar{frame.points[0]->z, *frame.points[1], *frame.points[2]};
 }
 
 // Fill the clamped uniform knot vector a control-point spline must carry.
@@ -1722,62 +1605,6 @@ RS_FilterDXFRW::writeMLeader(LC_MLeader *m) {
   noteDxfWrite(m_dxfW->writeMultiLeader(&e));
   return DwgEntityProductionResult::SingleFrame;
 }
-
-/*void RS_FilterDXFRW::writeEntityContainer(DL_WriterA& dw, RS_EntityContainer*
-con, const DRW_Entity& attrib) { QString blkName; blkName = "__CE";
-
-    // Creating an unique ID from the element ID
-    int tmp, c=1; // tmp = temporary var c = counter var
-    tmp = con->getId();
-
-    while (true) {
-        tmp = tmp/c;
-        blkName.append((char) tmp %10 + 48);
-        c *= 10;
-        if (tmp < 10) {
-            break;
-        }
-    }
-
-    //Block definition
-    dw.sectionTables();
-    dxf.writeBlockRecord(dw);
-    dw.dxfString(  0, "BLOCK_RECORD");
-
-    dw.handle();
-    dw.dxfHex(330, 1);
-    dw.dxfString(100, "AcDbSymbolTableRecord");
-    dw.dxfString(100, "AcDbBlockTableRecord");
-    dw.dxfString(  2, blkName.toLatin1().data());
-    dw.dxfHex(340, 0);
-    dw.dxfString(0, "ENDTAB");
-
-    //Block creation
-    RS_BlockData blkdata(blkName, RS_Vector(0,0), false);
-
-    RS_Block* blk = new RS_Block(graphic, blkdata);
-
- for (RS_Entity* e1 = con->firstEntity(); e1 ;
-            e1 = con->nextEntity() ) {
-        blk->addEntity(e1);
-    }
-    writeBlock(dw, blk);
-    //delete e1;
-}*/
-
-/**
- * Writes the atomic entities of the given container to the file.
- */
-/*void RS_FilterDXFRW::writeAtomicEntities(DL_WriterA& dw, RS_EntityContainer*
-c, const DRW_Entity& attrib, RS2::ResolveLevel level) {
-
-    for (RS_Entity* e=c->firstEntity(level);
-            e;
-            e=c->nextEntity(level)) {
-
-        writeEntity(dw, e, attrib);
-    }
-}*/
 
 /**
  * Sets the entities attributes according to the attributes

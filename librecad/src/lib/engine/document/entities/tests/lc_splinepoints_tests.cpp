@@ -52,6 +52,13 @@ double drawPatternQuad(const std::vector<double>& pattern, int count, double off
                        const RS_Vector& control, const RS_Vector& end);
 
 namespace {
+class CountingSpline final : public LC_SplinePoints {
+public:
+    explicit CountingSpline(LC_SplinePointsData data) : LC_SplinePoints(nullptr, std::move(data)) {}
+    void update() override { ++updates; LC_SplinePoints::update(); }
+    int updates = 0;
+};
+
 bool near(const RS_Vector& a, const RS_Vector& b, const double tol = 1e-12) {
     return a.valid && b.valid && a.distanceTo(b) <= tol;
 }
@@ -410,12 +417,6 @@ TEST_CASE("Aliased nonuniform scale preserves consistent fit-tangent semantics",
 
 TEST_CASE("LC_SplinePoints no-op reference moves preserve fit state and geometry",
           "[spline][LC_SplinePoints][fit-tangents][noop-reference]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData data) : LC_SplinePoints(nullptr, std::move(data)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     const auto sameDouble = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
     const auto checkPoint = [&](const RS_Vector& a, const RS_Vector& b) {
         CHECK(sameDouble(a.x, b.x)); CHECK(sameDouble(a.y, b.y)); CHECK(sameDouble(a.z, b.z));
@@ -1743,12 +1744,6 @@ TEST_CASE("Control-mode endpoints follow the current net after update and transf
 
 TEST_CASE("Fit spline identity transforms preserve stored geometry and constraints",
           "[spline][LC_SplinePoints][identity-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     const auto bits = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
     const auto samePoint = [&](const RS_Vector& a, const RS_Vector& b) {
         CHECK(bits(a.x,b.x)); CHECK(bits(a.y,b.y)); CHECK(bits(a.z,b.z)); CHECK(a.valid == b.valid);
@@ -1791,12 +1786,6 @@ TEST_CASE("Fit spline identity transforms preserve stored geometry and constrain
 
 TEST_CASE("Identity-transform guard preserves real and invalid transform behavior",
           "[spline][LC_SplinePoints][identity-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr,std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates=0;
-    };
     LC_SplinePointsData data{false,false};
     data.splinePoints={{0.,0.},{1.,2.},{3.,1.5},{4.,0.}};
     CountingSpline spline(data);
@@ -1825,12 +1814,6 @@ TEST_CASE("Identity-transform guard preserves real and invalid transform behavio
 
 TEST_CASE("Unit XYZ scale preserves nonplanar tangent metadata",
           "[spline][LC_SplinePoints][identity-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr,std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates=0;
-    };
     LC_SplinePointsData data{false,false};
     data.splinePoints={{0.,0.},{1.,2.},{3.,1.5},{4.,0.}};
     CountingSpline spline(data);
@@ -1866,12 +1849,6 @@ TEST_CASE("Identity transforms refresh spline bounds without refitting",
 
 TEST_CASE("Rounded-away fit-spline transforms preserve the stored net",
           "[spline][LC_SplinePoints][rounded-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     const auto sameBits = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
     const auto checkPoints = [&](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
         REQUIRE(a.size() == b.size());
@@ -1897,12 +1874,6 @@ TEST_CASE("Rounded-away fit-spline transforms preserve the stored net",
 
 TEST_CASE("Nonidentity scale fixing a fit-spline line does not refit it",
           "[spline][LC_SplinePoints][rounded-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     LC_SplinePointsData data{false, false};
     data.splinePoints = {{1.,1.},{1.,2.},{1.,3.},{1.,4.}};
     CountingSpline spline(data);
@@ -1933,12 +1904,6 @@ TEST_CASE("Nonidentity scale fixing a fit-spline line does not refit it",
 
 TEST_CASE("Rounded-transform guard retains real tangent edits and empty-net fallback",
           "[spline][LC_SplinePoints][rounded-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     LC_SplinePointsData data{false, false};
     data.splinePoints = {{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
     SECTION("A changed tangent is not treated as a no-op") {
@@ -1960,12 +1925,6 @@ TEST_CASE("Rounded-transform guard retains real tangent edits and empty-net fall
 
 TEST_CASE("Rounded-away shear retains matching fit tangent metadata",
           "[spline][LC_SplinePoints][rounded-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     LC_SplinePointsData data{false, false};
     data.splinePoints = {{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
     CountingSpline spline(data);
@@ -1990,12 +1949,6 @@ TEST_CASE("Rounded-away shear retains matching fit tangent metadata",
 
 TEST_CASE("Rounded-transform guard handles control-only and incomplete modes",
           "[spline][LC_SplinePoints][rounded-transform-audit]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     const std::vector<RS_Vector> controls{{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
     for (const bool closed : {false, true}) {
         for (const bool cut : {false, true}) {
@@ -2046,12 +1999,6 @@ TEST_CASE("Rounded-transform guard handles control-only and incomplete modes",
 
 TEST_CASE("Rounded-transform guard keeps incomplete duplicate fits on the update path",
           "[spline][LC_SplinePoints][rounded-transform-audit][duplicate-fits]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     struct Example { const char* name; bool closed; std::vector<RS_Vector> fits; };
     const RS_Vector a{1., 1., 0.}, az{1., 1., -0.}, b{2., 3., 0.}, c{4., 2., 0.};
     const std::vector<Example> incomplete{
@@ -2113,13 +2060,6 @@ TEST_CASE("Rounded-transform guard keeps incomplete duplicate fits on the update
 
 TEST_CASE("LC_SplinePoints mirror preserves an exact no-op fit and refreshes derived state",
           "[spline][LC_SplinePoints][mirror]") {
-    class CountingSpline final : public LC_SplinePoints {
-    public:
-        explicit CountingSpline(LC_SplinePointsData data)
-            : LC_SplinePoints(nullptr, std::move(data)) {}
-        void update() override { ++updates; LC_SplinePoints::update(); }
-        int updates = 0;
-    };
     const auto sameBits = [](double a, double b) {
         return std::memcmp(&a, &b, sizeof(double)) == 0;
     };

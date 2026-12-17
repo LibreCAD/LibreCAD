@@ -1338,7 +1338,6 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       m_dxfW->setRootDictEntries(rootEntries);
   }
 
-  //    bool success = m_dxfW->write(this, exportVersion, false); //ascii
   const bool success =
       m_dxfW->writeGuarded(this, exportVersion, binary,
                            &RS_FilterDXFRW::outputPublishGuard, this) &&
@@ -1350,27 +1349,6 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     RS_DEBUG->print("RS_FilterDXFDW::fileExport: can't write file");
     return false;
   }
-  /*RLZ pte*/
-  /*    RS_DEBUG->print("writing tables...");
-      dw->sectionTables();
-      // VPORT:
-      dxf.writeVPort(*dw);
-      dw->tableEnd();
-
-      // VIEW:
-      RS_DEBUG->print("writing views...");
-      dxf.writeView(*dw);
-
-      // UCS:
-      RS_DEBUG->print("writing ucs...");
-      dxf.writeUcs(*dw);
-
-      // Appid:
-      RS_DEBUG->print("writing appid...");
-      dw->tableAppid(1);
-      writeAppid(*dw, "ACAD");
-      dw->tableEnd();
-  */
   return success;
 }
 
@@ -1957,9 +1935,6 @@ void RS_FilterDXFRW::writeHeader(DRW_Header &data) {
   if (!vars.contains("$DWGCODEPAGE")) {
     // RLZ: TODO verify this
     m_codePage = RS_SYSTEM->localeToISO(QLocale::system().name().toLocal8Bit());
-    //        RS_Variable v(
-    //        QString(RS_SYSTEM->localeToISO(QLocale::system().name().toLocal8Bit())),0
-    //        );
     vars.insert(QString("$DWGCODEPAGE"), RS_Variable(m_codePage, 0));
   }
   const auto codePage = vars.value("$DWGCODEPAGE");

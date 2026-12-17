@@ -1,7 +1,7 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Typed offset sources of conics and polylines through DXF and DWG save, reopen and cache promotion.
 
-#include "lc_offsetcurve_hostilefile_fixture.h"
+#include "lc_offsetcurve_cacheimport_fixture.h"
 #include "lc_offsetfiletestsupport.h"
 
 namespace {
@@ -286,19 +286,6 @@ TEST_CASE("typed offset source survives real DXF and DWG file save reopen and se
         *mixedBulgePolylineSource
     };
     const auto app = std::make_shared<DRW_Variant>(1001, std::string("LibreCad"));
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     for (std::size_t i = 0; i < sources.size(); ++i) {
         CAPTURE(i);
         const bool tangentSource = std::visit([](const auto& data) {
@@ -321,7 +308,7 @@ TEST_CASE("typed offset source survives real DXF and DWG file save reopen and se
             REQUIRE(decodedSource);
         }
 
-        const auto verify = [&](const std::filesystem::path &path, const Format& fileFormat,
+        const auto verify = [&](const std::filesystem::path &path, const CacheFormat& fileFormat,
                                 bool secondSave) {
             CAPTURE(fileFormat.suffix);
             const auto captured = f::readCodec(path, fileFormat.dwg);
@@ -379,7 +366,7 @@ TEST_CASE("typed offset source survives real DXF and DWG file save reopen and se
             }
         };
 
-        for (const auto& fileFormat : formats) {
+        for (const auto& fileFormat : cacheFormats) {
 #ifndef DWGSUPPORT
             if (fileFormat.dwg) continue;
 #endif

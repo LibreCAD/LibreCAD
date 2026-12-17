@@ -302,92 +302,43 @@ void RS_FilterDXFRW::writeObjects() {
         return static_cast<int>(m_dxfW->remapHandle(parent));
       return 0; // dangling -> owner C
     };
-    for (const auto &record : metadata.suns()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_Sun sun = sunFromMetadata(record);
-      sun.handle = m_dxfW->remapHandle(sun.handle);
-      sun.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeSun(&sun));
-    }
-    for (const auto &record : metadata.scales()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_Scale scale = scaleFromMetadata(record);
-      scale.handle = m_dxfW->remapHandle(scale.handle);
-      scale.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeScale(&scale));
-    }
-    for (const auto &record : metadata.dictionaryVars()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_DictionaryVar dv = dictionaryVarFromMetadata(record);
-      dv.handle = m_dxfW->remapHandle(dv.handle);
-      dv.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeDictionaryVar(&dv));
-    }
-    for (const auto &record : metadata.rasterVariables()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_RasterVariables rv = rasterVariablesFromMetadata(record);
-      rv.handle = m_dxfW->remapHandle(rv.handle);
-      rv.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeRasterVariables(&rv));
-    }
+    const auto writeTypedObjects = [&](const auto &records, auto convert, auto write) {
+      for (const auto &record : records) {
+        if (!emitTyped(record.handle, record.replayState))
+          continue;
+        auto object = convert(record);
+        object.handle = m_dxfW->remapHandle(object.handle);
+        object.parentHandle = resolveOwner(record.parentHandle);
+        noteDxfWrite((m_dxfW->*write)(&object));
+      }
+    };
+    writeTypedObjects(metadata.suns(), sunFromMetadata, &dxfRW::writeSun);
+    writeTypedObjects(metadata.scales(), scaleFromMetadata, &dxfRW::writeScale);
+    writeTypedObjects(metadata.dictionaryVars(),
+                      dictionaryVarFromMetadata, &dxfRW::writeDictionaryVar);
+    writeTypedObjects(metadata.rasterVariables(),
+                      rasterVariablesFromMetadata, &dxfRW::writeRasterVariables);
     // MLEADERSTYLE is a custom object with a CLASS record. This is
     // load-bearing for later MLEADER DXF completion, since MLEADER entities
     // reference these styles by handle.
-    for (const auto &record : metadata.mleaderStyles()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_MLeaderStyle style = mleaderStyleFromMetadata(record);
-      style.handle = m_dxfW->remapHandle(style.handle);
-      style.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeMLeaderStyle(&style));
-    }
+    writeTypedObjects(metadata.mleaderStyles(),
+                      mleaderStyleFromMetadata, &dxfRW::writeMLeaderStyle);
     // SLICE 1: MLINESTYLE (FIXED built-in, no CLASS). DWG read populates only
     // typed metadata; DXF read keeps it in the raw net (so emitTyped dedups by
     // handle). The STANDARD mline style is present in most drawings.
-    for (const auto &record : metadata.mlineStyles()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_MLineStyle style = mlineStyleFromMetadata(record);
-      style.handle = m_dxfW->remapHandle(style.handle);
-      style.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeMLineStyle(&style));
-    }
+    writeTypedObjects(metadata.mlineStyles(), mlineStyleFromMetadata, &dxfRW::writeMLineStyle);
     // LAYOUT is a fixed built-in object. It is typed metadata only on DXF
     // read too, so emit it here and let the prepass materialize ACAD_LAYOUT
     // when the source had a reachable layout dictionary.
-    for (const auto &record : metadata.layouts()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_Layout layout = layoutFromMetadata(record);
-      layout.handle = m_dxfW->remapHandle(layout.handle);
-      layout.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeLayout(&layout));
-    }
+    writeTypedObjects(metadata.layouts(), layoutFromMetadata, &dxfRW::writeLayout);
     // GEODATA is a custom object with a CLASS record. DWG read captures all
     // typed fields, including mesh points/faces, so emit it on DWG->DXF.
-    for (const auto &record : metadata.geoData()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_GeoData gd = geoDataFromMetadata(record);
-      gd.handle = m_dxfW->remapHandle(gd.handle);
-      gd.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeGeoData(&gd));
-    }
+    writeTypedObjects(metadata.geoData(), geoDataFromMetadata, &dxfRW::writeGeoData);
     // SPATIAL_FILTER is a custom object with a CLASS record. The parent is
     // usually an extension dictionary; resolve it through the materialized
     // dictionary set so exported DXF owners are reachable.
-    for (const auto &record : metadata.spatialFilters()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_SpatialFilter sf = spatialFilterFromMetadata(record);
-      sf.handle = m_dxfW->remapHandle(sf.handle);
-      sf.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeSpatialFilter(&sf));
-    }
+    writeTypedObjects(metadata.spatialFilters(),
+                      spatialFilterFromMetadata, &dxfRW::writeSpatialFilter);
     // SORTENTSTABLE is a custom object with entity draw-order references.
     // dxfRW remaps source entity handles to the minted DXF entity handles.
     for (const auto &record : metadata.sortEntsTables()) {
@@ -402,57 +353,18 @@ void RS_FilterDXFRW::writeObjects() {
     }
     // FIELD/FIELDLIST are custom objects. Emit FIELD first so FIELDLIST 330
     // references point at an object that already exists in OBJECTS.
-    for (const auto &record : metadata.fields()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_Field field = fieldFromMetadata(record);
-      field.handle = m_dxfW->remapHandle(field.handle);
-      field.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeField(&field));
-    }
-    for (const auto &record : metadata.fieldLists()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_FieldList fieldList = fieldListFromMetadata(record);
-      fieldList.handle = m_dxfW->remapHandle(fieldList.handle);
-      fieldList.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeFieldList(&fieldList));
-    }
+    writeTypedObjects(metadata.fields(), fieldFromMetadata, &dxfRW::writeField);
+    writeTypedObjects(metadata.fieldLists(), fieldListFromMetadata, &dxfRW::writeFieldList);
     // SLICE 2: WIPEOUTVARIABLES (custom, CLASS registered). Same dedup-vs-raw
     //-net + owner re-attach as the other data-only OBJECTS.
-    for (const auto &record : metadata.wipeoutVariables()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_WipeoutVariables wv = wipeoutVariablesFromMetadata(record);
-      wv.handle = m_dxfW->remapHandle(wv.handle);
-      wv.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeWipeoutVariables(&wv));
-    }
-    for (const auto &record : metadata.pointCloudDefinitions()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_PointCloudDef definition = pointCloudDefinitionFromMetadata(record);
-      definition.handle = m_dxfW->remapHandle(definition.handle);
-      definition.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writePointCloudDef(&definition));
-    }
-    for (const auto &record : metadata.navisworksModelDefinitions()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_NavisworksModelDef definition =
-          navisworksModelDefinitionFromMetadata(record);
-      definition.handle = m_dxfW->remapHandle(definition.handle);
-      definition.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeNavisworksModelDef(&definition));
-    }
-    for (const auto &record : metadata.pointCloudColorMaps()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_PointCloudColorMap colorMap = pointCloudColorMapFromMetadata(record);
-      colorMap.handle = m_dxfW->remapHandle(colorMap.handle);
-      colorMap.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writePointCloudColorMap(&colorMap));
-    }
+    writeTypedObjects(metadata.wipeoutVariables(),
+                      wipeoutVariablesFromMetadata, &dxfRW::writeWipeoutVariables);
+    writeTypedObjects(metadata.pointCloudDefinitions(),
+                      pointCloudDefinitionFromMetadata, &dxfRW::writePointCloudDef);
+    writeTypedObjects(metadata.navisworksModelDefinitions(),
+                      navisworksModelDefinitionFromMetadata, &dxfRW::writeNavisworksModelDef);
+    writeTypedObjects(metadata.pointCloudColorMaps(),
+                      pointCloudColorMapFromMetadata, &dxfRW::writePointCloudColorMap);
     for (const auto &record : metadata.backgrounds()) {
       if (!emitTyped(record.handle, record.replayState))
         continue;
@@ -462,14 +374,7 @@ void RS_FilterDXFRW::writeObjects() {
       noteDxfWrite(m_dxfW->writeBackground(&background,
                                            backgroundRecordName(record.kind)));
     }
-    for (const auto &record : metadata.materials()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_Material material = materialFromMetadata(record);
-      material.handle = m_dxfW->remapHandle(material.handle);
-      material.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeMaterial(&material));
-    }
+    writeTypedObjects(metadata.materials(), materialFromMetadata, &dxfRW::writeMaterial);
     for (const auto &record : metadata.renderSettings()) {
       if (!emitTyped(record.handle, record.replayState))
         continue;
@@ -479,54 +384,13 @@ void RS_FilterDXFRW::writeObjects() {
       noteDxfWrite(m_dxfW->writeRenderSettings(
           &settings, renderSettingsRecordName(record.kind)));
     }
-    for (const auto &record : metadata.sunStudies()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_SunStudy study = sunStudyFromMetadata(record);
-      study.handle = m_dxfW->remapHandle(study.handle);
-      study.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeSunStudy(&study));
-    }
-    for (const auto &record : metadata.motionPaths()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_MotionPath path = motionPathFromMetadata(record);
-      path.handle = m_dxfW->remapHandle(path.handle);
-      path.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeMotionPath(&path));
-    }
-    for (const auto &record : metadata.curvePaths()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_CurvePath path = curvePathFromMetadata(record);
-      path.handle = m_dxfW->remapHandle(path.handle);
-      path.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeCurvePath(&path));
-    }
-    for (const auto &record : metadata.pointPaths()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_PointPath path = pointPathFromMetadata(record);
-      path.handle = m_dxfW->remapHandle(path.handle);
-      path.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writePointPath(&path));
-    }
-    for (const auto &record : metadata.objectPtrs()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_ObjectPtr object = objectPtrFromMetadata(record);
-      object.handle = m_dxfW->remapHandle(object.handle);
-      object.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writeObjectPtr(&object));
-    }
-    for (const auto &record : metadata.partialViewingIndexes()) {
-      if (!emitTyped(record.handle, record.replayState))
-        continue;
-      DRW_PartialViewingIndex index = partialViewingIndexFromMetadata(record);
-      index.handle = m_dxfW->remapHandle(index.handle);
-      index.parentHandle = resolveOwner(record.parentHandle);
-      noteDxfWrite(m_dxfW->writePartialViewingIndex(&index));
-    }
+    writeTypedObjects(metadata.sunStudies(), sunStudyFromMetadata, &dxfRW::writeSunStudy);
+    writeTypedObjects(metadata.motionPaths(), motionPathFromMetadata, &dxfRW::writeMotionPath);
+    writeTypedObjects(metadata.curvePaths(), curvePathFromMetadata, &dxfRW::writeCurvePath);
+    writeTypedObjects(metadata.pointPaths(), pointPathFromMetadata, &dxfRW::writePointPath);
+    writeTypedObjects(metadata.objectPtrs(), objectPtrFromMetadata, &dxfRW::writeObjectPtr);
+    writeTypedObjects(metadata.partialViewingIndexes(),
+                      partialViewingIndexFromMetadata, &dxfRW::writePartialViewingIndex);
     for (const auto &record : metadata.dbColors()) {
       if (!emitTyped(record.handle, record.replayState))
         continue;

@@ -1,7 +1,7 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Typed source caches validated by operation 8 and promoted from DXF and DWG carriers, family by family.
 
-#include "lc_offsetcurve_hostilefile_fixture.h"
+#include "lc_offsetcurve_cacheimport_fixture.h"
 
 TEST_CASE("typed source DXF import materializes only an operation-8 validated cache",
           "[lc-offsetcurve][import-session][typed-source][validation]") {
@@ -351,19 +351,6 @@ TEST_CASE("typed source families promote from real DXF and DWG cache carriers",
         LC_OffsetSourceGeometry{asymmetricRationalSpline(4)},
         LC_OffsetSourceGeometry{asymmetricRationalSpline(6)}
     };
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     std::size_t representativeNativeWriterCases = 0;
     for (std::size_t sourceIndex = 0; sourceIndex < sources.size(); ++sourceIndex) {
         CAPTURE(sourceIndex, static_cast<int>(sources[sourceIndex].kind()));
@@ -400,7 +387,7 @@ TEST_CASE("typed source families promote from real DXF and DWG cache carriers",
             RS_Spline checkedCache{nullptr, expectedCache};
             REQUIRE(checkedCache.validate());
 
-            for (const auto& fileFormat : formats) {
+            for (const auto& fileFormat : cacheFormats) {
                 const auto [lane, dwg, version, formatSuffix] = fileFormat;
                 CAPTURE(formatSuffix);
 #ifndef DWGSUPPORT
@@ -494,9 +481,9 @@ TEST_CASE("typed source families promote from real DXF and DWG cache carriers",
         }
     }
 #ifdef DWGSUPPORT
-    CHECK(representativeNativeWriterCases == 4 * formats.size());
+    CHECK(representativeNativeWriterCases == 4 * cacheFormats.size());
 #else
-    CHECK(representativeNativeWriterCases == 4 * (formats.size() - 2));
+    CHECK(representativeNativeWriterCases == 4 * (cacheFormats.size() - 2));
 #endif
 }
 
@@ -511,19 +498,6 @@ TEST_CASE("high-eccentricity ellipse refuses partial cache promotion across file
         LC_OffsetSourceGeometry{
             RS_EllipseData{{0, 0}, {2, 0}, .2, 0, tau, false}},
         LC_OffsetSourceGeometry{RS_EllipseData{{0, 0}, {2, 0}, .2, 0, 0, true}}};
-
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{
-        {{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
 
     for (std::size_t sourceIndex = 0; sourceIndex < sourceGeometries.size();
          ++sourceIndex) {
@@ -559,7 +533,7 @@ TEST_CASE("high-eccentricity ellipse refuses partial cache promotion across file
             const RS_SplineData firstBranchCache = firstBranch->getData();
             REQUIRE(firstBranch->validate());
 
-            for (const auto& format : formats) {
+            for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                 if (format.dwg)
                     continue;
@@ -646,19 +620,6 @@ TEST_CASE("parabola curvature neighborhood admits only exact single-cache import
     };
     const std::array<double, 6> sourceScales{1.0, 1.0, 1.0, 1e-3, 1e3, 1e12};
 
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     std::size_t promotedCases = 0;
     std::size_t downgradedCases = 0;
     std::size_t parabolaNativeWriterCases = 0;
@@ -710,7 +671,7 @@ TEST_CASE("parabola curvature neighborhood admits only exact single-cache import
             if (shouldPromote) ++promotedCases;
             else ++downgradedCases;
 
-            for (const auto& format : formats) {
+            for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                 if (format.dwg) continue;
 #endif
@@ -821,9 +782,9 @@ TEST_CASE("parabola curvature neighborhood admits only exact single-cache import
     CHECK(promotedCases > 0);
     CHECK(downgradedCases > 0);
 #ifdef DWGSUPPORT
-    CHECK(parabolaNativeWriterCases > formats.size());
+    CHECK(parabolaNativeWriterCases > cacheFormats.size());
 #else
-    CHECK(parabolaNativeWriterCases > formats.size() - 2);
+    CHECK(parabolaNativeWriterCases > cacheFormats.size() - 2);
 #endif
 }
 
@@ -843,19 +804,6 @@ TEST_CASE("closed mixed-bulge polyline promotes only its representable side acro
     sourcePolyline.endPolyline();
     const auto source = LC_OffsetSourceGeometry::capture(sourcePolyline);
     REQUIRE(source);
-
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{
-        {{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
 
     for (const double signedDistance : {-.25, .25}) {
         CAPTURE(signedDistance);
@@ -889,7 +837,7 @@ TEST_CASE("closed mixed-bulge polyline promotes only its representable side acro
         REQUIRE(cacheEntity->validate());
         const RS_SplineData expectedCache = cacheEntity->getData();
 
-        for (const auto& format : formats) {
+        for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
             if (format.dwg)
                 continue;
@@ -1037,20 +985,7 @@ TEST_CASE("closed rounded-polyline erosion cache survives DXF and DWG promotion 
     RS_Spline checked{nullptr, expectedCache};
     REQUIRE(checked.validate());
 
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
+    for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
         if (format.dwg) continue;
 #endif
@@ -1124,19 +1059,6 @@ TEST_CASE("open mixed-bulge polyline promotes complete worker caches across file
     REQUIRE(source);
     REQUIRE(source->kind() == LC_OffsetSourceGeometry::Kind::Polyline);
 
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     LC_OffsetWorkerClient generationWorker;
     qint64 nextRequestId = 1;
     std::size_t multiBranchPromotions = 0;
@@ -1209,7 +1131,7 @@ TEST_CASE("open mixed-bulge polyline promotes complete worker caches across file
         RS_Spline cacheCheck{nullptr, expectedCache};
         REQUIRE(cacheCheck.validate());
 
-        for (const auto& format : formats) {
+        for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
             if (format.dwg) continue;
 #endif
@@ -1330,19 +1252,6 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
     namespace req = LC_OffsetWorkerRequest;
     namespace result = LC_OffsetWorkerResult;
 
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     struct Case {
         double bulge;
         bool translated;
@@ -1436,7 +1345,7 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
             drawing.addEntity(spline);
         }
 
-        for (const Format& fileFormat : formats) {
+        for (const CacheFormat& fileFormat : cacheFormats) {
 #ifndef DWGSUPPORT
             if (fileFormat.dwg) continue;
 #endif
@@ -1499,19 +1408,6 @@ TEST_CASE("control-point spline-points source promotes through DXF and DWG impor
     LC_SplinePointsData controlPoints{false, false};
     controlPoints.useControlPoints = true;
     controlPoints.controlPoints = {{0, 0}, {1, 1}, {2, 0}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     for (const double signedDistance : {-.4, -.1, .1, .4}) {
       CAPTURE(signedDistance);
       const LC_OffsetSourceDefinition definition{
@@ -1536,7 +1432,7 @@ TEST_CASE("control-point spline-points source promotes through DXF and DWG impor
       const RS_SplineData expectedCache = expectedSpline->getData();
       REQUIRE(expectedSpline->validate());
 
-      for (const auto& fileFormat : formats) {
+      for (const auto& fileFormat : cacheFormats) {
         const auto [lane, dwg, version, formatSuffix] = fileFormat;
 #ifndef DWGSUPPORT
         if (dwg) continue;
@@ -1630,17 +1526,6 @@ TEST_CASE("hyperbola curvature-neighborhood imports follow topology across scale
         LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true},
         LC_HyperbolaData{{0, 0}, {3, 0}, .05, -.4, .4, false},  LC_HyperbolaData{{0, 0}, {3, 0}, .05, .4, -.4, false},
         LC_HyperbolaData{{0, 0}, {3, 0}, .05, -.4, .4, true},   LC_HyperbolaData{{0, 0}, {3, 0}, .05, .4, -.4, true}};
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{{Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-                                         {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-                                         {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-                                         {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-                                         {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     constexpr std::array<double, 4> scales{1e-3, 1.0, 1e3, 1e12};
     std::size_t promotedSettings = 0;
     std::size_t downgradedSettings = 0;
@@ -1695,7 +1580,7 @@ TEST_CASE("hyperbola curvature-neighborhood imports follow topology across scale
                     ++downgradedByScale[scaleIndex];
                 }
 
-                for (const auto& format : formats) {
+                for (const auto& format : cacheFormats) {
 #ifndef DWGSUPPORT
                     if (format.dwg)
                         continue;
