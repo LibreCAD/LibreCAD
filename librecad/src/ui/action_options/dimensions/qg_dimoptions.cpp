@@ -220,7 +220,7 @@ void QG_DimOptions::insertSign(const QString &c) const {
     if (ui->leLabel->text().isEmpty()) {
         // An explicit label replaces the measurement unless it contains <>.
         const QString format = c == QChar(0x00B0) ? QStringLiteral("<>%1") : QStringLiteral("%1<>");
-        ui->leLabel->setText(format.arg(c));
+        ui->leLabel->insert(format.arg(c));
     }
     else {
         ui->leLabel->insert(c);

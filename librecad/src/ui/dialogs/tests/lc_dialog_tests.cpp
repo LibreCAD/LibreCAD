@@ -38,6 +38,7 @@
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
+#include "qg_dimensionlabeleditor.h"
 #include "qg_dimoptions.h"
 #include "rs_actiondimaligned.h"
 #include "lc_dialog.h"
@@ -202,7 +203,8 @@ TEST_CASE("A dimension symbol keeps an automatic measurement", "[gui][dialog][di
     symbols->setCurrentText(QStringLiteral("⌀"));
     symbols->textActivated(symbols->currentText());
     CHECK(f.m_action->getText() == QStringLiteral("⌀<>"));
-    label->clear();
+    label->undo();
+    CHECK(label->text().isEmpty());
     symbols->setCurrentText(QStringLiteral("°"));
     symbols->textActivated(symbols->currentText());
     CHECK(f.m_action->getText() == QStringLiteral("<>°"));
@@ -212,6 +214,24 @@ TEST_CASE("A dimension symbol keeps an automatic measurement", "[gui][dialog][di
     symbols->setCurrentText(QStringLiteral("±"));
     symbols->textActivated(symbols->currentText());
     CHECK(f.m_action->getText() == QStringLiteral("A± B"));
+}
+
+TEST_CASE("Dimension properties keep the value when inserting symbols", "[gui][dialog][dimension][1554]") {
+    (void)lc::test::application();
+    QG_DimensionLabelEditor editor;
+    auto* symbols = editor.findChild<QComboBox*>("cbSymbol");
+    REQUIRE(symbols != nullptr);
+
+    const int degrees = symbols->findText(QStringLiteral("°"), Qt::MatchStartsWith);
+    REQUIRE(degrees >= 0);
+    symbols->setCurrentIndex(degrees);
+    symbols->textActivated(symbols->currentText());
+    CHECK(editor.getLabel() == QStringLiteral("<>°"));
+    editor.setLabel({});
+    symbols->textActivated(symbols->currentText());
+    CHECK(editor.getLabel() == QStringLiteral("<>°"));
+    editor.insertSign(QStringLiteral("±"));
+    CHECK(editor.getLabel() == QStringLiteral("±<>°"));
 }
 
 TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][numeric]") {
