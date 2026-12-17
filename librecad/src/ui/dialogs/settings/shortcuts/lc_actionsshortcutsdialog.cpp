@@ -65,6 +65,9 @@ LC_ActionsShortcutsDialog::LC_ActionsShortcutsDialog(QWidget* parent, LC_ActionG
     connect(findShortcut, &QShortcut::activated, ui->leFilter, &QLineEdit::selectAll);
 
     ui->leFilter->setFocus();
+    auto policy = ui->gbShortcut->sizePolicy();
+    policy.setRetainSizeWhenHidden(true);
+    ui->gbShortcut->setSizePolicy(policy);
     ui->gbShortcut->setVisible(false);
 }
 

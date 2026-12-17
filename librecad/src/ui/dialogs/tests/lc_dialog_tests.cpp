@@ -32,8 +32,10 @@
 #include <QLocale>
 #include <QMouseEvent>
 #include <QSpinBox>
+#include <QTreeView>
 #include <QVBoxLayout>
 
+#include "lc_actiongroup.h"
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
@@ -142,6 +144,30 @@ TEST_CASE("Find selects the shortcut dialog's filter text", "[gui][dialog][short
     click(*filter);
     CHECK(filter->hasFocus());
     CHECK_FALSE(filter->hasSelectedText());
+}
+
+TEST_CASE("Selecting a shortcut category leaves the tree the same height", "[gui][dialog][shortcuts][2388]") {
+    (void)lc::test::application();
+    LC_ActionGroupManager actions(nullptr);
+    LC_ActionGroup group(&actions, "draw", "Draw", "Draw", nullptr);
+    group.addAction("Line")->setObjectName("DrawLine");
+    LC_ActionsShortcutsDialog dialog(nullptr, &actions);
+    auto* tree = dialog.findChild<QTreeView*>("tvMappingsTree");
+    auto* editor = dialog.findChild<QWidget*>("gbShortcut");
+    REQUIRE(tree != nullptr);
+    REQUIRE(editor != nullptr);
+    dialog.show();
+    QApplication::processEvents();
+
+    const auto category = tree->model()->index(0, 0);
+    tree->setCurrentIndex(tree->model()->index(0, 0, category));
+    QApplication::processEvents();
+    REQUIRE(editor->isVisible());
+    const int height = tree->height();
+    tree->setCurrentIndex(category);
+    QApplication::processEvents();
+    CHECK_FALSE(editor->isVisible());
+    CHECK(tree->height() == height);
 }
 
 TEST_CASE("Dialog spin boxes select their numeric value on a focusing click", "[gui][dialog][numeric]") {
