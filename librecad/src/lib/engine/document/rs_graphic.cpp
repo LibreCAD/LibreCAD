@@ -917,6 +917,9 @@ namespace {
         RS_Vector min;
         RS_Vector max;
 
+        RS_Vector size() const { return max - min; }
+        RS_Vector center() const { return min + size() * 0.5; }
+
         void include(const RS_EntityContainer& container, const QSet<const RS_Layer*>& excluded) {
             for (const auto* entity : container) {
                 if (!entity || excluded.contains(entity->getLayer(false)) || !entity->isVisible()) {
@@ -935,10 +938,11 @@ namespace {
         }
     };
 
-    PrintBounds printBounds(RS_Graphic& graphic) {
+    PrintBounds printBounds(const RS_Graphic& graphic) {
         // Keep the drawing's cached borders (used for zooming) intact.
         QSet<const RS_Layer*> excluded;
-        for (const auto* layer : *graphic.getLayerList()) {
+        for (unsigned i = 0; i < graphic.countLayers(); ++i) {
+            const auto* layer = graphic.layerAt(i);
             if (layer && (!layer->isPrint() || layer->isConstruction())) {
                 excluded.insert(layer);
             }
@@ -956,9 +960,16 @@ namespace {
         const RS_Vector paperSize = plot->getPrintAreaSize(graphic.getUnit() != 0u);
         const RS_Vector paperMin{plot->getMarginLeftInUnits(), plot->getMarginBottomInUnits()};
         const RS_Vector paperCenter = paperMin + paperSize * 0.5;
-        const RS_Vector drawingCenter = bounds.min + (bounds.max - bounds.min) * 0.5;
-        graphic.setPaperInsertionBase(paperCenter - drawingCenter * plot->getPaperScale());
+        graphic.setPaperInsertionBase(paperCenter - bounds.center() * plot->getPaperScale());
     }
+}
+
+RS_Vector RS_Graphic::getPrintSize() const {
+    return printBounds(*this).size();
+}
+
+RS_Vector RS_Graphic::getPrintCenter() const {
+    return printBounds(*this).center();
 }
 
 /**
@@ -975,7 +986,7 @@ void RS_Graphic::centerToPage() {
 bool RS_Graphic::fitToPage() {
     const RS_Vector printSize = m_plotSettings->getPrintAreaSize(false);
     const auto bounds = printBounds(*this);
-    RS_Vector graphicSize = bounds.max - bounds.min;
+    RS_Vector graphicSize = bounds.size();
     if (std::abs(graphicSize.x) < RS_TOLERANCE) {
         graphicSize.x = 10.;
     }

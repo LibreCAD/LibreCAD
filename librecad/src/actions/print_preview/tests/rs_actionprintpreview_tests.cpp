@@ -44,6 +44,7 @@
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_graphicview.h"
+#include "rs_layer.h"
 #include "rs_line.h"
 #include "rs_settings.h"
 
@@ -168,6 +169,72 @@ TEST_CASE("automatic print preview fits once after loading options",
     CHECK(action->getScale() == Catch::Approx(expectedScale));
     CHECK(action->getScale() != Catch::Approx(0.125));
     CHECK(graphic.isModified());
+}
+
+TEST_CASE("Scale and page counts follow the printable drawing after Fit", "[print_preview][issue1355]") {
+    (void)application();
+    SettingGuard fixed{RS_SETTINGS, "ActionFilePrintPreview", "PrintScaleFixed"};
+    fixed.set(false);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    auto* plot = graphic.getPlotSettings();
+    plot->setDrawingPaperSize({100., 100.});
+    plot->setMarginsInMm(0., 0., 0., 0.);
+    auto* line = new RS_Line(&graphic, RS_Vector{20., 10.}, RS_Vector{120., 60.});
+    graphic.addEntity(line);
+    auto* guides = new RS_Layer("Guides");
+    graphic.addLayer(guides);
+    guides->setPrint(false);
+    auto* guide = new RS_Line(&graphic, RS_Vector{1020., 910.}, RS_Vector{1120., 960.});
+    guide->setLayer(guides);
+    graphic.addEntity(guide);
+    graphic.calculateBorders();
+
+    PrintPreviewTestView view;
+    view.setDocument(&graphic);
+    LC_ActionContext context;
+    context.setDocumentAndView(&graphic, &view);
+    RS_ActionPrintPreview action(&context);
+    action.loadOptions();
+    REQUIRE(action.getScale() == Catch::Approx(1.));
+    const RS_Vector center{70., 35.};
+    REQUIRE(graphic.getPaperInsertionBase() + center == RS_Vector(50., 50.));
+
+    SECTION("Fit shows the printable drawing in the middle of the preview") {
+        const auto* viewport = view.getViewPort();
+        CHECK(viewport->toGuiX(center.x) == Catch::Approx(view.getWidth() / 2.).margin(1.));
+        CHECK(viewport->toGuiY(center.y) == Catch::Approx(view.getHeight() / 2.).margin(1.));
+    }
+    SECTION("Changing scale preserves a manual offset from the page center") {
+        graphic.setPaperInsertionBase(graphic.getPaperInsertionBase() + RS_Vector{3., 5.});
+        REQUIRE(action.setScale(0.5, false));
+        CHECK(graphic.getPaperInsertionBase() + center * action.getScale() == RS_Vector(53., 55.));
+    }
+    SECTION("Automatic page counts exclude the guide") {
+        action.calcPagesNum(true);
+        CHECK(action.getPagesNumHorizontal() == 1);
+        CHECK(action.getPagesNumVertical() == 1);
+    }
+    SECTION("Fitting to two pages across") {
+        action.setPagesNumHorizontal(2);
+        CHECK(action.getPagesNumVertical() == 1);
+        CHECK(action.getScale() == Catch::Approx(200. / 105.));
+    }
+    SECTION("Fitting to two pages down") {
+        action.setPagesNumVertical(2);
+        CHECK(action.getPagesNumHorizontal() == 4);
+        CHECK(action.getScale() == Catch::Approx(200. / 55.));
+    }
+    SECTION("A vertical line needs just one column even after tiling") {
+        line->setEndpoint({20., 60.});
+        graphic.calculateBorders();
+        action.setPagesNum(3, 2);
+        action.setPagesNumVertical(2);
+        CHECK(action.getPagesNumHorizontal() == 1);
+        CHECK(action.getScale() == Catch::Approx(200. / 55.));
+    }
+    CHECK(graphic.getSize() == RS_Vector(1100., 950.));
 }
 
 TEST_CASE("Unlocked print preview retains explicit edits until Fit", "[print_preview][issue3358]") {
