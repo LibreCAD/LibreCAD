@@ -957,7 +957,7 @@ namespace {
 
     void centerOnPage(RS_Graphic& graphic, const PrintBounds& bounds) {
         const auto* plot = graphic.getPlotSettings();
-        const RS_Vector paperSize = plot->getPrintAreaSize(graphic.getUnit() != 0u);
+        const RS_Vector paperSize = plot->getPrintAreaSize(true);
         const RS_Vector paperMin{plot->getMarginLeftInUnits(), plot->getMarginBottomInUnits()};
         const RS_Vector paperCenter = paperMin + paperSize * 0.5;
         graphic.setPaperInsertionBase(paperCenter - bounds.center() * plot->getPaperScale());
@@ -987,11 +987,9 @@ bool RS_Graphic::fitToPage() {
     const RS_Vector printSize = m_plotSettings->getPrintAreaSize(false);
     const auto bounds = printBounds(*this);
     RS_Vector graphicSize = bounds.size();
-    if (std::abs(graphicSize.x) < RS_TOLERANCE) {
-        graphicSize.x = 10.;
-    }
-    if (std::abs(graphicSize.y) < RS_TOLERANCE) {
-        graphicSize.y = 10.;
+    // A horizontal or vertical line needs only its nonzero span to set the scale.
+    if (graphicSize.x <= RS_TOLERANCE && graphicSize.y <= RS_TOLERANCE) {
+        graphicSize = {10., 10.};
     }
     double scaleX = RS_MAXDOUBLE;
     double scaleY = RS_MAXDOUBLE;

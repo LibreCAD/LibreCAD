@@ -234,6 +234,26 @@ TEST_CASE("Scale and page counts follow the printable drawing after Fit", "[prin
         CHECK(action.getPagesNumHorizontal() == 1);
         CHECK(action.getScale() == Catch::Approx(200. / 55.));
     }
+    SECTION("A short printable line fits against the axis with a span") {
+        SECTION("vertical") {
+            line->setEndpoint({20., 10.5});
+        }
+        SECTION("horizontal") {
+            line->setEndpoint({20.5, 10.});
+        }
+        graphic.calculateBorders();
+        action.fit();
+        CHECK(action.getScale() == Catch::Approx(200.));
+        const RS_Vector midpoint = (line->getStartpoint() + line->getEndpoint()) * 0.5;
+        CHECK(graphic.getPaperInsertionBase() + midpoint * action.getScale() == RS_Vector(50., 50.));
+    }
+    SECTION("Unitless drawings center on the entire tile grid") {
+        graphic.setUnit(RS2::None);
+        plot->setDrawingPaperSize({100., 100.});
+        action.setPagesNumHorizontal(2);
+        CHECK_FALSE(plot->isBiggerThanPaper({100., 50.}));
+        CHECK(graphic.getPaperInsertionBase() + center * action.getScale() == RS_Vector(100., 50.));
+    }
     CHECK(graphic.getSize() == RS_Vector(1100., 950.));
 }
 
