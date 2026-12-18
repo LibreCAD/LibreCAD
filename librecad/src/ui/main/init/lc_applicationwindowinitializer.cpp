@@ -23,6 +23,8 @@
 
 #include <QMdiArea>
 #include <QMdiSubWindow>
+#include <QApplication>
+#include <QToolBar>
 
 #include "lc_action_options_manager.h"
 #include "lc_actionfactory.h"
@@ -118,11 +120,28 @@ void LC_ApplicationWindowInitializer::initActionOptionsManager(){
     m_appWin->m_actionOptionsManager = new LC_ActionOptionsManager(m_appWin, m_appWin->m_toolOptionsToolbar, snapOptionsHolder);
     const LC_OptionsWidgetsHolder* optionsWidgetsHolder = m_appWin->m_actionOptionsManager->getActionOptionWidgetHolder();
     connect(m_appWin, &QC_ApplicationWindow::currentActionIconChanged, optionsWidgetsHolder, &LC_OptionsWidgetsHolder::setCurrentQAction);
+     if (m_appWin->m_toolOptionsToolbar != nullptr && m_appWin->m_commandWidget != nullptr) {
+        QObject::connect(m_appWin->m_toolOptionsToolbar, &QToolBar::visibilityChanged,
+                         m_appWin, [appWin = m_appWin](bool visible) {
+                             if (visible || QApplication::closingDown()) {
+                                 return;
+                             }
+                             if (QApplication::activeModalWidget() != nullptr ||
+                                 QApplication::activePopupWidget() != nullptr) {
+                                 return;
+                             }
+                             if (appWin->m_commandWidget != nullptr &&
+                                 appWin->m_commandWidget->isVisible()) {
+                                 appWin->m_commandWidget->focusWidget();
+                             }
+                         });
+    }
 }
 
 void LC_ApplicationWindowInitializer::initPropertySheetWidget() {
     const LC_PropertySheetWidget* propertySheetWidget = m_appWin->getPropertySheetWidget();
     connect(m_appWin, &QC_ApplicationWindow::currentActionIconChanged, propertySheetWidget, &LC_PropertySheetWidget::setCurrentQAction);
+   
 }
 
 void LC_ApplicationWindowInitializer::initActionFactory() const {
