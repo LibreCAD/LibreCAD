@@ -1086,30 +1086,8 @@ LC_CurveOffsetStatus trimBranches(const OffsetSource& source, const SourceScale&
             LC_IntersectionOptions fallbackQuery = query;
             fallbackQuery.maxBoxPairs = remainingPairs;
             LC_IntersectionResult fallback = findIntersections(full, fallbackQuery);
-            const auto addWork = [](LC_IntersectionWorkStats& into, const LC_IntersectionWorkStats& from) {
-                into.candidateBoxPairs += from.candidateBoxPairs;
-                into.refinementBoxPairs += from.refinementBoxPairs;
-                into.certificateBoxPairs += from.certificateBoxPairs;
-                into.totalBoxPairs += from.totalBoxPairs;
-                into.generatedLeaves += from.generatedLeaves;
-                into.generatedItems += from.generatedItems;
-                into.deepestPreparation = std::max(into.deepestPreparation, from.deepestPreparation);
-                into.deepestPairRefinement = std::max(into.deepestPairRefinement, from.deepestPairRefinement);
-                into.deepestOrderingRefinement = std::max(into.deepestOrderingRefinement, from.deepestOrderingRefinement);
-                into.deepestRootRefinement = std::max(into.deepestRootRefinement, from.deepestRootRefinement);
-                into.orderingComparisons += from.orderingComparisons;
-                into.validationSegmentVisits += from.validationSegmentVisits;
-                into.validationNextCalls += from.validationNextCalls;
-                into.orientedProjectionExclusions += from.orientedProjectionExclusions;
-                into.bvhUnanchoredPairs += from.bvhUnanchoredPairs;
-                into.bvhDisjointPairs += from.bvhDisjointPairs;
-                into.bvhMonotonePathPrunes += from.bvhMonotonePathPrunes;
-                into.bvhLeafCandidates += from.bvhLeafCandidates;
-                into.bvhExpandedPairs += from.bvhExpandedPairs;
-                into.bvhInterruptedPairs += from.bvhInterruptedPairs;
-            };
-            addWork(fallback.work, offsetWork);
-            addWork(fallback.work, capWork);
+            fallback.work.accumulate(offsetWork);
+            fallback.work.accumulate(capWork);
             if (!fallback.hasFailureDomain && capHasFailureDomain) {
                 fallback.hasFailureDomain = true;
                 fallback.failureDomain = capFailure;

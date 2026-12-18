@@ -13892,6 +13892,18 @@ TEST_CASE("RS_FilterDXFRW remaps BLOCKREPRESENTATIONDATA common references",
                               RS2::FormatDWG2013));
   }
 
+  const bool saveAgain = GENERATE(false, true);
+  CAPTURE(saveAgain);
+  if (saveAgain) {
+    RS_Graphic reopened;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, QString::fromStdString(path),
+                              RS2::FormatDWG));
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(reopened, QString::fromStdString(path),
+                              RS2::FormatDWG2013));
+  }
+
   RS_Graphic imported;
   {
     RS_FilterDXFRW filter;

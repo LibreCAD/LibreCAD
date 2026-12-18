@@ -559,6 +559,12 @@ void RS_FilterDXFRW::DwgObjectWriter::write() {
       ++blockedReplaced;
       continue;
     }
+    if (nativeBlockRepresentationHandles.count(record.handle) != 0 &&
+        isBlockRepresentationDataRawObject(record)) {
+      hasBlockedReplay = true;
+      ++blockedReplaced;
+      continue;
+    }
     if (nativeSectionHandles.count(record.handle) != 0 &&
         isSectionRawObject(record)) {
       hasBlockedReplay = true;

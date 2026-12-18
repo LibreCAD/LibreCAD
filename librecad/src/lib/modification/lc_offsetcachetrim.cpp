@@ -222,16 +222,7 @@ struct Context {
             delta.totalBoxPairs > limits.maxBoxPairs - work.intersections.totalBoxPairs ||
             delta.generatedLeaves > limits.maxLeaves - work.intersections.generatedLeaves ||
             delta.orderingComparisons > comparisonsLeft()) { fail(Refusal::LimitExceeded); }
-        auto& s = work.intersections;
-#define LC_TRIM_ADD(field) s.field += delta.field
-        LC_TRIM_ADD(candidateBoxPairs); LC_TRIM_ADD(refinementBoxPairs); LC_TRIM_ADD(certificateBoxPairs);
-        LC_TRIM_ADD(totalBoxPairs); LC_TRIM_ADD(generatedLeaves); LC_TRIM_ADD(generatedItems);
-        LC_TRIM_ADD(orderingComparisons); LC_TRIM_ADD(validationSegmentVisits); LC_TRIM_ADD(validationNextCalls);
-#undef LC_TRIM_ADD
-        s.deepestPreparation = std::max(s.deepestPreparation, delta.deepestPreparation);
-        s.deepestPairRefinement = std::max(s.deepestPairRefinement, delta.deepestPairRefinement);
-        s.deepestOrderingRefinement = std::max(s.deepestOrderingRefinement, delta.deepestOrderingRefinement);
-        s.deepestRootRefinement = std::max(s.deepestRootRefinement, delta.deepestRootRefinement);
+        work.intersections.accumulate(delta);
     }
     LC_IntersectionOptions options(std::size_t anchors) const {
         LC_IntersectionOptions o;
@@ -2158,18 +2149,7 @@ void addWork(Work& to, const Work& from) {
     LC_TRIM_WORK_ADD(kernelItems); LC_TRIM_WORK_ADD(kernelComparisons);
     LC_TRIM_WORK_ADD(outputSpans); LC_TRIM_WORK_ADD(outputControls); LC_TRIM_WORK_ADD(outputKnots);
 #undef LC_TRIM_WORK_ADD
-    auto& a = to.intersections; const auto& b = from.intersections;
-#define LC_TRIM_INTERSECTION_ADD(field) a.field += b.field
-    LC_TRIM_INTERSECTION_ADD(candidateBoxPairs); LC_TRIM_INTERSECTION_ADD(refinementBoxPairs);
-    LC_TRIM_INTERSECTION_ADD(certificateBoxPairs); LC_TRIM_INTERSECTION_ADD(totalBoxPairs);
-    LC_TRIM_INTERSECTION_ADD(generatedLeaves); LC_TRIM_INTERSECTION_ADD(generatedItems);
-    LC_TRIM_INTERSECTION_ADD(orderingComparisons); LC_TRIM_INTERSECTION_ADD(validationSegmentVisits);
-    LC_TRIM_INTERSECTION_ADD(validationNextCalls);
-#undef LC_TRIM_INTERSECTION_ADD
-    a.deepestPreparation = std::max(a.deepestPreparation, b.deepestPreparation);
-    a.deepestPairRefinement = std::max(a.deepestPairRefinement, b.deepestPairRefinement);
-    a.deepestOrderingRefinement = std::max(a.deepestOrderingRefinement, b.deepestOrderingRefinement);
-    a.deepestRootRefinement = std::max(a.deepestRootRefinement, b.deepestRootRefinement);
+    to.intersections.accumulate(from.intersections);
     if (from.hasIntersectionFailureDomain) {
         to.hasIntersectionFailureDomain = true;
         to.intersectionFailureDomain = from.intersectionFailureDomain;

@@ -985,6 +985,10 @@ TEST_CASE("Cache trim edits the picked disconnected component and retains every 
         CAPTURE(pick.x, pick.y, selectedSpan, static_cast<int>(result.refusal));
         REQUIRE(result.refusal == Trim::Refusal::None);
         CHECK(result.work.failureStage == Trim::Stage::None);
+        const auto& work = result.work.intersections;
+        REQUIRE(work.candidateBoxPairs > 0);
+        CHECK(work.bvhUnanchoredPairs + work.bvhDisjointPairs + work.bvhMonotonePathPrunes +
+              work.bvhLeafCandidates + work.bvhExpandedPairs + work.bvhInterruptedPairs == work.candidateBoxPairs);
         REQUIRE(result.fragments.size() == 2);
         REQUIRE(result.roots.size() == 1);
         CHECK(result.fragmentCount == 2);

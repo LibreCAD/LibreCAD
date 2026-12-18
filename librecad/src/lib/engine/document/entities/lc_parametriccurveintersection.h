@@ -242,6 +242,29 @@ struct LC_IntersectionWorkStats {
     std::size_t bvhExpandedPairs{0};
     std::size_t bvhInterruptedPairs{0};
 
+    void accumulate(const LC_IntersectionWorkStats& from) {
+        candidateBoxPairs += from.candidateBoxPairs;
+        refinementBoxPairs += from.refinementBoxPairs;
+        certificateBoxPairs += from.certificateBoxPairs;
+        totalBoxPairs += from.totalBoxPairs;
+        generatedLeaves += from.generatedLeaves;
+        generatedItems += from.generatedItems;
+        deepestPreparation = std::max(deepestPreparation, from.deepestPreparation);
+        deepestPairRefinement = std::max(deepestPairRefinement, from.deepestPairRefinement);
+        deepestOrderingRefinement = std::max(deepestOrderingRefinement, from.deepestOrderingRefinement);
+        deepestRootRefinement = std::max(deepestRootRefinement, from.deepestRootRefinement);
+        orderingComparisons += from.orderingComparisons;
+        validationSegmentVisits += from.validationSegmentVisits;
+        validationNextCalls += from.validationNextCalls;
+        orientedProjectionExclusions += from.orientedProjectionExclusions;
+        bvhUnanchoredPairs += from.bvhUnanchoredPairs;
+        bvhDisjointPairs += from.bvhDisjointPairs;
+        bvhMonotonePathPrunes += from.bvhMonotonePathPrunes;
+        bvhLeafCandidates += from.bvhLeafCandidates;
+        bvhExpandedPairs += from.bvhExpandedPairs;
+        bvhInterruptedPairs += from.bvhInterruptedPairs;
+    }
+
     unsigned deepest() const {
         return std::max({deepestPreparation, deepestPairRefinement, deepestOrderingRefinement, deepestRootRefinement});
     }
