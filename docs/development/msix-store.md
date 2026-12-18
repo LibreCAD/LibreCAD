@@ -39,10 +39,11 @@ installers, and they are not attached to the `continuous` release. Microsoft
 signs a package after it passes Store certification, so the Store route needs
 no certificate and no private key in GitHub Actions.
 
-Only the **LibreCAD-beta** channel is wired up: every package is built with
-the package name `LibreCAD-beta` and the beta identity. Nothing builds a
-`LibreCAD` (stable) package yet, and no workflow reads the stable variables
-listed below.
+This guide covers **LibreCAD-beta**, built and submitted from `master`.
+The `2.2.1` branch builds **LibreCAD** (stable) for x64. Its
+[Store workflow](https://github.com/LibreCAD/LibreCAD/blob/2.2.1/.github/workflows/msix-store-submit.yml)
+and [stable guide](https://github.com/LibreCAD/LibreCAD/blob/2.2.1/docs/development/msix-store.md)
+live on that branch.
 
 ## What the package contains
 
@@ -103,10 +104,9 @@ listed below.
 
 ### Partner Center product
 
-Use the LibreCAD Microsoft Partner Center developer account. The
-`LibreCAD-beta` product is reserved; a stable `LibreCAD` product would be a
-separate product with its own identity, so that Windows can install both side
-by side.
+Use the LibreCAD Microsoft Partner Center developer account. `LibreCAD-beta`
+and `LibreCAD` have separate Store identities so Windows can install both
+side by side.
 
 The identity values come from **Product management > Product identity** of the
 product. They are case, space and punctuation sensitive; copy them verbatim:
@@ -137,8 +137,6 @@ values set; a fork that wants a submittable package needs its own.
 | `MICROSOFT_STORE_PUBLISHER` | `build-all.yml` | Package/Identity/Publisher, `CN=<GUID>` |
 | `MICROSOFT_STORE_PUBLISHER_DISPLAY_NAME` | `build-all.yml` | Package/Properties/PublisherDisplayName |
 | `MICROSOFT_STORE_BETA_PRODUCT_ID` | `msix-store-submit.yml` | Store ID of LibreCAD-beta: 12 letters and digits, such as `9NBLGGH4NNS1` |
-| `MICROSOFT_STORE_IDENTITY_NAME` | nothing yet | Package/Identity/Name of a future stable product |
-| `MICROSOFT_STORE_PRODUCT_ID` | nothing yet | Store ID of a future stable product |
 
 `msstore --appId` takes the 12-character Store ID, not the Partner Center
 product GUID; the submit job refuses any other format.
@@ -416,28 +414,6 @@ through the **Submit MSIX to Microsoft Store** workflow below.
   certification, which can take up to three business days. If the commit was
   still being processed when the job stopped waiting, the job warns, and the
   commit can still fail; Partner Center shows the outcome.
-
-### Stable 2.2.1 submissions
-
-The default branch's **Submit stable MSIX to Microsoft Store** workflow
-automatically selects a successful same-repository `2.2.1` branch build for
-the current head, verifies its MSIX packaging job, and submits its bundle to
-the stable product. It retries daily if a previous submission is in progress,
-and skips a version already published or older than a published package.
-The manual stable submission workflow on `2.2.1` remains available for release
-tags and explicit manual operations.
-
-The automatic job uses the `microsoft-store-stable` environment. Its deployment
-branch policy must allow `master` for this workflow, and retain `2.2.1` for
-the manual workflow; existing reviewer protection rules still apply. This
-environment change is separate from merging the workflow. Both workflows use
-the same concurrency group to serialize their Store operations.
-
-The Store CLI checks for a pending submission before upload, but this check
-and the upload are separate operations. A submission created in Partner Center
-or by another external client in between can race the upload. Avoid concurrent
-external submissions. A successful workflow may mean it skipped an existing
-submission; check the job summary and Partner Center for the actual state.
 
 ### What each submission does to the product
 
