@@ -21,6 +21,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QKeyEvent>
 #include <QString>
 
 #include "lc_actiontestsupport.h"
@@ -72,4 +73,33 @@ TEST_CASE("Typed coordinates are not reported as unknown commands", "[gui][comma
     widget.teHistory->clear();
     widget.handleCommand(QString());
     CHECK(widget.teHistory->toPlainText().isEmpty());
+}
+
+TEST_CASE("The keycode command and kc toggle the command widget's menu action", "[gui][command_line][2356]") {
+    (void)lc::test::application();
+    QG_CommandWidget widget(nullptr, nullptr, "command_widget");
+    auto* toggle = widget.findChild<QAction*>("keycode_action");
+    REQUIRE(toggle != nullptr);
+    toggle->setChecked(false);
+
+    widget.handleCommand("keycode");
+    REQUIRE(toggle->isChecked());
+    for (const auto key : QStringLiteral("kc")) {
+        QKeyEvent press(QEvent::KeyPress, key.toUpper().unicode(), Qt::NoModifier, QString(key));
+        QApplication::sendEvent(widget.leCommand, &press);
+    }
+    CHECK_FALSE(toggle->isChecked());
+    CHECK(widget.leCommand->text().isEmpty());
+    widget.leCommand->setText("KC");
+    QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+    QApplication::sendEvent(widget.leCommand, &enter);
+    REQUIRE(toggle->isChecked());
+
+    // Recalling the command must not execute it again.
+    QKeyEvent previous(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+    QApplication::sendEvent(widget.leCommand, &previous);
+    CHECK(widget.leCommand->text() == "KC");
+    CHECK(toggle->isChecked());
+    CHECK_FALSE(widget.teHistory->toPlainText().contains("Unknown command"));
+    toggle->setChecked(false);
 }
