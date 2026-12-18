@@ -3570,6 +3570,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_spline_command_tests
         librecad/src/lib/creation/tests/lc_action_draw_spline_tests.cpp)
+    target_compile_definitions(librecad_spline_command_tests PRIVATE
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+    add_dependencies(librecad_spline_command_tests librecad_test_translations)
     add_librecad_filter_micro_test(
         librecad_draft_lines_tests
         librecad/src/ui/view/tests/qg_graphicview_draft_lines_tests.cpp)
