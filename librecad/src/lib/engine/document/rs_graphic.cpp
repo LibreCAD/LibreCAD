@@ -912,37 +912,60 @@ void RS_Graphic::setPaperInsertionBase(const RS_Vector& p) {
     addVariable("$PINSBASE", p, 10);
 }
 
+namespace {
+    struct PrintBounds {
+        RS_Vector min;
+        RS_Vector max;
+
+        void include(const RS_EntityContainer& container, const QSet<const RS_Layer*>& excluded) {
+            for (const auto* entity : container) {
+                if (!entity || excluded.contains(entity->getLayer(false)) || !entity->isVisible()) {
+                    continue;
+                }
+                // An insert can contain geometry on several layers. Its children
+                // already have the block transform applied.
+                if (entity->rtti() == RS2::EntityInsert) {
+                    include(static_cast<const RS_EntityContainer&>(*entity), excluded);
+                }
+                else if (entity->hasValidBorders()) {
+                    min = RS_Vector::minimum(min, entity->getMin());
+                    max = RS_Vector::maximum(max, entity->getMax());
+                }
+            }
+        }
+    };
+
+    PrintBounds printBounds(RS_Graphic& graphic) {
+        // Keep the drawing's cached borders (used for zooming) intact.
+        QSet<const RS_Layer*> excluded;
+        for (const auto* layer : *graphic.getLayerList()) {
+            if (layer && (!layer->isPrint() || layer->isConstruction())) {
+                excluded.insert(layer);
+            }
+        }
+        if (excluded.isEmpty()) {
+            return {graphic.getMin(), graphic.getMax()};
+        }
+        PrintBounds bounds;
+        bounds.include(graphic, excluded);
+        return bounds;
+    }
+
+    void centerOnPage(RS_Graphic& graphic, const PrintBounds& bounds) {
+        const auto* plot = graphic.getPlotSettings();
+        const RS_Vector paperSize = plot->getPrintAreaSize(graphic.getUnit() != 0u);
+        const RS_Vector paperMin{plot->getMarginLeftInUnits(), plot->getMarginBottomInUnits()};
+        const RS_Vector paperCenter = paperMin + paperSize * 0.5;
+        const RS_Vector drawingCenter = bounds.min + (bounds.max - bounds.min) * 0.5;
+        graphic.setPaperInsertionBase(paperCenter - drawingCenter * plot->getPaperScale());
+    }
+}
+
 /**
  * Centers drawing on page. Affects DXF variable $PINSBASE.
  */
 void RS_Graphic::centerToPage() {
-    const RS_Vector paperSize = m_plotSettings->getPrintAreaSize(getUnit() != 0u);
-    auto graphicSize = getSize();
-    auto graphicMin = getMin();
-    /** avoid zero size, bug#3573158 */
-    if (std::abs(graphicSize.x) < RS_TOLERANCE) {
-        graphicSize.x = 10.;
-        graphicMin.x = -5.;
-    }
-    if (std::abs(graphicSize.y) < RS_TOLERANCE) {
-        graphicSize.y = 10.;
-        graphicMin.y = -5.;
-    }
-
-    const RS_Vector paperMin{
-        m_plotSettings->getMarginLeftInUnits(),
-        m_plotSettings->getMarginBottomInUnits()
-    };
-    // paper printable area center
-    const RS_Vector paperCenter = paperMin + paperSize * 0.5;
-    const double scale = m_plotSettings->getPaperScale();
-    // graphic center
-    const RS_Vector scaledCenter = (graphicMin + graphicSize * 0.5) * scale;
-
-    // align graphic center to the paper center
-    const RS_Vector pinsbase = paperCenter - scaledCenter;
-
-    setPaperInsertionBase(pinsbase);
+    centerOnPage(*this, printBounds(*this));
 }
 
 /**
@@ -951,7 +974,8 @@ void RS_Graphic::centerToPage() {
 // fixme - check margins support in single and tiled modes - looks like they are shown differently
 bool RS_Graphic::fitToPage() {
     const RS_Vector printSize = m_plotSettings->getPrintAreaSize(false);
-    RS_Vector graphicSize = getSize();
+    const auto bounds = printBounds(*this);
+    RS_Vector graphicSize = bounds.max - bounds.min;
     if (std::abs(graphicSize.x) < RS_TOLERANCE) {
         graphicSize.x = 10.;
     }
@@ -976,7 +1000,7 @@ bool RS_Graphic::fitToPage() {
         return false;
     }
     m_plotSettings->setPaperScale(scale);
-    centerToPage();
+    centerOnPage(*this, bounds);
     return true;
 }
 
