@@ -424,10 +424,10 @@ bool LC_DocumentsStorage::saveGraphicAs(RS_Graphic* graphic, const QString &file
     ret = doSave(graphic, filenameIsSame);
 
     if (ret) {
-        // Save was successful, remove old autosave file.
-        QFile autoSaveFile(autosaveFilenameSaved);
-        if (autoSaveFile.exists() && !graphic->isDxfRecoverySourceFile(autosaveFilenameSaved)) {
-            autoSaveFile.remove();
+        // Save As may have turned the old autosave path into the drawing itself.
+        const QFileInfo oldAutosave(autosaveFilenameSaved);
+        if (oldAutosave.exists() && oldAutosave != finfo && !graphic->isDxfRecoverySourceFile(autosaveFilenameSaved)) {
+            QFile::remove(autosaveFilenameSaved);
         }
     } else {
         //do not modify filenames:

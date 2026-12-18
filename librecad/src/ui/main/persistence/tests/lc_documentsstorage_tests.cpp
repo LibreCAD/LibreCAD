@@ -926,6 +926,44 @@ TEST_CASE("A drawing opened from DXF is saved as DXF", "[documentsstorage][save]
     CHECK(hasEditedLine(reopened));
 }
 
+TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
+          "[documentsstorage][save][autosave][save-as-destination]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    const QString source = dir.filePath("drawing.dxf");
+    writeDxf(source);
+    const QByteArray original = contents(source);
+    RS_Graphic graphic;
+    open(storage, graphic, source);
+    const QString destination = graphic.getAutoSaveFileName();
+    REQUIRE(destination == dir.filePath("#drawing.dxf"));
+
+    SECTION("before the first autosave") {
+        REQUIRE_FALSE(QFile::exists(destination));
+        storage.m_answer = destination;
+    }
+    SECTION("replacing an autosave through another spelling of its path") {
+        graphic.setModified(true);
+        QString written;
+        REQUIRE(storage.autoSaveDocument(&graphic, nullptr, written));
+        REQUIRE(written == destination);
+        storage.m_answer = dir.path() + "/./#drawing.dxf";
+    }
+
+    edit(graphic);
+    bool cancelled = false;
+    REQUIRE(storage.saveDocumentAs(&graphic, nullptr, cancelled));
+    REQUIRE_FALSE(cancelled);
+    CHECK_FALSE(graphic.isModified());
+    CHECK(contents(source) == original);
+    REQUIRE(QFile::exists(destination));
+    RS_Graphic reopened;
+    open(storage, reopened, destination);
+    CHECK(hasEditedLine(reopened));
+}
+
 // The preferences dialog read the suffix with another default than Save, and
 // RS_Settings keeps the default of whichever reads first.
 // NOLINTNEXTLINE(readability-identifier-naming)
