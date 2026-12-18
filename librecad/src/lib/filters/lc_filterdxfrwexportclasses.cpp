@@ -493,8 +493,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawMLeaderStyle(metadata, record.handle,
-                                       m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isMLeaderStyleRawObject)) {
         continue;
       }
       DRW_MLeaderStyle style = mleaderStyleFromMetadata(record);
@@ -511,8 +512,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawMaterial(metadata, record.handle,
-                                   m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isMaterialRawObject)) {
         continue;
       }
       DRW_Material material = materialFromMetadata(record);
@@ -571,8 +573,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawBackground(metadata, record.handle,
-                                     m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isBackgroundRawObject)) {
         continue;
       }
       DRW_Background background = backgroundFromMetadata(record);
@@ -590,8 +593,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawSunStudy(metadata, record.handle,
-                                   m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isSunStudyRawObject)) {
         continue;
       }
       DRW_SunStudy study = sunStudyFromMetadata(record);
@@ -609,8 +613,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawMotionPath(metadata, record.handle,
-                                     m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isMotionPathRawObject)) {
         continue;
       }
       DRW_MotionPath path = motionPathFromMetadata(record);
@@ -628,8 +633,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawCurvePath(metadata, record.handle,
-                                    m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isCurvePathRawObject)) {
         continue;
       }
       DRW_CurvePath path = curvePathFromMetadata(record);
@@ -647,8 +653,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawPointPath(metadata, record.handle,
-                                    m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isPointPathRawObject)) {
         continue;
       }
       DRW_PointPath path = pointPathFromMetadata(record);
@@ -666,8 +673,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawObjectPtr(metadata, record.handle,
-                                    m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isObjectPtrRawObject)) {
         continue;
       }
       DRW_ObjectPtr object = objectPtrFromMetadata(record);
@@ -685,8 +693,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawPartialViewingIndex(metadata, record.handle,
-                                              m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isPartialViewingIndexRawObject)) {
         continue;
       }
       DRW_PartialViewingIndex index = partialViewingIndexFromMetadata(record);
@@ -723,8 +732,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawVisualStyle(metadata, record.handle,
-                                      m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isVisualStyleRawObject)) {
         continue;
       }
       DRW_VisualStyle style = visualStyleFromMetadata(record);
@@ -927,8 +937,9 @@ void RS_FilterDXFRW::writeDwgClasses() {
       if (record.replayState !=
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
           record.handle == 0 ||
-          hasReplayableRawSpatialIndex(metadata, record.handle,
-                                       m_dwgW->getVersion())) {
+          hasReplayableRawObject(
+              metadata, record.handle, m_dwgW->getVersion(),
+              isSpatialIndexRawObject)) {
         continue;
       }
       DRW_SpatialIndex si = spatialIndexFromMetadata(record);

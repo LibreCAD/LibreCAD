@@ -58,6 +58,9 @@ private:
 
   bool prepareNativeObjects();
   void writeFixedObjects();
+  template <typename Object>
+  void writeTypedObject(std::uint32_t sourceHandle, Object &object,
+                        bool (dwgRW::*writeObject)(Object *), int &count);
   void writeClassObjects();
   void writeClassIndexes();
   void writeDictionariesAndFields();

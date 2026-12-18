@@ -43,22 +43,6 @@ void overlayActivePlotSettings(DRW_PlotSettings &target,
   target.paperImageOriginY = source.getPaperImageOriginY();
 }
 
-bool hasReplayableRawVbaProject(const LC_DwgAdvancedMetadata &metadata,
-                                std::uint32_t handle,
-                                DRW::Version targetVersion) {
-  if (handle == 0)
-    return false;
-  for (const auto &record : metadata.rawObjects()) {
-    if (record.handle == handle && record.version == targetVersion &&
-        isVbaProjectRawObject(record) &&
-        LC_DwgAdvancedMetadata::rawReplayBlocker(record) ==
-            LC_DwgAdvancedMetadata::ReplayBlocker::None) {
-      return true;
-    }
-  }
-  return false;
-}
-
 DRW_AcDbPlaceholder placeholderFromMetadata(
     const LC_DwgAdvancedMetadata::PlaceholderRecord &record) {
   DRW_AcDbPlaceholder placeholder;
@@ -574,8 +558,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawMaterial(metadata, record.handle,
-                                    filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isMaterialRawObject)) {
         DRW_Material material = materialFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(material)) {
           filter.m_writeFailed = true;
@@ -605,8 +590,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawBackground(metadata, record.handle,
-                                      filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isBackgroundRawObject)) {
         DRW_Background background = backgroundFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(background)) {
           filter.m_writeFailed = true;
@@ -619,8 +605,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawSunStudy(metadata, record.handle,
-                                    filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isSunStudyRawObject)) {
         DRW_SunStudy study = sunStudyFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(study)) {
           filter.m_writeFailed = true;
@@ -633,8 +620,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawMotionPath(metadata, record.handle,
-                                      filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isMotionPathRawObject)) {
         DRW_MotionPath path = motionPathFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(path)) {
           filter.m_writeFailed = true;
@@ -647,8 +635,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawCurvePath(metadata, record.handle,
-                                     filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isCurvePathRawObject)) {
         DRW_CurvePath path = curvePathFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(path)) {
           filter.m_writeFailed = true;
@@ -661,8 +650,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawPointPath(metadata, record.handle,
-                                     filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isPointPathRawObject)) {
         DRW_PointPath path = pointPathFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(path)) {
           filter.m_writeFailed = true;
@@ -675,8 +665,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawObjectPtr(metadata, record.handle,
-                                     filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isObjectPtrRawObject)) {
         DRW_ObjectPtr object = objectPtrFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(object)) {
           filter.m_writeFailed = true;
@@ -689,8 +680,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawPartialViewingIndex(metadata, record.handle,
-                                               filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isPartialViewingIndexRawObject)) {
         DRW_PartialViewingIndex index = partialViewingIndexFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(index)) {
           filter.m_writeFailed = true;
@@ -717,8 +709,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawVisualStyle(metadata, record.handle,
-                                       filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isVisualStyleRawObject)) {
         DRW_VisualStyle style = visualStyleFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(style)) {
           RS_DEBUG->print(RS_Debug::D_WARNING,
@@ -874,8 +867,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawSpatialIndex(metadata, record.handle,
-                                        filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isSpatialIndexRawObject)) {
         DRW_SpatialIndex spatialIndex = spatialIndexFromMetadata(record);
         if (hasDxfTableAppDataUnsupportedByDwg(spatialIndex)) {
           filter.m_writeFailed = true;
@@ -1045,8 +1039,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
     }
     for (const auto &project : metadata.vbaProjects()) {
       if (project.handle != 0 &&
-          !hasReplayableRawVbaProject(metadata, project.handle,
-                                      filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, project.handle, filter.m_dwgW->getVersion(),
+              isVbaProjectRawObject)) {
         if (project.hasDataStorageBinaryData() ||
             hasDxfTableAppDataUnsupportedByDwg(project)) {
           filter.m_writeFailed = true;
@@ -1123,8 +1118,9 @@ bool RS_FilterDXFRW::DwgObjectWriter::prepareNativeObjects() {
       if (record.replayState ==
               LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
           record.handle != 0 &&
-          !hasReplayableRawMLeaderStyle(metadata, record.handle,
-                                        filter.m_dwgW->getVersion())) {
+          !hasReplayableRawObject(
+              metadata, record.handle, filter.m_dwgW->getVersion(),
+              isMLeaderStyleRawObject)) {
         nativeMLeaderStyleHandles.insert(record.handle);
       }
     }

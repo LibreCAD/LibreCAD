@@ -12,13 +12,12 @@ struct CacheFormat {
     const char* suffix;
 };
 
-constexpr std::array<CacheFormat, 5> cacheFormats{{
-    {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-    {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-    {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-    {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-    {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-}};
+constexpr CacheFormat dxf14{Lane::Binary14, false, DRW::AC1014, "r14.dxf"};
+constexpr CacheFormat dxf2000{Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"};
+constexpr CacheFormat dwg2000{Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"};
+constexpr CacheFormat dxf2018{Lane::Binary18, false, DRW::AC1032, "r2018.dxf"};
+constexpr CacheFormat dwg2018{Lane::Eed18, true, DRW::AC1032, "r2018.dwg"};
+constexpr std::array cacheFormats{dxf14, dxf2000, dwg2000, dxf2018, dwg2018};
 
 // Some fixtures also exercise the legacy R2000 EED byte-counting path.
 LC_OffsetCurveXData::Options cacheEncoding(bool dwg, bool legacyEed = false) {

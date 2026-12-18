@@ -6,6 +6,23 @@
 
 using namespace LC_FilterDxfrwDetail;
 
+template <typename Object>
+void RS_FilterDXFRW::DwgObjectWriter::writeTypedObject(
+    std::uint32_t sourceHandle, Object &object,
+    bool (dwgRW::*writeObject)(Object *), int &count) {
+  object.setDwgCommonObjectState(
+      static_cast<std::int32_t>(object.reactorHandles.size()),
+      object.extensionDictionaryFlag(),
+      filter.encodedDwgDataStoragePresenceBit(
+          sourceHandle, object.hasDataStorageBinaryData()));
+  if (writeDwgObject(DwgWriteSourceKind::Object, sourceHandle,
+                     [&] { return (filter.m_dwgW->*writeObject)(&object); })) {
+    ++count;
+  } else {
+    rejectObject();
+  }
+}
+
 void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
   for (const auto &record : metadata.mleaderStyles()) {
     if (nativeMLeaderStyleHandles.count(record.handle) == 0)
@@ -220,20 +237,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
     else if (background.m_kind == DRW_Background::Skylight)
       sanitizeObjectHandle(background.m_sunHandle, "BACKGROUND sun", 0,
                            DRW::DwgHardPointer);
-    background.setDwgCommonObjectState(
-        static_cast<std::int32_t>(background.reactorHandles.size()),
-        background.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, background.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&background, this] {
-              return filter.m_dwgW->writeBackground(&background);
-            })) {
-      ++nativeBackgroundObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, background, &dwgRW::writeBackground,
+                     nativeBackgroundObjects);
   }
   for (const auto &record : metadata.sunStudies()) {
     if (nativeSunStudyHandles.count(record.handle) == 0)
@@ -258,19 +263,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
         metadata.textStyleNameForHandle(record.textStyleHandle),
         filter.m_dwgWriteTextStyleHandleByName, "SUNSTUDY STYLE", 0,
         DRW::DwgHardPointer);
-    study.setDwgCommonObjectState(
-        static_cast<std::int32_t>(study.reactorHandles.size()),
-        study.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, study.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&study, this] { return filter.m_dwgW->writeSunStudy(&study); })) {
-      ++nativeSunStudyObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, study, &dwgRW::writeSunStudy,
+                     nativeSunStudyObjects);
   }
   for (const auto &record : metadata.motionPaths()) {
     if (nativeMotionPathHandles.count(record.handle) == 0)
@@ -291,19 +285,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
                          DRW::DwgHardPointer);
     path.m_viewTableHandle =
         remapViewHandle(record.viewTableHandle, "MOTIONPATH view table");
-    path.setDwgCommonObjectState(
-        static_cast<std::int32_t>(path.reactorHandles.size()),
-        path.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, path.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&path, this] { return filter.m_dwgW->writeMotionPath(&path); })) {
-      ++nativeMotionPathObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, path, &dwgRW::writeMotionPath,
+                     nativeMotionPathObjects);
   }
   for (const auto &record : metadata.curvePaths()) {
     if (nativeCurvePathHandles.count(record.handle) == 0)
@@ -324,19 +307,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    path.setDwgCommonObjectState(
-        static_cast<std::int32_t>(path.reactorHandles.size()),
-        path.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, path.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&path, this] { return filter.m_dwgW->writeCurvePath(&path); })) {
-      ++nativeCurvePathObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, path, &dwgRW::writeCurvePath,
+                     nativeCurvePathObjects);
   }
   for (const auto &record : metadata.pointPaths()) {
     if (nativePointPathHandles.count(record.handle) == 0)
@@ -351,19 +323,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    path.setDwgCommonObjectState(
-        static_cast<std::int32_t>(path.reactorHandles.size()),
-        path.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, path.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&path, this] { return filter.m_dwgW->writePointPath(&path); })) {
-      ++nativePointPathObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, path, &dwgRW::writePointPath,
+                     nativePointPathObjects);
   }
   for (const auto &record : metadata.objectPtrs()) {
     if (nativeObjectPtrHandles.count(record.handle) == 0)
@@ -379,20 +340,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    object.setDwgCommonObjectState(
-        static_cast<std::int32_t>(object.reactorHandles.size()),
-        object.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, object.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&object, this] {
-              return filter.m_dwgW->writeObjectPtr(&object);
-            })) {
-      ++nativeObjectPtrObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, object, &dwgRW::writeObjectPtr,
+                     nativeObjectPtrObjects);
   }
   for (const auto &record : metadata.partialViewingIndexes()) {
     if (nativePartialViewingIndexHandles.count(record.handle) == 0)
@@ -415,20 +364,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
           static_cast<std::uint32_t>(ordinal), DRW::DwgHardPointer);
     }
     index.m_entryCount = static_cast<std::uint32_t>(index.m_entries.size());
-    index.setDwgCommonObjectState(
-        static_cast<std::int32_t>(index.reactorHandles.size()),
-        index.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, index.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&index, this] {
-              return filter.m_dwgW->writePartialViewingIndex(&index);
-            })) {
-      ++nativePartialViewingIndexObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, index, &dwgRW::writePartialViewingIndex,
+                     nativePartialViewingIndexObjects);
   }
   for (const auto &record : metadata.renderSettings()) {
     if (nativeRenderSettingsHandles.count(record.handle) == 0)
@@ -444,20 +381,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    settings.setDwgCommonObjectState(
-        static_cast<std::int32_t>(settings.reactorHandles.size()),
-        settings.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, settings.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&settings, this] {
-              return filter.m_dwgW->writeRenderSettings(&settings);
-            })) {
-      ++nativeRenderSettingsObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, settings, &dwgRW::writeRenderSettings,
+                     nativeRenderSettingsObjects);
   }
   for (const auto &record : metadata.visualStyles()) {
     if (nativeVisualStyleHandles.count(record.handle) == 0)
@@ -473,20 +398,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    style.setDwgCommonObjectState(
-        static_cast<std::int32_t>(style.reactorHandles.size()),
-        style.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, style.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&style, this] {
-              return filter.m_dwgW->writeVisualStyle(&style);
-            })) {
-      ++nativeVisualStyleObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, style, &dwgRW::writeVisualStyle,
+                     nativeVisualStyleObjects);
   }
   for (const auto &record : metadata.tvDeviceProperties()) {
     if (nativeTvDevicePropertiesHandles.count(record.handle) == 0)
@@ -503,20 +416,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    properties.setDwgCommonObjectState(
-        static_cast<std::int32_t>(properties.reactorHandles.size()),
-        properties.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, properties.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&properties, this] {
-              return filter.m_dwgW->writeTvDeviceProperties(&properties);
-            })) {
-      ++nativeTvDevicePropertiesObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, properties, &dwgRW::writeTvDeviceProperties,
+                     nativeTvDevicePropertiesObjects);
   }
   for (const auto &record : metadata.vxControls()) {
     if (nativeVxControlHandles.count(record.handle) == 0)
@@ -536,20 +437,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
     sanitizeIndexedObjectList(control.recordHandles, "VXCONTROL record",
                               DRW::DwgSoftOwnership);
     sanitizeObjectHandle(control.xDictHandle, "VXCONTROL extension dictionary");
-    control.setDwgCommonObjectState(
-        static_cast<std::int32_t>(control.reactorHandles.size()),
-        control.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, control.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&control, this] {
-              return filter.m_dwgW->writeVxControl(&control);
-            })) {
-      ++nativeVxControlObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, control, &dwgRW::writeVxControl,
+                     nativeVxControlObjects);
   }
   for (const auto &record : metadata.vxTableRecords()) {
     if (nativeVxTableRecordHandles.count(record.handle) == 0)
@@ -566,20 +455,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassObjects() {
       rejectObject();
       continue;
     }
-    tableRecord.setDwgCommonObjectState(
-        static_cast<std::int32_t>(tableRecord.reactorHandles.size()),
-        tableRecord.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, tableRecord.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&tableRecord, this] {
-              return filter.m_dwgW->writeVxTableRecord(&tableRecord);
-            })) {
-      ++nativeVxTableRecordObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, tableRecord, &dwgRW::writeVxTableRecord,
+                     nativeVxTableRecordObjects);
   }
 }
 
@@ -598,19 +475,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    rv.setDwgCommonObjectState(
-        static_cast<std::int32_t>(rv.reactorHandles.size()),
-        rv.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                rv.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&rv, this] { return filter.m_dwgW->writeRasterVariables(&rv); })) {
-      ++nativeRasterVariablesObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, rv, &dwgRW::writeRasterVariables,
+                     nativeRasterVariablesObjects);
   }
   for (const auto &record : metadata.wipeoutVariables()) {
     if (nativeWipeoutVariablesHandles.count(record.handle) == 0)
@@ -626,20 +492,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    wv.setDwgCommonObjectState(
-        static_cast<std::int32_t>(wv.reactorHandles.size()),
-        wv.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                wv.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&wv, this] {
-              return filter.m_dwgW->writeWipeoutVariables(&wv);
-            })) {
-      ++nativeWipeoutVariablesObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, wv, &dwgRW::writeWipeoutVariables,
+                     nativeWipeoutVariablesObjects);
   }
   for (const auto &record : metadata.geoData()) {
     if (nativeGeoDataHandles.count(record.handle) == 0)
@@ -655,19 +509,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    gd.setDwgCommonObjectState(
-        static_cast<std::int32_t>(gd.reactorHandles.size()),
-        gd.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                gd.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&gd, this] { return filter.m_dwgW->writeGeoData(&gd); })) {
-      ++nativeGeoDataObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, gd, &dwgRW::writeGeoData,
+                     nativeGeoDataObjects);
   }
   for (const auto &record : metadata.spatialFilters()) {
     if (nativeSpatialFilterHandles.count(record.handle) == 0)
@@ -683,19 +526,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    sf.setDwgCommonObjectState(
-        static_cast<std::int32_t>(sf.reactorHandles.size()),
-        sf.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                sf.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&sf, this] { return filter.m_dwgW->writeSpatialFilter(&sf); })) {
-      ++nativeSpatialFilterObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, sf, &dwgRW::writeSpatialFilter,
+                     nativeSpatialFilterObjects);
   }
   // PR 13g — SCALE / IDBUFFER / LAYER_INDEX / SPATIAL_INDEX /
   // DICTIONARYVAR (custom classes 508-512) dispatch.  Smoke
@@ -715,19 +547,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    s.setDwgCommonObjectState(
-        static_cast<std::int32_t>(s.reactorHandles.size()),
-        s.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                s.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&s, this] { return filter.m_dwgW->writeScale(&s); })) {
-      ++nativeScaleObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, s, &dwgRW::writeScale,
+                     nativeScaleObjects);
   }
   for (const auto &record : metadata.idBuffers()) {
     if (nativeIDBufferHandles.count(record.handle) == 0)
@@ -743,19 +564,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    b.setDwgCommonObjectState(
-        static_cast<std::int32_t>(b.reactorHandles.size()),
-        b.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                b.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&b, this] { return filter.m_dwgW->writeIDBuffer(&b); })) {
-      ++nativeIDBufferObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, b, &dwgRW::writeIDBuffer,
+                     nativeIDBufferObjects);
   }
   for (const auto &record : metadata.layerIndexes()) {
     if (nativeLayerIndexHandles.count(record.handle) == 0)
@@ -781,19 +591,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    li.setDwgCommonObjectState(
-        static_cast<std::int32_t>(li.reactorHandles.size()),
-        li.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                li.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&li, this] { return filter.m_dwgW->writeLayerIndex(&li); })) {
-      ++nativeLayerIndexObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, li, &dwgRW::writeLayerIndex,
+                     nativeLayerIndexObjects);
   }
   for (const auto &record : metadata.spatialIndexes()) {
     if (nativeSpatialIndexHandles.count(record.handle) == 0)
@@ -808,19 +607,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    si.setDwgCommonObjectState(
-        static_cast<std::int32_t>(si.reactorHandles.size()),
-        si.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                si.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&si, this] { return filter.m_dwgW->writeSpatialIndex(&si); })) {
-      ++nativeSpatialIndexObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, si, &dwgRW::writeSpatialIndex,
+                     nativeSpatialIndexObjects);
   }
   for (const auto &record : metadata.dictionaryVars()) {
     if (nativeDictionaryVarHandles.count(record.handle) == 0)
@@ -835,19 +623,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeClassIndexes() {
       rejectObject();
       continue;
     }
-    dv.setDwgCommonObjectState(
-        static_cast<std::int32_t>(dv.reactorHandles.size()),
-        dv.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(record.handle,
-                                                dv.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle,
-            [&dv, this] { return filter.m_dwgW->writeDictionaryVar(&dv); })) {
-      ++nativeDictionaryVarObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, dv, &dwgRW::writeDictionaryVar,
+                     nativeDictionaryVarObjects);
   }
 }
 
@@ -883,20 +660,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeDictionariesAndFields() {
       rejectObject();
       continue;
     }
-    dwd.setDwgCommonObjectState(
-        static_cast<std::int32_t>(dwd.reactorHandles.size()),
-        dwd.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, dwd.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&dwd, this] {
-              return filter.m_dwgW->writeDictionaryWithDefault(&dwd);
-            })) {
-      ++nativeDictionaryWithDefaultObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, dwd, &dwgRW::writeDictionaryWithDefault,
+                     nativeDictionaryWithDefaultObjects);
   }
   for (const auto &record : metadata.sortEntsTables()) {
     if (nativeSortEntsTableHandles.count(record.handle) == 0)
@@ -1256,20 +1021,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeDefinitions() {
       rejectObject();
       continue;
     }
-    definition.setDwgCommonObjectState(
-        static_cast<std::int32_t>(definition.reactorHandles.size()),
-        definition.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, definition.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&definition, this] {
-              return filter.m_dwgW->writeUnderlayDefinition(&definition);
-            })) {
-      ++nativeUnderlayDefinitionObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, definition, &dwgRW::writeUnderlayDefinition,
+                     nativeUnderlayDefinitionObjects);
   }
   for (const auto &record : metadata.pointCloudDefinitions()) {
     if (nativePointCloudDefinitionHandles.count(record.handle) == 0)
@@ -1285,20 +1038,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeDefinitions() {
       rejectObject();
       continue;
     }
-    definition.setDwgCommonObjectState(
-        static_cast<std::int32_t>(definition.reactorHandles.size()),
-        definition.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, definition.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&definition, this] {
-              return filter.m_dwgW->writePointCloudDef(&definition);
-            })) {
-      ++nativePointCloudDefinitionObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, definition, &dwgRW::writePointCloudDef,
+                     nativePointCloudDefinitionObjects);
   }
   for (const auto &record : metadata.navisworksModelDefinitions()) {
     if (nativeNavisworksModelDefinitionHandles.count(record.handle) == 0)
@@ -1315,20 +1056,8 @@ void RS_FilterDXFRW::DwgObjectWriter::writeDefinitions() {
       rejectObject();
       continue;
     }
-    definition.setDwgCommonObjectState(
-        static_cast<std::int32_t>(definition.reactorHandles.size()),
-        definition.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, definition.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&definition, this] {
-              return filter.m_dwgW->writeNavisworksModelDef(&definition);
-            })) {
-      ++nativeNavisworksModelDefinitionObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, definition, &dwgRW::writeNavisworksModelDef,
+                     nativeNavisworksModelDefinitionObjects);
   }
   for (const auto &record : metadata.pointCloudColorMaps()) {
     if (nativePointCloudColorMapHandles.count(record.handle) == 0)
@@ -1344,19 +1073,7 @@ void RS_FilterDXFRW::DwgObjectWriter::writeDefinitions() {
       rejectObject();
       continue;
     }
-    colorMap.setDwgCommonObjectState(
-        static_cast<std::int32_t>(colorMap.reactorHandles.size()),
-        colorMap.extensionDictionaryFlag(),
-        filter.encodedDwgDataStoragePresenceBit(
-            record.handle, colorMap.hasDataStorageBinaryData()));
-    if (writeDwgObject(
-            RS_FilterDXFRW_DwgWriteIdentityRegistry::DwgWriteSourceKind::Object,
-            record.handle, [&colorMap, this] {
-              return filter.m_dwgW->writePointCloudColorMap(&colorMap);
-            })) {
-      ++nativePointCloudColorMapObjects;
-    } else {
-      rejectObject();
-    }
+    writeTypedObject(record.handle, colorMap, &dwgRW::writePointCloudColorMap,
+                     nativePointCloudColorMapObjects);
   }
 }

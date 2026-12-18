@@ -107,43 +107,27 @@ bool isSectionObjectRawEntity(
     const LC_DwgAdvancedMetadata::RawObjectRecord &record);
 bool hasReplayableSectionObject(const LC_DwgAdvancedMetadata &metadata,
                                 std::uint32_t handle);
-bool hasReplayableRawMLeaderStyle(const LC_DwgAdvancedMetadata &metadata,
-                                  std::uint32_t handle,
-                                  DRW::Version targetVersion);
-bool hasReplayableRawSunStudy(const LC_DwgAdvancedMetadata &metadata,
-                              std::uint32_t handle,
-                              DRW::Version targetVersion);
-bool hasReplayableRawMotionPath(const LC_DwgAdvancedMetadata &metadata,
-                                std::uint32_t handle,
-                                DRW::Version targetVersion);
-bool hasReplayableRawCurvePath(const LC_DwgAdvancedMetadata &metadata,
-                               std::uint32_t handle,
-                               DRW::Version targetVersion);
-bool hasReplayableRawPointPath(const LC_DwgAdvancedMetadata &metadata,
-                               std::uint32_t handle,
-                               DRW::Version targetVersion);
-bool hasReplayableRawObjectPtr(const LC_DwgAdvancedMetadata &metadata,
-                               std::uint32_t handle,
-                               DRW::Version targetVersion);
-bool hasReplayableRawPartialViewingIndex(const LC_DwgAdvancedMetadata &metadata,
-                                         std::uint32_t handle,
-                                         DRW::Version targetVersion);
+
+template <typename Matches>
+bool hasReplayableRawObject(const LC_DwgAdvancedMetadata &metadata,
+                            std::uint32_t handle, DRW::Version targetVersion,
+                            Matches matches) {
+  if (handle == 0)
+    return false;
+  for (const auto &record : metadata.rawObjects()) {
+    if (record.handle == handle && record.version == targetVersion &&
+        matches(record) &&
+        LC_DwgAdvancedMetadata::rawReplayBlocker(record) ==
+            LC_DwgAdvancedMetadata::ReplayBlocker::None)
+      return true;
+  }
+  return false;
+}
+
 bool hasReplayableRawRenderSettings(const LC_DwgAdvancedMetadata &metadata,
                                     std::uint32_t handle,
                                     DRW_RenderSettings::Kind kind,
                                     DRW::Version targetVersion);
-bool hasReplayableRawVisualStyle(const LC_DwgAdvancedMetadata &metadata,
-                                 std::uint32_t handle,
-                                 DRW::Version targetVersion);
-bool hasReplayableRawMaterial(const LC_DwgAdvancedMetadata &metadata,
-                              std::uint32_t handle,
-                              DRW::Version targetVersion);
-bool hasReplayableRawSpatialIndex(const LC_DwgAdvancedMetadata &metadata,
-                                  std::uint32_t handle,
-                                  DRW::Version targetVersion);
-bool hasReplayableRawBackground(const LC_DwgAdvancedMetadata &metadata,
-                                std::uint32_t handle,
-                                DRW::Version targetVersion);
 bool isRawViewportEntityHeaderControl(
     const LC_DwgAdvancedMetadata::RawObjectRecord &record);
 DRW_UnderlayDefinition underlayDefinitionFromMetadata(

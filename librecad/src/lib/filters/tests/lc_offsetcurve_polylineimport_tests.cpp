@@ -3,6 +3,64 @@
 
 #include "lc_offsetcurve_cacheimport_fixture.h"
 
+namespace {
+#ifdef DWGSUPPORT
+constexpr std::array polylineFormats{dxf14, dxf2000, dxf2018, dwg2000, dwg2018};
+constexpr std::array r14And2018Formats{dxf14, dxf2018, dwg2018};
+constexpr std::array legacyPolylineFormats{dxf14, dwg2000, dxf2018, dwg2018};
+constexpr std::array legacy3dFormats{dxf14, dxf2000, dxf2018, dwg2018};
+constexpr std::array r2018Formats{dxf2018, dwg2018};
+constexpr auto& polylineCacheFormats = cacheFormats;
+#else
+constexpr std::array polylineFormats{dxf14, dxf2000, dxf2018};
+constexpr std::array r14And2018Formats{dxf14, dxf2018};
+constexpr auto& legacyPolylineFormats = r14And2018Formats;
+constexpr auto& legacy3dFormats = polylineFormats;
+constexpr std::array r2018Formats{dxf2018};
+constexpr auto& polylineCacheFormats = polylineFormats;
+#endif
+
+constexpr CacheFormat bulgeFormats[]{
+    {Lane::Binary14, false, DRW::AC1014, "bulge-r14.dxf"},
+    {Lane::Binary2000, false, DRW::AC1015, "bulge-r2000.dxf"},
+    {Lane::Binary18, false, DRW::AC1032, "bulge-r2018.dxf"},
+#ifdef DWGSUPPORT
+    {Lane::Eed2000, true, DRW::AC1015, "bulge-r2000.dwg"},
+    {Lane::Eed18, true, DRW::AC1032, "bulge-r2018.dwg"},
+#endif
+};
+
+void writePolyline(const std::filesystem::path& path, const DRW_LWPolyline& raw,
+                   const CacheFormat& format) {
+#ifdef DWGSUPPORT
+    if (format.dwg) return f::dwgPolylineFile(path, raw, format.version);
+#endif
+    f::binaryDxfPolyline(path, raw, format.version);
+}
+
+void writePolyline(const std::filesystem::path& path, const DRW_Polyline& raw,
+                   const CacheFormat& format) {
+#ifdef DWGSUPPORT
+    if (format.dwg) return f::dwg2dPolylineFile(path, raw, format.version);
+#endif
+    f::binaryDxf2dPolyline(path, raw, format.version);
+}
+
+const RS_Polyline* requireSinglePolyline(const LC_OffsetImportSession::Outcome& outcome) {
+    REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
+    REQUIRE(outcome.graphic);
+    const RS_Polyline* imported = nullptr;
+    for (const RS_Entity* entity : *outcome.graphic) {
+        if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
+            REQUIRE(imported == nullptr);
+            imported = polyline;
+        }
+    }
+    REQUIRE(imported);
+    return imported;
+}
+} // namespace
+
 TEST_CASE("bulged LWPOLYLINE import preserves signed arc geometry for offset source capture",
           "[lc-offsetcurve][import-session][typed-source][polyline][bulge]") {
     Setup setup;
@@ -28,31 +86,10 @@ TEST_CASE("bulged LWPOLYLINE import preserves signed arc geometry for offset sou
     const auto expectedSource = LC_OffsetSourceGeometry::capture(expected);
     REQUIRE(expectedSource);
 
-    struct Format {
-        Lane lane;
-        bool dwg;
-        DRW::Version version;
-        const char* suffix;
-    };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
+    for (const auto& format : polylineFormats) {
         const auto [lane, dwg, version, suffix] = format;
-#ifndef DWGSUPPORT
-        if (dwg) continue;
-#endif
         const auto path = directory.file(std::string("signed-bulges-") + suffix);
-#ifdef DWGSUPPORT
-        if (dwg) f::dwgPolylineFile(path, raw, version);
-        else f::binaryDxfPolyline(path, raw, version);
-#else
-        f::binaryDxfPolyline(path, raw, version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, lane);
         REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(outcome.graphic);
@@ -101,18 +138,10 @@ TEST_CASE("closed major-minor bulge imports generate and validate typed offset c
 
     LC_OffsetWorkerClient worker;
     qint64 requestId = 1;
-    for (const auto& format : cacheFormats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineCacheFormats) {
         CAPTURE(format.dwg, format.version);
         const auto path = directory.file(std::string("imported-source-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         const auto imported = stagedImport(path, format.lane);
         REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(imported.graphic);
@@ -180,36 +209,12 @@ TEST_CASE("imported duplicate LWPOLYLINE vertices remain ordinary and are not of
     raw.addVertex(DRW_Vertex2D(2, 0, 0));
     raw.addVertex(DRW_Vertex2D(4, 1, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto path = directory.file(std::string("duplicate-vertices-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
 
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<const RS_Polyline*> polylines;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        const RS_Polyline& imported = *polylines.front();
+        const auto& imported = *requireSinglePolyline(outcome);
         const auto vertices = imported.getVertexes();
         REQUIRE(vertices.size() == 4);
         CHECK(vertices[1] == vertices[2]);
@@ -231,36 +236,12 @@ TEST_CASE("imported non-consecutive repeated LWPOLYLINE vertices are not offset 
     raw.addVertex(DRW_Vertex2D(0, 0, 0));
     raw.addVertex(DRW_Vertex2D(0, 2, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto path = directory.file(std::string("repeated-vertex-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
 
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<const RS_Polyline*> polylines;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        const RS_Polyline& imported = *polylines.front();
+        const auto& imported = *requireSinglePolyline(outcome);
         const auto vertices = imported.getVertexes();
         REQUIRE(vertices.size() == 5);
         CHECK(vertices[0] == vertices[3]);
@@ -280,34 +261,13 @@ TEST_CASE("imported self-crossing LWPOLYLINE remains ordinary but is not an offs
     raw.addVertex(DRW_Vertex2D(0, 2, 0));
     raw.addVertex(DRW_Vertex2D(2, 0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto path = directory.file(std::string("crossing-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<const RS_Polyline*> polylines;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        CHECK(polylines.front()->size() == 3);
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*polylines.front()));
+        const auto* imported = requireSinglePolyline(outcome);
+        CHECK(imported->size() == 3);
+        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*imported));
     }
 }
 
@@ -323,34 +283,11 @@ TEST_CASE("imported closed self-crossing LWPOLYLINE is not an offset source",
     raw.addVertex(DRW_Vertex2D(0, 2, 0));
     raw.addVertex(DRW_Vertex2D(2, 0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto path = directory.file(std::string("closed-crossing-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         CHECK(imported->isClosed());
         CHECK(imported->size() == 4);
         CHECK_FALSE(LC_OffsetSourceGeometry::capture(*imported));
@@ -367,34 +304,11 @@ TEST_CASE("imported adjacent bulge arc and line crossing is not an offset source
     raw.addVertex(DRW_Vertex2D(-1, 0, 0));
     raw.addVertex(DRW_Vertex2D(2, 0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto path = directory.file(std::string("arc-line-crossing-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 2);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityArc);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityLine);
@@ -413,34 +327,11 @@ TEST_CASE("imported adjacent bulge arcs crossing twice are not an offset source"
                                 std::tan(M_PI / 3.0)));
     raw.addVertex(DRW_Vertex2D(2, 0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto path = directory.file(std::string("arc-arc-crossing-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 2);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityArc);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityArc);
@@ -459,34 +350,11 @@ TEST_CASE("imported overlapping coincident bulge arcs are not an offset source",
                                 std::tan(5.0 * M_PI / 12.0)));
     raw.addVertex(DRW_Vertex2D(0.5, std::sqrt(3.0) / 2.0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto path = directory.file(std::string("overlapping-arcs-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 2);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityArc);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityArc);
@@ -507,36 +375,11 @@ TEST_CASE("imported near-concentric bulge arcs crossing twice are not an offset 
     raw.addVertex(DRW_Vertex2D(0, -1, -std::tan(joinAngle / 4.0)));
     raw.addVertex(DRW_Vertex2D(centerShift + radius, 0, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto path = directory.file(std::string("near-concentric-arcs-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 2);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityArc);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityArc);
@@ -573,36 +416,11 @@ TEST_CASE("imported near-tangent line and arc crossing is not an offset source",
                                std::tan((arcEnd - arcStart) / 4.0)));
     raw.addVertex(DRW_Vertex2D(arcEndX, arcEndY, 0.0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto path = directory.file(std::string("near-tangent-line-arc-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 3);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityLine);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityLine);
@@ -623,36 +441,11 @@ TEST_CASE("imported near-parallel line crossing is not an offset source",
     raw.addVertex(DRW_Vertex2D(2.0, offset, 0.0));
     raw.addVertex(DRW_Vertex2D(1.0, -offset, 0.0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto path = directory.file(std::string("near-parallel-lines-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-        else f::binaryDxfPolyline(path, raw, format.version);
-#else
-        f::binaryDxfPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        const RS_Polyline* imported = nullptr;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity)) {
-                REQUIRE(imported == nullptr);
-                imported = polyline;
-            }
-        }
-        REQUIRE(imported);
+        const auto* imported = requireSinglePolyline(outcome);
         REQUIRE(imported->size() == 3);
         CHECK(imported->entityAt(0)->rtti() == RS2::EntityLine);
         CHECK(imported->entityAt(1)->rtti() == RS2::EntityLine);
@@ -699,35 +492,13 @@ TEST_CASE("imported repeated and near-coincident polyline vertices are refused a
     shapes[3].polyline.addVertex(DRW_Vertex2D(std::nextafter(2.0, 0.0), 2, 0));
     shapes[3].polyline.addVertex(DRW_Vertex2D(2, 4, 0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     for (const auto& shape : shapes) {
-        for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-            if (format.dwg) continue;
-#endif
+        for (const auto& format : r14And2018Formats) {
             const auto path = directory.file(std::string(shape.name) + "-" + format.suffix);
-#ifdef DWGSUPPORT
-            if (format.dwg) f::dwgPolylineFile(path, shape.polyline, format.version);
-            else f::binaryDxfPolyline(path, shape.polyline, format.version);
-#else
-            f::binaryDxfPolyline(path, shape.polyline, format.version);
-#endif
+            writePolyline(path, shape.polyline, format);
 
             auto outcome = stagedImport(path, format.lane);
-            REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-            REQUIRE(outcome.graphic);
-            std::vector<const RS_Polyline*> polylines;
-            for (const RS_Entity* entity : *outcome.graphic) {
-                if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                    polylines.push_back(polyline);
-            }
-            REQUIRE(polylines.size() == 1);
-            const RS_Polyline& imported = *polylines.front();
+            const auto& imported = *requireSinglePolyline(outcome);
             CHECK(imported.isClosed() == shape.closed);
             const auto vertices = imported.getVertexes();
             CHECK(vertices.size() == shape.polyline.vertlist.size() + (shape.closed ? 1U : 0U));
@@ -761,35 +532,13 @@ TEST_CASE("legacy 2D POLYLINE import preserves signed bulge source geometry",
     REQUIRE(expectedSource);
     const auto& expectedData = std::get<LC_OffsetPolylineData>(expectedSource->value);
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 4> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : legacyPolylineFormats) {
         const auto path = directory.file(std::string("legacy-polyline-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwg2dPolylineFile(path, raw, format.version);
-        else f::binaryDxf2dPolyline(path, raw, format.version);
-#else
-        f::binaryDxf2dPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
 
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<const RS_Polyline*> polylines;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        const auto actualSource = LC_OffsetSourceGeometry::capture(*polylines.front());
+        const auto* imported = requireSinglePolyline(outcome);
+        const auto actualSource = LC_OffsetSourceGeometry::capture(*imported);
         REQUIRE(actualSource);
         REQUIRE(actualSource->kind() == LC_OffsetSourceGeometry::Kind::Polyline);
         const auto& actualData = std::get<LC_OffsetPolylineData>(actualSource->value);
@@ -830,13 +579,6 @@ TEST_CASE("legacy 3D POLYLINE projections remain visible but are not offset sour
     raw.extData.push_back(
         std::make_shared<DRW_Variant>(1000, "input-before-projection"));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 4> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     std::unique_ptr<RS_Graphic> roundTripSource;
     const auto hasProjectionMarker = [](const RS_Polyline& polyline) {
         return std::any_of(polyline.getDrwExtData().begin(),
@@ -861,31 +603,16 @@ TEST_CASE("legacy 3D POLYLINE projections remain visible but are not offset sour
         return app && payload;
     };
 
-    for (const auto& input : formats) {
-#ifndef DWGSUPPORT
-        if (input.dwg) continue;
-#endif
+    for (const auto& input : legacy3dFormats) {
         const auto path = directory.file(std::string("legacy-3d-") + input.suffix);
-#ifdef DWGSUPPORT
-        if (input.dwg) f::dwg2dPolylineFile(path, raw, input.version);
-        else f::binaryDxf2dPolyline(path, raw, input.version);
-#else
-        f::binaryDxf2dPolyline(path, raw, input.version);
-#endif
+        writePolyline(path, raw, input);
         auto outcome = stagedImport(path, input.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<RS_Polyline*> polylines;
-        for (RS_Entity* entity : *outcome.graphic) {
-            if (auto* polyline = dynamic_cast<RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        CHECK(polylines.front()->getVertexes().size() == 3);
-        CHECK(polylines.front()->getVertexes()[0].z == 0.0);
-        CHECK(hasProjectionMarker(*polylines.front()));
-        CHECK(hasInputXData(*polylines.front()));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*polylines.front()));
+        const auto* imported = requireSinglePolyline(outcome);
+        CHECK(imported->getVertexes().size() == 3);
+        CHECK(imported->getVertexes()[0].z == 0.0);
+        CHECK(hasProjectionMarker(*imported));
+        CHECK(hasInputXData(*imported));
+        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*imported));
         if (input.lane == Lane::Binary18)
             roundTripSource = std::move(outcome.graphic);
     }
@@ -968,24 +695,10 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     raw.addVertex(DRW_Vertex2D(2.0, 0.0, 0.0));
     raw.addVertex(DRW_Vertex2D(2.0, 2.0, 0.0));
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     std::unique_ptr<RS_Graphic> sourceDrawing;
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : r14And2018Formats) {
         const auto input = directory.file(format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwgPolylineFile(input, raw, format.version);
-        else f::binaryDxfPolyline(input, raw, format.version);
-#else
-        f::binaryDxfPolyline(input, raw, format.version);
-#endif
+        writePolyline(input, raw, format);
         auto outcome = stagedImport(input, format.lane);
         REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(outcome.graphic);
@@ -1087,6 +800,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     CHECK(hasFragmentXData(*projectedArc));
     CHECK(hasFragmentXData(*projectedLine));
 
+#ifdef DWGSUPPORT
     const auto bulgedDwgInput = directory.file("bulged-input.dwg");
     f::dwgPolylineFile(bulgedDwgInput, bulged, DRW::AC1032);
     auto importedBulgedDwg = stagedImport(bulgedDwgInput, Lane::Eed18);
@@ -1122,33 +836,11 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       CHECK(samePoint(line->getStartpoint(), RS_Vector{1.8, 2.0}));
       CHECK(samePoint(line->getEndpoint(), RS_Vector{0.2, 2.0}));
     };
+#endif
 
-    struct BulgedFormat {
-      Lane lane;
-      bool dwg;
-      DRW::Version version;
-      const char *suffix;
-    };
-    const std::array<BulgedFormat, 5> bulgedFormats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-    for (const auto &format : bulgedFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
+    for (const auto &format : polylineFormats) {
       const auto path = directory.file(std::string("bulged-") + format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, bulged, format.version);
-      else
-        f::binaryDxfPolyline(path, bulged, format.version);
-#else
-      f::binaryDxfPolyline(path, bulged, format.version);
-#endif
+      writePolyline(path, bulged, format);
       const auto imported = stagedImport(path, format.lane);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
@@ -1180,23 +872,12 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
         {"negative-minor", -std::tan(M_PI / 8.0)},
         {"positive-major", 2.0}}};
     for (const auto &[variantName, bulge] : ocsBulgeVariants) {
-      for (const auto &format : bulgedFormats) {
-#ifndef DWGSUPPORT
-        if (format.dwg)
-          continue;
-#endif
+      for (const auto &format : polylineFormats) {
         DRW_LWPolyline fixture = bulged;
         fixture.vertlist.front()->bulge = bulge;
         const auto path = directory.file(std::string("ocs-") + variantName +
                                          "-" + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg)
-          f::dwgPolylineFile(path, fixture, format.version);
-        else
-          f::binaryDxfPolyline(path, fixture, format.version);
-#else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+        writePolyline(path, fixture, format);
         const auto imported = stagedImport(path, format.lane);
         INFO(variantName << " " << format.suffix);
         REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1318,24 +999,13 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     checkBulgeVariant(-std::tan(M_PI / 8.0), false, "negative-bulge.dxf");
     checkBulgeVariant(2.0, true, "closed-major-bulge.dxf");
 
-    for (const auto &format : bulgedFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
+    for (const auto &format : polylineFormats) {
       DRW_LWPolyline reflectedBulge = bulged;
       reflectedBulge.extPoint = {0.6, 0.0, -0.8};
       reflectedBulge.vertlist.front()->bulge = std::tan(M_PI / 8.0);
       const auto path = directory.file(std::string("reflected-bulge-") +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, reflectedBulge, format.version);
-      else
-        f::binaryDxfPolyline(path, reflectedBulge, format.version);
-#else
-      f::binaryDxfPolyline(path, reflectedBulge, format.version);
-#endif
+      writePolyline(path, reflectedBulge, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1367,31 +1037,11 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
                        reflectedLine->getStartpoint().y) < 1e-8);
     }
 
-    struct BulgeFormat {
-      Lane lane;
-      bool dwg;
-      DRW::Version version;
-      const char *suffix;
-    };
-    const std::array<BulgeFormat, 5> bulgeFormats{{
-        {Lane::Binary14, false, DRW::AC1014, "bulge-r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "bulge-r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "bulge-r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "bulge-r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "bulge-r2018.dwg"}}};
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg) continue;
-#endif
       DRW_LWPolyline fixture = raw;
       fixture.vertlist.front()->bulge = std::tan(M_PI / 8.0);
       const auto path = directory.file(format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg) f::dwgPolylineFile(path, fixture, format.version);
-      else f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       auto imported = stagedImport(path, format.lane);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
@@ -1415,23 +1065,12 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     }
 
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
       DRW_LWPolyline fixture = bulged;
       fixture.flags = 1;
       fixture.vertlist.front()->bulge = 2.0;
       const auto path = directory.file(std::string("closed-major-") +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1472,10 +1111,6 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
         {"negative-major", -2.0}}};
     for (const auto &variant : closedNegativeBulges) {
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
       DRW_LWPolyline fixture = bulged;
       fixture.flags = 1;
       const double bulge = variant.second;
@@ -1483,14 +1118,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       const auto path = directory.file(std::string("closed-") + variant.first +
                                        "-" +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1529,24 +1157,13 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     }
 
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
       DRW_LWPolyline fixture = bulged;
       fixture.extPoint = {0.6, 0.0, -0.8};
       fixture.flags = 1;
       fixture.vertlist.front()->bulge = 2.0;
       const auto path = directory.file(std::string("closed-reflected-major-") +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1600,10 +1217,6 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
             {"negative-major", -2.0}}};
     for (const auto &variant : reflectedClosedNegativeBulges) {
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
       DRW_LWPolyline fixture = bulged;
       fixture.extPoint = {0.6, 0.0, -0.8};
       fixture.flags = 1;
@@ -1612,14 +1225,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       const auto path = directory.file(
           std::string("closed-reflected-") + variant.first + "-" +
           format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(variant.first << " " << format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1668,10 +1274,6 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     }
 
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
       DRW_LWPolyline fixture = raw;
       fixture.extPoint = {0.6, 0.0, -0.8};
       fixture.flags = 1;
@@ -1683,14 +1285,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
           1000, std::string("preserve-this-xdata")));
       const auto path = directory.file(
           std::string("closed-mixed-bulges-") + format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwgPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxfPolyline(path, fixture, format.version);
-#else
-      f::binaryDxfPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -1834,30 +1429,14 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
                std::string{(*std::next(app))->c_str()} == "preserve-this-xdata";
     };
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
-
     std::unique_ptr<RS_Graphic> sourceDrawing;
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : polylineFormats) {
         const auto input = directory.file(format.suffix);
         DRW_Polyline formatPolyline = raw;
         for (auto& vertex : formatPolyline.vertlist) {
             vertex = std::make_shared<DRW_Vertex>(*vertex);
         }
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwg2dPolylineFile(input, formatPolyline, format.version);
-        else f::binaryDxf2dPolyline(input, formatPolyline, format.version);
-#else
-        f::binaryDxf2dPolyline(input, formatPolyline, format.version);
-#endif
+        writePolyline(input, formatPolyline, format);
         auto outcome = stagedImport(input, format.lane);
         REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(outcome.graphic);
@@ -1954,24 +1533,13 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
       });
     };
     const auto checkBulgedOcsFormat = [&](double bulge, const char *variant) {
-    for (const auto &format : formats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
+    for (const auto &format : polylineFormats) {
       DRW_Polyline fixture = bulged;
       for (auto &vertex : fixture.vertlist)
         vertex = std::make_shared<DRW_Vertex>(*vertex);
       fixture.vertlist.front()->bulge = bulge;
       const auto path = directory.file(std::string("bulged-") + format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwg2dPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxf2dPolyline(path, fixture, format.version);
-#else
-      f::binaryDxf2dPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(variant << " " << format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -2021,24 +1589,13 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
         1001, std::string("FixtureSourceData")));
     closedBulged.extData.push_back(std::make_shared<DRW_Variant>(
         1000, std::string("preserve-this-xdata")));
-    for (const auto &format : formats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
+    for (const auto &format : polylineFormats) {
       DRW_Polyline fixture = closedBulged;
       for (auto &vertex : fixture.vertlist)
         vertex = std::make_shared<DRW_Vertex>(*vertex);
       const auto path = directory.file(std::string("closed-bulged-") +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwg2dPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxf2dPolyline(path, fixture, format.version);
-#else
-      f::binaryDxf2dPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -2076,25 +1633,14 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
       }
     }
 
-    for (const auto &format : formats) {
-#ifndef DWGSUPPORT
-      if (format.dwg)
-        continue;
-#endif
+    for (const auto &format : polylineFormats) {
       DRW_Polyline fixture = bulged;
       fixture.extPoint = {0.6, 0.0, -0.8};
       for (auto &vertex : fixture.vertlist)
         vertex = std::make_shared<DRW_Vertex>(*vertex);
       const auto path = directory.file(std::string("reflected-bulged-") +
                                        format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg)
-        f::dwg2dPolylineFile(path, fixture, format.version);
-      else
-        f::binaryDxf2dPolyline(path, fixture, format.version);
-#else
-      f::binaryDxf2dPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       const auto imported = stagedImport(path, format.lane);
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
@@ -2193,34 +1739,14 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
     checkBulgeVariant(-std::tan(M_PI / 8.0), false, "negative-bulge.dxf");
     checkBulgeVariant(2.0, true, "closed-major-bulge.dxf");
 
-    struct BulgeFormat {
-      Lane lane;
-      bool dwg;
-      DRW::Version version;
-      const char *suffix;
-    };
-    const std::array<BulgeFormat, 5> bulgeFormats{{
-        {Lane::Binary14, false, DRW::AC1014, "bulge-r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "bulge-r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "bulge-r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "bulge-r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "bulge-r2018.dwg"}}};
     for (const auto &format : bulgeFormats) {
-#ifndef DWGSUPPORT
-      if (format.dwg) continue;
-#endif
       DRW_Polyline fixture = raw;
       for (auto &vertex : fixture.vertlist)
         vertex = std::make_shared<DRW_Vertex>(*vertex);
       fixture.vertlist.front()->bulge = std::tan(M_PI / 8.0);
       fixture.extData.clear();
       const auto path = directory.file(format.suffix);
-#ifdef DWGSUPPORT
-      if (format.dwg) f::dwg2dPolylineFile(path, fixture, format.version);
-      else f::binaryDxf2dPolyline(path, fixture, format.version);
-#else
-      f::binaryDxf2dPolyline(path, fixture, format.version);
-#endif
+      writePolyline(path, fixture, format);
       auto imported = stagedImport(path, format.lane);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
@@ -2309,22 +1835,12 @@ TEST_CASE("non-axial CIRCLE ARC and ELLIPSE import as marked XY conics",
     Setup setup;
     lc::test::OutputDirectory directory("offset-non-axial-conic-projection");
     const DRW_Coord normal{0.6, 0.0, 0.8};
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 5> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary2000, false, DRW::AC1015, "r2000.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}}};
     const std::array<f::ConicKind, 3> kinds{
         f::ConicKind::Circle, f::ConicKind::Arc, f::ConicKind::Ellipse};
 
     for (const auto kind : kinds) {
         std::unique_ptr<RS_Graphic> roundTripSource;
-        for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-            if (format.dwg) continue;
-#endif
+        for (const auto& format : polylineFormats) {
             const auto input = directory.file(
                 std::string(format.suffix) + "-" + std::to_string(static_cast<int>(kind)));
 #ifdef DWGSUPPORT
@@ -2456,35 +1972,13 @@ TEST_CASE("closed legacy 2D POLYLINE import preserves its closing bulge",
     REQUIRE(expectedSource);
     const auto& expectedData = std::get<LC_OffsetPolylineData>(expectedSource->value);
 
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 4> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Eed2000, true, DRW::AC1015, "r2000.dwg"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
-    for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-        if (format.dwg) continue;
-#endif
+    for (const auto& format : legacyPolylineFormats) {
         const auto path = directory.file(std::string("closed-legacy-polyline-") + format.suffix);
-#ifdef DWGSUPPORT
-        if (format.dwg) f::dwg2dPolylineFile(path, raw, format.version);
-        else f::binaryDxf2dPolyline(path, raw, format.version);
-#else
-        f::binaryDxf2dPolyline(path, raw, format.version);
-#endif
+        writePolyline(path, raw, format);
 
         auto outcome = stagedImport(path, format.lane);
-        REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-        REQUIRE(outcome.graphic);
-        std::vector<const RS_Polyline*> polylines;
-        for (const RS_Entity* entity : *outcome.graphic) {
-            if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                polylines.push_back(polyline);
-        }
-        REQUIRE(polylines.size() == 1);
-        const auto actualSource = LC_OffsetSourceGeometry::capture(*polylines.front());
+        const auto* imported = requireSinglePolyline(outcome);
+        const auto actualSource = LC_OffsetSourceGeometry::capture(*imported);
         REQUIRE(actualSource);
         const auto& actualData = std::get<LC_OffsetPolylineData>(actualSource->value);
         CHECK(actualData.closed);
@@ -2504,20 +1998,11 @@ TEST_CASE("polyline bulge conversion follows the minimum valid arc sweep",
           "[lc-offsetcurve][import-session][typed-source][polyline][bulge][boundary]") {
     Setup setup;
     lc::test::OutputDirectory directory("offset-polyline-bulge-sweep-boundary");
-    struct Format { Lane lane; bool dwg; DRW::Version version; const char* suffix; };
-    const std::array<Format, 3> formats{{
-        {Lane::Binary14, false, DRW::AC1014, "r14.dxf"},
-        {Lane::Binary18, false, DRW::AC1032, "r2018.dxf"},
-        {Lane::Eed18, true, DRW::AC1032, "r2018.dwg"}
-    }};
     for (const double sweepFactor : {0.5, 2.0}) {
         for (const double sign : {-1.0, 1.0}) {
             const double sweep = RS_TOLERANCE_ANGLE * sweepFactor;
             const double bulge = sign * std::tan(sweep / 4.0);
-            for (const auto& format : formats) {
-#ifndef DWGSUPPORT
-                if (format.dwg) continue;
-#endif
+            for (const auto& format : r14And2018Formats) {
                 DRW_LWPolyline raw;
                 raw.vertexnum = 3;
                 raw.addVertex(DRW_Vertex2D(0, 0, bulge));
@@ -2525,26 +2010,14 @@ TEST_CASE("polyline bulge conversion follows the minimum valid arc sweep",
                 raw.addVertex(DRW_Vertex2D(4, 1, 0));
                 const auto path = directory.file(std::string("sweep-") +
                     std::to_string(sweepFactor) + (sign < 0 ? "-" : "+") + format.suffix);
-#ifdef DWGSUPPORT
-                if (format.dwg) f::dwgPolylineFile(path, raw, format.version);
-                else f::binaryDxfPolyline(path, raw, format.version);
-#else
-                f::binaryDxfPolyline(path, raw, format.version);
-#endif
+                writePolyline(path, raw, format);
 
                 auto outcome = stagedImport(path, format.lane);
-                REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
-                REQUIRE(outcome.graphic);
-                std::vector<const RS_Polyline*> polylines;
-                for (const RS_Entity* entity : *outcome.graphic) {
-                    if (const auto* polyline = dynamic_cast<const RS_Polyline*>(entity))
-                        polylines.push_back(polyline);
-                }
-                REQUIRE(polylines.size() == 1);
-                REQUIRE(polylines.front()->size() == 2);
+                const auto* imported = requireSinglePolyline(outcome);
+                REQUIRE(imported->size() == 2);
                 const bool expectArc = sweepFactor > 1.0;
-                CHECK((polylines.front()->entityAt(0)->rtti() == RS2::EntityArc) == expectArc);
-                const auto source = LC_OffsetSourceGeometry::capture(*polylines.front());
+                CHECK((imported->entityAt(0)->rtti() == RS2::EntityArc) == expectArc);
+                const auto source = LC_OffsetSourceGeometry::capture(*imported);
                 CAPTURE(sweepFactor, sign, format.suffix);
                 CHECK(source.has_value());
             }
@@ -2578,19 +2051,10 @@ TEST_CASE("closed bulged LWPOLYLINE import preserves its closing arc in DXF and 
     REQUIRE(expectedData.segments.size() == 4);
     REQUIRE(std::holds_alternative<RS_ArcData>(expectedData.segments.back()));
 
-    for (const auto& [lane, dwg] : std::array<std::pair<Lane, bool>, 2>{{
-             {Lane::Binary18, false}, {Lane::Eed18, true}}}) {
-#ifndef DWGSUPPORT
-        if (dwg) continue;
-#endif
-        const auto path = directory.file(dwg ? "closed.dwg" : "closed.dxf");
-#ifdef DWGSUPPORT
-        if (dwg) f::dwgPolylineFile(path, raw, DRW::AC1032);
-        else f::binaryDxfPolyline(path, raw, DRW::AC1032);
-#else
-        f::binaryDxfPolyline(path, raw, DRW::AC1032);
-#endif
-        const auto outcome = stagedImport(path, lane);
+    for (const auto& format : r2018Formats) {
+        const auto path = directory.file(format.dwg ? "closed.dwg" : "closed.dxf");
+        writePolyline(path, raw, format);
+        const auto outcome = stagedImport(path, format.lane);
         REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(outcome.graphic);
         const auto* imported = dynamic_cast<const RS_Polyline*>(f::sole(*outcome.graphic));
@@ -2636,19 +2100,10 @@ TEST_CASE("reflected OCS bulge import mirrors coordinates and reverses arc orien
     REQUIRE(expectedSource);
     const auto& expectedData = std::get<LC_OffsetPolylineData>(expectedSource->value);
 
-    for (const auto& [lane, dwg] : std::array<std::pair<Lane, bool>, 2>{{
-             {Lane::Binary18, false}, {Lane::Eed18, true}}}) {
-#ifndef DWGSUPPORT
-        if (dwg) continue;
-#endif
-        const auto path = directory.file(dwg ? "reflected.dwg" : "reflected.dxf");
-#ifdef DWGSUPPORT
-        if (dwg) f::dwgPolylineFile(path, raw, DRW::AC1032);
-        else f::binaryDxfPolyline(path, raw, DRW::AC1032);
-#else
-        f::binaryDxfPolyline(path, raw, DRW::AC1032);
-#endif
-        const auto outcome = stagedImport(path, lane);
+    for (const auto& format : r2018Formats) {
+        const auto path = directory.file(format.dwg ? "reflected.dwg" : "reflected.dxf");
+        writePolyline(path, raw, format);
+        const auto outcome = stagedImport(path, format.lane);
         REQUIRE(outcome.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(outcome.graphic);
         const auto* imported = dynamic_cast<const RS_Polyline*>(f::sole(*outcome.graphic));
@@ -2660,7 +2115,7 @@ TEST_CASE("reflected OCS bulge import mirrors coordinates and reverses arc orien
         CHECK(actualData.startpoint.x == Catch::Approx(expectedData.startpoint.x));
         CHECK(actualData.endpoint.x == Catch::Approx(expectedData.endpoint.x));
         for (std::size_t i = 0; i < expectedData.segments.size(); ++i) {
-            CAPTURE(dwg, i);
+            CAPTURE(format.dwg, i);
             REQUIRE(actualData.segments[i].index() == expectedData.segments[i].index());
             if (const auto* expectedArc = std::get_if<RS_ArcData>(&expectedData.segments[i])) {
                 const auto& actualArc = std::get<RS_ArcData>(actualData.segments[i]);
