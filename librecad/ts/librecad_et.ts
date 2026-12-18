@@ -667,8 +667,8 @@ punktide vaheline kaugus=%2 on suurem kui diameeter= %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Punkti määramine ringjoonel</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Määrake punkt ringjoonel või sisestage raadius</translation>
     </message>
 </context>
 <context>

@@ -665,8 +665,8 @@ distance mellem punkter =%2 er større end diameter =%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Angiv punkt på cirklen</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Angiv et punkt på cirklen, eller indtast radius</translation>
     </message>
 </context>
 <context>

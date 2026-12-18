@@ -667,8 +667,8 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">指定圆上的点</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">指定圆上的点或输入半径</translation>
     </message>
 </context>
 <context>

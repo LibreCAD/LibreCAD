@@ -23,6 +23,7 @@
 #include "lc_modifiersinfo.h"
 #include "lc_relative_point_data.h"
 #include "rs_circle.h"
+#include "rs_commandevent.h"
 
 namespace {
 
@@ -110,4 +111,17 @@ TEST_CASE("Circle Center Point: the prompt names Shift for the point on the circ
     CHECK(hintsRelativeZero({100., 0.}, true));
     CHECK_FALSE(hintsRelativeZero({100., 0.}, false)); // at the center
     CHECK_FALSE(hintsRelativeZero(RS_Vector{false}, true));
+}
+
+TEST_CASE("Circle Center Point offers a typed radius after the center", "[circle-center-point][2596]") {
+    CenterTaken f({0., 0.}, false);
+    const auto prompt = f.m_action->m_infoCursorOverlayData->getZone4();
+    CHECK(prompt.contains("point on circle"));
+    CHECK(prompt.contains("radius"));
+
+    RS_CommandEvent radius(QStringLiteral("25"));
+    f.m_action->commandEvent(&radius);
+    REQUIRE(radius.isAccepted());
+    REQUIRE(f.drawn() != nullptr);
+    CHECK(f.drawn()->getRadius() == Catch::Approx(25.));
 }

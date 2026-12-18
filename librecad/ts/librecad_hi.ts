@@ -665,8 +665,8 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">वृत्त पर बिंदु निर्दिष्ट करें</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">वृत्त पर एक बिंदु निर्दिष्ट करें या त्रिज्या दर्ज करें</translation>
     </message>
 </context>
 <context>

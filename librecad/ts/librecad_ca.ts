@@ -666,8 +666,8 @@ la distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Especifiqueu un punt del cercle</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Especifiqueu un punt de la circumferència o introduïu el radi</translation>
     </message>
 </context>
 <context>
