@@ -225,6 +225,8 @@ class StableStoreTest(unittest.TestCase):
         self.status.update(status="CommitStarted", statusDetails={
             "errors": [], "warnings": [{"code": "SalesUnsupportedWarning"}]})
         self.automatic()
+        self.assertIn(f"Did not upload {TARGET}", self.log.getvalue())
+        self.assertIn(f"submission {FAILED}", self.log.getvalue())
         self.status["status"] = "CommitFailed"
         self.failed["statusDetails"]["errors"] = [{"code": "ExampleError", "details": SAS}]
         self.assertRaisesRegex(store.StoreError, "replace_failed", self.automatic)

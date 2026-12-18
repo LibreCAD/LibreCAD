@@ -198,15 +198,7 @@ jobs:
             if ($LASTEXITCODE -ne 0 -or $branch.commit.sha -notmatch '^[0-9a-fA-F]{40}$') {
               throw 'Could not verify the current 2.2.1 head.'
             }
-            # Installing this workflow advances 2.2.1. Preserve exactly the
-            # reviewed 2.2.4249.0 upload for the failed 2.2.4227.0 submission.
-            $incident = $env:OPERATION -eq 'replace_failed' -and $env:SUBMISSION_ID -eq '1152921505702705672'
-            if ($incident -and !($env:RUN_ID -eq '49664899364' -and
-              $run.head_sha -eq 'f019515ed98e28f5f9b1439c2495cdb946eb8a9c' -and
-              $env:EXPECTED_SHA256 -eq 'd866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f')) {
-              throw 'The failed 2.2.4227.0 submission can only be replaced by the reviewed 2.2.4249.0 build.'
-            }
-            if ($run.head_sha -ne $branch.commit.sha -and !$incident) { throw 'Refusing a stale build.' }
+            if ($run.head_sha -ne $branch.commit.sha) { throw 'Refusing a stale build.' }
           } else {
             throw 'Expected a stable release tag or an explicitly allowed 2.2.1 push.'
           }

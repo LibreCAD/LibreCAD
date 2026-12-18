@@ -143,8 +143,10 @@ On a push to `2.2.1`, **Continuous build** calls the branch's
 [`msix-store-submit.yml`](../../.github/workflows/msix-store-submit.yml)
 after `PackageWindowsMsix` and `UpdateAssets` succeed. It checks the current
 branch head, package identity, publisher and checksum. It skips versions
-already published or older. If a submission is pending it reports that ID
-and leaves it intact. Automatic runs never delete submissions.
+already published or older. If a submission is pending, the summary names the
+package skipped by this run and the existing submission ID. Wait for that
+submission to finish, then retry the current branch build if it is still
+needed. Automatic runs never delete submissions.
 
 New drafts copy the last publication, replace the package and retain free
 pricing and immediate publication after certification. The stable branch
@@ -183,18 +185,6 @@ from a `microsoft-store-stable` reviewer.
    that ID and lists the expected package version under **Published versions**.
    If the commit is unconfirmed after 45 minutes, inspect the same ID
    before retrying. It can still fail after polling ends.
-
-**Reviewed recovery exception.** Merging this workflow advances `2.2.1`.
-Only `replace_failed` may still use the reviewed `2.2.4249.0` package after
-that merge. All four values below must match. Every other branch build
-must still match the current head.
-
-| Field | Pinned value |
-| --- | --- |
-| Failed `submission_id` | `1152921505702705672` |
-| Build `run_id` | `49664899364` |
-| Built commit | `f019515ed98e28f5f9b1439c2495cdb946eb8a9c` |
-| `upload_sha256` | `d866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f` |
 
 ## What the package contains
 
