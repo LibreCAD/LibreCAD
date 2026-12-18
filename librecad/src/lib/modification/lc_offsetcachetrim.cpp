@@ -1160,11 +1160,12 @@ Location location(const I& t, std::size_t count) {
     return {span, intersect(t - I::point(double(span)), I::hull(0, 1))};
 }
 
-I global(std::size_t span, const I& u) {
-    if (singleton(u) && (u.lo() == 0 || u.lo() == 1)) { return I::point(double(span) + u.lo()); }
-    // The local interval is already proved to lie in [0, 1]; clipping removes
-    // only outward-rounding spill at the integer span boundary.
-    return intersect(u + I::point(double(span)), I::hull(double(span), double(span + 1)));
+I global(std::size_t offset, const I& u, std::size_t localSpan = 0) {
+    if (singleton(u) && (u.lo() == double(localSpan) || u.lo() == double(localSpan + 1)))
+        return I::point(double(offset) + u.lo());
+    // Clip only outward-rounding spill at the translated span boundaries.
+    const auto span = offset + localSpan;
+    return intersect(u + I::point(double(offset)), I::hull(double(span), double(span + 1)));
 }
 
 // Arithmetic allowance in the common LOCAL frame, independent of world origin
@@ -2108,8 +2109,8 @@ std::vector<Root> rootsAcrossCutterComponents(Context& c, const Input& input,
         c.items(partRoots.size());
         for (auto& root : partRoots) {
             const auto shiftCutter = [&](LC_IntersectionDomain& domain) {
+                domain.parameterB = global(part.begin, domain.parameterB, domain.segmentB - input.source->size());
                 domain.segmentB += part.begin;
-                domain.parameterB = domain.parameterB + I::point(double(part.begin));
             };
             shiftCutter(root.snapshot.event.isolation);
             shiftCutter(root.snapshot.event.proofDomain);
@@ -2260,7 +2261,7 @@ Result prepareComponents(Context& c, const Input& input, const std::vector<Compo
     }
     if (result.fragments.size() > c.limits.maxFragments) fail(Refusal::LimitExceeded);
     result.fragmentCount = result.fragments.size();
-    result.work = c.work;
+    c.stage(Stage::None);
     return result;
 }
 

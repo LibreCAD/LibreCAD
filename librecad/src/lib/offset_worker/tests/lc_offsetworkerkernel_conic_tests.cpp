@@ -180,7 +180,7 @@ TEST_CASE("high-origin ellipse source generation matches its local-frame result"
     REQUIRE(centered.ordinaryStatus == result::OrdinaryStatus::Complete);
     CHECK(translated.engineStatus == centered.engineStatus);
     CHECK(translated.ordinaryStatus == centered.ordinaryStatus);
-    CHECK(translated.ordinary.size() == centered.ordinary.size());
+    REQUIRE_FALSE(translated.ordinary.empty());
     REQUIRE(translated.ordinary.size() == centered.ordinary.size());
     for (std::size_t branch = 0; branch < centered.ordinary.size(); ++branch) {
         const auto* centeredSpline = std::get_if<RS_SplineData>(&centered.ordinary[branch]);

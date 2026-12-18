@@ -984,6 +984,7 @@ TEST_CASE("Cache trim edits the picked disconnected component and retains every 
         const auto result = Trim::prepare(data, cutter, {pick});
         CAPTURE(pick.x, pick.y, selectedSpan, static_cast<int>(result.refusal));
         REQUIRE(result.refusal == Trim::Refusal::None);
+        CHECK(result.work.failureStage == Trim::Stage::None);
         REQUIRE(result.fragments.size() == 2);
         REQUIRE(result.roots.size() == 1);
         CHECK(result.fragmentCount == 2);
@@ -1040,6 +1041,7 @@ TEST_CASE("Cache trim preserves an unpicked cubic branch across a full-multiplic
         const auto result = Trim::prepare(data, cutter, {pick});
         CAPTURE(pick.x, pick.y, selectedSpan, static_cast<int>(result.refusal));
         REQUIRE(result.refusal == Trim::Refusal::None);
+        CHECK(result.work.failureStage == Trim::Stage::None);
         REQUIRE(result.fragments.size() == 2);
         REQUIRE(result.roots.size() == 1);
         CHECK(result.roots.front().target.rawSpan == selectedSpan);

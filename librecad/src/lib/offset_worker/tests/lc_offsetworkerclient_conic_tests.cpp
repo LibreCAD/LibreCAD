@@ -662,7 +662,7 @@ TEST_CASE("asymmetric hyperbola intervals persist across DXF and DWG lanes",
                   CHECK(reopenedData->angle1 == data.angle1);
                   CHECK(reopenedData->angle2 == data.angle2);
                   CHECK(reopenedData->reversed == data.reversed);
-                  CHECK(reopenedData->reversed == data.reversed);
+                  CHECK(reopenedOffset->sourceDefinition()->relativeTolerance == definition.relativeTolerance);
                   if (pass == 0)
                     REQUIRE(
                         lc::test::exportDrawing(reopened, path, lane.format));

@@ -689,6 +689,26 @@ TEST_CASE("Worker native cache syntax is strict and does not repair latent field
     }
 }
 
+TEST_CASE("Worker Trim preserves roots at knots of disconnected cutters", tags) {
+    const auto data = cache({{-1, 0}, {3, 0}});
+    const Trim::Pick pick{{2, 0}};
+    auto cutting = cache({{0, -1}, {1, 0}, {2, 1}, {4, 2}, {4, 3}});
+    for (bool reverse : {false, true}) {
+        CAPTURE(reverse);
+        if (reverse) std::reverse(cutting.controlPoints.begin(), cutting.controlPoints.end());
+        const double split = reverse ? 1 : 2;
+        cutting.knotslist = {0, 0, 1, split, 2, 3, 3};
+        RS_Spline cutter{nullptr, cutting};
+        const auto t = Trim::prepare(data, cutter, pick);
+        REQUIRE(t.refusal == Trim::Refusal::None);
+        REQUIRE(t.roots.size() == 1);
+        const auto& u = t.roots.front().isolation.parameterB;
+        CHECK(u.lo() == (reverse ? 2 : 1));
+        CHECK(u.lo() == u.hi());
+        trimRoundtrip(data, cutter, pick);
+    }
+}
+
 TEST_CASE("Worker Trim prepare preserves polynomial sections endpoints roots removed intervals and work", tags) {
     for (bool reverse : {false, true}) for (std::size_t degree : {1u, 3u}) {
         auto data = degree == 1 ? cache() : cache({{0, 0}, {2, 1}, {4, 1}, {6, 0}}, 3, -1e200, 2e200);
