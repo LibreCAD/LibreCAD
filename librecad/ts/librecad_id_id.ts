@@ -2783,7 +2783,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>Snap pada Kisi</translation>
     </message>
     <message>
@@ -3826,12 +3826,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>Snap pada Titik Akhir</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>Snap pada Entitas</translation>
     </message>
     <message>

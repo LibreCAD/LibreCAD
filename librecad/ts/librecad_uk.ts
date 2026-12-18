@@ -3448,12 +3448,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>Прив&apos;язка до кінцевих точок</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>Прив&apos;язка до об&apos;єкта</translation>
     </message>
     <message>
@@ -3983,7 +3983,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>Прив’язка до сітки</translation>
     </message>
     <message>
