@@ -68,6 +68,7 @@ private slots:
     void dockingButtonTriggered(bool);
 private:
     QG_ActionHandler* m_actionHandler = nullptr;
+    QAction* m_keycodeAction = nullptr;
     QAction* m_docking = nullptr;
 };
 

@@ -24,10 +24,12 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QComboBox>
 #include <QDateTimeEdit>
 #include <QDoubleSpinBox>
 #include <QKeyEvent>
 #include <QKeySequence>
+#include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
 #include <QMouseEvent>
@@ -37,7 +39,11 @@
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
+#include "qg_dimensionlabeleditor.h"
+#include "qg_dimoptions.h"
+#include "rs_actiondimaligned.h"
 #include "lc_dialog.h"
+#include "qg_snapmiddleoptions.h"
 
 namespace {
 struct DialogFixture {
@@ -186,6 +192,50 @@ TEST_CASE("Dialog spin boxes select their numeric value on a focusing click", "[
     }
 }
 
+TEST_CASE("A dimension symbol keeps an automatic measurement", "[gui][dialog][dimension][1554]") {
+    lc::test::ActionFixture<RS_ActionDimAligned> f;
+    QG_DimOptions options(&f.m_graphic);
+    options.setAction(f.m_action.get());
+    auto* symbols = options.findChild<QComboBox*>("cbSymbol");
+    auto* label = options.findChild<QLineEdit*>("leLabel");
+    REQUIRE(symbols != nullptr);
+    REQUIRE(label != nullptr);
+
+    label->clear();
+    symbols->setCurrentText(QStringLiteral("⌀"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("⌀<>"));
+    label->undo();
+    CHECK(label->text().isEmpty());
+    symbols->setCurrentText(QStringLiteral("°"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("<>°"));
+
+    label->setText("A B");
+    label->setCursorPosition(1);
+    symbols->setCurrentText(QStringLiteral("±"));
+    symbols->textActivated(symbols->currentText());
+    CHECK(f.m_action->getText() == QStringLiteral("A± B"));
+}
+
+TEST_CASE("Dimension properties keep the value when inserting symbols", "[gui][dialog][dimension][1554]") {
+    (void)lc::test::application();
+    QG_DimensionLabelEditor editor;
+    auto* symbols = editor.findChild<QComboBox*>("cbSymbol");
+    REQUIRE(symbols != nullptr);
+
+    const int degrees = symbols->findText(QStringLiteral("°"), Qt::MatchStartsWith);
+    REQUIRE(degrees >= 0);
+    symbols->setCurrentIndex(degrees);
+    symbols->textActivated(symbols->currentText());
+    CHECK(editor.getLabel() == QStringLiteral("<>°"));
+    editor.setLabel({});
+    symbols->textActivated(symbols->currentText());
+    CHECK(editor.getLabel() == QStringLiteral("<>°"));
+    editor.insertSign(QStringLiteral("±"));
+    CHECK(editor.getLabel() == QStringLiteral("±<>°"));
+}
+
 TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][numeric]") {
     DialogFixture f;
     QLineEdit* edit = editor(f.number);
@@ -329,4 +379,22 @@ TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][
         QApplication::processEvents();
         CHECK(f.number.children().size() == children);
     }
+}
+
+TEST_CASE("Snap Middle fits its label and a two-digit point count at large font sizes", "[gui][dialog][2599]") {
+    (void)lc::test::application();
+    QG_SnapMiddleOptions options(nullptr);
+    auto* label = options.findChild<QLabel*>("lDist");
+    auto* count = options.findChild<QSpinBox*>("sbMiddlePoints");
+    REQUIRE(label != nullptr);
+    REQUIRE(count != nullptr);
+    auto font = options.font();
+    font.setPixelSize(24);
+    options.setFont(font);
+    count->setValue(99);
+    options.adjustSize();
+
+    CHECK(label->width() >= label->sizeHint().width());
+    CHECK(count->width() >= count->sizeHint().width());
+    CHECK(options.height() >= count->sizeHint().height());
 }

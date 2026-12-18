@@ -4372,6 +4372,7 @@ if (BUILD_TESTS)
         librecad/src/main/console_command_utils.cpp
         librecad/src/main/console_dxf2png.cpp)
     target_sources(librecad_console_command_utils_tests PRIVATE
+        librecad/src/main/main.cpp
         librecad/src/main/tests/lc_consoleimporttests.cpp)
     add_dependencies(librecad_console_command_utils_tests librecad_offset_test_helper)
 
@@ -4629,7 +4630,7 @@ if (BUILD_TESTS)
             TIMEOUT 120)
         add_test(NAME librecad_console_import_tests
             COMMAND $<TARGET_FILE:librecad_console_command_utils_tests>
-                "[console][import]" --reporter compact)
+                "[console][import],[console][startup]" --reporter compact)
         set_tests_properties(librecad_console_import_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_offset_import_identity_tests

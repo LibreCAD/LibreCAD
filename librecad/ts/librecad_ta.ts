@@ -665,8 +665,8 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">வட்டத்தின் மீதுள்ள புள்ளியை குறிப்பிடவும்</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">வட்டத்தின் மீது ஒரு புள்ளியைக் குறிப்பிடவும் அல்லது ஆரத்தை உள்ளிடவும்</translation>
     </message>
 </context>
 <context>
@@ -2773,7 +2773,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>கட்டத்தில் ஸ்னாப்</translation>
     </message>
     <message>
@@ -3721,12 +3721,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>முனைப் புள்ளிகளில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>பொருளில் ஸ்னாப்</translation>
     </message>
     <message>

@@ -58,11 +58,12 @@
 #include "lc_application.h"
 #include "lc_crash_handler.h"
 #include "main.h"
+#include "rs_debug.h"
 
+#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
 #include "lc_iconcolorsoptions.h"
 #include "qc_applicationwindow.h"
 #include "qg_dlginitial.h"
-#include "rs_debug.h"
 #include "rs_fontlist.h"
 #include "rs_patternlist.h"
 #include "rs_settings.h"
@@ -131,9 +132,6 @@ void attachToParentConsole() {
 bool printsHelpText(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         QString argument = QString::fromLocal8Bit(argv[i]);
-        if (argument == "--") {
-            return false;
-        }
         if (argument.compare("-h", Qt::CaseInsensitive) == 0
             || argument.compare("--help", Qt::CaseInsensitive) == 0) {
             return true;
@@ -190,6 +188,7 @@ int showHelpMessage() {
     qDebug()<<"";
     qDebug()<<"  -h, --help\tdisplay this message";
     qDebug()<<"  -d, --debug <level>";
+    qDebug()<<"  --\t\ttreat all following arguments as drawing names";
     qDebug()<<"";
     RS_DEBUG->print( RS_Debug::D_NOTHING, "possible debug levels:");
     RS_DEBUG->print( RS_Debug::D_NOTHING, "    %d Nothing", RS_Debug::D_NOTHING);
@@ -329,8 +328,6 @@ bool setupDebugLevel(const char level) {
  * Main. Creates Application window.
  */
  // fixme - sand - refactor and split to several specialized functions
-#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
-
 int main(int argc, char** argv) {
 
 #ifdef QUICK_TEST
@@ -385,6 +382,9 @@ int main(int argc, char** argv) {
         if (command == "dwg-admission-report")
             return consoleDwgAdmissionReport(argc, argv);
     }
+
+    // QApplication consumes options such as -style=... even after --.
+    const QStringList literalFiles = takeLiteralFileArguments(argc, argv);
 
 #ifdef Q_OS_WIN
     if (printsHelpText(argc, argv)) {
@@ -452,24 +452,19 @@ int main(int argc, char** argv) {
 
     const bool first_load = LC_GET_ONE_BOOL("Startup", "FirstLoad", true);
 
-    bool allowOptions=true;
     QList<int> argClean;
 
-    for (int i=0; i<argc; i++)   {
+    for (int i = 1; i < argc; ++i) {
         QString argstr(argv[i]);
-        if(allowOptions&&QString::compare("--", argstr)==0){
-            allowOptions=false;
-            continue;
-        }
         const QString help0("-h"), help1("--help");
-        if (allowOptions && (help0.compare(argstr, Qt::CaseInsensitive)==0 ||
-                             help1.compare(argstr, Qt::CaseInsensitive)==0 )) {
+        if (help0.compare(argstr, Qt::CaseInsensitive) == 0 ||
+            help1.compare(argstr, Qt::CaseInsensitive) == 0) {
             return showHelpMessage();
         }
         const QString lpDebugSwitch0("-d"),lpDebugSwitch1("--debug") ;
 
-        if (allowOptions&& (argstr.startsWith(lpDebugSwitch0, Qt::CaseInsensitive) ||
-                             argstr.startsWith(lpDebugSwitch1, Qt::CaseInsensitive) )){
+        if (argstr.startsWith(lpDebugSwitch0, Qt::CaseInsensitive) ||
+            argstr.startsWith(lpDebugSwitch1, Qt::CaseInsensitive)) {
             argClean<<i;
 
             // to control the level of debugging output use --debug with level 0-6, e.g. --debug3
@@ -588,7 +583,8 @@ int main(int argc, char** argv) {
 
     // parse command line arguments that might not need a launched program:
     // fixme - sand - add support of skipping of loading via cmdline flag
-    const QStringList fileList = handleArgs(argc, argv, argClean);
+    QStringList fileList = handleArgs(argc, argv, argClean);
+    fileList.append(literalFiles);
     loadFilesOnStartup(splash.get(), appWin, app, fileList);
 
     appWin.initCompleted();
@@ -617,6 +613,28 @@ int main(int argc, char** argv) {
 }
 #endif // BUILD_TESTS
 
+namespace {
+QString startupFilePath(const char* name) {
+    return QDir::toNativeSeparators(QFileInfo(QFile::decodeName(name)).absoluteFilePath());
+}
+}
+
+QStringList takeLiteralFileArguments(int& argc, char** argv) {
+    QStringList files;
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--") != 0) {
+            continue;
+        }
+        for (int j = i + 1; j < argc; ++j) {
+            files.append(startupFilePath(argv[j]));
+        }
+        argc = i;
+        argv[argc] = nullptr;
+        break;
+    }
+    return files;
+}
+
 /**
  * Handles command line arguments that might not require a GUI.
  *
@@ -628,18 +646,13 @@ QStringList handleArgs(const int argc, char** argv, const QList<int>& argClean){
 
     bool doexit = false;
     for (int i = 1; i < argc; i++) {
-        if (argClean.indexOf(i) >= 0) {
+        if (argClean.contains(i)) {
             continue;
         }
-        const auto localFileName = argv[i];
-        if (!QString(localFileName).startsWith("-")) {
-            auto decodedName = QFile::decodeName(localFileName);
-            QFileInfo fileInfo(decodedName);
-            auto absolutePath = fileInfo.absoluteFilePath();
-            QString fname = QDir::toNativeSeparators(absolutePath);
-            ret.append(fname);
+        if (argv[i][0] != '-') {
+            ret.append(startupFilePath(argv[i]));
         }
-        else if (QString(localFileName) == "--exit") {
+        else if (std::strcmp(argv[i], "--exit") == 0) {
             doexit = true;
         }
     }
@@ -650,6 +663,7 @@ QStringList handleArgs(const int argc, char** argv, const QList<int>& argClean){
     return ret;
 }
 
+#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
 namespace {
 
 // Update Splash image to show "ALPHA", "BETA", and "Release Candidate"
@@ -696,3 +710,4 @@ QPixmap getSplashImage(const std::unique_ptr<QSplashScreen>& splash, const QStri
         return pixmapSplash;
     }
 }
+#endif

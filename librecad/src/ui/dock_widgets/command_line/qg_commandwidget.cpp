@@ -54,16 +54,12 @@ QG_CommandWidget::QG_CommandWidget(QG_ActionHandler* actionHandler, QWidget* par
     connect(leCommand, &QG_CommandEdit::message, this, &QG_CommandWidget::appendHistory);
     connect(leCommand, &QG_CommandEdit::keycode, this, &QG_CommandWidget::handleKeycode);
 
-    const auto a1 = new QAction(QObject::tr("Keycode mode"), this);
-    a1->setObjectName("keycode_action");
-    a1->setCheckable(true);
-    connect(a1, &QAction::toggled, this, &QG_CommandWidget::setKeycodeMode);
-    options_button->addAction(a1);
-
-    if (LC_GET_ONE_BOOL("Widgets", "KeycodeMode", false)) {
-        leCommand->setKeyCodeMode(true);
-        a1->setChecked(true);
-    }
+    m_keycodeAction = new QAction(QObject::tr("Keycode mode"), this);
+    m_keycodeAction->setObjectName("keycode_action");
+    m_keycodeAction->setCheckable(true);
+    connect(m_keycodeAction, &QAction::toggled, this, &QG_CommandWidget::setKeycodeMode);
+    options_button->addAction(m_keycodeAction);
+    m_keycodeAction->setChecked(LC_GET_ONE_BOOL("Widgets", "KeycodeMode", false));
 
     const auto a2 = new QAction(QObject::tr("Load command file"), this);
     connect(a2, &QAction::triggered, this, &QG_CommandWidget::chooseCommandFile);
@@ -89,8 +85,7 @@ QG_CommandWidget::QG_CommandWidget(QG_ActionHandler* actionHandler, QWidget* par
  *  Destroys the object and frees any allocated resources
  */
 QG_CommandWidget::~QG_CommandWidget() {
-    const auto action = findChild<QAction*>("keycode_action");
-    LC_SET_ONE("Widgets", "KeycodeMode", action->isChecked());
+    LC_SET_ONE("Widgets", "KeycodeMode", m_keycodeAction->isChecked());
 }
 
 /*
@@ -196,6 +191,14 @@ void QG_CommandWidget::appendHistory(const QString& msg) const {
     teHistory->append(msg);
 }
 
+namespace {
+bool isKeycodeToggle(const QString& cmd) {
+    // A user-defined alias must still reach the normal action handler.
+    return (cmd.compare("keycode", Qt::CaseInsensitive) == 0 || cmd.compare("kc", Qt::CaseInsensitive) == 0)
+        && RS_COMMANDS->cmdToAction(cmd, false) == RS2::ActionNone;
+}
+}
+
 void QG_CommandWidget::handleCommand(QString cmd) const {
     cmd = cmd.simplified();
     bool isAction = false;
@@ -203,7 +206,11 @@ void QG_CommandWidget::handleCommand(QString cmd) const {
         appendHistory(cmd);
     }
 
-    if (m_actionHandler != nullptr) {
+    if (isKeycodeToggle(cmd)) {
+        m_keycodeAction->toggle();
+        isAction = true;
+    }
+    else if (m_actionHandler != nullptr) {
         isAction = m_actionHandler->command(cmd);
     }
 
@@ -330,7 +337,12 @@ void QG_CommandWidget::chooseCommandFile() {
 }
 
 void QG_CommandWidget::handleKeycode(const QString& code) const {
-    if (m_actionHandler->keycode(code)) {
+    if (isKeycodeToggle(code)) {
+        appendHistory(code);
+        m_keycodeAction->toggle();
+        leCommand->clear();
+    }
+    else if (m_actionHandler && m_actionHandler->keycode(code)) {
         leCommand->clear();
     }
 }

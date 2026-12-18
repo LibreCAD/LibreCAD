@@ -175,7 +175,7 @@ void QG_CommandEdit::keyPressEvent(QKeyEvent* e) {
                 it--;
                 setText(*it);
             }
-            break;
+            return;
 
         case Qt::Key_Down:
             if (!m_historyList.isEmpty() && it < m_historyList.end()) {
@@ -187,7 +187,7 @@ void QG_CommandEdit::keyPressEvent(QKeyEvent* e) {
                     setText("");
                 }
             }
-            break;
+            return;
 
         case Qt::Key_Enter:
         case Qt::Key_Return:

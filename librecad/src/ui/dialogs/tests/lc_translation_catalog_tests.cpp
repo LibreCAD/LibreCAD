@@ -138,6 +138,7 @@ const ExpectedString RECENT_UI_STRINGS[] = {
 
 // New action hints are registered even where translations are still pending.
 const ExpectedString ACTION_PROMPT_STRINGS[] = {
+    {"LC_ActionDrawCircleCenterPoint", "Specify point on circle or enter radius", "librecad/src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp"},
     {"LC_ActionDrawArc3Points", "Second point was endpoint", "librecad/src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp"},
     {"LC_ActionSplineAppendPoint", "Append to alternative Endpoint", "librecad/src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp"},
     {"LC_ActionDrawGDTFeatureControlFrame", "Specify features data", "librecad/src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp"},
@@ -298,6 +299,9 @@ const ExpectedString RELATIVE_ASSISTANT_STRINGS[] = {
 
 // Visual-snap and relative-point controls shown in the interface.
 const ExpectedString SNAP_RELATIVE_ACTION_STRINGS[] = {
+    {"LC_ActionFactory", "Snap Grid", ACTION_FACTORY},
+    {"LC_ActionFactory", "Snap Endpoints", ACTION_FACTORY},
+    {"LC_ActionFactory", "Snap Entity", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Dynamic Distance Circles", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Distance Tangentials", ACTION_FACTORY},
     {"LC_ActionFactory", "Show Angle Rays", ACTION_FACTORY},

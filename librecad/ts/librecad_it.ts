@@ -666,8 +666,8 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Specificare il punto sul cerchio</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Specificare un punto sulla circonferenza o inserire il raggio</translation>
     </message>
 </context>
 <context>
@@ -3449,12 +3449,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>Aggancia ai punti finali</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>Aggancia all&apos;entità</translation>
     </message>
     <message>
@@ -3984,7 +3984,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>Aggancia alla griglia</translation>
     </message>
     <message>

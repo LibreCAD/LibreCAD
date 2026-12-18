@@ -16,18 +16,6 @@
     <verstretch>0</verstretch>
    </sizepolicy>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>135</width>
-    <height>22</height>
-   </size>
-  </property>
-  <property name="maximumSize">
-   <size>
-    <width>175</width>
-    <height>24</height>
-   </size>
-  </property>
   <property name="mouseTracking">
    <bool>true</bool>
   </property>
@@ -70,12 +58,6 @@
        <horstretch>0</horstretch>
        <verstretch>0</verstretch>
       </sizepolicy>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>40</width>
-       <height>16777215</height>
-      </size>
      </property>
      <property name="toolTip">
       <string>Number of equidistant division points</string>

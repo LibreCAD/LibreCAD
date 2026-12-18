@@ -665,8 +665,8 @@ avstand mellom punkter=%2 er større enn diameter=%3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_center_point.cpp" line="134"/>
-        <source>Specify point on circle</source>
-        <translation type="unfinished">Angi punkt på sirkelen</translation>
+        <source>Specify point on circle or enter radius</source>
+        <translation type="unfinished">Angi et punkt på sirkelen eller skriv inn radiusen</translation>
     </message>
 </context>
 <context>
@@ -2773,7 +2773,7 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
-        <source>Snap on Grid</source>
+        <source>Snap Grid</source>
         <translation>Fest til rutenett</translation>
     </message>
     <message>
@@ -3721,12 +3721,12 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
-        <source>Snap on Endpoints</source>
+        <source>Snap Endpoints</source>
         <translation>Fest til endepunkter</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
-        <source>Snap on Entity</source>
+        <source>Snap Entity</source>
         <translation>Fest punkt til objekt</translation>
     </message>
     <message>
