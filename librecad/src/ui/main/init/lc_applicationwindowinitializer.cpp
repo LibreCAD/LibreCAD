@@ -21,8 +21,10 @@
  ******************************************************************************/
 #include "lc_applicationwindowinitializer.h"
 
+#include <QApplication>
 #include <QMdiArea>
 #include <QMdiSubWindow>
+#include <QToolBar>
 
 #include "lc_action_options_manager.h"
 #include "lc_actionfactory.h"
@@ -48,6 +50,7 @@
 #include "qc_dialogfactory.h"
 #include "qg_actionhandler.h"
 #include "qg_commandwidget.h"
+#include "qg_graphicview.h"
 #include "qg_recentfiles.h"
 #include "qg_snaptoolbar.h"
 #include "rs_commands.h"
@@ -118,6 +121,26 @@ void LC_ApplicationWindowInitializer::initActionOptionsManager(){
     m_appWin->m_actionOptionsManager = new LC_ActionOptionsManager(m_appWin, m_appWin->m_toolOptionsToolbar, snapOptionsHolder);
     const LC_OptionsWidgetsHolder* optionsWidgetsHolder = m_appWin->m_actionOptionsManager->getActionOptionWidgetHolder();
     connect(m_appWin, &QC_ApplicationWindow::currentActionIconChanged, optionsWidgetsHolder, &LC_OptionsWidgetsHolder::setCurrentQAction);
+
+    auto* options = m_appWin->m_toolOptionsToolbar;
+    auto* command = m_appWin->m_commandWidget;
+    connect(options, &QToolBar::visibilityChanged, command, [options, command](bool visible) {
+        if (visible || !options->isHidden() || !command->isVisible() || !command->isEnabled() ||
+            QApplication::closingDown() || QApplication::activeModalWidget() || QApplication::activePopupWidget()) {
+            return;
+        }
+        // While a menu closes, QApplication can have no focus widget. The window
+        // still remembers where the user was typing. Leave other editors alone.
+        auto* window = options->window();
+        if (auto* active = QApplication::activeWindow(); active && active != window) {
+            return;
+        }
+        auto* focus = window->focusWidget();
+        if (focus == options || options->isAncestorOf(focus) ||
+            focus == command->leCommand || qobject_cast<QG_GraphicView*>(focus)) {
+            command->focusWidget();
+        }
+    });
 }
 
 void LC_ApplicationWindowInitializer::initPropertySheetWidget() {
