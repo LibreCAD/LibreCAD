@@ -33,6 +33,13 @@
 #include <QStringList>
 
 class QMainWindow;
+
+/**
+ * Return the drawing paths after the first -- as absolute paths.
+ * Leave argc and argv with just the arguments before -- for Qt to parse.
+ */
+QStringList takeLiteralFileArguments(int& argc, char** argv);
+
 /**
  * @brief handleArgs
  * @param argc cli argument counter from main()

@@ -26,11 +26,13 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QDir>
 #include <QFile>
 #include <QTemporaryDir>
 
 #include "console_command_utils.h"
 #include "lc_actiontestsupport.h"
+#include "main.h"
 #include "rs_graphic.h"
 
 namespace {
@@ -50,6 +52,45 @@ QString writeFile(const QTemporaryDir& dir, const QString& name, const char* con
 }
 
 } // namespace
+
+TEST_CASE("Startup accepts drawing names beginning with a dash after --", "[console][startup]") {
+    char program[] = "librecad";
+    char drawing[] = "first.dxf";
+    char separator[] = "--";
+    char dashed[] = "-A.dxf";
+    char style[] = "-style=notes.dxf";
+    char exitFlag[] = "--exit";
+    char* argv[] = {program, drawing, separator, dashed, style, exitFlag, nullptr};
+    int argc = 6;
+
+    const auto files = takeLiteralFileArguments(argc, argv);
+    REQUIRE(argc == 2);
+    CHECK(argv[argc] == nullptr);
+    const QDir cwd = QDir::current();
+    CHECK(handleArgs(argc, argv, {}) == QStringList{
+        QDir::toNativeSeparators(cwd.filePath("first.dxf"))
+    });
+    CHECK(files == QStringList{
+        QDir::toNativeSeparators(cwd.filePath("-A.dxf")),
+        QDir::toNativeSeparators(cwd.filePath("-style=notes.dxf")),
+        QDir::toNativeSeparators(cwd.filePath("--exit"))
+    });
+}
+
+TEST_CASE("Startup leaves arguments without -- for normal option parsing", "[console][startup]") {
+    char program[] = "librecad";
+    char debug[] = "-d";
+    char level[] = "3";
+    char drawing[] = "drawing.dxf";
+    char* argv[] = {program, debug, level, drawing, nullptr};
+    int argc = 4;
+
+    CHECK(takeLiteralFileArguments(argc, argv).isEmpty());
+    REQUIRE(argc == 4);
+    CHECK(handleArgs(argc, argv, {1, 2}) == QStringList{
+        QDir::toNativeSeparators(QDir::current().filePath("drawing.dxf"))
+    });
+}
 
 TEST_CASE("console import reads a drawing", "[console][import]") {
     REQUIRE(lc::test::application() != nullptr);
