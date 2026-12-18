@@ -962,6 +962,58 @@ TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
     RS_Graphic reopened;
     open(storage, reopened, destination);
     CHECK(hasEditedLine(reopened));
+
+    // Reopening the first drawing must not reclaim the second as its autosave.
+    const QByteArray saved = contents(destination);
+    RS_Graphic first;
+    open(storage, first, source);
+    edit(first);
+    REQUIRE(save(storage, first, cancelled));
+    CHECK(contents(destination) == saved);
+}
+
+TEST_CASE("Save As keeps the original when it matches the new autosave name",
+          "[documentsstorage][save][autosave][save-as-destination]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    SettingGuard prefix{RS_SETTINGS, "Defaults", "AutosaveFilePrefix"};
+    QString source = dir.filePath("#drawing.dxf");
+    SECTION("default prefix") {}
+    SECTION("custom prefix with an existing recovery file") {
+        prefix.set(QStringLiteral("_"));
+        source = dir.filePath("_drawing.dxf");
+        writeDxf(dir.filePath("#recovered_drawing.dxf"));
+    }
+    const QString recovery = dir.filePath("#recovered_drawing.dxf");
+    const QByteArray previousRecovery = contents(recovery);
+    const QString destination = dir.filePath("drawing.dxf");
+    writeDxf(source);
+    const QByteArray original = contents(source);
+    REQUIRE_FALSE(original.isEmpty());
+    RS_Graphic graphic;
+    open(storage, graphic, source);
+    edit(graphic);
+    storage.m_answer = destination;
+    bool cancelled = false;
+    REQUIRE(storage.saveDocumentAs(&graphic, nullptr, cancelled));
+    REQUIRE_FALSE(cancelled);
+    CHECK(contents(source) == original);
+    RS_Graphic reopened;
+    open(storage, reopened, destination);
+    CHECK(hasEditedLine(reopened));
+
+    edit(graphic);
+    QString written;
+    REQUIRE(storage.autoSaveDocument(&graphic, nullptr, written));
+    CHECK(written != source);
+    CHECK(isDxf(contents(written)));
+    CHECK(contents(source) == original);
+    REQUIRE(save(storage, graphic, cancelled));
+    CHECK_FALSE(QFile::exists(written));
+    CHECK(contents(source) == original);
+    CHECK(contents(recovery) == previousRecovery);
 }
 
 // The preferences dialog read the suffix with another default than Save, and

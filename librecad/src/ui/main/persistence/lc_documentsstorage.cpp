@@ -251,8 +251,7 @@ bool LC_DocumentsStorage::loadGraphic(RS_Graphic* graphic, const QString &filena
     if (ret) {
         graphic->onLoadingCompleted();
         const QFileInfo finfo(filename);
-        const auto autosaveFileName = createAutoSaveFileName(finfo);
-        graphic->setAutosaveFileName(autosaveFileName);
+        graphic->setAutosaveFileName(availableAutoSaveFileName(finfo, *graphic));
         graphic->setFilename(filename);
         // markSaved clears modified; re-dirty when import repairs rewrote coords
         // so Save does not silently rewrite the user's file without notice.
@@ -403,16 +402,7 @@ bool LC_DocumentsStorage::saveGraphicAs(RS_Graphic* graphic, const QString &file
 
     const QFileInfo finfo(filename);
 
-    // Keep the recovery copy beside the destination drawing.
-    QString autosaveFileName = createAutoSaveFileName(finfo);
-    // A source literally named #copy.dxf must not also be the corrected
-    // copy's autosave. Retain a DXF extension and avoid any existing aliases.
-    QString recoveryPrefix = QStringLiteral("#recovered_");
-    while (graphic->isDxfRecoverySourceFile(autosaveFileName)) {
-        autosaveFileName = createAutoSaveFileName(finfo, recoveryPrefix);
-        recoveryPrefix.prepend('#');
-    }
-    graphic->setAutosaveFileName(autosaveFileName);
+    graphic->setAutosaveFileName(availableAutoSaveFileName(finfo, *graphic));
 
     // When drawing is saved using a different name than the actual
     // drawing file name, make LibreCAD think that drawing file
@@ -469,18 +459,29 @@ bool LC_DocumentsStorage::backupDrawingFile(const QString &drawingFileName, cons
     return ret;
 }
 
+QString LC_DocumentsStorage::availableAutoSaveFileName(const QFileInfo& fileInfo, const RS_Graphic& graphic) const {
+    // A file already beside the drawing may itself be a Save As destination.
+    // Keep it out of both autosave writes and cleanup after a manual save.
+    QFileInfo candidate(createAutoSaveFileName(fileInfo));
+    QString prefix = QStringLiteral("#recovered_");
+    while (candidate.exists() || candidate.isSymLink() || graphic.isDxfRecoverySourceFile(candidate.filePath())) {
+        candidate.setFile(createAutoSaveFileName(fileInfo, prefix));
+        prefix.prepend('#');
+    }
+    return candidate.filePath();
+}
+
 QString LC_DocumentsStorage::createAutoSaveFileName(const QFileInfo &fileInfo) const {
-    const QString autosaveFilePrefix = LC_GET_ONE_STR("Defaults", "AutosaveFilePrefix", "#");
-    QString autosaveFileName = createAutoSaveFileName(fileInfo, autosaveFilePrefix);
+    return createAutoSaveFileName(fileInfo, LC_GET_ONE_STR("Defaults", "AutosaveFilePrefix", "#"));
+}
+
+QString LC_DocumentsStorage::createAutoSaveFileName(const QFileInfo &fileInfo, const QString &filePrefix) const {
+    QString autosaveFileName = createAutoSaveFileName(fileInfo.path(), filePrefix, fileInfo.fileName());
     // autosave writes DXF: name the file so that it opens as DXF
     if (fileInfo.suffix().compare("dxf", Qt::CaseInsensitive) != 0) {
         autosaveFileName += ".dxf";
     }
     return autosaveFileName;
-}
-
-QString LC_DocumentsStorage::createAutoSaveFileName(const QFileInfo &fileInfo, const QString &filePrefix) const {
-    return createAutoSaveFileName(fileInfo.path(), filePrefix, fileInfo.fileName());
 }
 
 QString LC_DocumentsStorage::createAutoSaveFileName(const QString& path, const QString &filePrefix,  const QString& fileName) const {
