@@ -26,6 +26,7 @@
 #include <QAbstractButton>
 #include <QAbstractItemModel>
 #include <QCheckBox>
+#include <QDialog>
 #include <QItemSelectionModel>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -54,12 +55,12 @@ public:
     using LC_LayerTreeWidget::moveSelectionToLayer;
 };
 
-void selectLayer(LC_LayerTreeWidget& tree, const RS_Layer* layer) {
+void selectLayer(LC_LayerTreeWidget& tree, const QString& name) {
     auto* treeView = tree.findChild<QTreeView*>();
     REQUIRE(treeView != nullptr);
     const QAbstractItemModel* model = treeView->model();
     REQUIRE(model != nullptr);
-    const QModelIndexList hits = model->match(model->index(0, 0), Qt::UserRole, layer->getName(), 1,
+    const QModelIndexList hits = model->match(model->index(0, 0), Qt::UserRole, name, 1,
                                               Qt::MatchExactly | Qt::MatchRecursive);
     REQUIRE(hits.size() == 1);
     treeView->selectionModel()->select(hits.first(),
@@ -210,7 +211,7 @@ TEST_CASE("Moving or duplicating a selection uses the chosen layer and pen polic
     view.setDocument(&graphic);
     LayerTree tree;
     tree.setGraphicView(&view);
-    selectLayer(tree, target);
+    selectLayer(tree, target->getName());
 
     bool answered = false;
     QTimer::singleShot(0, &tree, [&] {
@@ -279,7 +280,7 @@ TEST_CASE("Duplicating a whole layer preserves its entities' pens", "[gui][layer
     view.setDocument(&graphic);
     LayerTree tree;
     tree.setGraphicView(&view);
-    selectLayer(tree, source);
+    selectLayer(tree, source->getName());
     tree.createLayerDuplicate();
 
     RS_Layer* copyLayer = nullptr;
@@ -294,4 +295,41 @@ TEST_CASE("Duplicating a whole layer preserves its entities' pens", "[gui][layer
     CHECK(graphic.entityAt(1)->getPen(false) == pen);
     CHECK(line->getLayer(false) == source);
     CHECK(line->getPen(false) == pen);
+}
+
+TEST_CASE("Add Child Layer keeps the full parent path out of the name field", "[gui][layers][2146]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    const QString parent = GENERATE(QStringLiteral("Walls"), QStringLiteral("Floor-Walls"));
+    graphic.addLayer(new RS_Layer(parent));
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    LayerTree tree;
+    tree.setGraphicView(&view);
+    selectLayer(tree, QStringLiteral("Walls"));
+
+    QString path;
+    QString name;
+    bool foundFields = false;
+    QTimer::singleShot(0, &tree, [&] {
+        if (auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+            auto* parentField = dialog->findChild<QLineEdit*>("leParentPath");
+            auto* nameField = dialog->findChild<QLineEdit*>("leName");
+            if (parentField && nameField) {
+                foundFields = true;
+                path = parentField->text();
+                name = nameField->text();
+                nameField->setText("Exterior");
+                dialog->accept();
+                return;
+            }
+            dialog->reject();
+        }
+    });
+    tree.addChildLayerForSelectedItem();
+    REQUIRE(foundFields);
+    CHECK(path == parent);
+    CHECK(name.isEmpty());
+    CHECK(graphic.findLayer(parent + "-Exterior") != nullptr);
 }
