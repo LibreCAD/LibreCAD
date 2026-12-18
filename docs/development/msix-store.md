@@ -102,12 +102,12 @@ Use the 12-character Store ID from Partner Center for `MICROSOFT_STORE_PRODUCT_I
 ### The `microsoft-store-stable` environment
 
 In **Settings > Environments > microsoft-store-stable**, configure the
-release gate before adding secrets.
+environment before adding secrets.
 
-1. Configure **Required reviewers** for maintainers who approve releases.
-2. Under **Deployment branches and tags**, allow only the `2.2.1` branch.
-   When migrating, retire the stable router on `master` first, then remove
-   the `master` permission here. Merging a workflow does not change this rule.
+1. Under **Deployment branches and tags**, choose **Selected branches and
+   tags** and allow only the `2.2.1` branch.
+2. Leave **Required reviewers** disabled so eligible builds submit
+   automatically without waiting for deployment approval.
 3. Set `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID` and
    `AZURE_AD_APPLICATION_SECRET` for the Entra application with the Manager
    role in Partner Center. Rotate the client secret before it expires.
@@ -150,9 +150,9 @@ needed. Automatic runs never delete submissions.
 
 New drafts copy the last publication, replace the package and retain free
 pricing and immediate publication after certification. The stable branch
-has no scheduled retry. For manual operations open **Actions > Submit MSIX
-to Microsoft Store > Run workflow**, select **2.2.1** and request approval
-from a `microsoft-store-stable` reviewer.
+has no scheduled retry. For manual operations, open **Actions > Submit MSIX
+to Microsoft Store > Run workflow**, select **2.2.1** and choose the
+operation. Manual runs also start without a separate approval step.
 
 - **Release a tag.** Choose `submit` and give the `run_id` of the completed
   `v2.2.1.N` push build. The tag must still point to the built commit.
