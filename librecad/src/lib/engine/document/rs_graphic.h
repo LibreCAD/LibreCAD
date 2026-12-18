@@ -299,6 +299,8 @@ public:
     LC_UCS* getCurrentUCS() const;
     RS2::IsoGridViewType getIsoView() const;
     void setIsoView(RS2::IsoGridViewType viewType);
+    RS_Vector getPrintSize() const;
+    RS_Vector getPrintCenter() const;
     void centerToPage();
     bool fitToPage();
 
