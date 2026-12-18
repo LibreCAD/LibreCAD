@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 #include <vector>
+#include <QByteArray>
 #include <QDateTime>
 #include <memory>
 
@@ -435,6 +436,7 @@ private:
     QString m_autosaveFilename;
     QDateTime m_autosaveModified;
     qint64 m_autosaveSize = -1;
+    QByteArray m_autosaveFingerprint;
 
     bool m_anglesCounterClockWize;
 

@@ -29,6 +29,8 @@
 #include <iostream>
 #include <unordered_set>
 
+#include <QCryptographicHash>
+#include <QFile>
 #include <QSet>
 
 #include "dxf_format.h"
@@ -50,7 +52,56 @@
 #include <filesystem>
 #include <QFileInfo>
 
+#ifdef Q_OS_WIN
+#include <io.h>
+#include <qt_windows.h>
+#else
+#include <sys/stat.h>
+#endif
+
 namespace {
+    // A new file can have the original bytes, and an in-place edit can keep
+    // the original size and timestamp. Check both identity and contents.
+    QByteArray autosaveFingerprint(const QFileInfo& info) {
+        if (!info.isFile() || info.isSymLink()) {
+            return {};
+        }
+        QFile file(info.filePath());
+        if (!file.open(QIODevice::ReadOnly)) {
+            return {};
+        }
+        const int descriptor = file.handle();
+        if (descriptor < 0) {
+            return {};
+        }
+#ifdef Q_OS_WIN
+        BY_HANDLE_FILE_INFORMATION data{};
+        const auto handle = reinterpret_cast<HANDLE>(_get_osfhandle(descriptor));
+        if (!GetFileInformationByHandle(handle, &data) || data.nNumberOfLinks != 1) {
+            return {};
+        }
+        const quint64 volume = data.dwVolumeSerialNumber;
+        const quint64 id = (quint64(data.nFileIndexHigh) << 32) | data.nFileIndexLow;
+#else
+        struct stat data{};
+        if (fstat(descriptor, &data) != 0 || !S_ISREG(data.st_mode) || data.st_nlink != 1) {
+            return {};
+        }
+        const quint64 volume = data.st_dev;
+        const quint64 id = data.st_ino;
+#endif
+        if (id == 0) {
+            return {};
+        }
+        const QByteArray identity = QByteArray::number(volume) + ':' + QByteArray::number(id) + ':';
+        QCryptographicHash hash(QCryptographicHash::Sha256);
+        hash.addData(identity);
+        if (!hash.addData(&file) || file.error() != QFileDevice::NoError || file.pos() != info.size()) {
+            return {};
+        }
+        return hash.result();
+    }
+
     // default paper size A4: 210x297 mm
     const RS_Vector g_paperSizeA4{210., 297.};
 
@@ -525,7 +576,7 @@ void RS_Graphic::initForNewDocument() {
     m_dwgAdvancedMetadata.clear();
     m_plotSettings->setManualPrintLayout(false);
     m_dxfRecoverySourceFile.clear();
-    m_autosaveModified = {};
+    m_autosaveFingerprint.clear();
     m_lineTypeList.clear();
     clear();
     clearLayers();
@@ -1163,21 +1214,23 @@ const QString& RS_Graphic::getAutosaveFilename() const {
 
 void RS_Graphic::setAutosaveFileName(const QString& fileName) {
     m_autosaveFilename = fileName;
-    m_autosaveModified = {};
+    m_autosaveFingerprint.clear();
 }
 
 void RS_Graphic::recordAutosave() {
     const QFileInfo info(m_autosaveFilename);
     m_autosaveModified = info.lastModified();
     m_autosaveSize = info.size();
+    m_autosaveFingerprint = autosaveFingerprint(info);
 }
 
 bool RS_Graphic::hasCurrentAutosave() const {
-    if (!m_autosaveModified.isValid()) {
+    if (m_autosaveFingerprint.isEmpty() || !m_autosaveModified.isValid()) {
         return false;
     }
     const QFileInfo info(m_autosaveFilename);
-    return !info.isSymLink() && info.lastModified() == m_autosaveModified && info.size() == m_autosaveSize;
+    return info.lastModified() == m_autosaveModified && info.size() == m_autosaveSize &&
+           autosaveFingerprint(info) == m_autosaveFingerprint;
 }
 
 LC_DimStyle* RS_Graphic::getDimStyleByName(const QString& name, const RS2::EntityType dimType) const {

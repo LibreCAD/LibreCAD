@@ -1069,6 +1069,68 @@ TEST_CASE("Another drawing can claim a pending autosave path with Save As",
     CHECK(contents(destination) == saved);
 }
 
+TEST_CASE("An autosave path can be replaced without changing its size or timestamp",
+          "[documentsstorage][autosave][autosave-identity]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    const QString source = dir.filePath("drawing.dxf");
+    writeDxf(source);
+    RS_Graphic graphic;
+    open(storage, graphic, source);
+    graphic.setModified(true);
+    QString path;
+    REQUIRE(storage.autoSaveDocument(&graphic, nullptr, path));
+    const QByteArray original = contents(path);
+    REQUIRE(isDxf(original));
+    const QDateTime modified = QFileInfo(path).lastModified();
+    REQUIRE(modified.isValid());
+
+    const bool replaceFile = GENERATE(false, true);
+    CAPTURE(replaceFile);
+    QByteArray external = original;
+    if (replaceFile) {
+        // Keep the old file alive so its identity cannot be reused.
+        REQUIRE(QFile::rename(path, dir.filePath("moved.dxf")));
+    } else {
+        // Edit just the writer's comment, leaving the file identity intact.
+        external[external.indexOf("dxfrw")] = 'D';
+    }
+    QFile file(path);
+    REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    REQUIRE(file.write(external) == external.size());
+    file.close();
+    REQUIRE(file.open(QIODevice::ReadWrite));
+    REQUIRE(file.setFileTime(modified, QFileDevice::FileModificationTime));
+    file.close();
+    REQUIRE(QFileInfo(path).lastModified() == modified);
+    REQUIRE(QFileInfo(path).size() == original.size());
+
+    edit(graphic);
+    bool cancelled = false;
+    SECTION("manual save preserves the external file") {
+        REQUIRE(save(storage, graphic, cancelled));
+    }
+    SECTION("Save As preserves the external file") {
+        storage.m_answer = dir.filePath("copy.dxf");
+        REQUIRE(storage.saveDocumentAs(&graphic, nullptr, cancelled));
+    }
+    SECTION("autosave chooses a new path and only cleans up its own copy") {
+        QString next;
+        REQUIRE(storage.autoSaveDocument(&graphic, nullptr, next));
+        CHECK(next != path);
+        CHECK(contents(path) == external);
+        REQUIRE(isDxf(contents(next)));
+        QString repeated;
+        REQUIRE(storage.autoSaveDocument(&graphic, nullptr, repeated));
+        CHECK(repeated == next);
+        REQUIRE(save(storage, graphic, cancelled));
+        CHECK_FALSE(QFile::exists(next));
+    }
+    CHECK(contents(path) == external);
+}
+
 // The preferences dialog read the suffix with another default than Save, and
 // RS_Settings keeps the default of whichever reads first.
 // NOLINTNEXTLINE(readability-identifier-naming)
