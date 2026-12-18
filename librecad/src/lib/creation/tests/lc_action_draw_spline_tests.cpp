@@ -21,11 +21,17 @@
  */
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QApplication>
+#include <vector>
 
 #include "lc_action_draw_spline.h"
+#include "lc_action_draw_spline_points.h"
 #include "lc_actioncontext.h"
+#include "lc_splinepoints.h"
+#include "rs_commandevent.h"
+#include "rs_coordinateevent.h"
 #include "rs_graphic.h"
 #include "rs_graphicview.h"
 #include "rs_settings.h"
@@ -120,4 +126,42 @@ TEST_CASE("spline close command creates a valid closed spline", "[spline][comman
     CHECK(spline->getNumberOfControlPoints() == 4);
     CHECK_FALSE(action.isClosed());
     CHECK(action.getStatus() == RS_ActionInterface::InitialActionStatus);
+}
+
+TEST_CASE("Spline through points keeps the curve and ends the action on k, ki or kill",
+          "[spline][command][issue2154]") {
+    const auto command = GENERATE("k", "ki", "kill");
+    CAPTURE(command);
+    SplineActionFixture fixture;
+    LC_ActionDrawSplinePoints action(&fixture.m_context);
+    const std::vector<RS_Vector> points{{0.0, 0.0}, {1.0, 1.0}, {2.0, 0.0}};
+    for (const auto& point : points) {
+        RS_CoordinateEvent coordinate(point);
+        action.coordinateEvent(&coordinate);
+    }
+
+    RS_CommandEvent end(QString::fromLatin1(command));
+    action.commandEvent(&end);
+    CHECK(end.isAccepted());
+    CHECK(action.isFinished());
+    REQUIRE(fixture.m_graphic.count() == 1);
+    const auto* spline = dynamic_cast<const LC_SplinePoints*>(fixture.m_graphic.first());
+    REQUIRE(spline != nullptr);
+    CHECK_FALSE(spline->isClosed());
+    CHECK(spline->getPoints() == points);
+}
+
+TEST_CASE("A kill alias does not commit a spline before the third point",
+          "[spline][command][issue2154]") {
+    SplineActionFixture fixture;
+    LC_ActionDrawSplinePoints action(&fixture.m_context);
+    RS_CoordinateEvent first(RS_Vector{0.0, 0.0});
+    RS_CoordinateEvent second(RS_Vector{1.0, 1.0});
+    action.coordinateEvent(&first);
+    action.coordinateEvent(&second);
+
+    RS_CommandEvent end(QStringLiteral("k"));
+    action.commandEvent(&end);
+    CHECK_FALSE(end.isAccepted());
+    CHECK(fixture.m_graphic.count() == 0);
 }

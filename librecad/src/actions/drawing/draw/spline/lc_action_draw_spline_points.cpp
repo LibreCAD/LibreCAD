@@ -28,6 +28,8 @@
 #include "lc_action_draw_spline_points.h"
 
 #include "lc_splinepoints.h"
+#include "rs_commandevent.h"
+#include "rs_commands.h"
 #include "rs_document.h"
 
 struct LC_ActionDrawSplinePoints::ActionData {
@@ -154,6 +156,15 @@ void LC_ActionDrawSplinePoints::onCoordinateEvent(const int status, [[maybe_unus
     }
 }
 
+QString LC_ActionDrawSplinePoints::prepareCommand(RS_CommandEvent* e) const {
+    // Resolve aliases before the base action lowercases them. An unhandled
+    // kill would discard the pending spline in the global command handler.
+    if (RS_COMMANDS->cmdToAction(e->getCommand().trimmed(), false) == RS2::ActionEditKillAllActions) {
+        return QStringLiteral("kill");
+    }
+    return LC_ActionDrawSpline::prepareCommand(e);
+}
+
 bool LC_ActionDrawSplinePoints::doProcessCommand(const int status, const QString& command) {
     bool accept = false;
     switch (status) {
@@ -174,8 +185,9 @@ bool LC_ActionDrawSplinePoints::doProcessCommand(const int status, const QString
                 setClosed(!isClosed());
                 accept = true;
             }
-            else if (checkCommand("kill", command)) {
+            else if (command == "kill" && getAvailableCommands().contains(command)) {
                 trigger();
+                finish();
                 accept = true;
             }
             break;
