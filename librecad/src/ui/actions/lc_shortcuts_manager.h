@@ -38,6 +38,7 @@ public:
     void updateActionTooltips(const QMap<QString, QAction *> &actionsMap) const;
     void init() const;
 
+    static void setActionTextAndToolTip(QAction* action, const QString& text);
     static QString getPlainActionToolTip(const QAction* action);
 protected:
 

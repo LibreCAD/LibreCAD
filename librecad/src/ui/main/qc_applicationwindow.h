@@ -396,6 +396,7 @@ protected:
     void autoZoomAfterLoad(const QG_GraphicView* graphicView);
     bool newDrawingFromTemplate(const QString& fileName, QC_MDIWindow* w = nullptr);
     void doActivate(QMdiSubWindow* w) override;
+    void updateSaveActionText(const QString& fileName);
     void enableFileActions(const QC_MDIWindow* w);
     void enableFileActions();
     void doWindowActivated(QMdiSubWindow* w, bool forced) override;
