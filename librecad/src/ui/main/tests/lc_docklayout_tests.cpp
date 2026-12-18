@@ -20,6 +20,7 @@
 #include "qg_activelayername.h"
 #include "qg_graphicview.h"
 #include "qg_layerwidget.h"
+#include "rs_actioninterface.h"
 #include "rs_debug.h"
 #include "rs_layer.h"
 #include "rs_system.h"
@@ -606,6 +607,82 @@ TEST_CASE("An overall 1024 by 768 window keeps a usable drawing area", "[.gui][d
     CHECK(window.frameGeometry().height() <= 768);
     CHECK(window.getMdiArea()->width() >= 480);
     CHECK(window.getMdiArea()->height() >= 320);
+}
+
+TEST_CASE("Hiding Tool Options returns its keyboard input to the command line", "[.gui][dock-window][2629]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    window.resize(1600, 950);
+    window.slotFileNewFromDefaultTemplate();
+    REQUIRE(window.getCurrentMDIWindow());
+    auto* view = window.getCurrentMDIWindow()->getGraphicView();
+    REQUIRE(view);
+    auto* options = window.findChild<QToolBar*>("tooloptions_toolbar");
+    auto* dock = window.findChild<QDockWidget*>("command_dockwidget");
+    REQUIRE(options);
+    REQUIRE(dock);
+    auto* input = dock->findChild<QLineEdit*>("leCommand");
+    REQUIRE(input);
+    window.requestDockVisible(dock);
+    auto* field = new QLineEdit;
+    options->addWidget(field);
+    options->show();
+    window.QWidget::activateWindow();
+    settle();
+    REQUIRE(input->isVisible());
+    REQUIRE(input->isEnabled());
+
+    SECTION("The next command reaches the drawing") {
+        SECTION("Close the toolbar while editing a tool option") {
+            field->setFocus();
+            REQUIRE(field->hasFocus());
+            options->close();
+        }
+        SECTION("Hide the toolbar from the menu") {
+            SECTION("Editing a tool option") { field->setFocus(); REQUIRE(field->hasFocus()); }
+            SECTION("Typing a command") { input->setFocus(); REQUIRE(input->hasFocus()); }
+            SECTION("Drawing on the canvas") { view->setFocus(); REQUIRE(view->hasFocus()); }
+
+            QMenu menu(&window);
+            auto* toggle = options->toggleViewAction();
+            menu.addAction(toggle);
+            menu.popup(QPoint(20, 20));
+            QCoreApplication::processEvents();
+            menu.setActiveAction(toggle);
+            QKeyEvent select(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+            QCoreApplication::sendEvent(&menu, &select);
+        }
+        QCoreApplication::processEvents();
+        REQUIRE(options->isHidden());
+        REQUIRE(input->hasFocus());
+        QKeyEvent line(QEvent::KeyPress, Qt::Key_L, Qt::NoModifier, "l");
+        QCoreApplication::sendEvent(QApplication::focusWidget(), &line);
+        REQUIRE(input->text() == "l");
+        QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+        QCoreApplication::sendEvent(QApplication::focusWidget(), &enter);
+        REQUIRE(view->getCurrentAction());
+        CHECK(view->getCurrentAction()->rtti() == RS2::ActionDrawLine);
+    }
+
+    SECTION("An unrelated editor keeps its input") {
+        QLineEdit other(&window);
+        other.show();
+        other.setFocus();
+        REQUIRE(other.hasFocus());
+        options->hide();
+        QCoreApplication::processEvents();
+        CHECK(other.hasFocus());
+    }
+
+    SECTION("A hidden command line stays hidden") {
+        dock->close();
+        field->setFocus();
+        REQUIRE(field->hasFocus());
+        options->close();
+        QCoreApplication::processEvents();
+        CHECK(dock->isHidden());
+        CHECK_FALSE(input->hasFocus());
+    }
 }
 
 TEST_CASE("Command remains visible after moving into a disabled dock area", "[.gui][dock-window]") {
