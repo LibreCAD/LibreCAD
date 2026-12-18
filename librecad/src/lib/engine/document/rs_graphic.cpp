@@ -525,6 +525,7 @@ void RS_Graphic::initForNewDocument() {
     m_dwgAdvancedMetadata.clear();
     m_plotSettings->setManualPrintLayout(false);
     m_dxfRecoverySourceFile.clear();
+    m_autosaveModified = {};
     m_lineTypeList.clear();
     clear();
     clearLayers();
@@ -1162,6 +1163,21 @@ const QString& RS_Graphic::getAutosaveFilename() const {
 
 void RS_Graphic::setAutosaveFileName(const QString& fileName) {
     m_autosaveFilename = fileName;
+    m_autosaveModified = {};
+}
+
+void RS_Graphic::recordAutosave() {
+    const QFileInfo info(m_autosaveFilename);
+    m_autosaveModified = info.lastModified();
+    m_autosaveSize = info.size();
+}
+
+bool RS_Graphic::hasCurrentAutosave() const {
+    if (!m_autosaveModified.isValid()) {
+        return false;
+    }
+    const QFileInfo info(m_autosaveFilename);
+    return !info.isSymLink() && info.lastModified() == m_autosaveModified && info.size() == m_autosaveSize;
 }
 
 LC_DimStyle* RS_Graphic::getDimStyleByName(const QString& name, const RS2::EntityType dimType) const {

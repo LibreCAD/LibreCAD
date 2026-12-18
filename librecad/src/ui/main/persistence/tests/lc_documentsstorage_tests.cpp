@@ -31,6 +31,7 @@
 // when LibreCAD cannot write that format.
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <filesystem>
 
@@ -1014,6 +1015,58 @@ TEST_CASE("Save As keeps the original when it matches the new autosave name",
     CHECK_FALSE(QFile::exists(written));
     CHECK(contents(source) == original);
     CHECK(contents(recovery) == previousRecovery);
+}
+
+TEST_CASE("Another drawing can claim a pending autosave path with Save As",
+          "[documentsstorage][save][autosave][save-as-destination]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    const QString source = dir.filePath("drawing.dxf");
+    const QString other = dir.filePath("other.dxf");
+    writeDxf(source);
+    writeDxf(other);
+    RS_Graphic first;
+    open(storage, first, source);
+    const QString destination = first.getAutoSaveFileName();
+    REQUIRE_FALSE(QFile::exists(destination));
+    const bool alreadyWritten = GENERATE(false, true);
+    CAPTURE(alreadyWritten);
+    if (alreadyWritten) {
+        first.setModified(true);
+        QString written;
+        REQUIRE(storage.autoSaveDocument(&first, nullptr, written));
+        REQUIRE(written == destination);
+    }
+
+    RS_Graphic second;
+    open(storage, second, other);
+    edit(second);
+    storage.m_answer = destination;
+    bool cancelled = false;
+    REQUIRE(storage.saveDocumentAs(&second, nullptr, cancelled));
+    REQUIRE_FALSE(cancelled);
+    const QByteArray saved = contents(destination);
+    REQUIRE_FALSE(saved.isEmpty());
+
+    edit(first);
+    SECTION("ordinary save") {
+        REQUIRE(save(storage, first, cancelled));
+    }
+    SECTION("save as") {
+        storage.m_answer = dir.filePath("copy.dxf");
+        REQUIRE(storage.saveDocumentAs(&first, nullptr, cancelled));
+    }
+    SECTION("autosave followed by a manual save") {
+        QString written;
+        REQUIRE(storage.autoSaveDocument(&first, nullptr, written));
+        CHECK(written != destination);
+        CHECK(isDxf(contents(written)));
+        REQUIRE(save(storage, first, cancelled));
+        CHECK_FALSE(QFile::exists(written));
+    }
+    CHECK(contents(destination) == saved);
 }
 
 // The preferences dialog read the suffix with another default than Save, and
