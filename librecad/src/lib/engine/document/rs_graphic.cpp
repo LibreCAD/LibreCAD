@@ -791,7 +791,7 @@ void RS_Graphic::setUnit(const RS2::Unit u) {
  */
 RS2::Unit RS_Graphic::getUnit() const {
     // fixme - sand - add caching
-    return static_cast<RS2::Unit>(getVariableInt("$INSUNITS", 0));
+    return static_cast<RS2::Unit>(getVariableInt("$INSUNITS", RS2::None));
 }
 
 /**
@@ -957,7 +957,7 @@ namespace {
 
     void centerOnPage(RS_Graphic& graphic, const PrintBounds& bounds) {
         const auto* plot = graphic.getPlotSettings();
-        const RS_Vector paperSize = plot->getPrintAreaSize(true);
+        const RS_Vector paperSize = plot->getPrintAreaSize();
         const RS_Vector paperMin{plot->getMarginLeftInUnits(), plot->getMarginBottomInUnits()};
         const RS_Vector paperCenter = paperMin + paperSize * 0.5;
         graphic.setPaperInsertionBase(paperCenter - bounds.center() * plot->getPaperScale());

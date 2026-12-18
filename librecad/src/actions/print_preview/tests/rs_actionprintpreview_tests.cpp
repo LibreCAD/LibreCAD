@@ -217,6 +217,7 @@ TEST_CASE("Scale and page counts follow the printable drawing after Fit", "[prin
         CHECK(action.getPagesNumVertical() == 1);
     }
     SECTION("Fitting to two pages across") {
+        REQUIRE(action.getUnit() != RS2::None);
         action.setPagesNumHorizontal(2);
         CHECK(action.getPagesNumVertical() == 1);
         CHECK(action.getScale() == Catch::Approx(200. / 105.));
@@ -249,6 +250,7 @@ TEST_CASE("Scale and page counts follow the printable drawing after Fit", "[prin
     }
     SECTION("Unitless drawings center on the entire tile grid") {
         graphic.setUnit(RS2::None);
+        REQUIRE(action.getUnit() == RS2::None);
         plot->setDrawingPaperSize({100., 100.});
         action.setPagesNumHorizontal(2);
         CHECK_FALSE(plot->isBiggerThanPaper({100., 50.}));

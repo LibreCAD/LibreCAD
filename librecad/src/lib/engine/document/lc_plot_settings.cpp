@@ -409,7 +409,7 @@ void LC_PlotSettings::setPagesNum(const int horiz, const int vert) {
 }
 
 bool LC_PlotSettings::isBiggerThanPaper(const RS_Vector& size) const {
-    const RS_Vector ps = getPrintAreaSize(true);
+    const RS_Vector ps = getPrintAreaSize();
     const RS_Vector s = size * getPaperScale();
     return !s.isInWindow(RS_Vector(0.0, 0.0), ps);
 }
