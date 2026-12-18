@@ -41,7 +41,7 @@ QG_DimensionLabelEditor::QG_DimensionLabelEditor(QWidget* parent, const Qt::Wind
     connect(bDiameter, &QAbstractButton::toggled, this, &QG_DimensionLabelEditor::updatePrefix);
     // Initialize the symbol selection
     cbSymbol->setCurrentIndex(-1);
-    connect(cbSymbol, &QComboBox::currentTextChanged, this, &QG_DimensionLabelEditor::insertSign);
+    connect(cbSymbol, &QComboBox::textActivated, this, &QG_DimensionLabelEditor::insertSign);
 
     leRawText->setReadOnly(true);
 
@@ -157,13 +157,15 @@ QString QG_DimensionLabelEditor::getLabel() const {
 }
 
 void QG_DimensionLabelEditor::insertSign(const QString& s) const {
-    const QString prefix = s.left(1);
-    const QString& current = leLabel->text();
-    if (current.isEmpty()) {
-        leLabel->setText(prefix + R"(<>)");
+    const QString symbol = s.left(1);
+    const QString label = leLabel->text().isEmpty() ? QStringLiteral("<>") : leLabel->text();
+    if (symbol == QChar(0x00B0)) {
+        if (!label.endsWith(symbol)) {
+            leLabel->setText(label + symbol);
+        }
     }
-    else if (!current.startsWith(prefix)) {
-        leLabel->setText(prefix + current);
+    else if (!label.startsWith(symbol)) {
+        leLabel->setText(symbol + label);
     }
     updateRawLabelText();
 }

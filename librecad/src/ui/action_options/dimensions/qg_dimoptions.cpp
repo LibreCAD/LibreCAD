@@ -60,7 +60,7 @@ QG_DimOptions::QG_DimOptions(RS_Graphic *graphic):ui(std::make_unique<Ui::Ui_Dim
     connect(ui->leLabel, &QLineEdit::textChanged, this, &QG_DimOptions::updateLabel);
 
     connect(ui->bDiameter, &QCheckBox::toggled, this, &QG_DimOptions::updateLabel);
-    connect(ui->cbSymbol, &QComboBox::currentTextChanged, this, &QG_DimOptions::insertSign);
+    connect(ui->cbSymbol, &QComboBox::textActivated, this, &QG_DimOptions::insertSign);
 }
 
 /*
@@ -217,7 +217,14 @@ void QG_DimOptions::updateLabel() const {
 }
 
 void QG_DimOptions::insertSign(const QString &c) const {
-    ui->leLabel->insert(c);
+    if (ui->leLabel->text().isEmpty()) {
+        // An explicit label replaces the measurement unless it contains <>.
+        const QString format = c == QChar(0x00B0) ? QStringLiteral("<>%1") : QStringLiteral("%1<>");
+        ui->leLabel->insert(format.arg(c));
+    }
+    else {
+        ui->leLabel->insert(c);
+    }
 }
 
 void QG_DimOptions::updateAngle(const QString & a) {
