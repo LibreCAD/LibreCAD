@@ -107,17 +107,19 @@ Dir.mktmpdir('store-guard-') do |dir|
   build.call('replacement rejects tag', replace, 1, record: release)
   build.call('automatic rejects tag', automatic, 1, record: pushing.merge(head_branch: release[:head_branch]))
 
-  # Only the reviewed combination may recover the old build after the branch advances.
-  pinned = replace.merge('RUN_ID' => '49664899364', 'SUBMISSION_ID' => '1152921505702705672',
-                         'EXPECTED_SHA256' => 'd866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f')
+  # Regression for the first failed stable commit. Its old exception both
+  # admitted a stale artifact and rejected the latest Store-only failure.
+  recovery = replace.merge('SUBMISSION_ID' => '1152921505702705672')
+  current = recovery.merge('RUN_ID' => '50219817645',
+                           'EXPECTED_SHA256' => '00b9e08b4274dbe18dcadbf7f9321ea179c5e582b555f2e9343495b27a3b1e61')
+  latest = run.merge(id: 50219817645, conclusion: 'failure')
+  build.call('recover with current build after Store failure', current, 0, record: latest, checks: jobs + [store_failure])
+  build.call('recovery rejects another failed job', current, 1, record: latest,
+             checks: jobs + [store_failure, {name: 'BuildWindows', conclusion: 'failure'}])
   previous = run.merge(id: 49664899364, head_sha: 'f019515ed98e28f5f9b1439c2495cdb946eb8a9c')
-  build.call('pinned recovery', pinned, 0, record: previous)
-  build.call('pinned wrong submission', pinned.merge('SUBMISSION_ID' => '123'), 1, record: previous)
-  build.call('pinned wrong digest', pinned.merge('EXPECTED_SHA256' => 'a' * 64), 1, record: previous)
-  build.call('pinned wrong commit', pinned, 1, record: previous.merge(head_sha: 'b' * 40))
-  build.call('pinned wrong run', pinned.merge('RUN_ID' => '123'), 1, record: previous.merge(id: 123))
-  build.call('pinned manual submit', pinned.merge(manual), 1, record: previous)
-  build.call('pinned ID cannot take a newer build', pinned.merge('RUN_ID' => '123'), 1)
+  stale = recovery.merge('RUN_ID' => '49664899364',
+                         'EXPECTED_SHA256' => 'd866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f')
+  build.call('reject formerly pinned stale recovery', stale, 1, record: previous)
 
   head_env = {'GITHUB_REPOSITORY' => repo, 'GITHUB_SHA' => sha,
               'MOCK_BRANCH' => JSON.generate(commit: {sha: sha})}

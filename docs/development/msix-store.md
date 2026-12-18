@@ -102,12 +102,12 @@ Use the 12-character Store ID from Partner Center for `MICROSOFT_STORE_PRODUCT_I
 ### The `microsoft-store-stable` environment
 
 In **Settings > Environments > microsoft-store-stable**, configure the
-release gate before adding secrets.
+environment before adding secrets.
 
-1. Configure **Required reviewers** for maintainers who approve releases.
-2. Under **Deployment branches and tags**, allow only the `2.2.1` branch.
-   When migrating, retire the stable router on `master` first, then remove
-   the `master` permission here. Merging a workflow does not change this rule.
+1. Under **Deployment branches and tags**, choose **Selected branches and
+   tags** and allow only the `2.2.1` branch.
+2. Leave **Required reviewers** disabled so eligible builds submit
+   automatically without waiting for deployment approval.
 3. Set `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID` and
    `AZURE_AD_APPLICATION_SECRET` for the Entra application with the Manager
    role in Partner Center. Rotate the client secret before it expires.
@@ -143,14 +143,16 @@ On a push to `2.2.1`, **Continuous build** calls the branch's
 [`msix-store-submit.yml`](../../.github/workflows/msix-store-submit.yml)
 after `PackageWindowsMsix` and `UpdateAssets` succeed. It checks the current
 branch head, package identity, publisher and checksum. It skips versions
-already published or older. If a submission is pending it reports that ID
-and leaves it intact. Automatic runs never delete submissions.
+already published or older. If a submission is pending, the summary names the
+package skipped by this run and the existing submission ID. Wait for that
+submission to finish, then retry the current branch build if it is still
+needed. Automatic runs never delete submissions.
 
 New drafts copy the last publication, replace the package and retain free
 pricing and immediate publication after certification. The stable branch
-has no scheduled retry. For manual operations open **Actions > Submit MSIX
-to Microsoft Store > Run workflow**, select **2.2.1** and request approval
-from a `microsoft-store-stable` reviewer.
+has no scheduled retry. For manual operations, open **Actions > Submit MSIX
+to Microsoft Store > Run workflow**, select **2.2.1** and choose the
+operation. Manual runs also start without a separate approval step.
 
 - **Release a tag.** Choose `submit` and give the `run_id` of the completed
   `v2.2.1.N` push build. The tag must still point to the built commit.
@@ -183,18 +185,6 @@ from a `microsoft-store-stable` reviewer.
    that ID and lists the expected package version under **Published versions**.
    If the commit is unconfirmed after 45 minutes, inspect the same ID
    before retrying. It can still fail after polling ends.
-
-**Reviewed recovery exception.** Merging this workflow advances `2.2.1`.
-Only `replace_failed` may still use the reviewed `2.2.4249.0` package after
-that merge. All four values below must match. Every other branch build
-must still match the current head.
-
-| Field | Pinned value |
-| --- | --- |
-| Failed `submission_id` | `1152921505702705672` |
-| Build `run_id` | `49664899364` |
-| Built commit | `f019515ed98e28f5f9b1439c2495cdb946eb8a9c` |
-| `upload_sha256` | `d866ac2e867a9805dc028282cedb3b35bd639bb7ab57324ef6054875839f1e4f` |
 
 ## What the package contains
 

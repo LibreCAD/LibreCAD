@@ -236,6 +236,7 @@ def submit(api, package, target, replace_id=None, digest=None, *, no_commit=Fals
         require(pending == replace_id and pending != published, "The requested submission is not pending")
         require(hashlib.sha256(package).hexdigest() == digest, "Unexpected MSIX upload digest")
     elif pending:
+        report(f"Did not upload {target}. The Store already has pending submission {pending}.")
         monitor(api, pending)
         return
 
