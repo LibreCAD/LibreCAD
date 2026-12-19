@@ -320,9 +320,10 @@ bool LC_DocumentsStorage::doSave(RS_Graphic* graphic, const bool sameFile) {
 
     // A proposed autosave name can become another window's Save As destination.
     // Only clean up an unchanged copy this document actually wrote.
-    if (result && graphic->hasCurrentAutosave()) {
+    if (result) {
         const QString autosave = graphic->getAutoSaveFileName();
-        if (QFileInfo(autosave) != QFileInfo(filename) && !graphic->isDxfRecoverySourceFile(autosave)) {
+        if (!autosave.isEmpty() && QFileInfo(autosave) != QFileInfo(filename) &&
+            !graphic->isDxfRecoverySourceFile(autosave) && graphic->hasCurrentAutosave()) {
             QFile::remove(autosave);
         }
     }

@@ -933,13 +933,22 @@ TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
     QTemporaryDir dir;
     REQUIRE(dir.isValid());
     TestStorage storage;
-    const QString source = dir.filePath("drawing.dxf");
-    writeDxf(source);
+    const auto type = GENERATE(RS2::FormatDXFRW, RS2::FormatDWG, RS2::FormatDWG2004,
+                               RS2::FormatDWG2007, RS2::FormatDWG2010, RS2::FormatDWG2013, RS2::FormatDWG2018);
+    const bool autosaveAgain = GENERATE(false, true);
+    CAPTURE(type, autosaveAgain);
+    const bool dwg = type != RS2::FormatDXFRW;
+    const QString source = dir.filePath(dwg ? "drawing.dwg" : "drawing.dxf");
+    if (dwg) {
+        writeDwg(source, type);
+    } else {
+        writeDxf(source);
+    }
     const QByteArray original = contents(source);
     RS_Graphic graphic;
     open(storage, graphic, source);
     const QString destination = graphic.getAutoSaveFileName();
-    REQUIRE(destination == dir.filePath("#drawing.dxf"));
+    REQUIRE(destination == dir.filePath(dwg ? "#drawing.dwg.dxf" : "#drawing.dxf"));
 
     SECTION("before the first autosave") {
         REQUIRE_FALSE(QFile::exists(destination));
@@ -950,7 +959,8 @@ TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
         QString written;
         REQUIRE(storage.autoSaveDocument(&graphic, nullptr, written));
         REQUIRE(written == destination);
-        storage.m_answer = dir.path() + "/./#drawing.dxf";
+        REQUIRE(isDxf(contents(written)));
+        storage.m_answer = dir.path() + "/./" + QFileInfo(destination).fileName();
     }
 
     edit(graphic);
@@ -960,6 +970,7 @@ TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
     CHECK_FALSE(graphic.isModified());
     CHECK(contents(source) == original);
     REQUIRE(QFile::exists(destination));
+    REQUIRE(isDxf(contents(destination)));
     RS_Graphic reopened;
     open(storage, reopened, destination);
     CHECK(hasEditedLine(reopened));
@@ -969,7 +980,20 @@ TEST_CASE("Save As keeps a drawing saved under its previous autosave name",
     RS_Graphic first;
     open(storage, first, source);
     edit(first);
+    QString written;
+    if (autosaveAgain) {
+        REQUIRE(storage.autoSaveDocument(&first, nullptr, written));
+        CHECK(written != destination);
+        CHECK(isDxf(contents(written)));
+    }
     REQUIRE(save(storage, first, cancelled));
+    if (autosaveAgain) {
+        CHECK_FALSE(QFile::exists(written));
+    }
+    if (dwg) {
+        CHECK(contents(source).left(6) == original.left(6));
+        CHECK(contents(source + "~") == original);
+    }
     CHECK(contents(destination) == saved);
 }
 
@@ -1075,8 +1099,14 @@ TEST_CASE("An autosave path can be replaced without changing its size or timesta
     QTemporaryDir dir;
     REQUIRE(dir.isValid());
     TestStorage storage;
-    const QString source = dir.filePath("drawing.dxf");
-    writeDxf(source);
+    const bool dwg = GENERATE(false, true);
+    CAPTURE(dwg);
+    const QString source = dir.filePath(dwg ? "drawing.dwg" : "drawing.dxf");
+    if (dwg) {
+        writeDwg(source, RS2::FormatDWG2018);
+    } else {
+        writeDxf(source);
+    }
     RS_Graphic graphic;
     open(storage, graphic, source);
     graphic.setModified(true);
@@ -1455,6 +1485,22 @@ TEST_CASE("Autosave writes DXF to a file named *.dxf", "[documentsstorage][autos
         REQUIRE(storage.autoSaveDocument(&graphic, nullptr, written));
         CHECK(isDxf(contents(autosaveName)));
         CHECK(contents(path) == original);
+        RS_Graphic recovered;
+        open(storage, recovered, written);
+        CHECK(hasEditedLine(recovered));
+
+        // The Save As dialog offers a single generic DWG filter.
+        storage.m_answer = dir.filePath("#drawing.dwg");
+        storage.m_answerType = RS2::FormatDWG;
+        bool cancelled = false;
+        REQUIRE(storage.saveDocumentAs(&graphic, nullptr, cancelled));
+        REQUIRE_FALSE(cancelled);
+        CHECK(contents(path) == original);
+        CHECK_FALSE(QFile::exists(written));
+        REQUIRE(contents(storage.m_answer).startsWith("AC1015"));
+        RS_Graphic reopened;
+        open(storage, reopened, storage.m_answer);
+        CHECK(hasEditedLine(reopened));
     }
 
     SECTION("a drawing opened from DXF") {
