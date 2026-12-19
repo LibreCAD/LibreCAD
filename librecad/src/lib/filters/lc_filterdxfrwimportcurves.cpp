@@ -249,6 +249,61 @@ void appendPolylineProjectionMarker(RS_Entity *entity,
   entity->setDrwExtData(std::move(ext));
 }
 
+void appendPolylineProjectionMarker(RS_Entity *entity, const DRW_Coord &normal,
+                                    double elevation) {
+  appendTypeSidecar(entity, "LibreCAD_POLYLINE_OCS",
+                    {std::make_shared<DRW_Variant>(1010, normal),
+                     std::make_shared<DRW_Variant>(1040, elevation)});
+}
+
+template <typename Polyline>
+bool hasBulgedSegment(const Polyline &data) {
+  return std::any_of(data.vertlist.cbegin(), data.vertlist.cend(),
+                     [](const auto &v) { return v && v->bulge != 0.0; });
+}
+
+template <typename Polyline>
+void addProjectedBulgedPolyline(RS_FilterDXFRW &filter,
+                                RS_EntityContainer *parent,
+                                const Polyline &data, double elevation) {
+  // Only lightweight vertices arrive already projected by libdxfrw.
+  constexpr bool lightweight = std::is_same_v<Polyline, DRW_LWPolyline>;
+  std::vector<PolylineVertexInput> vertices;
+  vertices.reserve(data.vertlist.size());
+  for (const auto &vertex : data.vertlist) {
+    if (!vertex) return;
+    if constexpr (lightweight)
+      vertices.push_back({vertex->x, vertex->y, vertex->bulge});
+    else
+      vertices.push_back({vertex->basePoint.x, vertex->basePoint.y,
+                          vertex->bulge});
+  }
+  auto projected = projectBulgedPolylineOcs(
+      data.extPoint, elevation, vertices, (data.flags & 0x1) != 0, lightweight,
+      parent);
+  if (!projected) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_FilterDXFRW::%s: invalid bulged OCS projection",
+                    lightweight ? "addLWPolyline" : "addPolyline");
+    return;
+  }
+  for (auto &segment : *projected) {
+    auto *entity = segment.entity.get();
+    filter.setEntityAttributes(entity, &data);
+    entity->setSourceHandle(0);
+    entity->setReactorHandles({});
+    entity->setXDictHandle(0);
+    if (segment.conic)
+      appendConicProjectionMarker(entity, 3, data.extPoint, segment.center,
+                                  segment.axisU, segment.axisV, segment.start,
+                                  segment.end);
+    appendPolylineProjectionMarker(entity, data.extPoint, elevation,
+                                    segment.ordinal, projected->size(),
+                                    segment.bulge);
+    parent->addEntity(segment.entity.release());
+  }
+}
+
 // Keep imported XDATA, replacing only the polyline metadata we regenerate.
 std::vector<std::shared_ptr<DRW_Variant>>
 polylineXDataWithoutSidecar(const RS_Entity &entity) {
@@ -289,55 +344,16 @@ void RS_FilterDXFRW::addLWPolyline(const DRW_LWPolyline &data) {
   // visible XY projection for non-axial planes, but mark it as lossy so it
   // cannot be edited as a native offset source or mistaken for source OCS.
   const bool projectedOcs = !hasNormalizedAxialExtrusion(data);
-  if (projectedOcs && std::any_of(data.vertlist.cbegin(), data.vertlist.cend(),
-                                  [](const auto& vertex) {
-                                    return vertex && vertex->bulge != 0.0;
-                                  })) {
-    std::vector<PolylineVertexInput> vertices;
-    vertices.reserve(data.vertlist.size());
-    for (const auto &vertex : data.vertlist) {
-      if (!vertex) return;
-      vertices.push_back({vertex->x, vertex->y, vertex->bulge});
-    }
-    auto projected = projectBulgedPolylineOcs(
-        data.extPoint, data.elevation, vertices, (data.flags & 0x1) != 0,
-        true,
-        m_currentContainer);
-    if (!projected) {
-      RS_DEBUG->print(RS_Debug::D_WARNING,
-                      "RS_FilterDXFRW::addLWPolyline: invalid bulged OCS projection");
-      return;
-    }
-    const auto segmentCount = projected->size();
-    for (auto &segment : *projected) {
-      setEntityAttributes(segment.entity.get(), &data);
-      segment.entity->setSourceHandle(0);
-      segment.entity->setReactorHandles({});
-      segment.entity->setXDictHandle(0);
-      if (segment.conic)
-        appendConicProjectionMarker(segment.entity.get(), 3, data.extPoint,
-                                    segment.center, segment.axisU,
-                                    segment.axisV, segment.start, segment.end);
-      appendPolylineProjectionMarker(segment.entity.get(), data.extPoint,
-                                     data.elevation, segment.ordinal,
-                                     segmentCount, segment.bulge);
-      m_currentContainer->addEntity(segment.entity.release());
-    }
+  if (projectedOcs && hasBulgedSegment(data)) {
+    addProjectedBulgedPolyline(*this, m_currentContainer, data, data.elevation);
     return;
   }
   const bool reflectedOcs = data.extPoint.z < 0.0;
   RS_PolylineData d(RS_Vector{}, RS_Vector{}, data.flags & 0x1);
   auto polyline = std::make_unique<RS_Polyline>(m_currentContainer, d);
   setEntityAttributes(polyline.get(), &data);
-  if (projectedOcs) {
-    auto ext = polyline->getDrwExtData();
-    ext.push_back(std::make_shared<DRW_Variant>(
-        1001, std::string("LibreCAD_POLYLINE_OCS")));
-    ext.push_back(std::make_shared<DRW_Variant>(
-        1010, DRW_Coord{data.extPoint.x, data.extPoint.y, data.extPoint.z}));
-    ext.push_back(std::make_shared<DRW_Variant>(1040, data.elevation));
-    polyline->setDrwExtData(std::move(ext));
-  }
+  if (projectedOcs)
+    appendPolylineProjectionMarker(polyline.get(), data.extPoint, data.elevation);
 
   std::vector<std::pair<RS_Vector, double>> verList;
   for (const auto &v : data.vertlist) {
@@ -870,41 +886,8 @@ void RS_FilterDXFRW::addPolyline(const DRW_Polyline &data) {
       is2dPolyline && !hasNormalizedAxialExtrusion(data);
   const bool reflectedOcs =
       is2dPolyline && !projectedOcs && data.extPoint.z < 0.0;
-  if (projectedOcs && std::any_of(data.vertlist.cbegin(), data.vertlist.cend(),
-                                  [](const auto &vertex) {
-                                    return vertex && vertex->bulge != 0.0;
-                                  })) {
-    std::vector<PolylineVertexInput> vertices;
-    vertices.reserve(data.vertlist.size());
-    for (const auto &vertex : data.vertlist) {
-      if (!vertex) return;
-      vertices.push_back({vertex->basePoint.x, vertex->basePoint.y,
-                          vertex->bulge});
-    }
-    auto projected = projectBulgedPolylineOcs(
-        data.extPoint, data.basePoint.z, vertices, (data.flags & 0x1) != 0,
-        false,
-        m_currentContainer);
-    if (!projected) {
-      RS_DEBUG->print(RS_Debug::D_WARNING,
-                      "RS_FilterDXFRW::addPolyline: invalid bulged OCS projection");
-      return;
-    }
-    const auto segmentCount = projected->size();
-    for (auto &segment : *projected) {
-      setEntityAttributes(segment.entity.get(), &data);
-      segment.entity->setSourceHandle(0);
-      segment.entity->setReactorHandles({});
-      segment.entity->setXDictHandle(0);
-      if (segment.conic)
-        appendConicProjectionMarker(segment.entity.get(), 3, data.extPoint,
-                                    segment.center, segment.axisU,
-                                    segment.axisV, segment.start, segment.end);
-      appendPolylineProjectionMarker(segment.entity.get(), data.extPoint,
-                                     data.basePoint.z, segment.ordinal,
-                                     segmentCount, segment.bulge);
-      m_currentContainer->addEntity(segment.entity.release());
-    }
+  if (projectedOcs && hasBulgedSegment(data)) {
+    addProjectedBulgedPolyline(*this, m_currentContainer, data, data.basePoint.z);
     return;
   }
   std::vector<RS_Vector> positions;
@@ -945,15 +928,8 @@ void RS_FilterDXFRW::addPolyline(const DRW_Polyline &data) {
   RS_PolylineData pd(RS_Vector{}, RS_Vector{}, data.flags & 0x1);
   auto polyline = std::make_unique<RS_Polyline>(m_currentContainer, pd);
   setEntityAttributes(polyline.get(), &data);
-  if (projectedOcs) {
-    auto ext = polyline->getDrwExtData();
-    ext.push_back(std::make_shared<DRW_Variant>(
-        1001, std::string("LibreCAD_POLYLINE_OCS")));
-    ext.push_back(std::make_shared<DRW_Variant>(
-        1010, DRW_Coord{data.extPoint.x, data.extPoint.y, data.extPoint.z}));
-    ext.push_back(std::make_shared<DRW_Variant>(1040, data.basePoint.z));
-    polyline->setDrwExtData(std::move(ext));
-  }
+  if (projectedOcs)
+    appendPolylineProjectionMarker(polyline.get(), data.extPoint, data.basePoint.z);
   if (data.flags & 8) {
     auto ext = polyline->getDrwExtData();
     ext.push_back(std::make_shared<DRW_Variant>(

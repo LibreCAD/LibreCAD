@@ -3538,47 +3538,9 @@ bool DRW_Entity::parseDwg(DRW::Version version, dwgBuffer *buf, dwgBuffer* strBu
     std::vector<std::shared_ptr<DRW_Variant>> parsedExtData;
     std::vector<PendingHandleRef> parsedAppIdResolutions;
     std::vector<PendingHandleRef> parsedLayerRefResolutions;
-    try {
-        const auto cap = DRW_TableEntry::kMaxExtendedDataItems;
-        if (extData.size() > cap) return false;
-        std::size_t itemCount = 0, appCount = 0, layerCount = 0;
-        std::uint32_t lastApp = 0;
-        for (const DwgEedChunk& chunk : eedChunks) {
-            if (!appCount || lastApp != chunk.appHandle) {
-                if (itemCount == cap - extData.size()) return false;
-                ++itemCount;
-                ++appCount;
-            }
-            if (chunk.items.size() > cap - extData.size() - itemCount) return false;
-            itemCount += chunk.items.size();
-            layerCount += chunk.layerRefs.size();
-            lastApp = chunk.appHandle;
-        }
-        parsedExtData.reserve(itemCount);
-        parsedAppIdResolutions.reserve(appCount);
-        parsedLayerRefResolutions.reserve(layerCount);
-        std::uint32_t previousAppHandle = 0;
-        for (const DwgEedChunk& chunk : eedChunks) {
-            // Packet headers are transport, not payload delimiters. A scalar
-            // marker may precede a braced unit in the next packet of this app.
-            if (parsedExtData.empty() || previousAppHandle != chunk.appHandle) {
-                const auto appIndex = extData.size() + parsedExtData.size();
-                parsedExtData.push_back(
-                    std::make_shared<DRW_Variant>(1001, std::string{}));
-                parsedAppIdResolutions.push_back({appIndex, chunk.appHandle});
-            }
-            const auto itemBase = extData.size() + parsedExtData.size();
-            for (const DRW_Variant& item : chunk.items)
-                parsedExtData.push_back(std::make_shared<DRW_Variant>(item));
-            for (const DwgEedHandleRef& ref : chunk.layerRefs) {
-                parsedLayerRefResolutions.push_back(
-                    {itemBase + ref.itemIndex, ref.handleRef});
-            }
-            previousAppHandle = chunk.appHandle;
-        }
-    } catch (...) {
+    if (!stageDwgEed(eedChunks, extData.size(), parsedExtData,
+                     parsedAppIdResolutions, parsedLayerRefResolutions))
         return false;
-    }
     DRW_DBG(" [bidi-debug pre-graphFlag bufpos="); DRW_DBG(buf->getPosition()); DRW_DBG(" bitpos="); DRW_DBG(buf->getBitPos()); DRW_DBG("]\n");
     bool graphFlag = false;
     if (!readBoundedBit(*buf, bodyEndBit, graphFlag))

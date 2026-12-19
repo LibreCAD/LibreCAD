@@ -3,6 +3,87 @@
 
 #include "lc_offsetworkerkernel_fixture.h"
 
+namespace {
+const result::Native& requireGenerated(const result::Reply& reply) {
+    const auto& output = native(reply, 7);
+    REQUIRE(output.engineStatus == LC_CurveOffsetStatus::Ok);
+    REQUIRE(output.ordinaryStatus == result::OrdinaryStatus::Complete);
+    REQUIRE_FALSE(output.ordinary.empty());
+    return output;
+}
+
+RS_SplineData asSpline(const req::Cutter& item) {
+    if (const auto* spline = std::get_if<RS_SplineData>(&item)) return *spline;
+    const auto& segment = std::get<req::Segment>(item);
+    auto cache = lineCache();
+    cache.controlPoints = {segment.start, segment.end};
+    return cache;
+}
+
+RS_SplineData requireFirstCache(const result::Native& generated) {
+    const auto& first = generated.ordinary.front();
+    if (!std::holds_alternative<RS_SplineData>(first))
+        REQUIRE(std::holds_alternative<req::Segment>(first));
+    return asSpline(first);
+}
+
+void checkCacheValidation(const LC_OffsetSourceDefinition& definition, const RS_SplineData& cache,
+                          const result::Native& generated) {
+    const auto reply = LC_OffsetWorkerKernel::run({token, req::ValidateSourceCache{cache, definition, {}}});
+    const auto& validated = native(reply, 8);
+    if (generated.ordinary.size() == 1) {
+        CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
+        CHECK(validated.changed);
+    } else {
+        CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+        CHECK_FALSE(validated.changed);
+    }
+    CHECK(validated.engineRuns == 1);
+}
+
+void checkGeneratedCache(const LC_OffsetSourceDefinition& definition, const result::Native& generated,
+                         std::size_t& acceptedCaches, std::size_t& refusedCaches) {
+    checkCacheValidation(definition, requireFirstCache(generated), generated);
+    if (generated.ordinary.size() == 1) ++acceptedCaches;
+    else ++refusedCaches;
+}
+
+double translatedDeviation(const RS_SplineData& centeredCache, const RS_SplineData& translatedCache,
+                           const RS_Vector& translation) {
+    const RS_Spline centeredSpline{nullptr, centeredCache};
+    const RS_Spline translatedSpline{nullptr, translatedCache};
+    double maximum = 0.0;
+    for (int sample = 0; sample <= 128; ++sample) {
+        const double parameter = static_cast<double>(sample) / 128.0;
+        const RS_Vector local = centeredSpline.getPointAt(parameter);
+        const RS_Vector world = translatedSpline.getPointAt(parameter);
+        REQUIRE(local.valid);
+        REQUIRE(world.valid);
+        maximum = std::max(maximum, std::hypot((world.x - translation.x) - local.x,
+                                               (world.y - translation.y) - local.y));
+    }
+    return maximum;
+}
+
+const std::array<LC_HyperbolaData, 8> hyperbolaVariants{
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false},
+    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}
+};
+constexpr std::array<double, 6> hyperbolaCuspDistances{-1.05, 1.05, -1.08, 1.08, -1.09, 1.09};
+
+LC_HyperbolaData scaledHyperbola(const LC_HyperbolaData& base, double scale, const RS_Vector& translation = {0, 0}) {
+    return {{base.center.x * scale + translation.x, base.center.y * scale + translation.y, base.center.z},
+            {base.majorP.x * scale, base.majorP.y * scale, base.majorP.z},
+            base.ratio, base.angle1, base.angle2, base.reversed};
+}
+} // namespace
+
 TEST_CASE("ellipse, arc, and circle source caches validate across signed distances",
           "[lc-offsetcurve][worker-kernel][source-cache][conic][side]") {
     const double tau = 2.0 * M_PI;
@@ -34,10 +115,7 @@ TEST_CASE("ellipse, arc, and circle source caches validate across signed distanc
             const req::Request generationRequest{token,
                 req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto& generated = requireGenerated(generationReply);
             if (highEccentricity) {
                 const bool inward = signedDistance *
                     (sourceEllipse->reversed ? -1.0 : 1.0) > 0.0;
@@ -51,32 +129,7 @@ TEST_CASE("ellipse, arc, and circle source caches validate across signed distanc
                 REQUIRE(generated.ordinary.size() == 1);
             }
 
-            RS_SplineData cache;
-            if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
-                cache = *spline;
-            } else {
-                const auto* segment = std::get_if<req::Segment>(&generated.ordinary.front());
-                REQUIRE(segment);
-                cache.degree = 1;
-                cache.controlPoints = {segment->start, segment->end};
-                cache.knotslist = {0, 0, 1, 1};
-                cache.weights = {1, 1};
-            }
-
-            const req::Request validationRequest{token,
-                req::ValidateSourceCache{cache, definition, {}}};
-            const auto validationReply = LC_OffsetWorkerKernel::run(validationRequest);
-            const auto& validated = native(validationReply, 8);
-            if (generated.ordinary.size() == 1) {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                CHECK(validated.changed);
-                ++acceptedCaches;
-            } else {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                CHECK_FALSE(validated.changed);
-                ++refusedCaches;
-            }
-            CHECK(validated.engineRuns == 1);
+            checkGeneratedCache(definition, generated, acceptedCaches, refusedCaches);
         }
     }
     CHECK(acceptedCaches + refusedCaches == expectedCases);
@@ -297,10 +350,7 @@ TEST_CASE("bounded hyperbola caches match an independent analytic offset locus",
                     source, signedDistance, tolerance, false};
                 const auto generatedReply = LC_OffsetWorkerKernel::run(
                     {token, req::GenerateSource{definition, {}}});
-                const auto& generated = native(generatedReply, 7);
-                REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-                REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-                REQUIRE_FALSE(generated.ordinary.empty());
+                const auto& generated = requireGenerated(generatedReply);
 
                 std::vector<RS_Spline> caches;
                 for (const auto& output : generated.ordinary) {
@@ -358,37 +408,9 @@ TEST_CASE("parabola source caches validate across orientation and curvature dist
             const req::Request generationRequest{token,
                 req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto& generated = requireGenerated(generationReply);
 
-            RS_SplineData cache;
-            if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
-                cache = *spline;
-            } else {
-                const auto* segment = std::get_if<req::Segment>(&generated.ordinary.front());
-                REQUIRE(segment);
-                cache.degree = 1;
-                cache.controlPoints = {segment->start, segment->end};
-                cache.knotslist = {0, 0, 1, 1};
-                cache.weights = {1, 1};
-            }
-
-            const req::Request validationRequest{token,
-                req::ValidateSourceCache{cache, definition, {}}};
-            const auto validationReply = LC_OffsetWorkerKernel::run(validationRequest);
-            const auto& validated = native(validationReply, 8);
-            if (generated.ordinary.size() == 1) {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                CHECK(validated.changed);
-                ++acceptedCaches;
-            } else {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                CHECK_FALSE(validated.changed);
-                ++refusedCaches;
-            }
-            CHECK(validated.engineRuns == 1);
+            checkGeneratedCache(definition, generated, acceptedCaches, refusedCaches);
         }
     }
     CHECK(acceptedCaches + refusedCaches == sources.size() * 10);
@@ -422,27 +444,10 @@ TEST_CASE(
                                            req::GenerateSource{definition, {}}};
       const auto generationReply =
           LC_OffsetWorkerKernel::run(generationRequest);
-      const auto &generated = native(generationReply, 7);
-      REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-      REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-      REQUIRE_FALSE(generated.ordinary.empty());
-
-      RS_SplineData cache;
-      if (const auto *spline =
-              std::get_if<RS_SplineData>(&generated.ordinary.front())) {
-        cache = *spline;
-      } else {
-        const auto *segment =
-            std::get_if<req::Segment>(&generated.ordinary.front());
-        REQUIRE(segment);
-        cache.degree = 1;
-        cache.controlPoints = {segment->start, segment->end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-      }
+      const auto &generated = requireGenerated(generationReply);
 
       const req::Request validationRequest{
-          token, req::ValidateSourceCache{cache, definition, {}}};
+          token, req::ValidateSourceCache{requireFirstCache(generated), definition, {}}};
       const auto validationReply =
           LC_OffsetWorkerKernel::run(validationRequest);
       const auto &validated = native(validationReply, 8);
@@ -598,11 +603,7 @@ TEST_CASE("steep asymmetric endpoint-tangent parabola offsets match analytic "
                 LC_OffsetSourceGeometry{parabola}, signedDistance, 1e-4, false};
             const auto generatedReply = LC_OffsetWorkerKernel::run(
                 {token, req::GenerateSource{signedDefinition, {}}});
-            const auto &generated = native(generatedReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus ==
-                    result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto &generated = requireGenerated(generatedReply);
 
             RS_SplineData cache;
             if (LC_OffsetWorkerSourceCache::combine(generated.ordinary,
@@ -748,10 +749,7 @@ TEST_CASE("parabola worker cache validation is stable across uniform scales",
             const LC_OffsetSourceDefinition definition{source, signedDistance, 1e-4, false};
             const req::Request generationRequest{token, req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto& generated = requireGenerated(generationReply);
 
             auto sourceEntity = source.makeEntity();
             REQUIRE(sourceEntity);
@@ -760,32 +758,7 @@ TEST_CASE("parabola worker cache validation is stable across uniform scales",
             REQUIRE(effectiveOptions);
             CHECK(effectiveOptions->tolerance.requestedGeometry < scale * 2e-3);
 
-            RS_SplineData cache;
-            if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
-                cache = *spline;
-            } else {
-                const auto* segment = std::get_if<req::Segment>(&generated.ordinary.front());
-                REQUIRE(segment);
-                cache.degree = 1;
-                cache.controlPoints = {segment->start, segment->end};
-                cache.knotslist = {0, 0, 1, 1};
-                cache.weights = {1, 1};
-            }
-
-            const req::Request validationRequest{token,
-                req::ValidateSourceCache{cache, definition, {}}};
-            const auto validationReply = LC_OffsetWorkerKernel::run(validationRequest);
-            const auto& validated = native(validationReply, 8);
-            if (generated.ordinary.size() == 1) {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                CHECK(validated.changed);
-                ++acceptedCaches;
-            } else {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                CHECK_FALSE(validated.changed);
-                ++refusedCaches;
-            }
-            CHECK(validated.engineRuns == 1);
+            checkGeneratedCache(definition, generated, acceptedCaches, refusedCaches);
         }
     }
     CHECK(acceptedCaches + refusedCaches == 32);
@@ -865,41 +838,13 @@ TEST_CASE("parabola worker cache validation preserves local detail at large coor
             req::GenerateSource{centeredDefinition, {}}});
         const auto translatedReply = LC_OffsetWorkerKernel::run({token,
             req::GenerateSource{translatedDefinition, {}}});
-        const auto& centeredOutput = native(centeredReply, 7);
-        const auto& translatedOutput = native(translatedReply, 7);
-        REQUIRE(centeredOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-        REQUIRE(translatedOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-        REQUIRE(centeredOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-        REQUIRE(translatedOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-        REQUIRE_FALSE(centeredOutput.ordinary.empty());
-        REQUIRE_FALSE(translatedOutput.ordinary.empty());
+        const auto& centeredOutput = requireGenerated(centeredReply);
+        const auto& translatedOutput = requireGenerated(translatedReply);
         REQUIRE(centeredOutput.ordinary.size() == translatedOutput.ordinary.size());
 
-        const auto firstCache = [](const result::Native& output) {
-            if (const auto* spline = std::get_if<RS_SplineData>(&output.ordinary.front()))
-                return *spline;
-            const auto& segment = std::get<req::Segment>(output.ordinary.front());
-            RS_SplineData cache{1, false};
-            cache.controlPoints = {segment.start, segment.end};
-            cache.knotslist = {0, 0, 1, 1};
-            cache.weights = {1, 1};
-            return cache;
-        };
-        const RS_SplineData centeredCache = firstCache(centeredOutput);
-        const RS_SplineData translatedCache = firstCache(translatedOutput);
-        const RS_Spline centeredSpline{nullptr, centeredCache};
-        const RS_Spline translatedSpline{nullptr, translatedCache};
-        double maximumLocalDeviation = 0.0;
-        for (int sample = 0; sample <= 128; ++sample) {
-            const double parameter = static_cast<double>(sample) / 128.0;
-            const RS_Vector local = centeredSpline.getPointAt(parameter);
-            const RS_Vector world = translatedSpline.getPointAt(parameter);
-            REQUIRE(local.valid);
-            REQUIRE(world.valid);
-            maximumLocalDeviation = std::max(maximumLocalDeviation,
-                std::hypot((world.x - translation.x) - local.x,
-                           (world.y - translation.y) - local.y));
-        }
+        const RS_SplineData centeredCache = asSpline(centeredOutput.ordinary.front());
+        const RS_SplineData translatedCache = asSpline(translatedOutput.ordinary.front());
+        const double maximumLocalDeviation = translatedDeviation(centeredCache, translatedCache, translation);
         CHECK(maximumLocalDeviation < 1e-3);
 
         for (const auto& [definition, cache] : {
@@ -921,19 +866,9 @@ TEST_CASE("parabola worker cache validation preserves local detail at large coor
 
 TEST_CASE("bounded hyperbola cache promotion preserves bounds and branch across offset sides",
           "[lc-offsetcurve][worker-kernel][source-cache][hyperbola]") {
-    const std::array<LC_HyperbolaData, 8> variants{
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}
-    };
     std::size_t acceptedCaches = 0;
     std::size_t refusedCaches = 0;
-    for (const auto& data : variants) {
+    for (const auto& data : hyperbolaVariants) {
         CAPTURE(data.angle1, data.angle2, data.reversed);
         for (const double signedDistance :
              {-.1, .1, -.3, .3, -.5, .5, -1.0, 1.0, -1.05, 1.05,
@@ -943,29 +878,12 @@ TEST_CASE("bounded hyperbola cache promotion preserves bounds and branch across 
                 LC_OffsetSourceGeometry{data}, signedDistance, 1e-4, false};
             const req::Request generationRequest{token, req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto& generated = requireGenerated(generationReply);
             REQUIRE(std::holds_alternative<RS_SplineData>(generated.ordinary.front()));
-            const auto& cache = std::get<RS_SplineData>(generated.ordinary.front());
-            const req::Request validationRequest{token,
-                req::ValidateSourceCache{cache, definition, {}}};
-            const auto validationReply = LC_OffsetWorkerKernel::run(validationRequest);
-            const auto& validated = native(validationReply, 8);
-            if (generated.ordinary.size() == 1) {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                CHECK(validated.changed);
-                ++acceptedCaches;
-            } else {
-                CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                CHECK_FALSE(validated.changed);
-                ++refusedCaches;
-            }
-            CHECK(validated.engineRuns == 1);
+            checkGeneratedCache(definition, generated, acceptedCaches, refusedCaches);
         }
     }
-    CHECK(acceptedCaches + refusedCaches == variants.size() * 16);
+    CHECK(acceptedCaches + refusedCaches == hyperbolaVariants.size() * 16);
     CHECK(refusedCaches > 0);
 }
 
@@ -1004,11 +922,7 @@ TEST_CASE("thin bounded hyperbola cusp-boundary variants generate and validate "
                     LC_OffsetSourceGeometry{data}, distance, 1e-4, false};
                 const auto generatedReply = LC_OffsetWorkerKernel::run(
                     {token, req::GenerateSource{definition, {}}});
-                const auto &generated = native(generatedReply, 7);
-                REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-                REQUIRE(generated.ordinaryStatus ==
-                        result::OrdinaryStatus::Complete);
-                REQUIRE_FALSE(generated.ordinary.empty());
+                const auto &generated = requireGenerated(generatedReply);
 
                 RS_SplineData cache;
                 if (!LC_OffsetWorkerSourceCache::combine(generated.ordinary,
@@ -1081,11 +995,7 @@ TEST_CASE("asymmetric bounded hyperbola cusp variants generate and validate "
                     LC_OffsetSourceGeometry{data}, distance, 1e-4, false};
                 const auto generatedReply = LC_OffsetWorkerKernel::run(
                     {token, req::GenerateSource{definition, {}}});
-                const auto &generated = native(generatedReply, 7);
-                REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-                REQUIRE(generated.ordinaryStatus ==
-                        result::OrdinaryStatus::Complete);
-                REQUIRE_FALSE(generated.ordinary.empty());
+                const auto &generated = requireGenerated(generatedReply);
 
                 RS_SplineData cache;
                 if (!LC_OffsetWorkerSourceCache::combine(generated.ordinary,
@@ -1121,36 +1031,21 @@ TEST_CASE("asymmetric bounded hyperbola cusp variants generate and validate "
 TEST_CASE("bounded hyperbola worker cache validation scales across curvature "
           "neighborhoods",
           "[lc-offsetcurve][worker-kernel][source-cache][hyperbola][scale]") {
-  const std::array<LC_HyperbolaData, 8> variants{
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false},
-      LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
   constexpr std::array<double, 4> scales{1e-3, 1.0, 1e3, 1e12};
   constexpr std::array<double, 16> normalizedDistances{
       -.1,   .1,   -.3,   .3,   -.5,   .5,   -1.0, 1.0,
       -1.05, 1.05, -1.08, 1.08, -1.09, 1.09, -1.1, 1.1};
   std::size_t acceptedCaches = 0;
   std::size_t refusedCaches = 0;
-  std::array<std::array<double, normalizedDistances.size()>, variants.size()>
+  std::array<std::array<double, normalizedDistances.size()>, hyperbolaVariants.size()>
       unitScaleTolerances{};
 
   for (const double scale : scales) {
     CAPTURE(scale);
-    for (std::size_t variantIndex = 0; variantIndex < variants.size();
+    for (std::size_t variantIndex = 0; variantIndex < hyperbolaVariants.size();
          ++variantIndex) {
-      const auto &base = variants[variantIndex];
-      const LC_HyperbolaData data{
-          {base.center.x * scale, base.center.y * scale, base.center.z},
-          {base.majorP.x * scale, base.majorP.y * scale, base.majorP.z},
-          base.ratio,
-          base.angle1,
-          base.angle2,
-          base.reversed};
+      const auto &base = hyperbolaVariants[variantIndex];
+      const auto data = scaledHyperbola(base, scale);
       const LC_OffsetSourceGeometry source{data};
       REQUIRE(source.isWellFormed());
       auto sourceEntity = source.makeEntity();
@@ -1180,35 +1075,20 @@ TEST_CASE("bounded hyperbola worker cache validation scales across curvature "
 
         const auto generatedReply = LC_OffsetWorkerKernel::run(
             {token, req::GenerateSource{definition, {}}});
-        const auto &generated = native(generatedReply, 7);
-        REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-        REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-        REQUIRE_FALSE(generated.ordinary.empty());
+        const auto &generated = requireGenerated(generatedReply);
         REQUIRE(
             std::holds_alternative<RS_SplineData>(generated.ordinary.front()));
         const auto &cache = std::get<RS_SplineData>(generated.ordinary.front());
         const auto cacheFingerprint = RS_Spline::geometryFingerprint(cache);
-
-        const auto validationReply = LC_OffsetWorkerKernel::run(
-            {token, req::ValidateSourceCache{cache, definition, {}}});
-        const auto &validated = native(validationReply, 8);
-        if (generated.ordinary.size() == 1) {
-          CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-          CHECK(validated.changed);
-          ++acceptedCaches;
-        } else {
-          CHECK(validated.refusal ==
-                LC_OffsetCurveRefusal::NotCacheRepresentable);
-          CHECK_FALSE(validated.changed);
-          ++refusedCaches;
-        }
+        checkCacheValidation(definition, cache, generated);
+        if (generated.ordinary.size() == 1) ++acceptedCaches;
+        else ++refusedCaches;
         CHECK(RS_Spline::geometryFingerprint(cache) == cacheFingerprint);
-        CHECK(validated.engineRuns == 1);
       }
     }
   }
   CHECK(acceptedCaches + refusedCaches ==
-        scales.size() * variants.size() * normalizedDistances.size());
+        scales.size() * hyperbolaVariants.size() * normalizedDistances.size());
   CHECK(acceptedCaches > 0);
   CHECK(refusedCaches > 0);
 }
@@ -1216,55 +1096,26 @@ TEST_CASE("bounded hyperbola worker cache validation scales across curvature "
 TEST_CASE("bounded hyperbola cache validation preserves translated local detail",
           "[lc-offsetcurve][worker-kernel][source-cache][hyperbola][precision]") {
     const RS_Vector translation{1e9, -1e9};
-    const std::array<LC_HyperbolaData, 8> variants{
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
-    const auto firstCache = [](const result::Native& output) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&output.ordinary.front()))
-            return *spline;
-        const auto& segment = std::get<req::Segment>(output.ordinary.front());
-        RS_SplineData cache{1, false};
-        cache.controlPoints = {segment.start, segment.end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-        return cache;
-    };
 
-    for (std::size_t variantIndex = 0; variantIndex < variants.size(); ++variantIndex) {
-        const auto& base = variants[variantIndex];
+    for (std::size_t variantIndex = 0; variantIndex < hyperbolaVariants.size(); ++variantIndex) {
+        const auto& base = hyperbolaVariants[variantIndex];
         const LC_OffsetSourceGeometry centered{base};
-        const LC_OffsetSourceGeometry translated{
-            LC_HyperbolaData{{base.center.x + translation.x, base.center.y + translation.y, base.center.z},
-                             base.majorP,
-                             base.ratio,
-                             base.angle1,
-                             base.angle2,
-                             base.reversed}};
+        const LC_OffsetSourceGeometry translated{scaledHyperbola(base, 1.0, translation)};
         REQUIRE(centered.isWellFormed());
         REQUIRE(translated.isWellFormed());
 
-        for (const double signedDistance : {-1.05, 1.05, -1.08, 1.08, -1.09, 1.09}) {
+        for (const double signedDistance : hyperbolaCuspDistances) {
             CAPTURE(variantIndex, signedDistance);
             const LC_OffsetSourceDefinition centeredDefinition{centered, signedDistance, 1e-4, false};
             const LC_OffsetSourceDefinition translatedDefinition{translated, signedDistance, 1e-4, false};
             const auto centeredReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{centeredDefinition, {}}});
             const auto translatedReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{translatedDefinition, {}}});
-            const auto& centeredOutput = native(centeredReply, 7);
-            const auto& translatedOutput = native(translatedReply, 7);
-            REQUIRE(centeredOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(translatedOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(centeredOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE(translatedOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(centeredOutput.ordinary.empty());
-            REQUIRE_FALSE(translatedOutput.ordinary.empty());
+            const auto& centeredOutput = requireGenerated(centeredReply);
+            const auto& translatedOutput = requireGenerated(translatedReply);
             REQUIRE(centeredOutput.ordinary.size() == translatedOutput.ordinary.size());
 
-            const RS_SplineData centeredCache = firstCache(centeredOutput);
-            const RS_SplineData translatedCache = firstCache(translatedOutput);
-            const RS_Spline centeredSpline{nullptr, centeredCache};
-            const RS_Spline translatedSpline{nullptr, translatedCache};
+            const RS_SplineData centeredCache = asSpline(centeredOutput.ordinary.front());
+            const RS_SplineData translatedCache = asSpline(translatedOutput.ordinary.front());
             const auto centeredEntity = centered.makeEntity();
             const auto translatedEntity = translated.makeEntity();
             REQUIRE(centeredEntity);
@@ -1278,55 +1129,18 @@ TEST_CASE("bounded hyperbola cache validation preserves translated local detail"
             const double deviationLimit =
                 4.0 * std::max(centeredOptions->tolerance.requestedGeometry, translatedOptions->tolerance.requestedGeometry) +
                 roundingAllowance;
-            double maximumLocalDeviation = 0.0;
-            for (int sample = 0; sample <= 128; ++sample) {
-                const double parameter = static_cast<double>(sample) / 128.0;
-                const RS_Vector local = centeredSpline.getPointAt(parameter);
-                const RS_Vector world = translatedSpline.getPointAt(parameter);
-                REQUIRE(local.valid);
-                REQUIRE(world.valid);
-                maximumLocalDeviation =
-                    std::max(maximumLocalDeviation, std::hypot((world.x - translation.x) - local.x, (world.y - translation.y) - local.y));
-            }
+            const double maximumLocalDeviation = translatedDeviation(centeredCache, translatedCache, translation);
             CHECK(maximumLocalDeviation <= deviationLimit);
 
-            for (const auto& [definition, cache, expectedOutput] : {std::tuple{centeredDefinition, centeredCache, &centeredOutput},
-                                                                    std::tuple{translatedDefinition, translatedCache, &translatedOutput}}) {
-                const auto validation = LC_OffsetWorkerKernel::run({token, req::ValidateSourceCache{cache, definition, {}}});
-                const auto& validated = native(validation, 8);
-                if (expectedOutput->ordinary.size() == 1) {
-                    CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                    CHECK(validated.changed);
-                }
-                else {
-                    CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                    CHECK_FALSE(validated.changed);
-                }
-                CHECK(validated.engineRuns == 1);
-            }
+            checkCacheValidation(centeredDefinition, centeredCache, centeredOutput);
+            checkCacheValidation(translatedDefinition, translatedCache, translatedOutput);
         }
     }
 }
 
 TEST_CASE("bounded hyperbola worker preserves detail across combined scale and translation",
           "[lc-offsetcurve][worker-kernel][source-cache][hyperbola][precision][combined]") {
-    const std::array<LC_HyperbolaData, 8> variants{
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
     constexpr std::array<double, 4> scales{1e-3, 1.0, 1e3, 1e12};
-    constexpr std::array<double, 6> normalizedDistances{-1.05, 1.05, -1.08, 1.08, -1.09, 1.09};
-    const auto firstCache = [](const result::Native& output) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&output.ordinary.front()))
-            return *spline;
-        const auto& segment = std::get<req::Segment>(output.ordinary.front());
-        RS_SplineData cache{1, false};
-        cache.controlPoints = {segment.start, segment.end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-        return cache;
-    };
 
     std::size_t acceptedCaches = 0;
     std::size_t refusedCaches = 0;
@@ -1335,23 +1149,10 @@ TEST_CASE("bounded hyperbola worker preserves detail across combined scale and t
         const RS_Vector translation{1e9 * scale, -1e9 * scale};
         std::size_t acceptedAtScale = 0;
         std::size_t refusedAtScale = 0;
-        for (std::size_t variantIndex = 0; variantIndex < variants.size(); ++variantIndex) {
-            const auto& base = variants[variantIndex];
-            const LC_HyperbolaData centeredData{{base.center.x * scale, base.center.y * scale, base.center.z},
-                                                {base.majorP.x * scale, base.majorP.y * scale, base.majorP.z},
-                                                base.ratio,
-                                                base.angle1,
-                                                base.angle2,
-                                                base.reversed};
-            const LC_HyperbolaData translatedData{
-                {centeredData.center.x + translation.x, centeredData.center.y + translation.y, centeredData.center.z},
-                centeredData.majorP,
-                centeredData.ratio,
-                centeredData.angle1,
-                centeredData.angle2,
-                centeredData.reversed};
-            const LC_OffsetSourceGeometry centered{centeredData};
-            const LC_OffsetSourceGeometry translated{translatedData};
+        for (std::size_t variantIndex = 0; variantIndex < hyperbolaVariants.size(); ++variantIndex) {
+            const auto& base = hyperbolaVariants[variantIndex];
+            const LC_OffsetSourceGeometry centered{scaledHyperbola(base, scale)};
+            const LC_OffsetSourceGeometry translated{scaledHyperbola(base, scale, translation)};
             REQUIRE(centered.isWellFormed());
             REQUIRE(translated.isWellFormed());
             const auto centeredEntity = centered.makeEntity();
@@ -1359,7 +1160,7 @@ TEST_CASE("bounded hyperbola worker preserves detail across combined scale and t
             REQUIRE(centeredEntity);
             REQUIRE(translatedEntity);
 
-            for (const double normalizedDistance : normalizedDistances) {
+            for (const double normalizedDistance : hyperbolaCuspDistances) {
                 CAPTURE(variantIndex, normalizedDistance);
                 const double signedDistance = normalizedDistance * scale;
                 const LC_OffsetSourceDefinition centeredDefinition{centered, signedDistance, 1e-4, false};
@@ -1375,64 +1176,40 @@ TEST_CASE("bounded hyperbola worker preserves detail across combined scale and t
 
                 const auto centeredReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{centeredDefinition, {}}});
                 const auto translatedReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{translatedDefinition, {}}});
-                const auto& centeredOutput = native(centeredReply, 7);
-                const auto& translatedOutput = native(translatedReply, 7);
-                REQUIRE(centeredOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-                REQUIRE(translatedOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-                REQUIRE(centeredOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-                REQUIRE(translatedOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-                REQUIRE_FALSE(centeredOutput.ordinary.empty());
-                REQUIRE_FALSE(translatedOutput.ordinary.empty());
+                const auto& centeredOutput = requireGenerated(centeredReply);
+                const auto& translatedOutput = requireGenerated(translatedReply);
                 REQUIRE(centeredOutput.ordinary.size() == translatedOutput.ordinary.size());
 
-                const RS_SplineData centeredCache = firstCache(centeredOutput);
-                const RS_SplineData translatedCache = firstCache(translatedOutput);
-                const RS_Spline centeredSpline{nullptr, centeredCache};
-                const RS_Spline translatedSpline{nullptr, translatedCache};
+                const RS_SplineData centeredCache = asSpline(centeredOutput.ordinary.front());
+                const RS_SplineData translatedCache = asSpline(translatedOutput.ordinary.front());
                 const double roundingAllowance =
                     64.0 * std::numeric_limits<double>::epsilon() * std::max(std::abs(translation.x), std::abs(translation.y));
                 const double deviationLimit =
                     4.0 * std::max(centeredOptions->tolerance.requestedGeometry, translatedOptions->tolerance.requestedGeometry) +
                     roundingAllowance;
-                double maximumLocalDeviation = 0.0;
-                for (int sample = 0; sample <= 128; ++sample) {
-                    const double parameter = static_cast<double>(sample) / 128.0;
-                    const RS_Vector local = centeredSpline.getPointAt(parameter);
-                    const RS_Vector world = translatedSpline.getPointAt(parameter);
-                    REQUIRE(local.valid);
-                    REQUIRE(world.valid);
-                    maximumLocalDeviation = std::max(maximumLocalDeviation,
-                                                     std::hypot((world.x - translation.x) - local.x, (world.y - translation.y) - local.y));
-                }
+                const double maximumLocalDeviation = translatedDeviation(centeredCache, translatedCache, translation);
                 CHECK(maximumLocalDeviation <= deviationLimit);
 
                 for (const auto& [definition, cache, expectedOutput] :
                      {std::tuple{centeredDefinition, centeredCache, &centeredOutput},
                       std::tuple{translatedDefinition, translatedCache, &translatedOutput}}) {
                     const auto cacheFingerprint = RS_Spline::geometryFingerprint(cache);
-                    const auto validation = LC_OffsetWorkerKernel::run({token, req::ValidateSourceCache{cache, definition, {}}});
-                    const auto& validated = native(validation, 8);
+                    checkCacheValidation(definition, cache, *expectedOutput);
                     if (expectedOutput->ordinary.size() == 1) {
-                        CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                        CHECK(validated.changed);
                         ++acceptedAtScale;
                         ++acceptedCaches;
-                    }
-                    else {
-                        CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                        CHECK_FALSE(validated.changed);
+                    } else {
                         CHECK(RS_Spline::geometryFingerprint(cache) == cacheFingerprint);
                         ++refusedAtScale;
                         ++refusedCaches;
                     }
-                    CHECK(validated.engineRuns == 1);
                 }
             }
         }
         CHECK(acceptedAtScale > 0);
         CHECK(refusedAtScale > 0);
     }
-    CHECK(acceptedCaches + refusedCaches == scales.size() * variants.size() * normalizedDistances.size() * 2);
+    CHECK(acceptedCaches + refusedCaches == scales.size() * hyperbolaVariants.size() * hyperbolaCuspDistances.size() * 2);
 }
 
 TEST_CASE("worker generates and caches high-ratio rational spline offsets when tangents stay regular",
@@ -1489,24 +1266,8 @@ TEST_CASE("worker generates and caches high-ratio rational spline offsets when t
 
 TEST_CASE("bounded hyperbola worker classifies relative translation boundaries",
           "[lc-offsetcurve][worker-kernel][source-cache][hyperbola][precision][translation-boundary]") {
-    const std::array<LC_HyperbolaData, 8> variants{
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, 1.5, -1.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -.4, .4, true},    LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, 1.5, true},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, .2, 1.2, false},   LC_HyperbolaData{{0, 0}, {3, 0}, .6, -1.2, -.2, false},
-        LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, false}, LC_HyperbolaData{{0, 0}, {3, 0}, .6, -3.0, 3.0, true}};
     constexpr std::array<double, 3> scales{1e-3, 1.0, 1e12};
     constexpr std::array<double, 3> translationRatios{1e6, 1e9, 1e12};
-    constexpr std::array<double, 6> normalizedDistances{-1.05, 1.05, -1.08, 1.08, -1.09, 1.09};
-    const auto firstCache = [](const result::Native& output) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&output.ordinary.front()))
-            return *spline;
-        const auto& segment = std::get<req::Segment>(output.ordinary.front());
-        RS_SplineData cache{1, false};
-        cache.controlPoints = {segment.start, segment.end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-        return cache;
-    };
 
     std::size_t completedTranslated = 0;
     std::size_t refusedTranslated = 0;
@@ -1515,37 +1276,21 @@ TEST_CASE("bounded hyperbola worker classifies relative translation boundaries",
         for (const double translationRatio : translationRatios) {
             CAPTURE(translationRatio);
             const RS_Vector translation{translationRatio * scale, -translationRatio * scale};
-            for (std::size_t variantIndex = 0; variantIndex < variants.size(); ++variantIndex) {
-                const auto& base = variants[variantIndex];
-                const LC_HyperbolaData centeredData{{base.center.x * scale, base.center.y * scale, base.center.z},
-                                                    {base.majorP.x * scale, base.majorP.y * scale, base.majorP.z},
-                                                    base.ratio,
-                                                    base.angle1,
-                                                    base.angle2,
-                                                    base.reversed};
-                const LC_HyperbolaData translatedData{
-                    {centeredData.center.x + translation.x, centeredData.center.y + translation.y, centeredData.center.z},
-                    centeredData.majorP,
-                    centeredData.ratio,
-                    centeredData.angle1,
-                    centeredData.angle2,
-                    centeredData.reversed};
-                const LC_OffsetSourceGeometry centered{centeredData};
-                const LC_OffsetSourceGeometry translated{translatedData};
+            for (std::size_t variantIndex = 0; variantIndex < hyperbolaVariants.size(); ++variantIndex) {
+                const auto& base = hyperbolaVariants[variantIndex];
+                const LC_OffsetSourceGeometry centered{scaledHyperbola(base, scale)};
+                const LC_OffsetSourceGeometry translated{scaledHyperbola(base, scale, translation)};
                 REQUIRE(centered.isWellFormed());
                 REQUIRE(translated.isWellFormed());
-                for (const double normalizedDistance : normalizedDistances) {
+                for (const double normalizedDistance : hyperbolaCuspDistances) {
                     CAPTURE(variantIndex, normalizedDistance);
                     const double signedDistance = normalizedDistance * scale;
                     const LC_OffsetSourceDefinition centeredDefinition{centered, signedDistance, 1e-4, false};
                     const LC_OffsetSourceDefinition translatedDefinition{translated, signedDistance, 1e-4, false};
                     const auto centeredReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{centeredDefinition, {}}});
                     const auto translatedReply = LC_OffsetWorkerKernel::run({token, req::GenerateSource{translatedDefinition, {}}});
-                    const auto& centeredOutput = native(centeredReply, 7);
+                    const auto& centeredOutput = requireGenerated(centeredReply);
                     const auto& translatedOutput = native(translatedReply, 7);
-                    REQUIRE(centeredOutput.engineStatus == LC_CurveOffsetStatus::Ok);
-                    REQUIRE(centeredOutput.ordinaryStatus == result::OrdinaryStatus::Complete);
-                    REQUIRE_FALSE(centeredOutput.ordinary.empty());
 
                     if (translatedOutput.engineStatus != LC_CurveOffsetStatus::Ok ||
                         translatedOutput.ordinaryStatus != result::OrdinaryStatus::Complete || translatedOutput.ordinary.empty()) {
@@ -1557,53 +1302,31 @@ TEST_CASE("bounded hyperbola worker classifies relative translation boundaries",
 
                     ++completedTranslated;
                     CHECK(centeredOutput.ordinary.size() == translatedOutput.ordinary.size());
-                    const RS_SplineData centeredCache = firstCache(centeredOutput);
-                    const RS_SplineData translatedCache = firstCache(translatedOutput);
-                    const RS_Spline centeredSpline{nullptr, centeredCache};
-                    const RS_Spline translatedSpline{nullptr, translatedCache};
+                    const RS_SplineData centeredCache = asSpline(centeredOutput.ordinary.front());
+                    const RS_SplineData translatedCache = asSpline(translatedOutput.ordinary.front());
                     const double roundingAllowance =
                         64.0 * std::numeric_limits<double>::epsilon() * std::max(std::abs(translation.x), std::abs(translation.y));
                     const auto centeredEntity = centered.makeEntity();
                     const auto translatedEntity = translated.makeEntity();
                     REQUIRE(centeredEntity);
                     REQUIRE(translatedEntity);
-                    const LC_OffsetSourceDefinition centeredWithDistance{centered, signedDistance, 1e-4, false};
-                    const LC_OffsetSourceDefinition translatedWithDistance{translated, signedDistance, 1e-4, false};
-                    const auto centeredOptions = LC_OffsetWorkerTolerance::directOptions(centeredWithDistance, *centeredEntity);
-                    const auto translatedOptions = LC_OffsetWorkerTolerance::directOptions(translatedWithDistance, *translatedEntity);
+                    const auto centeredOptions = LC_OffsetWorkerTolerance::directOptions(centeredDefinition, *centeredEntity);
+                    const auto translatedOptions = LC_OffsetWorkerTolerance::directOptions(translatedDefinition, *translatedEntity);
                     REQUIRE(centeredOptions);
                     REQUIRE(translatedOptions);
                     const double deviationLimit =
                         4.0 * std::max(centeredOptions->tolerance.requestedGeometry, translatedOptions->tolerance.requestedGeometry) +
                         roundingAllowance;
-                    double maximumLocalDeviation = 0.0;
-                    for (int sample = 0; sample <= 128; ++sample) {
-                        const double parameter = static_cast<double>(sample) / 128.0;
-                        const RS_Vector local = centeredSpline.getPointAt(parameter);
-                        const RS_Vector world = translatedSpline.getPointAt(parameter);
-                        REQUIRE(local.valid);
-                        REQUIRE(world.valid);
-                        maximumLocalDeviation = std::max(
-                            maximumLocalDeviation, std::hypot((world.x - translation.x) - local.x, (world.y - translation.y) - local.y));
-                    }
+                    const double maximumLocalDeviation = translatedDeviation(centeredCache, translatedCache, translation);
                     CHECK(maximumLocalDeviation <= deviationLimit);
 
                     for (const auto& [definition, cache, expectedOutput] :
                          {std::tuple{centeredDefinition, centeredCache, &centeredOutput},
                           std::tuple{translatedDefinition, translatedCache, &translatedOutput}}) {
                         const auto fingerprint = RS_Spline::geometryFingerprint(cache);
-                        const auto validation = LC_OffsetWorkerKernel::run({token, req::ValidateSourceCache{cache, definition, {}}});
-                        const auto& validated = native(validation, 8);
-                        if (expectedOutput->ordinary.size() == 1) {
-                            CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
-                            CHECK(validated.changed);
-                        }
-                        else {
-                            CHECK(validated.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
-                            CHECK_FALSE(validated.changed);
+                        checkCacheValidation(definition, cache, *expectedOutput);
+                        if (expectedOutput->ordinary.size() != 1)
                             CHECK(RS_Spline::geometryFingerprint(cache) == fingerprint);
-                        }
-                        CHECK(validated.engineRuns == 1);
                     }
                 }
             }
@@ -1611,7 +1334,7 @@ TEST_CASE("bounded hyperbola worker classifies relative translation boundaries",
     }
     CHECK(completedTranslated > 0);
     CHECK(completedTranslated + refusedTranslated ==
-          scales.size() * translationRatios.size() * variants.size() * normalizedDistances.size());
+          scales.size() * translationRatios.size() * hyperbolaVariants.size() * hyperbolaCuspDistances.size());
 }
 
 TEST_CASE("legacy thin elliptic arcs offset correctly at a large origin",
@@ -1691,15 +1414,6 @@ TEST_CASE("ellipse worker preserves detail across combined scale and translation
     constexpr std::array<double, 4> ordinaryNormalizedDistances{-.4, -.1, .1, .4};
     constexpr std::array<double, 8> thinNormalizedDistances{-.09, -.08, -.07, -.05, .05, .07, .08, .09};
     constexpr std::array<double, 6> partialThinNormalizedDistances{-.09, -.08, -.07, .07, .08, .09};
-    const auto asSpline = [](const req::Cutter& item) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&item)) return *spline;
-        const auto& segment = std::get<req::Segment>(item);
-        RS_SplineData cache{1, false};
-        cache.controlPoints = {segment.start, segment.end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-        return cache;
-    };
 
     std::size_t completedPairs = 0;
     std::size_t generationOrToleranceRefusals = 0;
@@ -1903,15 +1617,6 @@ TEST_CASE("spline worker preserves cache detail across scale and translation",
             }
         }, source.value);
         return source;
-    };
-    const auto asSpline = [](const req::Cutter& item) {
-        if (const auto* spline = std::get_if<RS_SplineData>(&item)) return *spline;
-        const auto& segment = std::get<req::Segment>(item);
-        RS_SplineData cache{1, false};
-        cache.controlPoints = {segment.start, segment.end};
-        cache.knotslist = {0, 0, 1, 1};
-        cache.weights = {1, 1};
-        return cache;
     };
 
     std::size_t completedPairs = 0;
@@ -2192,10 +1897,7 @@ TEST_CASE("open polyline worker generation and cache admission follow output top
             const req::Request generationRequest{token,
                 req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
+            const auto& generated = requireGenerated(generationReply);
 
             const auto generatedWire = result::encode(generationReply, generationRequest);
             REQUIRE(generatedWire);
@@ -2271,20 +1973,8 @@ TEST_CASE("closed polyline cache promotion or refusal covers line and arc chains
             const LC_OffsetSourceDefinition definition{source, signedDistance, 1e-4, false};
             const req::Request generationRequest{token, req::GenerateSource{definition, {}}};
             const auto generationReply = LC_OffsetWorkerKernel::run(generationRequest);
-            const auto& generated = native(generationReply, 7);
-            REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
-            REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
-            REQUIRE_FALSE(generated.ordinary.empty());
-            RS_SplineData cache;
-            if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
-                cache = *spline;
-            } else {
-                const auto& segment = std::get<req::Segment>(generated.ordinary.front());
-                cache.degree = 1;
-                cache.controlPoints = {segment.start, segment.end};
-                cache.knotslist = {0, 0, 1, 1};
-                cache.weights = {1, 1};
-            }
+            const auto& generated = requireGenerated(generationReply);
+            const auto cache = asSpline(generated.ordinary.front());
             const req::Request validationRequest{token,
                 req::ValidateSourceCache{cache, definition, {}}};
             const auto validationReply = LC_OffsetWorkerKernel::run(validationRequest);

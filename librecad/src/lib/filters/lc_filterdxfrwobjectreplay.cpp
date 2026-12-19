@@ -4,6 +4,8 @@
 #include "lc_filterdxfrwdwgobjectrecords.h"
 #include "lc_filterdxfrwdwgobjectwriter.h"
 
+#include <iterator>
+
 using namespace LC_FilterDxfrwDetail;
 
 namespace {
@@ -371,6 +373,61 @@ void RS_FilterDXFRW::DwgObjectWriter::write() {
     }
     ++nativeDictionaryObjects;
   }
+  // A native object supersedes a raw record only within its own family.
+  struct NativeReplacement {
+    const std::set<std::uint32_t> &handles;
+    bool (*matches)(const LC_DwgAdvancedMetadata::RawObjectRecord &);
+  };
+  const NativeReplacement replacements[] = {
+      {nativeViewportEntityHeaderHandles, isViewportEntityHeaderRawObject},
+      {nativeSunHandles, isSunRawObject},
+      {nativeTvDevicePropertiesHandles, isTvDevicePropertiesRawObject},
+      {nativeVxControlHandles, isVxControlRawObject},
+      {nativeVxTableRecordHandles, isVxTableRecordRawObject},
+      {nativePlaceholderHandles, isAcDbPlaceholderRawObject},
+      {nativeVbaProjectHandles, isVbaProjectRawObject},
+      {nativeMLeaderStyleHandles, isMLeaderStyleRawObject},
+      {nativeMaterialHandles, isMaterialRawObject},
+      {nativeLightListHandles, isLightListRawObject},
+      {nativeBackgroundHandles, isBackgroundRawObject},
+      {nativeSunStudyHandles, isSunStudyRawObject},
+      {nativeMotionPathHandles, isMotionPathRawObject},
+      {nativeCurvePathHandles, isCurvePathRawObject},
+      {nativePointPathHandles, isPointPathRawObject},
+      {nativeObjectPtrHandles, isObjectPtrRawObject},
+      {nativePartialViewingIndexHandles, isPartialViewingIndexRawObject},
+      {nativeRenderSettingsHandles, isRenderSettingsRawObject},
+      {nativeVisualStyleHandles, isVisualStyleRawObject},
+      {nativeDictionaryHandles, isDictionaryRawObject},
+      {nativeXRecordHandles, isXRecordRawObject},
+      {nativeLayoutHandles, isLayoutRawObject},
+      {nativeGroupHandles, isGroupRawObject},
+      {nativeMLineStyleHandles, isMLineStyleRawObject},
+      {nativeTableStyleHandles, isTableStyleRawObject},
+      {nativeDbColorHandles, isDbColorRawObject},
+      {nativeDimensionAssociationHandles, isDimensionAssociationRawObject},
+      {nativeEvaluationGraphHandles, isEvaluationGraphRawObject},
+      {nativeBlockRepresentationHandles, isBlockRepresentationDataRawObject},
+      {nativeSectionHandles, isSectionRawObject},
+      {nativeRasterVariablesHandles, isRasterVariablesRawObject},
+      {nativeWipeoutVariablesHandles, isWipeoutVariablesRawObject},
+      {nativeGeoDataHandles, isGeoDataRawObject},
+      {nativeSpatialFilterHandles, isSpatialFilterRawObject},
+      {nativeScaleHandles, isScaleRawObject},
+      {nativeIDBufferHandles, isIDBufferRawObject},
+      {nativeLayerIndexHandles, isLayerIndexRawObject},
+      {nativeSpatialIndexHandles, isSpatialIndexRawObject},
+      {nativeDictionaryVarHandles, isDictionaryVarRawObject},
+      {nativeDictionaryWithDefaultHandles, isDictionaryWithDefaultRawObject},
+      {nativeSortEntsTableHandles, isSortEntsTableRawObject},
+      {nativeFieldListHandles, isFieldListRawObject},
+      {nativeFieldHandles, isFieldRawObject},
+      {nativeUnderlayDefinitionHandles, isUnderlayDefinitionRawObject},
+      {nativePointCloudDefinitionHandles, isPointCloudDefinitionRawObject},
+      {nativeNavisworksModelDefinitionHandles,
+       isNavisworksModelDefinitionRawObject},
+      {nativePointCloudColorMapHandles, isPointCloudColorMapRawObject},
+  };
   for (std::size_t rawIndex = 0; rawIndex < metadata.rawObjects().size();
        ++rawIndex) {
     const auto &record = metadata.rawObjects()[rawIndex];
@@ -386,298 +443,16 @@ void RS_FilterDXFRW::DwgObjectWriter::write() {
         !filter.isDwgOpaqueTableRawSelected(rawIndex)) {
       continue;
     }
-    if (replaceViewportEntityHeaderControl &&
-        isViewportEntityHeaderControlRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeViewportEntityHeaderHandles.count(record.handle) != 0 &&
-        isViewportEntityHeaderRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSunHandles.count(record.handle) != 0 && isSunRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeTvDevicePropertiesHandles.count(record.handle) != 0 &&
-        isTvDevicePropertiesRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeVxControlHandles.count(record.handle) != 0 &&
-        isVxControlRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeVxTableRecordHandles.count(record.handle) != 0 &&
-        isVxTableRecordRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativePlaceholderHandles.count(record.handle) != 0 &&
-        isAcDbPlaceholderRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeVbaProjectHandles.count(record.handle) != 0 &&
-        isVbaProjectRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeMLeaderStyleHandles.count(record.handle) != 0 &&
-        isMLeaderStyleRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeMaterialHandles.count(record.handle) != 0 &&
-        isMaterialRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeLightListHandles.count(record.handle) != 0 &&
-        isLightListRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeBackgroundHandles.count(record.handle) != 0 &&
-        isBackgroundRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSunStudyHandles.count(record.handle) != 0 &&
-        isSunStudyRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeMotionPathHandles.count(record.handle) != 0 &&
-        isMotionPathRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeCurvePathHandles.count(record.handle) != 0 &&
-        isCurvePathRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativePointPathHandles.count(record.handle) != 0 &&
-        isPointPathRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeObjectPtrHandles.count(record.handle) != 0 &&
-        isObjectPtrRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativePartialViewingIndexHandles.count(record.handle) != 0 &&
-        isPartialViewingIndexRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeRenderSettingsHandles.count(record.handle) != 0 &&
-        isRenderSettingsRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeVisualStyleHandles.count(record.handle) != 0 &&
-        isVisualStyleRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeDictionaryHandles.count(record.handle) != 0 &&
-        isDictionaryRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeXRecordHandles.count(record.handle) != 0 &&
-        isXRecordRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeLayoutHandles.count(record.handle) != 0 &&
-        isLayoutRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeGroupHandles.count(record.handle) != 0 &&
-        isGroupRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeMLineStyleHandles.count(record.handle) != 0 &&
-        isMLineStyleRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeTableStyleHandles.count(record.handle) != 0 &&
-        isTableStyleRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeDbColorHandles.count(record.handle) != 0 &&
-        isDbColorRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeDimensionAssociationHandles.count(record.handle) != 0 &&
-        isDimensionAssociationRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeEvaluationGraphHandles.count(record.handle) != 0 &&
-        isEvaluationGraphRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeBlockRepresentationHandles.count(record.handle) != 0 &&
-        isBlockRepresentationDataRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSectionHandles.count(record.handle) != 0 &&
-        isSectionRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (isSectionObjectRawEntity(record) &&
-        filter.m_dwgW->getVersion() >= DRW::AC1021 &&
-        hasReplayableSectionObject(metadata, record.handle)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeRasterVariablesHandles.count(record.handle) != 0 &&
-        isRasterVariablesRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeWipeoutVariablesHandles.count(record.handle) != 0 &&
-        isWipeoutVariablesRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeGeoDataHandles.count(record.handle) != 0 &&
-        isGeoDataRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSpatialFilterHandles.count(record.handle) != 0 &&
-        isSpatialFilterRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    // PR 8d.2a — five small no-storage OBJECTS families.
-    if (nativeScaleHandles.count(record.handle) != 0 &&
-        isScaleRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeIDBufferHandles.count(record.handle) != 0 &&
-        isIDBufferRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeLayerIndexHandles.count(record.handle) != 0 &&
-        isLayerIndexRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSpatialIndexHandles.count(record.handle) != 0 &&
-        isSpatialIndexRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeDictionaryVarHandles.count(record.handle) != 0 &&
-        isDictionaryVarRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    // PR 8d.2b — four larger no-storage OBJECTS families.
-    if (nativeDictionaryWithDefaultHandles.count(record.handle) != 0 &&
-        isDictionaryWithDefaultRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeSortEntsTableHandles.count(record.handle) != 0 &&
-        isSortEntsTableRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeFieldListHandles.count(record.handle) != 0 &&
-        isFieldListRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeFieldHandles.count(record.handle) != 0 &&
-        isFieldRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeUnderlayDefinitionHandles.count(record.handle) != 0 &&
-        isUnderlayDefinitionRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativePointCloudDefinitionHandles.count(record.handle) != 0 &&
-        isPointCloudDefinitionRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativeNavisworksModelDefinitionHandles.count(record.handle) != 0 &&
-        isNavisworksModelDefinitionRawObject(record)) {
-      hasBlockedReplay = true;
-      ++blockedReplaced;
-      continue;
-    }
-    if (nativePointCloudColorMapHandles.count(record.handle) != 0 &&
-        isPointCloudColorMapRawObject(record)) {
+    if ((replaceViewportEntityHeaderControl &&
+         isViewportEntityHeaderControlRawObject(record)) ||
+        (isSectionObjectRawEntity(record) &&
+         filter.m_dwgW->getVersion() >= DRW::AC1021 &&
+         hasReplayableSectionObject(metadata, record.handle)) ||
+        std::any_of(std::begin(replacements), std::end(replacements),
+                    [&record](const NativeReplacement &family) {
+                      return family.handles.count(record.handle) != 0 &&
+                             family.matches(record);
+                    })) {
       hasBlockedReplay = true;
       ++blockedReplaced;
       continue;

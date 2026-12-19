@@ -27,6 +27,7 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -114,6 +115,65 @@ struct DwgEedChunk {
 readDwgEed(DRW::Version version, dwgBuffer &buffer,
            std::vector<DwgEedChunk> &chunks,
            std::uint64_t endBit = (std::numeric_limits<std::uint64_t>::max)());
+
+/// Stage XDATA and its absolute resolution indices in empty local vectors.
+/// The caller commits them only after the remaining common fields validate.
+template <typename VariantPtr, typename HandleRef>
+[[nodiscard]] bool stageDwgEed(const std::vector<DwgEedChunk> &chunks,
+                               std::size_t existing,
+                               std::vector<VariantPtr> &items,
+                               std::vector<HandleRef> &apps,
+                               std::vector<HandleRef> &layers) {
+  constexpr auto cap = DRW_TableEntry::kMaxExtendedDataItems;
+  if (existing > cap)
+    return false;
+  const auto available = cap - existing;
+  // An application's marker and braced unit can span adjacent packets.
+  const auto startsGroup = [&chunks](std::size_t i) {
+    return i == 0 || chunks[i - 1].appHandle != chunks[i].appHandle;
+  };
+  std::size_t itemCount = 0, appCount = 0, layerCount = 0;
+  for (std::size_t i = 0; i < chunks.size(); ++i) {
+    if (startsGroup(i)) {
+      if (itemCount == available)
+        return false;
+      ++itemCount;
+      ++appCount;
+    }
+    if (chunks[i].items.size() > available - itemCount)
+      return false;
+    itemCount += chunks[i].items.size();
+    layerCount += chunks[i].layerRefs.size();
+  }
+  try {
+    items.reserve(itemCount);
+    apps.reserve(appCount);
+    layers.reserve(layerCount);
+    const auto append = [&items](auto &&...args) {
+      if constexpr (std::is_same_v<VariantPtr, std::shared_ptr<DRW_Variant>>)
+        items.push_back(std::make_shared<DRW_Variant>(
+            std::forward<decltype(args)>(args)...));
+      else
+        items.push_back(std::make_unique<DRW_Variant>(
+            std::forward<decltype(args)>(args)...));
+    };
+    for (std::size_t i = 0; i < chunks.size(); ++i) {
+      const auto &chunk = chunks[i];
+      if (startsGroup(i)) {
+        apps.push_back({existing + items.size(), chunk.appHandle});
+        append(1001, std::string{});
+      }
+      const auto itemBase = existing + items.size();
+      for (const auto &item : chunk.items)
+        append(item);
+      for (const auto &ref : chunk.layerRefs)
+        layers.push_back({itemBase + ref.itemIndex, ref.handleRef});
+    }
+    return true;
+  } catch (...) {
+    return false;
+  }
+}
 
 /// Read one or more handle references without publishing a partial result.
 /// `offset` selects the DWG relative-handle transformation used by common
