@@ -1212,11 +1212,11 @@ int QC_ApplicationWindow::showCloseDialog(const QC_MDIWindow* w, const bool show
 }
 
 void QC_ApplicationWindow::updateSaveActionText(const QString& fileName) {
-    const QString name = getFileNameFromFullPath(fileName).replace("&", "&&");
-    const QString save = name.isEmpty() ? tr("&Save") : tr("&Save %1").arg(name);
-    const QString saveAs = name.isEmpty() ? tr("Save &as...") : tr("Save %1 &as...").arg(name);
-    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSave"), save);
-    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSaveAs"), saveAs);
+    const QString name = getFileNameFromFullPath(fileName);
+    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSave"),
+        name.isEmpty() ? tr("&Save") : tr("&Save %1"), name);
+    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSaveAs"),
+        name.isEmpty() ? tr("Save &as...") : tr("Save %1 &as..."), name);
 }
 
 /**
