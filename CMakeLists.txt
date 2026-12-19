@@ -2719,6 +2719,7 @@ if (BUILD_TESTS)
         librecad/src/lib/information/tests/lc_insidecontour_tests.cpp
         librecad/src/lib/engine/tests/rs_color_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_layerlist_tests.cpp
+        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_activelayer_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_lockedhiddenlayer_tests.cpp
         librecad/src/lib/engine/document/tests/lc_trackedlistener_tests.cpp
@@ -3632,7 +3633,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
-    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES})
+    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
+        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp)
     set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")

@@ -1,0 +1,316 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
+
+#include <QFile>
+#include <QTemporaryDir>
+
+#include "lc_actiontestsupport.h"
+#include "lc_documentsstorage.h"
+#include "lc_layernames.h"
+#include "rs_block.h"
+#include "rs_filterdxfrw.h"
+#include "rs_graphic.h"
+#include "rs_layer.h"
+#include "rs_line.h"
+
+namespace {
+RS_Layer* addLayer(RS_Graphic& graphic, const QString& name) {
+    auto* layer = new RS_Layer(name);
+    graphic.addLayer(layer);
+    REQUIRE(graphic.findLayer(name) == layer);
+    return layer;
+}
+
+QByteArray contents(const QString& path) {
+    QFile file(path);
+    REQUIRE(file.open(QIODevice::ReadOnly));
+    return file.readAll();
+}
+
+class LayerSave : public LC_DocumentsStorage {
+public:
+    QString destination;
+    RS2::FormatType format = RS2::FormatDXFRW;
+    QString details;
+    int prompts = 0;
+    bool accept = false;
+    bool blocked = false;
+
+    bool confirmLayerNames(const QString& message, bool collision) override {
+        ++prompts;
+        details = message;
+        blocked = collision;
+        return accept;
+    }
+
+    LC_FileDialogService::FileDialogResult askSaveFileDetails(const QString&, RS2::FormatType) override {
+        LC_FileDialogService::FileDialogResult result;
+        result.filePath = destination;
+        result.fileType = format;
+        return result;
+    }
+};
+} // namespace
+
+TEST_CASE("Layer compatibility follows the destination and extended name mode", "[layers][layernames]") {
+    (void)lc::test::application();
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* layer = addLayer(g, "HVAC/SUPPLY");
+    auto warning = [&] { return LC_LayerNames::warnings(g, RS2::FormatDXFRW); };
+    CHECK(warning().contains("HVAC/SUPPLY")); // unused layer
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatLFF).isEmpty());
+    for (QChar ch : QStringLiteral("<>/\\\":;?*|,=`\t\n\x7f\x85")) {
+        layer->setName(QStringLiteral("A") + ch + "B");
+        CHECK_FALSE(warning().isEmpty());
+    }
+    layer->setName("Site 1.Wall+O'Brien");
+    CHECK(warning().isEmpty());
+    CHECK_FALSE(LC_LayerNames::warnings(g, RS2::FormatDXFRW12).isEmpty());
+    CHECK_FALSE(LC_LayerNames::warnings(g, RS2::FormatDXFRW14).isEmpty());
+    g.addVariable("$EXTNAMES", 0, 290);
+    CHECK_FALSE(warning().isEmpty());
+    layer->setName(QString(28, 'A') + "$_-");
+    CHECK(warning().isEmpty());
+    layer->setName(QString(32, 'A'));
+    CHECK_FALSE(warning().isEmpty());
+    g.addVariable("$EXTNAMES", 1, 290);
+    layer->setName(QString(255, 'A'));
+    CHECK(warning().isEmpty());
+    layer->setName(QString(256, 'A'));
+    CHECK_FALSE(warning().isEmpty());
+    layer->setName("site|walls");
+    CHECK_FALSE(warning().isEmpty());
+    DRW_Layer dependent;
+    dependent.name = "site|walls";
+    const auto ordinaryPipe = warning();
+    dependent.flags = 16;
+    g.dwgAdvancedMetadata().addLayerTableEntry(dependent);
+    CHECK_FALSE(warning().isEmpty());
+    CHECK(warning() != ordinaryPipe);
+}
+
+TEST_CASE("A destination that folds layer names is protected before writing", "[layers][layernames]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic g;
+    g.initForNewDocument();
+    for (const auto& name : QStringList{"A_B", "a_b"}) {
+        auto* layer = addLayer(g, name);
+        auto* line = new RS_Line(&g, RS_Vector(1, 2), RS_Vector(3, 4));
+        line->setLayer(layer);
+        g.addEntity(line);
+    }
+    const auto path = dir.filePath("drawing.dxf");
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(g, path, RS2::FormatDXFRW));
+    const auto original = contents(path);
+    CHECK(original.contains("A_B"));
+    CHECK(original.contains("a_b"));
+    CHECK_FALSE(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+    for (auto type : {RS2::FormatDXFRW12, RS2::FormatDWG, RS2::FormatDWG2004, RS2::FormatDWG2007,
+                      RS2::FormatDWG2010, RS2::FormatDWG2013, RS2::FormatDWG2018}) {
+        CAPTURE(type);
+        CHECK_FALSE(writer.fileExport(g, path, type));
+        CHECK(writer.exportReport().contains("a_b"));
+        CHECK(contents(path) == original);
+        LayerSave storage;
+        storage.destination = path;
+        storage.accept = true;
+        storage.format = type;
+        bool cancelled = false;
+        REQUIRE(storage.saveDocumentAs(&g, nullptr, cancelled));
+        CHECK(cancelled);
+        CHECK(storage.blocked);
+        CHECK(storage.details.contains("A_B"));
+        CHECK(storage.details.contains("a_b"));
+        CHECK(contents(path) == original);
+    }
+}
+
+TEST_CASE("Manual save can cancel without modifying the drawing or creating a backup", "[layers][layernames]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    LayerSave storage;
+    storage.destination = dir.filePath("original.dxf");
+    RS_Graphic g;
+    g.initForNewDocument();
+    addLayer(g, "<Site/A>");
+    g.addEntity(new RS_Line(&g, RS_Vector(0, 0), RS_Vector(1, 1)));
+    g.setModified(true);
+    bool cancelled = false;
+    const auto oldName = g.getFilename();
+    REQUIRE(storage.saveDocumentAs(&g, nullptr, cancelled));
+    CHECK(cancelled);
+    CHECK(storage.details.contains("<Site/A>"));
+    CHECK(g.isModified());
+    CHECK(g.getFilename() == oldName);
+    CHECK_FALSE(QFile::exists(storage.destination));
+    CHECK_FALSE(storage.saveBlockAs(&g, storage.destination));
+    CHECK_FALSE(storage.exportGraphics(&g, storage.destination, RS2::FormatDXFRW));
+    CHECK(g.getFilename() == oldName);
+    CHECK(storage.prompts == 3);
+    storage.accept = true;
+    REQUIRE(storage.saveDocumentAs(&g, nullptr, cancelled));
+    REQUIRE_FALSE(cancelled);
+    const auto original = contents(storage.destination);
+    CHECK(original.contains("<Site/A>"));
+    storage.accept = false;
+    g.setModified(true);
+    REQUIRE(storage.saveDocument(&g, nullptr, cancelled));
+    CHECK(cancelled);
+    CHECK(g.isModified());
+    CHECK(contents(storage.destination) == original);
+    CHECK(QDir(dir.path()).entryList(QDir::Files | QDir::Hidden).size() == 1);
+    QString autosave;
+    REQUIRE(storage.autoSaveDocument(&g, nullptr, autosave));
+    CHECK(storage.prompts == 5);
+    CHECK(contents(autosave).contains("<Site/A>"));
+}
+
+TEST_CASE("Batch layer edits keep typed references and table records with their layers", "[layers][layernames]") {
+    (void)lc::test::application();
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* a = addLayer(g, "A");
+    auto* b = addLayer(g, "B");
+    DRW_Layer record;
+    record.name = "A";
+    record.handle = 17;
+    REQUIRE(record.addExtData(std::make_unique<DRW_Variant>(1003, std::string("B"))));
+    g.dwgAdvancedMetadata().addLayerTableEntry(record);
+    record.name = "B";
+    record.handle = 18;
+    g.dwgAdvancedMetadata().addLayerTableEntry(record);
+
+    auto* block = new RS_Block(&g, RS_BlockData("test", RS_Vector(0, 0), false));
+    REQUIRE(g.addBlock(block));
+    auto* line = new RS_Line(block, RS_Vector(1, 2), RS_Vector(3, 4));
+    block->addEntity(line);
+    auto shared = std::make_shared<DRW_Variant>(1003, std::string("A"));
+    auto unresolved = std::make_shared<DRW_Variant>(1003, std::string("B"));
+    unresolved->setDwgRawLayerReference(42, DRW::AC1021);
+    line->setDrwExtData({shared, unresolved, std::make_shared<DRW_Variant>(1000, std::string("A"))});
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+    g.getLayerList()->renameLayers({{a, "B"}, {b, "C"}});
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+    CHECK(g.findLayer("B") == a);
+    CHECK(g.findLayer("C") == b);
+    CHECK(*shared->content.s == "A");
+    const auto& data = line->getDrwExtData();
+    REQUIRE(data.size() == 3);
+    CHECK(*data[0]->content.s == "B");
+    CHECK(data[1]->activeDwgLayerReference().has_value());
+    CHECK(*data[2]->content.s == "A");
+    const auto& metadata = g.dwgAdvancedMetadata();
+    CHECK_FALSE(metadata.findLayerTableEntryByName("A"));
+    const auto* renamed = metadata.findLayerTableEntryByName("B");
+    REQUIRE(renamed);
+    CHECK(renamed->name == "B");
+    CHECK(renamed->handle == 17);
+    REQUIRE(renamed->extData.size() == 1);
+    CHECK(*renamed->extData.front()->content.s == "C");
+    REQUIRE(metadata.findLayerTableEntryByName("C"));
+    CHECK(metadata.findLayerTableEntryByName("C")->handle == 18);
+}
+
+TEST_CASE("A manual correction preserves 1003 and leaves literal 1000 text alone", "[layers][layernames]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* layer = addLayer(g, "A/B");
+    auto* line = new RS_Line(&g, RS_Vector(1, 2), RS_Vector(3, 4));
+    line->setLayer(g.findLayer("0"));
+    g.addEntity(line);
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("ACAD")),
+                         std::make_shared<DRW_Variant>(1003, std::string("A/B")),
+                         std::make_shared<DRW_Variant>(1000, std::string("A/B"))});
+    RS_Layer edited(*layer);
+    for (const auto& name : QStringList{"temp", "A_B"}) {
+        edited.setName(name);
+        g.editLayer(layer, edited);
+    }
+    const auto type = GENERATE(RS2::FormatDXFRW, RS2::FormatDWG2007);
+    const auto path = dir.filePath(type == RS2::FormatDXFRW ? "out.dxf" : "out.dwg");
+    RS_FilterDXFRW writer, reader;
+    REQUIRE(writer.fileExport(g, path, type));
+    RS_Graphic reopened;
+    REQUIRE(reader.fileImport(reopened, path, type));
+    REQUIRE(reopened.findLayer("A_B"));
+    REQUIRE(reopened.count() == 1);
+    const auto& values = reopened.entityAt(0)->getDrwExtData();
+    REQUIRE(values.size() == 3);
+    REQUIRE(values[1]->code() == 1003);
+    CHECK(*values[1]->content.s == "A_B");
+    REQUIRE(values[2]->code() == 1000);
+    CHECK(*values[2]->content.s == "A/B");
+}
+
+TEST_CASE("DWG naming mode changes only the EXTNAMES header bit", "[layers][layernames][dwg]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const auto type = GENERATE(RS2::FormatDWG, RS2::FormatDWG2004, RS2::FormatDWG2007,
+                               RS2::FormatDWG2010, RS2::FormatDWG2013, RS2::FormatDWG2018);
+    RS_Graphic g;
+    g.initForNewDocument();
+    g.addEntity(new RS_Line(&g, RS_Vector(0, 0), RS_Vector(1, 1)));
+    const auto path = dir.filePath("flags.dwg");
+    for (int mode : {-1, 0, 1}) {
+        CAPTURE(mode, type);
+        if (mode != -1) {
+            g.dwgAdvancedMetadata().setHeaderFlags(mode ? 0x221d : 0x2a1d);
+            g.addVariable("$EXTNAMES", mode, 290);
+        }
+        RS_FilterDXFRW writer, reader;
+        REQUIRE(writer.fileExport(g, path, type));
+        RS_Graphic reopened;
+        REQUIRE(reader.fileImport(reopened, path, type));
+        CHECK(reopened.getVariableInt("$EXTNAMES", -1) == (mode != 0 ? 1 : 0));
+        CHECK(reopened.dwgAdvancedMetadata().headerFlags() == (mode == -1 ? 0x0800 : mode ? 0x2a1d : 0x221d));
+    }
+}
+
+TEST_CASE("Only modern DXF outputs carry EXTNAMES", "[layers][layernames]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic g;
+    g.initForNewDocument();
+    g.addVariable("$EXTNAMES", 0, 290);
+    const auto path = dir.filePath("flags.dxf");
+    for (auto type : {RS2::FormatDXFRW12, RS2::FormatDXFRW14, RS2::FormatDXFRW2000, RS2::FormatDXFRW}) {
+        CAPTURE(type);
+        RS_FilterDXFRW writer;
+        REQUIRE(writer.fileExport(g, path, type));
+        const bool modern = type == RS2::FormatDXFRW2000 || type == RS2::FormatDXFRW;
+        CHECK(contents(path).contains("$EXTNAMES") == modern);
+    }
+}
+
+TEST_CASE("Layer references use the drawing's Unicode lookup even inside blocks", "[layers][layernames]") {
+    (void)lc::test::application();
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* block = new RS_Block(&g, RS_BlockData("test", RS_Vector(0, 0), false));
+    REQUIRE(g.addBlock(block));
+    auto* line = new RS_Line(block, RS_Vector(1, 2), RS_Vector(3, 4));
+    block->addEntity(line);
+    const QString spelling = QStringLiteral("Cafe\u0301");
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1003, spelling.toStdString())});
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).contains(spelling));
+    line->markDeleted();
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+    auto* layer = addLayer(g, spelling.normalized(QString::NormalizationForm_C));
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+    g.editLayer(layer, RS_Layer("Cafe"));
+    line->markLive();
+    REQUIRE(line->getDrwExtData().size() == 1);
+    CHECK(*line->getDrwExtData().front()->content.s == "Cafe");
+    CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+}
