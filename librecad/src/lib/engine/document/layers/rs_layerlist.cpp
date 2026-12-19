@@ -390,8 +390,7 @@ void renameReferences(RS_Graphic& graphic, const LayerRenames& names) {
         for (auto& value : data) {
             if (const auto* name = replacement(value.get(), names)) {
                 // Copies in the clipboard or another drawing can share this value.
-                value = std::make_shared<DRW_Variant>(*value);
-                value->setLayerRefName(*name);
+                value = std::make_shared<DRW_Variant>(1003, *name, true);
                 changed = true;
             }
         }
@@ -426,7 +425,7 @@ void LC_DwgAdvancedMetadata::renameLayers(const LayerRenames& names) {
         for (auto& entry : records) {
             for (auto* value : entry.second.extData) {
                 if (const auto* name = replacement(value, names)) {
-                    value->setLayerRefName(*name);
+                    *value = DRW_Variant(1003, *name, true);
                 }
             }
         }
@@ -439,19 +438,38 @@ void LC_DwgAdvancedMetadata::renameLayers(const LayerRenames& names) {
     update(m_vportTableEntries);
 }
 
-void RS_LayerList::renameLayers(const QHash<RS_Layer*, QString>& names) {
+bool RS_LayerList::renameLayers(const QHash<RS_Layer*, QString>& names) {
     LayerRenames changes;
+    QSet<QString> destinations;
     for (auto it = names.cbegin(); it != names.cend(); ++it) {
         auto* layer = it.key();
-        if (layer && m_layerSet.contains(layer) && layer->getName() != it.value()) {
+        if (!m_layerSet.contains(layer)) {
+            return false;
+        }
+        // Use the same normalization as find(). A destination may be in use
+        // only if its current owner moves elsewhere in this batch.
+        const auto key = nameKey(it.value());
+        auto* existing = find(key);
+        if (destinations.contains(key) || (existing && !names.contains(existing))) {
+            return false;
+        }
+        destinations.insert(key);
+        if (layer->getName() != it.value()) {
             changes.emplace(nameKey(layer->getName()).toStdString(), it.value().toStdString());
-            layer->setName(it.value());
         }
     }
-    if (m_graphic && !changes.empty()) {
+    if (changes.empty()) {
+        return false;
+    }
+    for (auto it = names.cbegin(); it != names.cend(); ++it) {
+        it.key()->setName(it.value());
+    }
+    if (m_graphic) {
         renameReferences(*m_graphic, changes);
         m_graphic->dwgAdvancedMetadata().renameLayers(changes);
     }
+    setModified(true);
+    return true;
 }
 
 /**
@@ -463,8 +481,8 @@ void RS_LayerList::edit(RS_Layer* layer, const RS_Layer& source) {
     if (layer == nullptr) {
         return;
     }
-    if (layer->getName() != source.getName()) {
-        renameLayers({{layer, source.getName()}});
+    if (layer->getName() != source.getName() && !renameLayers({{layer, source.getName()}})) {
+        return;
     }
     *layer = source;
     fireLayerEdited(layer);

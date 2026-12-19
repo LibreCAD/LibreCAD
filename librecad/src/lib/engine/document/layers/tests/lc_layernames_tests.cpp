@@ -180,7 +180,10 @@ TEST_CASE("Batch layer edits keep typed references and table records with their 
     DRW_Layer record;
     record.name = "A";
     record.handle = 17;
-    REQUIRE(record.addExtData(std::make_unique<DRW_Variant>(1003, std::string("B"))));
+    auto reference = std::make_unique<DRW_Variant>(1003, std::string("C"), true);
+    reference->setDwgRawLayerReference(0xC, DRW::AC1021);
+    reference->setLayerRefName("B");
+    REQUIRE(record.addExtData(std::move(reference)));
     g.dwgAdvancedMetadata().addLayerTableEntry(record);
     record.name = "B";
     record.handle = 18;
@@ -195,7 +198,7 @@ TEST_CASE("Batch layer edits keep typed references and table records with their 
     unresolved->setDwgRawLayerReference(42, DRW::AC1021);
     line->setDrwExtData({shared, unresolved, std::make_shared<DRW_Variant>(1000, std::string("A"))});
     CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
-    g.getLayerList()->renameLayers({{a, "B"}, {b, "C"}});
+    REQUIRE(g.getLayerList()->renameLayers({{a, "B"}, {b, "C"}}));
     CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
     CHECK(g.findLayer("B") == a);
     CHECK(g.findLayer("C") == b);
@@ -213,6 +216,7 @@ TEST_CASE("Batch layer edits keep typed references and table records with their 
     CHECK(renamed->handle == 17);
     REQUIRE(renamed->extData.size() == 1);
     CHECK(*renamed->extData.front()->content.s == "C");
+    CHECK_FALSE(renamed->extData.front()->activeDwgLayerReference().has_value());
     REQUIRE(metadata.findLayerTableEntryByName("C"));
     CHECK(metadata.findLayerTableEntryByName("C")->handle == 18);
 }
@@ -313,4 +317,79 @@ TEST_CASE("Layer references use the drawing's Unicode lookup even inside blocks"
     REQUIRE(line->getDrwExtData().size() == 1);
     CHECK(*line->getDrwExtData().front()->content.s == "Cafe");
     CHECK(LC_LayerNames::warnings(g, RS2::FormatDXFRW).isEmpty());
+}
+
+TEST_CASE("A rejected rename preserves every layer and its references", "[layers][layernames]") {
+    (void)lc::test::application();
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* a = addLayer(g, "A");
+    auto* b = addLayer(g, "B");
+    auto* line = new RS_Line(&g, RS_Vector(0, 0), RS_Vector(1, 2));
+    g.addEntity(line);
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1003, std::string("A"))});
+    DRW_Layer record;
+    record.name = "B";
+    record.handle = 17;
+    g.dwgAdvancedMetadata().addLayerTableEntry(record);
+    g.setModified(false);
+
+    SECTION("Single edit onto an occupied layer") {
+        g.editLayer(a, RS_Layer("B"));
+    }
+    SECTION("Two spellings of the same destination") {
+        CHECK_FALSE(g.getLayerList()->renameLayers({{a, QStringLiteral("Caf\u00e9")},
+                                                    {b, QStringLiteral("Cafe\u0301")}}));
+    }
+    SECTION("A foreign layer in the batch") {
+        RS_Layer other("Other");
+        CHECK_FALSE(g.getLayerList()->renameLayers({{a, "C"}, {&other, "D"}}));
+    }
+    CHECK(g.findLayer("A") == a);
+    CHECK(g.findLayer("B") == b);
+    const auto* kept = g.dwgAdvancedMetadata().findLayerTableEntryByName("B");
+    REQUIRE(kept);
+    CHECK(kept->handle == 17);
+    CHECK(*line->getDrwExtData().front()->content.s == "A");
+    CHECK_FALSE(g.isModified());
+}
+
+TEST_CASE("A resolved DWG layer name can match the original handle", "[layers][layernames][dwg]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    // First rename to the handle spelling after import. Then read a layer
+    // already named that way, without assuming a particular handle allocation.
+    QString name = "Pipes";
+    for (int pass = 0; pass < 2; ++pass) {
+        RS_Graphic g;
+        g.initForNewDocument();
+        addLayer(g, name);
+        auto* line = new RS_Line(&g, RS_Vector(1, 2), RS_Vector(3, 4));
+        g.addEntity(line);
+        line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("ACAD")),
+                             std::make_shared<DRW_Variant>(1003, name.toStdString())});
+        const auto path = dir.filePath(QString::number(pass) + ".dwg");
+        RS_FilterDXFRW writer, reader;
+        REQUIRE(writer.fileExport(g, path, RS2::FormatDWG2007));
+        RS_Graphic reopened;
+        REQUIRE(reader.fileImport(reopened, path, RS2::FormatDWG2007));
+        const auto* record = reopened.dwgAdvancedMetadata().findLayerTableEntryByName(name.toStdString());
+        REQUIRE(record);
+        const auto hex = QString::number(record->handle, 16).toUpper();
+        REQUIRE(reopened.count() == 1);
+        auto* entity = reopened.entityAt(0);
+        REQUIRE(entity->getDrwExtData().size() == 2);
+        auto* layer = reopened.findLayer(name);
+        REQUIRE(layer);
+        if (pass == 0) {
+            reopened.editLayer(layer, RS_Layer(hex));
+        } else {
+            REQUIRE(name == hex);
+        }
+        CHECK_FALSE(entity->getDrwExtData()[1]->activeDwgLayerReference().has_value());
+        reopened.editLayer(layer, RS_Layer("Pipes_New"));
+        CHECK(*entity->getDrwExtData()[1]->content.s == "Pipes_New");
+        name = hex;
+    }
 }

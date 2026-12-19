@@ -89,8 +89,9 @@ public:
 
     void add(RS_Layer* layerToAdd);
     void edit(RS_Layer* layer, const RS_Layer& source);
-    // Update name references in one pass, including simultaneous tree renames.
-    void renameLayers(const QHash<RS_Layer*, QString>& names);
+    // Applies a simultaneous rename. Reject the entire batch on a duplicate
+    // destination or foreign layer, before changing any names or references.
+    bool renameLayers(const QHash<RS_Layer*, QString>& names);
     RS_Layer* find(const QString& name);
     int getIndex(const QString& name);
     int getIndex(RS_Layer* layer) const;

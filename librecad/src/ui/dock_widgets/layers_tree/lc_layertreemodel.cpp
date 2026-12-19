@@ -445,9 +445,7 @@ bool LC_LayerTreeModel::doConvertToType(LC_LayerTreeItem *layerItem , const int 
     const QString newName = restoreNamePart(newItemName, toLayerType);
     const QString path = createItemPathString(layerItem, false, true, newName);
 
-    renameLayersMap({{layer, path}});
-
-    return true;
+    return renameLayersMap({{layer, path}});
 }
 
 /**
@@ -674,11 +672,7 @@ bool LC_LayerTreeModel::renameLayers(const QList<LC_LayerTreeItem*>& layersList,
  * @return true if at least one layer is renamed
  */
 bool LC_LayerTreeModel::renameLayersMap(const QHash<RS_Layer *, QString> &layersMap) const{
-    if (!m_layers || layersMap.isEmpty()) {
-        return false;
-    }
-    m_layers->renameLayers(layersMap);
-    return true;
+    return m_layers && m_layers->renameLayers(layersMap);
 }
 
 /**
