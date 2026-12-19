@@ -11533,6 +11533,8 @@ void RS_FilterDXFRW::addHeader(const DRW_Header *data) {
   }
   RS_Graphic *container = static_cast<RS_Graphic *>(m_currentContainer);
 
+  container->dwgAdvancedMetadata().setHeaderFlags(data->dwgFlags);
+
   // initialize units vars if not are present in dxf file - they will be
   // overriden if they are present
   m_graphic->addVariable("$LUNITS", 2, 70);
@@ -18369,6 +18371,7 @@ void RS_FilterDXFRW::rollbackDwgEntityWrite(const RS_Entity *entity) {
 #endif
 
 void RS_FilterDXFRW::writeHeader(DRW_Header &data) {
+  data.dwgFlags = m_graphic->dwgAdvancedMetadata().headerFlags();
   RS_Vector v;
   /*TODO $ISOMETRICGRID == $SNAPSTYLE and "GRID on/off" not handled because is
    part of active vport to save is required read/write VPORT table */

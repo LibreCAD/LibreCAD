@@ -32,6 +32,7 @@
 #include "drw_classes.h"
 #include "drw_datastorage.h"
 #include "drw_entities.h"
+#include "drw_header.h"
 #include "drw_objects.h"
 
 class LC_DwgAdvancedMetadata {
@@ -3430,6 +3431,7 @@ public:
 
   void clear() {
     m_sourceDwgVersion = DRW::UNKNOWNV;
+    m_headerFlags = DRW_Header::ExtendedNames;
     m_rawObjects.clear();
     m_dwgFramePublications.clear();
     m_dwgDictionaryMemberships.clear();
@@ -7114,6 +7116,9 @@ public:
   const std::vector<DRW_ProxyObject> &proxyObjects() const {
     return m_proxyObjects;
   }
+
+  void setHeaderFlags(std::int32_t flags) { m_headerFlags = flags; }
+  std::int32_t headerFlags() const { return m_headerFlags; }
 
   // Source DWG version of the document this metadata was read from. Used to
   // gate raw-replay (both emit + CLASSES registration) on source==target.
@@ -13317,6 +13322,7 @@ private:
   }
 
   DRW::Version m_sourceDwgVersion = DRW::UNKNOWNV;
+  std::int32_t m_headerFlags = DRW_Header::ExtendedNames;
   std::vector<RawObjectRecord> m_rawObjects;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;
   std::vector<DRW_DwgDictionaryMembership> m_dwgDictionaryMemberships;
