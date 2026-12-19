@@ -724,22 +724,26 @@ class LC_DimStyle{
         void setAltTolSuppressLeading(const bool value) {setAltToleranceFlag(SUPPRESS_LEADING_ZEROS, value);}
         bool isAltTolSuppressTrailing() const {return isAltToleranceSuppress(SUPPRESS_TRAILING_ZEROS);}
         void setAltTolSuppressTrailing(const bool value) {setAltToleranceFlag(SUPPRESS_TRAILING_ZEROS, value);}
-        bool isSuppressZeroFeets() const {
-            const bool feetSuppress = ! isLinearSuppress(LC_DimStyle::ZerosSuppression::INCLUDE_ZERO_FEET_AND_ZERO_INCHES);
-            return feetSuppress;
+        // The low two bits of DIMZIN encode a single choice, not two flags.
+        static bool suppressZeroFeet(int dimzin) {
+            const int policy = dimzin & 3;
+            return policy == SUPPRESS_ZERO_FEET_AND_ZERO_INCHES || policy == INCLUDE_ZERO_INCHES_AND_SUPPRESS_ZERO_FEET;
         }
 
-        void setSuppressZeroFeets(const bool value) {
-            setLinearFlag(INCLUDE_ZERO_FEET_AND_ZERO_INCHES, !value);
+        static bool suppressZeroInches(int dimzin) {
+            const int policy = dimzin & 3;
+            return policy == SUPPRESS_ZERO_FEET_AND_ZERO_INCHES || policy == INCLUDE_ZERO_FEET_AND_SUPPRESS_ZERO_INCHES;
         }
 
-        bool isSuppressZeroInches() const {
-            const bool feetSuppress = isLinearSuppress(LC_DimStyle::ZerosSuppression::INCLUDE_ZERO_FEET_AND_SUPPRESS_ZERO_INCHES);
-            return feetSuppress;
+        bool isSuppressZeroFeets() const {return suppressZeroFeet(DIMZIN);}
+        bool isSuppressZeroInches() const {return suppressZeroInches(DIMZIN);}
+
+        void setSuppressZeroFeets(bool value) {
+            setImperialSuppression(value, isSuppressZeroInches());
         }
 
-        void setSuppressZeroInches(const bool value) {
-            setLinearFlag(INCLUDE_ZERO_FEET_AND_SUPPRESS_ZERO_INCHES, value);
+        void setSuppressZeroInches(bool value) {
+            setImperialSuppression(isSuppressZeroFeets(), value);
         }
 
         bool isAltSuppressZeroFeets() const {
@@ -829,6 +833,13 @@ class LC_DimStyle{
         void merge(const ZerosSuppression* parent);
         void copyTo(ZerosSuppression* c) const;
     private:
+        void setImperialSuppression(bool feet, bool inches) {
+            const auto policy = feet
+                ? (inches ? SUPPRESS_ZERO_FEET_AND_ZERO_INCHES : INCLUDE_ZERO_INCHES_AND_SUPPRESS_ZERO_FEET)
+                : (inches ? INCLUDE_ZERO_FEET_AND_SUPPRESS_ZERO_INCHES : INCLUDE_ZERO_FEET_AND_ZERO_INCHES);
+            setLinearRaw((DIMZIN & ~3) | policy);
+        }
+
         /** controls the suppression of zeros in the primary unit value.
            Initial value:	0 (imperial) or 8 (metric)
            Values 0-3 affect feet-and-inch dimensions only:

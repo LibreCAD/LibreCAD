@@ -34,6 +34,7 @@
 #include<iostream>
 #include<limits>
 
+#include "lc_dimstyle.h"
 #include "rs_debug.h"
 #include "rs_math.h"
 #include "rs_vector.h"
@@ -410,6 +411,18 @@ RS_Vector RS_Units::convert(const RS_Vector& val, const RS2::Unit src, const RS2
     return RS_Vector(convert(val.x, src, dest), convert(val.y, src, dest), convert(val.z, src, dest));
 }
 
+namespace {
+// Outside dimension labels, lengths have always omitted zero feet and kept zero inches.
+using Zeros = LC_DimStyle::ZerosSuppression;
+constexpr int defaultFeetAndInches = Zeros::INCLUDE_ZERO_INCHES_AND_SUPPRESS_ZERO_FEET;
+
+QString formatFeetAndInches(double length, RS2::Unit unit, RS2::LinearFormat format, int prec, int dimzin);
+}
+
+QString RS_Units::formatLinear(double length, RS2::Unit unit, RS2::LinearFormat format, int prec, bool showUnit) {
+    return formatLinear(length, unit, format, prec, showUnit, defaultFeetAndInches);
+}
+
 /**
  * Formats the given length in the given format.
  *
@@ -417,10 +430,11 @@ RS_Vector RS_Units::convert(const RS_Vector& val, const RS2::Unit src, const RS2
  * @param unit
  * @param format Format of the string.
  * @param prec Precision of the value (e.g. 0.001 or 1/128 = 0.0078125)
- & @param showUnit Append unit to the value.
+ * @param showUnit Append unit to the value.
+ * @param dimzin The low two bits control zero feet and inches.
  */
 QString RS_Units::formatLinear(const double length, const RS2::Unit unit, const RS2::LinearFormat format, const int prec,
-                               const bool showUnit) {
+                               const bool showUnit, const int dimzin) {
     QString ret;
 
     // unit appended to value (e.g. 'mm'):
@@ -440,12 +454,8 @@ QString RS_Units::formatLinear(const double length, const RS2::Unit unit, const 
             break;
 
         case RS2::Engineering:
-            ret = formatEngineering(length, unit, prec, showUnit);
-            break;
-
         case RS2::Architectural:
-            ret = formatArchitectural(length, unit, prec, showUnit);
-            break;
+            return formatFeetAndInches(length, unit, format, prec, dimzin);
 
         case RS2::Fractional:
             ret = formatFractional(length, unit, prec, showUnit);
@@ -520,59 +530,47 @@ long long decimalSteps(const int prec) {
     }
     return steps;
 }
-}
 
-/**
- * Formats the given length in engineering format (e.g. 5' 4.5").
- *
- * @param length The length in the current unit of the drawing. @param unit
- * @param prec Precision of the value (e.g. 0.001 or 1/128 = 0.0078125)
- & @param showUnit Append unit to the value.
- */
-QString RS_Units::formatEngineering(const double length, const RS2::Unit unit, const int prec, [[maybe_unused]]bool showUnit) {
-    // Avoid value cannot be represented by an unsigned integer
+QString formatFeetAndInches(double length, RS2::Unit unit, RS2::LinearFormat format, int prec, int dimzin) {
     if (!isAbsInRange(length)) {
         return "<Invalid length>";
     }
 
+    const bool fractional = format == RS2::Architectural;
+    const long long stepsPerInch = fractional ? 1LL << prec : decimalSteps(prec);
     unsigned feet = 0;
-    // round the inches to the shown precision before formatting
-    const long long stepsPerInch = decimalSteps(prec);
     const long long steps = roundInchSteps(length, unit, stepsPerInch, feet);
 
-    const QString sInches = RS_Math::doubleToString(static_cast<double>(steps) / stepsPerInch, prec);
-    const QString ret = (feet > 0) ? QString(R"(%1'-%2")").arg(feet).arg(sInches) : sInches + '"';
-
-    // no sign when the length rounds to zero
-    return (std::signbit(length) && (feet != 0 || steps != 0)) ? "-" + ret : ret;
+    // Decide after rounding: the last fraction of an inch can carry into the feet.
+    const bool showFeet = feet != 0 || !Zeros::suppressZeroFeet(dimzin);
+    // Keep a visible zero if both parts would disappear.
+    const bool showInches = steps != 0 || !Zeros::suppressZeroInches(dimzin) || !showFeet;
+    QString result;
+    if (showFeet) {
+        result = QString::number(feet) + "'";
+    }
+    if (showInches) {
+        if (showFeet) {
+            result += '-';
+        }
+        const double inches = static_cast<double>(steps) / stepsPerInch;
+        result += fractional ? RS_Units::formatFractional(inches, RS2::Inch, prec)
+                             : RS_Math::doubleToString(inches, prec);
+        result += '"';
+    }
+    if (std::signbit(length) && (feet != 0 || steps != 0)) {
+        result.prepend('-');
+    }
+    return result;
+}
 }
 
-/**
- * Formats the given length in architectural format (e.g. 5' 4 1/2").
- *
- * @param length The length in the current unit of the drawing. @param unit
- * @param prec Precision of the value (e.g. 0.001 or 1/128 = 0.0078125)
- & @param showUnit Append unit to the value.
- */
-QString RS_Units::formatArchitectural(const double length, const RS2::Unit unit, const int prec, const bool showUnit) {
-    // Avoid value cannot be represented by an unsigned integer
-    if (!isAbsInRange(length)) {
-        return "<Invalid length>";
-    }
+QString RS_Units::formatEngineering(double length, RS2::Unit unit, int prec, bool /*showUnit*/) {
+    return formatFeetAndInches(length, unit, RS2::Engineering, prec, defaultFeetAndInches);
+}
 
-    unsigned feet = 0;
-    // round the inches to the shown fraction before formatting
-    const long long stepsPerInch = 1LL << prec;
-    const long long steps = roundInchSteps(length, unit, stepsPerInch, feet);
-
-    const QString sInches = formatFractional(static_cast<double>(steps) / stepsPerInch, RS2::Inch, prec, showUnit);
-
-    // keep the sign below one foot too, but do not print -0"
-    const QString negativeSign = (std::signbit(length) && (feet != 0 || steps != 0)) ? "-" : "";
-    if (feet != 0) {
-        return QString(R"(%1%2'-%3")").arg(negativeSign).arg(feet).arg(sInches);
-    }
-    return QString(R"(%1%2")").arg(negativeSign).arg(sInches);
+QString RS_Units::formatArchitectural(double length, RS2::Unit unit, int prec, bool /*showUnit*/) {
+    return formatFeetAndInches(length, unit, RS2::Architectural, prec, defaultFeetAndInches);
 }
 
 /**
