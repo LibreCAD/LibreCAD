@@ -112,19 +112,8 @@ public:
             if (FAILED(hr)) {
                 return hr;
             }
-            wchar_t tempPath[MAX_PATH + 1] = {};
-            const DWORD tempLen = GetTempPathW(MAX_PATH + 1, tempPath);
-            std::string tempDir;
-            if (tempLen > 0 && tempLen <= MAX_PATH) {
-                const int n = WideCharToMultiByte(CP_UTF8, 0, tempPath, static_cast<int>(tempLen),
-                                                  nullptr, 0, nullptr, nullptr);
-                tempDir.resize(static_cast<std::size_t>(n));
-                WideCharToMultiByte(CP_UTF8, 0, tempPath, static_cast<int>(tempLen), tempDir.data(),
-                                    n, nullptr, nullptr);
-            }
-
             lc_thumb::Scene scene;
-            if (!lc_thumb::loadScene(bytes.data(), bytes.size(), scene, {}, tempDir)
+            if (!lc_thumb::loadScene(bytes.data(), bytes.size(), scene)
                 || scene.empty()) {
                 return E_FAIL;   // Explorer falls back to the file type icon
             }

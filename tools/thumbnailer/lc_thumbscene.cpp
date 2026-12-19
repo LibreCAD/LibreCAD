@@ -26,13 +26,11 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
-#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <memory>
-#include <random>
 #include <unordered_map>
 #include <utility>
 
@@ -435,6 +433,7 @@ struct InsertItem {
     int cols = 1, rows = 1;
     double colSpace = 0.0, rowSpace = 0.0;
     bool mirrorX = false;
+    std::vector<TextItem> attributes;
 };
 
 struct Container {
@@ -673,15 +672,16 @@ public:
         ins.colSpace = data.colspace;
         ins.rowSpace = data.rowspace;
         if (Container* c = target(data)) {
-            c->inserts.push_back(std::move(ins));
-            // Attribute values are placed in the insert's own coordinates.
+            // ATTRIB positions are already in the parent's coordinates, but
+            // their visibility and ByBlock / layer-0 styles belong to the INSERT.
             if (m_options.includeText) {
                 for (const auto& att : data.attlist) {
                     if (att && (att->attribFlags & 1) == 0 && att->visible) {
-                        addTextTo(*c, *att);
+                        addTextTo(ins.attributes, *att);
                     }
                 }
             }
+            c->inserts.push_back(std::move(ins));
         }
     }
 
@@ -694,7 +694,7 @@ public:
             return;
         }
         if (Container* c = target(data)) {
-            addTextTo(*c, data);
+            addTextTo(c->texts, data);
         }
     }
 
@@ -896,7 +896,7 @@ private:
         push(data, std::move(s));
     }
 
-    void addTextTo(Container& c, const DRW_Text& data) {
+    void addTextTo(std::vector<TextItem>& texts, const DRW_Text& data) {
         if (data.height <= 0.0 || data.text.empty()) {
             return;
         }
@@ -931,10 +931,10 @@ private:
         }
         if (flippedNormal(data.extPoint)) {
             t.text.at.x = -t.text.at.x;
-            t.text.angle = kPi - t.text.angle;
+            t.text.angle = -t.text.angle;
             t.text.mirrorX = !t.text.mirrorX;
         }
-        c.texts.push_back(std::move(t));
+        texts.push_back(std::move(t));
     }
 
     template <class Dim>
@@ -1044,11 +1044,23 @@ private:
     Scene& m_scene;
     std::size_t m_points = 0;
 
-    bool budgetLeft() {
-        if (m_points >= m_options.maxPoints) {
+    std::size_t m_visits = 0;
+
+    bool visit() {
+        if (m_visits >= m_options.maxEntityVisits) {
             m_scene.truncated = true;
             return false;
         }
+        ++m_visits;
+        return true;
+    }
+
+    bool charge(std::size_t points) {
+        if (points > m_options.maxPoints - m_points) {
+            m_scene.truncated = true;
+            return false;
+        }
+        m_points += points;
         return true;
     }
 
@@ -1086,12 +1098,19 @@ private:
 
     void flatten(const Container& c, const Affine& xf, const Inherited& in, int depth) {
         for (const Shape& shape : c.shapes) {
-            if (!budgetLeft()) {
+            if (!visit()) {
                 return;
             }
             const std::string layer = effectiveLayer(shape.style, in);
             if (!visible(layer)) {
                 continue;
+            }
+            // Accept a complete path or none of it. Partial hatch rings
+            // change the fill, and rejected points must not affect the fit.
+            for (const Ring& ring : shape.rings) {
+                if (!charge(ring.size())) {
+                    return;
+                }
             }
             FlatPath p;
             p.color = colorOf(shape.style, layer, in);
@@ -1110,7 +1129,6 @@ private:
                     mapped.push_back(w);
                     m_scene.bounds.add(w);
                 }
-                m_points += mapped.size();
                 if (!mapped.empty()) {
                     p.rings.push_back(std::move(mapped));
                 }
@@ -1120,8 +1138,56 @@ private:
             }
         }
 
-        for (const TextItem& item : c.texts) {
-            if (!budgetLeft()) {
+        flattenTexts(c.texts, xf, in);
+        if (m_scene.truncated || depth >= m_options.maxInsertDepth) {
+            return;
+        }
+        for (const InsertItem& ins : c.inserts) {
+            if (!visit()) {
+                return;
+            }
+            const auto it = m_c.blocks.find(ins.block);
+            const Container* block = it == m_c.blocks.end() || it->second.empty() ? nullptr : &it->second;
+            if (!block && ins.attributes.empty()) {
+                continue;
+            }
+            const std::string layer = effectiveLayer(ins.style, in);
+            if (!visible(layer)) {
+                continue;
+            }
+            Inherited child;
+            child.layer = layer;
+            child.byBlock = colorOf(ins.style, layer, in);
+
+            const Point base = block ? block->base : Point{};
+            const Affine rotate = Affine::rotate(ins.angle);
+            const Affine local = rotate * Affine::scale(ins.sx, ins.sy)
+                                 * Affine::translate(-base.x, -base.y);
+            const Affine mirror = ins.mirrorX ? Affine::scale(-1.0, 1.0) : Affine{};
+            const Affine placed = Affine::translate(ins.at.x, ins.at.y) * mirror * local;
+            for (int row = 0; row < ins.rows; ++row) {
+                for (int col = 0; col < ins.cols; ++col) {
+                    // The first cell was counted when visiting the INSERT.
+                    if ((row != 0 || col != 0) && !visit()) {
+                        return;
+                    }
+                    const Point offset = mirror.map(rotate.map({col * ins.colSpace, row * ins.rowSpace}));
+                    const Affine cell = xf * Affine::translate(offset.x, offset.y);
+                    flattenTexts(ins.attributes, cell, child);
+                    if (block && !m_scene.truncated) {
+                        flatten(*block, cell * placed, child, depth + 1);
+                    }
+                    if (m_scene.truncated) {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    void flattenTexts(const std::vector<TextItem>& texts, const Affine& xf, const Inherited& in) {
+        for (const TextItem& item : texts) {
+            if (!visit()) {
                 return;
             }
             const std::string layer = effectiveLayer(item.style, in);
@@ -1137,53 +1203,19 @@ private:
             if (lx <= 0.0 || ly <= 0.0) {
                 continue;
             }
+            if (!charge(4)) {
+                return;
+            }
             t.at = xf.map(t.at);
-            t.angle = std::atan2(dirX.y, dirX.x);
+            // mirrorX already reverses the local x axis in the renderer.
+            t.angle = xf.mirrored() ? std::atan2(-dirX.y, -dirX.x) : std::atan2(dirX.y, dirX.x);
             t.height *= ly;
             t.widthFactor *= lx / ly;
             if (xf.mirrored()) {
                 t.mirrorX = !t.mirrorX;
             }
             addTextBounds(t);
-            m_points += 4;
             m_scene.texts.push_back(std::move(t));
-        }
-
-        if (depth >= m_options.maxInsertDepth) {
-            return;
-        }
-        for (const InsertItem& ins : c.inserts) {
-            if (!budgetLeft()) {
-                return;
-            }
-            const auto it = m_c.blocks.find(ins.block);
-            if (it == m_c.blocks.end() || it->second.empty()) {
-                continue;
-            }
-            const std::string layer = effectiveLayer(ins.style, in);
-            if (!visible(layer)) {
-                continue;
-            }
-            Inherited child;
-            child.layer = layer;
-            child.byBlock = colorOf(ins.style, layer, in);
-
-            const Container& block = it->second;
-            const Affine local = Affine::rotate(ins.angle) * Affine::scale(ins.sx, ins.sy)
-                                 * Affine::translate(-block.base.x, -block.base.y);
-            const Affine mirror = ins.mirrorX ? Affine::scale(-1.0, 1.0) : Affine{};
-            for (int row = 0; row < ins.rows; ++row) {
-                for (int col = 0; col < ins.cols; ++col) {
-                    const Point offset = Affine::rotate(ins.angle).map(
-                        {col * ins.colSpace, row * ins.rowSpace});
-                    const Affine placed = Affine::translate(ins.at.x, ins.at.y) * mirror
-                                          * Affine::translate(offset.x, offset.y) * local;
-                    flatten(block, xf * placed, child, depth + 1);
-                    if (!budgetLeft()) {
-                        return;
-                    }
-                }
-            }
         }
     }
 
@@ -1211,7 +1243,7 @@ private:
         const Affine place = Affine::translate(t.at.x, t.at.y) * Affine::rotate(t.angle);
         for (const Point& corner : {Point{x0, y0}, Point{x0 + w, y0}, Point{x0, y0 + h},
                                     Point{x0 + w, y0 + h}}) {
-            m_scene.bounds.add(place.map(corner));
+            m_scene.bounds.add(place.map({t.mirrorX ? -corner.x : corner.x, corner.y}));
         }
     }
 };
@@ -1225,11 +1257,9 @@ bool finish(const Collector& c, const LoadOptions& options, Scene& out) {
     out = Scene{};
     Flattener f(c, options, out);
     f.run(c.model);
-    if (out.empty()) {
+    if (out.empty() && !out.truncated) {
         // Nothing in model space: show the paper-space layout instead.
-        out = Scene{};
-        Flattener paper(c, options, out);
-        paper.run(c.paper);
+        f.run(c.paper);
     }
     return true;
 }
@@ -1237,7 +1267,7 @@ bool finish(const Collector& c, const LoadOptions& options, Scene& out) {
 } // namespace
 
 bool loadScene(const std::uint8_t* data, std::size_t size, Scene& out,
-               const LoadOptions& options, const std::string& tempDir) {
+               const LoadOptions& options) {
     out = Scene{};
     if (data == nullptr || size == 0) {
         return false;
@@ -1248,43 +1278,10 @@ bool loadScene(const std::uint8_t* data, std::size_t size, Scene& out,
         if (startsWith(data, size, "AC1") || startsWith(data, size, "AC2")) {
             dwgR reader("");
             parsed = reader.readBuffer(data, size, &collector, true);
-        } else if (startsWith(data, size, "AutoCAD Binary DXF")) {
-            // libdxfrw reads binary DXF only from a file.
-            if (tempDir.empty()) {
-                return false;
-            }
-            std::error_code ec;
-            const std::filesystem::path dir = std::filesystem::u8path(tempDir);
-            std::filesystem::path tmp;
-            for (int attempt = 0; attempt < 16; ++attempt) {
-                std::random_device rd;
-                const unsigned long long id = (static_cast<unsigned long long>(rd()) << 32) ^ rd();
-                tmp = dir / ("lcthumb-" + std::to_string(id) + ".dxf");
-                if (!std::filesystem::exists(tmp, ec)) {
-                    break;
-                }
-            }
-            {
-                std::ofstream f(tmp, std::ios::binary | std::ios::trunc);
-                if (!f) {
-                    return false;
-                }
-                f.write(reinterpret_cast<const char*>(data), static_cast<std::streamsize>(size));
-                if (!f) {
-                    f.close();
-                    std::filesystem::remove(tmp, ec);
-                    return false;
-                }
-            }
-            {
-                dxfRW reader(tmp.u8string().c_str());
-                parsed = reader.read(&collector, true);
-            }
-            std::filesystem::remove(tmp, ec);
         } else {
             std::string content(reinterpret_cast<const char*>(data), size);
             dxfRW reader("");
-            parsed = reader.readAscii(&collector, true, content);
+            parsed = reader.readBuffer(&collector, true, content);
         }
         // A partly broken file can still be worth a picture.
         if (!parsed && collector.model.empty() && collector.paper.empty()) {
@@ -1305,9 +1302,7 @@ bool loadSceneFromFile(const std::string& path, Scene& out, const LoadOptions& o
     }
     std::vector<std::uint8_t> bytes((std::istreambuf_iterator<char>(f)),
                                     std::istreambuf_iterator<char>());
-    std::error_code ec;
-    const std::string temp = std::filesystem::temp_directory_path(ec).u8string();
-    return loadScene(bytes.data(), bytes.size(), out, options, temp);
+    return loadScene(bytes.data(), bytes.size(), out, options);
 }
 
 } // namespace lc_thumb

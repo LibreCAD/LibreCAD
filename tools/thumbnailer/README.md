@@ -6,7 +6,8 @@ standard shell thumbnail handler (`IThumbnailProvider` with
 `IInitializeWithStream`), so Explorer runs it in an isolated surrogate process
 and caches what it draws.
 
-It reads drawings with LibreCAD's own libdxfrw and draws them with GDI+.
+It reads ASCII DXF, binary DXF and DWG directly from the supplied stream
+with LibreCAD's libdxfrw and draws them with GDI+.
 It does not load Qt or the LibreCAD engine, so it stays small (one DLL, only
 system dependencies) and starts fast.
 
@@ -23,23 +24,27 @@ Model space, fitted to the thumbnail on LibreCAD's black background:
 - layer and true colours, ByLayer and ByBlock, layers that are off or frozen
 
 When model space is empty it draws paper space instead. Linetypes, line
-weights and text styles are not drawn. Files over 64 MB, and drawings that are
-empty or cannot be read, keep the plain file icon. Flattening stops after
-2 million points, so a huge drawing may be drawn in part.
+weights and text styles are omitted. The Explorer handler keeps the plain
+file icon for files over 64 MiB and drawings with no readable geometry.
+Flattening stops before exceeding 2 million points or 2 million entity
+visits, including repeated array cells. A text run counts as four points.
+These limits apply to flattening after parsing. A large drawing may appear
+in part.
 
 ## Building
 
 The top-level CMake build makes it on Windows with MSVC (option
 `BUILD_THUMBNAILER`, on by default) and puts the DLL beside `LibreCAD.exe`.
-It can also be built alone, without Qt or Boost:
+It can also be built alone, without Qt or Boost. To build and run the tests, use
 
 ```
-cmake -S tools/thumbnailer -B build-thumbnailer
+cmake -S tools/thumbnailer -B build-thumbnailer -DBUILD_TESTING=ON
 cmake --build build-thumbnailer --config Release
+ctest --test-dir build-thumbnailer -C Release --output-on-failure
 ```
 
-That also builds `lcthumb.exe`, which renders a drawing to PNG with the same
-code:
+On other platforms these commands run the portable scene tests only.
+On Windows the tests also render a sample drawing. To generate a PNG manually, run
 
 ```
 lcthumb drawing.dxf preview.png 256

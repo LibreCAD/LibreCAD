@@ -93,19 +93,18 @@ struct LoadOptions {
     int maxInsertDepth = 16;
     /** Draw TEXT, MTEXT and attribute values. */
     bool includeText = true;
+    /** Bound traversal even when repeated blocks produce no visible points. */
+    std::size_t maxEntityVisits = 2'000'000;
 };
 
 /**
  * Parse a drawing held in memory and flatten its model space.
  * DWG is recognised by its "AC10" signature, binary DXF by its sentinel;
  * anything else is read as ASCII DXF.
- * @param tempDir directory for a scratch copy, needed only for binary DXF,
- *        which libdxfrw reads from a file. Empty skips binary DXF.
  * @return false if the data could not be parsed at all.
  */
 bool loadScene(const std::uint8_t* data, std::size_t size, Scene& out,
-               const LoadOptions& options = {},
-               const std::string& tempDir = {});
+               const LoadOptions& options = {});
 
 /** Convenience: read a file from disk and call loadScene(). */
 bool loadSceneFromFile(const std::string& path, Scene& out,

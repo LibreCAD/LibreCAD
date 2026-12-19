@@ -17,7 +17,7 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endif ()
 
-if (NOT WIN32)
+if (NOT WIN32 AND NOT (BUILD_TESTING OR BUILD_TESTS))
     message(FATAL_ERROR "The DXF/DWG thumbnailer is a Windows Explorer extension.")
 endif ()
 
@@ -29,8 +29,6 @@ add_library(lcthumbcore STATIC
     ${LIBDXFRW_SOURCES}
     lc_thumbscene.cpp
     lc_thumbscene.h
-    lc_thumbrender.cpp
-    lc_thumbrender.h
 )
 target_include_directories(lcthumbcore PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}"
@@ -49,15 +47,35 @@ if (MSVC)
     set_property(TARGET lcthumbcore PROPERTY
         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif ()
-target_link_libraries(lcthumbcore PUBLIC gdiplus)
 
 # Nothing here uses Qt, whatever the parent project turned on.
 set_target_properties(lcthumbcore PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+
+# Scene tests need only the portable parser. Keep test targets out of the
+# application output directory, which is copied wholesale by the installer.
+if (BUILD_TESTING OR BUILD_TESTS)
+    enable_testing()
+    add_executable(lcthumb_scene_tests tests/scene_tests.cpp)
+    set_target_properties(lcthumb_scene_tests PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(lcthumb_scene_tests PRIVATE lcthumbcore)
+    if (MSVC)
+        set_property(TARGET lcthumb_scene_tests PROPERTY
+            MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    endif ()
+    add_test(NAME thumbnailer_scene COMMAND lcthumb_scene_tests)
+endif ()
+if (NOT WIN32)
+    return()
+endif ()
+
+target_sources(lcthumbcore PRIVATE lc_thumbrender.cpp lc_thumbrender.h)
+target_link_libraries(lcthumbcore PUBLIC gdiplus)
 
 add_library(lcthumbnailer SHARED
     lc_thumbprovider.cpp
     lcthumbnailer.def
 )
+set_target_properties(lcthumbnailer PROPERTIES PREFIX "")
 target_link_libraries(lcthumbnailer PRIVATE lcthumbcore shlwapi shell32 ole32 advapi32)
 if (MSVC)
     target_compile_options(lcthumbnailer PRIVATE /utf-8)
@@ -92,9 +110,7 @@ if (NOT CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     install(TARGETS lcthumbnailer RUNTIME DESTINATION bin LIBRARY DESTINATION bin)
 endif ()
 
-# A smoke test: every drawing shipped with LibreCAD must render.
 if (BUILD_TESTING OR BUILD_TESTS)
-    enable_testing()
     add_test(NAME thumbnailer_dim_sample
         COMMAND lcthumb "${LC_THUMB_ROOT}/librecad/res/dxf/dim_sample.dxf"
                 "${CMAKE_CURRENT_BINARY_DIR}/dim_sample.png" 256)

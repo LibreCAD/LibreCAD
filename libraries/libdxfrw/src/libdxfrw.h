@@ -106,7 +106,9 @@ public:
      */
     [[nodiscard]] bool read(DRW_Interface *interface_, bool ext);
     [[nodiscard]] bool readAscii(DRW_Interface *interface_, bool ext, std::string& content);
-    /** Select before read()/readAscii(); the choice applies to each new reader.
+    /// Read a complete ASCII or binary DXF in memory, including the binary sentinel.
+    [[nodiscard]] bool readBuffer(DRW_Interface *interface_, bool ext, const std::string& content);
+    /** Select before read()/readAscii()/readBuffer(); the choice applies to each new reader.
      * Recovery interprets only known pre-R2007 default/ANSI_1252 DXF input as
      * UTF-8. It cannot identify mixed encodings or recover arbitrary raw
      * metadata. No header or writer encoding is changed; save a corrected copy.
@@ -394,6 +396,7 @@ private:
         Error
     };
 
+    bool readMemory(DRW_Interface *interface_, bool ext, const std::string& content, bool binary);
     /// used by read() to parse the content of the file
     bool processDxf();
     bool processRawDxfSection(const std::string& sectionName);
