@@ -57,7 +57,7 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QModelIndex parent(const QModelIndex &index) const override;
     QModelIndex index(int row, int column, const QModelIndex &parent) const override;
-    void setLayerList(const RS_LayerList *ll);
+    void setLayerList(RS_LayerList *ll);
     bool isLockAvailable(LC_LayerTreeItem *item) const;
     void proceedActiveLayerChanged(const RS_LayerList *ll) const;
     QList<RS_Layer *> collectLayers(const LC_LayerTreeItemAcceptor &acceptor) const;
@@ -138,7 +138,7 @@ private:
     // root item for layers hierarchy
     std::unique_ptr<LC_LayerTreeItem> m_rootItem;
     /// the list the layers are of, to ask whether they can be locked; null if there is none
-    const RS_LayerList* m_layers{nullptr};
+    RS_LayerList* m_layers{nullptr};
 
     bool m_flatMode{false};
 

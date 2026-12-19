@@ -34,6 +34,7 @@
 
 #include "lc_trackedlistener.h"
 
+class RS_Graphic;
 class RS_Layer;
 class RS_LayerListListener;
 
@@ -58,7 +59,7 @@ public:
         bool wasReplaced() const {return m_replacement != nullptr;}
     };
 
-    explicit RS_LayerList();
+    explicit RS_LayerList(RS_Graphic* graphic = nullptr);
     virtual ~RS_LayerList();
     RS_LayerList(const RS_LayerList&) = delete;
     RS_LayerList& operator=(const RS_LayerList&) = delete;
@@ -88,6 +89,8 @@ public:
 
     void add(RS_Layer* layerToAdd);
     void edit(RS_Layer* layer, const RS_Layer& source);
+    // Update name references in one pass, including simultaneous tree renames.
+    void renameLayers(const QHash<RS_Layer*, QString>& names);
     RS_Layer* find(const QString& name);
     int getIndex(const QString& name);
     int getIndex(RS_Layer* layer) const;
@@ -175,6 +178,7 @@ private:
     CurrentLayerLock finishLockRequest(bool currentWasLocked);
     void fireActiveLayerReplaced();
 
+    RS_Graphic* const m_graphic; // null for standalone lists
     //! layers in the graphic
     QList<RS_Layer*> m_layers;
     //! mirror of m_layers for O(1) contains(); kept in sync at every

@@ -144,7 +144,7 @@ QModelIndex LC_LayerTreeModel::index(const int row, const int column, const QMod
  * @brief LC_LayerTreeModel::setLayerList
  * @param ll
  */
-void LC_LayerTreeModel::setLayerList(const RS_LayerList* ll) {
+void LC_LayerTreeModel::setLayerList(RS_LayerList* ll) {
     /* since 4.6 the recommended way is to use begin/endResetModel()
      * TNick <nicu.tofan@gmail.com>
      */
@@ -445,7 +445,7 @@ bool LC_LayerTreeModel::doConvertToType(LC_LayerTreeItem *layerItem , const int 
     const QString newName = restoreNamePart(newItemName, toLayerType);
     const QString path = createItemPathString(layerItem, false, true, newName);
 
-    layer->setName(path);
+    renameLayersMap({{layer, path}});
 
     return true;
 }
@@ -674,16 +674,11 @@ bool LC_LayerTreeModel::renameLayers(const QList<LC_LayerTreeItem*>& layersList,
  * @return true if at least one layer is renamed
  */
 bool LC_LayerTreeModel::renameLayersMap(const QHash<RS_Layer *, QString> &layersMap) const{
-    bool layersRenamed = false;
-    QHashIterator<RS_Layer *, QString> iter{layersMap};
-    while (iter.hasNext()) {
-        iter.next();
-        RS_Layer *layer = iter.key();
-        QString  newName = iter.value();
-        layer->setName(newName);
-        layersRenamed = true;
-     }
-    return layersRenamed;
+    if (!m_layers || layersMap.isEmpty()) {
+        return false;
+    }
+    m_layers->renameLayers(layersMap);
+    return true;
 }
 
 /**
@@ -1339,7 +1334,7 @@ void LC_LayerTreeModel::renamePrimaryLayer(LC_LayerTreeItem *layerItem, const QS
     RS_Layer* layer = layerItem->getLayer();
     if (layerItem->childCount()==0){ // no secondary layers there, just rename this layer
         const QString newLayerName = createFullLayerName(layerItem, newName, newLayerType, false);
-        layer->setName(newLayerName);
+        renameLayersMap({{layer, newLayerName}});
     }
     else{ // as we have children, probably they should be renamed too
         if (m_options->renameSecondaryLayersOnPrimaryRename){
@@ -1348,7 +1343,7 @@ void LC_LayerTreeModel::renamePrimaryLayer(LC_LayerTreeItem *layerItem, const QS
         }
         else{
             const QString newLayerName = createFullLayerName(layerItem, newName, newLayerType, false);
-            layer->setName(newLayerName);
+            renameLayersMap({{layer, newLayerName}});
         }
     }
 }

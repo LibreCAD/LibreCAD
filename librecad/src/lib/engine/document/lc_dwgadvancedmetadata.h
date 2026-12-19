@@ -3796,6 +3796,8 @@ public:
     }
   }
 
+  void renameLayers(const std::map<std::string, std::string> &names);
+
   void addLayerTableEntry(const DRW_Layer &data) {
     if (!data.name.empty())
       m_layerTableEntries[data.name] = data;

@@ -582,6 +582,7 @@ HEADERS += \
     lib/engine/document/entities/rs_image.h \
     lib/engine/document/entities/lc_wipeout.h \
     lib/engine/document/layers/rs_layer.h \
+    lib/engine/document/layers/lc_layerreferences.h \
     lib/engine/document/layers/rs_layerlist.h \
     lib/engine/document/layers/rs_layerlistlistener.h \
     lib/engine/document/linetypes/lc_linfile.h \
