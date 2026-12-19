@@ -1384,9 +1384,9 @@ QString RS_Dimension::createLinearMeasuredLabel(const double dist) const {
         // RS2::LinearFormat format = graphic->convertLinearFormatDXF2LC(dimlunit); // fixme - sand - move to generic utils!
         const RS2::LinearFormat format = getDimLinearFormat(); // fixme - sand - move to generic utils!
 
-        ret = RS_Units::formatLinear(dist, getGraphicUnit(), format, dimdec);
+        const int dimzin = getDimTrailingZerosSuppressionMode();
+        ret = RS_Units::formatLinear(dist, getGraphicUnit(), format, dimdec, false, dimzin);
         if (format == RS2::Decimal) {
-            const int dimzin = getDimTrailingZerosSuppressionMode();
             ret = stripZerosLinear(ret, dimzin);
         }
         //verify if units are decimal and comma separator
