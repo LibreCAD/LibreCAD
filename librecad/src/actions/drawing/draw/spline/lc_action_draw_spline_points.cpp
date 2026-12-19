@@ -27,8 +27,7 @@
 
 #include "lc_action_draw_spline_points.h"
 
-#include <initializer_list>
-
+#include "lc_action_edit_undo_redo.h"
 #include "lc_splinepoints.h"
 #include "rs_commandevent.h"
 #include "rs_commands.h"
@@ -164,47 +163,29 @@ QString LC_ActionDrawSplinePoints::prepareCommand(RS_CommandEvent* e) const {
 }
 
 bool LC_ActionDrawSplinePoints::doProcessCommand(const int status, const QString& input) {
-    if (status != SetNextPoint || !m_actionData->spline) {
-        return false;
-    }
-
-    // Respect user aliases. The command language can change after the command
-    // table was built, so also try the current catalog for unrecognized input.
-    const auto action = RS_COMMANDS->cmdToAction(input, false);
-    const auto matches = [&](RS2::ActionType type, const char* disambiguation, std::initializer_list<const char*> names) {
-        if (action != RS2::ActionNone) {
-            return action == type;
-        }
-        for (const char* name : names) {
-            if (input.compare(QLatin1String(name), Qt::CaseInsensitive) != 0 &&
-                RS_Commands::matchesLocalizedCommand(input, name, disambiguation)) {
-                return true;
+    const auto count = m_actionData->spline ? m_actionData->spline->getPoints().size() : 0;
+    switch (RS_COMMANDS->cmdToAction(input, false)) {
+        case RS2::ActionEditKillAllActions:
+            if (status != SetNextPoint || count < 3) {
+                return false; // Let the global handler cancel an incomplete spline.
             }
-        }
-        return false;
-    };
-
-    const auto count = m_actionData->spline->getPoints().size();
-    if (matches(RS2::ActionEditKillAllActions, "kill all actions", {"kill", "ki", "k"})) {
-        if (count < 3) {
-            return false;
-        }
-        trigger();
-        finish();
-        return true;
-    }
-    if (count > 1 && matches(RS2::ActionEditUndo, "undo cycle", {"undo", "un", "u"})) {
-        undo();
-    }
-    else if (!m_actionData->undoBuffer.empty() && matches(RS2::ActionEditRedo, "redo cycle", {"redo", "rd", "r"})) {
-        redo();
-    }
-    else if (count > 2 && (RS_Commands::matchesLocalizedCommand(input, "close") ||
-                           RS_Commands::matchesLocalizedCommand(input, "c", "close"))) {
-        setClosed(!isClosed());
-    }
-    else {
-        return false;
+            trigger();
+            finish();
+            return true;
+        // Always consume point edits, even at a history boundary. Otherwise the
+        // global command handler would undo or redo unrelated document changes.
+        case RS2::ActionEditUndo:
+            undo();
+            break;
+        case RS2::ActionEditRedo:
+            redo();
+            break;
+        default:
+            if (status != SetNextPoint || count < 3 || !RS_COMMANDS->isCloseCommand(input)) {
+                return false;
+            }
+            setClosed(!isClosed());
+            break;
     }
     updateActionPrompt();
     return true;
@@ -215,14 +196,14 @@ QStringList LC_ActionDrawSplinePoints::getAvailableCommands() {
     if (getStatus() == SetNextPoint && m_actionData->spline) {
         const auto count = m_actionData->spline->getPoints().size();
         if (count > 1) {
-            choices += RS_Commands::localizedCommand("undo", "undo cycle");
+            choices += RS_COMMANDS->getCommandForAction(RS2::ActionEditUndo);
         }
         if (!m_actionData->undoBuffer.empty()) {
-            choices += RS_Commands::localizedCommand("redo", "redo cycle");
+            choices += RS_COMMANDS->getCommandForAction(RS2::ActionEditRedo);
         }
         if (count > 2) {
             choices += RS_Commands::localizedCommand("close");
-            choices += RS_Commands::localizedCommand("kill", "kill all actions");
+            choices += RS_COMMANDS->getCommandForAction(RS2::ActionEditKillAllActions);
         }
     }
     return choices;
@@ -291,15 +272,17 @@ void LC_ActionDrawSplinePoints::undo() {
 }
 
 void LC_ActionDrawSplinePoints::redo() {
-    if (!m_actionData->undoBuffer.empty()) {
-        const RS_Vector v = m_actionData->undoBuffer.back();
-        m_actionData->spline->addPoint(v);
-        m_actionData->undoBuffer.pop_back();
-        m_actionData->spline->update();
-        moveRelativeZero(v);
-        redrawDrawing();
-        drawPreview();
+    if (m_actionData->undoBuffer.empty()) {
+        commandMessage(LC_ActionEditUndoRedo::tr("Nothing to redo!"));
+        return;
     }
+    const RS_Vector v = m_actionData->undoBuffer.back();
+    m_actionData->spline->addPoint(v);
+    m_actionData->undoBuffer.pop_back();
+    m_actionData->spline->update();
+    moveRelativeZero(v);
+    redrawDrawing();
+    drawPreview();
 }
 
 void LC_ActionDrawSplinePoints::setClosed(const bool c) {
