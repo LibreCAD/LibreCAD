@@ -33,6 +33,10 @@
 
 namespace {
     const QList<RS2::EntityType> SUPPORTED_ENTITY_TYPES{RS2::EntityLine, RS2::EntityPolyline, RS2::EntityArc};
+
+    bool isClosedPolyline(const RS_Entity* entity) {
+        return entity->rtti() == RS2::EntityPolyline && static_cast<const RS_Polyline*>(entity)->isClosed();
+    }
 }
 
 LC_ActionPolylineFromSegment::LC_ActionPolylineFromSegment(LC_ActionContext* actionContext)
@@ -58,30 +62,31 @@ void LC_ActionPolylineFromSegment::init(const int status) {
     RS_PreviewActionInterface::init(status);
     if (m_initWithTarget) {
         m_initWithTarget = false;
-        trigger();
-        commandMessage(tr("Polyline created"));
-        finish();
-        return;
     }
-    m_targetEntity = nullptr;
-    const auto selection = m_document->getSelection();
-    //trigger action, if already has selected entities
-    if (!selection->isEmpty()) {
-        //find a selected entity
-        //TODO, find a better starting point
+    else {
+        m_targetEntity = nullptr;
         QList<RS_Entity*> selectedEntities;
-        selection->collectSelectedEntities(selectedEntities);
-        for (const auto e : std::as_const(selectedEntities)) {
-            if (std::count(SUPPORTED_ENTITY_TYPES.begin(), SUPPORTED_ENTITY_TYPES.end(), e->rtti()) != 0) {
-                m_targetEntity = e;
+        m_document->getSelection()->collectSelectedEntities(selectedEntities);
+        for (auto* entity : std::as_const(selectedEntities)) {
+            if (!SUPPORTED_ENTITY_TYPES.contains(entity->rtti())) {
+                continue;
+            }
+            // Prefer an open segment in a mixed selection.
+            m_targetEntity = entity;
+            if (!isClosedPolyline(entity)) {
                 break;
             }
         }
-        if (m_targetEntity != nullptr) {
+    }
+    if (m_targetEntity != nullptr) {
+        if (isClosedPolyline(m_targetEntity)) {
+            commandMessage(tr("Entity can not be a closed polyline."));
+        }
+        else {
             trigger();
             commandMessage(tr("Polyline created"));
-            finish();
         }
+        finish();
     }
 }
 
@@ -179,11 +184,8 @@ void LC_ActionPolylineFromSegment::convertPolyline(RS_Entity* selectedEntity, co
         if (e1->isLocked() || !e1->isVisible() || e1 == selectedEntity) {
             continue;
         }
-        if (isLine(e1) || isArc(e1) || e1->rtti() == RS2::EntityPolyline) {
-            // fixme - support of polyline
-            if (selectedEntity->rtti() == RS2::EntityPolyline && static_cast<RS_Polyline*>(selectedEntity)->isClosed()) {
-                continue;
-            }
+        // The first and last vertices of a closed polyline are not free ends.
+        if (SUPPORTED_ENTITY_TYPES.contains(e1->rtti()) && !isClosedPolyline(e1)) {
             remaining.append(e1);
         }
     }
@@ -310,7 +312,7 @@ void LC_ActionPolylineFromSegment::onMouseMoveEvent([[maybe_unused]] const int s
     RS_Entity* en = catchAndDescribe(event, SUPPORTED_ENTITY_TYPES, RS2::ResolveNone);
     if (en != nullptr) {
         highlightHover(en);
-        if (!(en->rtti() == RS2::EntityPolyline && static_cast<RS_Polyline*>(en)->isClosed())) {
+        if (!isClosedPolyline(en)) {
             LC_DocumentModificationBatch ctx;
             convertPolyline(en, false, ctx);
             m_preview->addAllFromList(ctx.entitiesToAdd);
@@ -325,7 +327,7 @@ void LC_ActionPolylineFromSegment::onMouseLeftButtonRelease(const int status, co
             if (m_targetEntity == nullptr) {
                 commandMessage(tr("No Entity found."));
             }
-            else if (m_targetEntity->rtti() == RS2::EntityPolyline && static_cast<RS_Polyline*>(m_targetEntity)->isClosed()) {
+            else if (isClosedPolyline(m_targetEntity)) {
                 commandMessage(tr("Entity can not be a closed polyline."));
             }
             else {
