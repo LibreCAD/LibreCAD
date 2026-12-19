@@ -132,6 +132,32 @@ QString LC_ShortcutsManager::getPlainActionToolTip(const QAction* action){
 }
 
 
+static void setShortcutToolTip(QAction* action, const QString& tooltip) {
+    const QColor color = QApplication::palette().color(QPalette::ToolTipText);
+    // Black cannot be lightened (QTBUG-9343).
+    const QString shortcutColor = color.value() == 0 ? "gray"
+        : color.lighter(color.value() < 128 ? 150 : 50).name();
+    action->setToolTip(QString(
+        "<p style='white-space:pre'>%1&nbsp;&nbsp;<code style='color:%2; font-size:small'>%3</code></p>")
+        .arg(tooltip.toHtmlEscaped(), shortcutColor, action->shortcut().toString(QKeySequence::NativeText)));
+}
+
+void LC_ShortcutsManager::setActionTextAndToolTip(QAction* action, const QString& text) {
+    if (action->text() == text) {
+        return;
+    }
+    action->setText(text);
+    // Let Qt derive the plain tooltip from the new label before restoring any shortcut hint.
+    action->setToolTip({});
+    if (action->property(PROPERTY_SHORTCUT_BACKUP).isValid()) {
+        const QString tooltip = action->toolTip();
+        action->setProperty(PROPERTY_SHORTCUT_BACKUP, tooltip);
+        if (!action->shortcut().isEmpty()) {
+            setShortcutToolTip(action, tooltip);
+        }
+    }
+}
+
 void LC_ShortcutsManager::updateActionShortcutTooltips(const QMap<QString, QAction *> &map, const bool enable) const {
     if (enable){
         for (auto [key, action]: map.asKeyValueRange()) {
@@ -143,18 +169,7 @@ void LC_ShortcutsManager::updateActionShortcutTooltips(const QMap<QString, QActi
                         tooltip = action->toolTip();
                         action->setProperty(PROPERTY_SHORTCUT_BACKUP, action->toolTip());
                     }
-                    QColor shortcutTextColor = QApplication::palette().color(QPalette::ToolTipText);
-                    QString shortCutTextColorName;
-                    if (shortcutTextColor.value() == 0) {
-                        shortCutTextColorName = "gray";  // special handling for black because lighter() does not work there [QTBUG-9343].
-                    } else {
-                        const int factor = (shortcutTextColor.value() < 128) ? 150 : 50;
-                        shortCutTextColorName = shortcutTextColor.lighter(factor).name();
-                    }
-                    action->setToolTip(QString(
-                        "<p style='white-space:pre'>%1&nbsp;&nbsp;<code style='color:%2; font-size:small'>%3</code></p>")
-                                           .arg(tooltip, shortCutTextColorName,
-                                                action->shortcut().toString(QKeySequence::NativeText)));
+                    setShortcutToolTip(action, tooltip);
                 }
             }
             else{

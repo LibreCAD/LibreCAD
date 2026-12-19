@@ -12,6 +12,7 @@
 #include <QJsonObject>
 
 #include "lc_actiontestsupport.h"
+#include "lc_settingguard.h"
 #include "lc_testsettingsisolation.h"
 #include "lc_workspacesmanager.h"
 #include "lc_menufactory.h"
@@ -362,6 +363,60 @@ TEST_CASE("A replaced main window leaves no listeners on the settings", "[gui][s
     REQUIRE(SignalReceivers::count(RS_SETTINGS, &RS_Settings::optionChanged) == option);
     // a listener left by the destroyed window crashed here
     RS_SETTINGS->emitOptionsChanged();
+}
+
+TEST_CASE("Save actions follow the drawing name after Save As", "[.gui][dock-window][1539]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    lc::test::SettingGuard useQtDialog(RS_SETTINGS, "Defaults", "UseQtFileOpenDialog");
+    useQtDialog.set(true);
+    window.slotFileNewFromDefaultTemplate();
+    auto* mdi = window.getCurrentMDIWindow();
+    REQUIRE(mdi != nullptr);
+    REQUIRE(mdi->getGraphic() != nullptr);
+
+    QString path = directory.filePath("first.dxf");
+    QTimer driver;
+    QObject::connect(&driver, &QTimer::timeout, &window, [&] {
+        auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if (!dialog) return;
+        if (auto* fileDialog = qobject_cast<QFileDialog*>(dialog); fileDialog && !path.isEmpty()) {
+            fileDialog->setFocus();
+            fileDialog->selectFile(path);
+            dialog->accept();
+        }
+        if (dialog->isVisible()) dialog->reject();
+    });
+    driver.start(10);
+
+    auto checkName = [&](const QString& name) {
+        CAPTURE(name);
+        REQUIRE(mdi->getFileName() == directory.filePath(name));
+        REQUIRE(QFileInfo::exists(mdi->getFileName()));
+        for (const auto* id : {"FileSave", "FileSaveAs"}) {
+            CAPTURE(id);
+            auto* action = window.getAction(id);
+            REQUIRE(action != nullptr);
+            CHECK(action->text().contains(name));
+            CHECK(action->toolTip().contains(name));
+        }
+    };
+
+    mdi->getGraphic()->setModified(true);
+    window.slotFileSave();
+    checkName("first.dxf");
+
+    path = directory.filePath("second.dxf");
+    mdi->getGraphic()->setModified(true);
+    window.slotFileSaveAs();
+    checkName("second.dxf");
+    CHECK_FALSE(window.getAction("FileSave")->isEnabled());
+
+    path.clear(); // Cancel the next Save As.
+    window.slotFileSaveAs();
+    checkName("second.dxf");
 }
 
 TEST_CASE("Opening a drawing keeps its saved current layer", "[.gui][dock-window][saved-current-layer]") {
