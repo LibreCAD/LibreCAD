@@ -31,7 +31,7 @@ LC_ArrowNone::LC_ArrowNone(RS_EntityContainer* container, const RS_Vector& point
 }
 
 RS_Entity* LC_ArrowNone::clone() const {
-    return new LC_ArrowNone(getParent(), getPosition(), getAngle(), getArrowSize());
+    return new LC_ArrowNone(*this);
 }
 
 void LC_ArrowNone::draw(RS_Painter* painter) {

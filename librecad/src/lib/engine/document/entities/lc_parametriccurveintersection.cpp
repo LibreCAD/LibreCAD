@@ -20,30 +20,23 @@
  ******************************************************************************/
 
 #include "lc_parametriccurveintersection.h"
+#include "lc_curveintersectiondetail.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <tuple>
 #include <utility>
 
+using namespace LC_CurveIntersectionDetail;
+
 namespace {
 
 constexpr double g_eps = std::numeric_limits<double>::epsilon();
 
-bool isFinite(const RS_Vector& v) {
-    return v.valid && std::isfinite(v.x) && std::isfinite(v.y);
-}
-
 double mid(const LC_Interval& v) {
     return 0.5 * (v.lo() + v.hi());
-}
-
-LC_Interval intersect(const LC_Interval& a, const LC_Interval& b) {
-    if (!a.isValid() || !b.isValid() || a.hi() < b.lo() || b.hi() < a.lo()) {
-        return {};
-    }
-    return LC_Interval::hull(std::max(a.lo(), b.lo()), std::min(a.hi(), b.hi()));
 }
 
 /** The largest distance from @p p to a point of the box. */
@@ -60,28 +53,8 @@ double gap(const LC_Interval& ax, const LC_Interval& ay, const LC_Interval& bx, 
     return std::hypot(gx, gy);
 }
 
-/**
- * The derivative box excludes zero and its directions span less than a right
- * angle: a curve piece with such tangents is monotone along their mean
- * direction, so it cannot cross itself, nor a neighbour whose tangents it shares
- * at their common end.
- */
 bool isMonotone(const LC_Interval& dx, const LC_Interval& dy) {
-    if (!dx.isValid() || !dy.isValid() || !std::isfinite(dx.width()) || !std::isfinite(dy.width()) ||
-        (dx.containsZero() && dy.containsZero())) {
-        return false;
-    }
-    const double centre = std::atan2(mid(dy), mid(dx));
-    double lo = 0.0;
-    double hi = 0.0;
-    for (const double x : {dx.lo(), dx.hi()}) {
-        for (const double y : {dy.lo(), dy.hi()}) {
-            const double delta = std::remainder(std::atan2(y, x) - centre, 2.0 * M_PI);
-            lo = std::min(lo, delta);
-            hi = std::max(hi, delta);
-        }
-    }
-    return hi - lo < 0.5 * M_PI;
+    return hasStrictProjection(dx, dy);
 }
 
 /**
@@ -139,12 +112,29 @@ struct Leaf {
     LC_Interval dy;
 };
 
-struct Bounds {
-    LC_Interval x;
-    LC_Interval y;
-    LC_Interval dx;
-    LC_Interval dy;
-};
+/** Prove separation by enclosing the curve difference along a midpoint normal. */
+bool separatedByTangentNormal(const Bounds& a, const Bounds& b, const RS_Vector& pa, const RS_Vector& pb, const RS_Vector& da,
+                              const RS_Vector& db, const LC_Interval& ta, const LC_Interval& tb) {
+    const double lengthA = std::hypot(da.x, da.y);
+    const double lengthB = std::hypot(db.x, db.y);
+    const RS_Vector& tangent = (lengthA >= lengthB) ? da : db;
+    const double length = std::max(lengthA, lengthB);
+    if (!(length > 0.0) || !std::isfinite(length)) {
+        return false;
+    }
+    const double nx = -tangent.y / length;
+    const double ny = tangent.x / length;
+    const double centreA = mid(ta);
+    const double centreB = mid(tb);
+    const double value = nx * (pa.x - pb.x) + ny * (pa.y - pb.y);
+    const double margin = 64.0 * g_eps * (std::abs(pa.x) + std::abs(pa.y) + std::abs(pb.x) + std::abs(pb.y));
+    const LC_Interval midpoint = LC_Interval::hull(value - margin, value + margin);
+    const LC_Interval derivativeA = LC_Interval::point(nx) * a.dx + LC_Interval::point(ny) * a.dy;
+    const LC_Interval derivativeB = LC_Interval::point(nx) * b.dx + LC_Interval::point(ny) * b.dy;
+    const LC_Interval difference =
+        midpoint + derivativeA * (ta - LC_Interval::point(centreA)) - derivativeB * (tb - LC_Interval::point(centreB));
+    return difference.excludesZero();
+}
 
 class Solver {
 public:
@@ -166,8 +156,12 @@ public:
         if (result.status == LC_IntersectionStatus::Ok) {
             result.status = findCorners();
         }
+        std::vector<std::pair<std::size_t, std::size_t>> pairs;
         if (result.status == LC_IntersectionStatus::Ok) {
-            for (const auto& [i, j] : candidatePairs()) {
+            result.status = candidatePairs(pairs);
+        }
+        if (result.status == LC_IntersectionStatus::Ok) {
+            for (const auto& [i, j] : pairs) {
                 result.status = solvePair(m_leaves[i], m_leaves[j]);
                 if (result.status != LC_IntersectionStatus::Ok) {
                     break;
@@ -177,6 +171,11 @@ public:
         if (result.status == LC_IntersectionStatus::Ok) {
             result.intersections = deduplicated();
         }
+        result.work = m_work;
+        result.work.generatedLeaves = m_leaves.size();
+        result.hasFailureDomain = m_hasFailureDomain;
+        result.failureDomain = m_failureDomain;
+        result.failureDepth = m_failureDepth;
         return result;
     }
 
@@ -217,11 +216,28 @@ private:
             while (!stack.empty()) {
                 const Box box = stack.back();
                 stack.pop_back();
+                m_work.deepestPreparation = std::max(m_work.deepestPreparation, box.depth);
                 Bounds bounds;
                 const bool bounded = bound(s, box.a, box.b, bounds);
-                const bool monotone = bounded && isMonotone(bounds.dx, bounds.dy);
+                bool monotone = bounded && isMonotone(bounds.dx, bounds.dy);
+                if (bounded && !monotone && !m_options.allowSubToleranceSelfLoops) {
+                    if (!consumePair(m_work.certificateBoxPairs)) {
+                        return LC_IntersectionStatus::LimitExceeded;
+                    }
+                    const LC_Interval requested = LC_Interval::hull(box.a, box.b);
+                    const auto certificate = m_curves.certifyInjective(s, requested);
+                    if (certificate.available) {
+                        if (certificate.segment != s || !certificate.parameter.isValid() ||
+                            certificate.parameter.lo() > box.a || certificate.parameter.hi() < box.b ||
+                            certificate.parameter.lo() < m_segments[s].t0 ||
+                            certificate.parameter.hi() > m_segments[s].t1) {
+                            return LC_IntersectionStatus::InvalidInput;
+                        }
+                        monotone = true;
+                    }
+                }
                 const bool small = bounded && std::hypot(bounds.x.width(), bounds.y.width()) <= m_options.tolerance;
-                if (monotone || small) {
+                if (monotone || (small && m_options.allowSubToleranceSelfLoops)) {
                     if (m_leaves.size() >= m_options.maxLeaves) {
                         return LC_IntersectionStatus::LimitExceeded;
                     }
@@ -299,54 +315,219 @@ private:
         return first.cornerNext;
     }
 
-    /** Smooth neighbours, or leaves across a cusp join, share only an end. */
+    /** Skip neighbours in strict mode only when their combined path is monotone. */
     bool adjacent(const Leaf& p, const Leaf& q) const {
+        const bool safeToSkip = m_options.allowSubToleranceSelfLoops ||
+                                jointlyMonotone(p.dx, p.dy, q.dx, q.dy);
         if (p.branch == q.branch && (p.order + 1 == q.order || q.order + 1 == p.order)) {
-            return !atCorner(p, q);
+            return !atCorner(p, q) && safeToSkip;
         }
         for (const Join& j : m_joins) {
             const std::size_t lastOfFrom = m_branchLeaves[j.from] - 1;
             if ((p.branch == j.from && p.order == lastOfFrom && q.branch == j.to && q.order == 0) ||
                 (q.branch == j.from && q.order == lastOfFrom && p.branch == j.to && p.order == 0)) {
-                return true;
+                return safeToSkip;
             }
         }
         return false;
     }
 
+    bool consumePair(std::size_t& phaseCount) {
+        if (m_work.totalBoxPairs >= m_options.maxBoxPairs) {
+            return false;
+        }
+        // Each phase count is at most the total, so both increments are representable.
+        ++m_work.totalBoxPairs;
+        ++phaseCount;
+        return true;
+    }
+
     /**
      * Pairs of leaves whose bounds come within the tolerance, other than a
-     * leaf with itself or its neighbours, from a sweep over x; in a fixed order.
+     * leaf with itself or its neighbours; a balanced box hierarchy prunes on
+     * both axes before leaf pairs are retained in a fixed order.
      */
-    std::vector<std::pair<std::size_t, std::size_t>> candidatePairs() const {
-        std::vector<std::size_t> byX(m_leaves.size());
-        for (std::size_t i = 0; i < byX.size(); ++i) {
-            byX[i] = i;
+    LC_IntersectionStatus candidatePairs(std::vector<std::pair<std::size_t, std::size_t>>& pairs) {
+        if (m_leaves.size() < 2 || m_options.anchoredBranches == 0) {
+            return LC_IntersectionStatus::Ok;
         }
-        std::sort(byX.begin(), byX.end(), [this](const std::size_t i, const std::size_t j) {
-            return std::make_pair(m_leaves[i].x.lo(), i) < std::make_pair(m_leaves[j].x.lo(), j);
-        });
-        const double reach = m_options.tolerance;
-        std::vector<std::pair<std::size_t, std::size_t>> pairs;
-        for (std::size_t k = 0; k < byX.size(); ++k) {
-            const Leaf& p = m_leaves[byX[k]];
-            for (std::size_t n = k + 1; n < byX.size(); ++n) {
-                const Leaf& q = m_leaves[byX[n]];
-                if (q.x.lo() > p.x.hi() + reach) {
-                    break;
+        struct Node {
+            LC_Interval x;
+            LC_Interval y;
+            std::size_t count;
+            std::size_t leaf;
+            std::size_t firstLeaf;
+            std::size_t lastLeaf;
+            std::size_t branch;
+            double a;
+            double b;
+            bool singleBranch;
+            bool anchored;
+            std::size_t left{0};
+            std::size_t right{0};
+        };
+        const std::size_t count = m_leaves.size();
+        std::vector<Node> nodes;
+        std::vector<std::size_t> order;
+        std::vector<std::array<double, 2>> keys;
+        std::vector<Bounds> parameterBounds;
+        if (count > nodes.max_size() || count - 1 > nodes.max_size() - count ||
+            count > order.max_size() || count > keys.max_size() || count > parameterBounds.max_size() / 2) {
+            return LC_IntersectionStatus::LimitExceeded;
+        }
+        nodes.reserve(count + (count - 1));
+        order.resize(count);
+        keys.resize(count);
+        parameterBounds.resize(2 * count);
+        const auto united = [](const Bounds& a, const Bounds& b) {
+            return Bounds{LC_Interval::hull(a.x, b.x), LC_Interval::hull(a.y, b.y),
+                          LC_Interval::hull(a.dx, b.dx), LC_Interval::hull(a.dy, b.dy)};
+        };
+        const auto centre = [](const LC_Interval& interval) {
+            // Keys only partition the tree; an unbounded box must remain conservative, not yield a NaN key.
+            return std::isfinite(interval.lo()) && std::isfinite(interval.hi())
+                       ? 0.5 * interval.lo() + 0.5 * interval.hi() : 0.0;
+        };
+        for (std::size_t i = 0; i < count; ++i) {
+            order[i] = i;
+            keys[i] = {centre(m_leaves[i].x), centre(m_leaves[i].y)};
+            parameterBounds[count + i] = Bounds{m_leaves[i].x, m_leaves[i].y, m_leaves[i].dx, m_leaves[i].dy};
+        }
+        for (std::size_t i = count - 1; i != 0; --i) {
+            parameterBounds[i] = united(parameterBounds[2 * i], parameterBounds[2 * i + 1]);
+        }
+        const auto cachedBridge = [&](const std::size_t first, const std::size_t last) {
+            // Original leaf order covers the complete intervening path, unlike spatial-tree descendants.
+            Bounds all = parameterBounds[count + first];
+            std::size_t left = count + first;
+            std::size_t right = count + last + 1;
+            while (left < right) {
+                if ((left & 1u) != 0) {
+                    all = united(all, parameterBounds[left++]);
                 }
-                const bool anchored = p.branch < m_options.anchoredBranches || q.branch < m_options.anchoredBranches;
-                if (anchored && gap(p.x, p.y, q.x, q.y) <= reach && !adjacent(p, q)) {
-                    pairs.emplace_back(std::min(byX[k], byX[n]), std::max(byX[k], byX[n]));
+                if ((right & 1u) != 0) {
+                    all = united(all, parameterBounds[--right]);
+                }
+                left /= 2;
+                right /= 2;
+            }
+            return isMonotone(all.dx, all.dy) ||
+                   (m_options.allowSubToleranceSelfLoops &&
+                    std::hypot(all.x.width(), all.y.width()) <= m_options.tolerance);
+        };
+        const auto build = [&](auto&& self, const std::size_t first, const std::size_t last) -> std::size_t {
+            const Leaf& leaf = m_leaves[order[first]];
+            Node node{leaf.x, leaf.y, last - first, order[first], order[first], order[first],
+                      leaf.branch, leaf.a, leaf.b, true, false};
+            std::array<double, 2> low = keys[order[first]];
+            std::array<double, 2> high = low;
+            for (std::size_t i = first; i < last; ++i) {
+                const std::size_t index = order[i];
+                node.x = LC_Interval::hull(node.x, m_leaves[index].x);
+                node.y = LC_Interval::hull(node.y, m_leaves[index].y);
+                node.a = std::min(node.a, m_leaves[index].a);
+                node.b = std::max(node.b, m_leaves[index].b);
+                node.firstLeaf = std::min(node.firstLeaf, index);
+                node.lastLeaf = std::max(node.lastLeaf, index);
+                node.singleBranch = node.singleBranch && m_leaves[index].branch == node.branch;
+                node.anchored = node.anchored || m_leaves[index].branch < m_options.anchoredBranches;
+                for (std::size_t axis = 0; axis < 2; ++axis) {
+                    low[axis] = std::min(low[axis], keys[index][axis]);
+                    high[axis] = std::max(high[axis], keys[index][axis]);
+                }
+            }
+            const std::size_t index = nodes.size();
+            nodes.push_back(node);
+            if (node.count > 1) {
+                // Halved key extents cannot overflow, even for opposite-sign near-maximum coordinates.
+                const std::size_t axis = (0.5 * high[1] - 0.5 * low[1] >
+                                          0.5 * high[0] - 0.5 * low[0]) ? 1 : 0;
+                const std::size_t half = first + node.count / 2;
+                std::nth_element(order.begin() + first, order.begin() + half, order.begin() + last,
+                                 [&](const std::size_t a, const std::size_t b) {
+                    return std::make_pair(keys[a][axis], a) < std::make_pair(keys[b][axis], b);
+                });
+                const std::size_t left = self(self, first, half);
+                const std::size_t right = self(self, half, last);
+                nodes[index].left = left;
+                nodes[index].right = right;
+            }
+            return index;
+        };
+        const std::size_t root = build(build, 0, count);
+
+        // Balanced descent has at most twice the tree height's pending siblings, independent of pair density.
+        std::array<std::pair<std::size_t, std::size_t>, 2 * std::numeric_limits<std::size_t>::digits + 1> pending;
+        std::size_t pendingCount = 0;
+        const auto push = [&](const std::size_t a, const std::size_t b) {
+            if (pendingCount == pending.size()) {
+                return false;
+            }
+            pending[pendingCount++] = {a, b};
+            return true;
+        };
+        push(root, root);
+        while (pendingCount != 0) {
+            const auto [a, b] = pending[--pendingCount];
+            const Node& p = nodes[a];
+            const Node& q = nodes[b];
+            if (a == b) {
+                if (!p.anchored || p.count == 1) {
+                    continue;
+                }
+                // These three disjoint pair sets enumerate each unordered leaf pair exactly once.
+                if (!push(p.right, p.right) || !push(p.left, p.right) || !push(p.left, p.left)) {
+                    return LC_IntersectionStatus::LimitExceeded;
+                }
+                continue;
+            }
+            if (!consumePair(m_work.candidateBoxPairs)) {
+                return LC_IntersectionStatus::LimitExceeded;
+            }
+            if (!p.anchored && !q.anchored) {
+                ++m_work.bvhUnanchoredPairs;
+                continue;
+            }
+            if (gap(p.x, p.y, q.x, q.y) > m_options.tolerance) {
+                ++m_work.bvhDisjointPairs;
+                continue;
+            }
+            // Prove the whole intervening branch range, not just these spatial subsets.
+            if (p.singleBranch && q.singleBranch && p.branch == q.branch &&
+                (cachedBridge(std::min(p.firstLeaf, q.firstLeaf), std::max(p.lastLeaf, q.lastLeaf)) ||
+                 bridgedRange(p.branch, std::min(p.a, q.a), std::max(p.b, q.b)))) {
+                ++m_work.bvhMonotonePathPrunes;
+                continue;
+            }
+            if (p.count == 1 && q.count == 1) {
+                ++m_work.bvhLeafCandidates;
+                const std::size_t first = std::min(p.leaf, q.leaf);
+                const std::size_t second = std::max(p.leaf, q.leaf);
+                if (!adjacent(m_leaves[first], m_leaves[second])) {
+                    pairs.emplace_back(first, second);
+                }
+            }
+            else if (q.count == 1 || (p.count > 1 && p.count >= q.count)) {
+                ++m_work.bvhExpandedPairs;
+                if (!push(p.right, b) || !push(p.left, b)) {
+                    return LC_IntersectionStatus::LimitExceeded;
+                }
+            } else {
+                ++m_work.bvhExpandedPairs;
+                if (!push(a, q.right) || !push(a, q.left)) {
+                    return LC_IntersectionStatus::LimitExceeded;
                 }
             }
         }
         std::sort(pairs.begin(), pairs.end());
-        return pairs;
+        return LC_IntersectionStatus::Ok;
     }
 
-    /** Exclude only the joined segments' shared endpoint, within twice the tolerance. */
+    /** Approximate mode may absorb a join neighborhood; strict mode cannot assume uniqueness there. */
     bool insideJoin(const Leaf& p, const Bounds& bp, const Leaf& q, const Bounds& bq) const {
+        if (!m_options.allowSubToleranceSelfLoops) {
+            return false;
+        }
         const double radius = 2.0 * m_options.tolerance;
         for (const Corner& c : m_corners) {
             const bool between = (p.segment == c.before && q.segment == c.after) ||
@@ -375,18 +556,94 @@ private:
     LC_IntersectionStatus solvePair(const Leaf& p, const Leaf& q) {
         const bool corner = atCorner(p, q);
         std::vector<Pair> stack{{p.a, p.b, q.a, q.b, 0}};
-        while (!stack.empty()) {
-            const Pair box = stack.back();
-            stack.pop_back();
-            if (++m_boxPairs > m_options.maxBoxPairs) {
+        const auto recordFailure = [&](const Pair& box) {
+            m_hasFailureDomain = true;
+            m_failureDomain = {p.segment, q.segment, LC_Interval::hull(box.a0, box.a1), LC_Interval::hull(box.b0, box.b1)};
+            m_failureDepth = box.depth;
+        };
+        const bool neighbours = (p.branch == q.branch &&
+                                 (p.order + 1 == q.order || q.order + 1 == p.order)) ||
+                                std::any_of(m_joins.begin(), m_joins.end(), [&](const Join& join) {
+                                    const std::size_t last = m_branchLeaves[join.from] - 1;
+                                    return (p.branch == join.from && p.order == last &&
+                                            q.branch == join.to && q.order == 0) ||
+                                           (q.branch == join.from && q.order == last &&
+                                            p.branch == join.to && p.order == 0);
+                                });
+        const auto analyticExclusion = [&](const Pair& box, bool& excluded) {
+            excluded = false;
+            if (!consumePair(m_work.certificateBoxPairs)) {
+                recordFailure(box);
                 return LC_IntersectionStatus::LimitExceeded;
             }
+            const LC_IntersectionDomain domain{p.segment, q.segment, LC_Interval::hull(box.a0, box.a1),
+                                               LC_Interval::hull(box.b0, box.b1)};
+            const auto certificate = m_curves.certifyIntersection(domain);
+            if (certificate.outcome == LC_AnalyticIntersectionCertificate::Outcome::Excluded) {
+                const auto& proof = certificate.proofDomain;
+                if (certificate.proof != LC_IntersectionProof::AnalyticExclusion ||
+                    proof.segmentA != domain.segmentA || proof.segmentB != domain.segmentB ||
+                    !proof.parameterA.isValid() || !proof.parameterB.isValid() ||
+                    proof.parameterA.lo() > box.a0 || proof.parameterA.hi() < box.a1 ||
+                    proof.parameterB.lo() > box.b0 || proof.parameterB.hi() < box.b1 ||
+                    proof.parameterA.lo() < m_segments[p.segment].t0 ||
+                    proof.parameterA.hi() > m_segments[p.segment].t1 ||
+                    proof.parameterB.lo() < m_segments[q.segment].t0 ||
+                    proof.parameterB.hi() > m_segments[q.segment].t1) {
+                    return LC_IntersectionStatus::InvalidInput;
+                }
+                excluded = true;
+            }
+            return LC_IntersectionStatus::Ok;
+        };
+        const auto joinedSegments = [&](std::size_t a, std::size_t b) {
+            const auto& first = m_segments[a];
+            const auto& second = m_segments[b];
+            if (first.branch == second.branch && a + 1 == b) return true;
+            const bool last = a + 1 == m_segments.size() || m_segments[a + 1].branch != first.branch;
+            const bool firstOfBranch = b == 0 || m_segments[b - 1].branch != second.branch;
+            return last && firstOfBranch && m_curves.next(first.branch) == static_cast<std::ptrdiff_t>(second.branch);
+        };
+        const bool linkedSegments = p.segment != q.segment &&
+            (joinedSegments(p.segment, q.segment) || joinedSegments(q.segment, p.segment));
+        if (!m_options.allowSubToleranceSelfLoops && neighbours) {
+            bool excluded = false;
+            const auto status = analyticExclusion({p.a, p.b, q.a, q.b, 0}, excluded);
+            if (status != LC_IntersectionStatus::Ok || excluded) return status;
+        }
+        while (!stack.empty()) {
+            if (!consumePair(m_work.refinementBoxPairs)) {
+                recordFailure(stack.back());
+                return LC_IntersectionStatus::LimitExceeded;
+            }
+            const Pair box = stack.back();
+            stack.pop_back();
+            m_work.deepestPairRefinement = std::max(m_work.deepestPairRefinement, box.depth);
             Bounds bp;
             Bounds bq;
             if (!bound(p.segment, box.a0, box.a1, bp) || !bound(q.segment, box.b0, box.b1, bq)) {
                 return LC_IntersectionStatus::AmbiguousTopology;
             }
             if (gap(bp.x, bp.y, bq.x, bq.y) > 0.0 || insideJoin(p, bp, q, bq) || bridged(p, q, box)) {
+                continue;
+            }
+            if (!m_options.allowSubToleranceSelfLoops && linkedSegments && box.depth > 0 && box.depth % 4 == 0) {
+                bool excluded = false;
+                const auto status = analyticExclusion(box, excluded);
+                if (status != LC_IntersectionStatus::Ok) return status;
+                if (excluded) continue;
+            }
+            RS_Vector pointP;
+            RS_Vector derivativeP;
+            RS_Vector pointQ;
+            RS_Vector derivativeQ;
+            const LC_Interval parameterA = LC_Interval::hull(box.a0, box.a1);
+            const LC_Interval parameterB = LC_Interval::hull(box.b0, box.b1);
+            if (m_curves.evaluate(p.segment, mid(parameterA), pointP, derivativeP) &&
+                m_curves.evaluate(q.segment, mid(parameterB), pointQ, derivativeQ) && isFinite(pointP) && isFinite(pointQ) &&
+                isFinite(derivativeP) && isFinite(derivativeQ) &&
+                separatedByTangentNormal(bp, bq, pointP, pointQ, derivativeP, derivativeQ, parameterA, parameterB)) {
+                ++m_work.orientedProjectionExclusions;
                 continue;
             }
             // Pair indices follow branch order. Locally monotone sides can only share their endpoint.
@@ -419,6 +676,13 @@ private:
                 }
             }
             if (box.depth >= m_options.maxDepth) {
+                if (!m_options.allowSubToleranceSelfLoops && linkedSegments) {
+                    bool excluded = false;
+                    const auto status = analyticExclusion(box, excluded);
+                    if (status != LC_IntersectionStatus::Ok) return status;
+                    if (excluded) continue;
+                }
+                recordFailure(box);
                 if (corner) {
                     return LC_IntersectionStatus::LimitExceeded;
                 }
@@ -428,8 +692,11 @@ private:
                 }
                 continue;
             }
-            // split the side whose image is larger
-            if (sizeP >= sizeQ) {
+            // Periodically balance parameter progress when image bounds hit the numeric floor.
+            const bool splitP = box.depth % 4 == 3
+                ? (box.a1 - box.a0) / (p.b - p.a) >= (box.b1 - box.b0) / (q.b - q.a)
+                : sizeP >= sizeQ;
+            if (splitP) {
                 const double h = box.a0 + 0.5 * (box.a1 - box.a0);
                 stack.push_back({box.a0, h, box.b0, box.b1, box.depth + 1});
                 stack.push_back({h, box.a1, box.b0, box.b1, box.depth + 1});
@@ -452,13 +719,16 @@ private:
         if (p.branch != q.branch) {
             return false;
         }
-        const double lo = std::min(box.a0, box.b0);
-        const double hi = std::max(box.a1, box.b1);
+        return bridgedRange(p.branch, std::min(box.a0, box.b0), std::max(box.a1, box.b1));
+    }
+
+    bool bridgedRange(const std::size_t branch, const double lo, const double hi) const {
         Bounds all;
         bool any = false;
         for (std::size_t k = 0; k < m_segments.size(); ++k) {
             const LC_ParametricSegment& seg = m_segments[k];
-            if (seg.branch != p.branch || seg.t1 < lo || seg.t0 > hi) {
+            // A span touching only the range boundary has no interval to bound.
+            if (seg.branch != branch || seg.t1 <= lo || seg.t0 >= hi) {
                 continue;
             }
             Bounds b;
@@ -476,7 +746,9 @@ private:
             all.dy = LC_Interval::hull(all.dy, b.dy);
         }
         return any &&
-               (isMonotone(all.dx, all.dy) || std::hypot(all.x.width(), all.y.width()) <= m_options.tolerance);
+               (isMonotone(all.dx, all.dy) ||
+                (m_options.allowSubToleranceSelfLoops &&
+                 std::hypot(all.x.width(), all.y.width()) <= m_options.tolerance));
     }
 
     enum class Krawczyk {
@@ -614,9 +886,14 @@ private:
         for (const double endA : {box.a0, box.a1}) {
             for (const double endB : {box.b0, box.b1}) {
                 if (m_curves.evaluate(p.segment, endA, a, da) && m_curves.evaluate(q.segment, endB, b, db) &&
+                    isFinite(a) && isFinite(da) && isFinite(b) && isFinite(db) &&
                     a.distanceTo(b) <= m_options.tolerance && atBranchEnd(p.segment, endA) &&
                     atBranchEnd(q.segment, endB)) {
-                    record(p, endA, q, endB, (a + b) * 0.5, LC_ParametricIntersection::Kind::Endpoint);
+                    const RS_Vector contact = (a + b) * 0.5;
+                    if (!isFinite(contact)) {
+                        return LC_IntersectionStatus::AmbiguousTopology;
+                    }
+                    record(p, endA, q, endB, contact, LC_ParametricIntersection::Kind::Endpoint);
                     return LC_IntersectionStatus::Ok;
                 }
             }
@@ -625,7 +902,9 @@ private:
         double u = 0.5 * (box.b0 + box.b1);
         // Gauss-Newton towards the nearest pair within the two leaves
         for (int iteration = 0; iteration < 40; ++iteration) {
-            if (!m_curves.evaluate(p.segment, t, a, da) || !m_curves.evaluate(q.segment, u, b, db)) {
+            if (!std::isfinite(t) || !std::isfinite(u) || !m_curves.evaluate(p.segment, t, a, da) ||
+                !m_curves.evaluate(q.segment, u, b, db) || !isFinite(a) || !isFinite(da) || !isFinite(b) ||
+                !isFinite(db)) {
                 return LC_IntersectionStatus::AmbiguousTopology;
             }
             const RS_Vector f = a - b;
@@ -638,19 +917,34 @@ private:
             if (!(det > 0.0) || !std::isfinite(det)) {
                 break;
             }
-            const double nextT = std::clamp(t - (h11 * g0 - h01 * g1) / det, p.a, p.b);
-            const double nextU = std::clamp(u - (h00 * g1 - h01 * g0) / det, q.a, q.b);
+            const double trialT = t - (h11 * g0 - h01 * g1) / det;
+            const double trialU = u - (h00 * g1 - h01 * g0) / det;
+            if (!std::isfinite(trialT) || !std::isfinite(trialU)) {
+                return LC_IntersectionStatus::AmbiguousTopology;
+            }
+            const double nextT = std::clamp(trialT, p.a, p.b);
+            const double nextU = std::clamp(trialU, q.a, q.b);
             if (nextT == t && nextU == u) {
                 break;
             }
             t = nextT;
             u = nextU;
         }
-        if (!m_curves.evaluate(p.segment, t, a, da) || !m_curves.evaluate(q.segment, u, b, db)) {
+        if (!std::isfinite(t) || !std::isfinite(u) || !m_curves.evaluate(p.segment, t, a, da) ||
+            !m_curves.evaluate(q.segment, u, b, db) || !isFinite(a) || !isFinite(da) || !isFinite(b) || !isFinite(db)) {
             return LC_IntersectionStatus::AmbiguousTopology;
         }
         const double tolerance = m_options.tolerance;
-        if (a.distanceTo(b) > tolerance || !(da.magnitude() > 0.0) || !(db.magnitude() > 0.0)) {
+        const double distance = a.distanceTo(b);
+        const double speedA = da.magnitude();
+        const double speedB = db.magnitude();
+        const RS_Vector contact = (a + b) * 0.5;
+        if (!std::isfinite(distance) || distance > tolerance || !(speedA > 0.0) || !std::isfinite(speedA) ||
+            !(speedB > 0.0) || !std::isfinite(speedB) || !isFinite(contact)) {
+            return LC_IntersectionStatus::AmbiguousTopology;
+        }
+        const double initialStep = 8.0 * tolerance / speedB;
+        if (!(initialStep > 0.0) || !std::isfinite(initialStep)) {
             return LC_IntersectionStatus::AmbiguousTopology;
         }
         // Which side of the first branch the second is on, on either side of
@@ -660,15 +954,28 @@ private:
         // whole segment, the side furthest from the first above rounding noise
         // decides. Staying within the noise is retracing.
         const double noise = 1024.0 * g_eps * (std::abs(a.x) + std::abs(a.y) + std::abs(b.x) + std::abs(b.y));
+        if (!std::isfinite(noise)) {
+            return LC_IntersectionStatus::AmbiguousTopology;
+        }
+        // Enough doublings to span every positive double, including subnormals.
+        constexpr int maxContactSteps = std::numeric_limits<double>::max_exponent -
+                                        std::numeric_limits<double>::min_exponent +
+                                        std::numeric_limits<double>::digits + 1;
         int sides[2] = {0, 0};
         double farthest[2] = {0.0, 0.0};
         // how far along the second branch the contact reaches, on each side
         double reach[2] = {q.a, q.b};
         for (int k = 0; k < 2; ++k) {
             const double direction = (k == 0) ? -1.0 : 1.0;
-            for (double step = 8.0 * tolerance / db.magnitude();; step *= 2.0) {
+            double step = initialStep;
+            bool finished = false;
+            for (int iteration = 0; iteration < maxContactSteps; ++iteration) {
                 const double s = u + direction * step;
+                if (!std::isfinite(s)) {
+                    return LC_IntersectionStatus::AmbiguousTopology;
+                }
                 if (s < sq.t0 || s > sq.t1) {
+                    finished = true;
                     break;
                 }
                 reach[k] = s;
@@ -681,8 +988,18 @@ private:
                 }
                 if (std::abs(side) > tolerance) {
                     sides[k] = side > 0.0 ? 1 : -1;
+                    finished = true;
                     break;
                 }
+                // A positive step may round s back to u; let it grow until representable.
+                const double nextStep = 2.0 * step;
+                if (!std::isfinite(nextStep) || !(nextStep > step)) {
+                    return LC_IntersectionStatus::AmbiguousTopology;
+                }
+                step = nextStep;
+            }
+            if (!finished) {
+                return LC_IntersectionStatus::LimitExceeded;
             }
             if (sides[k] == 0 && std::abs(farthest[k]) > noise) {
                 sides[k] = farthest[k] > 0.0 ? 1 : -1;
@@ -692,9 +1009,9 @@ private:
             return LC_IntersectionStatus::AmbiguousTopology; // retraced
         }
         const bool crosses = sides[0] != 0 && sides[1] != 0 && sides[0] != sides[1];
-        record(p, t, q, u, (a + b) * 0.5,
+        record(p, t, q, u, contact,
                crosses ? LC_ParametricIntersection::Kind::Transverse : LC_ParametricIntersection::Kind::Tangent,
-               reach[0], reach[1], a.distanceTo(b));
+               reach[0], reach[1], distance);
         return LC_IntersectionStatus::Ok;
     }
 
@@ -707,25 +1024,38 @@ private:
         const LC_ParametricSegment& sp = m_segments[p.segment];
         RS_Vector c;
         RS_Vector dc;
-        if (!m_curves.evaluate(segment, s, c, dc)) {
+        if (!std::isfinite(t) || !std::isfinite(s) || !m_curves.evaluate(segment, s, c, dc) || !isFinite(c) ||
+            !isFinite(dc)) {
             return false;
         }
         RS_Vector a;
         RS_Vector da;
         for (int iteration = 0; iteration < 30; ++iteration) {
-            if (!m_curves.evaluate(p.segment, t, a, da) || !(da.squared() > 0.0)) {
+            if (!m_curves.evaluate(p.segment, t, a, da) || !isFinite(a) || !isFinite(da)) {
                 return false;
             }
-            const double next = std::clamp(t + RS_Vector::dotP(c - a, da) / da.squared(), sp.t0, sp.t1);
+            const double squaredSpeed = da.squared();
+            if (!(squaredSpeed > 0.0) || !std::isfinite(squaredSpeed)) {
+                return false;
+            }
+            const double trial = t + RS_Vector::dotP(c - a, da) / squaredSpeed;
+            if (!std::isfinite(trial)) {
+                return false;
+            }
+            const double next = std::clamp(trial, sp.t0, sp.t1);
             if (next == t) {
                 break;
             }
             t = next;
         }
-        if (!m_curves.evaluate(p.segment, t, a, da) || !(da.magnitude() > 0.0)) {
+        if (!m_curves.evaluate(p.segment, t, a, da) || !isFinite(a) || !isFinite(da)) {
             return false;
         }
-        side = (da.x * (c.y - a.y) - da.y * (c.x - a.x)) / da.magnitude();
+        const double speed = da.magnitude();
+        if (!(speed > 0.0) || !std::isfinite(speed)) {
+            return false;
+        }
+        side = (da.x * (c.y - a.y) - da.y * (c.x - a.x)) / speed;
         return std::isfinite(side);
     }
 
@@ -885,11 +1215,14 @@ private:
         double distance;
     };
     std::vector<Found> m_found;
-    std::size_t m_boxPairs{0};
+    LC_IntersectionWorkStats m_work;
+    bool m_hasFailureDomain{false};
+    LC_IntersectionDomain m_failureDomain{};
+    unsigned m_failureDepth{0};
 };
 
 } // namespace
 
 LC_IntersectionResult findIntersections(const LC_ParametricCurves& curves, const LC_IntersectionOptions& options) {
-    return Solver{curves, options}.run();
+    return options.strict ? findStrictIntersections(curves, options) : Solver{curves, options}.run();
 }

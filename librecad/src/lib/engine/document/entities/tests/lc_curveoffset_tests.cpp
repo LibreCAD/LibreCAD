@@ -1,227 +1,613 @@
-/*******************************************************************************
- *
- This file is part of the LibreCAD project, a 2D CAD program
+/* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
+// The curve offset engine: Direct offsets, topology, materialization, cusps and limits.
 
- Copyright (C) 2026 LibreCAD.org
+#include "lc_curveoffset_fixture.h"
 
- This program is free software; you can redistribute it and/or
- modify it under the terms of the GNU General Public License
- as published by the Free Software Foundation; either version 2
- of the License, or (at your option) any later version.
-
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
-
- You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
- ******************************************************************************/
-
-#include <catch2/catch_approx.hpp>
-#include <catch2/catch_test_macros.hpp>
-
-#include <algorithm>
-#include <array>
-#include <chrono>
-#include <cmath>
-#include <functional>
-#include <iomanip>
-#include <limits>
-#include <vector>
-
-#include "lc_curveoffset.h"
-#include "lc_hyperbola.h"
-#include "lc_splinepoints.h"
-#include "rs_line.h"
-#include "rs_spline.h"
-
-using Catch::Approx;
-
-namespace {
-
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls,
-                     const std::vector<double>& knots, std::vector<double> weights = {}) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights = weights.empty() ? std::vector<double>(controls.size(), 1.0) : std::move(weights);
-    return RS_Spline(nullptr, data);
+TEST_CASE("Materialized join uses a correlated separating projection",
+          "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{101.07246693651793, -99.38081092550442};
+    const LC_CurveOffsetInternal::BezierBranches pieces{{
+        {{{101.07426619905667, -99.385411481408013},
+          {101.07270850964295, -99.38074823276672},
+          {101.07246693651794, -99.380810925504434}, join}},
+        {{join, {101.07246693651788, -99.380810925504406},
+          {101.0726420165839, -99.380633063410102},
+          {101.06938236950323, -99.376952440485965}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(pieces, {-1});
+    REQUIRE(curves);
+    const LC_IntersectionDomain local{0, 1, LC_Interval::hull(.9999999962747097, 1),
+                                      LC_Interval::hull(1, 1.0000009536743164)};
+    const LC_IntersectionDomain reverse{1, 0, local.parameterB, local.parameterA};
+    CHECK(curves->certifyIntersection(local).outcome == Outcome::Excluded);
+    CHECK(curves->certifyIntersection(reverse).outcome == Outcome::Excluded);
+    const LC_IntersectionDomain whole{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(1, 2)};
+    CHECK(curves->certifyIntersection(whole).outcome == Outcome::Unavailable);
 }
 
-LC_SplinePoints fromControlPoints(const std::vector<RS_Vector>& controls, const bool closed = false) {
-    LC_SplinePointsData data(closed, false);
-    data.useControlPoints = true;
-    data.controlPoints = controls;
-    return LC_SplinePoints(nullptr, data);
+TEST_CASE("Materialized non-cusp join preserves correlated direction bounds",
+          "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{164.95190528383293, -62.500000000000007};
+    const LC_CurveOffsetInternal::BezierBranches pieces{{
+        {{{164.95245224688207, -62.501035107738197},
+          {164.95191858049108, -62.499993889016636},
+          {164.95190528383307, -62.500000000000242}, join}},
+        {{join, {164.95190528383279, -62.499999999999766},
+          {164.95191722442883, -62.499991540247926},
+          {164.95128233576057, -62.499008762235405}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(pieces, {-1});
+    REQUIRE(curves);
+    const LC_IntersectionDomain restricted{0, 1,
+        LC_Interval::hull(.99999995902180672, .99999996088445187),
+        LC_Interval::hull(1, 1.0000019073486328)};
+    const LC_IntersectionDomain reverse{1, 0, restricted.parameterB, restricted.parameterA};
+    CHECK(curves->certifyIntersection(restricted).outcome == Outcome::Excluded);
+    CHECK(curves->certifyIntersection(reverse).outcome == Outcome::Excluded);
+    const LC_CurveOffsetInternal::BezierBranches crossingPieces{{
+        {{{0, 0}, {.25, 0}, {.75, 0}, {1, 0}}},
+        {{{1, 0}, {.75, 1}, {.25, -1}, {0, 0}}}}};
+    const auto crossing = LC_CurveOffsetInternal::makePieceCurves(crossingPieces, {-1});
+    REQUIRE(crossing);
+    RS_Vector a, b, derivative;
+    REQUIRE(crossing->evaluate(0, .5, a, derivative));
+    REQUIRE(crossing->evaluate(1, 1.5, b, derivative));
+    CHECK(a.x == b.x);
+    CHECK(a.y == b.y);
+    const LC_IntersectionDomain box{0, 1, LC_Interval::hull(.49, .51),
+                                    LC_Interval::hull(1.49, 1.51)};
+    CHECK(crossing->certifyIntersection(box).outcome == Outcome::Unavailable);
 }
 
-RS_Spline quarterCircle(const RS_Vector& center = RS_Vector{0.0, 0.0}, const double r = 1.0) {
-    return makeSpline(2, {center + RS_Vector{r, 0.0}, center + RS_Vector{r, r}, center + RS_Vector{0.0, r}},
-                      {0, 0, 0, 1, 1, 1}, {1.0, std::sqrt(0.5), 1.0});
-}
+TEST_CASE("Materialized asymmetric cusp retains the actual endpoint direction",
+          "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{186.60245377590351, -50.000050000000009};
+    const LC_CurveOffsetInternal::BezierBranches pieces{{
+        {{{186.60245391119801, -50.00005034011896},
+          {186.60245379357156, -50.000049997507531}, join, join}},
+        {{join, {186.60245377590348, -50.000050000000009},
+          {186.60245378689606, -50.000049985945267},
+          {186.60245354899911, -50.000049712772039}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(pieces, {-1});
+    REQUIRE(curves);
+    const LC_IntersectionDomain local{0, 1, LC_Interval::hull(.99999999953433871, 1),
+                                      LC_Interval::hull(1, 1.00000762939453125)};
+    const LC_IntersectionDomain reverse{1, 0, local.parameterB, local.parameterA};
+    CHECK(curves->certifyIntersection(local).outcome == Outcome::Excluded);
+    CHECK(curves->certifyIntersection(reverse).outcome == Outcome::Excluded);
+    const LC_IntersectionDomain whole{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(1, 2)};
+    CHECK(curves->certifyIntersection(whole).outcome == Outcome::Unavailable);
 
-// A cubic with an inflection.
-RS_Spline sCurve(const RS_Vector& shift = RS_Vector{0.0, 0.0}) {
-    return makeSpline(3, {shift + RS_Vector{0, 0}, shift + RS_Vector{4, 6}, shift + RS_Vector{8, -6},
-                          shift + RS_Vector{12, 0}},
-                      {0, 0, 0, 0, 1, 1, 1, 1});
-}
-
-LC_CurveOffsetGeometryResult offsetToSide(const RS_Entity& source, const LC_CurveOffsetSide side,
-                                          const double distance) {
-    const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(source, distance);
-    return LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeSideRequest(side, distance), options,
-                                               LC_CurveOffset::makeDirectSourceBudget());
-}
-
-LC_CurveOffsetGeometryResult offsetTowards(const RS_Entity& source, const RS_Vector& point, const double distance) {
-    const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(source, distance);
-    return LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeDirectionRequest(point, distance),
-                                               options, LC_CurveOffset::makeDirectSourceBudget());
-}
-
-using EvalFn = std::function<bool(double, LC_CurveEvaluationSide, LC_CurveJet&)>;
-
-EvalFn evaluator(const RS_Spline& s) {
-    return [&s](double t, LC_CurveEvaluationSide side, LC_CurveJet& jet) { return s.tryEvaluateJet(t, side, jet); };
-}
-
-EvalFn evaluator(const LC_SplinePoints& s) {
-    return [&s](double t, LC_CurveEvaluationSide side, LC_CurveJet& jet) { return s.tryEvaluateJet(t, side, jet); };
-}
-
-RS_Vector bezierAt(const std::array<RS_Vector, 4>& b, const double s) {
-    const double r = 1.0 - s;
-    return b[0] * (r * r * r) + b[1] * (3.0 * r * r * s) + b[2] * (3.0 * r * s * s) + b[3] * (s * s * s);
-}
-
-/** The exact offset C + d N at t. */
-RS_Vector exactOffset(const EvalFn& eval, const double t, const LC_CurveEvaluationSide side, const double d) {
-    LC_CurveJet c;
-    REQUIRE(eval(t, side, c));
-    return c.point + RS_Vector{-c.first.y, c.first.x} / c.first.magnitude() * d;
-}
-
-/**
- * The largest distance between the pieces and the exact offset C + d N at the
- * same source parameter, at samples the fitter never used, and between a round
- * corner's arc and its circle of radius |d| about the corner; also checks the
- * pieces are contiguous and follow the source parameter, and that each branch
- * starts where the previous one ends (at a cusp), unless that one ends at a
- * corner that turns towards the offset. A stall, or a stretch of the source
- * that stands still, may leave a gap in the parameter, over which the exact
- * offset, from either side of the gap, moves no more than @p stall; a round
- * corner may span a gap of any size.
- */
-double maxDeviation(const LC_CurveOffsetGeometryResult& result, const EvalFn& eval, const double stall = 0.0) {
-    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-    REQUIRE_FALSE(result.branches.empty());
-    double worst = 0.0;
-    double previousT1 = result.branches.front().cubicPieces.front().provenance.sourceT0;
-    const LC_OffsetCubicPiece* previous = nullptr;
-    const LC_OffsetBranch* before = nullptr;
-    bool corner = false; // since the last piece that follows the source
-    for (const LC_OffsetBranch& branch : result.branches) {
-    REQUIRE_FALSE(branch.cubicPieces.empty());
-    const bool overlap = before != nullptr && before->endEnd == LC_OffsetBranchEnd::Kink;
-    corner = corner || overlap;
-    for (size_t i = 0; i < branch.cubicPieces.size(); ++i) {
-        const LC_OffsetCubicPiece& piece = branch.cubicPieces[i];
-        const auto& p = piece.provenance;
-        CHECK(p.signedDistance == result.signedDistance);
-        if (previous != nullptr && !(overlap && i == 0)) {
-            CHECK(piece.bezier[0] == previous->bezier[3]);
-        }
-        previous = &piece;
-        if (p.arcCentre.valid) {
-            for (int k = 0; k <= 37; ++k) {
-                const double r = bezierAt(piece.bezier, k / 37.0).distanceTo(p.arcCentre);
-                worst = std::max(worst, std::abs(r - std::abs(p.signedDistance)));
-            }
-            corner = true;
-            continue;
-        }
-        CHECK(p.sourceT0 < p.sourceT1);
-        if (p.sourceT0 != previousT1) {
-            CHECK(p.sourceT0 > previousT1);
-            if (!corner) {
-                CHECK(exactOffset(eval, previousT1, LC_CurveEvaluationSide::Left, p.signedDistance)
-                          .distanceTo(exactOffset(eval, p.sourceT0, LC_CurveEvaluationSide::Right,
-                                                  p.signedDistance)) <= stall);
+    const LC_CurveOffsetInternal::BezierBranches crossingPieces{{
+        {{{0, -3}, {1, 1}, {0, 0}, {0, 0}}},
+        {{{0, 0}, {0, .25}, {1, -1.25}, {0, 3}}}}};
+    const auto crossing = LC_CurveOffsetInternal::makePieceCurves(crossingPieces, {-1});
+    REQUIRE(crossing);
+    RS_Vector a, b, derivative;
+    REQUIRE(crossing->evaluate(0, .5, a, derivative));
+    REQUIRE(crossing->evaluate(1, 1.5, b, derivative));
+    CHECK(a.x == b.x);
+    CHECK(a.y == b.y);
+    const LC_IntersectionDomain box{0, 1, LC_Interval::hull(.49, .51),
+                                    LC_Interval::hull(1.49, 1.51)};
+    CHECK(crossing->certifyIntersection(box).outcome == Outcome::Unavailable);
+    for (double scale : {.25, 1., 8.}) {
+        for (double sign : {-1., 1.}) {
+            for (bool swap : {false, true}) {
+                auto transformed = crossingPieces;
+                for (auto& branch : transformed) for (auto& piece : branch) for (auto& point : piece) {
+                    const double x = point.x, y = point.y;
+                    point.x = 16. + sign * scale * (swap ? y : x);
+                    point.y = -8. + scale * (swap ? x : y);
+                }
+                const auto mapped = LC_CurveOffsetInternal::makePieceCurves(transformed, {-1});
+                REQUIRE(mapped);
+                REQUIRE(mapped->evaluate(0, .5, a, derivative));
+                REQUIRE(mapped->evaluate(1, 1.5, b, derivative));
+                CHECK(a.x == b.x);
+                CHECK(a.y == b.y);
+                CHECK(mapped->certifyIntersection(box).outcome == Outcome::Unavailable);
             }
         }
-        corner = false;
-        previousT1 = p.sourceT1;
-        for (int k = 0; k <= 37; ++k) {
-            const double s = k / 37.0;
-            const double t = p.sourceT0 + s * (p.sourceT1 - p.sourceT0);
-            LC_CurveJet c;
-            const auto side = (k == 0) ? LC_CurveEvaluationSide::Right
-                              : (k == 37) ? LC_CurveEvaluationSide::Left
-                                          : LC_CurveEvaluationSide::Interior;
-            REQUIRE(eval(t, side, c));
-            const RS_Vector n = RS_Vector{-c.first.y, c.first.x} / c.first.magnitude();
-            const RS_Vector exact = c.point + n * p.signedDistance;
-            worst = std::max(worst, bezierAt(piece.bezier, s).distanceTo(exact));
-        }
     }
-    before = &branch;
-    }
-    return worst;
 }
 
-} // namespace
+TEST_CASE("Materialized cusp exclusion narrows directions to the requested box",
+          "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{-86.602539512418474, -49.999999499999994};
+    const LC_CurveOffsetInternal::BezierBranches pieces{{
+        {{{-86.602539514696417, -49.999999493691895},
+          {-86.602539512818566, -49.999999500022831}, join, join}},
+        {{join, join, {-86.602539512638288, -49.999999500335065},
+          {-86.602539508094466, -49.999999505126802}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(pieces, {-1});
+    REQUIRE(curves);
+    const LC_IntersectionDomain local{0, 1, LC_Interval::hull(.99999999976716936, 1),
+                                      LC_Interval::hull(1, 1.0000152587890625)};
+    const LC_IntersectionDomain reverse{1, 0, local.parameterB, local.parameterA};
+    CHECK(curves->certifyIntersection(local).outcome == Outcome::Excluded);
+    CHECK(curves->certifyIntersection(reverse).outcome == Outcome::Excluded);
+    const LC_IntersectionDomain whole{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(1, 2)};
+    CHECK(curves->certifyIntersection(whole).outcome == Outcome::Unavailable);
 
-TEST_CASE("Default and partial requests are rejected before any evaluation",
-          "[curve-offset][direct][validation]") {
-    const RS_Spline source = sCurve();
-    const LC_CurveOffsetOptions good = LC_CurveOffset::makeDirectOptions(source, 1.0);
-    const LC_CurveOffsetRequest request = LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0);
-    const LC_OffsetSourceBudget budget = LC_CurveOffset::makeDirectSourceBudget();
-    REQUIRE(LC_CurveOffset::buildDirectBranches(source, request, good, budget).status == LC_CurveOffsetStatus::Ok);
+    const LC_CurveOffsetInternal::BezierBranches crossingPieces{{
+        {{{0, -3}, {1, 1}, {0, 0}, {0, 0}}},
+        {{{0, 0}, {0, 0}, {1, -1}, {0, 3}}}}};
+    const auto crossing = LC_CurveOffsetInternal::makePieceCurves(crossingPieces, {-1});
+    REQUIRE(crossing);
+    RS_Vector a, b, derivative;
+    REQUIRE(crossing->evaluate(0, .5, a, derivative));
+    REQUIRE(crossing->evaluate(1, 1.5, b, derivative));
+    CHECK(a.x == b.x);
+    CHECK(a.y == b.y);
+    const LC_IntersectionDomain crossingBox{0, 1, LC_Interval::hull(.49, .51),
+                                            LC_Interval::hull(1.49, 1.51)};
+    const LC_IntersectionDomain crossingReverse{1, 0, crossingBox.parameterB, crossingBox.parameterA};
+    CHECK(crossing->certifyIntersection(crossingBox).outcome == Outcome::Unavailable);
+    CHECK(crossing->certifyIntersection(crossingReverse).outcome == Outcome::Unavailable);
+}
 
-    // every default is a sentinel that fails, never a silent zero tolerance or open cap
-    CHECK(LC_CurveOffset::buildDirectBranches(source, request, LC_CurveOffsetOptions{}, budget).status ==
-          LC_CurveOffsetStatus::InvalidRequest);
-    CHECK(LC_CurveOffset::buildDirectBranches(source, request, good, LC_OffsetSourceBudget{}).status ==
-          LC_CurveOffsetStatus::InvalidRequest);
-    CHECK(LC_CurveOffset::buildDirectBranches(source, LC_CurveOffsetRequest{}, good, budget).status ==
-          LC_CurveOffsetStatus::InvalidDistance);
+TEST_CASE("Materialized closed pair considers both joins without hiding crossings",
+          "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const LC_CurveOffsetInternal::BezierBranches closed{{
+        {{{0.84850692395510485, 0}, {0.28314153378821894, 0.010663327812672721},
+          {-0.28314153378782358, 0.010663327812667853}, {-0.84850692395470984, 0}}},
+        {{{-0.84850692395470984, 0}, {-0.28314153378782103, -0.010663327812667815},
+          {0.28314153378821649, -0.010663327812672865}, {0.84850692395510485, 0}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(closed, {0});
+    REQUIRE(curves);
+    const LC_IntersectionDomain closing{0, 1, LC_Interval::hull(0, 0.00000005960464478),
+                                        LC_Interval::hull(1.99999994039535522, 2)};
+    const LC_IntersectionDomain closingReversed{1, 0, closing.parameterB, closing.parameterA};
+    CHECK(curves->certifyIntersection(closing).outcome == Outcome::Excluded);
+    CHECK(curves->certifyIntersection(closingReversed).outcome == Outcome::Excluded);
+    const LC_IntersectionDomain whole{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(1, 2)};
+    CHECK(curves->certifyIntersection(whole).outcome == Outcome::Unavailable);
 
-    LC_CurveOffsetOptions partial = good;
-    partial.tolerance.fit = std::nan("");
-    CHECK(LC_CurveOffset::buildDirectBranches(source, request, partial, budget).status ==
-          LC_CurveOffsetStatus::InvalidRequest);
-    partial = good;
-    partial.maxSamples = 0;
-    CHECK(LC_CurveOffset::buildDirectBranches(source, request, partial, budget).status ==
-          LC_CurveOffsetStatus::InvalidRequest);
-    partial = good;
-    partial.mode = LC_CurveOffsetMode::RegionBoundary; // an open curve encloses no region
-    CHECK(LC_CurveOffset::buildDirectBranches(source, request, partial, budget).status ==
-          LC_CurveOffsetStatus::InvalidSource);
+    const LC_CurveOffsetInternal::BezierBranches crossed{{
+        {{{0, 0}, {0, 0}, {1, 0}, {1, 0}}},
+        {{{1, 0}, {1, 1}, {0, -1}, {0, 0}}}}};
+    const auto crossing = LC_CurveOffsetInternal::makePieceCurves(crossed, {0});
+    REQUIRE(crossing);
+    RS_Vector a, b, derivative;
+    REQUIRE(crossing->evaluate(0, .5, a, derivative));
+    REQUIRE(crossing->evaluate(1, 1.5, b, derivative));
+    CHECK(a.x == b.x);
+    CHECK(a.y == b.y);
+    const LC_IntersectionDomain crossingBox{0, 1, LC_Interval::hull(.499999, .500001),
+                                            LC_Interval::hull(1.499999, 1.500001)};
+    const LC_IntersectionDomain crossingReversed{1, 0, crossingBox.parameterB, crossingBox.parameterA};
+    CHECK(crossing->certifyIntersection(whole).outcome == Outcome::Unavailable);
+    CHECK(crossing->certifyIntersection(crossingBox).outcome == Outcome::Unavailable);
+    CHECK(crossing->certifyIntersection(crossingReversed).outcome == Outcome::Unavailable);
+}
 
-    for (const double bad : {0.0, -1.0, std::nan(""), std::numeric_limits<double>::infinity()}) {
-        CHECK(LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, bad),
-                                                  good, budget)
-                  .status == LC_CurveOffsetStatus::InvalidDistance);
+TEST_CASE("Materialized Bezier adapter orders branch parameters", "[curve-offset][topology][materialized]") {
+    const LC_CurveOffsetInternal::BezierBranches branches{
+        {{{{0, 0}, {1, 0}, {2, 0}, {3, 0}}}, {{{3, 0}, {3, 1}, {3, 2}, {3, 3}}}},
+        {{{{3, 3}, {4, 3}, {5, 3}, {6, 3}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(branches, {1, -1});
+    REQUIRE(curves);
+    REQUIRE(curves->branchCount() == 2);
+    REQUIRE(curves->segments().size() == 3);
+    CHECK(curves->segments()[0].branch == 0);
+    CHECK(curves->segments()[0].t0 == 0);
+    CHECK(curves->segments()[0].t1 == 1);
+    CHECK(curves->segments()[1].branch == 0);
+    CHECK(curves->segments()[1].t0 == 1);
+    CHECK(curves->segments()[1].t1 == 2);
+    CHECK(curves->segments()[2].branch == 1);
+    CHECK(curves->segments()[2].t0 == 0);
+    CHECK(curves->segments()[2].t1 == 1);
+    CHECK(curves->next(0) == 1);
+    CHECK(curves->next(1) == -1);
+
+    RS_Vector point, derivative;
+    REQUIRE(curves->evaluate(1, 1.25, point, derivative));
+    CHECK(point.x == Approx(3));
+    CHECK(point.y == Approx(.75));
+    CHECK(derivative.x == Approx(0));
+    CHECK(derivative.y == Approx(3));
+    LC_Interval x, y, dx, dy;
+    REQUIRE(curves->bound(1, 1.25, 1.75, x, y, dx, dy));
+    CHECK(x.contains(3));
+    CHECK(y.contains(.75));
+    CHECK(y.contains(2.25));
+    CHECK(dx.contains(0));
+    CHECK(dy.contains(3));
+
+    const auto straight = [](const RS_Vector& a, const RS_Vector& b) {
+        return std::array<RS_Vector, 4>{{a, a + (b - a) / 3.0, a + (b - a) * (2.0 / 3.0), b}};
+    };
+    const auto crossing = LC_CurveOffsetInternal::makePieceCurves(
+        {{straight({0, 0}, {2, 2}), straight({2, 2}, {0, 2}), straight({0, 2}, {2, 0})}}, {-1});
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-8;
+    const LC_IntersectionResult result = findIntersections(*crossing, options);
+    REQUIRE(result.status == LC_IntersectionStatus::Ok);
+    REQUIRE(result.intersections.size() == 1);
+    CHECK(result.intersections[0].parameterA == Approx(.5).margin(1e-6));
+    CHECK(result.intersections[0].parameterB == Approx(2.5).margin(1e-6));
+    CHECK(result.intersections[0].point.distanceTo({1, 1}) < 1e-6);
+}
+
+TEST_CASE("Materialized cusp exclusion requires separated Bezier directions", "[curve-offset][topology][materialized]") {
+    const RS_Vector join{0.22509823218728275, 0.94055078897614952};
+    const LC_CurveOffsetInternal::BezierBranches branches{
+        {{{{0.22486931160331847, 0.94073008928991197},
+           {0.22502119615931856, 0.94060984482750365}, join, join}}},
+        {{{join, join, {0.22502898764663537, 0.94060387027748715},
+           {0.22488868693287323, 0.94070803938803738}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(branches, {1, -1});
+    const LC_IntersectionDomain domain{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(0, 1)};
+    const auto leaf = curves->certifyInjective(0, domain.parameterA);
+    CHECK(leaf.available);
+    RS_Vector endpoint, endpointDerivative;
+    REQUIRE(curves->evaluate(0, 1, endpoint, endpointDerivative));
+    CHECK(endpointDerivative.x == 0);
+    CHECK(endpointDerivative.y == 0);
+    const LC_CurveOffsetInternal::BezierBranches degenerate{{{{{0, 0}, {0, 0}, {0, 0}, {0, 0}}}},
+                                                             {{{{0, 0}, {1, 0}, {-1, 0}, {0, 0}}}}};
+    const auto noninjective = LC_CurveOffsetInternal::makePieceCurves(degenerate, {-1, -1});
+    CHECK_FALSE(noninjective->certifyInjective(0, LC_Interval::hull(0, 1)).available);
+    CHECK_FALSE(noninjective->certifyInjective(1, LC_Interval::hull(0, 1)).available);
+    const auto certificate = curves->certifyIntersection(domain);
+    CHECK(certificate.outcome == LC_AnalyticIntersectionCertificate::Outcome::Excluded);
+    CHECK(certificate.proof == LC_IntersectionProof::AnalyticExclusion);
+    for (const double sign : {-1.0, 1.0}) {
+        auto transformed = branches;
+        for (auto& branch : transformed) {
+            for (auto& piece : branch) {
+                for (auto& point : piece) {
+                    point = {sign * 2.0 * point.x + 4.0, 3.0 * point.y - 5.0};
+                }
+            }
+        }
+        const auto reflected = LC_CurveOffsetInternal::makePieceCurves(transformed, {1, -1});
+        CHECK(reflected->certifyInjective(0, domain.parameterA).available);
+        CHECK(reflected->certifyIntersection(domain).outcome == LC_AnalyticIntersectionCertificate::Outcome::Excluded);
     }
-    // a direction request needs a direction point
-    CHECK(LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeDirectionRequest(RS_Vector{false}, 1.0),
-                                              good, budget)
-              .status == LC_CurveOffsetStatus::InvalidRequest);
-    // the factory refuses what has no finite scale
-    CHECK(std::isnan(LC_CurveOffset::makeDirectOptions(source, 0.0).tolerance.fit));
-    CHECK(std::isnan(LC_CurveOffset::makeDirectOptions(source, std::nan("")).tolerance.fit));
+    const LC_IntersectionDomain reversed{1, 0, LC_Interval::hull(0, 1), LC_Interval::hull(0, 1)};
+    CHECK(curves->certifyIntersection(reversed).outcome == LC_AnalyticIntersectionCertificate::Outcome::Excluded);
+    const LC_IntersectionDomain outside{0, 1, LC_Interval::hull(-.1, 1), LC_Interval::hull(0, 1)};
+    CHECK(curves->certifyIntersection(outside).outcome == LC_AnalyticIntersectionCertificate::Outcome::Unavailable);
+    const auto unjoined = LC_CurveOffsetInternal::makePieceCurves(branches, {-1, -1});
+    CHECK(unjoined->certifyIntersection(domain).outcome == LC_AnalyticIntersectionCertificate::Outcome::Unavailable);
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-8;
+    options.strict = true;
+    const auto cusp = findIntersections(*curves, options);
+    CHECK(cusp.status == LC_IntersectionStatus::Ok);
+    CHECK(cusp.intersections.empty());
+    CHECK(cusp.work.certificateBoxPairs > 0);
+    CHECK(cusp.work.totalBoxPairs <= options.maxBoxPairs);
+    CHECK(cusp.work.totalBoxPairs == cusp.work.candidateBoxPairs + cusp.work.refinementBoxPairs +
+                                        cusp.work.certificateBoxPairs);
+    REQUIRE(cusp.work.totalBoxPairs > 0);
+    auto limited = options;
+    limited.maxBoxPairs = cusp.work.totalBoxPairs - 1;
+    const auto refused = findIntersections(*curves, limited);
+    CHECK(refused.status == LC_IntersectionStatus::LimitExceeded);
+    CHECK(refused.work.totalBoxPairs <= limited.maxBoxPairs);
 
-    // factory output is deterministic
-    const LC_CurveOffsetOptions again = LC_CurveOffset::makeDirectOptions(source, 1.0);
-    CHECK(again.tolerance.fit == good.tolerance.fit);
-    CHECK(again.tolerance.requestedGeometry == good.tolerance.requestedGeometry);
-    const LC_CurveOffsetTolerances& t = good.tolerance;
-    CHECK(t.evaluation + t.fit + t.nodeMerge == Approx(t.requestedGeometry));
+    const RS_Vector origin{0, 0};
+    const LC_CurveOffsetInternal::BezierBranches crossing{
+        {{{{2, 0}, {1, 0}, origin, origin}}},
+        {{{origin, origin, {1, 1}, {1, -2}}}}};
+    const LC_CurveOffsetInternal::BezierBranches collinear{
+        {{{{2, 0}, {1, 0}, origin, origin}}},
+        {{{origin, origin, {-1, 0}, {-2, 0}}}}};
+    const auto collinearCurves = LC_CurveOffsetInternal::makePieceCurves(collinear, {1, -1});
+    CHECK(collinearCurves->certifyIntersection(domain).outcome == LC_AnalyticIntersectionCertificate::Outcome::Unavailable);
+    const auto crossingCurves = LC_CurveOffsetInternal::makePieceCurves(crossing, {1, -1});
+    // The second piece crosses y=0 again at u=.6 and x=.648, within the first piece's range.
+    RS_Vector point, derivative;
+    REQUIRE(crossingCurves->evaluate(1, .6, point, derivative));
+    CHECK(point.y == Approx(0).margin(1e-14));
+    CHECK(point.x == Approx(.648));
+    CHECK(crossingCurves->certifyIntersection(domain).outcome == LC_AnalyticIntersectionCertificate::Outcome::Unavailable);
+    const auto crossingResult = findIntersections(*crossingCurves, options);
+    CHECK((crossingResult.status != LC_IntersectionStatus::Ok || !crossingResult.intersections.empty()));
+}
+
+TEST_CASE("Materialized join exclusion proves separated restricted factors", "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{185.73651497465946, -50.500000000000007};
+    const LC_CurveOffsetInternal::BezierBranches ellipse{
+        {{{{185.73651590013253, -50.500001647256774},
+           {185.73651498138889, -50.49999999691267},
+           {185.73651497465951, -50.500000000000107}, join}}},
+        {{{join, {185.7365149746594, -50.499999999999908},
+           {185.73651498069788, -50.499999995715804},
+           {185.73651401082978, -50.499998374888435}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(ellipse, {1, -1});
+    const LC_IntersectionDomain restricted{0, 1,
+        LC_Interval::hull(16.99998382048215717 - 16.0, 16.99998382049670909 - 16.0),
+        LC_Interval::hull(17.0029296875 - 17.0, 17.003173828125 - 17.0)};
+    const auto proof = curves->certifyIntersection(restricted);
+    CHECK(proof.outcome == Outcome::Excluded);
+    CHECK(proof.proof == LC_IntersectionProof::AnalyticExclusion);
+    const LC_IntersectionDomain angular{0, 1,
+        LC_Interval::hull(16.99996759361238219 - 16.0, 16.9999675936269341 - 16.0),
+        restricted.parameterB};
+    CHECK(curves->certifyIntersection(angular).outcome == Outcome::Excluded);
+    const LC_IntersectionDomain reversed{1, 0, restricted.parameterB, restricted.parameterA};
+    CHECK(curves->certifyIntersection(reversed).outcome == Outcome::Excluded);
+    LC_CurveOffsetInternal::BezierBranches ordered(1);
+    for (int i = 0; i < 16; ++i) ordered[0].push_back(ellipse[0][0]);
+    ordered[0].push_back(ellipse[0][0]);
+    ordered[0].push_back(ellipse[1][0]);
+    const auto indexed = LC_CurveOffsetInternal::makePieceCurves(ordered, {-1});
+    const LC_IntersectionDomain originalParameters{16, 17,
+        LC_Interval::hull(16.99998382048215717, 16.99998382049670909),
+        LC_Interval::hull(17.0029296875, 17.003173828125)};
+    CHECK(indexed->certifyIntersection(originalParameters).outcome == Outcome::Excluded);
+    for (const int transform : {0, 1, 2, 3}) {
+        auto transformed = ellipse;
+        for (auto& branch : transformed) {
+            for (auto& piece : branch) {
+                for (auto& point : piece) {
+                    if (transform & 1) std::swap(point.x, point.y);
+                    if (transform & 2) point.x = -point.x;
+                }
+            }
+        }
+        const auto mapped = LC_CurveOffsetInternal::makePieceCurves(transformed, {1, -1});
+        CHECK(mapped->certifyIntersection(restricted).outcome == Outcome::Excluded);
+        CHECK(mapped->certifyIntersection(angular).outcome == Outcome::Excluded);
+    }
+    const LC_IntersectionDomain whole{0, 1, LC_Interval::hull(0, 1), LC_Interval::hull(0, 1)};
+    CHECK(curves->certifyIntersection(whole).outcome == Outcome::Unavailable);
+
+    const RS_Vector origin{0, 0};
+    const LC_CurveOffsetInternal::BezierBranches crossing{
+        {{{{-1, 0}, {-2.0 / 3.0, 0}, {-1.0 / 3.0, 0}, origin}}},
+        {{{origin, {1, 1}, {-1, -1}, {-1, 0}}}}};
+    const auto intersecting = LC_CurveOffsetInternal::makePieceCurves(crossing, {1, -1});
+    RS_Vector a, da, b, db;
+    REQUIRE(intersecting->evaluate(0, .875, a, da));
+    REQUIRE(intersecting->evaluate(1, .5, b, db));
+    CHECK(a.distanceTo(b) < 1e-14);
+    CHECK(intersecting->certifyIntersection(whole).outcome == Outcome::Unavailable);
+    const LC_IntersectionDomain crossingBox{0, 1, LC_Interval::hull(.8, .95), LC_Interval::hull(.4, .6)};
+    CHECK(intersecting->certifyIntersection(crossingBox).outcome == Outcome::Unavailable);
+    const LC_IntersectionDomain tightCrossing{0, 1, LC_Interval::hull(.874999, .875001),
+                                               LC_Interval::hull(.499999, .500001)};
+    CHECK(intersecting->certifyIntersection(tightCrossing).outcome == Outcome::Unavailable);
+    const LC_IntersectionDomain separatedBox{0, 1, LC_Interval::hull(.5, 1), LC_Interval::hull(0, .1)};
+    CHECK(intersecting->certifyIntersection(separatedBox).outcome == Outcome::Excluded);
+    const auto unjoined = LC_CurveOffsetInternal::makePieceCurves(crossing, {-1, -1});
+    CHECK(unjoined->certifyIntersection(separatedBox).outcome == Outcome::Unavailable);
+}
+
+TEST_CASE("Restricted join proofs retain constructed second crossings", "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector origin{0, 0};
+    for (const double x : {.125, 1.0, 16.0}) {
+        for (const double y : {.125, 1.0, 128.0}) {
+            for (const double end : {.125, 1.0, 4.0, 7.0}) {
+                for (const int transform : {0, 1, 2, 3}) {
+                    CAPTURE(x, y, end, transform);
+                    LC_CurveOffsetInternal::BezierBranches branches{
+                        {{{{-1, 0}, {-2.0 / 3.0, 0}, {-1.0 / 3.0, 0}, origin}}},
+                        {{{origin, {x, y}, {-x, -y}, {-end, 0}}}}};
+                    for (auto& branch : branches) {
+                        for (auto& piece : branch) {
+                            for (auto& point : piece) {
+                                if (transform & 1) std::swap(point.x, point.y);
+                                if (transform & 2) point.x = -point.x;
+                            }
+                        }
+                    }
+                    const auto curves = LC_CurveOffsetInternal::makePieceCurves(branches, {1, -1});
+                    // At t=.5 the second curve is (-end/8, 0); the first spans [-1, 0].
+                    const double firstParameter = 1.0 - end / 8.0;
+                    RS_Vector a, da, b, db;
+                    REQUIRE(curves->evaluate(0, firstParameter, a, da));
+                    REQUIRE(curves->evaluate(1, .5, b, db));
+                    CHECK(a.distanceTo(b) < 1e-12);
+                    const LC_IntersectionDomain box{0, 1,
+                        LC_Interval::hull(firstParameter - 1e-9, firstParameter + 1e-9),
+                        LC_Interval::hull(.5 - 1e-9, .5 + 1e-9)};
+                    CHECK(curves->certifyIntersection(box).outcome == Outcome::Unavailable);
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("Materialized join proof separates tiny relative displacement", "[curve-offset][topology][materialized]") {
+    using Outcome = LC_AnalyticIntersectionCertificate::Outcome;
+    const RS_Vector join{176.98003589195014, -55.555555555555564};
+    const LC_CurveOffsetInternal::BezierBranches branches{
+        {{{{176.98003790227219, -55.555559094779625},
+           {176.98003590054191, -55.555555551367611},
+           {176.98003589195017, -55.555555555555614}, join}}},
+        {{{join, {176.98003589195011, -55.555555555555507},
+           {176.98003589987286, -55.555555550208801},
+           {176.98003383205318, -55.555552044953522}}}}};
+    const auto curves = LC_CurveOffsetInternal::makePieceCurves(branches, {1, -1});
+    const LC_IntersectionDomain box{0, 1,
+        LC_Interval::hull(15.99931323528289795 - 15.0, 15.99931324273347855 - 15.0),
+        LC_Interval::hull(0, 16.000030517578125 - 16.0)};
+    const auto proof = curves->certifyIntersection(box);
+    CHECK(proof.outcome == Outcome::Excluded);
+    CHECK(proof.proof == LC_IntersectionProof::AnalyticExclusion);
+    const LC_IntersectionDomain reversed{1, 0, box.parameterB, box.parameterA};
+    CHECK(curves->certifyIntersection(reversed).outcome == Outcome::Excluded);
+    for (const int transform : {0, 1, 2, 3}) {
+        auto transformed = branches;
+        for (auto& branch : transformed) {
+            for (auto& piece : branch) {
+                for (auto& point : piece) {
+                    if (transform & 1) std::swap(point.x, point.y);
+                    if (transform & 2) point.x = -point.x;
+                    point.x *= 0x1p-20;
+                    point.y *= 0x1p-20;
+                }
+            }
+        }
+        const auto mapped = LC_CurveOffsetInternal::makePieceCurves(transformed, {1, -1});
+        CHECK(mapped->certifyIntersection(box).outcome == Outcome::Excluded);
+    }
+}
+
+TEST_CASE("Materialized Bezier derivative bounds enclose high-precision values",
+          "[curve-offset][topology][materialized][bounds]") {
+    using High = boost::multiprecision::number<boost::multiprecision::cpp_bin_float<256>>;
+    const std::array<std::array<double, 4>, 5> controls{{
+        {{0x1p54, 1.0, 0x1p54 + 4.0, -3.0}},
+        {{1.0, 0x1p-54, -1.0, 0x1p-100}},
+        {{0x1p-400, -0x1p-450, 0x1p-399, -0x1p-410}},
+        {{1e150, -1e-150, -1e150, 1.0}},
+        {{1e-150, 1e-145, -1e-145, 1e-149}}
+    }};
+    const std::array<std::pair<double, double>, 5> ranges{{
+        {0.0, 0.0}, {.5, .5}, {.125, .125 + 0x1p-40}, {.001, .999}, {1.0, 1.0}
+    }};
+    REQUIRE(High(controls[0][1]) - High(controls[0][0]) != High(controls[0][1] - controls[0][0]));
+    for (const auto& xs : controls) {
+        for (const auto& ys : controls) {
+            LC_CurveOffsetInternal::BezierBranches branches(1);
+            std::array<RS_Vector, 4> piece;
+            for (std::size_t i = 0; i < piece.size(); ++i) piece[i] = {xs[i], ys[i]};
+            branches[0].push_back(piece);
+            const auto curves = LC_CurveOffsetInternal::makePieceCurves(branches, {-1});
+            for (const auto& range : ranges) {
+                CAPTURE(xs, ys, range);
+                LC_Interval x, y, dx, dy;
+                REQUIRE(curves->bound(0, range.first, range.second, x, y, dx, dy));
+                const High first(range.first), last(range.second);
+                const std::array<High, 3> samples{{first, (first + last) / 2, last}};
+                const auto derivative = [](const std::array<double, 4>& c, const High& t) -> High {
+                    const High u = 1 - t;
+                    return 3 * ((High(c[1]) - High(c[0])) * u * u +
+                                2 * (High(c[2]) - High(c[1])) * t * u +
+                                (High(c[3]) - High(c[2])) * t * t);
+                };
+                for (const High& t : samples) {
+                    const High expectedX = derivative(xs, t);
+                    const High expectedY = derivative(ys, t);
+                    CHECK(High(dx.lo()) <= expectedX);
+                    CHECK(High(dx.hi()) >= expectedX);
+                    CHECK(High(dy.lo()) <= expectedY);
+                    CHECK(High(dy.hi()) >= expectedY);
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("Materialized Bezier bounds reject invalid inputs",
+          "[curve-offset][topology][materialized][bounds]") {
+    LC_Interval x, y, dx, dy;
+    const std::array<RS_Vector, 4> valid{{{0, 0}, {1, 2}, {2, 1}, {3, 0}}};
+    LC_CurveOffsetInternal::BezierBranches branches{{valid}};
+    const auto ordinary = LC_CurveOffsetInternal::makePieceCurves(branches, {-1});
+    REQUIRE(ordinary->bound(0, 0, 1, x, y, dx, dy));
+    CHECK_FALSE(ordinary->bound(1, 0, 1, x, y, dx, dy));
+    CHECK_FALSE(ordinary->bound(0, .8, .2, x, y, dx, dy));
+    CHECK_FALSE(ordinary->bound(0, -.1, .5, x, y, dx, dy));
+    CHECK_FALSE(ordinary->bound(0, .5, 1.1, x, y, dx, dy));
+    CHECK_FALSE(ordinary->bound(0, std::numeric_limits<double>::quiet_NaN(), 1, x, y, dx, dy));
+    for (const double invalid : {std::numeric_limits<double>::quiet_NaN(),
+                                 std::numeric_limits<double>::infinity(),
+                                 -std::numeric_limits<double>::infinity()}) {
+        for (std::size_t index = 0; index < valid.size(); ++index) {
+            for (const bool useX : {false, true}) {
+                CAPTURE(invalid, index, useX);
+                auto damaged = valid;
+                if (useX) damaged[index].x = invalid;
+                else damaged[index].y = invalid;
+                LC_CurveOffsetInternal::BezierBranches input{{damaged}};
+                const auto curves = LC_CurveOffsetInternal::makePieceCurves(input, {-1});
+                for (const auto& range : {std::pair{0.0, 0.0}, std::pair{0.0, 1.0}, std::pair{1.0, 1.0}})
+                    CHECK_FALSE(curves->bound(0, range.first, range.second, x, y, dx, dy));
+            }
+        }
+    }
+}
+
+TEST_CASE("Materialized cubic injectivity uses exact root constraints",
+          "[curve-offset][topology][materialized][injectivity]") {
+    using Rational = boost::multiprecision::cpp_rational;
+    const std::array<RS_Vector, 4> cusp{{
+        {4.1999999992000001, 0},
+        {4.1999999991999992, -1.5028605106349777e-14},
+        {4.2000011797215677, 1.7333987927651054e-07},
+        {4.1999964308989668, 7.7517159554625625e-05}
+    }};
+    const auto exactCoefficients = [](const std::array<RS_Vector, 4>& piece, bool useX) {
+        const auto value = [&](std::size_t i) { return Rational(useX ? piece[i].x : piece[i].y); };
+        const Rational d0 = value(1) - value(0);
+        const Rational d1 = value(2) - value(1);
+        const Rational d2 = value(3) - value(2);
+        return std::array<Rational, 3>{{3 * d0, 3 * (d1 - d0), d2 - 2 * d1 + d0}};
+    };
+    const auto x = exactCoefficients(cusp, true), y = exactCoefficients(cusp, false);
+    const Rational denominator = x[1] * y[2] - y[1] * x[2];
+    REQUIRE(denominator != 0);
+    REQUIRE(x[2] != 0);
+    const Rational sum = -(x[0] * y[2] - y[0] * x[2]) / denominator;
+    const Rational product = sum * sum + (x[0] + x[1] * sum) / x[2];
+    CHECK(product < 0); // Two parameters in [0, 1] cannot have this product.
+    const auto cuspCurves = LC_CurveOffsetInternal::makePieceCurves({{cusp}}, {-1});
+    CHECK(cuspCurves->certifyInjective(0, LC_Interval::hull(0, 1)).available);
+    const std::array<RS_Vector, 4> otherEndpoint{{
+        {-4.1999964308989668, 7.7517159554618686e-05},
+        {-4.2000011797215677, 1.7333987926992402e-07},
+        {-4.1999999991999992, -1.5024968573994213e-14},
+        {-4.1999999992000001, -2.449293795499327e-25}
+    }};
+    auto reversedOther = otherEndpoint;
+    std::reverse(reversedOther.begin(), reversedOther.end());
+    const auto rx = exactCoefficients(reversedOther, true), ry = exactCoefficients(reversedOther, false);
+    const Rational reversedDenominator = rx[1] * ry[2] - ry[1] * rx[2];
+    REQUIRE(reversedDenominator != 0);
+    REQUIRE(rx[2] != 0);
+    const Rational reversedSum = -(rx[0] * ry[2] - ry[0] * rx[2]) / reversedDenominator;
+    CHECK(reversedSum * reversedSum + (rx[0] + rx[1] * reversedSum) / rx[2] < 0);
+    const auto otherCurves = LC_CurveOffsetInternal::makePieceCurves({{otherEndpoint}}, {-1});
+    CHECK(otherCurves->certifyInjective(0, LC_Interval::hull(0, 1)).available);
+
+    const std::array<RS_Vector, 4> crossing{{{0, 0}, {-13, -16}, {-26, -16}, {9, 0}}};
+    constexpr std::array<double, 3> scales{{0x1p-12, 1.0, 0x1p12}};
+    for (int scenario = 0; scenario < 72; ++scenario) {
+        const int transform = scenario / 9;
+        const double sx = scales[(scenario / 3) % 3], sy = scales[scenario % 3];
+        CAPTURE(transform, sx, sy);
+        auto piece = crossing;
+        if (transform & 4) std::reverse(piece.begin(), piece.end());
+        for (auto& point : piece) {
+            if (transform & 1) std::swap(point.x, point.y);
+            if (transform & 2) point.x = -point.x;
+            point.x = point.x * sx + 0x1p20;
+            point.y = point.y * sy - 0x1p20;
+        }
+        const auto curves = LC_CurveOffsetInternal::makePieceCurves({{piece}}, {-1});
+        const auto exactPoint = [&](bool useX, const Rational& t) {
+            const Rational u = 1 - t;
+            const auto coordinate = [&](std::size_t i) { return Rational(useX ? piece[i].x : piece[i].y); };
+            return Rational(coordinate(0) * u * u * u + 3 * coordinate(1) * u * u * t +
+                            3 * coordinate(2) * u * t * t + coordinate(3) * t * t * t);
+        };
+        CHECK(exactPoint(true, Rational(1) / 4) == exactPoint(true, Rational(3) / 4));
+        CHECK(exactPoint(false, Rational(1) / 4) == exactPoint(false, Rational(3) / 4));
+        CHECK_FALSE(curves->certifyInjective(0, LC_Interval::hull(0, 1)).available);
+        CHECK(curves->certifyInjective(0, LC_Interval::hull(0, .4)).available);
+        CHECK(curves->certifyInjective(0, LC_Interval::hull(.6, 1)).available);
+    }
+    std::array<RS_Vector, 4> invalid{{{0, 0}, {1, 0}, {2, 0}, {3, 0}}};
+    invalid[1].z = std::numeric_limits<double>::quiet_NaN();
+    auto invalidCurves = LC_CurveOffsetInternal::makePieceCurves({{invalid}}, {-1});
+    CHECK_FALSE(invalidCurves->certifyInjective(0, LC_Interval::hull(0, 1)).available);
+    invalid[1].z = 0;
+    invalid[1].valid = false;
+    invalidCurves = LC_CurveOffsetInternal::makePieceCurves({{invalid}}, {-1});
+    CHECK_FALSE(invalidCurves->certifyInjective(0, LC_Interval::hull(0, 1)).available);
 }
 
 TEST_CASE("A straight source offsets exactly to either side", "[curve-offset][direct]") {
@@ -245,28 +631,262 @@ TEST_CASE("A straight source offsets exactly to either side", "[curve-offset][di
     }
 }
 
-TEST_CASE("A parabola's offset follows its exact normals", "[curve-offset][direct]") {
-    // B(u) = (10u, 20u(1-u)) turns clockwise, tightest at its apex: radius 2.5.
-    const LC_SplinePoints parabola = fromControlPoints({{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}});
-    for (const double distance : {0.5, 2.0}) {
-        for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-            const LC_CurveOffsetGeometryResult result = offsetToSide(parabola, side, distance);
-            const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(parabola, distance);
-            INFO("distance " << distance << " side " << static_cast<int>(side));
-            REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-            CHECK(maxDeviation(result, evaluator(parabola)) <= options.tolerance.requestedGeometry);
-            CHECK(result.maxObservedError <= options.tolerance.fit);
+TEST_CASE("Native circles preserve exact normals near inner collapse",
+          "[curve-offset][direct][circle][oracle]") {
+    const RS_Circle source{nullptr, RS_CircleData{{5.0, -2.0}, 2.0}};
+    const EvalFn exactCircle = [data = source.getData()](const double parameter, LC_CurveEvaluationSide,
+                                                         LC_CurveJet& jet) {
+        const double angle = M_PI_4 + parameter;
+        jet.point = data.center + RS_Vector{std::cos(angle), std::sin(angle)} * data.radius;
+        jet.first = RS_Vector{-std::sin(angle), std::cos(angle)} * data.radius;
+        jet.second = RS_Vector{-std::cos(angle), -std::sin(angle)} * data.radius;
+        return true;
+    };
+
+    for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+        CAPTURE(side);
+        const double distance = 1.9;
+        const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+        const auto result = LC_CurveOffset::buildDirectBranches(
+            source, LC_CurveOffset::makeSideRequest(side, distance), options,
+            LC_CurveOffset::makeDirectSourceBudget());
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.branches.size() == 1);
+        CHECK(maxDeviation(result, exactCircle) <= options.tolerance.requestedGeometry);
+    }
+
+    const auto collapseOptions = LC_CurveOffset::makeDirectOptions(source, 2.0);
+    const auto collapsed = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 2.0), collapseOptions,
+        LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(collapsed.branches.empty());
+
+    const double beyondCollapseDistance = 2.1;
+    const auto beyondOptions = LC_CurveOffset::makeDirectOptions(source, beyondCollapseDistance);
+    const auto beyondCollapse = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, beyondCollapseDistance), beyondOptions,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(beyondCollapse.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(beyondCollapse.branches.size() == 1);
+    CHECK(maxDeviation(beyondCollapse, exactCircle) <= beyondOptions.tolerance.requestedGeometry);
+}
+
+TEST_CASE("Zero-radius circles are refused without offset geometry",
+          "[curve-offset][direct][circle][refusal]") {
+    const RS_Circle source{nullptr, RS_CircleData{{2.0, -3.0}, 0.0}};
+    CHECK_FALSE(source.getData().isValid());
+    CHECK_FALSE(LC_OffsetSourceGeometry::capture(source));
+
+    const auto options = LC_CurveOffset::makeDirectOptions(source, 0.25);
+    const auto result = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 0.25), options,
+        LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(result.status != LC_CurveOffsetStatus::Ok);
+    CHECK(result.branches.empty());
+}
+
+TEST_CASE("Native circle offsets preserve exact normals across scale and translation",
+          "[curve-offset][direct][circle][oracle][scale]") {
+    for (const double scale : {1e-6, 1e-4, 1.0, 1e4, 1e8}) {
+        for (const double translationRatio : {0.0, 1e6}) {
+            const RS_Vector center{translationRatio * scale, -translationRatio * scale};
+            const double radius = 2.0 * scale;
+            const double distance = 0.2 * scale;
+            const RS_Circle source{nullptr, RS_CircleData{center, radius}};
+            CAPTURE(scale, translationRatio);
+            const EvalFn exactCircle = [center, radius](const double parameter,
+                LC_CurveEvaluationSide, LC_CurveJet& jet) {
+                const double angle = M_PI_4 + parameter;
+                jet.point = center + RS_Vector{std::cos(angle), std::sin(angle)} * radius;
+                jet.first = RS_Vector{-std::sin(angle), std::cos(angle)} * radius;
+                jet.second = RS_Vector{-std::cos(angle), -std::sin(angle)} * radius;
+                return true;
+            };
+            const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+            REQUIRE(options.tolerance.requestedGeometry > 0.0);
+            for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+                CAPTURE(side);
+                const auto result = LC_CurveOffset::buildDirectBranches(
+                    source, LC_CurveOffset::makeSideRequest(side, distance), options,
+                    LC_CurveOffset::makeDirectSourceBudget());
+                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+                CHECK(maxDeviation(result, exactCircle) <= options.tolerance.requestedGeometry);
+            }
         }
     }
-    // inside its apex, at the radius of curvature, the offset stops dead at the
-    // centre of curvature (5, 2.5) and runs on
-    const LC_CurveOffsetGeometryResult atRadius = offsetToSide(parabola, LC_CurveOffsetSide::Right, 2.5);
-    REQUIRE(atRadius.status == LC_CurveOffsetStatus::Ok);
-    CHECK(atRadius.branches.size() == 1);
-    const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(parabola, 2.5);
-    CHECK(maxDeviation(atRadius, evaluator(parabola), options.tolerance.nodeMerge) <=
-          options.tolerance.requestedGeometry);
-    CHECK(offsetToSide(parabola, LC_CurveOffsetSide::Left, 3.0).status == LC_CurveOffsetStatus::Ok);
+}
+
+TEST_CASE("Reversed circular arcs follow exact offset normals",
+          "[curve-offset][direct][arc][oracle]") {
+    const RS_ArcData data{{3.0, -4.0}, 4.0, 0.25, 1.5, true};
+    const RS_Arc source{nullptr, data};
+    REQUIRE(data.isValid());
+    const EvalFn exactArc = [data](const double parameter, LC_CurveEvaluationSide, LC_CurveJet& jet) {
+        const double direction = data.reversed ? -1.0 : 1.0;
+        const double angle = data.angle1 + direction * parameter;
+        jet.point = data.center + RS_Vector{std::cos(angle), std::sin(angle)} * data.radius;
+        jet.first = RS_Vector{-std::sin(angle), std::cos(angle)} * (direction * data.radius);
+        jet.second = RS_Vector{-std::cos(angle), -std::sin(angle)} * data.radius;
+        return true;
+    };
+
+    for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+        CAPTURE(side);
+        const double distance = 0.5;
+        const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+        const auto result = LC_CurveOffset::buildDirectBranches(
+            source, LC_CurveOffset::makeSideRequest(side, distance), options,
+            LC_CurveOffset::makeDirectSourceBudget());
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        CHECK(maxDeviation(result, exactArc) <= options.tolerance.requestedGeometry);
+    }
+}
+
+TEST_CASE("Circular arc offsets preserve seam and near-full sweep geometry",
+          "[curve-offset][direct][arc][oracle][sweep]") {
+    for (const double seam : {1e-4, 1e-6, 1e-7, 1e-8}) {
+        const std::array<RS_ArcData, 4> profiles{{
+            {{3.0, -4.0}, 4.0, 2.0 * M_PI - seam, seam, false},
+            {{3.0, -4.0}, 4.0, seam, 2.0 * M_PI - seam, false},
+            {{3.0, -4.0}, 4.0, seam, 2.0 * M_PI - seam, true},
+            {{3.0, -4.0}, 4.0, 2.0 * M_PI - seam, seam, true},
+        }};
+
+        for (std::size_t profileIndex = 0; profileIndex < profiles.size(); ++profileIndex) {
+            const RS_ArcData data = profiles[profileIndex];
+            const RS_Arc source{nullptr, data};
+            CAPTURE(seam, profileIndex, data.angle1, data.angle2, data.reversed);
+            REQUIRE(data.isValid());
+            const EvalFn exactArc = [data](const double parameter, LC_CurveEvaluationSide,
+                                           LC_CurveJet& jet) {
+                const double direction = data.reversed ? -1.0 : 1.0;
+                const double angle = data.angle1 + direction * parameter;
+                jet.point = data.center + RS_Vector{std::cos(angle), std::sin(angle)} * data.radius;
+                jet.first = RS_Vector{-std::sin(angle), std::cos(angle)} * (direction * data.radius);
+                jet.second = RS_Vector{-std::cos(angle), -std::sin(angle)} * data.radius;
+                return true;
+            };
+
+            for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+                CAPTURE(side);
+                constexpr double distance = 0.5;
+                const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+                const auto result = LC_CurveOffset::buildDirectBranches(
+                    source, LC_CurveOffset::makeSideRequest(side, distance), options,
+                    LC_CurveOffset::makeDirectSourceBudget());
+                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+                CHECK(maxDeviation(result, exactArc) <= options.tolerance.requestedGeometry);
+            }
+        }
+    }
+
+    const RS_ArcData belowValidity{{0, 0}, 4.0, 2.0 * M_PI - 4e-9, 4e-9, false};
+    CHECK_FALSE(belowValidity.isValid());
+    const RS_Arc refused{nullptr, belowValidity};
+    CHECK_FALSE(LC_OffsetSourceGeometry::capture(refused));
+}
+
+TEST_CASE("Translated long lines keep exact offset normals at small relative distance",
+          "[curve-offset][direct][line][oracle]") {
+    const RS_LineData data{{1.0e9, -2.0e9}, {1.0e9 + 1000.0, -2.0e9 + 250.0}};
+    const RS_Line source{nullptr, data};
+    const RS_Vector direction = (data.endpoint - data.startpoint) / data.startpoint.distanceTo(data.endpoint);
+    const EvalFn exactLine = [data, direction](const double parameter, LC_CurveEvaluationSide,
+                                               LC_CurveJet& jet) {
+        jet.point = data.startpoint + direction * parameter;
+        jet.first = direction;
+        jet.second = {0.0, 0.0};
+        return true;
+    };
+
+    for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+        CAPTURE(side);
+        const double distance = 0.01;
+        const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+        const auto result = LC_CurveOffset::buildDirectBranches(
+            source, LC_CurveOffset::makeSideRequest(side, distance), options,
+            LC_CurveOffset::makeDirectSourceBudget());
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        CHECK(maxDeviation(result, exactLine) <= options.tolerance.requestedGeometry);
+    }
+}
+
+TEST_CASE("Line offsets retain exact normals across orientation and scale boundaries",
+          "[curve-offset][direct][line][oracle][precision]") {
+    struct Profile {
+        RS_Vector start;
+        RS_Vector end;
+    };
+    const std::array<Profile, 3> profiles{{
+        {{0.0, 0.0}, {10.0, 0.0}},
+        {{0.0, 0.0}, {6.0, 8.0}},
+        {{6.0, 8.0}, {0.0, 0.0}},
+    }};
+
+    for (const double scale : {1e-6, 1e-8, 1.0, 1e8, 1e10}) {
+        for (const double translationRatio : {0.0, 1e6}) {
+            const RS_Vector translation{translationRatio * scale, -translationRatio * scale};
+            for (std::size_t profileIndex = 0; profileIndex < profiles.size(); ++profileIndex) {
+                const RS_LineData data{
+                    profiles[profileIndex].start * scale + translation,
+                    profiles[profileIndex].end * scale + translation};
+                const RS_Line source{nullptr, data};
+                const RS_Vector delta = data.endpoint - data.startpoint;
+                const double length = std::hypot(delta.x, delta.y);
+                REQUIRE(std::isfinite(length));
+                REQUIRE(length > 0.0);
+                const RS_Vector direction = delta / length;
+                const EvalFn exactLine = [data, direction](const double parameter,
+                    LC_CurveEvaluationSide, LC_CurveJet& jet) {
+                    jet.point = data.startpoint + direction * parameter;
+                    jet.first = direction;
+                    jet.second = {0.0, 0.0};
+                    return true;
+                };
+
+                CAPTURE(scale, translationRatio, profileIndex);
+                const double distance = 0.02 * scale;
+                for (const LC_CurveOffsetSide side :
+                     {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+                    CAPTURE(side);
+                    const auto options = LC_CurveOffset::makeDirectOptions(source, distance);
+                    const auto result = LC_CurveOffset::buildDirectBranches(
+                        source, LC_CurveOffset::makeSideRequest(side, distance), options,
+                        LC_CurveOffset::makeDirectSourceBudget());
+                    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+                    REQUIRE(result.branches.size() == 1);
+                    CHECK(result.signedDistance == (side == LC_CurveOffsetSide::Left
+                        ? distance : -distance));
+                    CHECK(maxDeviation(result, exactLine) <= options.tolerance.requestedGeometry);
+                }
+            }
+        }
+    }
+
+    const double largeOrigin = 1e16;
+    const double nextRepresentable = std::nextafter(largeOrigin, std::numeric_limits<double>::infinity());
+    const RS_Line oneUlpLine{nullptr, RS_LineData{{largeOrigin, 0.0}, {nextRepresentable, 0.0}}};
+    const auto oneUlpSource = LC_OffsetSourceGeometry::capture(oneUlpLine);
+    REQUIRE(oneUlpSource);
+    CHECK(oneUlpSource->isWellFormed());
+    const double oneUlpLength = nextRepresentable - largeOrigin;
+    REQUIRE(oneUlpLength > 0.0);
+    for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
+        const double distance = .25;
+        const auto options = LC_CurveOffset::makeDirectOptions(oneUlpLine, distance);
+        const auto result = LC_CurveOffset::buildDirectBranches(
+            oneUlpLine, LC_CurveOffset::makeSideRequest(side, distance), options,
+            LC_CurveOffset::makeDirectSourceBudget());
+        CHECK(result.status == LC_CurveOffsetStatus::InvalidRequest);
+        CHECK(result.branches.empty());
+        CHECK_FALSE(std::isfinite(result.signedDistance));
+    }
+
+    const RS_Line collapsed{nullptr, RS_LineData{{largeOrigin, -1e16}, {largeOrigin + .5, -1e16}}};
+    CHECK_FALSE(LC_OffsetSourceGeometry::capture(collapsed));
+    const RS_Line nonfinite{nullptr, RS_LineData{{0.0, 0.0},
+        {std::numeric_limits<double>::infinity(), 0.0}}};
+    CHECK_FALSE(LC_OffsetSourceGeometry::capture(nonfinite));
 }
 
 TEST_CASE("A circular arc offsets to a concentric arc", "[curve-offset][direct]") {
@@ -413,6 +1033,345 @@ TEST_CASE("A click outside a sharp turn at a closed curve's seam still has a sid
         REQUIRE(side.status == LC_CurveOffsetStatus::Ok);
         CHECK(side.side == LC_CurveOffsetSide::Right); // outside of a counter-clockwise curve
     }
+}
+
+TEST_CASE("Materialized nodes reject demonstrably inconsistent source occurrences", "[curve-offset][topology][materialized]") {
+    const RS_Spline parabola = makeSpline(2, {{-2, 4}, {0, -4}, {2, 4}}, {0, 0, 0, 1, 1, 1});
+    LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(parabola, 1.0);
+    options.nodeIntersections = true;
+    const auto geometry = LC_CurveOffset::buildDirectBranches(
+        parabola, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0), options,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(geometry.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(geometry.intersections.size() == 1);
+    REQUIRE(geometry.intersections.front().kind == LC_ParametricIntersection::Kind::Transverse);
+    REQUIRE(geometry.intersections.front().parameterA != geometry.intersections.front().parameterB);
+    const auto materialize = [&](const LC_CurveOffsetGeometryResult& value) {
+        return LC_CurveOffset::materializeBranches(parabola, value, options,
+                                                   LC_CurveOffset::makeDirectSourceBudget());
+    };
+    const auto original = materialize(geometry);
+    REQUIRE(original.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE_FALSE(original.entities.empty());
+    REQUIRE(original.intersectionDiagnostics.nodeMatchComparisons == 1);
+    REQUIRE(original.sampleUnits > geometry.exactSamples);
+    auto withoutNodes = geometry;
+    withoutNodes.intersections.clear();
+    const auto beforeNodeCheck = materialize(withoutNodes);
+    REQUIRE(beforeNodeCheck.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    REQUIRE(beforeNodeCheck.sampleUnits < original.sampleUnits);
+    CHECK(beforeNodeCheck.intersectionDiagnostics.nodeMatchComparisons == 0);
+    auto limited = options;
+    limited.maxSamples = original.sampleUnits - 1;
+    REQUIRE(limited.maxSamples >= beforeNodeCheck.sampleUnits);
+    const auto refused = LC_CurveOffset::materializeBranches(
+        parabola, geometry, limited, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(refused.entities.empty());
+    CHECK(refused.sampleUnits <= limited.maxSamples);
+    CHECK(materialize(geometry).status == LC_CurveOffsetStatus::Ok);
+
+    constexpr std::size_t extraNodes = 12;
+    auto crowded = geometry;
+    auto unrelated = crowded.intersections.front();
+    unrelated.point += RS_Vector{1000, 1000};
+    crowded.intersections.insert(crowded.intersections.begin(), extraNodes, unrelated);
+    auto matchLimited = options;
+    matchLimited.maxIntersectionPairs = original.intersectionDiagnostics.work.totalBoxPairs + extraNodes;
+    const auto matchRefused = LC_CurveOffset::materializeBranches(
+        parabola, crowded, matchLimited, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(matchRefused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(matchRefused.entities.empty());
+    CHECK(matchRefused.intersectionDiagnostics.status == LC_IntersectionStatus::LimitExceeded);
+    CHECK(matchRefused.intersectionDiagnostics.nodeMatchComparisons == extraNodes);
+    CHECK(matchRefused.intersectionDiagnostics.work.totalBoxPairs +
+              matchRefused.intersectionDiagnostics.nodeMatchComparisons <= matchLimited.maxIntersectionPairs);
+    ++matchLimited.maxIntersectionPairs;
+    const auto matchRecovered = LC_CurveOffset::materializeBranches(
+        parabola, crowded, matchLimited, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(matchRecovered.status == LC_CurveOffsetStatus::Ok);
+    CHECK(matchRecovered.intersectionDiagnostics.nodeMatchComparisons == extraNodes + 1);
+
+    auto swapped = geometry;
+    std::swap(swapped.intersections.front().parameterA, swapped.intersections.front().parameterB);
+    std::swap(swapped.intersections.front().branchA, swapped.intersections.front().branchB);
+    CHECK(materialize(swapped).status == LC_CurveOffsetStatus::Ok);
+
+    for (const bool changeFirst : {true, false}) {
+        auto mismatched = geometry;
+        double& parameter = changeFirst ? mismatched.intersections.front().parameterA
+                                        : mismatched.intersections.front().parameterB;
+        parameter += changeFirst ? .1 : -.1;
+        const auto result = materialize(mismatched);
+        CAPTURE(changeFirst);
+        CHECK(result.status == LC_CurveOffsetStatus::AmbiguousTopology);
+        CHECK(result.entities.empty());
+    }
+    auto outsideDomain = geometry;
+    outsideDomain.intersections.front().parameterA = 2.0;
+    CHECK(materialize(outsideDomain).status == LC_CurveOffsetStatus::AmbiguousTopology);
+
+    auto duplicatedOccurrence = geometry;
+    duplicatedOccurrence.intersections.front().parameterA = duplicatedOccurrence.intersections.front().parameterB;
+    const auto duplicateResult = materialize(duplicatedOccurrence);
+    CHECK(duplicateResult.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(duplicateResult.entities.empty());
+    auto adjacentOccurrence = geometry;
+    adjacentOccurrence.intersections.front().parameterA =
+        std::nextafter(adjacentOccurrence.intersections.front().parameterB,
+                       std::numeric_limits<double>::infinity());
+    const auto adjacentResult = materialize(adjacentOccurrence);
+    CHECK(adjacentResult.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(adjacentResult.entities.empty());
+    auto unavailableOccurrence = geometry;
+    unavailableOccurrence.intersections.front().parameterA = std::numeric_limits<double>::quiet_NaN();
+    unavailableOccurrence.intersections.front().parameterB = std::numeric_limits<double>::quiet_NaN();
+    const auto unavailableResult = materialize(unavailableOccurrence);
+    CHECK(unavailableResult.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(unavailableResult.entities.empty());
+
+    const double compressedDomain = 1e-6;
+    const RS_Spline compressedParabola = makeSpline(
+        2, {{-2, 4}, {0, -4}, {2, 4}},
+        {0, 0, 0, compressedDomain, compressedDomain, compressedDomain});
+    LC_CurveOffsetOptions compressedOptions = LC_CurveOffset::makeDirectOptions(compressedParabola, 1.0);
+    compressedOptions.nodeIntersections = true;
+    const LC_CurveOffsetGeometryResult compressedGeometry = LC_CurveOffset::buildDirectBranches(
+        compressedParabola, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0), compressedOptions,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(compressedGeometry.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(compressedGeometry.intersections.size() == 1);
+    CHECK(std::abs(compressedGeometry.intersections.front().parameterA -
+                   compressedGeometry.intersections.front().parameterB) < 1e-6);
+    LC_CurveJet compressedA;
+    LC_CurveJet compressedB;
+    REQUIRE(compressedParabola.tryEvaluateJet(compressedGeometry.intersections.front().parameterA,
+                                              LC_CurveEvaluationSide::Interior, compressedA));
+    REQUIRE(compressedParabola.tryEvaluateJet(compressedGeometry.intersections.front().parameterB,
+                                              LC_CurveEvaluationSide::Interior, compressedB));
+    CHECK(compressedA.point.distanceTo(compressedB.point) > 1.0);
+    const LC_CurveOffsetMaterializationResult compressedResult = LC_CurveOffset::materializeBranches(
+        compressedParabola, compressedGeometry, compressedOptions, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(compressedResult.status == LC_CurveOffsetStatus::Ok);
+    CHECK_FALSE(compressedResult.entities.empty());
+
+    auto reverseDuplicate = geometry;
+    reverseDuplicate.intersections.front().parameterB = reverseDuplicate.intersections.front().parameterA;
+    const auto reverseDuplicateResult = materialize(reverseDuplicate);
+    CHECK(reverseDuplicateResult.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(reverseDuplicateResult.entities.empty());
+    auto followedByValid = geometry;
+    followedByValid.intersections.insert(followedByValid.intersections.begin(),
+                                         duplicatedOccurrence.intersections.front());
+    const auto recovered = materialize(followedByValid);
+    CHECK(recovered.status == LC_CurveOffsetStatus::Ok);
+    CHECK(recovered.intersectionDiagnostics.nodeMatchComparisons == 2);
+    CHECK(recovered.sampleUnits == original.sampleUnits + 1);
+    auto duplicateLimited = options;
+    duplicateLimited.maxSamples = beforeNodeCheck.sampleUnits;
+    const auto duplicateRefused = LC_CurveOffset::materializeBranches(
+        parabola, duplicatedOccurrence, duplicateLimited, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(duplicateRefused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(duplicateRefused.entities.empty());
+    CHECK(duplicateRefused.sampleUnits <= duplicateLimited.maxSamples);
+}
+
+TEST_CASE("Materialized corner-arc nodes require matching arc provenance",
+          "[curve-offset][topology][materialized][corner-arc]") {
+    const LC_OffsetPolylineData data{{-5, 0}, {2.5, -3}, false,
+        {RS_LineData{{-5, 0}, {0, 0}}, RS_LineData{{0, 0}, {0, 5}},
+         RS_LineData{{0, 5}, {2.5, -3}}}};
+    const LC_OffsetSourceGeometry sourceGeometry{data};
+    auto source = sourceGeometry.makeEntity();
+    REQUIRE(source);
+    LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(*source, 1.0);
+    options.nodeIntersections = true;
+    const LC_CurveOffsetGeometryResult geometry = LC_CurveOffset::buildDirectBranches(
+        *source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Right, 1.0), options,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(geometry.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE_FALSE(geometry.intersections.empty());
+    const auto occurrenceOnCornerArc = [&](const std::size_t branch, const RS_Vector& point) {
+        if (branch >= geometry.branches.size()) return false;
+        for (const LC_OffsetCubicPiece& piece : geometry.branches[branch].cubicPieces) {
+            const LC_OffsetBranchProvenance& provenance = piece.provenance;
+            if (!provenance.arcCentre.valid) continue;
+            const double radius = std::abs(provenance.signedDistance);
+            const double dx = point.x - provenance.arcCentre.x;
+            const double dy = point.y - provenance.arcCentre.y;
+            if (!(radius > 0.0) || std::abs(std::hypot(dx, dy) - radius) > options.tolerance.nodeMerge) continue;
+            const double middle = 0.5 * (provenance.sourceT0 + provenance.sourceT1);
+            const double angle = std::atan2(dy, dx);
+            const double unwrapped = angle + 2.0 * M_PI * std::round((middle - angle) / (2.0 * M_PI));
+            if (unwrapped >= std::min(provenance.sourceT0, provenance.sourceT1) - 1e-8 &&
+                unwrapped <= std::max(provenance.sourceT0, provenance.sourceT1) + 1e-8) return true;
+        }
+        return false;
+    };
+    auto arcNode = geometry.intersections.end();
+    bool arcIsFirstOccurrence = false;
+    for (auto it = geometry.intersections.begin(); it != geometry.intersections.end(); ++it) {
+        if (occurrenceOnCornerArc(it->branchA, it->point)) {
+            arcNode = it;
+            arcIsFirstOccurrence = true;
+            break;
+        }
+        if (occurrenceOnCornerArc(it->branchB, it->point)) {
+            arcNode = it;
+            break;
+        }
+    }
+    REQUIRE(arcNode != geometry.intersections.end());
+    const auto valid = LC_CurveOffset::materializeBranches(
+        *source, geometry, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(valid.status == LC_CurveOffsetStatus::Ok);
+    CHECK_FALSE(valid.entities.empty());
+
+    auto invalidArcOccurrence = geometry;
+    const std::size_t arcNodeIndex = static_cast<std::size_t>(std::distance(geometry.intersections.begin(), arcNode));
+    double& sourceParameter = arcIsFirstOccurrence ? invalidArcOccurrence.intersections[arcNodeIndex].parameterA
+                                                   : invalidArcOccurrence.intersections[arcNodeIndex].parameterB;
+    sourceParameter = 123456.0;
+    const auto refused = LC_CurveOffset::materializeBranches(
+        *source, invalidArcOccurrence, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(refused.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(refused.entities.empty());
+
+    options.mode = LC_CurveOffsetMode::Trimmed;
+    const auto trimmed = LC_CurveOffset::materializeBranches(
+        *source, geometry, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(trimmed.status == LC_CurveOffsetStatus::Ok);
+    CHECK_FALSE(trimmed.entities.empty());
+
+    auto invalidTrimmedArc = geometry;
+    const std::size_t arcBranch = arcIsFirstOccurrence ? arcNode->branchA : arcNode->branchB;
+    const double arcParameter = arcIsFirstOccurrence ? arcNode->parameterA : arcNode->parameterB;
+    bool changedCornerIdentity = false;
+    for (LC_OffsetCubicPiece& piece : invalidTrimmedArc.branches[arcBranch].cubicPieces) {
+        if (piece.provenance.arcCentre.valid && piece.provenance.sourceCornerParameter == arcParameter) {
+            piece.provenance.sourceCornerParameter += 0.125;
+            changedCornerIdentity = true;
+        }
+    }
+    REQUIRE(changedCornerIdentity);
+    const auto refusedTrimmedArc = LC_CurveOffset::materializeBranches(
+        *source, invalidTrimmedArc, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(refusedTrimmedArc.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(refusedTrimmedArc.entities.empty());
+}
+
+TEST_CASE("Trimmed materialized nodes reject inconsistent source occurrences",
+          "[curve-offset][topology][materialized][trimmed]") {
+    const RS_Spline parabola = makeSpline(2, {{-2, 4}, {0, -4}, {2, 4}}, {0, 0, 0, 1, 1, 1});
+    LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(parabola, 1.0);
+    options.nodeIntersections = true;
+    const LC_CurveOffsetRequest request = LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0);
+    const auto geometry = LC_CurveOffset::buildDirectBranches(
+        parabola, request, options, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(geometry.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE_FALSE(geometry.branches.empty());
+    REQUIRE_FALSE(geometry.intersections.empty());
+    // Exercise provenance through a real Trimmed-mode noding and trim pass.
+    options.mode = LC_CurveOffsetMode::Trimmed;
+    const auto valid = LC_CurveOffset::materializeBranches(
+        parabola, geometry, options, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(valid.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE_FALSE(valid.entities.empty());
+
+    for (bool first : {false, true}) {
+        auto forged = geometry;
+        auto& node = forged.intersections.front();
+        (first ? node.parameterA : node.parameterB) = 0.0;
+        const auto invalid = LC_CurveOffset::materializeBranches(
+            parabola, forged, options, LC_CurveOffset::makeDirectSourceBudget());
+        CAPTURE(first);
+        CHECK(invalid.status == LC_CurveOffsetStatus::AmbiguousTopology);
+        CHECK(invalid.entities.empty());
+        REQUIRE(invalid.sampleUnits > geometry.exactSamples);
+        auto exhausted = options;
+        exhausted.maxSamples = invalid.sampleUnits - 1;
+        const auto limited = LC_CurveOffset::materializeBranches(
+            parabola, forged, exhausted, LC_CurveOffset::makeDirectSourceBudget());
+        CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(limited.entities.empty());
+        CHECK(limited.sampleUnits <= exhausted.maxSamples);
+        forged.intersections.push_back(geometry.intersections.front());
+        const auto recovered = LC_CurveOffset::materializeBranches(
+            parabola, forged, options, LC_CurveOffset::makeDirectSourceBudget());
+        CHECK(recovered.status == LC_CurveOffsetStatus::Ok);
+        CHECK_FALSE(recovered.entities.empty());
+    }
+
+    for (bool first : {false, true}) for (bool adjacent : {false, true}) {
+        auto forged = geometry;
+        auto& node = forged.intersections.front();
+        double& changed = first ? node.parameterA : node.parameterB;
+        const double other = first ? node.parameterB : node.parameterA;
+        changed = adjacent ? std::nextafter(other, std::numeric_limits<double>::infinity()) : other + 1e-6;
+        const auto invalid = LC_CurveOffset::materializeBranches(
+            parabola, forged, options, LC_CurveOffset::makeDirectSourceBudget());
+        CAPTURE(first, adjacent);
+        CHECK(invalid.status == LC_CurveOffsetStatus::AmbiguousTopology);
+        CHECK(invalid.entities.empty());
+        auto exhausted = options;
+        REQUIRE(invalid.sampleUnits > geometry.exactSamples);
+        exhausted.maxSamples = invalid.sampleUnits - 1;
+        const auto limited = LC_CurveOffset::materializeBranches(
+            parabola, forged, exhausted, LC_CurveOffset::makeDirectSourceBudget());
+        CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(limited.entities.empty());
+        CHECK(limited.sampleUnits <= exhausted.maxSamples);
+        forged.intersections.push_back(geometry.intersections.front());
+        const auto recovered = LC_CurveOffset::materializeBranches(
+            parabola, forged, options, LC_CurveOffset::makeDirectSourceBudget());
+        CHECK(recovered.status == LC_CurveOffsetStatus::Ok);
+        CHECK_FALSE(recovered.entities.empty());
+    }
+
+    const double compressedDomain = 1e-6;
+    const RS_Spline compressed = makeSpline(2, {{-2, 4}, {0, -4}, {2, 4}},
+        {0, 0, 0, compressedDomain, compressedDomain, compressedDomain});
+    auto compressedOptions = LC_CurveOffset::makeDirectOptions(compressed, 1.0);
+    compressedOptions.nodeIntersections = true;
+    const auto compressedGeometry = LC_CurveOffset::buildDirectBranches(
+        compressed, request, compressedOptions, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(compressedGeometry.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(compressedGeometry.intersections.size() == 1);
+    CHECK(std::abs(compressedGeometry.intersections.front().parameterA -
+                   compressedGeometry.intersections.front().parameterB) < compressedDomain);
+    LC_CurveJet compressedA;
+    LC_CurveJet compressedB;
+    REQUIRE(compressed.tryEvaluateJet(compressedGeometry.intersections.front().parameterA,
+                                      LC_CurveEvaluationSide::Interior, compressedA));
+    REQUIRE(compressed.tryEvaluateJet(compressedGeometry.intersections.front().parameterB,
+                                      LC_CurveEvaluationSide::Interior, compressedB));
+    CHECK(compressedA.point.distanceTo(compressedB.point) > 1.0);
+    compressedOptions.mode = LC_CurveOffsetMode::Trimmed;
+    const auto compressedValid = LC_CurveOffset::materializeBranches(
+        compressed, compressedGeometry, compressedOptions, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(compressedValid.status == LC_CurveOffsetStatus::Ok);
+    CHECK_FALSE(compressedValid.entities.empty());
+
+    auto wrongBranch = geometry;
+    for (LC_OffsetBranch& branch : wrongBranch.branches) {
+        for (LC_OffsetCubicPiece& piece : branch.cubicPieces) {
+            piece.provenance.nodingBranch = std::numeric_limits<std::size_t>::max();
+        }
+    }
+    const auto wrongBranchResult = LC_CurveOffset::materializeBranches(
+        parabola, wrongBranch, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(wrongBranchResult.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(wrongBranchResult.entities.empty());
+
+    auto unavailable = geometry;
+    for (auto& node : unavailable.intersections) {
+        node.parameterA = std::numeric_limits<double>::quiet_NaN();
+        node.parameterB = std::numeric_limits<double>::quiet_NaN();
+    }
+    const auto refused = LC_CurveOffset::materializeBranches(
+        parabola, unavailable, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(refused.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(refused.entities.empty());
 }
 
 TEST_CASE("The sample limit counts every branch of a cusped offset", "[curve-offset][direct][cusp]") {
@@ -589,18 +1548,6 @@ TEST_CASE("Piece counts at the default tolerance", "[curve-offset][direct][calib
         CHECK(sPieces < 200);
     }
 }
-
-// ---------------------------------------------------------------------------
-// Materialization (D1b)
-// ---------------------------------------------------------------------------
-namespace {
-LC_CurveOffsetMaterializationResult materialize(const RS_Entity& source, const LC_CurveOffsetSide side,
-                                                const double distance,
-                                                const LC_OffsetSourceBudget budget = LC_CurveOffset::makeDirectSourceBudget()) {
-    return LC_CurveOffset::createEntities(source, LC_CurveOffset::makeSideRequest(side, distance),
-                                          LC_CurveOffset::makeDirectOptions(source, distance), budget);
-}
-} // namespace
 
 TEST_CASE("A branch materializes as one cubic spline whose spans are its validated pieces",
           "[curve-offset][direct][materialize]") {
@@ -793,22 +1740,6 @@ TEST_CASE("Offsets of 20-control-point cubics, timed", "[.benchmark]") {
         }
     }
 }
-
-// ---------------------------------------------------------------------------
-// Cusp branches (D2)
-// ---------------------------------------------------------------------------
-namespace {
-/** y = x^2 on [-2, 2], at x = 4t - 2: radius of curvature (1 + 4x^2)^(3/2) / 2, 0.5 at the vertex. */
-RS_Spline unitParabola() {
-    return makeSpline(2, {{-2, 4}, {0, -4}, {2, 4}}, {0, 0, 0, 1, 1, 1});
-}
-
-/** Where the radius of y = x^2 equals d, as parameters of unitParabola(): its cusps inside. */
-std::array<double, 2> parabolaCusps(const double d) {
-    const double x = std::sqrt((std::cbrt(4.0 * d * d) - 1.0) / 4.0);
-    return {(2.0 - x) / 4.0, (2.0 + x) / 4.0};
-}
-} // namespace
 
 TEST_CASE("Inside its radius of curvature the offset is one branch; past it, it splits at the cusps",
           "[curve-offset][cusp]") {
@@ -1031,21 +1962,6 @@ TEST_CASE("A closed source's cusped offset is a cycle of open branches", "[curve
     }
 }
 
-namespace {
-/** A branch of one straight cubic piece from @p from to @p to. */
-LC_OffsetBranch straightBranch(const RS_Vector& from, const RS_Vector& to, const bool reversed,
-                               const LC_OffsetBranchEnd startEnd, const LC_OffsetBranchEnd endEnd) {
-    LC_OffsetCubicPiece piece;
-    piece.bezier = {from, from + (to - from) / 3.0, from + (to - from) * (2.0 / 3.0), to};
-    LC_OffsetBranch branch;
-    branch.cubicPieces.push_back(piece);
-    branch.reversed = reversed;
-    branch.startEnd = startEnd;
-    branch.endEnd = endEnd;
-    return branch;
-}
-} // namespace
-
 TEST_CASE("A tiny reversed branch at an end of a closed chain collapses across the seam",
           "[curve-offset][cusp][closed]") {
     // The branches of a closed source's offset are a ring: the one after the
@@ -1157,167 +2073,6 @@ TEST_CASE("A closed source's branches are joined and collapsed around their ring
         }
     }
 }
-
-// ---------------------------------------------------------------------------
-// Hyperbolas
-// ---------------------------------------------------------------------------
-namespace {
-/**
- * A hyperbola's exact jet, written here from its definition rather than taken
- * from the engine's adapter: centre + R (s a cosh t, b sinh t), R the rotation
- * onto the major axis, s = -1 on the left branch.
- */
-EvalFn hyperbolaEvaluator(const LC_HyperbolaData& d) {
-    return [d](const double t, LC_CurveEvaluationSide, LC_CurveJet& jet) {
-        const double a = d.majorP.magnitude();
-        const double b = a * d.ratio;
-        const double s = d.reversed ? -1.0 : 1.0;
-        const double angle = d.majorP.angle();
-        const auto world = [&](const double x, const double y) { return RS_Vector{x, y}.rotated(angle); };
-        jet.point = d.center + world(s * a * std::cosh(t), b * std::sinh(t));
-        jet.first = world(s * a * std::sinh(t), b * std::cosh(t));
-        jet.second = world(s * a * std::cosh(t), b * std::sinh(t));
-        return true;
-    };
-}
-} // namespace
-
-TEST_CASE("A hyperbola is offset along its exact curve on either branch and either side",
-          "[curve-offset][hyperbola]") {
-    // a = |(4, 2)| = 4.47, b = 0.6 a = 2.68: the radius of curvature is smallest
-    // at the vertex, b^2 / a = 1.61, so both distances stay short of it
-    for (const bool reversed : {false, true}) {
-        const LC_HyperbolaData data{RS_Vector{5.0, -3.0}, RS_Vector{4.0, 2.0}, 0.6, -1.2, 1.5, reversed};
-        const LC_Hyperbola hyperbola(nullptr, data);
-        REQUIRE(hyperbola.isValid());
-        REQUIRE(LC_CurveOffset::isSupportedSource(hyperbola));
-        // the evaluator above is the entity's own curve
-        LC_CurveJet jet;
-        REQUIRE(hyperbolaEvaluator(data)(0.4, LC_CurveEvaluationSide::Interior, jet));
-        CHECK(jet.point.distanceTo(hyperbola.getPoint(0.4, reversed)) < 1e-12);
-
-        for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-            for (const double distance : {0.3, 1.0}) {
-                INFO("reversed " << reversed << " side " << static_cast<int>(side) << " distance " << distance);
-                const LC_CurveOffsetGeometryResult result = offsetToSide(hyperbola, side, distance);
-                REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-                const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(hyperbola, distance);
-                CHECK(maxDeviation(result, hyperbolaEvaluator(data)) <= options.tolerance.requestedGeometry);
-                // one branch from end to end: a smooth, convex source has no corners or cusps
-                CHECK(result.branches.size() == 1);
-            }
-        }
-    }
-}
-
-TEST_CASE("A hyperbola whose ends run backwards is offset all the same", "[curve-offset][hyperbola]") {
-    // grip edits, DXF imports and reversing a hyperbola all leave angle1 > angle2
-    const LC_HyperbolaData forwards{RS_Vector{5.0, -3.0}, RS_Vector{4.0, 2.0}, 0.6, -1.2, 1.5, false};
-    LC_HyperbolaData backwards = forwards;
-    std::swap(backwards.angle1, backwards.angle2);
-    const LC_Hyperbola hyperbola(nullptr, backwards);
-    REQUIRE(hyperbola.isValid());
-    REQUIRE(LC_CurveOffset::isSupportedSource(hyperbola));
-    for (const LC_CurveOffsetSide side : {LC_CurveOffsetSide::Left, LC_CurveOffsetSide::Right}) {
-        INFO("side " << static_cast<int>(side));
-        const LC_CurveOffsetGeometryResult result = offsetToSide(hyperbola, side, 1.0);
-        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-        const LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(hyperbola, 1.0);
-        CHECK(maxDeviation(result, hyperbolaEvaluator(forwards)) <= options.tolerance.requestedGeometry);
-        REQUIRE(result.branches.size() == 1);
-        // it runs from end to end: the offsets of both ends are on it
-        const LC_OffsetBranch& branch = result.branches.front();
-        const RS_Vector first = branch.cubicPieces.front().bezier[0];
-        const RS_Vector last = branch.cubicPieces.back().bezier[3];
-        for (const double t : {-1.2, 1.5}) {
-            const RS_Vector end = hyperbola.getPoint(t, false);
-            CHECK(std::min(first.distanceTo(end), last.distanceTo(end)) == Catch::Approx(1.0).margin(1e-6));
-        }
-    }
-}
-
-TEST_CASE("A hyperbola past its vertex's radius of curvature is trimmed", "[curve-offset][hyperbola]") {
-    const LC_HyperbolaData data{RS_Vector{0.0, 0.0}, RS_Vector{3.0, 0.0}, 1.0, -1.5, 1.5, false};
-    const LC_Hyperbola hyperbola(nullptr, data);
-    // a = b = 3: radius of curvature 3 at the vertex (3, 0); towards the focus at
-    // (4.24, 0) an offset by 4 folds back there, and trimming cuts the fold away
-    std::vector<RS_Entity*> towardsFocus = hyperbola.createOffset(RS_Vector{10.0, 0.0}, 4.0);
-    std::vector<RS_Entity*> away = hyperbola.createOffset(RS_Vector{0.0, 0.0}, 4.0);
-    CHECK_FALSE(towardsFocus.empty());
-    CHECK_FALSE(away.empty());
-    // nothing of the trimmed offset lies nearer the hyperbola than the distance
-    for (RS_Entity* e : towardsFocus) {
-        for (int k = 0; k <= 50; ++k) {
-            RS_Vector p;
-            if (auto* spline = dynamic_cast<RS_Spline*>(e)) {
-                double t0 = 0.0;
-                double t1 = 0.0;
-                REQUIRE(spline->getParameterDomain(t0, t1));
-                LC_CurveJet j;
-                REQUIRE(spline->tryEvaluateJet(t0 + (t1 - t0) * k / 50.0, LC_CurveEvaluationSide::Interior, j));
-                p = j.point;
-            }
-            else {
-                p = e->getStartpoint() + (e->getEndpoint() - e->getStartpoint()) * (k / 50.0);
-            }
-            // the nearest point of the hyperbola, by a fine search over its parameter
-            double nearest = RS_MAXDOUBLE;
-            for (int i = 0; i <= 3000; ++i) {
-                nearest = std::min(nearest, p.distanceTo(hyperbola.getPoint(-1.5 + 3.0 * i / 3000.0, false)));
-            }
-            CHECK(nearest > 4.0 - 1e-3);
-        }
-    }
-    for (RS_Entity* e : towardsFocus) {
-        delete e;
-    }
-    for (RS_Entity* e : away) {
-        delete e;
-    }
-}
-
-TEST_CASE("An unbounded hyperbola is not offset", "[curve-offset][hyperbola]") {
-    // both angles zero: the whole of both branches, with no ends to offset between
-    const LC_Hyperbola hyperbola(nullptr, LC_HyperbolaData{RS_Vector{0.0, 0.0}, RS_Vector{3.0, 0.0}, 1.0});
-    REQUIRE(hyperbola.isInfinite());
-    CHECK(hyperbola.createOffset(RS_Vector{10.0, 0.0}, 1.0).empty());
-    const LC_CurveOffsetGeometryResult result = offsetToSide(hyperbola, LC_CurveOffsetSide::Left, 1.0);
-    CHECK(result.status != LC_CurveOffsetStatus::Ok);
-}
-
-// ---------------------------------------------------------------------------
-// Repeated control points: stretches that stand still, tangents that vanish
-// ---------------------------------------------------------------------------
-namespace {
-
-/** Whether a piece of the result ends within @p tolerance of @p p, and whether any piece is a round corner. */
-bool endsNear(const LC_CurveOffsetGeometryResult& result, const RS_Vector& p, const double tolerance, bool& arcs) {
-    bool near = false;
-    arcs = false;
-    for (const LC_OffsetBranch& branch : result.branches) {
-        near = near || branch.cubicPieces.front().bezier[0].distanceTo(p) <= tolerance;
-        for (const LC_OffsetCubicPiece& piece : branch.cubicPieces) {
-            near = near || piece.bezier[3].distanceTo(p) <= tolerance;
-            arcs = arcs || piece.provenance.arcCentre.valid;
-        }
-    }
-    return near;
-}
-
-/** No piece follows the source inside (@p t0, @p t1), where it stands still. */
-bool skips(const LC_CurveOffsetGeometryResult& result, const double t0, const double t1) {
-    for (const LC_OffsetBranch& branch : result.branches) {
-        for (const LC_OffsetCubicPiece& piece : branch.cubicPieces) {
-            const LC_OffsetBranchProvenance& p = piece.provenance;
-            if (!p.arcCentre.valid && std::max(p.sourceT0, p.sourceT1) > t0 && std::min(p.sourceT0, p.sourceT1) < t1) {
-                return false;
-            }
-        }
-    }
-    return true;
-}
-
-} // namespace
 
 TEST_CASE("A cubic with a doubled control point offsets through it along the tangent's limit",
           "[curve-offset][direct][singular]") {
@@ -1509,26 +2264,6 @@ TEST_CASE("A knot interval over which a spline stands still is skipped", "[curve
     }
     CHECK(materialize(uniform, LC_CurveOffsetSide::Right, 0.5).status == LC_CurveOffsetStatus::Ok);
 }
-
-namespace {
-/** The least radius of curvature of @p s over the source stretch [lo, hi]. */
-double minRadiusOfCurvature(const LC_SplinePoints& s, const double lo, const double hi, const int samples) {
-    double best = RS_MAXDOUBLE;
-    for (int i = 0; i <= samples; ++i) {
-        const double t = lo + (hi - lo) * i / samples;
-        LC_CurveJet j;
-        if (!s.tryEvaluateJet(t, LC_CurveEvaluationSide::Interior, j)) {
-            continue;
-        }
-        const double speed = j.first.magnitude();
-        const double turn = std::abs(j.first.x * j.second.y - j.first.y * j.second.x);
-        if (turn > 0.0) {
-            best = std::min(best, speed * speed * speed / turn);
-        }
-    }
-    return best;
-}
-} // namespace
 
 TEST_CASE("Three or more corners trimmed past their cusp distance in the same offset stay symmetric",
           "[curve-offset][cusp][closed]") {

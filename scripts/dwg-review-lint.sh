@@ -21,6 +21,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENGINE="$ROOT/libraries/libdxfrw/src"
 FILTER="$ROOT/librecad/src/lib/filters"
+FILTER_TUS=("$FILTER/rs_filterdxfrw.cpp" "$FILTER"/lc_filterdxfrw*.cpp)
 OUT="$ROOT/build-review-lint"
 QUICK=0
 [ "${1:-}" = "--quick" ] && QUICK=1
@@ -92,7 +93,7 @@ if command -v cppcheck >/dev/null 2>&1; then
   echo "[3/4] cppcheck ..."
   cppcheck --std=c++17 --enable=warning,style,performance,portability \
     --inline-suppr --quiet -I "$ENGINE" -I "$ENGINE/intern" \
-    "${ENGINE_TUS[@]/#/$ENGINE/}" "$FILTER/rs_filterdxfrw.cpp" \
+    "${ENGINE_TUS[@]/#/$ENGINE/}" "${FILTER_TUS[@]}" \
     2>"$OUT/cppcheck.log"
   echo "  cppcheck issues: $(grep -c ':' "$OUT/cppcheck.log") (log: $OUT/cppcheck.log)"
 else
@@ -114,7 +115,7 @@ if command -v clang-tidy >/dev/null 2>&1 && [ -f "$DB" ]; then
       >>"$OUT/clang-tidy.log" 2>/dev/null
   done
   clang-tidy -p "$(dirname "$DB")" --checks="$CHECKS" \
-    "$FILTER/rs_filterdxfrw.cpp" >>"$OUT/clang-tidy.log" 2>/dev/null
+    "${FILTER_TUS[@]}" >>"$OUT/clang-tidy.log" 2>/dev/null
   echo "  clang-tidy warnings: $(grep -c 'warning:' "$OUT/clang-tidy.log") (log: $OUT/clang-tidy.log)"
 else
   echo "[4/4] clang-tidy ... NOT AVAILABLE (need clang-tidy + $DB) — skipped"

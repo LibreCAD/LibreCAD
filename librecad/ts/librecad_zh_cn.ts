@@ -50624,8 +50624,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>样条曲线的次数必须为 1 到 3。</translation>
+        <source>Degree must be 1-6</source>
+        <translation>样条曲线的次数必须为 1 到 6。</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

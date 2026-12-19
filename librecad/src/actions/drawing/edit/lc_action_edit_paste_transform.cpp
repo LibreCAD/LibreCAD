@@ -90,6 +90,7 @@ bool LC_ActionEditPasteTransform::isInVisualSnapStatus(int status) {
 }
 
 bool LC_ActionEditPasteTransform::doTriggerModifications(LC_DocumentModificationBatch& ctx) {
+    const auto before = ctx.entitiesToAdd.size();
     int numX = m_pasteData->arrayXCount;
     int numY = m_pasteData->arrayYCount;
 
@@ -114,7 +115,7 @@ bool LC_ActionEditPasteTransform::doTriggerModifications(LC_DocumentModification
         }
     }
     ctx.dontSetActiveLayerAndPen();
-    return true;
+    return ctx.entitiesToAdd.size() > before;
 }
 
 void LC_ActionEditPasteTransform::doTriggerCompletion([[maybe_unused]] bool success) {

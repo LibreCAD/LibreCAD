@@ -50577,8 +50577,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>ਸਪਲਾਈਨ ਦੀ ਡਿਗਰੀ 1 ਤੋਂ 3 ਦੇ ਵਿਚਕਾਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</translation>
+        <source>Degree must be 1-6</source>
+        <translation>ਸਪਲਾਈਨ ਦੀ ਡਿਗਰੀ 1 ਤੋਂ 6 ਦੇ ਵਿਚਕਾਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

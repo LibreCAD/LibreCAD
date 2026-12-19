@@ -59,18 +59,21 @@ void LC_ActionPasteToPoints::init(const int status) {
 }
 
 bool LC_ActionPasteToPoints::doTriggerModifications(LC_DocumentModificationBatch& ctx) {
+    bool pasted = false;
     for (const auto p : std::as_const(m_selectedEntities)) {
         const RS_Vector currentPoint = p->getCenter();
         const auto pasteData = LC_CopyUtils::RS_PasteData(currentPoint, m_scaleFactor , m_angleRad);
+        const auto before = ctx.entitiesToAdd.size();
         LC_CopyUtils::paste(pasteData, m_graphic, ctx);
+        if (ctx.entitiesToAdd.size() > before) {
+            pasted = true;
+            if (m_removePointAfterPaste) ctx.remove(p);
+        }
         ctx.dontSetActiveLayerAndPen();
         // fixme - some progress is needed there, ++++ speed improvement for paste operation!!
 //        LC_ERR << "Paste: " << currentPoint;
     }
-    if (m_removePointAfterPaste){
-        ctx.remove(m_selectedEntities);
-    }
-    return true;
+    return pasted;
 }
 
 void LC_ActionPasteToPoints::doTriggerSelectionUpdate(const bool keepSelected, [[maybe_unused]] const LC_DocumentModificationBatch& ctx) {

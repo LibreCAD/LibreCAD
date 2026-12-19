@@ -29,6 +29,7 @@
 #define RS_INSERT_H
 
 #include <cstddef>
+#include <memory>
 
 #include "lc_insert_transform.h"
 #include "rs_entitycontainer.h"
@@ -155,6 +156,9 @@ public:
 
     RS_Entity* clone() const override;
 
+    /** Copy source attributes without cloning the derived expansion cache. */
+    [[nodiscard]] std::unique_ptr<RS_Insert> cloneWithoutCache() const;
+
     /** @return RS2::EntityInsert */
     RS2::EntityType rtti() const  override{
         return RS2::EntityInsert;
@@ -174,6 +178,28 @@ public:
     }
 
     RS_Block* getBlockForInsert() const;
+
+    /** Rebind an explicit block source to the destination's owned block list.
+     *  Keep implicit lookup implicit and retain explicit-source pen semantics.
+     *  The caller must transfer the definition and refresh when appropriate.
+     */
+    void rebindExplicitBlockSource(RS_BlockList& destination) noexcept {
+        bool releaseOwner = false;
+        if (m_data.blockSource != nullptr) {
+            m_data.blockSource = &destination;
+            releaseOwner = ownedInsertBlockSource().get() != &destination;
+        }
+        invalidateBlockCache();
+        // Destruction of the old list can call observers that delete this
+        // INSERT. Do not access this object after releasing the last owner.
+        if (releaseOwner) setOwnedInsertBlockSource({});
+    }
+
+    /** Replace the cache of a detached, unpublished disabled INSERT candidate.
+     *  Ownership transfers only on success; no external selection notifications
+     *  are emitted for its private retired children.
+     */
+    bool replaceDetachedDisabledCache(std::vector<std::unique_ptr<RS_Entity>>&& children);
 
     void update() override;
     void update(const RS_InsertExpansionBudget& budget);
@@ -246,6 +272,10 @@ public:
         return m_lastSourceEditStatus == LC_InsertSourceEditStatus::Ok;
     }
 
+    /** Refresh a staged INSERT without discarding its existing expansion on failure.
+     * Like update(), this leaves an update-disabled INSERT unchanged. */
+    [[nodiscard]] bool tryRefresh();
+
     bool isVisible() const override;
 
     RS_VectorSolutions getRefPoints() const override;
@@ -262,8 +292,18 @@ public:
 
     friend std::ostream& operator <<(std::ostream& os, const RS_Insert& i);
 
+private:
+    friend class RS_MText;
+    // Only retained MText snapshots bind private, cycle-free source lists.
+    [[nodiscard]] bool bindOwnedBlockSource(std::shared_ptr<RS_BlockList> source);
+
 protected:
+    RS_Insert(const RS_Insert& other, bool copyChildren);
     void applySourceEdit(const LC_InsertTransform& edit, const char* operation);
+    bool prepareExpansion(const RS_InsertData& data, RS_Block& block,
+                          const RS_InsertExpansionBudget& budget,
+                          std::vector<std::unique_ptr<RS_Entity>>& expanded,
+                          RS_Vector* minimum = nullptr, RS_Vector* maximum = nullptr);
     void setLastSourceEditStatus(LC_InsertSourceEditStatus status) noexcept {
         m_lastSourceEditStatus = status;
     }

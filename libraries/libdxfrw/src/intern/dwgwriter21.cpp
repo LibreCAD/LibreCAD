@@ -884,7 +884,7 @@ std::vector<std::uint8_t> buildFileHeaderPage(
 
 } // namespace
 
-void dwgWriter21::finishObject() {
+void dwgWriter21::finishObject(StringStreamStart stringStreamStart) {
     // AC1021 keeps the R2007 data, string, and handle streams inside one
     // object frame. The object-size RL marks the end of the data/string
     // stream; handles follow it and there is no AC1024 UMC prefix.
@@ -900,7 +900,8 @@ void dwgWriter21::finishObject() {
         m_writeError = true;
         return;
     }
-    m_objectBody.alignToByte();
+    if (stringStreamStart == StringStreamStart::ByteAligned)
+        m_objectBody.alignToByte();
     if (m_objectStrings.data().size() > std::numeric_limits<std::uint32_t>::max()
         || m_objectBody.size() > std::numeric_limits<std::uint32_t>::max()
         || m_objectHandles.size() > std::numeric_limits<std::uint32_t>::max()

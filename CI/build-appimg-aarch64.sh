@@ -15,6 +15,12 @@ if [ ! -f "unix/librecad" ]; then
     echo "Please build LibreCAD first, before calling this script!"
     exit
 fi
+# LibreCAD starts this helper from its own folder for editable offset curves,
+# so the AppImage must carry it beside the main executable.
+if [ ! -f "unix/LibreCADOffsetWorker" ]; then
+    echo "unix/LibreCADOffsetWorker is missing: build the librecad_offset_worker target first!"
+    exit 1
+fi
 
 # for testing purposes and manual use
 # this script can be called with parameter clean
@@ -82,10 +88,11 @@ find /usr/lib -name "libxcb-cursor.so*" -exec cp -L {} appdir/usr/lib/ \;
 
 # strip binaries
 strip unix/librecad
+strip unix/LibreCADOffsetWorker
 strip unix/resources/plugins/*.so
 
 # copy executables and binary resources
-cp unix/librecad appdir/usr/bin/
+cp unix/librecad unix/LibreCADOffsetWorker appdir/usr/bin/
 cp unix/resources/plugins/*.so appdir/usr/lib/librecad/
 cp -r unix/resources/qm appdir/usr/share/librecad/
 

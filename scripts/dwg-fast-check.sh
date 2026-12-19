@@ -320,6 +320,8 @@ if ((CHANGED)); then
       dxf_*|field_dxf_tests|entity_metadata_tests|mesh_tests) changed_test_dxf=1 ;;
       esac
       ;;
+    librecad/src/lib/filters/lc_filterdxfrw*.cpp|\
+    librecad/src/lib/filters/lc_filterdxfrw*.h|\
     librecad/src/lib/filters/rs_filterdxfrw.cpp|\
     librecad/src/lib/filters/rs_filterdxfrw.h)
       relevant_paths+=("$changed_path")

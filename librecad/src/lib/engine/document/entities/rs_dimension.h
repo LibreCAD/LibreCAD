@@ -320,6 +320,8 @@ private:
     RS_Vector doGetNearestRef(const RS_Vector& coord, double* dist = nullptr) const override;
     RS_Vector doGetNearestSelectedRef(const RS_Vector& coord, double* dist) const override;
 protected:
+    friend class RS_DimAligned;
+    RS_Dimension(const RS_Dimension& entity, bool copyChildren);
     static bool validMeasurementPoint(const RS_Vector& point) {
         return point.valid && std::isfinite(point.x) && std::isfinite(point.y);
     }

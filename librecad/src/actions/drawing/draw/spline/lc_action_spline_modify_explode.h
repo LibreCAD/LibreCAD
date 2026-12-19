@@ -60,6 +60,7 @@ protected:
     void onMouseMove(RS_Vector mouse, int status, const LC_MouseEvent* e) override;
     void setEntityToModify(RS_Entity* entity) override;
     void fillStrokePoints(RS_Entity *e, int segmentsCount, std::vector<RS_Vector> &strokePoints, bool &closed) const;
+    bool fillStrokeComponents(RS_Entity *e, int segmentsCount, std::vector<std::vector<RS_Vector>> &components, bool &closed) const;
     void updateActionPrompt() override;
     RS_Entity *createModifiedSplineEntity(RS_Entity *e, RS_Vector controlPoint, bool startDirection) override;
     LC_ActionOptionsWidget *createOptionsWidget() override;

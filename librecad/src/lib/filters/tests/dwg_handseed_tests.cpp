@@ -81,7 +81,7 @@ public:
     using dwgWriter24::dwgWriter24;
 
 protected:
-    void finishObject() override { m_writeError = true; }
+    void finishObject(StringStreamStart) override { m_writeError = true; }
 };
 
 class ManualHandleDwgWriter15 final : public dwgWriter15 {

@@ -38,6 +38,7 @@
 #include "lc_linemath.h"
 #include "lc_linetypenames.h"
 #include "lc_splinepoints.h"
+#include "lc_splinemidpoint.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_debug.h"
@@ -829,7 +830,7 @@ void RS_Painter::drawArcSplinePointsUI(const std::vector<RS_Vector>& uiControlPo
             path.quadTo(QPointF(cp1.x, cp1.y), QPointF(cp2.x, cp2.y));
         }
         else {
-            vEnd = (cp1 + cp2) / 2.0;
+            vEnd = LC_SplineMidpoint::midpoint(cp1, cp2);
             if (!hasFiniteVector(vEnd))
                 return;
 
@@ -837,7 +838,7 @@ void RS_Painter::drawArcSplinePointsUI(const std::vector<RS_Vector>& uiControlPo
 
             for (size_t i = 2; i < n - 2; i++) {
                 const RS_Vector& cpi = uiControlPoints[i];
-                vEnd = (cpi + uiControlPoints[i + 1]) / 2.0;
+                vEnd = LC_SplineMidpoint::midpoint(cpi, uiControlPoints[i + 1]);
                 if (!hasFiniteVector(vEnd))
                     return;
 
@@ -1221,13 +1222,13 @@ void RS_Painter::addSplinePointsToPath(const std::vector<RS_Vector> &uiControlPo
         else {
             const RS_Vector &cp0 = uiControlPoints[0];
             const RS_Vector &cpNMinus1 = uiControlPoints[n - 1];
-            vStart = (cpNMinus1 + cp0) / 2.0;
+            vStart = LC_SplineMidpoint::midpoint(cpNMinus1, cp0);
             if (!hasFiniteVector(vStart))
                 return;
 
             qPath.moveTo(QPointF(vStart.x, vStart.y));
 
-            vEnd = (cp0 + uiControlPoints[1]) / 2.0;
+            vEnd = LC_SplineMidpoint::midpoint(cp0, uiControlPoints[1]);
             if (!hasFiniteVector(vEnd))
                 return;
 
@@ -1235,7 +1236,7 @@ void RS_Painter::addSplinePointsToPath(const std::vector<RS_Vector> &uiControlPo
 
             for (size_t i = 1; i < n - 1; i++) {
                 const RS_Vector &cpi = uiControlPoints[i];
-                vEnd = (cpi + uiControlPoints[i + 1]) / 2.0;
+                vEnd = LC_SplineMidpoint::midpoint(cpi, uiControlPoints[i + 1]);
                 if (!hasFiniteVector(vEnd))
                     return;
 
@@ -1255,7 +1256,7 @@ void RS_Painter::addSplinePointsToPath(const std::vector<RS_Vector> &uiControlPo
                 qPath.quadTo(QPointF(cp1.x, cp1.y), QPointF(cp2.x, cp2.y));
             }
             else {
-                vEnd = (cp1 + cp2) / 2.0;
+                vEnd = LC_SplineMidpoint::midpoint(cp1, cp2);
                 if (!hasFiniteVector(vEnd))
                     return;
 
@@ -1263,7 +1264,7 @@ void RS_Painter::addSplinePointsToPath(const std::vector<RS_Vector> &uiControlPo
 
                 for (size_t i = 2; i < n - 2; i++) {
                     const RS_Vector& cpi = uiControlPoints[i];
-                    vEnd = (cpi + uiControlPoints[i + 1]) / 2.0;
+                    vEnd = LC_SplineMidpoint::midpoint(cpi, uiControlPoints[i + 1]);
                     if (!hasFiniteVector(vEnd))
                         return;
 

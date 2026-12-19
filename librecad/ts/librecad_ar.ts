@@ -50678,8 +50678,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>يجب أن تكون درجة المنحنى الشريحي بين 1 و3.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>يجب أن تكون درجة المنحنى الشريحي بين 1 و6.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
