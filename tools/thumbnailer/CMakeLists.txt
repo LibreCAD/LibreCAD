@@ -111,6 +111,14 @@ if (NOT CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif ()
 
 if (BUILD_TESTING OR BUILD_TESTS)
+    add_executable(lcthumb_provider_tests tests/provider_tests.cpp)
+    set_target_properties(lcthumb_provider_tests PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(lcthumb_provider_tests PRIVATE ole32)
+    if (MINGW)
+        target_link_options(lcthumb_provider_tests PRIVATE -municode)
+    endif ()
+    add_dependencies(lcthumb_provider_tests lcthumbnailer)
+    add_test(NAME thumbnailer_provider COMMAND lcthumb_provider_tests $<TARGET_FILE:lcthumbnailer>)
     add_test(NAME thumbnailer_dim_sample
         COMMAND lcthumb "${LC_THUMB_ROOT}/librecad/res/dxf/dim_sample.dxf"
                 "${CMAKE_CURRENT_BINARY_DIR}/dim_sample.png" 256)

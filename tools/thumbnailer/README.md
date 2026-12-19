@@ -44,7 +44,8 @@ ctest --test-dir build-thumbnailer -C Release --output-on-failure
 ```
 
 On other platforms these commands run the portable scene tests only.
-On Windows the tests also render a sample drawing. To generate a PNG manually, run
+On Windows the tests also check the DLL lifetime without registration and
+render a sample drawing. To generate a PNG manually, run
 
 ```
 lcthumb drawing.dxf preview.png 256
@@ -54,8 +55,9 @@ Set `LCTHUMB_DUMP=1` to make it list the paths and texts it found.
 
 ## Installing
 
-The Windows installer offers it as the component "Explorer thumbnails for .dxf
-and .dwg" and registers it with `regsvr32`. To register a build by hand:
+Select "Explorer thumbnails for .dxf and .dwg" in the Windows installer
+to install and register the DLL. This component is off by default and
+independent of the file associations. To register a build by hand, run
 
 ```
 regsvr32 lcthumbnailer.dll        # elevated: all users; otherwise the current user
@@ -66,7 +68,9 @@ Registration writes the handler's CLSID
 `{B5251AB4-7108-413B-ADD9-F31DA8D9E07C}` under
 `.dxf\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}` and the same for `.dwg`,
 in `HKLM\Software\Classes` when elevated or `HKCU\Software\Classes` when not.
-Unregistering removes those entries only if they still name this handler.
+Registration saves the previous handler for each extension. Unregistering
+restores it only if this copy of LibreCAD is still registered and that
+extension still points to LibreCAD. A newer provider keeps its entry.
 
 Explorer keeps thumbnails it has already made. After installing, clear
 "Thumbnails" in Disk Cleanup to see previews of files Explorer had already

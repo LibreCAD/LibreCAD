@@ -192,9 +192,10 @@ public:
         };
         return QISearch(this, qit, riid, ppv);
     }
-    // The factory is a static object; COM never frees it.
-    IFACEMETHODIMP_(ULONG) AddRef() override { return 2; }
-    IFACEMETHODIMP_(ULONG) Release() override { return 1; }
+    // The factory has static storage, but its clients still keep the DLL loaded.
+    IFACEMETHODIMP_(ULONG) AddRef() override { return ++m_refs; }
+    IFACEMETHODIMP_(ULONG) Release() override { return --m_refs; }
+    bool inUse() const { return m_refs != 0; }
 
     IFACEMETHODIMP CreateInstance(IUnknown* outer, REFIID riid, void** ppv) override {
         if (ppv == nullptr) {
@@ -220,6 +221,9 @@ public:
         }
         return S_OK;
     }
+
+private:
+    std::atomic<ULONG> m_refs{0};
 };
 
 ClassFactory g_factory;
@@ -260,6 +264,49 @@ HRESULT setString(HKEY root, const std::wstring& subkey, const wchar_t* name,
     return HRESULT_FROM_WIN32(st);
 }
 
+// A missing value means that no provider was registered.
+HRESULT getString(HKEY root, const std::wstring& key, const wchar_t* name, std::wstring& value) {
+    DWORD size = 0;
+    LSTATUS st = RegGetValueW(root, key.c_str(), name, RRF_RT_REG_SZ, nullptr, nullptr, &size);
+    if (st == ERROR_FILE_NOT_FOUND) {
+        value.clear();
+        return S_OK;
+    }
+    if (st != ERROR_SUCCESS) {
+        return HRESULT_FROM_WIN32(st);
+    }
+    std::vector<wchar_t> buffer(size / sizeof(wchar_t) + 1);
+    st = RegGetValueW(root, key.c_str(), name, RRF_RT_REG_SZ, nullptr, buffer.data(), &size);
+    if (st == ERROR_SUCCESS) {
+        value.assign(buffer.data());
+    }
+    return HRESULT_FROM_WIN32(st);
+}
+
+// Save the previous provider under our own CLSID once, including across
+// upgrades. If a different provider takes over later, leave it alone.
+HRESULT updateHandler(HKEY root, const std::wstring& clsidKey, const wchar_t* ext, bool install) {
+    const std::wstring key = std::wstring(ext) + L"\\" + kThumbnailHandlerKey;
+    std::wstring current;
+    HRESULT hr = getString(root, key, nullptr, current);
+    if (FAILED(hr) || install == (_wcsicmp(current.c_str(), kClsidString) == 0)) {
+        return hr;
+    }
+    if (install) {
+        hr = setString(root, clsidKey, ext, current);
+        return FAILED(hr) ? hr : setString(root, key, nullptr, kClsidString);
+    }
+    std::wstring previous;
+    hr = getString(root, clsidKey, ext, previous);
+    if (FAILED(hr)) {
+        return hr;
+    }
+    if (!previous.empty()) {
+        return setString(root, key, nullptr, previous);
+    }
+    return HRESULT_FROM_WIN32(RegDeleteKeyValueW(root, key.c_str(), L""));
+}
+
 std::wstring modulePath() {
     std::wstring path(MAX_PATH, L'\0');
     for (;;) {
@@ -280,7 +327,6 @@ std::wstring modulePath() {
 BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         g_module = module;
-        DisableThreadLibraryCalls(module);
     }
     return TRUE;
 }
@@ -297,7 +343,7 @@ STDAPI DllGetClassObject(REFCLSID clsid, REFIID riid, void** ppv) {
 }
 
 STDAPI DllCanUnloadNow() {
-    return (g_objects == 0 && g_locks == 0) ? S_OK : S_FALSE;
+    return (g_objects == 0 && g_locks == 0 && !g_factory.inUse()) ? S_OK : S_FALSE;
 }
 
 STDAPI DllRegisterServer() {
@@ -319,8 +365,7 @@ STDAPI DllRegisterServer() {
     }
     for (const wchar_t* ext : kExtensions) {
         if (SUCCEEDED(hr)) {
-            hr = setString(root, std::wstring(ext) + L"\\" + kThumbnailHandlerKey, nullptr,
-                           kClsidString);
+            hr = updateHandler(root, clsidKey, ext, true);
         }
     }
     RegCloseKey(root);
@@ -335,19 +380,24 @@ STDAPI DllUnregisterServer() {
     if (root == nullptr) {
         return E_ACCESSDENIED;
     }
-    for (const wchar_t* ext : kExtensions) {
-        // Only remove the handler entry if it is still ours.
-        const std::wstring handlerKey = std::wstring(ext) + L"\\" + kThumbnailHandlerKey;
-        wchar_t value[64] = {};
-        DWORD size = sizeof(value);
-        if (RegGetValueW(root, handlerKey.c_str(), nullptr, RRF_RT_REG_SZ, nullptr, value, &size)
-                == ERROR_SUCCESS
-            && _wcsicmp(value, kClsidString) == 0) {
-            RegDeleteTreeW(root, handlerKey.c_str());
+    const std::wstring clsidKey = std::wstring(L"CLSID\\") + kClsidString;
+    std::wstring registered;
+    HRESULT hr = getString(root, clsidKey + L"\\InprocServer32", nullptr, registered);
+    // An older installation must not unregister a newer copy of the DLL.
+    if (SUCCEEDED(hr) && !registered.empty() && _wcsicmp(registered.c_str(), modulePath().c_str()) == 0) {
+        for (const wchar_t* ext : kExtensions) {
+            hr = updateHandler(root, clsidKey, ext, false);
+            if (FAILED(hr)) {
+                break;
+            }
+        }
+        if (SUCCEEDED(hr)) {
+            hr = HRESULT_FROM_WIN32(RegDeleteTreeW(root, clsidKey.c_str()));
         }
     }
-    RegDeleteTreeW(root, (std::wstring(L"CLSID\\") + kClsidString).c_str());
     RegCloseKey(root);
-    SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
-    return S_OK;
+    if (SUCCEEDED(hr)) {
+        SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+    }
+    return hr;
 }
