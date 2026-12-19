@@ -8,6 +8,7 @@ SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 !include "WinVer.nsh"
+!include "x64.nsh"
 ;--------------------------------
 ; Allow overrides (Qt path, version, installer name, etc.)
 !include /NONFATAL "custom.nsh"
@@ -124,12 +125,11 @@ VIAddVersionKey "LegalCopyright" "LibreCAD Team"
 !define QT_BIN_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\bin"
 !define PLUGINS_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\plugins"
 !define TRANSLATIONS_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\translations"
-;--------------------------------
-; Component descriptions
-!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "The core files required to run LibreCAD."
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecAssoc} "Associate .dxf and .dwg files with LibreCAD so double-clicking them opens in the application."
-!insertmacro MUI_FUNCTION_DESCRIPTION_END
+; The Explorer thumbnail handler (tools/thumbnailer) is built by the CMake/MSVC
+; build only; offer it when the packaged files include it.
+!if /FileExists "..\..\windows\lcthumbnailer.dll"
+    !define HAVE_THUMBNAILER
+!endif
 ;--------------------------------
 ; Installer Sections
 Section "Main Section" SecMain
@@ -139,7 +139,7 @@ Section "Main Section" SecMain
   SetOutPath "$INSTDIR"
   ; Require the application, not just files copied from build intermediates.
   File "..\..\windows\LibreCAD.exe"
-  File /r /x "LibreCAD.exe" /x "*.pdb" /x "*.lib" /x "translations" "..\..\windows\*.*"
+  File /r /x "LibreCAD.exe" /x "lcthumbnailer.dll" /x "*.pdb" /x "*.lib" /x "translations" "..\..\windows\*.*"
   
   ; Ensure application icon is installed (required for shortcuts and Add/Remove Programs)
   File "${MUI_ICON}"
@@ -233,10 +233,42 @@ Section "Associate .dxf and .dwg files" SecAssoc
   ; Notify Windows Shell of all association changes at once
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
 SectionEnd
+!ifdef HAVE_THUMBNAILER
+Section /o "Explorer thumbnails for .dxf and .dwg" SecThumbs
+  SetOutPath "$INSTDIR"
+  File "..\..\windows\lcthumbnailer.dll"
+  ; regsvr32 from the native System32, so a 64-bit DLL registers in the
+  ; 64-bit registry view that Explorer reads.
+  StrCpy $0 -1
+  ${DisableX64FSRedirection}
+  ExecWait '"$SYSDIR\regsvr32.exe" /s "$INSTDIR\lcthumbnailer.dll"' $0
+  ${EnableX64FSRedirection}
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Could not register the thumbnail handler (regsvr32 returned $0)." /SD IDOK
+  ${EndIf}
+SectionEnd
+!endif
+; Component descriptions
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "The core files required to run LibreCAD."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecAssoc} "Associate .dxf and .dwg files with LibreCAD so double-clicking them opens in the application."
+!ifdef HAVE_THUMBNAILER
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecThumbs} "Show a preview of .dxf and .dwg drawings on their icons in File Explorer."
+!endif
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
+;--------------------------------
 Section "Uninstall"
   ; Set registry view based on architecture
   SetRegView ${REG_VIEW}
   SetShellVarContext all
+!ifdef HAVE_THUMBNAILER
+  ; Unregister the thumbnail handler before its DLL is deleted.
+  ${If} ${FileExists} "$INSTDIR\lcthumbnailer.dll"
+    ${DisableX64FSRedirection}
+    ExecWait '"$SYSDIR\regsvr32.exe" /s /u "$INSTDIR\lcthumbnailer.dll"'
+    ${EnableX64FSRedirection}
+  ${EndIf}
+!endif
   Delete "$DESKTOP\${APPNAME}.lnk"
   RMDir /r "$SMPROGRAMS\${APPNAME}"
   RMDir /r "$INSTDIR"
@@ -246,7 +278,9 @@ Section "Uninstall"
   ${If} $R0 == "LibreCAD.DXF"
     ReadRegStr $R1 HKLM "${APPREG}" "OldDXFAssoc"
     ${If} $R1 == ""
-      DeleteRegKey HKCR ".dxf"
+      ; Other programs may own values and ShellEx subkeys under this extension.
+      DeleteRegValue HKCR ".dxf" ""
+      DeleteRegKey /ifempty HKCR ".dxf"
     ${Else}
       WriteRegStr HKCR ".dxf" "" $R1
     ${EndIf}
@@ -258,7 +292,9 @@ Section "Uninstall"
   ${If} $R0 == "LibreCAD.DWG"
     ReadRegStr $R1 HKLM "${APPREG}" "OldDWGAssoc"
     ${If} $R1 == ""
-      DeleteRegKey HKCR ".dwg"
+      ; Other programs may own values and ShellEx subkeys under this extension.
+      DeleteRegValue HKCR ".dwg" ""
+      DeleteRegKey /ifempty HKCR ".dwg"
     ${Else}
       WriteRegStr HKCR ".dwg" "" $R1
     ${EndIf}

@@ -1182,6 +1182,16 @@ void dxfRW::setDebug(DRW::DebugLevel lvl){
     }
 }
 
+// The binary DXF sentinel includes its terminating NUL. The first group is
+// 0 (SECTION), with one code byte in R12 and two little-endian bytes in R13+.
+static constexpr char binaryDxfSentinel[] = "AutoCAD Binary DXF\r\n\x1a";
+
+static std::unique_ptr<dxfReader> binaryDxfReader(std::istream& input, char secondByte) {
+    if (secondByte != 0)
+        return std::make_unique<dxfReaderBinaryR12>(&input);
+    return std::make_unique<dxfReaderBinary>(&input);
+}
+
 bool dxfRW::read(DRW_Interface *interface_, bool ext){
     drw_assert(fileName.empty() == false);
     version = DRW::UNKNOWNV;
@@ -1206,9 +1216,6 @@ bool dxfRW::read(DRW_Interface *interface_, bool ext){
     }
 
     char line[24]{};
-    char line2[22] = "AutoCAD Binary DXF\r\n";
-    line2[20] = (char)26;
-    line2[21] = '\0';
     // Read the 22-byte sentinel plus the first 2 bytes of the group stream so
     // the binary sub-format can be detected before any group is parsed.
     filestr.read (line, 24);
@@ -1218,7 +1225,7 @@ bool dxfRW::read(DRW_Interface *interface_, bool ext){
     // `line` is filled by an unterminated read; compare the sentinel by exact
     // length to avoid strcmp reading past the buffer when the sentinel
     // bytes don't include an embedded NUL.
-    if (std::memcmp(line, line2, 22) == 0) {
+    if (std::memcmp(line, binaryDxfSentinel, sizeof(binaryDxfSentinel)) == 0) {
         filestr.open (fileName.c_str(), std::ios_base::in | std::ios::binary);
         if (!filestr.is_open() || !filestr.good())
             return setError(DRW::BAD_OPEN);
@@ -1227,14 +1234,7 @@ bool dxfRW::read(DRW_Interface *interface_, bool ext){
         filestr.seekg (22, std::ios::beg);
         if (!filestr.good())
             return setError(DRW::BAD_OPEN);
-        // R12/AC1009 binary uses 1-byte group codes; R13+ uses 2-byte LE. The
-        // first group is always code 0 (SECTION): R12 => bytes 00 'S' (byte[1]
-        // != 0); R13+ => bytes 00 00. So a non-zero second byte selects the
-        // 1-byte reader.
-        if (static_cast<unsigned char>(line[23]) != 0)
-            reader = std::make_unique<dxfReaderBinaryR12>(&filestr);
-        else
-            reader = std::make_unique<dxfReaderBinary>(&filestr);
+        reader = binaryDxfReader(filestr, line[23]);
         DRW_DBG("dxfRW::read binary file\n");
     } else {
         binFile = false;
@@ -1255,6 +1255,16 @@ bool dxfRW::read(DRW_Interface *interface_, bool ext){
 
 
 bool dxfRW::readAscii(DRW_Interface *interface_, bool ext, std::string& content) {
+    return readMemory(interface_, ext, content, false);
+}
+
+bool dxfRW::readBuffer(DRW_Interface *interface_, bool ext, const std::string& content) {
+    const bool binary = content.size() >= sizeof(binaryDxfSentinel)
+        && std::memcmp(content.data(), binaryDxfSentinel, sizeof(binaryDxfSentinel)) == 0;
+    return readMemory(interface_, ext, content, binary);
+}
+
+bool dxfRW::readMemory(DRW_Interface *interface_, bool ext, const std::string& content, bool binary) {
     if (nullptr == interface_) {
         return setError(DRW::BAD_UNKNOWN);
     }
@@ -1269,8 +1279,17 @@ bool dxfRW::readAscii(DRW_Interface *interface_, bool ext, std::string& content)
     m_readRawHandles.clear();
     applyExt = ext;
     iface = interface_;
+    binFile = binary;
     std::istringstream strstream(content);
-    reader = std::make_unique<dxfReaderAscii>(&strstream);
+    if (binary) {
+        constexpr auto start = sizeof(binaryDxfSentinel);
+        if (content.size() < start + 2)
+            return setError(DRW::BAD_READ_ENTITIES);
+        strstream.seekg(start);
+        reader = binaryDxfReader(strstream, content[start + 1]);
+    } else {
+        reader = std::make_unique<dxfReaderAscii>(&strstream);
+    }
     reader->setDxfTextEncoding(m_dxfTextEncoding);
     bool isOk {processDxf()};
     version = (DRW::Version) reader->getVersion();
