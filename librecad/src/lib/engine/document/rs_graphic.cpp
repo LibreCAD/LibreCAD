@@ -37,6 +37,7 @@
 #include "lc_dimarrowregistry.h"
 #include "lc_dimstyleslist.h"
 #include "lc_dimstyletovariablesmapper.h"
+#include "lc_filefingerprint.h"
 #include "rs_debug.h"
 #include "rs_dialogfactory.h"
 #include "rs_dialogfactoryinterface.h"
@@ -525,6 +526,7 @@ void RS_Graphic::initForNewDocument() {
     m_dwgAdvancedMetadata.clear();
     m_plotSettings->setManualPrintLayout(false);
     m_dxfRecoverySourceFile.clear();
+    m_autosaveFingerprint.clear();
     m_lineTypeList.clear();
     clear();
     clearLayers();
@@ -1195,6 +1197,23 @@ const QString& RS_Graphic::getAutosaveFilename() const {
 
 void RS_Graphic::setAutosaveFileName(const QString& fileName) {
     m_autosaveFilename = fileName;
+    m_autosaveFingerprint.clear();
+}
+
+void RS_Graphic::recordAutosave() {
+    const QFileInfo info(m_autosaveFilename);
+    m_autosaveModified = info.lastModified();
+    m_autosaveSize = info.size();
+    m_autosaveFingerprint = lc::file::fingerprint(info);
+}
+
+bool RS_Graphic::hasCurrentAutosave() const {
+    if (m_autosaveFingerprint.isEmpty() || !m_autosaveModified.isValid()) {
+        return false;
+    }
+    const QFileInfo info(m_autosaveFilename);
+    return info.lastModified() == m_autosaveModified && info.size() == m_autosaveSize &&
+           lc::file::fingerprint(info, m_autosaveFingerprint) == m_autosaveFingerprint;
 }
 
 LC_DimStyle* RS_Graphic::getDimStyleByName(const QString& name, const RS2::EntityType dimType) const {

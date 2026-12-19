@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 #include <vector>
+#include <QByteArray>
 #include <QDateTime>
 #include <memory>
 
@@ -379,6 +380,8 @@ public:
     const QString &getAutosaveFilename() const;
 
     void setAutosaveFileName(const QString &fileName);
+    void recordAutosave();
+    bool hasCurrentAutosave() const;
 
 
 
@@ -433,6 +436,9 @@ private:
     QString m_dxfRecoverySourceFile;
     /** Auto-save file name of document. */
     QString m_autosaveFilename;
+    QDateTime m_autosaveModified;
+    qint64 m_autosaveSize = -1;
+    QByteArray m_autosaveFingerprint;
 
     bool m_anglesCounterClockWize;
 
