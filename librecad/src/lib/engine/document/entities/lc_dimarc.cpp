@@ -107,7 +107,7 @@ QString LC_DimArc::getMeasuredLabel() {
 
         RS2::LinearFormat format = currentGraphic->convertLinearFormatDXF2LC(dimlunit);
 
-        measuredLabel = RS_Units::formatLinear(m_dimArcData.arcLength, getGraphicUnit(), format, dimdec);
+        measuredLabel = RS_Units::formatLinear(m_dimArcData.arcLength, getGraphicUnit(), format, dimdec, false, dimzin);
 
         if (format == RS2::Decimal) measuredLabel = stripZerosLinear(measuredLabel, dimzin);
 

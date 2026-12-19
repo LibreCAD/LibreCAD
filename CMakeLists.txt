@@ -1026,6 +1026,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/layers/rs_layerlist.cpp
      librecad/src/lib/engine/document/layers/rs_layerlist.h
      librecad/src/lib/engine/document/layers/rs_layerlistlistener.h
+     librecad/src/lib/engine/document/lc_filefingerprint.h
      librecad/src/lib/engine/document/lc_graphicvariables.cpp
      librecad/src/lib/engine/document/lc_graphicvariables.h
      librecad/src/lib/engine/document/lc_trackedlistener.h
@@ -2579,6 +2580,15 @@ endif ()
 add_subdirectory (libraries/lciconengine)
 add_subdirectory (plugins)
 
+# File Explorer thumbnails for .dxf and .dwg: a COM DLL built on libdxfrw and
+# GDI+, without Qt. See tools/thumbnailer/README.md.
+if (WIN32 AND MSVC)
+    option (BUILD_THUMBNAILER "Build the File Explorer thumbnail handler for DXF and DWG" ON)
+    if (BUILD_THUMBNAILER)
+        add_subdirectory (tools/thumbnailer)
+    endif ()
+endif ()
+
 add_custom_target(librecad_plugin_translations)
 qt_add_lrelease(librecad_plugin_translations TS_FILES ${PLUGIN_TS_FILES}
     QM_FILES_OUTPUT_VARIABLE PLUGIN_QM_FILES)
@@ -2888,6 +2898,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_infocursor_colors_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_propertieseditingwidgetinserttests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_propertieseditingwidgetlinetests.cpp
         librecad/src/ui/dock_widgets/block_widget/tests/lc_blockwidget_filter_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgoptionsdrawingtests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgloadlinetypes_tests.cpp

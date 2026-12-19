@@ -38,7 +38,10 @@
 #include "lc_plot_settings.h"
 #include "lc_printpreviewviewrenderer.h"
 #include "lc_printing.h"
+#include "rs_block.h"
 #include "rs_graphic.h"
+#include "rs_insert.h"
+#include "rs_layer.h"
 #include "rs_line.h"
 #include "rs_painter.h"
 #include "rs_units.h"
@@ -80,6 +83,78 @@ bool printToPdf(LineDrawing& drawing, const QString& fileName) {
 }
 
 } // namespace
+
+TEST_CASE("Fit and Center use only the layers that print", "[printing][issue1355]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LineDrawing drawing;
+    auto& graphic = drawing.graphic;
+    graphic.setUnit(RS2::Millimeter);
+    auto* plot = graphic.getPlotSettings();
+    plot->setDrawingPaperSize({240., 160.});
+    plot->setMarginsInMm(10., 5., 30., 15.);
+    plot->setPagesNum(1, 1);
+    plot->setPaperScale(1.);
+
+    auto* guides = new RS_Layer("Guides");
+    graphic.addLayer(guides);
+    auto* guide = new RS_Line(&graphic, RS_Vector{-300., -150.}, RS_Vector{-200., -100.});
+    guide->setLayer(guides);
+    graphic.addEntity(guide);
+    graphic.calculateBorders();
+    REQUIRE(graphic.getMin() == RS_Vector(-300., -150.));
+
+    SECTION("visible non-printable layer") {
+        guides->setPrint(false);
+    }
+    SECTION("construction layer") {
+        guides->setConstruction(true);
+    }
+    REQUIRE(guide->isVisible());
+
+    // The 200 x 140 printable area is centered at (110, 85). The drawing
+    // that prints runs from (0, 0) to (100, 50).
+    graphic.centerToPage();
+    CHECK(graphic.getPaperInsertionBase() == RS_Vector(60., 60.));
+    REQUIRE(graphic.fitToPage());
+    CHECK(plot->getPaperScale() == Catch::Approx(2.));
+    CHECK(graphic.getPaperInsertionBase() == RS_Vector(10., 35.));
+    CHECK(graphic.getMin() == RS_Vector(-300., -150.));
+    CHECK(guide->isVisible());
+
+    guides->setPrint(true);
+    guides->setConstruction(false);
+    REQUIRE(graphic.fitToPage());
+    CHECK(plot->getPaperScale() == Catch::Approx(0.5));
+    CHECK(graphic.getPaperInsertionBase() == RS_Vector(160., 110.));
+}
+
+TEST_CASE("Center ignores non-printable geometry inside a block", "[printing][issue1355]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    auto* plot = graphic.getPlotSettings();
+    plot->setDrawingPaperSize({200., 100.});
+    plot->setMarginsInMm(0., 0., 0., 0.);
+    plot->setPagesNum(1, 1);
+    plot->setPaperScale(1.);
+    auto* guides = new RS_Layer("Guides");
+    graphic.addLayer(guides);
+    guides->setPrint(false);
+    auto* block = new RS_Block(&graphic, RS_BlockData("Part", {0., 0.}, false));
+    block->addEntity(new RS_Line(block, RS_Vector{0., 0.}, RS_Vector{0., 50.}));
+    auto* guide = new RS_Line(block, RS_Vector{500., 500.}, RS_Vector{600., 550.});
+    guide->setLayer(guides);
+    block->addEntity(guide);
+    graphic.addBlock(block);
+    auto* insert = new RS_Insert(&graphic, RS_InsertData("Part", {20., 10.}, {1., 1.}, 0., 1, 1, {0., 0.}));
+    graphic.addEntity(insert);
+    graphic.calculateBorders();
+    REQUIRE(insert->count() == 2);
+    // The only printed geometry is the vertical line at x = 20 after insertion.
+    graphic.centerToPage();
+    CHECK(graphic.getPaperInsertionBase() == RS_Vector(80., 15.));
+}
 
 TEST_CASE("Export to PDF reports a file it cannot write", "[printing][pdf]") {
     REQUIRE(lc::test::application() != nullptr);

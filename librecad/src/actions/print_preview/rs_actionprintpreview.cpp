@@ -365,11 +365,8 @@ bool RS_ActionPrintPreview::setScale(const double newScale, const bool autoZoom)
         ps->setManualPrintLayout(true);
         ps->setPaperScale(newScale);
 
-        // changing scale around the drawing center
-        // insertion base = center - 0.5 * size * scale
-        // To keep the center position, the difference in insertion base is
-        //   0.5 * size * (oldScale - newScale)
-        pinBase += m_graphic->getSize() * (oldScale - newScale) * 0.5;
+        // Keep the printable center at its current position on the paper.
+        pinBase += m_graphic->getPrintCenter() * (oldScale - newScale);
         m_graphic->setPaperInsertionBase(pinBase);
 
         if (autoZoom) {
@@ -462,9 +459,9 @@ void RS_ActionPrintPreview::calcPagesNum(const bool multiplePages) {
         LC_PlotSettings* ps = m_graphic->getPlotSettings();
         if (multiplePages) {
             const RS_Vector printArea = ps->getPrintAreaSize(false);
-            const RS_Vector graphicSize = m_graphic->getSize() * ps->getPaperScale();
-            const int pX = ceil(graphicSize.x / printArea.x);
-            const int pY = ceil(graphicSize.y / printArea.y);
+            const RS_Vector graphicSize = m_graphic->getPrintSize() * ps->getPaperScale();
+            const int pX = std::max(1., std::ceil(graphicSize.x / printArea.x));
+            const int pY = std::max(1., std::ceil(graphicSize.y / printArea.y));
 
             if (pX > 99 || pY > 99) {
                 // fixme - why such limit? Why hardcoded?
@@ -487,9 +484,9 @@ void RS_ActionPrintPreview::calcPagesNum(const bool multiplePages) {
 void RS_ActionPrintPreview::setPagesNumHorizontal(const int pagesCount) {
     LC_PlotSettings* ps = m_graphic->getPlotSettings();
     const RS_Vector printArea = ps->getPrintAreaSize(false);
-    const RS_Vector graphicSize = m_graphic->getSize();
+    const RS_Vector graphicSize = m_graphic->getPrintSize();
     const double paperScale = pagesCount * printArea.x / (graphicSize.x + 5);
-    const int vertPagesCount = ceil(graphicSize.y * paperScale / printArea.y);
+    const int vertPagesCount = std::max(1., std::ceil(graphicSize.y * paperScale / printArea.y));
     setPagesNum(pagesCount, vertPagesCount);
     ps->setPaperScale(paperScale);
 
@@ -503,14 +500,13 @@ void RS_ActionPrintPreview::setPagesNumHorizontal(const int pagesCount) {
 void RS_ActionPrintPreview::setPagesNumVertical(const int pagesCount) {
     LC_PlotSettings* ps = m_graphic->getPlotSettings();
     const RS_Vector printArea = ps->getPrintAreaSize(false);
-    const RS_Vector graphicSize = m_graphic->getSize();
+    const RS_Vector graphicSize = m_graphic->getPrintSize();
     double paperScale = pagesCount * printArea.y / (graphicSize.y + 5);
 
-    const int horPagesCount = ceil(graphicSize.x * paperScale / printArea.x);
-
-    const double paperScaleHor = horPagesCount * printArea.x / graphicSize.x;
-
-    paperScale = std::min(paperScaleHor, paperScale);
+    const int horPagesCount = std::max(1., std::ceil(graphicSize.x * paperScale / printArea.x));
+    if (graphicSize.x > 0.) {
+        paperScale = std::min(horPagesCount * printArea.x / graphicSize.x, paperScale);
+    }
 
     setPagesNum(horPagesCount, pagesCount);
     ps->setPaperScale(paperScale);

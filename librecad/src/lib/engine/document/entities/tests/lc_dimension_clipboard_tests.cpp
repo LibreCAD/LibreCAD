@@ -13,6 +13,8 @@
 #include "lc_actiontestsupport.h"
 #include "lc_dimarc.h"
 #include "lc_dimordinate.h"
+#include "lc_dimstyle.h"
+#include "lc_settingguard.h"
 #include "rs_dimaligned.h"
 #include "rs_dimangular.h"
 #include "rs_dimdiametric.h"
@@ -243,4 +245,84 @@ TEST_CASE("Each measured dimension exposes its generated label", "[dimension][cl
                           {RS_Vector(1, 0), RS_Vector(0, 0), RS_Vector(0, 0), RS_Vector(1, -1)});
     angular.update();
     CHECK(angular.getFormattedValueText() == QStringLiteral("270°"));
+}
+
+TEST_CASE("Imperial dimension labels honor the zero feet and inches settings", "[dimension][issue1184]") {
+    (void)lc::test::application();
+    lc::test::SettingGuard unitless(RS_SETTINGS, "Appearance", "UnitlessGrid");
+    unitless.set(true);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Inch);
+    auto* style = graphic.getResolvedDimStyle("Standard", RS2::EntityDimAligned);
+    REQUIRE(style != nullptr);
+    style->linearFormat()->setFormat(RS2::Architectural);
+    style->linearFormat()->setDecimalPlaces(2);
+    RS_DimensionData data;
+    data.definitionPoint = RS_Vector(0, 3);
+    data.middleOfText = RS_Vector(6, 3);
+    data.style = "Standard";
+
+    const auto label = [&](double inches, int dimzin) {
+        style->zerosSuppression()->setLinearRaw(dimzin);
+        RS_DimAligned dimension(&graphic, data, {RS_Vector(0, 0), RS_Vector(inches, 0)});
+        dimension.update();
+        return dimension.getFormattedValueText().toStdString();
+    };
+
+    CHECK(label(6.5, 0) == "6 1/2\"");
+    CHECK(label(12, 0) == "1'");
+    CHECK(label(6.5, 1) == "0'-6 1/2\"");
+    CHECK(label(12, 1) == "1'-0\"");
+    CHECK(label(6.5, 2) == "0'-6 1/2\"");
+    CHECK(label(12, 2) == "1'");
+    CHECK(label(6.5, 3) == "6 1/2\"");
+    CHECK(label(12, 3) == "1'-0\"");
+    CHECK(label(18.5, 0) == "1'-6 1/2\"");
+    // Decimal suppression bits do not affect this policy. Round before suppressing.
+    CHECK(label(11.99, 12) == "1'");
+    CHECK(label(0.01, 0) == "0\"");
+
+    style->linearFormat()->setFormat(RS2::Engineering);
+    CHECK(label(6.5, 1) == "0'-6.50\"");
+    CHECK(label(12, 0) == "1'");
+}
+
+TEST_CASE("Arc lengths respect zero-inch suppression from the drawing", "[dimension][issue1184]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Inch);
+    graphic.addVariable("$DIMLUNIT", 4, 70);
+    graphic.addVariable("$DIMZIN", 0, 70);
+    RS_DimensionData data;
+    data.definitionPoint = RS_Vector(10, 0);
+    data.middleOfText = RS_Vector(0, 10);
+    data.style = "Standard";
+    LC_DimArcData arcData(10, 12, RS_Vector(0, 0), RS_Vector(0, 1), RS_Vector(1, 0));
+    LC_DimArc arc(&graphic, data, arcData);
+    CHECK(arc.getMeasuredLabel() == "1'");
+    graphic.addVariable("$DIMZIN", 1, 70);
+    CHECK(arc.getMeasuredLabel() == "1'-0\"");
+}
+
+TEST_CASE("Changing a zero suppression property preserves the other options", "[dimension][issue1184]") {
+    LC_DimStyle::ZerosSuppression zeros;
+    zeros.setLinearRaw(12); // hide both, with both decimal suppression flags set
+    CHECK(zeros.isSuppressZeroFeets());
+    CHECK(zeros.isSuppressZeroInches());
+    zeros.setSuppressZeroFeets(false);
+    CHECK(zeros.linearRaw() == 14);
+    CHECK_FALSE(zeros.isSuppressZeroFeets());
+    CHECK(zeros.isSuppressZeroInches());
+    zeros.setSuppressZeroInches(false);
+    CHECK(zeros.linearRaw() == 13);
+    CHECK_FALSE(zeros.isSuppressZeroFeets());
+    CHECK_FALSE(zeros.isSuppressZeroInches());
+    zeros.setSuppressZeroFeets(true);
+    CHECK(zeros.linearRaw() == 15);
+    CHECK(zeros.isSuppressZeroFeets());
+    CHECK_FALSE(zeros.isSuppressZeroInches());
+    zeros.setSuppressZeroInches(true);
+    CHECK(zeros.linearRaw() == 12);
 }

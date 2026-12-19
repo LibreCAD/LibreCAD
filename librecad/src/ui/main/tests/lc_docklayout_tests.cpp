@@ -12,6 +12,8 @@
 #include <QJsonObject>
 
 #include "lc_actiontestsupport.h"
+#include "lc_settingguard.h"
+#include "lc_shortcuts_manager.h"
 #include "lc_testsettingsisolation.h"
 #include "lc_workspacesmanager.h"
 #include "lc_menufactory.h"
@@ -362,6 +364,141 @@ TEST_CASE("A replaced main window leaves no listeners on the settings", "[gui][s
     REQUIRE(SignalReceivers::count(RS_SETTINGS, &RS_Settings::optionChanged) == option);
     // a listener left by the destroyed window crashed here
     RS_SETTINGS->emitOptionsChanged();
+}
+
+TEST_CASE("Save actions follow the drawing name after Save As", "[.gui][dock-window][1539]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    lc::test::SettingGuard useQtDialog(RS_SETTINGS, "Defaults", "UseQtFileOpenDialog");
+    useQtDialog.set(true);
+    window.slotFileNewFromDefaultTemplate();
+    auto* mdi = window.getCurrentMDIWindow();
+    REQUIRE(mdi != nullptr);
+    REQUIRE(mdi->getGraphic() != nullptr);
+
+    QString path = directory.filePath("first.dxf");
+    QTimer driver;
+    QObject::connect(&driver, &QTimer::timeout, &window, [&] {
+        auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if (!dialog) return;
+        if (auto* fileDialog = qobject_cast<QFileDialog*>(dialog); fileDialog && !path.isEmpty()) {
+            fileDialog->setFocus();
+            fileDialog->selectFile(path);
+            dialog->accept();
+        }
+        if (dialog->isVisible()) dialog->reject();
+    });
+    driver.start(10);
+
+    auto* menu = window.menuBar()->findChild<QMenu*>("file_menu");
+    auto* toolbar = window.findChild<QToolBar*>("file_toolbar");
+    REQUIRE(menu != nullptr);
+    REQUIRE(toolbar != nullptr);
+    lc::test::SettingGuard hints(RS_SETTINGS, "Appearance", "ShowKeyboardShortcutsInTooltips");
+    const QMap<QString, QAction*> actions{{"FileSave", window.getAction("FileSave")},
+                                         {"FileSaveAs", window.getAction("FileSaveAs")}};
+    for (auto* action : actions) {
+        REQUIRE(action != nullptr);
+        REQUIRE(menu->actions().contains(action));
+        REQUIRE(toolbar->widgetForAction(action) != nullptr);
+    }
+    auto showHints = [&](bool enabled) {
+        hints.set(enabled);
+        LC_ShortcutsManager{}.updateActionTooltips(actions);
+    };
+    showHints(true);
+    auto checkName = [&](const QString& name, bool withHints = true) {
+        CAPTURE(name);
+        REQUIRE(mdi->getFileName() == directory.filePath(name));
+        REQUIRE(QFileInfo::exists(mdi->getFileName()));
+        for (const auto* id : {"FileSave", "FileSaveAs"}) {
+            CAPTURE(id);
+            auto* action = window.getAction(id);
+            REQUIRE(action != nullptr);
+            CHECK(action->text().contains(QString(name).replace("&", "&&")));
+            CHECK(LC_ShortcutsManager::getPlainActionToolTip(action).contains(name));
+            const QString tip = toolbar->widgetForAction(action)->toolTip();
+            CHECK(tip == action->toolTip());
+            const QString shown = Qt::mightBeRichText(tip) ? QTextDocumentFragment::fromHtml(tip).toPlainText() : tip;
+            CHECK(shown.contains(name));
+            if (!action->shortcut().isEmpty()) {
+                CHECK(shown.contains(action->shortcut().toString(QKeySequence::NativeText)) == withHints);
+            }
+        }
+    };
+
+    mdi->getGraphic()->setModified(true);
+    actions.value("FileSave")->trigger();
+    checkName("first.dxf");
+
+    const QString second = QStringLiteral("R&D...rev…2.dxf");
+    path = directory.filePath(second);
+    mdi->getGraphic()->setModified(true);
+    actions.value("FileSaveAs")->trigger();
+    checkName(second);
+    CHECK_FALSE(window.getAction("FileSave")->isEnabled());
+
+    for (int pass = 0; pass < 2; ++pass) {
+        showHints(false);
+        checkName(second, false);
+    }
+    showHints(true);
+    checkName(second);
+
+    path.clear(); // Cancel the next Save As.
+    actions.value("FileSaveAs")->trigger();
+    checkName(second);
+
+    auto* save = window.getAction("FileSave");
+    // The next Save must still target the renamed drawing after a cancelled Save As.
+    mdi->getGraphic()->setModified(true);
+    REQUIRE(save->isEnabled());
+    save->trigger();
+    CHECK_FALSE(mdi->isModified());
+    checkName(second);
+
+    const auto key = save->shortcut();
+    REQUIRE_FALSE(key.isEmpty());
+    save->setShortcut({});
+    showHints(true);
+    CHECK_FALSE(save->toolTip().contains(key.toString(QKeySequence::NativeText)));
+    save->setShortcut(key);
+    showHints(true);
+    checkName(second);
+
+#ifndef Q_OS_WIN
+    // On Unix, a filename can look like HTML to Qt.
+    const QString tagged = QStringLiteral("A<b>rev.dxf");
+    path = directory.filePath(tagged);
+    showHints(false);
+    mdi->getGraphic()->setModified(true);
+    actions.value("FileSaveAs")->trigger();
+    checkName(tagged, false);
+    showHints(true);
+    checkName(tagged);
+    showHints(false);
+    checkName(tagged, false);
+#endif
+}
+
+TEST_CASE("Shortcut hints preserve an action's rich tooltip", "[.gui][dock-window][1539]") {
+    (void)lc::test::application();
+    lc::test::SettingGuard hints(RS_SETTINGS, "Appearance", "ShowKeyboardShortcutsInTooltips");
+    QAction action;
+    action.setShortcut(QKeySequence::Copy);
+    const QString original = QStringLiteral("<b>Copy</b> &amp; paste");
+    action.setToolTip(original);
+    const QMap<QString, QAction*> actions{{"Copy", &action}};
+    hints.set(true);
+    LC_ShortcutsManager{}.updateActionTooltips(actions);
+    const auto displayed = QTextDocumentFragment::fromHtml(action.toolTip()).toPlainText();
+    CHECK(displayed.startsWith("Copy & paste"));
+    CHECK(displayed.contains(action.shortcut().toString(QKeySequence::NativeText)));
+    hints.set(false);
+    LC_ShortcutsManager{}.updateActionTooltips(actions);
+    CHECK(action.toolTip() == original);
 }
 
 TEST_CASE("Opening a drawing keeps its saved current layer", "[.gui][dock-window][saved-current-layer]") {

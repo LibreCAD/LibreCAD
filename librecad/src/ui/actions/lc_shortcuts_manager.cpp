@@ -25,6 +25,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QTextDocument>
 
 #include "lc_shortcutsstorage.h"
 #include "rs_debug.h"
@@ -65,9 +66,12 @@ int LC_ShortcutsManager::loadShortcuts(const QString &filename, QMap<QString, QK
    return LC_ShortcutsStorage::loadShortcuts(filename, result);
 }
 
+static bool showShortcutHints() {
+    return LC_GET_ONE_BOOL("Appearance", "ShowKeyboardShortcutsInTooltips", true);
+}
+
 void LC_ShortcutsManager::updateActionTooltips(const QMap<QString, QAction *> &actionsMap) const {
-    const bool showShortcutsInActionsTooltips = LC_GET_ONE_BOOL("Appearance","ShowKeyboardShortcutsInTooltips", true);
-    updateActionShortcutTooltips(actionsMap, showShortcutsInActionsTooltips);
+    updateActionShortcutTooltips(actionsMap, showShortcutHints());
 }
 
 void LC_ShortcutsManager::init() const {
@@ -117,68 +121,79 @@ void LC_ShortcutsManager::assignShortcutsToActions(const QMap<QString, QAction *
     }
 }
 
-QString LC_ShortcutsManager::getPlainActionToolTip(const QAction* action){
-    if (action != nullptr) {
-        if (!action->shortcut().isEmpty()) {
-            QString tooltip = action->property(PROPERTY_SHORTCUT_BACKUP).toString();
-            if (tooltip.isEmpty()) {
-                tooltip = action->toolTip();
-            }
-            return tooltip;
-        }
-        return action->toolTip();
+// Literal labels can resemble rich text, even without a shortcut hint.
+static constexpr auto PROPERTY_LITERAL_TOOLTIP = "tooltip.literal";
+
+QString LC_ShortcutsManager::getPlainActionToolTip(const QAction* action) {
+    if (!action) {
+        return {};
     }
-    return "";
+    const auto original = action->property(PROPERTY_SHORTCUT_BACKUP);
+    return original.isValid() ? original.toString() : action->toolTip();
 }
 
+static void setShortcutToolTip(QAction* action, const QString& html) {
+    const QColor color = QApplication::palette().color(QPalette::ToolTipText);
+    // Black cannot be lightened (QTBUG-9343).
+    const QString shortcutColor = color.value() == 0 ? "gray"
+        : color.lighter(color.value() < 128 ? 150 : 50).name();
+    action->setToolTip(QString(
+        "<p style='white-space:pre'>%1&nbsp;&nbsp;<code style='color:%2; font-size:small'>%3</code></p>")
+        .arg(html, shortcutColor, action->shortcut().toString(QKeySequence::NativeText).toHtmlEscaped()));
+}
+
+static void setLiteralToolTip(QAction* action, const QString& tooltip, bool showHints) {
+    if (showHints && !action->shortcut().isEmpty()) {
+        setShortcutToolTip(action, tooltip.toHtmlEscaped());
+    } else if (Qt::mightBeRichText(tooltip)) {
+        action->setToolTip(QStringLiteral("<p style='white-space:pre'>%1</p>").arg(tooltip.toHtmlEscaped()));
+    } else {
+        action->setToolTip(tooltip);
+    }
+}
+
+void LC_ShortcutsManager::setActionTextAndToolTip(QAction* action, const QString& pattern, const QString& name) {
+    const QString text = name.isEmpty() ? pattern : pattern.arg(QString(name).replace("&", "&&"));
+    if (action->text() == text) {
+        return;
+    }
+    action->setText(text);
+    // Strip menu markers before interpolation so ellipses in the filename survive.
+    const QString label = strippedActionText(pattern);
+    const QString tooltip = name.isEmpty() ? label : label.arg(name);
+    action->setProperty(PROPERTY_SHORTCUT_BACKUP, tooltip);
+    action->setProperty(PROPERTY_LITERAL_TOOLTIP, true);
+    setLiteralToolTip(action, tooltip, showShortcutHints());
+}
 
 void LC_ShortcutsManager::updateActionShortcutTooltips(const QMap<QString, QAction *> &map, const bool enable) const {
-    if (enable){
-        for (auto [key, action]: map.asKeyValueRange()) {
-            if (action != nullptr) {
-                if (!action->shortcut().isEmpty()) {
-                    // action uses a custom tooltip. Backup so that we can restore it later.
-                    QString tooltip = action->property(PROPERTY_SHORTCUT_BACKUP).toString();
-                    if (tooltip.isEmpty()) {
-                        tooltip = action->toolTip();
-                        action->setProperty(PROPERTY_SHORTCUT_BACKUP, action->toolTip());
-                    }
-                    QColor shortcutTextColor = QApplication::palette().color(QPalette::ToolTipText);
-                    QString shortCutTextColorName;
-                    if (shortcutTextColor.value() == 0) {
-                        shortCutTextColorName = "gray";  // special handling for black because lighter() does not work there [QTBUG-9343].
-                    } else {
-                        const int factor = (shortcutTextColor.value() < 128) ? 150 : 50;
-                        shortCutTextColorName = shortcutTextColor.lighter(factor).name();
-                    }
-                    action->setToolTip(QString(
-                        "<p style='white-space:pre'>%1&nbsp;&nbsp;<code style='color:%2; font-size:small'>%3</code></p>")
-                                           .arg(tooltip, shortCutTextColorName,
-                                                action->shortcut().toString(QKeySequence::NativeText)));
-                }
-            }
-            else{
-                // if we are here, it means that there is a key for which no action was registered in actions map.
-                // it might be either due to incorrect data in settings file, or if the action was created somewhere in
-                // code that is outside actions factory.
-                // in any case, just ignore that key
-                LC_ERR << "LC_ShortcutsManager::updateActionShortcutTooltips - Action is null in the map, ignored. Key "  << key;
-            }
+    for (auto [key, action] : map.asKeyValueRange()) {
+        if (!action) {
+            LC_ERR << "LC_ShortcutsManager::updateActionShortcutTooltips - Action is null in the map, ignored. Key " << key;
+            continue;
         }
-    }
-    else{
-        for (QAction* action: map){
-            action->setToolTip(action->property(PROPERTY_SHORTCUT_BACKUP).toString());
-            action->setProperty(PROPERTY_SHORTCUT_BACKUP, QVariant()); // todo - is it really necessary to remove it?
+        const auto original = action->property(PROPERTY_SHORTCUT_BACKUP);
+        if (action->property(PROPERTY_LITERAL_TOOLTIP).toBool()) {
+            setLiteralToolTip(action, original.toString(), enable);
+            continue;
+        }
+        if (enable && !action->shortcut().isEmpty()) {
+            const QString tooltip = original.isValid() ? original.toString() : action->toolTip();
+            if (!original.isValid()) {
+                action->setProperty(PROPERTY_SHORTCUT_BACKUP, tooltip);
+            }
+            // A custom tooltip may already contain intentional markup.
+            setShortcutToolTip(action, Qt::mightBeRichText(tooltip) ? tooltip : tooltip.toHtmlEscaped());
+        } else if (original.isValid()) {
+            action->setToolTip(original.toString());
+            action->setProperty(PROPERTY_SHORTCUT_BACKUP, QVariant());
         }
     }
 }
 
-/* guesses a descriptive text from a text suited for a menu entry
-   This is equivalent to QActions internal qt_strippedText()
-*/
-QString LC_ShortcutsManager::strippedActionText(QString s) const{
-    s.remove( QString::fromLatin1("..."));
+QString LC_ShortcutsManager::strippedActionText(QString s) {
+    s.remove(QStringLiteral("..."));
+    s.remove(QChar(0x2026));
     for (int i = 0; i < s.size(); ++i) {
         if (s.at(i) == QLatin1Char('&')) {
             s.remove(i, 1);

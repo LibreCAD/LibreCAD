@@ -62,6 +62,7 @@ protected:
     bool backupDrawingFile(const QString &drawingFileName, const RS_Graphic* graphic = nullptr);
     bool backupDrawingFile(const QString &drawingFileName, const QString &backupSuffix,
                            const RS_Graphic* graphic = nullptr);
+    QString availableAutoSaveFileName(const QFileInfo& fileInfo, const RS_Graphic& graphic) const;
     QString createAutoSaveFileName(const QFileInfo &fileInfo, const QString &filePrefix) const;
     QString createAutoSaveFileName(const QString &path, const QString &filePrefix, const QString &fileName) const;
 };

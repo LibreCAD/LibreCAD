@@ -28,6 +28,7 @@
 #include <QSettings>
 
 #include "lc_action_draw_polyline.h"
+#include "lc_action_polyline_from_segment.h"
 #include "lc_actioncontext.h"
 #include "lc_actionhandlerfactory.h"
 #include "lc_defaultactioncontext.h"
@@ -37,6 +38,7 @@
 #include "rs_graphic.h"
 #include "rs_graphicview.h"
 #include "rs_layer.h"
+#include "rs_line.h"
 #include "rs_polyline.h"
 #include "rs_settings.h"
 
@@ -225,4 +227,80 @@ TEST_CASE("polyline segments inherit the parent layer", "[polyline][layer][issue
     CHECK(secondSegment->getLayer(false) == nullptr);
     CHECK(secondSegment->getLayer() == targetLayer);
     CHECK(secondSegment->isVisible());
+}
+
+TEST_CASE("Creating a polyline twice keeps the closed rectangle and its undo step",
+          "[polyline][issue1517]") {
+    PolylineActionFixture f;
+    auto& graphic = f.m_graphic;
+    const RS_Vector corners[]{{0, 0}, {10, 0}, {10, 5}, {0, 5}};
+    QList<RS_Entity*> sides;
+    for (int i = 0; i < 4; ++i) {
+        auto* line = new RS_Line(&graphic, corners[i], corners[(i + 1) % 4]);
+        graphic.addEntity(line);
+        sides.append(line);
+    }
+    graphic.select(sides);
+    LC_ActionPolylineFromSegment join(&f.m_context);
+    join.init(0);
+    auto* rectangle = dynamic_cast<RS_Polyline*>(graphic.lastEntity());
+    REQUIRE(rectangle != nullptr);
+    REQUIRE(rectangle->isClosed());
+    REQUIRE(rectangle->count() == 4);
+
+    SECTION("preselected") {
+        REQUIRE(rectangle->isSelected());
+    }
+    SECTION("context menu") {
+        f.m_context.saveContextMenuActionContext(rectangle, corners[0], false);
+    }
+
+    LC_ActionPolylineFromSegment repeat(&f.m_context);
+    repeat.init(0);
+    CHECK(repeat.isFinished());
+    CHECK(graphic.lastEntity() == rectangle);
+    CHECK_FALSE(rectangle->isDeleted());
+    CHECK(rectangle->isClosed());
+    CHECK(rectangle->count() == 4);
+    REQUIRE(graphic.undo());
+    CHECK(rectangle->isDeleted());
+    for (const auto* side : sides) {
+        CHECK_FALSE(side->isDeleted());
+    }
+    REQUIRE(graphic.redo());
+    CHECK_FALSE(rectangle->isDeleted());
+    CHECK(rectangle->isClosed());
+}
+
+TEST_CASE("Joining lines leaves a touching closed polyline alone", "[polyline][issue1517]") {
+    PolylineActionFixture f;
+    auto& graphic = f.m_graphic;
+    auto* loop = new RS_Polyline(&graphic);
+    loop->addVertex({0, 0});
+    loop->addVertex({0, 5});
+    loop->addVertex({5, 5});
+    loop->setClosed(true);
+    loop->endPolyline();
+    auto* first = new RS_Line(&graphic, {-10, 0}, {-5, 0});
+    auto* second = new RS_Line(&graphic, {-5, 0}, {0, 0});
+    graphic.addEntity(loop);
+    graphic.addEntity(first);
+    graphic.addEntity(second);
+
+    SECTION("only the lines are selected") {
+        graphic.select(QList<RS_Entity*>{first, second});
+    }
+    SECTION("the loop is selected too") {
+        graphic.select(QList<RS_Entity*>{loop, first, second});
+    }
+    LC_ActionPolylineFromSegment join(&f.m_context);
+    join.init(0);
+    CHECK_FALSE(loop->isDeleted());
+    CHECK(loop->isClosed());
+    CHECK(first->isDeleted());
+    CHECK(second->isDeleted());
+    const auto* joined = dynamic_cast<const RS_Polyline*>(graphic.lastEntity());
+    REQUIRE(joined != nullptr);
+    CHECK_FALSE(joined->isClosed());
+    CHECK(joined->count() == 2);
 }
