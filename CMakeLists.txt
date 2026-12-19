@@ -1023,7 +1023,10 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/fonts/lc_textfontregistry.h
      librecad/src/lib/engine/document/layers/rs_layer.cpp
      librecad/src/lib/engine/document/layers/rs_layer.h
+     librecad/src/lib/engine/document/layers/lc_layernames.cpp
      librecad/src/lib/engine/document/layers/rs_layerlist.cpp
+     librecad/src/lib/engine/document/lc_symbolnames.h
+     librecad/src/lib/engine/document/layers/lc_layernames.h
      librecad/src/lib/engine/document/layers/lc_layerreferences.h
      librecad/src/lib/engine/document/layers/rs_layerlist.h
      librecad/src/lib/engine/document/layers/rs_layerlistlistener.h

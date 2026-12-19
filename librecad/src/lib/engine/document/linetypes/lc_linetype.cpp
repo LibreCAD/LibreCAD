@@ -25,15 +25,7 @@
 #include <QChar>
 
 #include "lc_linetypenames.h"
-
-namespace {
-// The characters a line type name may not hold: a name rides in a file line,
-// a DXF record and a dialog alike.
-const QString& reservedCharacters() {
-    static const QString reserved = QStringLiteral("<>/\\\":;?*|,=`");
-    return reserved;
-}
-}
+#include "../lc_symbolnames.h"
 
 LC_LineType::LC_LineType(const QString& name) : name{name} {
 }
@@ -56,7 +48,7 @@ LC_LineType::NameCheck LC_LineType::checkName(const QString& name) {
         if (c.category() == QChar::Other_Control) {
             return NameCheck::ControlCharacter;
         }
-        if (reservedCharacters().contains(c)) {
+        if (LC_SymbolNames::reservedCharacters().contains(c)) {
             return NameCheck::ReservedCharacter;
         }
     }
@@ -68,16 +60,5 @@ bool LC_LineType::isValidName(const QString& name) {
 }
 
 bool LC_LineType::fitsR12Name(const QString& name) {
-    if (name.size() < 1 || name.size() > 31) {
-        return false;
-    }
-    for (const QChar c : name) {
-        const ushort u = c.unicode();
-        const bool asciiLetter = (u >= 'A' && u <= 'Z') || (u >= 'a' && u <= 'z');
-        const bool asciiDigit = (u >= '0' && u <= '9');
-        if (!asciiLetter && !asciiDigit && u != '$' && u != '-' && u != '_') {
-            return false;
-        }
-    }
-    return true;
+    return LC_SymbolNames::fitsR12Name(name);
 }

@@ -82,6 +82,7 @@
 #include "lc_extentitydata.h"
 #include "lc_hyperbola.h"
 #include "lc_hyperbolaspline.h"
+#include "lc_layernames.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
 #include "lc_mleader.h"
@@ -11739,6 +11740,12 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_shapeLeftOut.clear();
   m_shapeExportDirectory = QFileInfo(file).absoluteDir().canonicalPath();
   m_exportAttribScaleDataLeftOut = 0;
+  const auto collision = LC_LayerNames::collision(g, type);
+  if (!collision.isEmpty()) {
+    m_writeLeftOut[collision.toStdString()] = 1;
+    LC_ERR << collision;
+    return false;
+  }
   // What becomes of each block attribute's text is the same for every
   // callback of this export, the DWG handle pre-pass included.
   buildInsertAttribPlan();
