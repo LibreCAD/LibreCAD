@@ -50,6 +50,8 @@ public:
 protected:
     bool doSaveGraphicAs(RS_Graphic* graphic, RS_GraphicView *graphicView, bool &cancelled, const QString& currentFileName = "",
                          RS2::FormatType preferredType = RS2::FormatUnknown);
+    virtual bool confirmLayerNames(const QString& details, bool collision);
+    bool checkLayerNames(RS_Graphic& graphic, RS2::FormatType type);
     /** Asks for the name and format to save a drawing as; see LC_FileDialogService::getFileDetails(). */
     virtual LC_FileDialogService::FileDialogResult askSaveFileDetails(const QString& currentFileName,
                                                                       RS2::FormatType preferredType);

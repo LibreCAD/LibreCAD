@@ -152,10 +152,9 @@ void RS_ActionBlocksSave::trigger() {
                 const std::unique_ptr<RS_Graphic> graphic = createGraphicForBlock(activeBlock);
                 graphic->setModified(true);
 
+                QApplication::restoreOverrideCursor();
                 LC_DocumentsStorage storage;
                 storage.saveBlockAs(graphic.get(), fileName);
-
-                QApplication::restoreOverrideCursor();
             }
         } else {
             commandMessage(tr("No block activated to save"));

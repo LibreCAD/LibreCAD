@@ -63,6 +63,7 @@ void LC_ExportLayersService::doExportLayers(LC_LayersExportOptions& exportOption
         LC_LayersExporter layersExporter;
         std::vector<LC_LayerExportData> exportResultList;
         layersExporter.exportLayers(&exportOptions, sourceGraphic, exportResultList);
+        QApplication::restoreOverrideCursor();
         LC_DocumentsStorage storage;
 
         const size_t exportFilesCount = exportResultList.size();
@@ -72,21 +73,11 @@ void LC_ExportLayersService::doExportLayers(LC_LayersExportOptions& exportOption
             RS_Graphic* graphicToSave = exportData.graphic.get();
             QString actualFileName = createExportDocumentFileName(exportOptions.createSeparateDocumentPerLayer,
                                           fileInfo, exportFilesCount, currentExportLayerIndex, exportData.name);
-            [[maybe_unused]]bool saveWasSuccessful = storage.exportGraphics(graphicToSave, actualFileName, fileInfo.fileType);
-
-            // free each export drawing once it is saved, not after the whole loop
+            if (!storage.exportGraphics(graphicToSave, actualFileName, fileInfo.fileType)) {
+                break;
+            }
             exportData.graphic.reset();
-
-            /*                if (saveWasSuccessful){
-                    RS_DIALOGFACTORY->commandMessage(
-                        tr(R"(Saving layer "%1" as "%2" )").arg(copiedLayers, modifiedFilePath));
-                } else {
-                    RS_DEBUG->print(RS_Debug::D_ERROR, "LC_ActionLayersExport::trigger: Error encountered while exporting layers");
-                    return;
-                }
-*/
         }
-        QApplication::restoreOverrideCursor();
     }
     exportOptions.layers.clear();
 }

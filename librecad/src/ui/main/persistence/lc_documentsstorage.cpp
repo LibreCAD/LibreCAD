@@ -23,7 +23,10 @@
 #include "lc_documentsstorage.h"
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QDir>
+#include <QMessageBox>
+#include <QPushButton>
 #include <QSaveFile>
 #include <QTemporaryFile>
 
@@ -33,6 +36,7 @@
 
 #include "lc_filedialogservice.h"
 #include "lc_filefingerprint.h"
+#include "lc_layernames.h"
 #include "qg_filedialog.h"
 #include "rs_debug.h"
 #include "rs_dialogfactory.h"
@@ -44,6 +48,8 @@
 #include "rs_settings.h"
 
 namespace {
+    bool skipLayerNameWarnings = false;
+
     QString validatedFileAffix(const QString& affix, const QString& fallback) {
         for (const QChar character : affix) {
             if (character.unicode() < 0x20 || QStringLiteral("<>:\"/\\|?*").contains(character)) {
@@ -103,6 +109,42 @@ namespace {
 
 LC_DocumentsStorage::LC_DocumentsStorage() = default;
 
+bool LC_DocumentsStorage::checkLayerNames(RS_Graphic& graphic, RS2::FormatType type) {
+    const auto collision = LC_LayerNames::collision(graphic, type);
+    if (!collision.isEmpty()) {
+        confirmLayerNames(collision, true);
+        return false;
+    }
+    if (skipLayerNameWarnings) {
+        return true;
+    }
+    const auto issues = LC_LayerNames::warnings(graphic, type);
+    return issues.isEmpty() || confirmLayerNames(issues, false);
+}
+
+bool LC_DocumentsStorage::confirmLayerNames(const QString& details, bool collision) {
+    QMessageBox box(QMessageBox::Warning, tr("Layer names"), {}, QMessageBox::Cancel,
+                    QApplication::activeWindow());
+    box.setTextFormat(Qt::PlainText);
+    box.setDefaultButton(QMessageBox::Cancel);
+    box.setInformativeText(details);
+    if (collision) {
+        box.setText(tr("Cannot save distinct layers in this format. Rename a layer or use a newer DXF format."));
+        box.exec();
+        return false;
+    }
+
+    box.setText(tr("Other CAD programs may reject this drawing. Cancel to rename the layers or save with the current names."));
+    auto* save = box.addButton(tr("Save unchanged"), QMessageBox::AcceptRole);
+    box.setCheckBox(new QCheckBox(tr("Skip layer name warnings for this session")));
+    box.exec();
+    if (box.clickedButton() != save) {
+        return false;
+    }
+    skipLayerNameWarnings = box.checkBox()->isChecked();
+    return true;
+}
+
 bool LC_DocumentsStorage::saveDocument(RS_Document* document, RS_GraphicView * graphicView,  bool &cancelled) {
     bool result = false;
     cancelled = false;
@@ -129,6 +171,10 @@ bool LC_DocumentsStorage::saveDocument(RS_Document* document, RS_GraphicView * g
             if (!info.isWritable()) {
                 return false;
             }
+            if (!checkLayerNames(*graphic, graphic->getFormatType())) {
+                cancelled = true;
+                return true;
+            }
             QApplication::setOverrideCursor(QCursor(Qt::WaitCursor));
             result = doSave(graphic, true);
             QApplication::restoreOverrideCursor();
@@ -145,7 +191,7 @@ bool LC_DocumentsStorage::doSaveGraphicAs(RS_Graphic* graphic, RS_GraphicView *g
     RS2::FormatType saveFormat = dialogResult.fileType;
 
     bool result = false;
-    if (fileName.isEmpty()) {
+    if (fileName.isEmpty() || !checkLayerNames(*graphic, saveFormat)) {
         // cancel is not an error - returns true
         result = true;
         cancelled = true;
@@ -174,7 +220,7 @@ bool LC_DocumentsStorage::autoSaveDocument(RS_Document* document, RS_GraphicView
 
 bool LC_DocumentsStorage::saveBlockAs(RS_Graphic *block, const QString &fileName){
     bool result = false;
-    if (!fileName.isEmpty()) {
+    if (!fileName.isEmpty() && checkLayerNames(*block, RS2::FormatDXFRW)) {
         result = RS_FileIO::instance()->fileExport(*block, fileName, RS2::FormatDXFRW);
     }
     return result;
@@ -375,19 +421,18 @@ bool LC_DocumentsStorage::autoSaveGraphic(RS_Graphic* graphic, QString& fileName
 }
 
 bool LC_DocumentsStorage::exportGraphics(RS_Graphic* graphic, const QString& fileName, const RS2::FormatType formatType) {
-    if (graphic->isDxfRecoverySourceFile(fileName))
+    if (fileName.isEmpty() || graphic->isDxfRecoverySourceFile(fileName) || !checkLayerNames(*graphic, formatType)) {
         return false;
+    }
     graphic->setFilename(fileName);
     graphic->setFormatType(formatType);
-    if (!fileName.isEmpty()) {
-        const bool result = RS_FileIO::instance()->fileExport(*graphic, fileName, formatType);
-        if (result) {
-            const QFileInfo finfo(fileName);
-            graphic->markSaved(finfo.lastModified());
-        }
-        return result;
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool result = RS_FileIO::instance()->fileExport(*graphic, fileName, formatType);
+    QApplication::restoreOverrideCursor();
+    if (result) {
+        graphic->markSaved(QFileInfo(fileName).lastModified());
     }
-    return false;
+    return result;
 }
 
 bool LC_DocumentsStorage::saveGraphicAs(RS_Graphic* graphic, const QString &filename, const RS2::FormatType type, const bool forceSave) {
