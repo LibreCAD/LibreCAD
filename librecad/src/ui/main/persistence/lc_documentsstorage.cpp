@@ -24,12 +24,15 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QSaveFile>
+#include <QTemporaryFile>
 
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
 #endif
 
 #include "lc_filedialogservice.h"
+#include "lc_filefingerprint.h"
 #include "qg_filedialog.h"
 #include "rs_debug.h"
 #include "rs_dialogfactory.h"
@@ -431,28 +434,84 @@ bool LC_DocumentsStorage::backupDrawingFile(const QString &drawingFileName, cons
 
 bool LC_DocumentsStorage::backupDrawingFile(const QString &drawingFileName, const QString& backupSuffix,
                                            const RS_Graphic* graphic) {
-    bool ret = false;
     const QString suffix = validatedFileAffix(backupSuffix, QStringLiteral("~"));
-    if (!drawingFileName.isEmpty() && !suffix.isEmpty()) {
-        const auto backupFileName = backupFilePath(drawingFileName + suffix);
-        if (graphic != nullptr && graphic->isDxfRecoverySourceFile(backupFileName)) {
+    QFile source(drawingFileName);
+    if (drawingFileName.isEmpty() || suffix.isEmpty() || !QFileInfo(source).isFile() ||
+        !source.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+
+    // Only rotate a backup we published for this source and destination.
+    // Derive candidate names locally, never from stored settings.
+    const QByteArray origin = QFileInfo(source).absoluteFilePath().toUtf8();
+    for (int slot = 0; ; ++slot) {
+        const QString number = slot == 0 ? QString() : "." + QString::number(slot);
+        const QString path = backupFilePath(drawingFileName + number + suffix);
+        if (graphic && graphic->isDxfRecoverySourceFile(path)) {
             RS_DIALOGFACTORY->commandMessage(
                 tr("Skipped a backup that would replace the protected original legacy DXF."));
             return false;
         }
-        auto drawingFile = QFile(drawingFileName);
-        if (drawingFile.exists()) {
-            auto backupFile = QFile(backupFileName);
-            if (backupFile.exists()) {
-                backupFile.remove();
-            }
-            ret = drawingFile.copy(backupFileName);
-            if (ret) {
-                hideBackupFile(backupFileName);
+        const QFileInfo target(path);
+        if (target.isSymLink() || (target.exists() && (!target.isFile() || !target.isWritable()))) {
+            continue;
+        }
+        const QByteArray paths = origin + '\0' + target.absoluteFilePath().toUtf8();
+        const QString key = QString::fromLatin1(QCryptographicHash::hash(paths, QCryptographicHash::Sha256).toHex());
+        const bool rotate = target.exists();
+        QByteArray expected;
+        if (rotate) {
+            expected = QByteArray::fromHex(LC_GET_ONE_STR("BackupFingerprints", key, "").toLatin1());
+            if (expected.isEmpty()) {
+                continue;
             }
         }
+
+        // A fresh backup must not replace a file created during the copy.
+        // For rotation, stage the copy before checking the previous backup.
+        QTemporaryFile fresh(target.dir().filePath(".librecad-backup-XXXXXX"));
+        QSaveFile replacement(path);
+        replacement.setDirectWriteFallback(false);
+        if (rotate && !replacement.open(QIODevice::WriteOnly)) {
+            continue;
+        }
+        if (!rotate && !fresh.open()) {
+            return false;
+        }
+        QIODevice* output = rotate ? static_cast<QIODevice*>(&replacement) : &fresh;
+        const QByteArray digest = lc::file::contentDigest(source, output);
+        if (digest.isEmpty()) {
+            return false;
+        }
+        if (rotate) {
+            if (lc::file::fingerprint(QFileInfo(path), expected) != expected) {
+                // Do not stage the same rejected candidate again on each save.
+                LC_SET_ONE("BackupFingerprints", key, QString());
+                if (!source.seek(0)) {
+                    return false;
+                }
+                continue;
+            }
+            if (!replacement.commit()) {
+                return false;
+            }
+        } else {
+            if (!fresh.flush() || !fresh.rename(path)) {
+                return false;
+            }
+            fresh.setAutoRemove(false);
+        }
+        hideBackupFile(path);
+        QFile backup(path);
+        if (backup.open(QIODevice::ReadOnly)) {
+            const QByteArray id = lc::file::identity(backup);
+            if (!id.isEmpty()) {
+                const QByteArray fingerprint = id + digest;
+                LC_SET_ONE("BackupFingerprints", key, QString::fromLatin1(fingerprint.toHex()));
+            }
+        }
+        return true;
     }
-    return ret;
 }
 
 QString LC_DocumentsStorage::availableAutoSaveFileName(const QFileInfo& fileInfo, const RS_Graphic& graphic) const {

@@ -1252,6 +1252,116 @@ TEST_CASE("Backup and autosave copies are hidden by default without losing recov
     CHECK(contents(backup) == saved);
 }
 
+TEST_CASE("Manual saves rotate only backups written for this drawing",
+          "[documentsstorage][backup][backup-collision]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    const bool dwg = GENERATE(false, true);
+    const bool hide = GENERATE(false, true);
+    const QString suffix = GENERATE(QStringLiteral("~"), QStringLiteral(".bak"));
+    CAPTURE(dwg, hide, suffix.toStdString());
+    SettingGuard backupSuffix{RS_SETTINGS, "Defaults", "BackupFileSuffix"};
+    SettingGuard hidden{RS_SETTINGS, "Defaults", "HideBackupFiles"};
+    backupSuffix.set(suffix);
+    hidden.set(hide);
+    const QString name = dwg ? "part.dwg" : "part.dxf";
+    const QString path = dir.filePath(name);
+    if (dwg) {
+        writeDwg(path, RS2::FormatDWG2018);
+    } else {
+        writeDxf(path);
+    }
+    const QByteArray original = contents(path);
+    REQUIRE_FALSE(original.isEmpty());
+    QString prefix = dir.filePath(name);
+#ifndef Q_OS_WIN
+    if (hide) {
+        prefix = dir.filePath("." + name);
+    }
+#endif
+    const QString preferred = prefix + suffix;
+    const QString alternate = prefix + ".1" + suffix;
+    RS_Graphic graphic;
+    open(storage, graphic, path);
+    bool cancelled = false;
+    SECTION("a foreign copy already exists at the configured name") {
+        REQUIRE(QFile::copy(path, preferred));
+    }
+    SECTION("an identical copy replaces a backup after the first save") {
+        REQUIRE(storage.backupDrawingFile(path));
+        REQUIRE(QFile::rename(preferred, dir.filePath("moved")));
+        REQUIRE(QFile::copy(path, preferred));
+    }
+    SECTION("a backup is edited in place without changing size or timestamp") {
+        REQUIRE(storage.backupDrawingFile(path));
+        const auto modified = QFileInfo(preferred).lastModified();
+        QFile external(preferred);
+        REQUIRE(external.open(QIODevice::ReadWrite));
+        REQUIRE(external.seek(original.size() / 2));
+        const char changed = original.at(original.size() / 2) == 'X' ? 'Y' : 'X';
+        REQUIRE(external.write(&changed, 1) == 1);
+        external.close();
+        REQUIRE(external.open(QIODevice::ReadWrite));
+        REQUIRE(external.setFileTime(modified, QFileDevice::FileModificationTime));
+        external.close();
+        REQUIRE(contents(preferred) != original);
+        REQUIRE(QFileInfo(preferred).lastModified() == modified);
+    }
+    const QByteArray foreign = contents(preferred);
+    edit(graphic);
+    REQUIRE(save(storage, graphic, cancelled));
+    CHECK(contents(preferred) == foreign);
+    REQUIRE(contents(alternate) == original);
+    CHECK(QFileInfo(alternate).isHidden() == hide);
+
+    // The window and storage service are recreated when the drawing reopens.
+    const QByteArray saved = contents(path);
+    REQUIRE(saved != original);
+    RS_Graphic reopened;
+    open(storage, reopened, path);
+    REQUIRE(hasEditedLine(reopened));
+    edit(reopened);
+    LC_DocumentsStorage next;
+    REQUIRE(next.saveDocument(&reopened, nullptr, cancelled));
+    CHECK(contents(preferred) == foreign);
+    CHECK(contents(alternate) == saved);
+    CHECK_FALSE(QFile::exists(prefix + ".2" + suffix));
+}
+
+TEST_CASE("Manual backups leave symbolic and hard links untouched",
+          "[documentsstorage][backup][backup-collision]") {
+    ensureApp();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    TestStorage storage;
+    const QString path = dir.filePath("part.dxf");
+    const QString backup = path + "~";
+    const QString other = dir.filePath("other.dxf");
+    writeDxf(path);
+    REQUIRE(storage.backupDrawingFile(path));
+    std::error_code error;
+    SECTION("hard link to a previous backup") {
+        std::filesystem::create_hard_link(std::filesystem::u8path(backup.toStdString()),
+                                          std::filesystem::u8path(other.toStdString()), error);
+    }
+    SECTION("symbolic link to another file") {
+        REQUIRE(QFile::rename(backup, other));
+        std::filesystem::create_symlink(std::filesystem::u8path(other.toStdString()),
+                                        std::filesystem::u8path(backup.toStdString()), error);
+    }
+    if (error) {
+        SKIP("filesystem does not support this link");
+    }
+    const QByteArray external = contents(other);
+    REQUIRE(storage.backupDrawingFile(path));
+    CHECK(std::filesystem::equivalent(std::filesystem::u8path(backup.toStdString()),
+                                      std::filesystem::u8path(other.toStdString())));
+    CHECK(contents(other) == external);
+    CHECK(contents(path + ".1~") == contents(path));
+}
+
 TEST_CASE("Backup visibility can retain legacy names and custom affixes", "[documentsstorage][backup-visibility]") {
     ensureApp();
     QTemporaryDir dir;
