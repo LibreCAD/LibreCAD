@@ -8,6 +8,7 @@ SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 !include "WinVer.nsh"
+!include "x64.nsh"
 ;--------------------------------
 ; Allow overrides (Qt path, version, installer name, etc.)
 !include /NONFATAL "custom.nsh"
@@ -124,11 +125,19 @@ VIAddVersionKey "LegalCopyright" "LibreCAD Team"
 !define QT_BIN_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\bin"
 !define PLUGINS_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\plugins"
 !define TRANSLATIONS_DIR "${Qt_Dir}\${Qt_Version}\${MSVC_Ver}\translations"
+; The Explorer thumbnail handler (tools/thumbnailer) is built by the CMake/MSVC
+; build only; offer it when the packaged files include it.
+!if /FileExists "..\..\windows\lcthumbnailer.dll"
+    !define HAVE_THUMBNAILER
+!endif
 ;--------------------------------
 ; Component descriptions
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "The core files required to run LibreCAD."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecAssoc} "Associate .dxf and .dwg files with LibreCAD so double-clicking them opens in the application."
+!ifdef HAVE_THUMBNAILER
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecThumbs} "Show a preview of .dxf and .dwg drawings on their icons in File Explorer."
+!endif
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 ;--------------------------------
 ; Installer Sections
@@ -233,10 +242,28 @@ Section "Associate .dxf and .dwg files" SecAssoc
   ; Notify Windows Shell of all association changes at once
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
 SectionEnd
+!ifdef HAVE_THUMBNAILER
+Section "Explorer thumbnails for .dxf and .dwg" SecThumbs
+  ; regsvr32 from the native System32, so a 64-bit DLL registers in the
+  ; 64-bit registry view that Explorer reads.
+  ${DisableX64FSRedirection}
+  ExecWait '"$SYSDIR\regsvr32.exe" /s "$INSTDIR\lcthumbnailer.dll"' $0
+  ${EnableX64FSRedirection}
+  ${If} $0 != 0
+    DetailPrint "Could not register the thumbnail handler (regsvr32 returned $0)."
+  ${EndIf}
+SectionEnd
+!endif
 Section "Uninstall"
   ; Set registry view based on architecture
   SetRegView ${REG_VIEW}
   SetShellVarContext all
+  ; Unregister the thumbnail handler before its DLL is deleted.
+  ${If} ${FileExists} "$INSTDIR\lcthumbnailer.dll"
+    ${DisableX64FSRedirection}
+    ExecWait '"$SYSDIR\regsvr32.exe" /s /u "$INSTDIR\lcthumbnailer.dll"'
+    ${EnableX64FSRedirection}
+  ${EndIf}
   Delete "$DESKTOP\${APPNAME}.lnk"
   RMDir /r "$SMPROGRAMS\${APPNAME}"
   RMDir /r "$INSTDIR"

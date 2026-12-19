@@ -2580,6 +2580,15 @@ endif ()
 add_subdirectory (libraries/lciconengine)
 add_subdirectory (plugins)
 
+# File Explorer thumbnails for .dxf and .dwg: a COM DLL built on libdxfrw and
+# GDI+, without Qt. See tools/thumbnailer/README.md.
+if (WIN32 AND MSVC)
+    option (BUILD_THUMBNAILER "Build the File Explorer thumbnail handler for DXF and DWG" ON)
+    if (BUILD_THUMBNAILER)
+        add_subdirectory (tools/thumbnailer)
+    endif ()
+endif ()
+
 add_custom_target(librecad_plugin_translations)
 qt_add_lrelease(librecad_plugin_translations TS_FILES ${PLUGIN_TS_FILES}
     QM_FILES_OUTPUT_VARIABLE PLUGIN_QM_FILES)
