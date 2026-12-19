@@ -579,10 +579,21 @@ TEST_CASE("DXF stream reader accepts ASCII and binary at a nonzero position", "[
         const std::string prefix("prefix\0", 7);
         std::istringstream input(prefix + bytes, std::ios::in | std::ios::binary);
         input.seekg(static_cast<std::streamoff>(prefix.size())); REQUIRE(input.good());
-        FileInterface captured;
-        REQUIRE(reader.readStream(&captured, false, input));
-        REQUIRE(captured.lines.size() == 1); CHECK(captured.lines.front().layer == "STREAM_LAYER");
-        CHECK(reader.isBinary() == binary); CHECK(reader.getSourceVersion() == version);
+        for (const bool buffer : {false, true}) {
+            CAPTURE(buffer);
+            FileInterface captured;
+            const bool ok = buffer ? reader.readBuffer(&captured, false, bytes)
+                                   : reader.readStream(&captured, false, input);
+            REQUIRE(ok);
+            REQUIRE(captured.lines.size() == 1); CHECK(captured.lines.front().layer == "STREAM_LAYER");
+            CHECK(reader.isBinary() == binary); CHECK(reader.getSourceVersion() == version);
+        }
+        if (binary) {
+            FileInterface truncated;
+            CHECK_FALSE(reader.readBuffer(&truncated, false, bytes.substr(0, 23)));
+            CHECK(reader.getError() == DRW::BAD_READ_ENTITIES);
+            CHECK(truncated.lines.empty());
+        }
     }
 }
 

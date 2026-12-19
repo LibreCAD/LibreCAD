@@ -110,7 +110,9 @@ public:
     /// The stream must remain valid for the duration of this synchronous call.
     [[nodiscard]] bool readStream(DRW_Interface *interface_, bool ext, std::istream& input);
     [[nodiscard]] bool readAscii(DRW_Interface *interface_, bool ext, std::string& content);
-    /** Select before read()/readAscii(); the choice applies to each new reader.
+    /// Read a complete ASCII or binary DXF in memory, including the binary sentinel.
+    [[nodiscard]] bool readBuffer(DRW_Interface *interface_, bool ext, const std::string& content);
+    /** Select before read()/readStream()/readAscii()/readBuffer(); the choice applies to each new reader.
      * Recovery interprets only known pre-R2007 default/ANSI_1252 DXF input as
      * UTF-8. It cannot identify mixed encodings or recover arbitrary raw
      * metadata. No header or writer encoding is changed; save a corrected copy.
@@ -400,6 +402,7 @@ public:
 private:
     friend struct LC_DxfReadProbeTestAccess;
     void resetReadSession(DRW_Interface *interface_, bool ext);
+    bool processReadSession();
     bool writeImpl(DRW_Interface *interface_, DRW::Version ver, bool bin,
                    DRW_StagedFileVerifier verifier, void* context,
                    DRW_OutputPublishGuard guard, void* guardContext);
