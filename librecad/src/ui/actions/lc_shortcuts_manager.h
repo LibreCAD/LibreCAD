@@ -38,6 +38,7 @@ public:
     void updateActionTooltips(const QMap<QString, QAction *> &actionsMap) const;
     void init() const;
 
+    static void setActionTextAndToolTip(QAction* action, const QString& pattern, const QString& name);
     static QString getPlainActionToolTip(const QAction* action);
 protected:
 
@@ -45,7 +46,7 @@ protected:
 
     void applyShortcutsMapToActionsMap(QMap<QString, LC_ShortcutInfo *> &shortcuts, QMap<QString, QAction *> &actionsMap) const;
     void updateActionShortcutTooltips(const QMap<QString, QAction *> &map, bool enable) const;
-    QString strippedActionText(QString s) const;
+    static QString strippedActionText(QString s);
     QString getDefaultShortcutsFileName() const;
     void applyKeySequencesMapToActionsMap(QMap<QString, QKeySequence> &shortcuts, QMap<QString, QAction *> &actionsMap) const;
 };
