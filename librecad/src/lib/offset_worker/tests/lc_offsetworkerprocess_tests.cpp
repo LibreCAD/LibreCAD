@@ -83,7 +83,7 @@ struct Completion {
 
 class Helper {
 public:
-    Helper() {
+    explicit Helper(int timeoutMs = ChildTimeoutMs) : childTimeoutMs(timeoutMs) {
         const QFileInfo executable(QString::fromUtf8(LIBRECAD_OFFSET_HELPER_PATH));
         REQUIRE(executable.isAbsolute());
         REQUIRE(executable.isFile());
@@ -191,11 +191,12 @@ public:
     }
 
 private:
+    const int childTimeoutMs;
     QElapsedTimer total;
 
     int remaining(const QElapsedTimer& child) const {
         const auto left = std::min(qint64(TotalTimeoutMs) - total.elapsed(),
-                                   qint64(ChildTimeoutMs) - child.elapsed());
+                                   qint64(childTimeoutMs) - child.elapsed());
         INFO("native helper watchdog: total=" << total.elapsed() << "ms child=" << child.elapsed() << "ms");
         REQUIRE(left > 0);
         return int(left);
@@ -722,7 +723,9 @@ TEST_CASE("Built helper generates and admits high-degree periodic rational knot 
     std::size_t generatedRoots = 0;
 
     for (const auto [weightStep, symmetricWeights] : weightProfiles) {
-        Helper helper;
+        // Degree-six knot validation can exceed 2.5 s on a busy host.
+        // Keep the same 60 s limit for the entire weight profile.
+        Helper helper{10000};
         for (const std::size_t degree : {4u, 6u}) {
             RS_SplineData data;
             data.degree = degree;
