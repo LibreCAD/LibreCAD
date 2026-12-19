@@ -89,6 +89,7 @@
 #include "lc_quickinfowidget.h"
 #include "lc_releasechecker.h"
 #include "lc_relzerocoordinateswidget.h"
+#include "lc_shortcuts_manager.h"
 #include "lc_snapmanager.h"
 #include "lc_snapoptionswidgetsholder.h"
 #include "lc_ucslistwidget.h"
@@ -1096,6 +1097,9 @@ bool QC_ApplicationWindow::doSave(QC_MDIWindow* w, const bool forceSaveAs) {
             const auto graphicView = w->getGraphicView();
             const bool draftMode = graphicView->isDraftMode();
             setupMDIWindowTitleByFile(w, drawingFileFullPath, draftMode, graphicView->isPrintPreview());
+            if (w == getCurrentMDIWindow()) {
+                updateSaveActionText(drawingFileFullPath);
+            }
 
             const bool autoBackup = LC_GET_ONE_BOOL("Defaults", "AutoBackupDocument", true);
             startAutoSaveTimer(autoBackup);
@@ -1216,25 +1220,20 @@ int QC_ApplicationWindow::showCloseDialog(const QC_MDIWindow* w, const bool show
     return m_dlgHelpr->showCloseDialog(w, showSaveAll);
 }
 
+void QC_ApplicationWindow::updateSaveActionText(const QString& fileName) {
+    const QString name = getFileNameFromFullPath(fileName);
+    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSave"),
+        name.isEmpty() ? tr("&Save") : tr("&Save %1"), name);
+    LC_ShortcutsManager::setActionTextAndToolTip(getAction("FileSaveAs"),
+        name.isEmpty() ? tr("Save &as...") : tr("Save %1 &as..."), name);
+}
+
 /**
  * Enable the available file actions for this sub-window.
  */
 void QC_ApplicationWindow::enableFileActions(const QC_MDIWindow* w) {
     const bool hasWindow = w != nullptr;
-    QString fileName;
-    if (hasWindow) {
-        fileName = w->getFileName();
-    }
-
-    if (!hasWindow || fileName.isEmpty()) {
-        getAction("FileSave")->setText(tr("&Save"));
-        getAction("FileSaveAs")->setText(tr("Save &as..."));
-    }
-    else {
-        const QString name = getFileNameFromFullPath(fileName);
-        getAction("FileSave")->setText(tr("&Save %1").arg(name));
-        getAction("FileSaveAs")->setText(tr("Save %1 &as...").arg(name));
-    }
+    updateSaveActionText(hasWindow ? w->getFileName() : QString{});
 
     enableActions({
                       "FileSave",

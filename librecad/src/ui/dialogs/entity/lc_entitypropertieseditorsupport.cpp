@@ -25,6 +25,7 @@
 
 #include <QCheckBox>
 #include <QLineEdit>
+#include <QLocale>
 
 #include "lc_convert.h"
 #include "lc_graphicviewport.h"
@@ -80,10 +81,9 @@ double LC_EntityPropertiesEditorSupport::toRawAngleValue(const QLineEdit* ed, co
 
 QPair<QString, QString> LC_EntityPropertiesEditorSupport::toUIStr(const RS_Vector &vect) const {
     const RS_Vector uiPos = toUCSVector(vect);
-    QString sx = asString(uiPos.x);
-    QString sy = asString(uiPos.y);
-    QPair<QString, QString> result(sx,sy);
-    return result;
+    // These fields are read back into the drawing, including after a point pick.
+    return {LC_Convert::asString(uiPos.x, QLocale::FloatingPointShortest),
+            LC_Convert::asString(uiPos.y, QLocale::FloatingPointShortest)};
 }
 
 QPair<QString, QString> LC_EntityPropertiesEditorSupport::toUIStrRaw(const RS_Vector &vect) const {
@@ -131,23 +131,19 @@ void LC_EntityPropertiesEditorSupport::toUIAngleDegRaw(const double val, QLineEd
 }
 
 RS_Vector LC_EntityPropertiesEditorSupport::toWCSVector(const QString &sx, const QString &sy, const RS_Vector& wcsDefaults, const VectorModificationState state) const {
-    RS_Vector ucsDefaults = toUCSVector(wcsDefaults);
-    if (state == X) {
-        const double uix = toDouble(sx, 0.0, ucsDefaults.x);
-        ucsDefaults.x = uix;
+    const RS_Vector original = toUCSVector(wcsDefaults);
+    RS_Vector edited = original;
+    if (state != Y) {
+        edited.x = toDouble(sx, 0.0, original.x);
     }
-    else if (state == Y){
-        const double uiy = toDouble(sy, 0.0, ucsDefaults.y);
-        ucsDefaults.y = uiy;
+    if (state != X) {
+        edited.y = toDouble(sy, 0.0, original.y);
     }
-    else {
-        const double uix = toDouble(sx, 0.0, ucsDefaults.x);
-        const double uiy = toDouble(sy, 0.0, ucsDefaults.y);
-        ucsDefaults.x = uix;
-        ucsDefaults.y = uiy;
+    // Avoid a second rotation and translation when neither coordinate changed.
+    if (edited.x == original.x && edited.y == original.y) {
+        return wcsDefaults;
     }
-    const RS_Vector entityPos = toWCSVector(ucsDefaults);
-    return entityPos;
+    return toWCSVector(edited);
 }
 
 QLineEdit* LC_EntityPropertiesEditorSupport::getIfSender(QLineEdit* e, const QObject* sender) {

@@ -70,6 +70,8 @@ public:
     static QString formatLinear(double length, RS2::Unit unit,
                                 RS2::LinearFormat format,
                                 int prec, bool showUnit=false);
+    static QString formatLinear(double length, RS2::Unit unit, RS2::LinearFormat format,
+                                int prec, bool showUnit, int dimzin);
     static QString formatScientific(double length, RS2::Unit unit,
                                     int prec, bool showUnit=false);
     static QString formatDecimal(double length, RS2::Unit unit,

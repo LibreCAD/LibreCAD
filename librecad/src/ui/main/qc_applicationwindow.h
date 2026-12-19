@@ -413,6 +413,7 @@ protected:
     bool newDrawingFromTemplate(const QString& fileName);
     void completeNewDrawing(QC_MDIWindow* w, const QString& fileName);
     void doActivate(QMdiSubWindow* w) override;
+    void updateSaveActionText(const QString& fileName);
     void enableFileActions(const QC_MDIWindow* w);
     void enableFileActions();
     void doWindowActivated(QMdiSubWindow* w, bool forced) override;
