@@ -1026,6 +1026,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/layers/rs_layerlist.cpp
      librecad/src/lib/engine/document/layers/rs_layerlist.h
      librecad/src/lib/engine/document/layers/rs_layerlistlistener.h
+     librecad/src/lib/engine/document/lc_filefingerprint.h
      librecad/src/lib/engine/document/lc_graphicvariables.cpp
      librecad/src/lib/engine/document/lc_graphicvariables.h
      librecad/src/lib/engine/document/lc_trackedlistener.h
