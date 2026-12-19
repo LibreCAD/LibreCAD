@@ -4,15 +4,19 @@
 
 #include <QFile>
 #include <QTemporaryDir>
+#include <QTimer>
 
 #include "lc_actiontestsupport.h"
 #include "lc_documentsstorage.h"
 #include "lc_layernames.h"
+#include "lc_settingguard.h"
+#include "qg_filedialog.h"
 #include "rs_block.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
 #include "rs_line.h"
+#include "rs_settings.h"
 
 namespace {
 RS_Layer* addLayer(RS_Graphic& graphic, const QString& name) {
@@ -114,7 +118,7 @@ TEST_CASE("A destination that folds layer names is protected before writing", "[
                       RS2::FormatDWG2010, RS2::FormatDWG2013, RS2::FormatDWG2018}) {
         CAPTURE(type);
         CHECK_FALSE(writer.fileExport(g, path, type));
-        CHECK(writer.exportReport().contains("a_b"));
+        CHECK(writer.exportReport() == LC_LayerNames::blockingError(g, type));
         CHECK(contents(path) == original);
         LayerSave storage;
         storage.destination = path;
@@ -352,6 +356,76 @@ TEST_CASE("A rejected rename preserves every layer and its references", "[layers
     CHECK(kept->handle == 17);
     CHECK(*line->getDrwExtData().front()->content.s == "A");
     CHECK_FALSE(g.isModified());
+}
+
+TEST_CASE("A writer cannot truncate a layer name or split a DXF record", "[layers][layernames]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic g;
+    g.initForNewDocument();
+    auto* layer = addLayer(g, "A_B");
+    const auto type = GENERATE(RS2::FormatDXFRW, RS2::FormatDXFRW12, RS2::FormatDWG);
+    const auto path = dir.filePath(type == RS2::FormatDWG ? "test.dwg" : "test.dxf");
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(g, path, type));
+    const auto original = contents(path);
+    for (QChar ch : {QChar(0), QChar('\r'), QChar('\n')}) {
+        if (type == RS2::FormatDWG && ch != QChar::Null) {
+            continue;
+        }
+        layer->setName(QStringLiteral("A") + ch + "B");
+        CHECK_FALSE(writer.fileExport(g, path, type));
+        CHECK_FALSE(writer.exportReport().isEmpty());
+        LayerSave storage;
+        storage.accept = true;
+        CHECK_FALSE(storage.saveBlockAs(&g, path, type));
+        CHECK(storage.blocked);
+        CHECK(contents(path) == original);
+    }
+    layer->setName("A_B");
+    REQUIRE(writer.fileExport(g, path, type));
+    CHECK(writer.exportReport().isEmpty());
+}
+
+TEST_CASE("Block save checks the selected format and writes that format", "[layers][layernames][block]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    RS_Graphic g;
+    g.initForNewDocument();
+    addLayer(g, "Site A");
+    g.addEntity(new RS_Line(&g, RS_Vector(1, 2), RS_Vector(3, 4)));
+    LayerSave storage;
+    const auto dxf = dir.filePath("block.dxf");
+    CHECK_FALSE(storage.saveBlockAs(&g, dxf, RS2::FormatDXFRW12));
+    CHECK(storage.details.contains("Site A"));
+    CHECK_FALSE(QFile::exists(dxf));
+    storage.accept = true;
+    REQUIRE(storage.saveBlockAs(&g, dxf, RS2::FormatDXFRW12));
+    CHECK(contents(dxf).contains("AC1009"));
+
+    lc::test::SettingGuard savePath{RS_SETTINGS, "Paths", "Save"};
+    savePath.set(dir.path());
+    lc::test::SettingGuard qtDialog{RS_SETTINGS, "Defaults", "UseQtFileOpenDialog"};
+    qtDialog.set(true);
+    QG_FileDialog dialog(nullptr, {}, QG_FileDialog::BlockFile);
+    QTimer::singleShot(0, &dialog, [&dialog] {
+        const auto filter = dialog.nameFilters().filter("*.dwg").value(0);
+        dialog.selectNameFilter(filter);
+        dialog.filterSelected(filter);
+        dialog.selectFile("sample");
+        QMetaObject::invokeMethod(&dialog, "accept");
+    });
+    QTimer::singleShot(5000, &dialog, &QDialog::reject);
+    auto format = RS2::FormatUnknown;
+    const auto path = dialog.getSaveFile(&format, "sample");
+    REQUIRE(format == RS2::FormatDWG);
+    REQUIRE(QFileInfo(path).fileName() == "sample.dwg");
+    REQUIRE(QFileInfo(path).absoluteDir().canonicalPath() == QDir(dir.path()).canonicalPath());
+    REQUIRE(storage.saveBlockAs(&g, path, format));
+    CHECK(contents(path).startsWith("AC1015"));
+    CHECK(storage.prompts == 2);
 }
 
 TEST_CASE("A resolved DWG layer name can match the original handle", "[layers][layernames][dwg]") {

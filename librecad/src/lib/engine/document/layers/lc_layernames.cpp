@@ -39,9 +39,20 @@ bool isXref(const RS_Graphic& graphic, const QString& name) {
     const auto* entry = graphic.dwgAdvancedMetadata().findLayerTableEntryByName(name.toStdString());
     return entry && (entry->flags & 16);
 }
-bool foldsCase(RS2::FormatType format) {
+
+enum class Target { Other, Dxf, Dwg };
+
+Target targetFor(RS2::FormatType format) {
     switch (format) {
     case RS2::FormatDXFRW12:
+    case RS2::FormatDXFRW14:
+    case RS2::FormatDXFRW2000:
+    case RS2::FormatDXFRW2004:
+    case RS2::FormatDXFRW:
+    case RS2::FormatDXFRW2010:
+    case RS2::FormatDXFRW2013:
+    case RS2::FormatDXFRW2018:
+        return Target::Dxf;
 #ifdef DWGSUPPORT
     case RS2::FormatDWG:
     case RS2::FormatDWG2004:
@@ -49,25 +60,38 @@ bool foldsCase(RS2::FormatType format) {
     case RS2::FormatDWG2010:
     case RS2::FormatDWG2013:
     case RS2::FormatDWG2018:
+        return Target::Dwg;
 #endif
-        return true;
     default:
-        return false;
+        return Target::Other;
     }
 }
 } // namespace
 
-QString LC_LayerNames::collision(const RS_Graphic& graphic, RS2::FormatType format) {
-    if (!foldsCase(format)) {
+QString LC_LayerNames::blockingError(const RS_Graphic& graphic, RS2::FormatType format) {
+    const auto target = targetFor(format);
+    if (target == Target::Other) {
         return {};
     }
+    const bool foldsCase = target == Target::Dwg || format == RS2::FormatDXFRW12;
     QHash<QByteArray, QString> seen;
     for (unsigned i = 0; i < graphic.countLayers(); ++i) {
         const auto name = graphic.layerAt(i)->getName();
-        auto key = writerKey(name);
+        // The filter passes layer names through NUL-terminated strings.
+        // ASCII DXF also rejects CR/LF in a single group value.
+        if (name.contains(QChar::Null)) {
+            return tr("“%1” contains a null character. Rename this layer.").arg(displayName(name));
+        }
+        if (target == Target::Dxf && (name.contains('\r') || name.contains('\n'))) {
+            return tr("“%1” contains a line break. Rename this layer.").arg(displayName(name));
+        }
+        if (!foldsCase) {
+            continue;
+        }
+        const auto key = writerKey(name);
         const auto first = seen.constFind(key);
         if (first != seen.cend()) {
-            return tr("“%1” and “%2” would be written as the same layer.")
+            return tr("“%1” and “%2” would be written as the same layer. Rename one or use a newer DXF format.")
                 .arg(displayName(first.value()), displayName(name));
         }
         seen.insert(key, name);
@@ -76,9 +100,7 @@ QString LC_LayerNames::collision(const RS_Graphic& graphic, RS2::FormatType form
 }
 
 QString LC_LayerNames::warnings(RS_Graphic& graphic, RS2::FormatType format) {
-    if (!foldsCase(format) && format != RS2::FormatDXFRW14 && format != RS2::FormatDXFRW2000 &&
-        format != RS2::FormatDXFRW2004 && format != RS2::FormatDXFRW && format != RS2::FormatDXFRW2010 &&
-        format != RS2::FormatDXFRW2013 && format != RS2::FormatDXFRW2018) {
+    if (targetFor(format) == Target::Other) {
         return {};
     }
     const bool legacy = format == RS2::FormatDXFRW12 || format == RS2::FormatDXFRW14 ||

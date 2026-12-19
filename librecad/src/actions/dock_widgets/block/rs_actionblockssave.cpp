@@ -154,7 +154,7 @@ void RS_ActionBlocksSave::trigger() {
 
                 QApplication::restoreOverrideCursor();
                 LC_DocumentsStorage storage;
-                storage.saveBlockAs(graphic.get(), fileName);
+                storage.saveBlockAs(graphic.get(), fileName, format);
             }
         } else {
             commandMessage(tr("No block activated to save"));

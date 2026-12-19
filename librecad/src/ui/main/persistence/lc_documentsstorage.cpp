@@ -110,9 +110,9 @@ namespace {
 LC_DocumentsStorage::LC_DocumentsStorage() = default;
 
 bool LC_DocumentsStorage::checkLayerNames(RS_Graphic& graphic, RS2::FormatType type) {
-    const auto collision = LC_LayerNames::collision(graphic, type);
-    if (!collision.isEmpty()) {
-        confirmLayerNames(collision, true);
+    const auto error = LC_LayerNames::blockingError(graphic, type);
+    if (!error.isEmpty()) {
+        confirmLayerNames(error, true);
         return false;
     }
     if (skipLayerNameWarnings) {
@@ -122,14 +122,14 @@ bool LC_DocumentsStorage::checkLayerNames(RS_Graphic& graphic, RS2::FormatType t
     return issues.isEmpty() || confirmLayerNames(issues, false);
 }
 
-bool LC_DocumentsStorage::confirmLayerNames(const QString& details, bool collision) {
+bool LC_DocumentsStorage::confirmLayerNames(const QString& details, bool blocked) {
     QMessageBox box(QMessageBox::Warning, tr("Layer names"), {}, QMessageBox::Cancel,
                     QApplication::activeWindow());
     box.setTextFormat(Qt::PlainText);
     box.setDefaultButton(QMessageBox::Cancel);
     box.setInformativeText(details);
-    if (collision) {
-        box.setText(tr("Cannot save distinct layers in this format. Rename a layer or use a newer DXF format."));
+    if (blocked) {
+        box.setText(tr("Cannot save these layer names in the selected format."));
         box.exec();
         return false;
     }
@@ -218,11 +218,13 @@ bool LC_DocumentsStorage::autoSaveDocument(RS_Document* document, RS_GraphicView
     return result;
 }
 
-bool LC_DocumentsStorage::saveBlockAs(RS_Graphic *block, const QString &fileName){
-    bool result = false;
-    if (!fileName.isEmpty() && checkLayerNames(*block, RS2::FormatDXFRW)) {
-        result = RS_FileIO::instance()->fileExport(*block, fileName, RS2::FormatDXFRW);
+bool LC_DocumentsStorage::saveBlockAs(RS_Graphic* block, const QString& fileName, RS2::FormatType format) {
+    if (!block || fileName.isEmpty() || !checkLayerNames(*block, format)) {
+        return false;
     }
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool result = RS_FileIO::instance()->fileExport(*block, fileName, format);
+    QApplication::restoreOverrideCursor();
     return result;
 }
 

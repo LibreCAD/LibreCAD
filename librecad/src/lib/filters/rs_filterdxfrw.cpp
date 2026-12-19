@@ -11740,10 +11740,13 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_shapeLeftOut.clear();
   m_shapeExportDirectory = QFileInfo(file).absoluteDir().canonicalPath();
   m_exportAttribScaleDataLeftOut = 0;
-  const auto collision = LC_LayerNames::collision(g, type);
-  if (!collision.isEmpty()) {
-    m_writeLeftOut[collision.toStdString()] = 1;
-    LC_ERR << collision;
+#ifdef DWGSUPPORT
+  m_lastDwgWriteSkipCounters = {};
+  m_lastDwgOptionalReferenceDropCount = 0;
+#endif
+  m_layerNameError = LC_LayerNames::blockingError(g, type);
+  if (!m_layerNameError.isEmpty()) {
+    LC_ERR << m_layerNameError;
     return false;
   }
   // What becomes of each block attribute's text is the same for every
@@ -11810,8 +11813,6 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       break;
     }
     m_exactColor = false;
-    m_lastDwgWriteSkipCounters = {};
-    m_lastDwgOptionalReferenceDropCount = 0;
     // Keep failed filter-side validation from exposing a partial target.
     // The low-level writer already removes its own incomplete output, but
     // the filter can discover dropped metadata after that writer succeeds.
@@ -17177,6 +17178,8 @@ RS2::FormatType RS_FilterDXFRW::formatForDwgVersion(const DRW::Version version) 
 }
 
 QString RS_FilterDXFRW::exportReport() const {
+  if (!m_layerNameError.isEmpty())
+    return m_layerNameError;
   QStringList lines;
   if (m_dxfLeftOutRawRecords > 0) {
     lines << QObject::tr("%1 object(s) read from another DXF version, which "
