@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 #include <vector>
+#include <QByteArray>
 #include <QDateTime>
 #include <memory>
 
@@ -300,6 +301,8 @@ public:
     LC_UCS* getCurrentUCS() const;
     RS2::IsoGridViewType getIsoView() const;
     void setIsoView(RS2::IsoGridViewType viewType);
+    RS_Vector getPrintSize() const;
+    RS_Vector getPrintCenter() const;
     void centerToPage();
     bool fitToPage();
 
@@ -381,6 +384,8 @@ public:
     const QString &getAutosaveFilename() const;
 
     void setAutosaveFileName(const QString &fileName);
+    void recordAutosave();
+    bool hasCurrentAutosave() const;
 
 
 
@@ -436,6 +441,9 @@ private:
     QString m_dxfRecoverySourceFile;
     /** Auto-save file name of document. */
     QString m_autosaveFilename;
+    QDateTime m_autosaveModified;
+    qint64 m_autosaveSize = -1;
+    QByteArray m_autosaveFingerprint;
 
     bool m_anglesCounterClockWize;
 

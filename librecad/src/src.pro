@@ -503,6 +503,7 @@ HEADERS += \
     lib/engine/document/entities/support/lc_arrow_tick.h \
     lib/engine/document/entities/support/lc_dimarrowblock.h \
     lib/engine/document/entities/support/lc_dimarrowblockpoly.h \
+    lib/engine/document/lc_filefingerprint.h \
     lib/engine/document/lc_graphicvariables.h \
     lib/engine/document/lc_offsetcurvepublication.h \
     lib/engine/document/lc_trackedlistener.h \

@@ -28,6 +28,7 @@ workflows:
     '.github/workflows/dwg-inventory.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/msix-store-submit.yml':
+        - 'actions/checkout@v7.0.1'
         - 'microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0'
     '.github/workflows/plumber.yml':
         - 'actions/checkout@v7.0.1'

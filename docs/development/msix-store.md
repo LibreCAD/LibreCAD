@@ -389,31 +389,36 @@ through the **Submit MSIX to Microsoft Store** workflow below.
   Microsoft Store** starts automatically with that run's bundle. If the overall
   build was canceled by another job, it can still submit when `PackageWindowsMsix`
   succeeded and the run's commit is still current on `master`. A daily scheduled
-  run retries the successful package for the current master commit when no
-  submission is pending and that package version is not yet published. It uses
-  the same `microsoft-store` environment, so a reviewer must approve each
-  submission job before it can use the Store credentials. Manual dispatch on
-  `master` remains available to submit a selected build run. The job:
-  1. accepts only a same-repository push run of `build-all.yml` on `master`,
-     verifies `PackageWindowsMsix` succeeded and the run is still current on
-     `master`, and refuses a bundle with the placeholder identity;
-  2. refuses the run if its App Certification Kit report has a failing
-     required test (`ignore_wack` overrides);
-  3. waits without changing the Store while another submission is in progress
-     and links to it; scheduled runs retry after it finishes. Manual dispatch
-     with `replace_pending` still explicitly replaces it;
-  4. uploads the `.msixupload` to a new draft with a pinned msstore CLI;
-     `no_commit` stops here and leaves the draft, which
-     `msstore submission publish <product id>` sends on later (Partner
-     Center shows the uploaded package only once it is sent);
-  5. sends the draft to certification, waits up to an hour for the Store to
-     process the commit, and writes the submission's state and a Partner
+  run checks the latest successful build of the current `master` commit.
+  A manual dispatch on `master` can select an older build. All three paths
+  use the `microsoft-store` environment for LibreCAD-beta.
+
+  1. Automatic runs verify that the push built the current `master` commit
+     and that `PackageWindowsMsix` succeeded. All runs check the package
+     identity.
+  2. A required App Certification Kit failure stops the upload unless a
+     manual run sets `ignore_wack`.
+  3. The workflow checks the pending submission ID and status before uploading.
+     An active submission stays in place and the next scheduled run checks
+     again. If the status ends in `Failed` or is `Canceled`, the job fails.
+     The summary links to the submission and names the skipped package
+     version and any reported error codes. Only a manual run with
+     `replace_pending` may replace a pending submission. With no pending
+     submission, the candidate must be newer than every published package.
+  4. The pinned msstore CLI uploads the `.msixupload` to a new draft.
+     `no_commit` stops here. To send that draft later, use
+     `msstore submission publish <product id>`.
+  5. The workflow sends the draft to certification, waits up to an hour for
+     the Store to process the commit, and writes its status and a Partner
      Center link to the job summary.
 
-  A green job means the commit went through, not that the submission passed
-  certification, which can take up to three business days. If the commit was
-  still being processed when the job stopped waiting, the job warns, and the
-  commit can still fail; Partner Center shows the outcome.
+  A successful run can mean the workflow skipped an upload or the Store
+  is still processing a commit. A commit can fail after polling ends. Check
+  the submission and package version in Partner Center to confirm publication.
+
+  Pull requests changing the workflow or its regression tests run
+  `ruby scripts/tests/msix-store-eligibility-tests.rb` with PowerShell
+  and a mock Store CLI. The test job has no Store credentials.
 
 ### What each submission does to the product
 

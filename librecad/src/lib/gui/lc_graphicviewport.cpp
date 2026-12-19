@@ -1313,10 +1313,7 @@ void LC_GraphicViewport::zoomPage() {
 
     RS_DEBUG->print("f: %f/%f", fx, fy);
 
-    const RS_Vector containerMin = m_document->getMin();
-    const RS_Vector containerSize = m_document->getSize();
-
-     centerOffsetXandY(containerMin, containerSize);
+    centerOffsetXandY(graphic->getPrintCenter(), {0., 0.});
     // fixme - remove debug code
 //    LC_ERR << "Normal Zoom " << offsetX << " , " << offsetY << " Factor: " << fx;;
 //    adjustOffsetControls();

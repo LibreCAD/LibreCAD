@@ -37,6 +37,11 @@
 name: Submit MSIX to Microsoft Store
 
 on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/msix-store-submit.yml'
+      - 'scripts/tests/msix-store-eligibility-tests.rb'
   workflow_run:
     workflows: ["Continuous build"]
     types: [completed]
@@ -63,14 +68,24 @@ on:
         type: boolean
         default: false
 
-concurrency: microsoft-store-submission
-
 permissions:
   actions: read
   contents: read
 
 jobs:
+  test-store:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: ruby scripts/tests/msix-store-eligibility-tests.rb
+
   submit:
+    concurrency: microsoft-store-submission
     if: >-
       github.repository_owner == 'LibreCAD' &&
       ((github.event_name == 'workflow_run' &&
@@ -300,41 +315,61 @@ jobs:
         id: store-eligibility
         if: ${{ steps.select-build.outputs.run_id != '' }}
         run: |
-          # msstore publish deletes a submission in progress without looking at
-          # it, even one in certification or held for release. Wait for it to
-          # finish; the scheduled run will retry without replacing it.
+          # msstore publish deletes an existing draft or submission, even during
+          # certification. Only an explicit manual replacement may do that.
           $app = msstore apps get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $app) { throw "msstore apps get failed with exit code $LASTEXITCODE." }
-          $pendingId = $app.pendingApplicationSubmission.id
-          if ($pendingId -and $env:REPLACE_PENDING -ne 'true') {
-            $pending = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or -not $pending) { throw "msstore submission get failed with exit code $LASTEXITCODE." }
-            $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$pendingId"
-            Write-Host "::notice::Submission $pendingId is still '$($pending.status)'; the scheduled run will retry after it finishes: $url"
-            @('### Microsoft Store submission', '', "Submission [$pendingId]($url) is still $($pending.status). This run made no Store changes; a scheduled run will retry after it finishes.") |
-              Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-            'submit=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-            exit 0
+          if ($LASTEXITCODE -ne 0 -or $env:MICROSOFT_STORE_PRODUCT_ID -ne $app.Id -or
+              -not $app.PSObject.Properties['PendingApplicationSubmission']) {
+            throw 'Could not verify the Store product and submission state.'
           }
-          if ($pendingId) {
+          if ($null -ne $app.PendingApplicationSubmission) {
+            $pendingId = $app.PendingApplicationSubmission.Id
+            if ($pendingId -isnot [string] -or $pendingId -notmatch '\A[a-z0-9_-]+\z') {
+              throw 'The pending Store submission has no valid ID.'
+            }
             $pending = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or -not $pending) { throw "msstore submission get failed with exit code $LASTEXITCODE." }
-            Write-Host "::warning::Replacing submission $pendingId (status '$($pending.status)'), as replace_pending asks."
+            $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$pendingId"
+            $state = $pending.status
+            if ($LASTEXITCODE -ne 0 -or $pending.id -isnot [string] -or $pending.id -ne $pendingId -or
+                $state -isnot [string] -or $state -notmatch '\A[a-z]{1,64}\z' -or $state -eq 'None') {
+              throw "Could not verify the status of submission $pendingId. Check $url"
+            }
+            if ($env:REPLACE_PENDING -eq 'true') {
+              Write-Host "::warning::Replacing submission $pendingId (status '$state'), as replace_pending asks."
+            } else {
+              # A commit can fail after the uploading job has stopped polling.
+              if ($state -like '*Failed' -or $state -eq 'Canceled') {
+                # Only log error codes. Store messages can contain private URLs.
+                $codes = $pending.statusDetails.errors | ForEach-Object {
+                  if ($_.code -is [string] -and $_.code -match '\A[a-z0-9._-]{1,80}\z') { $_.code }
+                } | Sort-Object -Unique
+                $reason = "Submission $pendingId ended in $state."
+                if ($codes) { $reason += " Microsoft reported $($codes -join ', ')." }
+                @('### Microsoft Store submission', '', "$reason Package $env:package_version was not uploaded.",
+                  "[Review the submission in Partner Center]($url).") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+                throw "$reason Check $url"
+              }
+              Write-Host "::notice::Submission $pendingId is still '$state'. A scheduled run will check again. $url"
+              @('### Microsoft Store submission', '', "Submission [$pendingId]($url) is still $state. This run skipped package $env:package_version.") |
+                Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+              'submit=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+              exit 0
+            }
           } else {
             $publishedId = $app.lastPublishedApplicationSubmission.id
-            if ($publishedId) {
-              $published = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-              if ($LASTEXITCODE -ne 0 -or -not $published) { throw "msstore submission get failed with exit code $LASTEXITCODE." }
-              if ($published.id -ne $publishedId) {
-                throw "Expected published submission $publishedId, but msstore submission get returned $($published.id); refusing to submit."
-              }
-              $publishedVersions = @($published.applicationPackages | ForEach-Object { [version]($_.version) })
-              if ($publishedVersions.Count -eq 0) { throw 'The last published submission has no package versions; refusing an automatic retry.' }
-              $targetVersion = [version]$env:PACKAGE_VERSION
-              $olderVersions = @($publishedVersions | Where-Object { $_ -lt $targetVersion })
-              if ($olderVersions.Count -eq 0) {
-                Write-Host "The current package version $targetVersion is already published."
-                @('### Microsoft Store submission', '', "Package version $targetVersion is already published; this run made no Store changes.") |
+            if ($publishedId -isnot [string] -or $publishedId -notmatch '\A[a-z0-9_-]+\z') {
+              throw 'Could not verify the last published submission ID.'
+            }
+            $published = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or $published.id -isnot [string] -or $published.id -ne $publishedId) {
+              throw "Could not verify published submission $publishedId."
+            }
+            if (-not $published.applicationPackages) { throw 'The published submission has no packages.' }
+            $targetVersion = [version]$env:package_version
+            foreach ($package in $published.applicationPackages) {
+              if (-not $package.version) { throw 'Missing published package version.' }
+              if ([version]$package.version -ge $targetVersion) {
+                @('### Microsoft Store submission', '', "Package $targetVersion is already published or older. No Store changes were made.") |
                   Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
                 'submit=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
                 exit 0
@@ -383,11 +418,22 @@ jobs:
         if: ${{ !cancelled() && steps.store-eligibility.outputs.submit == 'true' && ((inputs.no_commit && steps.upload.outcome == 'success') || steps.commit.outcome == 'success') }}
         run: |
           $submission = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $submission) { throw "msstore submission get failed with exit code $LASTEXITCODE." }
+          if ($LASTEXITCODE -ne 0 -or $submission.id -isnot [string] -or $submission.id -notmatch '\A[a-z0-9_-]+\z' -or
+              $submission.status -isnot [string] -or $submission.status -notmatch '\A[a-z]{1,64}\z' -or $submission.status -eq 'None') {
+            throw 'Could not verify the Store submission status. Check Partner Center.'
+          }
           $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$($submission.id)"
           $committing = ($env:NO_COMMIT -ne 'true') -and ($submission.status -in @('PendingCommit', 'CommitStarted'))
-          $state = if ($env:NO_COMMIT -eq 'true') { 'draft, not sent to certification (no_commit)' } else { $submission.status }
-          $note = if ($env:NO_COMMIT -eq 'true') {
+          $failed = $submission.status -like '*Failed' -or $submission.status -eq 'Canceled'
+          $state = $submission.status
+          $note = if ($failed) {
+            # Store details may contain private URLs. Only report error codes.
+            $codes = $submission.statusDetails.errors | ForEach-Object {
+              if ($_.code -is [string] -and $_.code -match '\A[a-z0-9._-]{1,80}\z') { $_.code }
+            } | Sort-Object -Unique
+            if ($codes) { "Microsoft reported $($codes -join ', ')." } else { 'Check the submission in Partner Center.' }
+          } elseif ($env:NO_COMMIT -eq 'true') {
+            $state = 'draft, not sent to certification (no_commit)'
             'Send the draft on with `msstore submission publish <product id>`, or delete it in Partner Center.'
           } elseif ($committing) {
             'The Store is still processing the commit, which can still fail; check the submission in Partner Center.'
@@ -403,12 +449,8 @@ jobs:
             $note
           ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           Write-Host "Submission $($submission.id): $state ($url)"
-          if ($submission.status -like '*Failed' -or $submission.status -eq 'Canceled') {
-            $submission.statusDetails | ConvertTo-Json -Depth 8 | Write-Host
-            throw "The submission is $($submission.status)."
-          }
+          if ($failed) { throw "The submission is $state. $note" }
           if ($committing) {
-            $submission.statusDetails | ConvertTo-Json -Depth 8 | Write-Host
             Write-Host "::warning::Submission $($submission.id) is still $($submission.status); the commit can still fail: $url"
           }
         shell: pwsh

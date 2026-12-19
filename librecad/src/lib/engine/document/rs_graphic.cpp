@@ -37,6 +37,7 @@
 #include "lc_dimarrowregistry.h"
 #include "lc_dimstyleslist.h"
 #include "lc_dimstyletovariablesmapper.h"
+#include "lc_filefingerprint.h"
 #include "rs_debug.h"
 #include "rs_dialogfactory.h"
 #include "rs_dialogfactoryinterface.h"
@@ -528,6 +529,7 @@ void RS_Graphic::initForNewDocument() {
     m_plotSettings->setManualPrintLayout(false);
     clearSourceFileIdentity();
     m_dxfRecoverySourceFile.clear();
+    m_autosaveFingerprint.clear();
     m_lineTypeList.clear();
     clear();
     clearLayers();
@@ -794,7 +796,7 @@ void RS_Graphic::setUnit(const RS2::Unit u) {
  */
 RS2::Unit RS_Graphic::getUnit() const {
     // fixme - sand - add caching
-    return static_cast<RS2::Unit>(getVariableInt("$INSUNITS", 0));
+    return static_cast<RS2::Unit>(getVariableInt("$INSUNITS", RS2::None));
 }
 
 /**
@@ -915,37 +917,71 @@ void RS_Graphic::setPaperInsertionBase(const RS_Vector& p) {
     addVariable("$PINSBASE", p, 10);
 }
 
+namespace {
+    struct PrintBounds {
+        RS_Vector min;
+        RS_Vector max;
+
+        RS_Vector size() const { return max - min; }
+        RS_Vector center() const { return min + size() * 0.5; }
+
+        void include(const RS_EntityContainer& container, const QSet<const RS_Layer*>& excluded) {
+            for (const auto* entity : container) {
+                if (!entity || excluded.contains(entity->getLayer(false)) || !entity->isVisible()) {
+                    continue;
+                }
+                // An insert can contain geometry on several layers. Its children
+                // already have the block transform applied.
+                if (entity->rtti() == RS2::EntityInsert) {
+                    include(static_cast<const RS_EntityContainer&>(*entity), excluded);
+                }
+                else if (entity->hasValidBorders()) {
+                    min = RS_Vector::minimum(min, entity->getMin());
+                    max = RS_Vector::maximum(max, entity->getMax());
+                }
+            }
+        }
+    };
+
+    PrintBounds printBounds(const RS_Graphic& graphic) {
+        // Keep the drawing's cached borders (used for zooming) intact.
+        QSet<const RS_Layer*> excluded;
+        for (unsigned i = 0; i < graphic.countLayers(); ++i) {
+            const auto* layer = graphic.layerAt(i);
+            if (layer && (!layer->isPrint() || layer->isConstruction())) {
+                excluded.insert(layer);
+            }
+        }
+        if (excluded.isEmpty()) {
+            return {graphic.getMin(), graphic.getMax()};
+        }
+        PrintBounds bounds;
+        bounds.include(graphic, excluded);
+        return bounds;
+    }
+
+    void centerOnPage(RS_Graphic& graphic, const PrintBounds& bounds) {
+        const auto* plot = graphic.getPlotSettings();
+        const RS_Vector paperSize = plot->getPrintAreaSize();
+        const RS_Vector paperMin{plot->getMarginLeftInUnits(), plot->getMarginBottomInUnits()};
+        const RS_Vector paperCenter = paperMin + paperSize * 0.5;
+        graphic.setPaperInsertionBase(paperCenter - bounds.center() * plot->getPaperScale());
+    }
+}
+
+RS_Vector RS_Graphic::getPrintSize() const {
+    return printBounds(*this).size();
+}
+
+RS_Vector RS_Graphic::getPrintCenter() const {
+    return printBounds(*this).center();
+}
+
 /**
  * Centers drawing on page. Affects DXF variable $PINSBASE.
  */
 void RS_Graphic::centerToPage() {
-    const RS_Vector paperSize = m_plotSettings->getPrintAreaSize(getUnit() != 0u);
-    auto graphicSize = getSize();
-    auto graphicMin = getMin();
-    /** avoid zero size, bug#3573158 */
-    if (std::abs(graphicSize.x) < RS_TOLERANCE) {
-        graphicSize.x = 10.;
-        graphicMin.x = -5.;
-    }
-    if (std::abs(graphicSize.y) < RS_TOLERANCE) {
-        graphicSize.y = 10.;
-        graphicMin.y = -5.;
-    }
-
-    const RS_Vector paperMin{
-        m_plotSettings->getMarginLeftInUnits(),
-        m_plotSettings->getMarginBottomInUnits()
-    };
-    // paper printable area center
-    const RS_Vector paperCenter = paperMin + paperSize * 0.5;
-    const double scale = m_plotSettings->getPaperScale();
-    // graphic center
-    const RS_Vector scaledCenter = (graphicMin + graphicSize * 0.5) * scale;
-
-    // align graphic center to the paper center
-    const RS_Vector pinsbase = paperCenter - scaledCenter;
-
-    setPaperInsertionBase(pinsbase);
+    centerOnPage(*this, printBounds(*this));
 }
 
 /**
@@ -954,12 +990,11 @@ void RS_Graphic::centerToPage() {
 // fixme - check margins support in single and tiled modes - looks like they are shown differently
 bool RS_Graphic::fitToPage() {
     const RS_Vector printSize = m_plotSettings->getPrintAreaSize(false);
-    RS_Vector graphicSize = getSize();
-    if (std::abs(graphicSize.x) < RS_TOLERANCE) {
-        graphicSize.x = 10.;
-    }
-    if (std::abs(graphicSize.y) < RS_TOLERANCE) {
-        graphicSize.y = 10.;
+    const auto bounds = printBounds(*this);
+    RS_Vector graphicSize = bounds.size();
+    // A horizontal or vertical line needs only its nonzero span to set the scale.
+    if (graphicSize.x <= RS_TOLERANCE && graphicSize.y <= RS_TOLERANCE) {
+        graphicSize = {10., 10.};
     }
     double scaleX = RS_MAXDOUBLE;
     double scaleY = RS_MAXDOUBLE;
@@ -979,7 +1014,7 @@ bool RS_Graphic::fitToPage() {
         return false;
     }
     m_plotSettings->setPaperScale(scale);
-    centerToPage();
+    centerOnPage(*this, bounds);
     return true;
 }
 
@@ -1165,6 +1200,23 @@ const QString& RS_Graphic::getAutosaveFilename() const {
 
 void RS_Graphic::setAutosaveFileName(const QString& fileName) {
     m_autosaveFilename = fileName;
+    m_autosaveFingerprint.clear();
+}
+
+void RS_Graphic::recordAutosave() {
+    const QFileInfo info(m_autosaveFilename);
+    m_autosaveModified = info.lastModified();
+    m_autosaveSize = info.size();
+    m_autosaveFingerprint = lc::file::fingerprint(info);
+}
+
+bool RS_Graphic::hasCurrentAutosave() const {
+    if (m_autosaveFingerprint.isEmpty() || !m_autosaveModified.isValid()) {
+        return false;
+    }
+    const QFileInfo info(m_autosaveFilename);
+    return info.lastModified() == m_autosaveModified && info.size() == m_autosaveSize &&
+           lc::file::fingerprint(info, m_autosaveFingerprint) == m_autosaveFingerprint;
 }
 
 LC_DimStyle* RS_Graphic::getDimStyleByName(const QString& name, const RS2::EntityType dimType) const {

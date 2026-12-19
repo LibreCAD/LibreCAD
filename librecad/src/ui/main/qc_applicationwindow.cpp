@@ -2458,11 +2458,10 @@ void QC_ApplicationWindow::openPrintPreview(QC_MDIWindow* parent) {
             RS_Graphic* graphic = w->getDocument()->getGraphic();
             if (graphic != nullptr) {
                 const auto plotSettings = graphic->getPlotSettings();
-                const bool bigger = plotSettings->isBiggerThanPaper(graphic->getSize());
-                const bool fixed = plotSettings->isPaperScaleFixed();
+                const bool manual = plotSettings->isPaperScaleFixed() || plotSettings->hasManualPrintLayout();
 
                 // The preview action has already fitted automatic drawings.
-                if (bigger && (fixed || plotSettings->hasManualPrintLayout())) {
+                if (manual && plotSettings->isBiggerThanPaper(graphic->getPrintSize())) {
                     RS_DEBUG->print("%s: don't call zoomPage()", __func__);
                 }
                 else {
