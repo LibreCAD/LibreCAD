@@ -851,6 +851,7 @@ HEADERS += \
     lib/math/lc_linemath.h \
     lib/math/lc_formatter.h \
     lib/modification/lc_offsetcachetrim.h \
+    lib/modification/lc_offsetcachetrimcurves.h \
     lib/modification/lc_offsetpreviewsnapshot.h \
     lib/modification/lc_offsetbatchpreparation.h \
     lib/modification/rs_modification.h \
@@ -1112,6 +1113,7 @@ SOURCES += \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp \
     lib/engine/document/entities/lc_ellipseoffsetcritical.cpp \
     lib/engine/document/entities/lc_ellipseoffsetreference.cpp \
+    lib/engine/document/entities/lc_ellipseoffsetcachebounds.cpp \
     lib/engine/document/entities/lc_ellipseoffsetcachecheck.cpp \
     lib/engine/document/entities/lc_offsetcurve.cpp \
     lib/engine/document/entities/lc_offsetsource.cpp \
@@ -1367,6 +1369,7 @@ SOURCES += \
     lib/engine/document/entities/rs_leader.cpp \
     lib/engine/document/entities/rs_line.cpp \
     lib/engine/document/entities/rs_mtext.cpp \
+    lib/engine/document/entities/lc_textretainedglyphs.cpp \
     lib/engine/overlays/rs_overlayline.cpp \
     lib/engine/overlays/overlay_box/rs_overlaybox.cpp \
     lib/engine/document/patterns/rs_pattern.cpp \

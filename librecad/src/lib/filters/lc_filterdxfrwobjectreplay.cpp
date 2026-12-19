@@ -4,8 +4,6 @@
 #include "lc_filterdxfrwdwgobjectrecords.h"
 #include "lc_filterdxfrwdwgobjectwriter.h"
 
-#include <iterator>
-
 using namespace LC_FilterDxfrwDetail;
 
 namespace {
@@ -373,11 +371,6 @@ void RS_FilterDXFRW::DwgObjectWriter::write() {
     }
     ++nativeDictionaryObjects;
   }
-  // A native object supersedes a raw record only within its own family.
-  struct NativeReplacement {
-    const std::set<std::uint32_t> &handles;
-    bool (*matches)(const LC_DwgAdvancedMetadata::RawObjectRecord &);
-  };
   const NativeReplacement replacements[] = {
       {nativeViewportEntityHeaderHandles, isViewportEntityHeaderRawObject},
       {nativeSunHandles, isSunRawObject},
@@ -448,11 +441,7 @@ void RS_FilterDXFRW::DwgObjectWriter::write() {
         (isSectionObjectRawEntity(record) &&
          filter.m_dwgW->getVersion() >= DRW::AC1021 &&
          hasReplayableSectionObject(metadata, record.handle)) ||
-        std::any_of(std::begin(replacements), std::end(replacements),
-                    [&record](const NativeReplacement &family) {
-                      return family.handles.count(record.handle) != 0 &&
-                             family.matches(record);
-                    })) {
+        replacesRawObject(record, replacements)) {
       hasBlockedReplay = true;
       ++blockedReplaced;
       continue;

@@ -46,7 +46,6 @@
 #include "lc_splinehelper.h"
 #include "lc_scaledtolerance.h"
 #include "lc_offsetcurvetransform.h"
-#include "lc_splinepoints.h"
 #include "lc_filtertestsupport.h"
 #include "lc_selectedset.h"
 #include "lc_selectedsetlistener.h"
@@ -56,7 +55,7 @@
 #include "rs_math.h"
 #include "rs_modification.h"
 #include "rs_line.h"
-#include "rs_spline.h"
+#include "lc_splinebuilders.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
@@ -189,15 +188,6 @@ namespace {
 // central differences are only a secondary check away from knots.
 // ---------------------------------------------------------------------------
 namespace {
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls,
-                     const std::vector<double>& knots, std::vector<double> weights = {}) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights = weights.empty() ? std::vector<double>(controls.size(), 1.0) : std::move(weights);
-    return RS_Spline(nullptr, data);
-}
-
 LC_CurveJet jetAt(const RS_Spline& spline, const double t,
                   const LC_CurveEvaluationSide side = LC_CurveEvaluationSide::Interior) {
     LC_CurveJet jet;

@@ -59,6 +59,82 @@ const RS_Polyline* requireSinglePolyline(const LC_OffsetImportSession::Outcome& 
     REQUIRE(imported);
     return imported;
 }
+
+bool samePoint(const RS_Vector& lhs, const RS_Vector& rhs) {
+    return std::hypot(lhs.x - rhs.x, lhs.y - rhs.y) < 1e-8;
+}
+
+bool hasFixtureXData(const RS_Entity& entity) {
+    const auto& ext = entity.getDrwExtData();
+    const auto app = std::find_if(ext.begin(), ext.end(), [](const auto& value) {
+        return value && value->code() == 1001 &&
+               value->type() == DRW_Variant::STRING &&
+               std::string{value->c_str()} == "FixtureSourceData";
+    });
+    return app != ext.end() && std::next(app) != ext.end() &&
+           (*std::next(app))->code() == 1000 &&
+           (*std::next(app))->type() == DRW_Variant::STRING &&
+           std::string{(*std::next(app))->c_str()} == "preserve-this-xdata";
+}
+
+bool hasProjectionApp(const RS_Entity& entity, const std::string& appName) {
+    const auto& ext = entity.getDrwExtData();
+    return std::any_of(ext.begin(), ext.end(), [&appName](const auto& value) {
+        return value && value->code() == 1001 &&
+               value->type() == DRW_Variant::STRING &&
+               std::string{value->c_str()} == appName;
+    });
+}
+
+struct BulgeProjection {
+    const RS_Ellipse* ellipse = nullptr;
+    std::vector<const RS_Line*> lines;
+};
+
+BulgeProjection requireMarkedBulge(const RS_Graphic& drawing, std::size_t lineCount) {
+    REQUIRE(std::distance(drawing.begin(), drawing.end()) == static_cast<std::ptrdiff_t>(lineCount + 1));
+    BulgeProjection projection;
+    for (const RS_Entity* entity : drawing) {
+        CHECK(hasFixtureXData(*entity));
+        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
+        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
+        if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(entity)) {
+            projection.ellipse = ellipse;
+            CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
+        }
+        if (const auto* line = dynamic_cast<const RS_Line*>(entity))
+            projection.lines.push_back(line);
+    }
+    REQUIRE(projection.ellipse);
+    REQUIRE(projection.lines.size() == lineCount);
+    return projection;
+}
+
+void checkReflectedBulge(const RS_Graphic& drawing) {
+    const auto [ellipse, lines] = requireMarkedBulge(drawing, 1);
+    CHECK(ellipse->isReversed());
+    CHECK(ellipse->getAngleLength() == Catch::Approx(M_PI / 2.0));
+    CHECK(std::isfinite(ellipse->getCenter().x));
+    CHECK(std::isfinite(ellipse->getCenter().y));
+    CHECK(samePoint(ellipse->getEndpoint(), lines.front()->getStartpoint()));
+}
+
+bool closesEllipse(const RS_Ellipse& ellipse, const RS_Line& first, const RS_Line& second) {
+    const std::array a{first.getStartpoint(), first.getEndpoint()};
+    const std::array b{second.getStartpoint(), second.getEndpoint()};
+    // Either end of each line can be the shared corner. The other ends must meet the ellipse.
+    for (std::size_t i = 0; i < 2; ++i) {
+        for (std::size_t j = 0; j < 2; ++j) {
+            if (!samePoint(a[i], b[j])) continue;
+            const auto& left = a[1 - i];
+            const auto& right = b[1 - j];
+            if ((samePoint(left, ellipse.getStartpoint()) && samePoint(right, ellipse.getEndpoint())) ||
+                (samePoint(right, ellipse.getStartpoint()) && samePoint(left, ellipse.getEndpoint())))
+                return true;
+        }
+    }
+    return false;
+}
 } // namespace
 
 TEST_CASE("bulged LWPOLYLINE import preserves signed arc geometry for offset source capture",
@@ -767,38 +843,14 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     CHECK(std::isfinite(projectedArc->getCenter().y));
     CHECK(projectedArc->getMajorRadius() == Catch::Approx(std::sqrt(2.0)));
     CHECK(projectedArc->getRatio() == Catch::Approx(0.8));
-    const auto samePoint = [](const RS_Vector &lhs, const RS_Vector &rhs) {
-      return std::hypot(lhs.x - rhs.x, lhs.y - rhs.y) < 1e-8;
-    };
     CHECK(samePoint(projectedArc->getStartpoint(), RS_Vector{1.8, 0.0}));
     CHECK(samePoint(projectedArc->getEndpoint(), RS_Vector{1.8, 2.0}));
     CHECK(samePoint(projectedLine->getStartpoint(), RS_Vector{1.8, 2.0}));
     CHECK(samePoint(projectedLine->getEndpoint(), RS_Vector{0.2, 2.0}));
     CHECK_FALSE(LC_OffsetSourceGeometry::capture(*projectedArc));
     CHECK_FALSE(LC_OffsetSourceGeometry::capture(*projectedLine));
-    const auto hasFragmentXData = [](const RS_Entity &entity) {
-      const auto &ext = entity.getDrwExtData();
-      const auto app = std::find_if(ext.begin(), ext.end(), [](const auto &value) {
-        return value && value->code() == 1001 &&
-               value->type() == DRW_Variant::STRING &&
-               std::string{value->c_str()} == "FixtureSourceData";
-      });
-      return app != ext.end() && std::next(app) != ext.end() &&
-             (*std::next(app))->code() == 1000 &&
-             (*std::next(app))->type() == DRW_Variant::STRING &&
-             std::string{(*std::next(app))->c_str()} == "preserve-this-xdata";
-    };
-    const auto hasProjectionApp = [](const RS_Entity &entity,
-                                     const std::string &appName) {
-      const auto &ext = entity.getDrwExtData();
-      return std::any_of(ext.begin(), ext.end(), [&appName](const auto &value) {
-        return value && value->code() == 1001 &&
-               value->type() == DRW_Variant::STRING &&
-               std::string{value->c_str()} == appName;
-      });
-    };
-    CHECK(hasFragmentXData(*projectedArc));
-    CHECK(hasFragmentXData(*projectedLine));
+    CHECK(hasFixtureXData(*projectedArc));
+    CHECK(hasFixtureXData(*projectedLine));
 
 #ifdef DWGSUPPORT
     const auto bulgedDwgInput = directory.file("bulged-input.dwg");
@@ -809,26 +861,14 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     REQUIRE(std::distance(importedBulgedDwg.graphic->begin(),
                           importedBulgedDwg.graphic->end()) == 2);
     for (const RS_Entity *entity : *importedBulgedDwg.graphic) {
-      CHECK(hasFragmentXData(*entity));
+      CHECK(hasFixtureXData(*entity));
       CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
     }
-    const auto checkDwgOriginProjection = [&](const RS_Graphic &drawing) {
-      REQUIRE(std::distance(drawing.begin(), drawing.end()) == 2);
-      const RS_Ellipse *ellipse = nullptr;
-      const RS_Line *line = nullptr;
-      for (const RS_Entity *entity : drawing) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          line = candidate;
-      }
-      REQUIRE(ellipse);
-      REQUIRE(line);
+#endif
+
+    const auto checkMinorProjection = [](const RS_Graphic& drawing) {
+      const auto [ellipse, lines] = requireMarkedBulge(drawing, 1);
+      const auto* line = lines.front();
       CHECK(ellipse->getMajorRadius() == Catch::Approx(std::sqrt(2.0)));
       CHECK(ellipse->getRatio() == Catch::Approx(0.8));
       CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{1.8, 0.0}));
@@ -836,7 +876,6 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       CHECK(samePoint(line->getStartpoint(), RS_Vector{1.8, 2.0}));
       CHECK(samePoint(line->getEndpoint(), RS_Vector{0.2, 2.0}));
     };
-#endif
 
     for (const auto &format : polylineFormats) {
       const auto path = directory.file(std::string("bulged-") + format.suffix);
@@ -844,28 +883,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       const auto imported = stagedImport(path, format.lane);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(), imported.graphic->end()) == 2);
-      const RS_Ellipse *ellipse = nullptr;
-      const RS_Line *line = nullptr;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          line = candidate;
-      }
-      REQUIRE(ellipse);
-      REQUIRE(line);
-      CHECK(ellipse->getMajorRadius() == Catch::Approx(std::sqrt(2.0)));
-      CHECK(ellipse->getRatio() == Catch::Approx(0.8));
-      CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{1.8, 0.0}));
-      CHECK(samePoint(ellipse->getEndpoint(), RS_Vector{1.8, 2.0}));
-      CHECK(samePoint(line->getStartpoint(), RS_Vector{1.8, 2.0}));
-      CHECK(samePoint(line->getEndpoint(), RS_Vector{0.2, 2.0}));
+      checkMinorProjection(*imported.graphic);
     }
 
     const std::array<std::pair<const char *, double>, 2> ocsBulgeVariants{{
@@ -882,23 +900,8 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
         INFO(variantName << " " << format.suffix);
         REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
         REQUIRE(imported.graphic);
-        REQUIRE(std::distance(imported.graphic->begin(),
-                              imported.graphic->end()) == 2);
-        const RS_Ellipse *ellipse = nullptr;
-        const RS_Line *line = nullptr;
-        for (const RS_Entity *entity : *imported.graphic) {
-          CHECK(hasFragmentXData(*entity));
-          CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-          CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-          if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-            ellipse = candidate;
-            CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-          }
-          if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-            line = candidate;
-        }
-        REQUIRE(ellipse);
-        REQUIRE(line);
+        const auto [ellipse, lines] = requireMarkedBulge(*imported.graphic, 1);
+        const auto* line = lines.front();
         CHECK(ellipse->getAngleLength() ==
               Catch::Approx(std::abs(4.0 * std::atan(bulge))));
         CHECK(std::isfinite(ellipse->getMajorRadius()));
@@ -927,7 +930,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     for (const RS_Entity *entity : reopenedBulged)
       CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
     for (const RS_Entity *entity : reopenedBulged)
-      CHECK(hasFragmentXData(*entity));
+      CHECK(hasFixtureXData(*entity));
 #ifdef DWGSUPPORT
     const auto projectedDwg = directory.file("bulged-roundtrip.dwg");
     RS_FilterDXFRW projectedWriter;
@@ -942,7 +945,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     for (const RS_Entity *entity : reopenedBulgedDwg)
       CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
     for (const RS_Entity *entity : reopenedBulgedDwg)
-      CHECK(hasFragmentXData(*entity));
+      CHECK(hasFixtureXData(*entity));
     CHECK(reopenedBulgedDwg.dwgAdvancedMetadata().findAppIdTableEntryByName(
               "LibreCAD_POLYLINE_OCS") != nullptr);
 
@@ -952,7 +955,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     RS_Graphic reopenedFromDwgDxf;
     REQUIRE(lc::test::importDrawing(reopenedFromDwgDxf, fromDwgDxf,
                                     RS2::FormatDXFRW2018));
-    checkDwgOriginProjection(reopenedFromDwgDxf);
+    checkMinorProjection(reopenedFromDwgDxf);
 
     const auto fromDwgDwg = directory.file("bulged-from-dwg.dwg");
     RS_FilterDXFRW fromDwgWriter;
@@ -962,7 +965,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
     RS_Graphic reopenedFromDwgDwg;
     REQUIRE(lc::test::importDrawing(reopenedFromDwgDwg, fromDwgDwg,
                                     RS2::FormatDWG2018));
-    checkDwgOriginProjection(reopenedFromDwgDwg);
+    checkMinorProjection(reopenedFromDwgDwg);
     CHECK(reopenedFromDwgDwg.dwgAdvancedMetadata().findAppIdTableEntryByName(
               "LibreCAD_POLYLINE_OCS") != nullptr);
     CHECK(reopenedFromDwgDwg.dwgAdvancedMetadata().findAppIdTableEntryByName(
@@ -1010,31 +1013,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 2);
-      const RS_Ellipse *reflectedEllipse = nullptr;
-      const RS_Line *reflectedLine = nullptr;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *ellipse = dynamic_cast<const RS_Ellipse *>(entity)) {
-          reflectedEllipse = ellipse;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *line = dynamic_cast<const RS_Line *>(entity))
-          reflectedLine = line;
-      }
-      REQUIRE(reflectedEllipse);
-      REQUIRE(reflectedLine);
-      CHECK(reflectedEllipse->isReversed());
-      CHECK(reflectedEllipse->getAngleLength() == Catch::Approx(M_PI / 2.0));
-      CHECK(std::isfinite(reflectedEllipse->getCenter().x));
-      CHECK(std::isfinite(reflectedEllipse->getCenter().y));
-      CHECK(std::hypot(reflectedEllipse->getEndpoint().x -
-                       reflectedLine->getStartpoint().x,
-                       reflectedEllipse->getEndpoint().y -
-                       reflectedLine->getStartpoint().y) < 1e-8);
+      checkReflectedBulge(*imported.graphic);
     }
 
     for (const auto &format : bulgeFormats) {
@@ -1064,213 +1043,46 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       CHECK(samePoint(line->getEndpoint(), RS_Vector{0.2, 2.0}));
     }
 
-    for (const auto &format : bulgeFormats) {
-      DRW_LWPolyline fixture = bulged;
-      fixture.flags = 1;
-      fixture.vertlist.front()->bulge = 2.0;
-      const auto path = directory.file(std::string("closed-major-") +
-                                       format.suffix);
-      writePolyline(path, fixture, format);
-      const auto imported = stagedImport(path, format.lane);
-      INFO(format.suffix);
-      REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
-      REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 3);
-      const RS_Ellipse *ellipse = nullptr;
-      std::vector<const RS_Line *> lines;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          lines.push_back(candidate);
-      }
-      REQUIRE(ellipse);
-      REQUIRE(lines.size() == 2);
-      CHECK(ellipse->getAngleLength() == Catch::Approx(4.0 * std::atan(2.0)));
-      CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{1.8, 0.0}));
-      CHECK(samePoint(ellipse->getEndpoint(), RS_Vector{1.8, 2.0}));
-      const std::array<std::pair<RS_Vector, RS_Vector>, 2> expectedLines{{
-          {{1.8, 2.0}, {0.2, 2.0}},
-          {{0.2, 2.0}, {1.8, 0.0}}}};
-      for (const auto &expected : expectedLines) {
-        CHECK(std::any_of(lines.begin(), lines.end(), [&](const RS_Line *line) {
-          return samePoint(line->getStartpoint(), expected.first) &&
-                 samePoint(line->getEndpoint(), expected.second);
-        }));
-      }
-    }
-
-    const std::array<std::pair<const char *, double>, 2> closedNegativeBulges{{
+    const std::array<std::pair<const char*, double>, 3> closedBulges{{
+        {"major", 2.0},
         {"negative-minor", -std::tan(M_PI / 8.0)},
         {"negative-major", -2.0}}};
-    for (const auto &variant : closedNegativeBulges) {
-    for (const auto &format : bulgeFormats) {
-      DRW_LWPolyline fixture = bulged;
-      fixture.flags = 1;
-      const double bulge = variant.second;
-      fixture.vertlist.front()->bulge = bulge;
-      const auto path = directory.file(std::string("closed-") + variant.first +
-                                       "-" +
-                                       format.suffix);
-      writePolyline(path, fixture, format);
-      const auto imported = stagedImport(path, format.lane);
-      INFO(format.suffix);
-      REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
-      REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 3);
-      const RS_Ellipse *ellipse = nullptr;
-      std::vector<const RS_Line *> lines;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
+    for (bool reflected : {false, true}) {
+      const std::string prefix = reflected ? "closed-reflected-" : "closed-";
+      for (const auto& [name, bulge] : closedBulges) {
+        for (const auto& format : bulgeFormats) {
+          DRW_LWPolyline fixture = bulged;
+          if (reflected) fixture.extPoint = {0.6, 0.0, -0.8};
+          fixture.flags = 1;
+          fixture.vertlist.front()->bulge = bulge;
+          const auto path = directory.file(prefix + name + "-" + format.suffix);
+          writePolyline(path, fixture, format);
+          const auto imported = stagedImport(path, format.lane);
+          INFO(prefix << name << " " << format.suffix);
+          REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
+          REQUIRE(imported.graphic);
+          const auto [ellipse, lines] = requireMarkedBulge(*imported.graphic, 2);
+          if (reflected) CHECK(ellipse->isReversed() == (bulge > 0.0));
+          CHECK(ellipse->getAngleLength() == Catch::Approx(std::abs(4.0 * std::atan(bulge))));
+          if (reflected) {
+            CHECK(std::isfinite(ellipse->getCenter().x));
+            CHECK(std::isfinite(ellipse->getCenter().y));
+            CHECK(closesEllipse(*ellipse, *lines[0], *lines[1]));
+            continue;
+          }
+          CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{1.8, 0.0}));
+          CHECK(samePoint(ellipse->getEndpoint(), RS_Vector{1.8, 2.0}));
+          const std::array<std::pair<RS_Vector, RS_Vector>, 2> expectedLines{{
+              {{1.8, 2.0}, {0.2, 2.0}},
+              {{0.2, 2.0}, {1.8, 0.0}}}};
+          for (const auto& expected : expectedLines) {
+            CHECK(std::any_of(lines.begin(), lines.end(), [&](const RS_Line* line) {
+              return samePoint(line->getStartpoint(), expected.first) &&
+                     samePoint(line->getEndpoint(), expected.second);
+            }));
+          }
         }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          lines.push_back(candidate);
       }
-      REQUIRE(ellipse);
-      REQUIRE(lines.size() == 2);
-      CHECK(ellipse->getAngleLength() ==
-            Catch::Approx(std::abs(4.0 * std::atan(bulge))));
-      CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{1.8, 0.0}));
-      CHECK(samePoint(ellipse->getEndpoint(), RS_Vector{1.8, 2.0}));
-      const std::array<std::pair<RS_Vector, RS_Vector>, 2> expectedLines{{
-          {{1.8, 2.0}, {0.2, 2.0}},
-          {{0.2, 2.0}, {1.8, 0.0}}}};
-      for (const auto &expected : expectedLines) {
-        CHECK(std::any_of(lines.begin(), lines.end(), [&](const RS_Line *line) {
-          return samePoint(line->getStartpoint(), expected.first) &&
-                 samePoint(line->getEndpoint(), expected.second);
-        }));
-      }
-    }
-    }
-
-    for (const auto &format : bulgeFormats) {
-      DRW_LWPolyline fixture = bulged;
-      fixture.extPoint = {0.6, 0.0, -0.8};
-      fixture.flags = 1;
-      fixture.vertlist.front()->bulge = 2.0;
-      const auto path = directory.file(std::string("closed-reflected-major-") +
-                                       format.suffix);
-      writePolyline(path, fixture, format);
-      const auto imported = stagedImport(path, format.lane);
-      INFO(format.suffix);
-      REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
-      REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 3);
-      const RS_Ellipse *ellipse = nullptr;
-      std::vector<const RS_Line *> lines;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          lines.push_back(candidate);
-      }
-      REQUIRE(ellipse);
-      REQUIRE(lines.size() == 2);
-      CHECK(ellipse->isReversed());
-      CHECK(ellipse->getAngleLength() ==
-            Catch::Approx(4.0 * std::atan(2.0)));
-      CHECK(std::isfinite(ellipse->getCenter().x));
-      CHECK(std::isfinite(ellipse->getCenter().y));
-      const auto isClosedConnection = [&](const RS_Line *first,
-                                          const RS_Line *second) {
-        const auto matchesEllipseEnds = [&](const RS_Vector &left,
-                                            const RS_Vector &right) {
-          return (samePoint(left, ellipse->getStartpoint()) &&
-                  samePoint(right, ellipse->getEndpoint())) ||
-                 (samePoint(right, ellipse->getStartpoint()) &&
-                  samePoint(left, ellipse->getEndpoint()));
-        };
-        return (samePoint(first->getStartpoint(), second->getStartpoint()) &&
-                matchesEllipseEnds(first->getEndpoint(), second->getEndpoint())) ||
-               (samePoint(first->getStartpoint(), second->getEndpoint()) &&
-                matchesEllipseEnds(first->getEndpoint(), second->getStartpoint())) ||
-               (samePoint(first->getEndpoint(), second->getStartpoint()) &&
-                matchesEllipseEnds(first->getStartpoint(), second->getEndpoint())) ||
-               (samePoint(first->getEndpoint(), second->getEndpoint()) &&
-                matchesEllipseEnds(first->getStartpoint(), second->getStartpoint()));
-      };
-      CHECK(isClosedConnection(lines[0], lines[1]));
-    }
-
-    const std::array<std::pair<const char *, double>, 2>
-        reflectedClosedNegativeBulges{{
-            {"negative-minor", -std::tan(M_PI / 8.0)},
-            {"negative-major", -2.0}}};
-    for (const auto &variant : reflectedClosedNegativeBulges) {
-    for (const auto &format : bulgeFormats) {
-      DRW_LWPolyline fixture = bulged;
-      fixture.extPoint = {0.6, 0.0, -0.8};
-      fixture.flags = 1;
-      const double bulge = variant.second;
-      fixture.vertlist.front()->bulge = bulge;
-      const auto path = directory.file(
-          std::string("closed-reflected-") + variant.first + "-" +
-          format.suffix);
-      writePolyline(path, fixture, format);
-      const auto imported = stagedImport(path, format.lane);
-      INFO(variant.first << " " << format.suffix);
-      REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
-      REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 3);
-      const RS_Ellipse *ellipse = nullptr;
-      std::vector<const RS_Line *> lines;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          lines.push_back(candidate);
-      }
-      REQUIRE(ellipse);
-      REQUIRE(lines.size() == 2);
-      CHECK_FALSE(ellipse->isReversed());
-      CHECK(ellipse->getAngleLength() ==
-            Catch::Approx(std::abs(4.0 * std::atan(bulge))));
-      CHECK(std::isfinite(ellipse->getCenter().x));
-      CHECK(std::isfinite(ellipse->getCenter().y));
-      const auto matchesEllipseEnds = [&](const RS_Vector &left,
-                                          const RS_Vector &right) {
-        return (samePoint(left, ellipse->getStartpoint()) &&
-                samePoint(right, ellipse->getEndpoint())) ||
-               (samePoint(right, ellipse->getStartpoint()) &&
-                samePoint(left, ellipse->getEndpoint()));
-      };
-      const auto connected = [&](const RS_Line *first, const RS_Line *second) {
-        return (samePoint(first->getStartpoint(), second->getStartpoint()) &&
-                matchesEllipseEnds(first->getEndpoint(), second->getEndpoint())) ||
-               (samePoint(first->getStartpoint(), second->getEndpoint()) &&
-                matchesEllipseEnds(first->getEndpoint(), second->getStartpoint())) ||
-               (samePoint(first->getEndpoint(), second->getStartpoint()) &&
-                matchesEllipseEnds(first->getStartpoint(), second->getEndpoint())) ||
-               (samePoint(first->getEndpoint(), second->getEndpoint()) &&
-                matchesEllipseEnds(first->getStartpoint(), second->getStartpoint()));
-      };
-      CHECK(connected(lines[0], lines[1]));
-    }
     }
 
     for (const auto &format : bulgeFormats) {
@@ -1297,7 +1109,7 @@ TEST_CASE("non-axial LWPOLYLINEs remain visible as marked XY projections",
       std::vector<const RS_Ellipse *> ellipses;
       std::vector<const RS_Line *> lines;
       for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFragmentXData(*entity));
+        CHECK(hasFixtureXData(*entity));
         CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
         CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
         if (const auto *ellipse = dynamic_cast<const RS_Ellipse *>(entity)) {
@@ -1416,19 +1228,6 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
     raw.extData.push_back(std::make_shared<DRW_Variant>(
         1000, std::string("preserve-this-xdata")));
 
-    const auto hasFixtureXData = [](const RS_Entity& entity) {
-        const auto& ext = entity.getDrwExtData();
-        const auto app = std::find_if(ext.begin(), ext.end(), [](const auto& value) {
-            return value && value->code() == 1001 &&
-                   value->type() == DRW_Variant::STRING &&
-                   std::string{value->c_str()} == "FixtureSourceData";
-        });
-        return app != ext.end() && std::next(app) != ext.end() &&
-               (*std::next(app))->code() == 1000 &&
-               (*std::next(app))->type() == DRW_Variant::STRING &&
-               std::string{(*std::next(app))->c_str()} == "preserve-this-xdata";
-    };
-
     std::unique_ptr<RS_Graphic> sourceDrawing;
     for (const auto& format : polylineFormats) {
         const auto input = directory.file(format.suffix);
@@ -1511,9 +1310,6 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
     CHECK(std::isfinite(projectedArc->getCenter().y));
     CHECK(projectedArc->getMajorRadius() == Catch::Approx(std::sqrt(2.0)));
     CHECK(projectedArc->getRatio() == Catch::Approx(0.8));
-    const auto samePoint = [](const RS_Vector &lhs, const RS_Vector &rhs) {
-      return std::hypot(lhs.x - rhs.x, lhs.y - rhs.y) < 1e-8;
-    };
     CHECK(samePoint(projectedArc->getStartpoint(), straightPoints[0]));
     CHECK(samePoint(projectedArc->getEndpoint(), straightPoints[1]));
     CHECK(samePoint(projectedLine->getStartpoint(), straightPoints[1]));
@@ -1523,15 +1319,6 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
     CHECK(hasFixtureXData(*projectedArc));
     CHECK(hasFixtureXData(*projectedLine));
 
-    const auto hasProjectionApp = [](const RS_Entity &entity,
-                                     const std::string &appName) {
-      const auto &ext = entity.getDrwExtData();
-      return std::any_of(ext.begin(), ext.end(), [&appName](const auto &value) {
-        return value && value->code() == 1001 &&
-               value->type() == DRW_Variant::STRING &&
-               std::string{value->c_str()} == appName;
-      });
-    };
     const auto checkBulgedOcsFormat = [&](double bulge, const char *variant) {
     for (const auto &format : polylineFormats) {
       DRW_Polyline fixture = bulged;
@@ -1544,23 +1331,8 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
       INFO(variant << " " << format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 2);
-      const RS_Ellipse *ellipse = nullptr;
-      const RS_Line *line = nullptr;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFixtureXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          line = candidate;
-      }
-      REQUIRE(ellipse);
-      REQUIRE(line);
+      const auto [ellipse, lines] = requireMarkedBulge(*imported.graphic, 1);
+      const auto* line = lines.front();
       CHECK(ellipse->getAngleLength() ==
             Catch::Approx(std::abs(4.0 * std::atan(bulge))));
       CHECK(std::isfinite(ellipse->getMajorRadius()));
@@ -1600,23 +1372,7 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 4);
-      const RS_Ellipse *ellipse = nullptr;
-      std::vector<const RS_Line *> lines;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFixtureXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          lines.push_back(candidate);
-      }
-      REQUIRE(ellipse);
-      REQUIRE(lines.size() == 3);
+      const auto [ellipse, lines] = requireMarkedBulge(*imported.graphic, 3);
       CHECK(ellipse->getAngleLength() ==
             Catch::Approx(M_PI / 4.0));
       CHECK(samePoint(ellipse->getStartpoint(), RS_Vector{0.2, 0.0}));
@@ -1645,30 +1401,7 @@ TEST_CASE("non-axial legacy 2D POLYLINEs project straight segments safely",
       INFO(format.suffix);
       REQUIRE(imported.status == LC_OffsetImportSession::Status::Complete);
       REQUIRE(imported.graphic);
-      REQUIRE(std::distance(imported.graphic->begin(),
-                            imported.graphic->end()) == 2);
-      const RS_Ellipse *ellipse = nullptr;
-      const RS_Line *line = nullptr;
-      for (const RS_Entity *entity : *imported.graphic) {
-        CHECK(hasFixtureXData(*entity));
-        CHECK(hasProjectionApp(*entity, "LibreCAD_POLYLINE_OCS"));
-        CHECK_FALSE(LC_OffsetSourceGeometry::capture(*entity));
-        if (const auto *candidate = dynamic_cast<const RS_Ellipse *>(entity)) {
-          ellipse = candidate;
-          CHECK(hasProjectionApp(*entity, "LibreCAD_CONIC_OCS"));
-        }
-        if (const auto *candidate = dynamic_cast<const RS_Line *>(entity))
-          line = candidate;
-      }
-      REQUIRE(ellipse);
-      REQUIRE(line);
-      CHECK(ellipse->isReversed());
-      CHECK(ellipse->getAngleLength() == Catch::Approx(M_PI / 2.0));
-      CHECK(std::isfinite(ellipse->getCenter().x));
-      CHECK(std::isfinite(ellipse->getCenter().y));
-      CHECK(std::hypot(ellipse->getEndpoint().x - line->getStartpoint().x,
-                       ellipse->getEndpoint().y - line->getStartpoint().y) <
-            1e-8);
+      checkReflectedBulge(*imported.graphic);
     }
 
     const auto projectedDxf = directory.file("bulged-roundtrip.dxf");

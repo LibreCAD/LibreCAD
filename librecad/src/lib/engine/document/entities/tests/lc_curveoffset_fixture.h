@@ -45,33 +45,16 @@
 #include "lc_offsetresultcheck.h"
 #include "lc_offsetsource.h"
 #include "lc_parabola.h"
-#include "lc_splinepoints.h"
 #include "drw_base.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_line.h"
 #include "rs_polyline.h"
-#include "rs_spline.h"
+#include "lc_splinebuilders.h"
 
 using Catch::Approx;
 
 namespace {
-
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls,
-                     const std::vector<double>& knots, std::vector<double> weights = {}) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights = weights.empty() ? std::vector<double>(controls.size(), 1.0) : std::move(weights);
-    return RS_Spline(nullptr, data);
-}
-
-LC_SplinePoints fromControlPoints(const std::vector<RS_Vector>& controls, const bool closed = false) {
-    LC_SplinePointsData data(closed, false);
-    data.useControlPoints = true;
-    data.controlPoints = controls;
-    return LC_SplinePoints(nullptr, data);
-}
 
 RS_Spline quarterCircle(const RS_Vector& center = RS_Vector{0.0, 0.0}, const double r = 1.0) {
     return makeSpline(2, {center + RS_Vector{r, 0.0}, center + RS_Vector{r, r}, center + RS_Vector{0.0, r}},

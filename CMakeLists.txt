@@ -945,6 +945,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometry.cpp
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetcritical.cpp
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetreference.cpp
+     librecad/src/lib/engine/document/entities/lc_ellipseoffsetcachebounds.cpp
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetcachecheck.cpp
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometrydetail.h
      librecad/src/lib/engine/document/entities/lc_ellipseoffsetgeometry.h
@@ -1064,6 +1065,7 @@ set (SHARED_SOURCES
         librecad/src/lib/engine/document/entities/rs_line.cpp
      librecad/src/lib/engine/document/entities/rs_line.h
      librecad/src/lib/engine/document/entities/rs_mtext.cpp
+     librecad/src/lib/engine/document/entities/lc_textretainedglyphs.cpp
      librecad/src/lib/engine/document/entities/rs_mtext.h
      librecad/src/lib/engine/document/entities/rs_point.cpp
      librecad/src/lib/engine/document/entities/rs_point.h
@@ -1355,6 +1357,7 @@ set (SHARED_SOURCES
      librecad/src/lib/modification/lc_offsetbatchpreparation.cpp
      librecad/src/lib/modification/lc_storedcachetrim.cpp
      librecad/src/lib/modification/lc_offsetcachetrim.h
+     librecad/src/lib/modification/lc_offsetcachetrimcurves.h
      librecad/src/lib/modification/lc_offsetpreviewsnapshot.h
      librecad/src/lib/modification/lc_offsetbatchpreparation.h
      librecad/src/lib/modification/lc_curvesplit.cpp
@@ -2856,19 +2859,24 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_spline_fitpoints_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_spline_move_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_splinepoints_fit_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_spline_d0_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_curveoffset_materialized_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_source_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_family_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_parametriccurveintersection_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_certifiedcurveintersection_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_certifiedcurveintersection_budget_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_trim_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffset_region_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_curveoffsetellipsetests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_critical_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_reference_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_events_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_cache_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_geometry_topology_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_edit_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offsetcreationpublication_tests.cpp
@@ -2975,6 +2983,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/lib/modification/tests/lc_division_tests.cpp
         librecad/src/lib/modification/tests/lc_offsetcachetrim_tests.cpp
+        librecad/src/lib/modification/tests/lc_offsetcachetrim_component_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_trim_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_offset_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
@@ -3110,6 +3119,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dock_widgets/ucs_list/tests/lc_ucsviewsselectiondocks_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheetlifetime_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_properties_tests.cpp
+        librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_properties_async_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_uihelpers_tests.cpp
         librecad/src/ui/components/utils/tests/lc_offsetcurve_names_tests.cpp
         librecad/src/ui/components/utils/tests/lc_offsetcurve_source_ui_tests.cpp
@@ -3139,6 +3149,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcepicker_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcereplacement_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcewatch_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
@@ -3808,6 +3819,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp)
     target_sources(librecad_offset_properties_dialog_tests PRIVATE
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcepicker_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcereplacement_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcewatch_tests.cpp)
     target_include_directories(librecad_offset_properties_dialog_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
@@ -3818,6 +3830,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_offset_properties_sheet_tests
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_properties_tests.cpp)
+    target_sources(librecad_offset_properties_sheet_tests PRIVATE
+        librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_properties_async_tests.cpp)
     target_include_directories(librecad_offset_properties_sheet_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
@@ -3886,6 +3900,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_worker_tests.cpp)
     target_sources(librecad_offset_trim_tests PRIVATE
         librecad/src/lib/modification/tests/lc_offsetcachetrim_tests.cpp
+        librecad/src/lib/modification/tests/lc_offsetcachetrim_component_tests.cpp
         ${LIBRECAD_RES})
     target_include_directories(librecad_offset_trim_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
@@ -3900,11 +3915,13 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_tests.cpp)
     target_sources(librecad_offset_worker_kernel_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_source_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_cachevalidation_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_splineseam_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_splinetangent_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_rationaltangent_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_conic_tests.cpp
-        librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_polyline_tests.cpp)
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_polyline_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_splinecache_tests.cpp)
     target_sources(librecad_offset_worker_kernel_tests PRIVATE
         librecad/src/lib/offset_worker/lc_offsetworkerkernel.cpp)
     add_librecad_filter_micro_test(
@@ -3921,6 +3938,7 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
+        librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_precision_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedsource_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedcache_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_parabola_tests.cpp
@@ -4063,6 +4081,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_text_source_tests
         librecad/src/lib/engine/document/entities/tests/rs_text_source_tests.cpp)
+    target_sources(librecad_text_source_tests PRIVATE
+        librecad/src/lib/engine/document/entities/tests/rs_text_retained_tests.cpp)
 
     add_librecad_filter_micro_test(
         librecad_filter_writer_lifetime_tests
@@ -4116,6 +4136,7 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_hyperbola_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_secondmoment_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_splinepoints_fit_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_dimarrowtests.cpp
         librecad/src/lib/information/tests/lc_insidecontour_tests.cpp)
 

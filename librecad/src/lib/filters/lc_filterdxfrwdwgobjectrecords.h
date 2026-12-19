@@ -9,6 +9,22 @@
 
 namespace LC_FilterDxfrwDetail {
 
+// CLASSES and OBJECTS select their own native families. In either section,
+// a carrier is replaced only when both its handle and its family match.
+struct NativeReplacement {
+  const std::set<std::uint32_t> &handles;
+  bool (*matches)(const LC_DwgAdvancedMetadata::RawObjectRecord &);
+};
+
+template <std::size_t N>
+bool replacesRawObject(const LC_DwgAdvancedMetadata::RawObjectRecord &record,
+                       const NativeReplacement (&families)[N]) {
+  for (const auto &family : families)
+    if (family.handles.count(record.handle) && family.matches(record))
+      return true;
+  return false;
+}
+
 bool isVbaProjectRawObject(
     const LC_DwgAdvancedMetadata::RawObjectRecord &record);
 bool canWriteDwgDictionaryRecord(

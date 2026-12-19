@@ -362,6 +362,35 @@ TEST_CASE("Collinear pattern pieces: bottom and right drawn, top and left not",
     }
 }
 
+namespace {
+auto requireLoopRoots(const RS_EntityContainer& boundary) {
+    const LC_LoopUtils::LoopOptimizer optimizer(boundary);
+    auto roots = optimizer.getResults();
+    REQUIRE(roots);
+    REQUIRE_FALSE(roots->empty());
+    return roots;
+}
+
+std::array<RS_Vector, 3> clippedParabolaControls(
+    const std::vector<LC_LoopUtils::LC_Loops>& roots, const LC_ParabolaData& sourceData,
+    const QString& patternName) {
+    RS_Pattern pattern{patternName};
+    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
+    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
+    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
+    const auto trimmed = LC_LoopUtils::trimPatternEntities(roots, pattern, tiles, budget);
+    REQUIRE(trimmed);
+    REQUIRE(trimmed->count() == 1);
+    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
+    return static_cast<const LC_Parabola*>(trimmed->entityAt(0))->getData().m_controlPoints;
+}
+
+RS_Vector bezierAt(const std::array<RS_Vector, 3>& points, const double t) {
+    const double u = 1.0 - t;
+    return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
+}
+} // namespace
+
 TEST_CASE("Rotated parabola pattern clipping preserves the exact subcurve",
           "[lc-hatchfix][pattern][parabola][trim]") {
     constexpr double rotation = 0.73;
@@ -381,27 +410,10 @@ TEST_CASE("Rotated parabola pattern clipping preserves the exact subcurve",
         boundary->addEntity(new RS_Line(boundary.get(), toWorld(localBounds[i]),
                                         toWorld(localBounds[(i + 1) % localBounds.size()])));
     }
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
 
-    RS_Pattern pattern{QStringLiteral("TESTPARABOLA")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto* result = static_cast<const LC_Parabola*>(trimmed->entityAt(0));
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& controls, const double t) {
-        const double u = 1.0 - t;
-        return controls[0] * (u * u) + controls[1] * (2.0 * u * t) +
-               controls[2] * (t * t);
-    };
-    const auto& resultControls = result->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLA"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const double sourceParameter = 0.25 + 0.5 * parameter;
         CHECK(bezierAt(resultControls, parameter).distanceTo(
@@ -427,26 +439,10 @@ TEST_CASE("Reversed near-vertical parabola clipping preserves directed order",
         boundary->addEntity(new RS_Line(boundary.get(), toWorld(localBounds[i]),
                                         toWorld(localBounds[(i + 1) % localBounds.size()])));
     }
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
 
-    RS_Pattern pattern{QStringLiteral("TESTREVERSEDPARABOLA")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& points, const double t) {
-        const double u = 1.0 - t;
-        return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
-    };
-    const auto& resultControls =
-        static_cast<const LC_Parabola*>(trimmed->entityAt(0))->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTREVERSEDPARABOLA"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const double sourceParameter = 0.375 + 0.375 * parameter;
         CHECK(bezierAt(resultControls, parameter).distanceTo(
@@ -471,26 +467,10 @@ TEST_CASE("High-origin parabola clipping uses local circle intersections",
     auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
     boundary->addEntity(new RS_Circle(boundary.get(),
                                       RS_CircleData{translation, 1.8}));
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
 
-    RS_Pattern pattern{QStringLiteral("TESTPARABOLACIRCLE")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& points, const double t) {
-        const double u = 1.0 - t;
-        return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
-    };
-    const auto* result = static_cast<const LC_Parabola*>(trimmed->entityAt(0));
-    const auto& resultControls = result->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLACIRCLE"));
     const RS_Circle* circle = static_cast<const RS_Circle*>(boundary->entityAt(0));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
@@ -526,26 +506,10 @@ TEST_CASE("High-origin parabola clipping uses local ellipse intersections",
                            2.0 * std::sin(ellipseRotation)};
     boundary->addEntity(new RS_Ellipse(boundary.get(),
         RS_EllipseData{translation, majorP, 0.7, 0.0, 0.0, false}));
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
 
-    RS_Pattern pattern{QStringLiteral("TESTPARABOLAELLIPSE")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& points, const double t) {
-        const double u = 1.0 - t;
-        return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
-    };
-    const auto* result = static_cast<const LC_Parabola*>(trimmed->entityAt(0));
-    const auto& resultControls = result->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPSE"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
         const double sourceParameter =
@@ -589,29 +553,13 @@ TEST_CASE("High-origin parabola clipping uses local elliptic-arc intersections",
     boundary->addEntity(arc);
     boundary->addEntity(new RS_Line(boundary.get(),
         RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
     CAPTURE(reversed, roots->size(), roots->front().getTotalArea(),
             roots->front().isInside(toWorld({0.0, 0.5})));
     REQUIRE(roots->front().isInside(toWorld({0.0, 0.5})));
 
-    RS_Pattern pattern{QStringLiteral("TESTPARABOLAELLIPTICARC")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& points, const double t) {
-        const double u = 1.0 - t;
-        return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
-    };
-    const auto* result = static_cast<const LC_Parabola*>(trimmed->entityAt(0));
-    const auto& resultControls = result->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPTICARC"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
         const RS_Vector local = (point - translation).rotated(-rotation);
@@ -665,26 +613,10 @@ TEST_CASE("High-origin parabola clipping handles independently rotated elliptic 
     boundary->addEntity(arc);
     boundary->addEntity(new RS_Line(boundary.get(),
         RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
-    LC_LoopUtils::LoopOptimizer optimizer(*boundary);
-    auto roots = optimizer.getResults();
-    REQUIRE(roots);
-    REQUIRE_FALSE(roots->empty());
+    const auto roots = requireLoopRoots(*boundary);
 
-    RS_Pattern pattern{QStringLiteral("TESTPARABOLAELLIPTICARCROTATED")};
-    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
-    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
-    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
-    const auto trimmed = LC_LoopUtils::trimPatternEntities(*roots, pattern, tiles, budget);
-    REQUIRE(trimmed);
-    REQUIRE(trimmed->count() == 1);
-    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
-
-    const auto bezierAt = [](const std::array<RS_Vector, 3>& points, const double t) {
-        const double u = 1.0 - t;
-        return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
-    };
-    const auto* result = static_cast<const LC_Parabola*>(trimmed->entityAt(0));
-    const auto& resultControls = result->getData().m_controlPoints;
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPTICARCROTATED"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
         const RS_Vector sourceLocal = (point - translation).rotated(-sourceRotation);

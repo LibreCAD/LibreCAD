@@ -226,6 +226,31 @@ inline bool rangeOfFour(const std::array<T, 4>& values, std::size_t& low, std::s
     return true;
 }
 
+inline double middle(const LC_Interval& interval) {
+    return interval.lo() + (interval.hi() - interval.lo()) / 2;
+}
+
+inline CacheSpan orientedCacheSpan(const CacheLayoutResult& layout, const std::size_t span, const bool reversed) {
+    auto out = layout.spans[reversed ? layout.spanCount() - 1 - span : span];
+    if (reversed) { std::reverse(out.controls.begin(), out.controls.begin() + out.degree + 1); }
+    return out;
+}
+
+enum class CachePairDisposition { Separated, Within, Refine, Invalid };
+struct CachePairCertificate {
+    CachePairDisposition disposition = CachePairDisposition::Invalid;
+    CurveChordBounds candidate, reference;
+    LC_Interval geometryError, candidateNodeError, clearance;
+};
+
+bool boxDistance(const LC_Interval& ax, const LC_Interval& ay,
+                 const LC_Interval& bx, const LC_Interval& by, LC_Interval& out);
+CachePairCertificate proveCachePair(const CacheSpan& span, const ReferenceFrame& frame,
+                                    const LC_Interval& cacheParameter, const LC_Interval& referenceParameter,
+                                    const CacheWitnessKind kind, const LC_Interval& nodeX, const LC_Interval& nodeY,
+                                    const LC_Interval& fringeError, const LC_Interval& threshold,
+                                    const LC_Interval& distance, const LC_Interval& floor);
+
 inline bool cacheDerivativeControlsInFrame(const CacheSpan& span, const ReferenceFrame& frame,
                                     const double a, const double b,
                                     std::array<CacheBezierPoint, 4>& net, std::size_t& degree) {

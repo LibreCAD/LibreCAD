@@ -45,20 +45,12 @@
 
 #include "lc_curveoffset.h"
 #include "lc_parametriccurveintersection.h"
-#include "rs_spline.h"
+#include "lc_splinebuilders.h"
 
 using Catch::Approx;
 using Kind = LC_ParametricIntersection::Kind;
 
 namespace {
-
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls, const std::vector<double>& knots) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights.assign(controls.size(), 1.0);
-    return RS_Spline(nullptr, data);
-}
 
 RS_Spline line(const RS_Vector& a, const RS_Vector& b) {
     return makeSpline(1, {a, b}, {0, 0, 1, 1});

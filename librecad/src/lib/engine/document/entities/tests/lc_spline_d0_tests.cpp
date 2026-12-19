@@ -29,26 +29,9 @@
 #include <vector>
 
 #include "lc_curvejet.h"
-#include "lc_splinepoints.h"
-#include "rs_spline.h"
+#include "lc_splinebuilders.h"
 
 namespace {
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls,
-                     const std::vector<double>& knots, std::vector<double> weights = {}) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights = weights.empty() ? std::vector<double>(controls.size(), 1.0) : std::move(weights);
-    return RS_Spline(nullptr, data);
-}
-
-LC_SplinePoints fromControlPoints(const std::vector<RS_Vector>& controls) {
-    LC_SplinePointsData data(false, false);
-    data.useControlPoints = true;
-    data.controlPoints = controls;
-    return LC_SplinePoints(nullptr, data);
-}
-
 // The unit quarter circle, counter-clockwise: signed curvature exactly +1, so
 // the left normal points at the centre and d = 1 is the singular distance.
 RS_Spline quarterCircle() {

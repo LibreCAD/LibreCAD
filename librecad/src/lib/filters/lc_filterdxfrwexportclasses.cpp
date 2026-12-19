@@ -1146,48 +1146,52 @@ void RS_FilterDXFRW::writeDwgClasses() {
   // dispatch before views and entities emit references to it. The
   // writeObjects() copy remains a defensive refresh for records selected
   // by that callback's version gates.
-  auto markNativeHandles = [this](const auto &handles) {
-    m_dwgWriteKnownHandles.insert(handles.begin(), handles.end());
+  const NativeReplacement replacements[] = {
+      {nativeSunHandles, isSunRawObject},
+      {nativeSunStudyHandles, isSunStudyRawObject},
+      {nativeMotionPathHandles, isMotionPathRawObject},
+      {nativeCurvePathHandles, isCurvePathRawObject},
+      {nativePointPathHandles, isPointPathRawObject},
+      {nativeObjectPtrHandles, isObjectPtrRawObject},
+      {nativePartialViewingIndexHandles, isPartialViewingIndexRawObject},
+      {nativeRenderSettingsHandles, isRenderSettingsRawObject},
+      {nativeVisualStyleHandles, isVisualStyleRawObject},
+      {nativeTvDevicePropertiesHandles, isTvDevicePropertiesRawObject},
+      {nativeVxControlHandles, isVxControlRawObject},
+      {nativeVxTableRecordHandles, isVxTableRecordRawObject},
+      {nativeMLeaderStyleHandles, isMLeaderStyleRawObject},
+      {nativeTableStyleHandles, isTableStyleRawObject},
+      {nativeMaterialHandles, isMaterialRawObject},
+      {nativeLightListHandles, isLightListRawObject},
+      {nativeBackgroundHandles, isBackgroundRawObject},
+      {nativeRasterVariablesHandles, isRasterVariablesRawObject},
+      {nativeWipeoutVariablesHandles, isWipeoutVariablesRawObject},
+      {nativeGeoDataHandles, isGeoDataRawObject},
+      {nativeSpatialFilterHandles, isSpatialFilterRawObject},
+      {nativeScaleHandles, isScaleRawObject},
+      {nativeIDBufferHandles, isIDBufferRawObject},
+      {nativeLayerIndexHandles, isLayerIndexRawObject},
+      {nativeSpatialIndexHandles, isSpatialIndexRawObject},
+      {nativeDictionaryVarHandles, isDictionaryVarRawObject},
+      {nativeDictionaryWithDefaultHandles, isDictionaryWithDefaultRawObject},
+      {nativeSortEntsTableHandles, isSortEntsTableRawObject},
+      {nativeFieldListHandles, isFieldListRawObject},
+      {nativeFieldHandles, isFieldRawObject},
+      {nativeUnderlayDefinitionHandles, isUnderlayDefinitionRawObject},
+      {nativePointCloudDefinitionHandles, isPointCloudDefinitionRawObject},
+      {nativeNavisworksModelDefinitionHandles,
+       isNavisworksModelDefinitionRawObject},
+      {nativePointCloudColorMapHandles, isPointCloudColorMapRawObject},
+      {nativeDimensionAssociationHandles, isDimensionAssociationRawObject},
+      {nativeEvaluationGraphHandles, isEvaluationGraphRawObject},
+      {nativeBlockRepresentationHandles, isBlockRepresentationDataRawObject},
+      {nativeSectionHandles, isSectionRawObject},
   };
-  markNativeHandles(nativeSunHandles);
-  markNativeHandles(nativeSunStudyHandles);
-  markNativeHandles(nativeMotionPathHandles);
-  markNativeHandles(nativeCurvePathHandles);
-  markNativeHandles(nativePointPathHandles);
-  markNativeHandles(nativeObjectPtrHandles);
-  markNativeHandles(nativePartialViewingIndexHandles);
-  markNativeHandles(nativeRenderSettingsHandles);
-  markNativeHandles(nativeVisualStyleHandles);
-  markNativeHandles(nativeTvDevicePropertiesHandles);
-  markNativeHandles(nativeVxControlHandles);
-  markNativeHandles(nativeVxTableRecordHandles);
-  markNativeHandles(nativeMLeaderStyleHandles);
-  markNativeHandles(nativeTableStyleHandles);
-  markNativeHandles(nativeMaterialHandles);
-  markNativeHandles(nativeLightListHandles);
-  markNativeHandles(nativeBackgroundHandles);
-  markNativeHandles(nativeRasterVariablesHandles);
-  markNativeHandles(nativeWipeoutVariablesHandles);
-  markNativeHandles(nativeGeoDataHandles);
-  markNativeHandles(nativeSpatialFilterHandles);
-  markNativeHandles(nativeScaleHandles);
-  markNativeHandles(nativeIDBufferHandles);
-  markNativeHandles(nativeLayerIndexHandles);
-  markNativeHandles(nativeSpatialIndexHandles);
-  markNativeHandles(nativeDictionaryVarHandles);
-  markNativeHandles(nativeDictionaryWithDefaultHandles);
-  markNativeHandles(nativeSortEntsTableHandles);
-  markNativeHandles(nativeFieldListHandles);
-  markNativeHandles(nativeFieldHandles);
-  markNativeHandles(nativeUnderlayDefinitionHandles);
-  markNativeHandles(nativePointCloudDefinitionHandles);
-  markNativeHandles(nativeNavisworksModelDefinitionHandles);
-  markNativeHandles(nativePointCloudColorMapHandles);
-  markNativeHandles(nativeDbColorHandles);
-  markNativeHandles(nativeDimensionAssociationHandles);
-  markNativeHandles(nativeEvaluationGraphHandles);
-  markNativeHandles(nativeBlockRepresentationHandles);
-  markNativeHandles(nativeSectionHandles);
+  for (const auto &family : replacements)
+    m_dwgWriteKnownHandles.insert(family.handles.begin(), family.handles.end());
+  // DBCOLOR publishes handles here but replaces raw records only in OBJECTS.
+  m_dwgWriteKnownHandles.insert(nativeDbColorHandles.begin(),
+                                nativeDbColorHandles.end());
 
   // CLASSES is serialized immediately after this callback. If a raw
   // DataStorage decision has nevertheless admitted a typed class, there is
@@ -1287,120 +1291,7 @@ void RS_FilterDXFRW::writeDwgClasses() {
         !allowsDwgDataStoragePresenceBit(record.handle)) {
       continue;
     }
-    if (nativeSunHandles.count(record.handle) != 0 && isSunRawObject(record))
-      continue;
-    if (nativeMLeaderStyleHandles.count(record.handle) != 0 &&
-        isMLeaderStyleRawObject(record))
-      continue;
-    if (nativeTableStyleHandles.count(record.handle) != 0 &&
-        isTableStyleRawObject(record))
-      continue;
-    if (nativeMaterialHandles.count(record.handle) != 0 &&
-        isMaterialRawObject(record))
-      continue;
-    if (nativeLightListHandles.count(record.handle) != 0 &&
-        isLightListRawObject(record))
-      continue;
-    if (nativeBackgroundHandles.count(record.handle) != 0 &&
-        isBackgroundRawObject(record))
-      continue;
-    if (nativeSunStudyHandles.count(record.handle) != 0 &&
-        isSunStudyRawObject(record))
-      continue;
-    if (nativeMotionPathHandles.count(record.handle) != 0 &&
-        isMotionPathRawObject(record))
-      continue;
-    if (nativeCurvePathHandles.count(record.handle) != 0 &&
-        isCurvePathRawObject(record))
-      continue;
-    if (nativePointPathHandles.count(record.handle) != 0 &&
-        isPointPathRawObject(record))
-      continue;
-    if (nativeObjectPtrHandles.count(record.handle) != 0 &&
-        isObjectPtrRawObject(record))
-      continue;
-    if (nativePartialViewingIndexHandles.count(record.handle) != 0 &&
-        isPartialViewingIndexRawObject(record))
-      continue;
-    if (nativeRenderSettingsHandles.count(record.handle) != 0 &&
-        isRenderSettingsRawObject(record))
-      continue;
-    if (nativeVisualStyleHandles.count(record.handle) != 0 &&
-        isVisualStyleRawObject(record))
-      continue;
-    if (nativeTvDevicePropertiesHandles.count(record.handle) != 0 &&
-        isTvDevicePropertiesRawObject(record))
-      continue;
-    if (nativeVxControlHandles.count(record.handle) != 0 &&
-        isVxControlRawObject(record))
-      continue;
-    if (nativeVxTableRecordHandles.count(record.handle) != 0 &&
-        isVxTableRecordRawObject(record))
-      continue;
-    if (nativeRasterVariablesHandles.count(record.handle) != 0 &&
-        isRasterVariablesRawObject(record))
-      continue;
-    if (nativeWipeoutVariablesHandles.count(record.handle) != 0 &&
-        isWipeoutVariablesRawObject(record))
-      continue;
-    if (nativeGeoDataHandles.count(record.handle) != 0 &&
-        isGeoDataRawObject(record))
-      continue;
-    if (nativeSpatialFilterHandles.count(record.handle) != 0 &&
-        isSpatialFilterRawObject(record))
-      continue;
-    // PR 8d.2a — five small no-storage OBJECTS families.
-    if (nativeScaleHandles.count(record.handle) != 0 &&
-        isScaleRawObject(record))
-      continue;
-    if (nativeIDBufferHandles.count(record.handle) != 0 &&
-        isIDBufferRawObject(record))
-      continue;
-    if (nativeLayerIndexHandles.count(record.handle) != 0 &&
-        isLayerIndexRawObject(record))
-      continue;
-    if (nativeSpatialIndexHandles.count(record.handle) != 0 &&
-        isSpatialIndexRawObject(record))
-      continue;
-    if (nativeDictionaryVarHandles.count(record.handle) != 0 &&
-        isDictionaryVarRawObject(record))
-      continue;
-    // PR 8d.2b — four larger no-storage OBJECTS families.
-    if (nativeDictionaryWithDefaultHandles.count(record.handle) != 0 &&
-        isDictionaryWithDefaultRawObject(record))
-      continue;
-    if (nativeSortEntsTableHandles.count(record.handle) != 0 &&
-        isSortEntsTableRawObject(record))
-      continue;
-    if (nativeFieldListHandles.count(record.handle) != 0 &&
-        isFieldListRawObject(record))
-      continue;
-    if (nativeFieldHandles.count(record.handle) != 0 &&
-        isFieldRawObject(record))
-      continue;
-    if (nativeUnderlayDefinitionHandles.count(record.handle) != 0 &&
-        isUnderlayDefinitionRawObject(record))
-      continue;
-    if (nativePointCloudDefinitionHandles.count(record.handle) != 0 &&
-        isPointCloudDefinitionRawObject(record))
-      continue;
-    if (nativeNavisworksModelDefinitionHandles.count(record.handle) != 0 &&
-        isNavisworksModelDefinitionRawObject(record))
-      continue;
-    if (nativePointCloudColorMapHandles.count(record.handle) != 0 &&
-        isPointCloudColorMapRawObject(record))
-      continue;
-    if (nativeDimensionAssociationHandles.count(record.handle) != 0 &&
-        isDimensionAssociationRawObject(record))
-      continue;
-    if (nativeEvaluationGraphHandles.count(record.handle) != 0 &&
-        isEvaluationGraphRawObject(record))
-      continue;
-    if (nativeBlockRepresentationHandles.count(record.handle) != 0 &&
-        isBlockRepresentationDataRawObject(record))
-      continue;
-    if (nativeSectionHandles.count(record.handle) != 0 &&
-        isSectionRawObject(record))
+    if (replacesRawObject(record, replacements))
       continue;
     DRW_UnsupportedObject object = rawObjectFromMetadata(record);
     if (!registerRawClass(object, record))
