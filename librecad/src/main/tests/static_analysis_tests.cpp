@@ -848,6 +848,9 @@ private slots:
         const QByteArray latest = R"({"tag_name":"v2.2.1.10","prerelease":false,"draft":false})";
         QCOMPARE(newerReleaseTag("2.2.1.9", latest), QString("v2.2.1.10"));
         QCOMPARE(newerReleaseTag("v2.2.1.6-25-gabc123", latest), QString("v2.2.1.10"));
+        QCOMPARE(newerReleaseTag("2.2.1.10_rc3", latest), QString("v2.2.1.10"));
+        QCOMPARE(newerReleaseTag("v2.2.1.10-rc1-4-gabc123", latest), QString("v2.2.1.10"));
+        QVERIFY(newerReleaseTag("2.2.1.11_rc1", latest).isEmpty());
         QVERIFY(newerReleaseTag("v2.2.1.10", latest).isEmpty());
         QVERIFY(newerReleaseTag("2.2.2", latest).isEmpty());
         QVERIFY(newerReleaseTag("unknown", latest).isEmpty());

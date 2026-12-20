@@ -80,7 +80,7 @@ QString LC_ReleaseChecker::newerReleaseTag(const QString& currentVersion, const 
 
     // qmake may embed git describe (v2.2.1.6-42-gabcdef), CMake a bare number.
     static const QRegularExpression local(
-        R"(\Av?([0-9]{1,9}(?:\.[0-9]{1,9}){2,3})(?:-[0-9]+-g[0-9a-f]+)?\z)");
+        R"(\Av?([0-9]{1,9}(?:\.[0-9]{1,9}){2,3})([_-]rc[0-9]+)?(?:-[0-9]+-g[0-9a-f]+)?\z)");
     static const QRegularExpression published(R"(\Av?([0-9]{1,9}(?:\.[0-9]{1,9}){2,3})\z)");
     const QString tag = release.value("tag_name").toString();
     const auto current = local.match(currentVersion);
@@ -89,7 +89,9 @@ QString LC_ReleaseChecker::newerReleaseTag(const QString& currentVersion, const 
         return {};
     const auto installed = QVersionNumber::fromString(current.captured(1)).normalized();
     const auto available = QVersionNumber::fromString(latest.captured(1)).normalized();
-    return available > installed ? tag : QString();
+    // A final release supersedes a candidate with the same numeric version.
+    const bool candidate = !current.captured(2).isEmpty();
+    return (available > installed || (candidate && available == installed)) ? tag : QString();
 }
 
 namespace {

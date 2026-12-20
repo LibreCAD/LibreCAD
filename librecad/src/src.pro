@@ -52,7 +52,11 @@ DEFINES += QC_APPDIR=librecad
 
 # Make translations at the end of the process
 unix {
-    LC_VERSION=$$system([ "$(which git)x" != "x" -a -d ../../.git ] && echo "$(git describe)" || echo "$${LC_VERSION}")
+    # Shallow checkouts may have no reachable tag. Keep the release version then.
+    exists(../../.git) {
+        describedVersion = $$system(git describe 2>/dev/null)
+        !isEmpty(describedVersion): LC_VERSION = $$describedVersion
+    }
 
     macx {
         TARGET = LibreCAD
