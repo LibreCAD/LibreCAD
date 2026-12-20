@@ -30,7 +30,8 @@
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QTextStream>
-#include<vector>
+#include <algorithm>
+#include <vector>
 
 #include "lc_commandItems.h"
 #include "rs_debug.h"
@@ -180,6 +181,15 @@ RS_Commands* RS_Commands::instance() {
  */
 
 RS_Commands::RS_Commands() {
+    reloadTranslations();
+}
+
+void RS_Commands::reloadTranslations() {
+    m_mainCommands.clear();
+    m_shortCommands.clear();
+    m_actionToCommand.clear();
+    m_cmdTranslation.clear();
+    m_revTranslation.clear();
 
     for(const auto& [fullCmdList, aliasList, action]: g_commandList){
         //add full commands
@@ -250,9 +260,12 @@ RS_Commands::RS_Commands() {
         }
     }
 
-    // ensure action to command mapping is consistent
-    for(const auto& [command, action]: m_mainCommands) {
-        m_actionToCommand[action] = command;
+    // Keep the first (preferred translated) name for prompts. Reapply user
+    // shortcuts without reading or rewriting the alias file on language changes.
+    for (const auto& [alias, action] : m_aliasOverrides) {
+        if (m_mainCommands.count(alias) == 0) {
+            m_shortCommands[alias] = action;
+        }
     }
 }
 
@@ -281,16 +294,17 @@ void RS_Commands::updateAlias(){
         return;
     }
 
-    std::map<QString, QString> aliasList = readAliasFile(aliasName);
+    if (!m_aliasOverrides.empty()) {
+        m_aliasOverrides.clear();
+        reloadTranslations();
+    }
+    const auto aliasList = readAliasFile(aliasName);
     if (aliasList.empty()) {
         //alias file does no exist, create one with translated m_shortCommands
         LC_ERR<<"Writing alias file";
         writeAliasFile(aliasName, m_shortCommands, m_mainCommands);
     }
 
-    //update alias file with non present commands
-
-    //add alias to m_shortCommands
     for(const auto& [alias, cmd]: aliasList){
         // Do not override commands, but reusing aliases is allowed
         if(m_mainCommands.count(alias) == 1) {
@@ -298,12 +312,12 @@ void RS_Commands::updateAlias(){
             continue;
         }
 
-        if(m_mainCommands.count(cmd) == 1){
-            RS_DEBUG->print("adding command alias: %s\t%s\n", alias.toStdString().c_str(), cmd.toStdString().c_str());
-            m_shortCommands[alias]=m_mainCommands[cmd];
-        }else if(m_cmdTranslation.count(cmd) == 1){
-            RS_DEBUG->print("adding command alias: %s\t%s\n", alias.toStdString().c_str(), m_cmdTranslation[cmd].toStdString().c_str());
-            m_shortCommands[alias]=m_mainCommands[m_cmdTranslation[cmd]];
+        const auto action = commandToAction(cmd);
+        const auto existing = m_shortCommands.find(alias);
+        // Generated alias files include the built-in shortcuts (e.g. c for Circle).
+        if (action != RS2::ActionNone && (existing == m_shortCommands.end() || existing->second != action)) {
+            m_aliasOverrides.emplace(alias, action);
+            m_shortCommands[alias] = action;
         }
     }
     LC_LOG << __func__ << "(): done";
@@ -403,13 +417,12 @@ QStringList RS_Commands::complete(const QString& cmd) const {
  * @return The translated command.
  */
 RS2::ActionType RS_Commands::cmdToAction(const QString& cmd, const bool verbose) const {
-    const QString full = cmd.toLower();
     RS2::ActionType ret = RS2::ActionNone;
 
     // find command:
-    for(const auto& table: {m_mainCommands, m_shortCommands}){
-        if (table.count(cmd)) {
-            ret = table.at(cmd);
+    for (const auto* table : {&m_mainCommands, &m_shortCommands}) {
+        if (const auto it = table->find(cmd); it != table->end()) {
+            ret = it->second;
             break;
         }
     }
@@ -436,7 +449,7 @@ RS2::ActionType RS_Commands::cmdToAction(const QString& cmd, const bool verbose)
         }
     }
     const std::string message = QObject::tr(
-        "RS_Commands:: command not found: %1").arg(full).toStdString();
+        "RS_Commands:: command not found: %1").arg(cmd.toLower()).toStdString();
     RS_DEBUG->print("%s", message.c_str());
     return ret;
 }
@@ -499,6 +512,24 @@ bool RS_Commands::matchesLocalizedCommand(const QString& command, const char* so
                                           const char* disambiguation, const char* context) {
     return command.compare(QLatin1String(source), Qt::CaseInsensitive) == 0
            || command.compare(localizedCommand(source, disambiguation, context), Qt::CaseInsensitive) == 0;
+}
+
+bool RS_Commands::isCloseCommand(const QString& input) const {
+    // Close is local to a drawing tool. Its built-in shortcut c also starts
+    // Circle globally, but an explicit alias must keep its own meaning.
+    if (m_aliasOverrides.count(input) != 0) {
+        return false;
+    }
+    if (!matchesLocalizedCommand(input, "close") && !matchesLocalizedCommand(input, "c", "close")) {
+        return false;
+    }
+    if (input == "c" || input == "close" || input == localizedCommand("c", "close") ||
+        input == localizedCommand("close")) {
+        return true;
+    }
+    return std::none_of(m_aliasOverrides.begin(), m_aliasOverrides.end(), [&](const auto& alias) {
+        return input.compare(alias.first, Qt::CaseInsensitive) == 0;
+    });
 }
 
 

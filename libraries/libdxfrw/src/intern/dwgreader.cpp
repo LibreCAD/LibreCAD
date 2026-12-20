@@ -6449,8 +6449,11 @@ void dwgReader::parseAttribs(DRW_Entity *e) {
     if (!v)
       continue;
     const std::string name = findTableName(DRW::LAYER, p.handleRef);
+    // Once resolved, the name is authoritative. Retaining the raw handle
+    // would reactivate it if the layer is (or becomes) named like its hex
+    // spelling, e.g. layer "50" at handle 0x50.
     if (!name.empty())
-      v->setLayerRefName(name);
+      *v = DRW_Variant(1003, name, true);
   }
   e->pendingLayerRefResolutions.clear();
 }
@@ -6479,7 +6482,7 @@ void dwgReader::parseAttribs(DRW_TableEntry *e) {
       continue;
     const std::string name = findTableName(DRW::LAYER, p.handleRef);
     if (!name.empty())
-      e->extData[p.indexInExtData]->setLayerRefName(name);
+      *e->extData[p.indexInExtData] = DRW_Variant(1003, name, true);
   }
   e->pendingLayerRefResolutions.clear();
 }
