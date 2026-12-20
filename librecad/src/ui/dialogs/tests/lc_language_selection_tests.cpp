@@ -18,6 +18,8 @@
 #include <utility>
 
 #include "lc_actiontestsupport.h"
+#include "lc_releasechecker.h"
+#include "lc_settingguard.h"
 #include "qg_dlginitial.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "rs_settings.h"
@@ -127,6 +129,33 @@ TEST_CASE("Welcome dialog preselects and saves a listed language", "[gui][langua
         CHECK(LC_GET_ONE_STR("Appearance", "Language", "") == gui);
         CHECK(LC_GET_ONE_STR("Appearance", "LanguageCmd", "") == "en_US");
     }
+}
+
+TEST_CASE("Welcome shares the startup version check with Preferences", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    lc::test::SettingGuard check(RS_SETTINGS, "Startup", "CheckForNewVersions");
+    check.set(true);
+    QG_DlgInitial dialog;
+    auto* choice = dialog.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(choice != nullptr);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        CHECK(choice->isHidden());
+        return;
+    }
+    REQUIRE_FALSE(choice->isHidden());
+    CHECK(choice->isChecked());
+    choice->setChecked(false);
+    dialog.ok();
+    CHECK_FALSE(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
+
+    QG_DlgInitial reopened;
+    auto* saved = reopened.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(saved != nullptr);
+    CHECK_FALSE(saved->isChecked());
+    saved->setChecked(true);
+    reopened.reject();
+    CHECK_FALSE(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
 }
 
 TEST_CASE("Options dialog selects the stored language by its code", "[gui][language-selection]") {

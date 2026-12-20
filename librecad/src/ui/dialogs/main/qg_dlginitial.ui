@@ -207,6 +207,16 @@
            </property>
           </widget>
          </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QCheckBox" name="cbCheckNewVersion">
+           <property name="toolTip">
+            <string>Check GitHub for new releases of LibreCAD on program startup</string>
+           </property>
+           <property name="text">
+            <string>Check for new versions on startup</string>
+           </property>
+          </widget>
+         </item>
          <item row="0" column="0">
           <widget class="QLabel" name="lUnit">
            <property name="sizePolicy">
@@ -261,6 +271,7 @@
   <tabstop>cbUnit</tabstop>
   <tabstop>cbLanguage</tabstop>
   <tabstop>cbLanguageCmd</tabstop>
+  <tabstop>cbCheckNewVersion</tabstop>
  </tabstops>
  <resources/>
  <connections>

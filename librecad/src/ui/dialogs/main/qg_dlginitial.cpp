@@ -27,6 +27,7 @@
 
 #include <QLocale>
 
+#include "lc_releasechecker.h"
 #include "rs_settings.h"
 #include "rs_system.h"
 #include "rs_units.h"
@@ -58,6 +59,9 @@ void QG_DlgInitial::languageChange(){
 }
 
 void QG_DlgInitial::init() const {
+    cbCheckNewVersion->setVisible(!LC_ReleaseChecker::runsFromStorePackage());
+    cbCheckNewVersion->setChecked(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
+
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     QStringList listed;
@@ -111,5 +115,8 @@ void QG_DlgInitial::ok() {
 
     LC_SET_ONE("Defaults", "Unit", cbUnit->currentText());
 
+    if (!cbCheckNewVersion->isHidden()) {
+        LC_SET_ONE("Startup", "CheckForNewVersions", cbCheckNewVersion->isChecked());
+    }
     accept();
 }
