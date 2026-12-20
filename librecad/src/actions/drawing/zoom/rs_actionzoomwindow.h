@@ -42,6 +42,8 @@ public:
     void init(int status) override;
     void mouseMoveEvent(QMouseEvent* e) override;
     void mousePressEvent(QMouseEvent* e) override;
+    void keyPressEvent(QKeyEvent* e) override;
+    void keyReleaseEvent(QKeyEvent* e) override;
     bool isSupportsPredecessorAction() const override {return true;}
 protected:
     enum Status {
@@ -60,5 +62,6 @@ protected:
     bool isSnapExpected() override;
 private:
     RS_Vector windowCorner(QMouseEvent* event);
+    void refreshSnap(QKeyEvent* event);
 };
 #endif

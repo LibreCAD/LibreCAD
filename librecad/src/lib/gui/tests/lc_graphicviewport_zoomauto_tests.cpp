@@ -25,17 +25,22 @@
 // the scrollbars), so Zoom Extents frames the whole rotated drawing.
 
 #include <climits>
+#include <cmath>
 
+#include <QKeyEvent>
 #include <QMouseEvent>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include "lc_actiontestsupport.h"
 #include "lc_graphicviewport.h"
+#include "lc_overlayentitiescontainer.h"
+#include "lc_settingguard.h"
 #include "rs_actionzoomwindow.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
 #include "rs_math.h"
+#include "rs_settings.h"
 
 TEST_CASE("Zoom Extents frames the whole drawing under a rotated UCS", "[navigation][2131]") {
     (void)lc::test::application();
@@ -145,21 +150,25 @@ TEST_CASE("Zoom Window uses the active snap only while Ctrl is held", "[navigati
     viewport->setSize(640, 480);
     const RS_Vector a(20, 20);
     const RS_Vector b(180, 100);
-    f.m_graphic.addEntity(new RS_Line(&f.m_graphic, a, b));
-    f.m_graphic.calculateBorders();
-    f.m_action->init(0);
+    lc::test::SettingGuard lines{RS_SETTINGS, "Appearance", "indicator_lines_state"};
+    lines.set(true);
     RS_SnapMode mode;
     mode.snapEndpoint = true;
-    f.m_action->setSnapMode(mode);
+    f.m_view.setDefaultSnapMode(mode);
 
+    const auto setup = [&](const RS_Vector& endpoint) {
+        f.m_graphic.addEntity(new RS_Line(&f.m_graphic, a, endpoint));
+        f.m_graphic.calculateBorders();
+        f.m_action->init(0);
+    };
     const auto screen = [&](const RS_Vector& point) {
         double x, y;
         viewport->toUI(point, x, y);
         return QPointF(x, y);
     };
-    const auto drag = [&](Qt::KeyboardModifiers modifiers) {
-        const auto start = screen(a + RS_Vector(2, 0));
-        const auto end = screen(b - RS_Vector(2, 0));
+    const auto drag = [&](const RS_Vector& from, const RS_Vector& to, Qt::KeyboardModifiers modifiers) {
+        const auto start = screen(from);
+        const auto end = screen(to);
         QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, modifiers);
         QMouseEvent move(QEvent::MouseMove, end, end, Qt::NoButton, Qt::LeftButton, modifiers);
         QMouseEvent release(QEvent::MouseButtonRelease, end, end, Qt::LeftButton, Qt::NoButton, modifiers);
@@ -167,12 +176,74 @@ TEST_CASE("Zoom Window uses the active snap only while Ctrl is held", "[navigati
         f.m_action->mouseMoveEvent(&move);
         f.m_action->mouseReleaseEvent(&release);
     };
+
+    const RS_Vector inset(2, 0);
     SECTION("both corners snap to the line endpoints") {
-        drag(Qt::ControlModifier);
+        setup(b);
+        drag(a + inset, b - inset, Qt::ControlModifier);
         CHECK(viewport->getFactor().x == 640.0 / 160.0);
     }
     SECTION("an ordinary drag still uses the mouse coordinates") {
-        drag(Qt::NoModifier);
+        setup(b);
+        drag(a + inset, b - inset, Qt::NoModifier);
         CHECK(viewport->getFactor().x == 640.0 / 156.0);
+    }
+    SECTION("changing Ctrl without moving updates the preview and preserves the first corner") {
+        setup(b);
+        const auto start = screen(a + inset);
+        const auto end = screen(b - inset);
+        QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::ControlModifier);
+        QMouseEvent move(QEvent::MouseMove, end, end, Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        f.m_action->mousePressEvent(&press);
+        f.m_action->mouseMoveEvent(&move);
+
+        const auto checkPreview = [&](double right, bool snapping) {
+            const auto* preview = viewport->getOverlayEntitiesContainer(RS2::ActionPreviewEntity)->firstEntity();
+            REQUIRE(preview != nullptr);
+            CHECK(preview->getMin().x == a.x);
+            CHECK(preview->getMax().x == right);
+            CHECK((viewport->getOverlaysDrawablesContainer(RS2::Snapper)->first() != nullptr) == snapping);
+        };
+        checkPreview(178., false);
+        QKeyEvent ctrlDown(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier);
+        f.m_action->keyPressEvent(&ctrlDown);
+        checkPreview(180., true);
+        QKeyEvent ctrlUp(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier);
+        f.m_action->keyReleaseEvent(&ctrlUp);
+        checkPreview(178., false);
+        QMouseEvent release(QEvent::MouseButtonRelease, end, end, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+        f.m_action->mouseReleaseEvent(&release);
+        CHECK(viewport->getFactor().x == 640.0 / 158.0);
+    }
+    SECTION("a short snapped drag cannot anchor the next window") {
+        const RS_Vector nearby(23, 23);
+        setup(nearby);
+        drag(a, nearby, Qt::ControlModifier);
+        CHECK(viewport->getFactor().x == 1.);
+        CHECK(viewport->getOverlaysDrawablesContainer(RS2::Snapper)->first() == nullptr);
+        drag({100, 50}, {260, 130}, Qt::NoModifier);
+        CHECK(viewport->getFactor().x == 640.0 / 160.0);
+    }
+    SECTION("window dimensions follow the rotated UCS") {
+        const auto rotate = [&](const RS_Vector& endpoint) {
+            setup(endpoint);
+            viewport->createUCS({0, 0}, RS_Math::deg2rad(45.));
+            // Start at one pixel per unit with both endpoints on screen.
+            viewport->zoomWindow({-60, -220}, {580, 260});
+            REQUIRE(viewport->getFactor().x == 1.);
+        };
+        SECTION("world-horizontal endpoints bound a square on screen") {
+            const RS_Vector horizontal(180, 20);
+            rotate(horizontal);
+            drag(a, horizontal, Qt::ControlModifier);
+            const double side = 160. / std::sqrt(2.);
+            CHECK(std::abs(viewport->getFactor().x - 480. / side) < 1.e-9);
+        }
+        SECTION("world-diagonal endpoints have zero height on screen") {
+            const RS_Vector diagonal(180, 180);
+            rotate(diagonal);
+            drag(a, diagonal, Qt::ControlModifier);
+            CHECK(viewport->getFactor().x == 1.);
+        }
     }
 }
