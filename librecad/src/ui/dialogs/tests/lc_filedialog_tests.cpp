@@ -128,6 +128,8 @@ TEST_CASE("A template folder is remembered only after a selection", "[gui][file-
         if (auto* picker = qobject_cast<QFileDialog*>(dialog)) {
             start = picker->directory().canonicalPath();
             if (!selection.isEmpty()) {
+                // Qt leaves a focused filename editor alone when selectFile() runs.
+                picker->setFocus();
                 picker->selectFile(selection);
                 dialog->accept();
             }
