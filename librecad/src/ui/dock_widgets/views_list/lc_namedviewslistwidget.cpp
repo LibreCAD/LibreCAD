@@ -22,6 +22,8 @@
 
 #include "lc_namedviewslistwidget.h"
 
+#include <algorithm>
+
 #include <QInputDialog>
 #include <QMenu>
 #include <QMessageBox>
@@ -190,8 +192,8 @@ void LC_NamedViewsListWidget::setViewsList(LC_ViewList* viewsList) {
         viewsList->addListener(this);
     }
     updateData(false);
-    if (nullptr != viewsList && m_viewsModel->count() > 0) {
-        selectView(m_currentViewList->at(0));
+    if (m_viewsModel->count() > 0) {
+        ui->tvTable->selectRow(0);
     }
 }
 
@@ -257,7 +259,7 @@ void LC_NamedViewsListWidget::removeAllViews() {
 
         if (remove) {
             m_currentViewList->clear();
-            refresh();
+            updateData(false);
         }
     }
 }
@@ -284,8 +286,13 @@ void LC_NamedViewsListWidget::removeView() {
                         remove = true;
                     }
                     if (remove) {
+                        const int row = selectedIndex.row();
                         removeExistingView(selectedView);
-                        refresh();
+                        // The selected view is gone. Keep its displayed row, or the new last row.
+                        updateData(false);
+                        if (m_viewsModel->count() > 0) {
+                            ui->tvTable->selectRow(std::min(row, m_viewsModel->count() - 1));
+                        }
                     }
                 }
             }
@@ -568,12 +575,15 @@ void LC_NamedViewsListWidget::updateExistingView(LC_View* view) {
     doUpdateView(view);
 }
 
-void LC_NamedViewsListWidget::restoreView(const int index) {
-    if (m_currentViewList != nullptr) {
-        const LC_View* view = m_currentViewList->at(index);
-        if (view != nullptr) {
-            restoreView(view);
-        }
+void LC_NamedViewsListWidget::restoreView(const int number) {
+    // Restore View 1 through 5 refer to one-based positions in the dock.
+    if (m_viewport == nullptr || number < 1 || number > m_viewsModel->count()) {
+        return;
+    }
+    const auto index = m_viewsModel->index(number - 1, 0);
+    if (const auto* view = m_viewsModel->getItemForIndex(index)) {
+        restoreView(view);
+        selectView(view);
     }
 }
 
