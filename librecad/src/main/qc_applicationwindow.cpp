@@ -465,6 +465,8 @@ void QC_ApplicationWindow::initializeDockLayout()
 
 void QC_ApplicationWindow::prepareWindowForShow()
 {
+    // A temporary dock restore must not raise the native window minimum.
+    if (layout()) layout()->setSizeConstraint(QLayout::SetNoConstraint);
     setMinimumSize(0, 0);
     mdiAreaCAD->setMinimumSize(0, 0);
     clampToAvailableScreen();
@@ -738,9 +740,12 @@ void QC_ApplicationWindow::fitDockLayout()
         return isMaximized() || isFullScreen() ? size() : frameGeometry().size();
     };
     const auto violations = [this, &floor, &available, &windowSize] {
+        const QSize minimum = layout()->totalMinimumSize();
         return QSize(qMax(0, windowSize().width() - available.width())
+                         + qMax(0, minimum.width() - width())
                          + qMax(0, floor.width() - mdiAreaCAD->width()),
                      qMax(0, windowSize().height() - available.height())
+                         + qMax(0, minimum.height() - height())
                          + qMax(0, floor.height() - mdiAreaCAD->height()));
     };
     const auto needsFit = [&violations] {
@@ -754,8 +759,7 @@ void QC_ApplicationWindow::fitDockLayout()
             leftWidth = qMax(leftWidth, dock->width());
         if (!right && dockWidgetArea(dock) == Qt::RightDockWidgetArea) right = dock;
     }
-    if (right && (windowSize().width() > available.width()
-                  || mdiAreaCAD->width() < floor.width())) {
+    if (right && violations().width() > 0) {
         const int budget = qMax(150, qMin(390, width() - floor.width() - leftWidth - 24));
         if (right->width() > budget) {
             resizeDocks({right}, {budget}, Qt::Horizontal);
@@ -771,8 +775,7 @@ void QC_ApplicationWindow::fitDockLayout()
         const QRect rect = geometry();
         restoreCollapsedGroup(i);
         activateLayout();
-        if (windowSize().width() > available.width()
-            || windowSize().height() > available.height()
+        if (needsFit()
             || mdiAreaCAD->width() < floor.width() + (group.pressure == Qt::Horizontal ? 24 : 0)
             || mdiAreaCAD->height() < floor.height() + (group.pressure == Qt::Vertical ? 24 : 0)) {
             collapsedDockGroups.insert(i, group);
@@ -850,6 +853,7 @@ void QC_ApplicationWindow::fitDockLayout()
     QSet<QString> tried;
     bool protectRequestedDock = true;
     while (needsFit()) {
+        const QSize before = violations();
         QDockWidget* candidate = nullptr;
         int priority = 100;
         for (QDockWidget* dock : findChildren<QDockWidget*>()) {
@@ -860,24 +864,26 @@ void QC_ApplicationWindow::fitDockLayout()
             names.sort();
             const QString key = names.join(QLatin1Char('|'));
             if (tried.contains(key) || (protectRequestedDock && names.contains(priorityName))) continue;
-            const bool heightPressure = windowSize().height() > available.height()
-                || mdiAreaCAD->height() < floor.height();
             int rank = dock == pen_wiz ? 0 : dockWidgetArea(dock) == Qt::LeftDockWidgetArea ? 2 : 3;
-            if (names.contains(QStringLiteral("command_dockwidget"))) rank = heightPressure ? 1 : 4;
+            if (names.contains(QStringLiteral("command_dockwidget"))) rank = before.height() > 0 ? 1 : 4;
             if (rank < priority) { candidate = dock; priority = rank; }
         }
         if (!candidate) {
-            if (protectRequestedDock && !priorityName.isEmpty()
-                && (windowSize().width() > available.width() || windowSize().height() > available.height())) {
+            if (!protectRequestedDock || priorityName.isEmpty()) break;
+            const QSize required = size().expandedTo(layout()->totalMinimumSize());
+            const QSize limit = isMaximized() || isFullScreen()
+                ? size().boundedTo(available) : available - (windowSize() - size());
+            if (required.width() > limit.width() || required.height() > limit.height()) {
                 protectRequestedDock = false;
                 tried.clear();
                 continue;
             }
+            // Allow an explicit dock request to grow a normal window within the work area.
+            if (required != size()) resize(required);
             break;
         }
         const QByteArray state = saveState();
         const QRect rect = geometry();
-        const QSize before = violations();
         const int firstCollapsed = collapsedDockGroups.size();
         const auto pressure = before.height() > 0 ? Qt::Vertical : Qt::Horizontal;
         const auto collapse = [this, &tried, &activateLayout, pressure](QDockWidget* dock) {
