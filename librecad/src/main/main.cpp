@@ -62,6 +62,7 @@
 
 #if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
 #include "lc_iconcolorsoptions.h"
+#include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
 #include "qg_dlginitial.h"
 #include "rs_fontlist.h"
@@ -152,22 +153,11 @@ bool printsHelpText(int argc, char** argv) {
 #endif
 }
 
-void showFirstLoadSetupDialog(const bool firstLoad) {
-    LC_GROUP_GUARD("Defaults");
-    {
-        // show initial config dialog:
-        if (firstLoad){
-            RS_DEBUG->print("main: show initial config dialog..");
-            QG_DlgInitial di(nullptr);
-            const QPixmap pxm(":/images/intro_librecad.png");
-            di.setPixmap(pxm);
-            if (di.exec() != 0) {
-                QString unit = LC_GET_STR("Unit", "Invalid"); // fixme - sand - what for? review
-                unit = LC_GET_STR("Unit", "None");
-            }
-            RS_DEBUG->print("main: show initial config dialog: OK");
-        }
-    }
+bool showFirstLoadSetupDialog() {
+    RS_DEBUG->print("main: show initial config dialog..");
+    QG_DlgInitial di(nullptr);
+    di.setPixmap(QPixmap(":/images/intro_librecad.png"));
+    return di.exec() == QDialog::Accepted;
 }
 
 int showHelpMessage() {
@@ -499,7 +489,7 @@ int main(int argc, char** argv) {
         }
     }
     initSystem(argv, app);
-    showFirstLoadSetupDialog(first_load);
+    const bool setupAccepted = !first_load || showFirstLoadSetupDialog();
 
     std::unique_ptr<QSplashScreen> splash;
     const bool show_splash = LC_GET_ONE_BOOL("Startup","ShowSplash", true);
@@ -594,19 +584,12 @@ int main(int argc, char** argv) {
         splash.release();
     }
 
-    LC_GROUP("Startup");
-    {
-        // fixme - sand - files - add support of command line flag to suppress version check (may be useful for automation)!
-        const bool checkForNewVersion = LC_GET_BOOL("CheckForNewVersions", true);
-        if (checkForNewVersion) {
-            appWin.checkForNewVersion();
-        }
-
-        if (first_load){
-            LC_SET("FirstLoad", false);
-        }
+    if (LC_ReleaseChecker::shouldCheckOnStartup(setupAccepted)) {
+        appWin.checkForNewVersion();
     }
-    LC_GROUP_END();
+    if (first_load) {
+        LC_SET_ONE("Startup", "FirstLoad", false);
+    }
 
     return execApplication(app);
 #    endif

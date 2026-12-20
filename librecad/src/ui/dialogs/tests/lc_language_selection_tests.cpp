@@ -10,14 +10,25 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QCoreApplication>
+#include <QDialogButtonBox>
+#include <QFont>
+#include <QLabel>
 #include <QLocale>
+#include <QPixmap>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QPushButton>
 #include <QSettings>
 #include <QStringList>
+#include <QTemporaryDir>
+#include <QTimer>
 #include <QVariant>
 
 #include <utility>
 
 #include "lc_actiontestsupport.h"
+#include "lc_releasechecker.h"
+#include "lc_settingguard.h"
 #include "qg_dlginitial.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "rs_settings.h"
@@ -68,7 +79,7 @@ public:
 private:
     const QLocale m_locale;
     const QStringList m_keys{"Paths/Translations", "Appearance/Language",
-                             "Appearance/LanguageCmd", "Defaults/Unit"};
+                             "Appearance/LanguageCmd", "Defaults/Unit", "Startup/CheckForNewVersions"};
     QVariantList m_values;
 };
 
@@ -129,6 +140,32 @@ TEST_CASE("Welcome dialog preselects and saves a listed language", "[gui][langua
     }
 }
 
+TEST_CASE("Welcome shares the startup version check with Preferences", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    LC_SET_ONE("Startup", "CheckForNewVersions", true);
+    QG_DlgInitial dialog;
+    auto* choice = dialog.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(choice != nullptr);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        CHECK(choice->isHidden());
+        return;
+    }
+    REQUIRE_FALSE(choice->isHidden());
+    CHECK(choice->isChecked());
+    choice->setChecked(false);
+    dialog.ok();
+    CHECK_FALSE(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
+
+    QG_DlgInitial reopened;
+    auto* saved = reopened.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(saved != nullptr);
+    CHECK_FALSE(saved->isChecked());
+    saved->setChecked(true);
+    reopened.reject();
+    CHECK_FALSE(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
+}
+
 TEST_CASE("Options dialog selects the stored language by its code", "[gui][language-selection]") {
     REQUIRE(lc::test::application() != nullptr);
     LanguageFixture fixture;
@@ -160,4 +197,139 @@ TEST_CASE("A canonical language code loads the catalog of its language", "[trans
 
     RS_SYSTEM->loadTranslation("en_US", "en_US");
     CHECK(QCoreApplication::translate("QG_DlgInitial", "Welcome") == "Welcome");
+}
+
+TEST_CASE("Fresh desktop profiles stay opted out across Welcome and restart", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    {
+        auto group = RS_SETTINGS->beginGroupGuard("Startup");
+        RS_SETTINGS->remove("CheckForNewVersions");
+    }
+    QG_DlgInitial welcome;
+    auto* choice = welcome.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(choice);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        CHECK(choice->isHidden());
+        welcome.ok();
+        CHECK_FALSE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+        return;
+    }
+    CHECK_FALSE(choice->isChecked());
+    bool enabled = false;
+    SECTION("Accepting the default") {
+        welcome.ok();
+    }
+    SECTION("Dismissing an unsaved change") {
+        choice->setChecked(true);
+        welcome.reject();
+    }
+    SECTION("Opting in") {
+        enabled = true;
+        choice->setChecked(true);
+        welcome.ok();
+    }
+    // Read the backing store directly. A cached default alone cannot survive a restart.
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(welcome.result() == QDialog::Accepted, false) == enabled);
+    REQUIRE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+    CHECK(RS_SETTINGS->getSettings()->value("Startup/CheckForNewVersions").toBool() == enabled);
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false) == enabled);
+    QG_DlgOptionsGeneral preferences;
+    CHECK(preferences.cbCheckNewVersion->isChecked() == enabled);
+}
+
+TEST_CASE("Automatic release checks respect prior choices, dismissal and Store updates", "[startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    lc::test::SettingGuard check(RS_SETTINGS, "Startup", "CheckForNewVersions");
+    {
+        auto group = RS_SETTINGS->beginGroupGuard("Startup");
+        RS_SETTINGS->remove("CheckForNewVersions");
+    }
+    // Established profiles skip Welcome and historically default to checking.
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+    check.set(false);
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+    check.set(true);
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(false, false));
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(true, true));
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+}
+
+TEST_CASE("Welcome leaves room for the instructions at large font sizes", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    LanguageFixture::listShippedCatalogs();
+    QG_DlgInitial welcome;
+    QFont font = welcome.font();
+    font.setPixelSize(24);
+    welcome.setFont(font);
+    // The offscreen test target does not bundle the application's intro image.
+    QPixmap logo(73, 335);
+    logo.fill(Qt::transparent);
+    welcome.setPixmap(logo);
+    welcome.show();
+    auto* text = welcome.findChild<QLabel*>("lWelcome");
+    REQUIRE(text);
+    REQUIRE(text->hasHeightForWidth());
+    CHECK(text->height() >= text->heightForWidth(text->width()));
+}
+
+TEST_CASE("Welcome remembers the update decision in a new process", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        return;
+    }
+    for (const auto& action : {QStringLiteral("dismiss"), QStringLiteral("enable")}) {
+        QTemporaryDir profile;
+        REQUIRE(profile.isValid());
+        for (const auto& phase : {QStringLiteral("welcome"), QStringLiteral("restart")}) {
+            INFO(action.toStdString() << " / " << phase.toStdString());
+            auto env = QProcessEnvironment::systemEnvironment();
+            env.insert("LC_TEST_WELCOME_PROFILE", profile.path());
+            env.insert("LC_TEST_WELCOME_ACTION", action);
+            env.insert("LC_TEST_WELCOME_PHASE", phase);
+            QProcess child;
+            child.setProcessEnvironment(env);
+            child.setProcessChannelMode(QProcess::MergedChannels);
+            child.start(QCoreApplication::applicationFilePath(), {QStringLiteral("[welcome_restart_probe]")});
+            const bool finished = child.waitForFinished(30000);
+            INFO(child.readAllStandardOutput().toStdString());
+            REQUIRE(finished);
+            REQUIRE(child.exitStatus() == QProcess::NormalExit);
+            REQUIRE(child.exitCode() == 0);
+        }
+    }
+}
+
+// Only these two invocations share settings. The parent owns the temporary profile.
+TEST_CASE("Welcome restart probe", "[.][welcome_restart_probe]") {
+    const auto profile = qEnvironmentVariable("LC_TEST_WELCOME_PROFILE");
+    if (profile.isEmpty()) {
+        return;
+    }
+    REQUIRE(lc::test::application() != nullptr);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, profile);
+    RS_Settings::init("LibreCAD", "Welcome-tests");
+    const bool enable = qEnvironmentVariable("LC_TEST_WELCOME_ACTION") == "enable";
+    if (qEnvironmentVariable("LC_TEST_WELCOME_PHASE") == "welcome") {
+        QG_DlgInitial welcome;
+        auto* choice = welcome.findChild<QCheckBox*>("cbCheckNewVersion");
+        REQUIRE(choice);
+        REQUIRE_FALSE(choice->isChecked());
+        choice->setChecked(true);
+        if (enable) {
+            auto* ok = welcome.buttonBox->button(QDialogButtonBox::Ok);
+            REQUIRE(ok);
+            QTimer::singleShot(0, ok, &QPushButton::click);
+        }
+        else {
+            QTimer::singleShot(0, &welcome, &QDialog::close);
+        }
+        REQUIRE(welcome.exec() == (enable ? QDialog::Accepted : QDialog::Rejected));
+        RS_SETTINGS->getSettings()->sync();
+        REQUIRE(RS_SETTINGS->getSettings()->status() == QSettings::NoError);
+    } else {
+        REQUIRE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+        CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true) == enable);
+    }
 }

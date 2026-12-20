@@ -3165,6 +3165,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcepicker_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcereplacement_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_sourcewatch_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_filedialog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_infocursor_colors_tests.cpp
@@ -4326,9 +4327,10 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
-    # Share the Qt resource bundle between the Layer and Named Views dock tests.
+    # Share the Qt resources with the block-save and file-dialog tests.
     target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
         librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_filedialog_tests.cpp
         librecad/src/ui/dock_widgets/views_list/tests/lc_namedviewsmodel_tests.cpp)
     set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE
@@ -4359,7 +4361,13 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
+    # The Welcome dialog normally belongs to the application executable.
+    set_target_properties(librecad_translation_fallback_tests PROPERTIES AUTOMOC ON AUTOUIC ON)
     target_sources(librecad_translation_fallback_tests PRIVATE
+        librecad/src/ui/dialogs/main/qg_dlginitial.cpp
+        librecad/src/ui/dialogs/main/qg_dlginitial.h
+        librecad/src/ui/dialogs/main/qg_dlginitial.ui
+        librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
