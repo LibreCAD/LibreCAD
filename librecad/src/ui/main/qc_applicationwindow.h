@@ -120,6 +120,7 @@ class QC_ApplicationWindow : public LC_MDIApplicationWindow {
 
     /** Catch hotkey for giving focus to command line. */
     void keyPressEvent(QKeyEvent* e) override;
+    void keyReleaseEvent(QKeyEvent* e) override;
     void setRedoEnable(bool enable);
 
     void setUndoEnable(bool enable);

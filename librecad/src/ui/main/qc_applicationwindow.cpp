@@ -2767,6 +2767,7 @@ void QC_ApplicationWindow:: keyPressEvent(QKeyEvent* e) {
             break;
         case Qt::Key_Shift:
         case Qt::Key_Control:
+        case Qt::Key_Meta:
         case Qt::Key_Left:
         case Qt::Key_Right:
         case Qt::Key_Up:
@@ -2800,6 +2801,18 @@ void QC_ApplicationWindow:: keyPressEvent(QKeyEvent* e) {
     }
 
     QMainWindow::keyPressEvent(e);
+}
+
+void QC_ApplicationWindow::keyReleaseEvent(QKeyEvent* e) {
+    // The canvas normally has no keyboard focus. Keep its zoom preview in sync
+    // when the modifier is released before the mouse moves again.
+    if (e->key() == Qt::Key_Control || e->key() == Qt::Key_Meta) {
+        auto* action = m_actionHandler ? m_actionHandler->getCurrentAction() : nullptr;
+        if (action && action->rtti() == RS2::ActionZoomWindow) {
+            action->keyReleaseEvent(e);
+        }
+    }
+    QMainWindow::keyReleaseEvent(e);
 }
 
 void QC_ApplicationWindow::relayAction(QAction* q_action) {

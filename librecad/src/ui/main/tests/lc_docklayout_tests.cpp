@@ -15,8 +15,10 @@
 #include <QThread>
 
 #include "lc_actiontestsupport.h"
+#include "lc_graphicviewport.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetimportsession.h"
+#include "lc_overlayentitiescontainer.h"
 #include "lc_settingguard.h"
 #include "lc_shortcuts_manager.h"
 #include "lc_testsettingsisolation.h"
@@ -1482,6 +1484,36 @@ TEST_CASE("An overall 1024 by 768 window keeps a usable drawing area", "[.gui][d
     CHECK(window.frameGeometry().height() <= 768);
     CHECK(window.getMdiArea()->width() >= 480);
     CHECK(window.getMdiArea()->height() >= 320);
+}
+
+TEST_CASE("Window Zoom receives snap modifier changes through the main window", "[.gui][issue1999]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    lc::test::SettingGuard lines{RS_SETTINGS, "Appearance", "indicator_lines_state"};
+    lines.set(true);
+    window.slotFileNewFromDefaultTemplate();
+    REQUIRE(window.getCurrentMDIWindow());
+    auto* view = window.getCurrentMDIWindow()->getGraphicView();
+    REQUIRE(view);
+    auto* zoom = window.getAction("ZoomWindow");
+    REQUIRE(zoom);
+    zoom->trigger();
+    REQUIRE(view->getCurrentAction());
+    REQUIRE(view->getCurrentAction()->rtti() == RS2::ActionZoomWindow);
+
+    const QPointF start(20, 20), end(90, 70);
+    QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QMouseEvent move(QEvent::MouseMove, end, end, Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(view, &press);
+    QApplication::sendEvent(view, &move);
+    auto* marker = view->getViewPort()->getOverlaysDrawablesContainer(RS2::Snapper);
+    CHECK(marker->first() == nullptr);
+    QKeyEvent down(QEvent::KeyPress, Qt::Key_Control, Qt::ControlModifier);
+    QApplication::sendEvent(&window, &down);
+    CHECK(marker->first() != nullptr);
+    QKeyEvent up(QEvent::KeyRelease, Qt::Key_Control, Qt::NoModifier);
+    QApplication::sendEvent(&window, &up);
+    CHECK(marker->first() == nullptr);
 }
 
 TEST_CASE("Hiding Tool Options returns its keyboard input to the command line", "[.gui][dock-window][2629]") {

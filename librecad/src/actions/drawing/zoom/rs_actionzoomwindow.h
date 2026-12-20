@@ -42,6 +42,8 @@ public:
     void init(int status) override;
     void mouseMoveEvent(QMouseEvent* e) override;
     void mousePressEvent(QMouseEvent* e) override;
+    void keyPressEvent(QKeyEvent* e) override;
+    void keyReleaseEvent(QKeyEvent* e) override;
     bool isSupportsPredecessorAction() const override {return true;}
 protected:
     enum Status {
@@ -57,5 +59,9 @@ protected:
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
     void updateActionPrompt() override;
     void doTrigger() override;
+    bool isSnapExpected() override;
+private:
+    RS_Vector windowCorner(QMouseEvent* event);
+    void refreshSnap(QKeyEvent* event);
 };
 #endif

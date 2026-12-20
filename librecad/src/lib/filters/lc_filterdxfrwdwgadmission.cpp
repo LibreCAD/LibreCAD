@@ -1484,6 +1484,8 @@ RS2::FormatType RS_FilterDXFRW::formatForDwgVersion(const DRW::Version version) 
 }
 
 QString RS_FilterDXFRW::exportReport() const {
+  if (!m_layerNameError.isEmpty())
+    return m_layerNameError;
   QStringList lines;
   if (m_dxfLeftOutRawRecords > 0) {
     lines << QObject::tr("%1 object(s) read from another DXF version, which "

@@ -233,23 +233,6 @@ QString RS_FilterDXFRW::lastError() const {
 
 namespace {
 
-#ifdef DWGSUPPORT
-int versionIdForDwg(DRW::Version version) noexcept {
-  switch (version) {
-  case DRW::AC1009: return 1009;
-  case DRW::AC1012: return 1012;
-  case DRW::AC1014: return 1014;
-  case DRW::AC1015: return 1015;
-  case DRW::AC1018: return 1018;
-  case DRW::AC1021: return 1021;
-  case DRW::AC1024: return 1024;
-  case DRW::AC1027: return 1027;
-  case DRW::AC1032: return 1032;
-  default: return 0;
-  }
-}
-#endif
-
 // Expand NoUpdate INSERTs even after a failed read, which the caller may keep.
 void updateImportedInserts(RS_Graphic &graphic) {
   // BLOCK_CONTROL order is not a dependency order. Resolve definition-owned
@@ -588,7 +571,7 @@ bool RS_FilterDXFRW::fileImportImplBody(RS_Graphic &g, const QString &file,
     dwgr.setReadVersionObserver([](DRW::Version version, void* context) {
       auto* filter = static_cast<RS_FilterDXFRW*>(context);
       filter->m_offsetInputVersion = version;
-      filter->m_version = versionIdForDwg(version);
+      filter->m_version = drawingVersionId(version);
     }, this);
     RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading DWG file");
     if (RS_DEBUG->getLevel() == RS_Debug::D_DEBUGGING)
@@ -931,6 +914,8 @@ void RS_FilterDXFRW::addHeader(const DRW_Header *data) {
     return;
   }
   RS_Graphic *container = static_cast<RS_Graphic *>(m_currentContainer);
+
+  container->dwgAdvancedMetadata().setHeaderFlags(data->dwgFlags);
 
   // Capture origin before merging: an absent source variable must not inherit
   // a previous drawing's version or text codec from the destination graphic.

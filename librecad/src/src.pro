@@ -608,6 +608,9 @@ HEADERS += \
     lib/engine/document/entities/rs_image.h \
     lib/engine/document/entities/lc_wipeout.h \
     lib/engine/document/layers/rs_layer.h \
+    lib/engine/document/lc_symbolnames.h \
+    lib/engine/document/layers/lc_layernames.h \
+    lib/engine/document/layers/lc_layerreferences.h \
     lib/engine/document/layers/rs_layerlist.h \
     lib/engine/document/layers/rs_layerlistlistener.h \
     lib/engine/document/linetypes/lc_linfile.h \
@@ -1362,6 +1365,7 @@ SOURCES += \
     lib/engine/document/entities/rs_image.cpp \
     lib/engine/document/entities/lc_wipeout.cpp \
     lib/engine/document/layers/rs_layer.cpp \
+    lib/engine/document/layers/lc_layernames.cpp \
     lib/engine/document/layers/rs_layerlist.cpp \
     lib/engine/document/linetypes/lc_linfile.cpp \
     lib/engine/document/linetypes/lc_linetype.cpp \

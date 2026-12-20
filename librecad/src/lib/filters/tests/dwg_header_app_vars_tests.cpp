@@ -137,7 +137,7 @@ TEST_CASE("DWG header string and double vars normalize too",
 // vars that have LANDED.  Each assertion is tagged with the gap id it
 // guards.  Deferred (blocked) Phase-0A vars are intentionally NOT asserted
 // here so this net stays green:
-//   - P0A-2 FLAGS-derived (ENDCAPS/JOINSTYLE/LWDISPLAY/XEDIT/EXTNAMES/
+//   - P0A-2 FLAGS-derived (ENDCAPS/JOINSTYLE/LWDISPLAY/XEDIT/
 //     PSTYLEMODE/OLESTARTUP/CELWEIGHT): SKIPPED (needs-decision).
 //   - P0A-4 REALWORLDSCALE/SHADOWPLANELOCATION: SKIPPED (needs-spec-lookup).
 //   - P0A-5 UNIT1..4NAME: SKIPPED (needs-spec-lookup).
@@ -153,6 +153,8 @@ TEST_CASE("Phase 0A header vars all reach the app $-prefixed",
     // gap header-$prefix-normalization (P0A-1): bare keys → $-prefixed.
     header.addInt("DIMASO", 1, 70);
     header.addInt("LUPREC", 6, 70);
+    header.dwgFlags = 0x221d;
+    header.addInt("EXTNAMES", 0, 290);
     // gap header-dimadec-dimfrac-wrong-key-read (P0A-3): correct key names.
     header.addInt("DIMADEC", 5, 70);
     header.addInt("DIMFRAC", 2, 70);
@@ -162,6 +164,9 @@ TEST_CASE("Phase 0A header vars all reach the app $-prefixed",
     // P0A-1: every bare DWG var resolves under its $-prefixed app name.
     REQUIRE(graphic.getVariableInt("$DIMASO", -1) == 1);
     REQUIRE(graphic.getVariableInt("$LUPREC", -1) == 6);
+    // P0A-2: preserve both the naming mode and the surrounding flags.
+    REQUIRE(graphic.getVariableInt("$EXTNAMES", -1) == 0);
+    REQUIRE(graphic.dwgAdvancedMetadata().headerFlags() == 0x221d);
     // P0A-3: DIMADEC/DIMFRAC now reach the app (were lost under DIAMDEC/DIMFAC).
     REQUIRE(graphic.getVariableInt("$DIMADEC", -1) == 5);
     REQUIRE(graphic.getVariableInt("$DIMFRAC", -1) == 2);

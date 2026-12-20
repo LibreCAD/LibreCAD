@@ -415,7 +415,7 @@ private:
     QString m_currentFileName; //keep a copy of filename for the modifiedTime
 
     // fixme - sand - files - change to unique_ptrs?
-    RS_LayerList m_layerList;
+    RS_LayerList m_layerList{this};
     LC_LineTypeList m_lineTypeList;
     RS_BlockList m_blockList{true};
     RS_VariableDict m_variableDict;

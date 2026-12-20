@@ -119,6 +119,21 @@
 
 namespace LC_FilterDxfrwDetail {
 
+inline int drawingVersionId(DRW::Version version) noexcept {
+  switch (version) {
+  case DRW::AC1009: return 1009;
+  case DRW::AC1012: return 1012;
+  case DRW::AC1014: return 1014;
+  case DRW::AC1015: return 1015;
+  case DRW::AC1018: return 1018;
+  case DRW::AC1021: return 1021;
+  case DRW::AC1024: return 1024;
+  case DRW::AC1027: return 1027;
+  case DRW::AC1032: return 1032;
+  default: return 0;
+  }
+}
+
 inline std::string normalizeDwgTableName(const std::string &name) {
   std::string normalized = name;
   std::transform(

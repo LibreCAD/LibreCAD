@@ -1117,7 +1117,11 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/fonts/lc_textfontregistry.h
      librecad/src/lib/engine/document/layers/rs_layer.cpp
      librecad/src/lib/engine/document/layers/rs_layer.h
+     librecad/src/lib/engine/document/layers/lc_layernames.cpp
      librecad/src/lib/engine/document/layers/rs_layerlist.cpp
+     librecad/src/lib/engine/document/lc_symbolnames.h
+     librecad/src/lib/engine/document/layers/lc_layernames.h
+     librecad/src/lib/engine/document/layers/lc_layerreferences.h
      librecad/src/lib/engine/document/layers/rs_layerlist.h
      librecad/src/lib/engine/document/layers/rs_layerlistlistener.h
      librecad/src/lib/engine/document/lc_filefingerprint.h
@@ -2932,6 +2936,7 @@ if (BUILD_TESTS)
         librecad/src/lib/information/tests/lc_insidecontour_tests.cpp
         librecad/src/lib/engine/tests/rs_color_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_layerlist_tests.cpp
+        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_activelayer_tests.cpp
         librecad/src/lib/engine/document/layers/tests/lc_lockedhiddenlayer_tests.cpp
         librecad/src/lib/engine/document/tests/lc_trackedlistener_tests.cpp
@@ -4271,6 +4276,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_spline_command_tests
         librecad/src/lib/creation/tests/lc_action_draw_spline_tests.cpp)
+    target_compile_definitions(librecad_spline_command_tests PRIVATE
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+    add_dependencies(librecad_spline_command_tests librecad_test_translations)
     add_librecad_filter_micro_test(
         librecad_draft_lines_tests
         librecad/src/ui/view/tests/qg_graphicview_draft_lines_tests.cpp)
@@ -4318,7 +4326,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
-    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES})
+    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
+        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp)
     set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")

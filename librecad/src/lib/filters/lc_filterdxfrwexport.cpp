@@ -3,6 +3,7 @@
 
 #include "lc_filterdxfrwdetail.h"
 #include "lc_filterdxfrwinsertattribsidecar.h"
+#include "lc_layernames.h"
 
 using namespace LC_FilterDxfrwDetail;
 
@@ -133,6 +134,15 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_shapeLeftOut.clear();
   m_shapeExportDirectory = QFileInfo(file).absoluteDir().canonicalPath();
   m_exportAttribScaleDataLeftOut = 0;
+#ifdef DWGSUPPORT
+  m_lastDwgWriteSkipCounters = {};
+  m_lastDwgOptionalReferenceDropCount = 0;
+#endif
+  m_layerNameError = LC_LayerNames::blockingError(g, type);
+  if (!m_layerNameError.isEmpty()) {
+    LC_ERR << m_layerNameError;
+    return false;
+  }
   // What becomes of each block attribute's text is the same for every
   // callback of this export, the DWG handle pre-pass included.
   buildInsertAttribPlan();
@@ -176,31 +186,8 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   if (dwgVer != DRW::UNKNOWNV) {
     m_offsetOutputDwg = true;
     m_offsetOutputVersion = dwgVer;
-    switch (dwgVer) {
-    case DRW::AC1015:
-      m_version = 1015;
-      break;
-    case DRW::AC1018:
-      m_version = 1018;
-      break;
-    case DRW::AC1021:
-      m_version = 1021;
-      break;
-    case DRW::AC1024:
-      m_version = 1024;
-      break;
-    case DRW::AC1027:
-      m_version = 1027;
-      break;
-    case DRW::AC1032:
-      m_version = 1032;
-      break;
-    default:
-      break;
-    }
+    m_version = drawingVersionId(dwgVer);
     m_exactColor = false;
-    m_lastDwgWriteSkipCounters = {};
-    m_lastDwgOptionalReferenceDropCount = 0;
     // Keep failed filter-side validation from exposing a partial target.
     // The low-level writer already removes its own incomplete output, but
     // the filter can discover dropped metadata after that writer succeeds.
@@ -624,38 +611,26 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
 #endif
 
   // set version for DXF filter:
-  m_exactColor = false;
   DRW::Version exportVersion;
   if (type == RS2::FormatDXFRW12) {
     exportVersion = DRW::AC1009;
-    m_version = 1009;
   } else if (type == RS2::FormatDXFRW14) {
     exportVersion = DRW::AC1014;
-    m_version = 1014;
   } else if (type == RS2::FormatDXFRW2000) {
     exportVersion = DRW::AC1015;
-    m_version = 1015;
   } else if (type == RS2::FormatDXFRW2004) {
     exportVersion = DRW::AC1018;
-    m_version = 1018;
-    m_exactColor = true;
   } else if (type == RS2::FormatDXFRW) {
     exportVersion = DRW::AC1021;
-    m_version = 1021;
-    m_exactColor = true;
   } else if (type == RS2::FormatDXFRW2010) {
     exportVersion = DRW::AC1024;
-    m_version = 1024;
-    m_exactColor = true;
   } else if (type == RS2::FormatDXFRW2013) {
     exportVersion = DRW::AC1027;
-    m_version = 1027;
-    m_exactColor = true;
   } else {
     exportVersion = DRW::AC1032;
-    m_version = 1032;
-    m_exactColor = true;
   }
+  m_version = drawingVersionId(exportVersion);
+  m_exactColor = exportVersion >= DRW::AC1018;
   m_dxfExportVersion = exportVersion;
   m_offsetOutputVersion = exportVersion;
   /**
@@ -1928,6 +1903,7 @@ void RS_FilterDXFRW::writeBlocks() {
 }
 
 void RS_FilterDXFRW::writeHeader(DRW_Header &data) {
+  data.dwgFlags = m_graphic->dwgAdvancedMetadata().headerFlags();
   RS_Vector v;
   /*TODO $ISOMETRICGRID == $SNAPSTYLE and "GRID on/off" not handled because is
    part of active vport to save is required read/write VPORT table */
