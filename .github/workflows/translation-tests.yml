@@ -8,6 +8,11 @@ on:
       - 'CMakeLists.txt'
       - 'librecad/src/lib/engine/rs_system.*'
       - 'librecad/src/main/tests/static_analysis_tests.cpp'
+      - 'librecad/src/main/main.cpp'
+      - 'librecad/src/main/lc_releasechecker.*'
+      - 'librecad/src/main/lc_storepackage.*'
+      - 'librecad/src/ui/forms/qg_dlginitial.*'
+      - 'librecad/src/ui/forms/qg_dlgoptionsgeneral.*'
       - 'librecad/src/ui/forms/qg_dlgimageoptions.*'
       - 'librecad/src/ui/lc_actiongroupmanager.*'
       - 'librecad/src/ui/generic/widgetcreator.*'
@@ -36,3 +41,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: ./build/librecad_static_analysis_tests imageExportAutoRespectsTranslation regionalTranslationsUseBaseAndRegionalCatalogs translatedActionCategoriesRetainTheirActions
+      - name: Test Welcome, saved startup choices and release comparisons
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ./build/librecad_static_analysis_tests welcomeVersionChecks welcomeLargeFont stableReleaseVersions onlineMenuKeepsReleasesOutsideTheStore
