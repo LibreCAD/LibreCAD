@@ -291,6 +291,7 @@ librecad/src/lib/scripting/rs_simplepython.cpp
 librecad/src/lib/scripting/rs_script.cpp
 librecad/src/lib/scripting/rs_scriptlist.cpp
 librecad/src/main/lc_application.cpp
+librecad/src/main/lc_releasechecker.cpp
 librecad/src/main/lc_storepackage.cpp
 librecad/src/main/mainwindowx.cpp
 librecad/src/main/console_dxf2pdf/console_dxf2pdf.cpp
@@ -951,8 +952,9 @@ ${QM_FILES}
  )
 target_link_libraries(librecad PRIVATE muparser Qt5::Core Qt5::Widgets Qt5::Gui Qt5::PrintSupport Qt5::Svg Qt5::Network)
 if(WIN32)
+    find_package(Qt5 REQUIRED COMPONENTS Concurrent)
     target_compile_definitions(librecad PRIVATE _USE_MATH_DEFINES)
-    target_link_libraries(librecad PRIVATE dbghelp)
+    target_link_libraries(librecad PRIVATE dbghelp Qt5::Concurrent winhttp)
 else()
     # Export symbols so backtrace_symbols() can resolve global function names.
     set_target_properties(librecad PROPERTIES ENABLE_EXPORTS ON)
@@ -979,7 +981,7 @@ if(BUILD_TESTS)
             LIBRECAD_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         if(WIN32)
             target_compile_definitions(librecad_${test}_tests PRIVATE _USE_MATH_DEFINES)
-            target_link_libraries(librecad_${test}_tests PRIVATE dbghelp)
+            target_link_libraries(librecad_${test}_tests PRIVATE dbghelp Qt5::Concurrent winhttp)
         endif()
         add_test(NAME ${test} COMMAND librecad_${test}_tests)
         set_tests_properties(${test} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)

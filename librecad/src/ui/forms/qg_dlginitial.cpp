@@ -25,6 +25,7 @@
 **********************************************************************/
 #include "qg_dlginitial.h"
 
+#include "lc_releasechecker.h"
 #include "rs_system.h"
 #include "rs_settings.h"
 #include "rs_units.h"
@@ -55,6 +56,8 @@ void QG_DlgInitial::languageChange()
 }
 
 void QG_DlgInitial::init() {
+    LC_ReleaseChecker::initOption(cbCheckNewVersion, true);
+
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     QString defaultLanguage=RS_SYSTEM->symbolToLanguage(QString("en"));
@@ -97,5 +100,6 @@ void QG_DlgInitial::ok() {
     RS_SETTINGS->beginGroup("/Defaults");
     RS_SETTINGS->writeEntry("/Unit", cbUnit->currentText());
     RS_SETTINGS->endGroup();
+    LC_ReleaseChecker::saveOption(cbCheckNewVersion);
     accept();
 }

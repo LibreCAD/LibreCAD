@@ -27,6 +27,12 @@ CONFIG += qt \
     depend_includepath
 
 QT += widgets printsupport
+win32 {
+    QT += concurrent
+    LIBS += -lwinhttp
+} else {
+    QT += network
+}
 CONFIG += c++17
 *-g++ {
     QMAKE_CXXFLAGS += -fext-numeric-literals
@@ -259,6 +265,7 @@ HEADERS += \
     lib/printing/lc_printing.h \
     actions/lc_actiondrawlinepolygon3.h \
     main/lc_application.h \
+    main/lc_releasechecker.h \
     main/lc_storepackage.h \
     ui/generic/lc_flexlayout.h \
     ui/forms/lc_linefrompointtolineoptions.h \
@@ -413,6 +420,7 @@ SOURCES += \
     lib/printing/lc_printing.cpp \
     actions/lc_actiondrawlinepolygon3.cpp \
     main/lc_application.cpp \
+    main/lc_releasechecker.cpp \
     main/lc_storepackage.cpp \
     ui/forms/LC_DlgParabola.cpp \
     ui/generic/lc_flexlayout.cpp \

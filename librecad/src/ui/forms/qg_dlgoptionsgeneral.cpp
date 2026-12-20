@@ -33,6 +33,7 @@
 #include "qg_filedialog.h"
 
 #include "rs_debug.h"
+#include "lc_releasechecker.h"
 #include "rs_system.h"
 #include "rs_settings.h"
 #include "rs_units.h"
@@ -216,6 +217,7 @@ void QG_DlgOptionsGeneral::init()
     RS_SETTINGS->endGroup();
 
     RS_SETTINGS->beginGroup("Startup");
+    LC_ReleaseChecker::initOption(cbCheckNewVersion, false);
     cbSplash->setChecked(RS_SETTINGS->readNumEntry("/ShowSplash",1)==1);
     tab_mode_check_box->setChecked(RS_SETTINGS->readNumEntry("/TabMode", 0));
     maximize_checkbox->setChecked(RS_SETTINGS->readNumEntry("/Maximize", 0));
@@ -316,6 +318,7 @@ void QG_DlgOptionsGeneral::ok()
         RS_SETTINGS->endGroup();
 
         RS_SETTINGS->beginGroup("Startup");
+        LC_ReleaseChecker::saveOption(cbCheckNewVersion);
         RS_SETTINGS->writeEntry("/ShowSplash", cbSplash->isChecked()?1:0);
         RS_SETTINGS->writeEntry("/TabMode", tab_mode_check_box->isChecked()?1:0);
         RS_SETTINGS->writeEntry("/Maximize", maximize_checkbox->isChecked()?1:0);
