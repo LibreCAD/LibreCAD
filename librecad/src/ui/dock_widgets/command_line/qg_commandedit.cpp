@@ -46,6 +46,33 @@ constexpr unsigned g_maxLinesToRead = 10240;
 // the maximum line length allowed
 constexpr unsigned g_maxLineLength = 4096;
 
+QString expandCoordinateValue(const QString& value, const QMap<QString, QString>& variables) {
+    // Keep whole values (including fractions and formatted angles) as entered.
+    if (value.startsWith('\\')) {
+        const auto it = variables.constFind(value.mid(1));
+        if (it != variables.cend()) {
+            return it.value();
+        }
+    }
+
+    // Substitute once, grouping each operand so e.g. d=2+3 makes \d*4 equal 20.
+    static const QRegularExpression reference(R"(\\(\w+))", QRegularExpression::UseUnicodePropertiesOption);
+    auto matches = reference.globalMatch(value);
+    QString result;
+    qsizetype start = 0;
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const auto it = variables.constFind(match.captured(1));
+        if (it == variables.cend()) {
+            continue;
+        }
+        result += value.mid(start, match.capturedStart() - start);
+        result += '(' + it.value() + ')';
+        start = match.capturedEnd();
+    }
+    return result + value.mid(start);
+}
+
 int calculatorCommandLength(const QString& input, const bool acceptColon = false) {
     static constexpr const char* commandNames[] = {"cal", "calculate"};
     for (const char* commandName : commandNames) {
@@ -351,28 +378,13 @@ bool QG_CommandEdit::isForeignCommand(QString input) {
 }
 
 void QG_CommandEdit::processVariable(QString input) {
-    if (input.contains(",")) {
-        QString rel = "";
-
-        if (input.contains("@")) {
-            rel = "@";
-            input.remove("@");
-        }
-
-        auto x_y = input.split(",");
-        if (x_y[0].contains("\\")) {
-            x_y[0].remove("\\");
-            if (m_variables.contains(x_y[0])) {
-                x_y[0] = m_variables[x_y[0]];
-            }
-        }
-        if (x_y[1].contains("\\")) {
-            x_y[1].remove("\\");
-            if (m_variables.contains(x_y[1])) {
-                x_y[1] = m_variables[x_y[1]];
-            }
-        }
-        emit command(rel + x_y[0] + "," + x_y[1]);
+    const auto separator = input.contains(',') ? input.indexOf(',') : input.indexOf('<');
+    if (separator >= 0) {
+        const QString first = input.left(separator).trimmed();
+        const QString second = input.mid(separator + 1).trimmed();
+        const int prefix = (first.startsWith('@') || first.startsWith('!')) ? 1 : 0;
+        emit command(first.left(prefix) + expandCoordinateValue(first.mid(prefix).trimmed(), m_variables)
+                     + input.at(separator) + expandCoordinateValue(second, m_variables));
         return;
     }
 
