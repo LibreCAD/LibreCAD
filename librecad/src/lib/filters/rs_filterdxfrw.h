@@ -3142,6 +3142,7 @@ private:
   // from another version it leaves out.
   DRW::Version m_dxfExportVersion = DRW::UNKNOWNV;
   std::size_t m_dxfLeftOutRawRecords = 0;
+  QString m_layerNameError;
   // What the codec left out of the last export (DXF or DWG leftOut()).
   std::map<std::string, std::size_t> m_writeLeftOut;
   std::map<std::string, std::size_t> m_shapeLeftOut;

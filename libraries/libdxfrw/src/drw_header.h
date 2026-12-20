@@ -48,6 +48,10 @@ class DRW_Header {
     SETHDRFRIENDS
 public:
     DRW_Header();
+    // DWG R2000+ packs several settings in one BL. Preserve the other bits
+    // when updating EXTNAMES (Open Design Specification, header variables).
+    static constexpr std::int32_t ExtendedNames = 0x0800;
+    std::int32_t dwgFlags = ExtendedNames;
     ~DRW_Header() {
         clearVars();
     }
@@ -83,7 +87,8 @@ public:
     };
 
     DRW_Header(const DRW_Header& h)
-        : m_handseedValueOffset(std::streampos(-1)),
+        : dwgFlags(h.dwgFlags),
+          m_handseedValueOffset(std::streampos(-1)),
           handSeed(h.handSeed),
           m_dwgHandseedBitOffset(kInvalidDwgHandseedBitOffset) {
         copyScalarStateFrom(h);
@@ -99,7 +104,8 @@ public:
     }
 
     DRW_Header(DRW_Header&& h) noexcept
-        : m_handseedValueOffset(h.m_handseedValueOffset),
+        : dwgFlags(h.dwgFlags),
+          m_handseedValueOffset(h.m_handseedValueOffset),
           vars(std::move(h.vars)),
           customVars(std::move(h.customVars)),
           comments(std::move(h.comments)),
@@ -242,6 +248,7 @@ private:
         swap(vportCtrl, other.vportCtrl);
         swap(vpEntHeaderCtrl, other.vpEntHeaderCtrl);
         swap(clayerHandle, other.clayerHandle);
+        swap(dwgFlags, other.dwgFlags);
         swap(handSeed, other.handSeed);
         swap(m_dwgHandseedBitOffset, other.m_dwgHandseedBitOffset);
     }
