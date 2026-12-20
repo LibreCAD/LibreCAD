@@ -26,10 +26,13 @@
 
 #include <climits>
 
+#include <QMouseEvent>
+
 #include <catch2/catch_test_macros.hpp>
 
 #include "lc_actiontestsupport.h"
 #include "lc_graphicviewport.h"
+#include "rs_actionzoomwindow.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
 #include "rs_math.h"
@@ -134,4 +137,42 @@ TEST_CASE("Zoom Window refuses a window out of the range of the offset", "[navig
 
     CHECK(viewport.getFactor().x == factor.x);
     CHECK(viewport.getOffsetX() == offsetX);
+}
+
+TEST_CASE("Zoom Window uses the active snap only while Ctrl is held", "[navigation][issue1999]") {
+    lc::test::ActionFixture<RS_ActionZoomWindow> f;
+    auto* viewport = f.m_view.getViewPort();
+    viewport->setSize(640, 480);
+    const RS_Vector a(20, 20);
+    const RS_Vector b(180, 100);
+    f.m_graphic.addEntity(new RS_Line(&f.m_graphic, a, b));
+    f.m_graphic.calculateBorders();
+    f.m_action->init(0);
+    RS_SnapMode mode;
+    mode.snapEndpoint = true;
+    f.m_action->setSnapMode(mode);
+
+    const auto screen = [&](const RS_Vector& point) {
+        double x, y;
+        viewport->toUI(point, x, y);
+        return QPointF(x, y);
+    };
+    const auto drag = [&](Qt::KeyboardModifiers modifiers) {
+        const auto start = screen(a + RS_Vector(2, 0));
+        const auto end = screen(b - RS_Vector(2, 0));
+        QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, modifiers);
+        QMouseEvent move(QEvent::MouseMove, end, end, Qt::NoButton, Qt::LeftButton, modifiers);
+        QMouseEvent release(QEvent::MouseButtonRelease, end, end, Qt::LeftButton, Qt::NoButton, modifiers);
+        f.m_action->mousePressEvent(&press);
+        f.m_action->mouseMoveEvent(&move);
+        f.m_action->mouseReleaseEvent(&release);
+    };
+    SECTION("both corners snap to the line endpoints") {
+        drag(Qt::ControlModifier);
+        CHECK(viewport->getFactor().x == 640.0 / 160.0);
+    }
+    SECTION("an ordinary drag still uses the mouse coordinates") {
+        drag(Qt::NoModifier);
+        CHECK(viewport->getFactor().x == 640.0 / 156.0);
+    }
 }

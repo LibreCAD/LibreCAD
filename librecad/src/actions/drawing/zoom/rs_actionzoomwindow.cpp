@@ -33,7 +33,7 @@
 #include "rs_preview.h"
 
 struct RS_ActionZoomWindow::ActionData {
-    RS_Vector ucsV1;
+    bool snapping{false};
     RS_Vector v1;
     RS_Vector v2;
 };
@@ -58,9 +58,20 @@ void RS_ActionZoomWindow::init(const int status) {
 
     RS_PreviewActionInterface::init(status);
     m_actionData.reset(new ActionData{});
-    //deleteSnapper();
-    // snapMode.clear();
-    // snapMode.restriction = RS2::RestrictNothing;
+    deleteSnapper();
+}
+
+bool RS_ActionZoomWindow::isSnapExpected() {
+    return m_actionData && m_actionData->snapping;
+}
+
+RS_Vector RS_ActionZoomWindow::windowCorner(QMouseEvent* event) {
+    m_actionData->snapping = isControl(event);
+    if (m_actionData->snapping) {
+        return snapPoint(event);
+    }
+    deleteSnapper();
+    return snapFree(event);
 }
 
 void RS_ActionZoomWindow::doTrigger() {
@@ -77,8 +88,7 @@ void RS_ActionZoomWindow::doTrigger() {
 
 void RS_ActionZoomWindow::mouseMoveEvent(QMouseEvent* e) {
     deletePreview();
-    const auto snap = snapFree(e);
-    drawSnapper();
+    const auto snap = windowCorner(e);
     if (getStatus() == SetSecondCorner && m_actionData->v1.valid) {
         m_actionData->v2 = snap;
 
@@ -97,8 +107,7 @@ void RS_ActionZoomWindow::mousePressEvent(QMouseEvent* e) {
     if (e->button() == Qt::LeftButton) {
         switch (getStatus()) {
             case SetFirstCorner:
-                m_actionData->v1 = snapFree(e);
-                drawSnapper();
+                m_actionData->v1 = windowCorner(e);
                 setStatus(SetSecondCorner);
                 break;
 
@@ -113,11 +122,12 @@ void RS_ActionZoomWindow::mousePressEvent(QMouseEvent* e) {
 void RS_ActionZoomWindow::onMouseLeftButtonRelease(const int status, const LC_MouseEvent* e) {
     RS_DEBUG->print("RS_ActionZoomWindow::mouseReleaseEvent()");
     if (status == SetSecondCorner) {
-        m_actionData->v2 = e->graphPoint;
+        m_actionData->v2 = e->isControl ? e->snapPoint : e->graphPoint;
         if (fabs(m_actionData->v1.x - m_actionData->v2.x) < RS_TOLERANCE || fabs(m_actionData->v1.y - m_actionData->v2.y) < RS_TOLERANCE) {
             //invalid zoom window
             deletePreview();
             initPrevious(status);
+            return;
         }
         trigger();
     }
@@ -136,10 +146,10 @@ void RS_ActionZoomWindow::updateActionPrompt() {
 
     switch (getStatus()) {
         case SetFirstCorner:
-            updatePromptTRCancel(tr("Specify first edge"));
+            updatePromptTRCancel(tr("Specify first edge"), MOD_CTRL(tr("Snap to drawing")));
             break;
         case SetSecondCorner:
-            updatePromptTRBack(tr("Specify second edge"));
+            updatePromptTRBack(tr("Specify second edge"), MOD_CTRL(tr("Snap to drawing")));
             break;
         default:
             updatePrompt();

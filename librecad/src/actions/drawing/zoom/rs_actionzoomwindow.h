@@ -57,5 +57,8 @@ protected:
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
     void updateActionPrompt() override;
     void doTrigger() override;
+    bool isSnapExpected() override;
+private:
+    RS_Vector windowCorner(QMouseEvent* event);
 };
 #endif
