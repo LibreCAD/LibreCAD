@@ -35,6 +35,7 @@
 #include <QStandardPaths>
 #include <QTranslator>
 
+#include "rs_commands.h"
 #include "rs_debug.h"
 #include "rs_locale.h"
 #include "rs_settings.h"
@@ -509,6 +510,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
     for (const QString& locale : commandLocales) {
         m_commandTranslators += loadCatalogs(QStringLiteral("librecad"), locale, false);
     }
+    RS_COMMANDS->reloadTranslations();
 }
 
 QString RS_System::translateCommand(const char* source, const char* disambiguation,
