@@ -91,6 +91,7 @@ public:
     /// four big5-hkscs two-code-point sequences use.
     std::string decodeTableValue(int v);
     int decodeNum(const std::string& s, int *b);
+    static int decodeUtf8Multibyte(std::string_view s, int *b);
     /// Decode a `\M+cXXXX` MIF escape (8 chars; c=selector 1..5, XXXX=hex
     /// of a 2-byte sequence in the selector's codepage) to UTF-8.
     /// Selector mapping: 1→ANSI_932, 2→ANSI_950, 3→ANSI_949,

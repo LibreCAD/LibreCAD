@@ -1050,6 +1050,10 @@ RS_Vector LC_Hyperbola::doGetNearestDist(double distance,
       32.0 * std::numeric_limits<double>::epsilon() * std::max(1.0, totalLength));
   double parameter = m_data.angle1 +
       (m_data.angle2 - m_data.angle1) * (targetArcFromStart / totalLength);
+  const auto updateBracket = [&](double arcFromStart) {
+    if ((arcFromStart < targetArcFromStart) == increasing) parameterLow = parameter;
+    else parameterHigh = parameter;
+  };
   const double eccentricitySquared = getEccentricity() * getEccentricity();
   bool converged = false;
   for (int i = 0; i < 24; ++i) {
@@ -1061,13 +1065,7 @@ RS_Vector LC_Hyperbola::doGetNearestDist(double distance,
       converged = true;
       break;
     }
-    if (arcFromStart < targetArcFromStart) {
-      if (increasing) parameterLow = parameter;
-      else parameterHigh = parameter;
-    } else {
-      if (increasing) parameterHigh = parameter;
-      else parameterLow = parameter;
-    }
+    updateBracket(arcFromStart);
 
     const double hyperbolicCosine = std::cosh(parameter);
     const double speed = getMajorRadius() * std::sqrt(
@@ -1087,13 +1085,7 @@ RS_Vector LC_Hyperbola::doGetNearestDist(double distance,
         return RS_Vector(false);
       const double residual = targetArcFromStart - arcFromStart;
       if (std::abs(residual) <= arcTolerance) break;
-      if (arcFromStart < targetArcFromStart) {
-        if (increasing) parameterLow = parameter;
-        else parameterHigh = parameter;
-      } else {
-        if (increasing) parameterHigh = parameter;
-        else parameterLow = parameter;
-      }
+      updateBracket(arcFromStart);
     }
     parameter = parameterLow + (parameterHigh - parameterLow) * 0.5;
   }

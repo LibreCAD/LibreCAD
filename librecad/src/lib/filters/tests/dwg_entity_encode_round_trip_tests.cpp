@@ -2789,10 +2789,7 @@ TEST_CASE("DRW_Attrib and DRW_Attdef block unsupported multiline DWG writes",
     REQUIRE_FALSE(DrwEntityEncodeTestAccess::encode(legacyMTextAttrib, DRW::AC1024, &legacyWriter));
 }
 
-TEST_CASE("DRW_Hatch::encodeDwg round-trips solid fill with polyline boundary",
-          "[dwg-write][entity-encode]") {
-    // Build a rectangular solid hatch: one polyline loop, 4 vertices.
-    DRW_Hatch src;
+static void initializeSolidHatch(DRW_Hatch& src) {
     src.handle     = 0xB0;
     src.color      = 256;
     src.ltypeScale = 1.0;
@@ -2805,6 +2802,13 @@ TEST_CASE("DRW_Hatch::encodeDwg round-trips solid fill with polyline boundary",
     src.hpattern   = 1;   // predefined
     src.loopsnum   = 1;
     DrwEntityEncodeTestAccess::layerH(src).ref = 0x12;
+}
+
+TEST_CASE("DRW_Hatch::encodeDwg round-trips solid fill with polyline boundary",
+          "[dwg-write][entity-encode]") {
+    // Build a rectangular solid hatch: one polyline loop, 4 vertices.
+    DRW_Hatch src;
+    initializeSolidHatch(src);
 
     // Polyline boundary loop (type bit 2 = polyline path)
     auto loop = std::make_shared<DRW_HatchLoop>(2);
@@ -4371,18 +4375,7 @@ TEST_CASE("DWG hatch spline edges round-trip with and without fit points",
             INFO("DWG version " << static_cast<int>(version)
                                 << ", fit points " << withFitPoints);
             DRW_Hatch source;
-            source.handle = 0xB0;
-            source.color = 256;
-            source.ltypeScale = 1.0;
-            source.basePoint = DRW_Coord{0.0, 0.0, 0.0};
-            source.extPoint = DRW_Coord{0.0, 0.0, 1.0};
-            source.name = "SOLID";
-            source.solid = 1;
-            source.associative = 0;
-            source.hstyle = 1;
-            source.hpattern = 1;
-            source.loopsnum = 1;
-            DrwEntityEncodeTestAccess::layerH(source).ref = 0x12;
+            initializeSolidHatch(source);
 
             auto loop = std::make_shared<DRW_HatchLoop>(1);
             auto spline = std::make_shared<DRW_Spline>();

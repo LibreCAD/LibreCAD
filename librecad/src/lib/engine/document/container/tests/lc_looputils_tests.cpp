@@ -371,6 +371,14 @@ auto requireLoopRoots(const RS_EntityContainer& boundary) {
     return roots;
 }
 
+std::array<RS_Vector, 3> rotatedParabolaControls(double rotation, const RS_Vector& translation,
+                                                 double scale = 1.0) {
+    std::array<RS_Vector, 3> controls{{{-2.0 * scale, 0.0}, {0.0, 2.0 * scale}, {2.0 * scale, 0.0}}};
+    for (auto& point : controls)
+        point = point.rotated(rotation) + translation;
+    return controls;
+}
+
 std::array<RS_Vector, 3> clippedParabolaControls(
     const std::vector<LC_LoopUtils::LC_Loops>& roots, const LC_ParabolaData& sourceData,
     const QString& patternName) {
@@ -398,9 +406,7 @@ TEST_CASE("Rotated parabola pattern clipping preserves the exact subcurve",
     const auto toWorld = [rotation, translation](const RS_Vector& point) {
         return point.rotated(rotation) + translation;
     };
-    const std::array<RS_Vector, 3> localControls{{{-2.0, 0.0}, {0.0, 2.0}, {2.0, 0.0}}};
-    std::array<RS_Vector, 3> worldControls;
-    std::transform(localControls.begin(), localControls.end(), worldControls.begin(), toWorld);
+    const auto worldControls = rotatedParabolaControls(rotation, translation);
     const LC_ParabolaData sourceData{worldControls};
     REQUIRE(sourceData.isValid());
 
@@ -454,13 +460,7 @@ TEST_CASE("High-origin parabola clipping uses local circle intersections",
           "[lc-hatchfix][pattern][parabola][trim][large-origin][circle]") {
     constexpr double rotation = 0.73;
     const RS_Vector translation{1e9, -2e9};
-    const auto toWorld = [rotation, translation](const RS_Vector& point) {
-        return point.rotated(rotation) + translation;
-    };
-    const std::array<RS_Vector, 3> localControls{{{-2.0, 0.0}, {0.0, 2.0},
-                                                  {2.0, 0.0}}};
-    std::array<RS_Vector, 3> controls;
-    std::transform(localControls.begin(), localControls.end(), controls.begin(), toWorld);
+    const auto controls = rotatedParabolaControls(rotation, translation);
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
@@ -491,13 +491,7 @@ TEST_CASE("High-origin parabola clipping uses local ellipse intersections",
     constexpr double sourceRotation = 0.73;
     constexpr double ellipseRotation = 0.25;
     const RS_Vector translation{1e9, -2e9};
-    const auto toWorld = [sourceRotation, translation](const RS_Vector& point) {
-        return point.rotated(sourceRotation) + translation;
-    };
-    const std::array<RS_Vector, 3> localControls{{{-2.0, 0.0}, {0.0, 2.0},
-                                                  {2.0, 0.0}}};
-    std::array<RS_Vector, 3> controls;
-    std::transform(localControls.begin(), localControls.end(), controls.begin(), toWorld);
+    const auto controls = rotatedParabolaControls(sourceRotation, translation);
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
@@ -537,10 +531,7 @@ TEST_CASE("High-origin parabola clipping uses local elliptic-arc intersections",
     const auto toWorld = [rotation, translation](const RS_Vector& point) {
         return point.rotated(rotation) + translation;
     };
-    const std::array<RS_Vector, 3> localControls{{{-2.0, 0.0}, {0.0, 2.0},
-                                                  {2.0, 0.0}}};
-    std::array<RS_Vector, 3> controls;
-    std::transform(localControls.begin(), localControls.end(), controls.begin(), toWorld);
+    const auto controls = rotatedParabolaControls(rotation, translation);
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
@@ -592,14 +583,7 @@ TEST_CASE("High-origin parabola clipping handles independently rotated elliptic 
         std::nextafter(translation.x, std::numeric_limits<double>::infinity()) - translation.x,
         std::nextafter(translation.y, std::numeric_limits<double>::infinity()) - translation.y);
     const double worldTolerance = std::max(2e-6, 4.0 * worldUlp);
-    const auto toSourceWorld = [sourceRotation, translation](const RS_Vector& point) {
-        return point.rotated(sourceRotation) + translation;
-    };
-    const std::array<RS_Vector, 3> localControls{{{-2.0 * scale, 0.0},
-                                                  {0.0, 2.0 * scale},
-                                                  {2.0 * scale, 0.0}}};
-    std::array<RS_Vector, 3> controls;
-    std::transform(localControls.begin(), localControls.end(), controls.begin(), toSourceWorld);
+    auto controls = rotatedParabolaControls(sourceRotation, translation, scale);
     if (reversedSource) std::reverse(controls.begin(), controls.end());
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());

@@ -652,7 +652,8 @@ private:
                            DRW::Version sourceVersion,
                            bool remapSourceHandles = true);
     bool writeRawDxfSection(const DRW_RawDxfSection &section);
-    void writePlotSettingsFields(const DRW_PlotSettings *ent);
+    template<class Plot>
+    void writePlotSettingsFields(const Plot *ent);
     /*use version from dwgutil.h*/
     std::string toHexStr(std::uint32_t n);
     std::string toHexStr(int n);// compatibility overload for legacy callers

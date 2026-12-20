@@ -693,32 +693,13 @@ bool dwgRW::testReader(){
 
 /*start reading dwg file header and, if can read it, continue reading all*/
 bool dwgRW::read(DRW_Interface *interface_, bool ext){
-    if (m_invokingReadVersionObserver) return false;
-    bool isOk = false;
-    error = DRW::BAD_NONE;
-    applyExt = ext;
-    iface = interface_;
-    resetReadDiagnostics();
-
-//testReader();return false;
-
+    if (!beginRead(interface_, ext)) return false;
     std::ifstream filestr;
-    isOk = openFile(&filestr);
-    if (!isOk)
-        return false;
-
-    isOk = readInstalledReader();
-    filestr.close();
-
-    return isOk;
+    return openFile(&filestr) && readInstalledReader();
 }
 
 bool dwgRW::readStream(std::istream& input, DRW_Interface *interface_, bool ext) {
-    if (m_invokingReadVersionObserver) return false;
-    error = DRW::BAD_NONE;
-    applyExt = ext;
-    iface = interface_;
-    resetReadDiagnostics();
+    if (!beginRead(interface_, ext)) return false;
 
     if (!input.good() || input.tellg() == std::streampos(-1)) {
         error = DRW::BAD_OPEN;
@@ -735,11 +716,7 @@ bool dwgRW::readStream(std::istream& input, DRW_Interface *interface_, bool ext)
 
 bool dwgRW::readBuffer(const std::uint8_t *data, std::uint64_t size,
                        DRW_Interface *interface_, bool ext) {
-    if (m_invokingReadVersionObserver) return false;
-    error = DRW::BAD_NONE;
-    applyExt = ext;
-    iface = interface_;
-    resetReadDiagnostics();
+    if (!beginRead(interface_, ext)) return false;
 
     if (data == nullptr || size < 6) {
         error = DRW::BAD_OPEN;
@@ -765,20 +742,15 @@ bool dwgRW::readInstalledReader() {
     if (isOk) {
         isOk = reader->readFileHeader();
         if (isOk) {
-            try {
-                if (m_readVersionObserver) {
-                    m_invokingReadVersionObserver = true;
-                    try {
-                        m_readVersionObserver(version, m_readVersionContext);
-                    } catch (...) {
-                        m_invokingReadVersionObserver = false;
-                        throw;
-                    }
-                    m_invokingReadVersionObserver = false;
+            if (m_readVersionObserver) {
+                m_invokingReadVersionObserver = true;
+                try {
+                    m_readVersionObserver(version, m_readVersionContext);
+                } catch (...) {
+                    error = DRW::BAD_READ_HEADER;
+                    isOk = false;
                 }
-            } catch (...) {
-                error = DRW::BAD_READ_HEADER;
-                isOk = false;
+                m_invokingReadVersionObserver = false;
             }
             if (isOk) isOk = processDwg();
         } else {
@@ -829,7 +801,11 @@ void dwgRW::captureReaderDiagnostics() {
     codePage = reader->getCodePage();
 }
 
-void dwgRW::resetReadDiagnostics() {
+bool dwgRW::beginRead(DRW_Interface *interface_, bool ext) {
+    if (m_invokingReadVersionObserver) return false;
+    error = DRW::BAD_NONE;
+    applyExt = ext;
+    iface = interface_;
     m_entityParseFailures = 0;
     m_objectParseFailures = 0;
     m_danglingBlockRecords = 0;
@@ -846,6 +822,7 @@ void dwgRW::resetReadDiagnostics() {
     m_decodedProxyPrimitives = 0;
     m_layerNameOrder.clear();
     m_ltypeNameOrder.clear();
+    return true;
 }
 
 /**
@@ -1263,11 +1240,6 @@ bool dwgRW::writeGuarded(DRW_Interface *interface_, DRW::Version ver, bool bin,
 
 bool dwgRW::writeVerified(DRW_Interface *interface_, DRW::Version ver, bool bin,
                          DRW_StagedFileVerifier verifier, void* context) {
-    if (m_invokingReadVersionObserver) return false;
-    if (!verifier) {
-        error = DRW::BAD_OPEN;
-        return false;
-    }
     return writeVerified(interface_, ver, bin, verifier, context, nullptr, nullptr);
 }
 

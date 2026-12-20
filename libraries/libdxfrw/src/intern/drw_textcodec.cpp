@@ -439,11 +439,15 @@ std::string DRW_Converter::encodeNum(int c){
     return std::string(reinterpret_cast<char*>(ret));
 }
 
-/** 's' holds up to 4 bytes, the first one above 0x7F
+int DRW_Converter::decodeNum(const std::string &s, int *b) {
+    return decodeUtf8Multibyte(s, b);
+}
+
+/** Decode the first multibyte sequence in 's', starting with a byte above 0x7F.
 ** returned 'b' is byte length of encoded char: 2,3 or 4
 ** bytes that are not UTF-8 return -1, with 1 in 'b'
 **/
-int DRW_Converter::decodeNum(const std::string &s, int *b){
+int DRW_Converter::decodeUtf8Multibyte(std::string_view s, int *b) {
     *b = 1;
     if (s.empty())
         return -1;

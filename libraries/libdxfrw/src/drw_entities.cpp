@@ -4339,21 +4339,9 @@ bool boundedEedText(std::string_view text, bool unicode) {
     std::size_t units = 0;
     for (std::size_t i = 0; i < text.size();) {
         const auto lead = static_cast<unsigned char>(text[i]);
-        std::uint32_t point = 0, minimum = 0;
-        std::size_t count = 0;
-        if (lead < 0x80) { point = lead; count = 1; }
-        else if (lead >= 0xc2 && lead <= 0xdf) { point = lead & 0x1f; count = 2; minimum = 0x80; }
-        else if (lead >= 0xe0 && lead <= 0xef) { point = lead & 0x0f; count = 3; minimum = 0x800; }
-        else if (lead >= 0xf0 && lead <= 0xf4) { point = lead & 7; count = 4; minimum = 0x10000; }
-        else return false;
-        if (count > text.size() - i) return false;
-        for (std::size_t n = 1; n < count; ++n) {
-            const auto next = static_cast<unsigned char>(text[i + n]);
-            if ((next & 0xc0) != 0x80) return false;
-            point = (point << 6) | (next & 0x3f);
-        }
-        if (point < minimum || point > 0x10ffff || (point >= 0xd800 && point <= 0xdfff))
-            return false;
+        int count = 1;
+        const int point = lead < 0x80 ? lead : DRW_Converter::decodeUtf8Multibyte(text.substr(i), &count);
+        if (point < 0) return false;
         units += point > 0xffff ? 2 : 1;
         if (unicode && units > maxUnicodeUnits) return false;
         i += count;

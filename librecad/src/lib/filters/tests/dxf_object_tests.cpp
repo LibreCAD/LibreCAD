@@ -10490,6 +10490,14 @@ TEST_CASE("DXF LWPOLYLINE writer rejects invalid payloads",
   write(invalidFlags, "lc_dxf_lwpolyline_invalid_flags.dxf");
 }
 
+static void initializeSpline(DRW_Spline &spline) {
+  spline.degree = 1;
+  spline.knotslist = {0.0, 0.0, 1.0, 1.0};
+  spline.controllist = {
+      std::make_shared<DRW_Coord>(0.0, 0.0, 0.0),
+      std::make_shared<DRW_Coord>(1.0, 1.0, 0.0)};
+}
+
 TEST_CASE("DXF SPLINE and HELIX writers reject invalid payloads",
           "[dxf][spline][helix][writer][safety]") {
   class SplineEmitter : public StubInterface {
@@ -10510,16 +10518,6 @@ TEST_CASE("DXF SPLINE and HELIX writers reject invalid payloads",
     void writeEntities() override { m_result = m_rw->writeHelix(&m_helix); }
   };
 
-  const auto validSpline = [] {
-    DRW_Spline spline;
-    spline.degree = 1;
-    spline.knotslist = {0.0, 0.0, 1.0, 1.0};
-    spline.controllist = {
-        std::make_shared<DRW_Coord>(0.0, 0.0, 0.0),
-        std::make_shared<DRW_Coord>(1.0, 1.0, 0.0)};
-    return spline;
-  };
-
   const auto writeSpline = [](DRW_Spline spline, const std::string &filename) {
     const auto path = std::filesystem::temp_directory_path() / filename;
     std::filesystem::remove(path);
@@ -10536,11 +10534,13 @@ TEST_CASE("DXF SPLINE and HELIX writers reject invalid payloads",
     std::filesystem::remove(path);
   };
 
-  DRW_Spline nullControl = validSpline();
+  DRW_Spline nullControl;
+  initializeSpline(nullControl);
   nullControl.controllist.front().reset();
   writeSpline(std::move(nullControl), "lc_dxf_spline_null_control.dxf");
 
-  DRW_Spline invalidDegree = validSpline();
+  DRW_Spline invalidDegree;
+  initializeSpline(invalidDegree);
   invalidDegree.degree = 0;
   writeSpline(std::move(invalidDegree), "lc_dxf_spline_invalid_degree.dxf");
 
@@ -10548,12 +10548,7 @@ TEST_CASE("DXF SPLINE and HELIX writers reject invalid payloads",
                     / "lc_dxf_helix_nonfinite_trailer.dxf";
   std::filesystem::remove(path);
   HelixEmitter helixEmitter;
-  helixEmitter.m_helix = DRW_Helix{};
-  helixEmitter.m_helix.degree = 1;
-  helixEmitter.m_helix.knotslist = {0.0, 0.0, 1.0, 1.0};
-  helixEmitter.m_helix.controllist = {
-      std::make_shared<DRW_Coord>(0.0, 0.0, 0.0),
-      std::make_shared<DRW_Coord>(1.0, 1.0, 0.0)};
+  initializeSpline(helixEmitter.m_helix);
   helixEmitter.m_helix.radius = std::numeric_limits<double>::infinity();
   dxfRW helixWriter(path.string().c_str());
   helixEmitter.m_rw = &helixWriter;
@@ -10581,14 +10576,6 @@ TEST_CASE("DXF SPLINE and HELIX writers omit an unspecified zero normal",
       results[1] = writer->writeSpline(&explicitNormal);
       results[2] = writer->writeHelix(&helix);
     }
-  };
-
-  const auto initializeSpline = [](DRW_Spline &spline) {
-    spline.degree = 1;
-    spline.knotslist = {0.0, 0.0, 1.0, 1.0};
-    spline.controllist = {
-        std::make_shared<DRW_Coord>(0.0, 0.0, 0.0),
-        std::make_shared<DRW_Coord>(1.0, 1.0, 0.0)};
   };
 
   Emitter emitter;

@@ -28454,14 +28454,10 @@ TEST_CASE("dwgRW preserves ordinary entity ENC side channels by version",
           "[dwg-write][enc][versions]") {
   const struct VersionCase {
     DRW::Version version;
-    bool extended;
+    const char *name;
   } versions[] = {
-      {DRW::AC1015, false},
-      {DRW::AC1018, true},
-      {DRW::AC1021, true},
-      {DRW::AC1024, true},
-      {DRW::AC1027, true},
-      {DRW::AC1032, true},
+      {DRW::AC1015, "AC1015"}, {DRW::AC1018, "AC1018"}, {DRW::AC1021, "AC1021"},
+      {DRW::AC1024, "AC1024"}, {DRW::AC1027, "AC1027"}, {DRW::AC1032, "AC1032"},
   };
 
   for (const VersionCase &versionCase : versions) {
@@ -28474,14 +28470,7 @@ TEST_CASE("dwgRW preserves ordinary entity ENC side channels by version",
       iface.m_writer = &writer;
       REQUIRE(writer.write(&iface, versionCase.version, /*bin=*/false));
     }
-    const char *versionName = versionCase.version == DRW::AC1015   ? "AC1015"
-                              : versionCase.version == DRW::AC1018 ? "AC1018"
-                              : versionCase.version == DRW::AC1021 ? "AC1021"
-                              : versionCase.version == DRW::AC1024 ? "AC1024"
-                              : versionCase.version == DRW::AC1027 ? "AC1027"
-                                                                   : "AC1032";
-    maybePreserveDwgFixture(path, std::string("ordinary_enc_") + versionName +
-                                      ".dwg");
+    maybePreserveDwgFixture(path, std::string("ordinary_enc_") + versionCase.name + ".dwg");
 
     EntityColorRoundTripIface readIface;
     {
@@ -28492,7 +28481,7 @@ TEST_CASE("dwgRW preserves ordinary entity ENC side channels by version",
     }
 
     REQUIRE(readIface.m_lines.size() == 3u);
-    if (!versionCase.extended) {
+    if (versionCase.version == DRW::AC1015) {
       CHECK(readIface.m_lines[0].color24 == -1);
       CHECK(readIface.m_lines[0].transparency == DRW::Opaque);
       CHECK(readIface.m_lines[1].colorName.empty());
@@ -28507,9 +28496,6 @@ TEST_CASE("dwgRW preserves ordinary entity ENC side channels by version",
       CHECK(readIface.m_lines[2].colorName == "Book$Linked");
       CHECK(readIface.m_lines[2].hasDwgAcDbColorHandle());
       CHECK(readIface.m_lines[2].dwgAcDbColorHandle() == 0x35u);
-      CHECK(readIface.m_lines[2].reactorHandles ==
-            std::vector<std::uint32_t>{0x36u, 0x37u});
-      CHECK(readIface.m_lines[2].xDictHandle == 0x38u);
     }
     CHECK(readIface.m_lines[2].reactorHandles ==
           std::vector<std::uint32_t>{0x36u, 0x37u});

@@ -752,7 +752,7 @@ private:
     [[nodiscard]] bool openBuffer(std::unique_ptr<dwgBuffer> buffer);
     [[nodiscard]] bool readInstalledReader();
     void captureReaderDiagnostics();
-    void resetReadDiagnostics();
+    [[nodiscard]] bool beginRead(DRW_Interface *interface_, bool ext);
     void resetWriteSkipCounters();
     [[nodiscard]] bool recordWriteResult(WriteSkipKind kind, bool ok);
     [[nodiscard]] bool writeObjectTransaction(

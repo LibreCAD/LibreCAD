@@ -31,6 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <functional>
 #include <limits>
 #include <new>
 #include <stdexcept>
@@ -98,33 +99,13 @@ namespace {
                finiteValidPointForMirrorGuard(data.fitEndTangent);
     }
 
-    // Match the update path's duplicate-position rule without floating-point
-    // comparisons. Mirror's no-op guard must not reorder signaling-NaN or
-    // subnormal exceptions before the existing transform operations.
-    bool hasEnoughFitPointsForMirrorGuard(const LC_SplinePointsData& data) {
-        const auto sameXYZ = [](const RS_Vector& a, const RS_Vector& b) {
-            return sameFiniteBinary64Value(a.x, b.x) && sameFiniteBinary64Value(a.y, b.y) &&
-                   sameFiniteBinary64Value(a.z, b.z);
-        };
-        const RS_Vector* first = nullptr;
-        const RS_Vector* secondDistinct = nullptr;
-        for (const auto& point : data.splinePoints) {
-            if (!first) first = &point;
-            else if (!sameXYZ(*first, point)) {
-                if (!data.closed) return true;
-                if (!secondDistinct) secondDistinct = &point;
-                else if (!sameXYZ(*secondDistinct, point)) return true;
-            }
-        }
-        return false;
-    }
-
     // Consecutive deduplication and the closed repeated-endpoint removal in
     // fitControlPoints cannot remove a distinct position. Keep incomplete
     // fits on the existing update path, including alternating closed fits.
-    bool hasEnoughFitPoints(const LC_SplinePointsData& data) {
-        const auto sameXYZ = [](const RS_Vector& a, const RS_Vector& b) {
-            return a.x == b.x && a.y == b.y && a.z == b.z;
+    template <typename Equal>
+    bool hasEnoughFitPoints(const LC_SplinePointsData& data, Equal equal) {
+        const auto sameXYZ = [equal](const RS_Vector& a, const RS_Vector& b) {
+            return equal(a.x, b.x) && equal(a.y, b.y) && equal(a.z, b.z);
         };
         const RS_Vector* first = nullptr;
         const RS_Vector* secondDistinct = nullptr;
@@ -146,7 +127,7 @@ namespace {
                              PointTransform pointTransform,
                              TangentTransform tangentTransform) {
         if (data.controlPoints.empty() || !finiteValidGeometry(data)) return false;
-        if (!data.cut && !data.useControlPoints && !hasEnoughFitPoints(data)) return false;
+        if (!data.cut && !data.useControlPoints && !hasEnoughFitPoints(data, std::equal_to<double>{})) return false;
         const auto pointUnchanged = [&](const RS_Vector& point) {
             RS_Vector transformed = point;
             pointTransform(transformed);
@@ -1693,10 +1674,12 @@ void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor) {
 void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
     const RS_Vector first = axisPoint1;
     const RS_Vector second = axisPoint2;
+    // Avoid floating-point comparisons that could raise signaling-NaN or
+    // subnormal exceptions before the mirror operations.
     bool unchanged = finiteValidPointForMirrorGuard(first) &&
         finiteValidPointForMirrorGuard(second) && !m_data.controlPoints.empty() &&
         finiteValidGeometryForMirrorGuard(m_data) &&
-        (m_data.cut || m_data.useControlPoints || hasEnoughFitPointsForMirrorGuard(m_data));
+        (m_data.cut || m_data.useControlPoints || hasEnoughFitPoints(m_data, sameFiniteBinary64Value));
     const auto mirrorPoint = [&](RS_Vector& point) {
         const RS_Vector before = point;
         RS_Vector& result = point.mirror(first, second);

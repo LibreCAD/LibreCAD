@@ -70,6 +70,11 @@ bool samePointBits(const RS_Vector &a, const RS_Vector &b) noexcept {
   return a.valid == b.valid && sameDoubleBits(a.x, b.x) && sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
 }
 
+bool finitePoint(const RS_Vector &point) noexcept {
+  return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
+         std::isfinite(point.z);
+}
+
 double coordinateUlp(const double value) noexcept {
   const double above = std::nextafter(value, std::numeric_limits<double>::infinity());
   const double below = std::nextafter(value, -std::numeric_limits<double>::infinity());
@@ -101,10 +106,6 @@ double evaluationSeamTolerance(const std::vector<RS_Vector> &controls,
 std::optional<bool> geometricSeamStatus(const RS_Spline &spline) {
   const auto classify = [&](const RS_Vector &first,
                             const RS_Vector &last) -> std::optional<bool> {
-    const auto finitePoint = [](const RS_Vector &point) {
-      return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
-             std::isfinite(point.z);
-    };
     if (!finitePoint(first) || !finitePoint(last)) return std::nullopt;
     const double gap = first.distanceTo(last);
     const double tolerance = evaluationSeamTolerance(
@@ -142,11 +143,7 @@ std::optional<bool> geometricSeamStatus(const RS_Spline &spline) {
 }
 
 bool hasFiniteSplineData(const RS_SplineData &data) noexcept {
-  return std::all_of(data.controlPoints.begin(), data.controlPoints.end(),
-                     [](const RS_Vector &point) {
-                       return point.valid && std::isfinite(point.x) &&
-                              std::isfinite(point.y) && std::isfinite(point.z);
-                     }) &&
+  return std::all_of(data.controlPoints.begin(), data.controlPoints.end(), finitePoint) &&
          std::all_of(data.weights.begin(), data.weights.end(),
                      [](const double weight) {
                        return std::isfinite(weight) && weight > 0.0;
@@ -1092,10 +1089,6 @@ bool RS_Spline::tryMove(const RS_Vector &offset) {
     }
     prepared.update();
     if (count() > 0 && prepared.count() == 0) return false;
-    const auto finitePoint = [](const RS_Vector &point) {
-      return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
-             std::isfinite(point.z);
-    };
     for (const RS_Entity *child : prepared) {
       const auto *line = dynamic_cast<const RS_Line *>(child);
       if (!line || line->getParent() != &prepared || !finitePoint(line->getStartpoint()) ||
@@ -1494,17 +1487,8 @@ void RS_Spline::setKnot(const size_t i, const double k) {
           if (!std::isfinite(replacement)) return;
           candidateData.knotslist[index] = replacement;
         }
-      } else if (phase == 0) {
-        // Moving the first period boundary translates its repeated copies
-        // while leaving the period length unchanged.
-        for (size_t index = 0; index < candidateData.knotslist.size();
-             index += periodKnotCount) {
-          const double replacement = m_data.knotslist[index] + delta;
-          if (!std::isfinite(replacement)) return;
-          candidateData.knotslist[index] = replacement;
-        }
       } else {
-        // A non-boundary knot has the same offset in every repeated period.
+        // Shift every copy of this knot without changing the period length.
         for (size_t index = phase; index < candidateData.knotslist.size();
              index += periodKnotCount) {
           const double replacement = m_data.knotslist[index] + delta;
@@ -1512,8 +1496,6 @@ void RS_Spline::setKnot(const size_t i, const double k) {
           candidateData.knotslist[index] = replacement;
         }
       }
-    } else {
-      candidateData.knotslist[i] = k;
     }
     candidateData.knotslist[i] = k;
 
@@ -1857,10 +1839,6 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
                     "RS_Spline::setFitPoints: fit-point count exceeds limit");
     return false;
   }
-  const auto finitePoint = [](const RS_Vector& point) {
-    return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
-           std::isfinite(point.z);
-  };
   if (!std::all_of(fitPoints.begin(), fitPoints.end(), finitePoint)) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_Spline::setFitPoints: fit points must be finite");
@@ -1873,18 +1851,18 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
   RS_Spline prepared(nullptr, m_data);
   RS_SplineData &candidate = prepared.m_data;
   const auto publish = [&]() {
+    prepared.calculateBorders();
+    prepared.bindFitDefinitionToCurrentData();
+    prepared.update();
     auto notification = replacePreparedSpline(prepared);
     notification.notify();
+    return true;
   };
 
   candidate.clearFitTangents();
   candidate.fitPoints = fitPoints;
   if (candidate.fitPoints.size() < 2) {
-    prepared.calculateBorders();
-    prepared.bindFitDefinitionToCurrentData();
-    prepared.update();
-    publish();
-    return true;
+    return publish();
   }
 
   const bool closed = (candidate.fitPoints.front().distanceTo(candidate.fitPoints.back()) <
@@ -1959,11 +1937,7 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     candidate.controlPoints = {fp.front(), fp.front()};
     candidate.weights = {1.0, 1.0};
     candidate.knotslist = {0, 0, 1, 1};
-    prepared.calculateBorders();
-    prepared.bindFitDefinitionToCurrentData();
-    prepared.update();
-    publish();
-    return true;
+    return publish();
   }
   for (size_t i = 1; i < num; ++i) {
       u[i] /= total;
@@ -1998,11 +1972,7 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     if (closed) {
         prepared.setClosed(true);
     }
-    prepared.calculateBorders();
-    prepared.bindFitDefinitionToCurrentData();
-    prepared.update();
-    publish();
-    return true;
+    return publish();
   }
 
   // Build system for internal control points
@@ -2073,11 +2043,7 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     return false;
   }
 
-  prepared.calculateBorders();
-  prepared.bindFitDefinitionToCurrentData();
-  prepared.update();
-  publish();
-  return true;
+  return publish();
 }
 
 bool RS_Spline::setFitPointsWithTangents(

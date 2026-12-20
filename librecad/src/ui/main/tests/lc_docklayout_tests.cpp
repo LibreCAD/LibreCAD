@@ -188,6 +188,32 @@ void settle(int milliseconds = 250) {
     loop.exec();
 }
 
+void waitForImports(QC_ApplicationWindow& window, const QElapsedTimer& elapsed, int timeoutMs = 35000) {
+    while (LC_DockLayoutTestAccess::pendingImports(window)) {
+        REQUIRE(elapsed.elapsed() < timeoutMs);
+        settle(10);
+    }
+}
+
+QPointer<QMessageBox> waitForMessageBox(QC_ApplicationWindow& window, const QElapsedTimer& elapsed, int timeoutMs) {
+    for (;;) {
+        REQUIRE(elapsed.elapsed() < timeoutMs);
+        settle(10);
+        for (auto* box : window.findChildren<QMessageBox*>())
+            if (box->isVisible()) return box;
+    }
+}
+
+QString writeMalformedDxf(const QTemporaryDir& directory) {
+    QFile file(directory.filePath("broken.dxf"));
+    REQUIRE(file.open(QIODevice::WriteOnly));
+    const QByteArray bytes = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
+        "0\nLINE\n8\n0\n10\n0.0\n";
+    REQUIRE(file.write(bytes) == bytes.size());
+    return file.fileName();
+}
+
 QC_ApplicationWindow& testWindow() {
     REQUIRE(lc::test::application() != nullptr);
     REQUIRE(lc::test::SettingsIsolation::isActive());
@@ -631,9 +657,7 @@ TEST_CASE("Opening a drawing keeps its saved current layer", "[.gui][dock-window
 
         window.openFile(fileName);
         QElapsedTimer elapsed; elapsed.start();
-        while (LC_DockLayoutTestAccess::pendingImports(window)) {
-            REQUIRE(elapsed.elapsed() < 35000); settle(10);
-        }
+        waitForImports(window, elapsed);
         auto* mdi = window.getCurrentMDIWindow();
         REQUIRE(mdi != nullptr);
         auto* graphic = mdi->getGraphic();
@@ -684,9 +708,7 @@ TEST_CASE("GUI open publishes a validated native offset only after staging", "[.
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) {
-        REQUIRE(elapsed.elapsed() < 35000); settle(10);
-    }
+    waitForImports(window, elapsed);
     REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
     CHECK(graphic->getFilename() == fileName); CHECK_FALSE(graphic->isModified());
@@ -734,10 +756,10 @@ TEST_CASE("Startup restores the active file after asynchronous opens", "[.gui][d
     window.openFile(active); window.openFile(other);
     window.restoreActiveFileAfterPendingImports(active);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(window.getCurrentMDIWindow()); CHECK(window.getCurrentMDIWindow()->getFileName() == active);
     window.openFile(other);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(window.getCurrentMDIWindow()); CHECK(window.getCurrentMDIWindow()->getFileName() == other);
 }
 
@@ -751,7 +773,7 @@ TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-win
     REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     QC_MDIWindow* chosen = nullptr;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) chosen = mdi;
     REQUIRE(chosen);
@@ -780,7 +802,7 @@ TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-win
             REQUIRE(chosen); REQUIRE(chosen->getFileName() == active);
         }
         REQUIRE(::kill(pid, SIGCONT) == 0);
-        while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+        waitForImports(window, elapsed);
         CHECK(window.getCurrentMDIWindow() == chosen);
         LC_DockLayoutTestAccess::closeDrawings(window);
     };
@@ -804,7 +826,7 @@ TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock
     REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, requested));
     window.openFile(active);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     window.openFile(pending);
     auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool started = false; pid_t pid = 0; int suspended = -1;
@@ -822,7 +844,7 @@ TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock
     auto* chosen = window.getCurrentMDIWindow(); REQUIRE(chosen);
     CHECK(chosen->getFileName() == (asTemplate ? QString{} : requested));
     REQUIRE(::kill(pid, SIGCONT) == 0);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     CHECK(window.getCurrentMDIWindow() == chosen);
     LC_DockLayoutTestAccess::closeDrawings(window);
 }
@@ -836,7 +858,7 @@ TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui]
     REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     QC_MDIWindow* selectedWindow = nullptr;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) selectedWindow = mdi;
     REQUIRE(selectedWindow);
@@ -863,7 +885,7 @@ TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui]
         chosen = selectedWindow; REQUIRE(window.getCurrentMDIWindow() == chosen);
     }
     REQUIRE(::kill(secondPid, SIGCONT) == 0);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     CHECK(window.getCurrentMDIWindow() == chosen);
     bool native = false;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) {
@@ -885,7 +907,7 @@ TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-
     REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, requested)); REQUIRE(QFile::copy(line, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     QC_MDIWindow* existing = nullptr;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) existing = mdi;
     REQUIRE(existing);
@@ -899,7 +921,7 @@ TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-
     bool switched = false;
     SECTION("queued request wins") {}
     SECTION("later switch wins") { switched = true; window.activateWindow(existing); }
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     auto* chosen = window.getCurrentMDIWindow(); REQUIRE(chosen);
     if (switched) CHECK(chosen == existing);
     else CHECK(chosen->getFileName() == requested);
@@ -926,7 +948,7 @@ TEST_CASE("Staged GUI imports are bounded and queued work completes", "[.gui][do
     QTimer monitor; monitor.setInterval(1);
     QObject::connect(&monitor, &QTimer::timeout, [&] { peak = std::max(peak, LC_DockLayoutTestAccess::activeImports(window)); });
     monitor.start(); QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 60000); settle(10); }
+    waitForImports(window, elapsed, 60000);
     monitor.stop();
     CHECK(peak <= LC_DockLayoutTestAccess::maxActiveImports());
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial + LC_DockLayoutTestAccess::maxActiveImports() + 2);
@@ -944,7 +966,7 @@ TEST_CASE("Forced application destruction closes live imported drawings", "[.gui
     window.openFile(native); REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, native));
     window.restoreActiveFileAfterPendingImports(line);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 60000); settle(10); }
+    waitForImports(window, elapsed, 60000);
     bool helperStarted = false; qint64 helperPid = 0; int suspended = -1;
     SECTION("live drawings") {}
 #ifdef Q_OS_UNIX
@@ -994,22 +1016,15 @@ TEST_CASE("A queued import failure does not strand later requests", "[.gui][dock
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
     const QString line = QString(LIBRECAD_SOURCE_DIR) +
         "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-line-control.dxf";
-    REQUIRE(QFileInfo::exists(line)); const QString broken = directory.filePath("broken.dxf"); QFile file(broken);
-    REQUIRE(file.open(QIODevice::WriteOnly));
-    const QByteArray bytes = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n"
-        "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
-        "0\nLINE\n8\n0\n10\n0.0\n";
-    REQUIRE(file.write(bytes) == bytes.size()); file.close();
+    REQUIRE(QFileInfo::exists(line));
+    const QString broken = writeMalformedDxf(directory);
     for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) window.openFile(line);
     window.openFile(broken); window.openFile(line);
     REQUIRE(LC_DockLayoutTestAccess::queuedImports(window) == 2);
-    QElapsedTimer elapsed; elapsed.start(); QPointer<QMessageBox> box;
-    while (!box) {
-        REQUIRE(elapsed.elapsed() < 30000); settle(10);
-        for (auto* candidate : window.findChildren<QMessageBox*>()) if (candidate->isVisible()) { box = candidate; break; }
-    }
+    QElapsedTimer elapsed; elapsed.start();
+    const auto box = waitForMessageBox(window, elapsed, 30000);
     box->done(QMessageBox::Ok);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 60000); settle(10); }
+    waitForImports(window, elapsed, 60000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial + LC_DockLayoutTestAccess::maxActiveImports() + 1);
     LC_DockLayoutTestAccess::closeDrawings(window);
 }
@@ -1035,7 +1050,7 @@ TEST_CASE("GUI import cancels and reaps its running helper before retry", "[.gui
         errno = 0; CHECK(::kill(pid, 0) == -1); CHECK(errno == ESRCH);
         CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
         window.openFile(fileName);
-        while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+        waitForImports(window, elapsed);
         CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
         auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
         bool found = false; for (const auto* entity : *mdi->getGraphic()) if (dynamic_cast<const LC_OffsetCurve*>(entity)) found = true;
@@ -1059,7 +1074,7 @@ TEST_CASE("GUI recovery import stays modified after automatic zoom", "[.gui][doc
     REQUIRE(file.write(bytes) == bytes.size()); file.close();
     window.openFile(fileName, RS2::FormatDXFRW, RS2::DxfTextEncoding::LegacyLibreCadUtf8);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 5000); settle(10); }
+    waitForImports(window, elapsed, 5000);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
     CHECK(graphic->isDxfRecoverySourceFile(fileName)); CHECK(graphic->isModified());
 }
@@ -1074,7 +1089,7 @@ TEST_CASE("A GUI import helper failure publishes an ordinary fallback", "[.gui][
     bool started = false;
     LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) { started = true; process.kill(); });
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(started); REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
     bool spline = false, native = false;
@@ -1104,7 +1119,7 @@ TEST_CASE("A source changed during GUI validation cannot be saved in place", "[.
             changed = file.setFileTime(originalTime.addSecs(60), QFileDevice::FileModificationTime);
     });
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(changed); auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
     CHECK(graphic->getFormatType() == RS2::FormatUnknown); CHECK(graphic->isModified());
     CHECK(graphic->getLastSaveTime() == originalTime); CHECK(QFileInfo(fileName).lastModified() != originalTime);
@@ -1128,11 +1143,8 @@ TEST_CASE("A source changed at the read boundary is not published", "[.gui][dock
         if (file.open(QIODevice::ReadWrite) && file.seek(file.size()) && file.write("changed") == 7 && file.flush())
             changed = file.setFileTime(originalTime.addSecs(60), QFileDevice::FileModificationTime);
     });
-    QElapsedTimer elapsed; elapsed.start(); QPointer<QMessageBox> box;
-    while (!box) {
-        REQUIRE(elapsed.elapsed() < 10000); settle(10);
-        for (auto* candidate : window.findChildren<QMessageBox*>()) if (candidate->isVisible()) { box = candidate; break; }
-    }
+    QElapsedTimer elapsed; elapsed.start();
+    const auto box = waitForMessageBox(window, elapsed, 10000);
     REQUIRE(changed); CHECK(box->text().contains("changed while it was being read"));
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial); box->done(QMessageBox::Ok);
     settle(10); CHECK(LC_DockLayoutTestAccess::pendingImports(window) == 0);
@@ -1161,7 +1173,7 @@ TEST_CASE("A same-size source edit with restored mtime is detected where metadat
             changed = file.setFileTime(originalTime, QFileDevice::FileModificationTime);
     });
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(changed); const QFileInfo updated(fileName); CHECK(updated.size() == originalSize);
     CHECK(updated.lastModified() == originalTime); CHECK(updated.metadataChangeTime() != original.metadataChangeTime());
     QFile after(fileName); REQUIRE(after.open(QIODevice::ReadOnly)); REQUIRE(after.seek(8)); CHECK(after.read(1) == replacement);
@@ -1173,20 +1185,12 @@ TEST_CASE("A same-size source edit with restored mtime is detected where metadat
 TEST_CASE("A malformed DXF is reported without publishing a GUI drawing", "[.gui][dock-window][offset-import]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = directory.filePath("broken.dxf"); QFile file(fileName);
-    REQUIRE(file.open(QIODevice::WriteOnly));
-    const QByteArray bytes = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n"
-        "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
-        "0\nLINE\n8\n0\n10\n0.0\n";
-    REQUIRE(file.write(bytes) == bytes.size()); file.close(); window.openFile(fileName);
-    QElapsedTimer elapsed; elapsed.start(); QPointer<QMessageBox> box;
-    while (!box) {
-        REQUIRE(elapsed.elapsed() < 5000); settle(10);
-        for (auto* candidate : window.findChildren<QMessageBox*>()) if (candidate->isVisible()) { box = candidate; break; }
-    }
+    window.openFile(writeMalformedDxf(directory));
+    QElapsedTimer elapsed; elapsed.start();
+    const auto box = waitForMessageBox(window, elapsed, 5000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     box->done(QMessageBox::Ok);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 5000); settle(10); }
+    waitForImports(window, elapsed, 5000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
 }
 
@@ -1203,7 +1207,7 @@ TEST_CASE("GUI templates publish validated untitled native drawings", "[.gui][do
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
     CHECK(graphic->getFilename().isEmpty()); CHECK(graphic->getFormatType() == RS2::FormatDXFRW);
@@ -1245,7 +1249,7 @@ TEST_CASE("Default-template action stages its drawing before publication", "[.gu
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
     QElapsedTimer elapsed; elapsed.start();
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
     bool native = false; for (const auto* entity : *mdi->getGraphic()) native |= dynamic_cast<const LC_OffsetCurve*>(entity) != nullptr;
@@ -1255,20 +1259,12 @@ TEST_CASE("Default-template action stages its drawing before publication", "[.gu
 TEST_CASE("Malformed GUI template reports failure without a new drawing", "[.gui][dock-window][offset-template]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = directory.filePath("broken.dxf"); QFile file(fileName);
-    REQUIRE(file.open(QIODevice::WriteOnly));
-    const QByteArray bytes = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n"
-        "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
-        "0\nLINE\n8\n0\n10\n0.0\n";
-    REQUIRE(file.write(bytes) == bytes.size()); file.close();
+    const QString fileName = writeMalformedDxf(directory);
     REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
-    QElapsedTimer elapsed; elapsed.start(); QPointer<QMessageBox> box;
-    while (!box) {
-        REQUIRE(elapsed.elapsed() < 5000); settle(10);
-        for (auto* candidate : window.findChildren<QMessageBox*>()) if (candidate->isVisible()) { box = candidate; break; }
-    }
+    QElapsedTimer elapsed; elapsed.start();
+    const auto box = waitForMessageBox(window, elapsed, 5000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial); box->done(QMessageBox::Ok);
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 5000); settle(10); }
+    waitForImports(window, elapsed, 5000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
 }
 
@@ -1292,7 +1288,7 @@ TEST_CASE("Cancelling a GUI template reaps its active helper without publication
     errno = 0; CHECK(::kill(pid, 0) == -1); CHECK(errno == ESRCH);
     settle(25); CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
-    while (LC_DockLayoutTestAccess::pendingImports(window)) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
+    waitForImports(window, elapsed);
     REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
     bool native = false; for (const auto* entity : *mdi->getGraphic()) native |= dynamic_cast<const LC_OffsetCurve*>(entity) != nullptr;

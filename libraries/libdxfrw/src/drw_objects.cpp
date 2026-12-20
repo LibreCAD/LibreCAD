@@ -13284,10 +13284,8 @@ bool DRW_TableStyle::parseDwg(DRW::Version version, dwgBuffer *buf, std::uint32_
             parsedCellStyles.push_back(std::move(style));
         }
 
-        const std::uint64_t bodyBitOffset =
-            bodyBuf->getPosition() * 8u + bodyBuf->getBitPos();
         if (!bodyBuf->isGood() || !bodySBuf->isGood() || !hBuf->isGood()
-            || !objectBodyFitsSize(bodyBitOffset, bodyEnd)
+            || !objectBodyFitsSize(currentObjectDwgBit(bodyBuf), bodyEnd)
             || !objectBodyFitsSize(currentObjectDwgBit(bodySBuf), stringEnd))
             return fail();
         m_name = std::move(parsedName);
@@ -13574,10 +13572,8 @@ bool DRW_CellStyleMap::parseDwg(DRW::Version version, dwgBuffer *buf, std::uint3
 
     // Legacy handles share the body cursor. Check the data/string boundary
     // before consuming the separately bounded common and cell-style handles.
-    const std::uint64_t bodyBitOffset =
-        bodyBuf->getPosition() * 8u + bodyBuf->getBitPos();
     if (!bodyBuf->isGood() || !bodySBuf->isGood() || !hBuf->isGood()
-        || !objectBodyFitsSize(bodyBitOffset, bodyEnd)
+        || !objectBodyFitsSize(currentObjectDwgBit(bodyBuf), bodyEnd)
         || !objectBodyFitsSize(currentObjectDwgBit(bodySBuf), stringEnd))
         return fail();
 
