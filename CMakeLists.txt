@@ -4326,8 +4326,10 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
+    # Share the Qt resource bundle between the Layer and Named Views dock tests.
     target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
-        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp)
+        librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
+        librecad/src/ui/dock_widgets/views_list/tests/lc_namedviewsmodel_tests.cpp)
     set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
@@ -4915,7 +4917,7 @@ if (BUILD_TESTS)
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-fit-source TIMEOUT 120)
         add_test(NAME librecad_dimension_clipboard_tests
-            COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard]" --reporter compact)
+            COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard],[dimension]" --reporter compact)
         set_tests_properties(librecad_dimension_clipboard_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"

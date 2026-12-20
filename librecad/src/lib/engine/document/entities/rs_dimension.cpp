@@ -701,6 +701,67 @@ void RS_Dimension::addArrow(RS_Entity* arrow, const RS_Pen& dimensionPen) {
     }
 }
 
+namespace {
+bool isDirectionalArrow(const QString& name) {
+    LC_DimArrowRegistry::ArrowInfo info;
+    // A custom block can represent an arbitrary symbol. Leave its direction to the user.
+    if (!LC_DimArrowRegistry::getArrowInfoByBlockName(name, info)) {
+        return false;
+    }
+    switch (info.type) {
+        case ARROWHEAD_CLOSED_FILLED:
+        case ARROWHEAD_OPEN:
+        case ARROWHEAD_RIGHT_ANGLE:
+        case ARROWHEAD_OPEN_30:
+        case ARROWHEAD_CLOSED:
+        case ARROWHEAD_CLOSED_BLANK:
+        case ARROWHEAD_DATUM_TRIANGLE_FILLED:
+        case ARROWHEAD_DATUM_TRIANGLE:
+            return true;
+        default:
+            return false;
+    }
+}
+
+struct AlignedFit {
+    bool textOutside;
+    bool arrowsOutside;
+};
+
+AlignedFit fitAlignedDimension(const LC_DimStyle::Text& text, RS2::EntityType type,
+                               double distance, double textSpan, double arrowSpan) {
+    using Text = LC_DimStyle::Text;
+    const bool forced = text.extLinesRelativePlacement() == Text::PLACE_ALWAYS_INSIDE;
+    // DIMTIX has the opposite text-placement rule for a diameter.
+    if (forced && type == RS2::EntityDimDiametric) {
+        return {true, arrowSpan > distance};
+    }
+    if (textSpan + arrowSpan <= distance) {
+        return {false, false};
+    }
+    if (forced) {
+        return {false, true};
+    }
+    const bool textFits = textSpan <= distance;
+    const bool arrowsFit = arrowSpan <= distance;
+    switch (text.unsufficientSpacePolicy()) {
+        case Text::OUTSIDE_EXT_LINES:
+            return {true, true};
+        case Text::ARROW_FIRST_THEN_TEXT:
+            return {!textFits, true};
+        case Text::TEXT_FIRST_THEN_ARROW:
+            return {true, !arrowsFit};
+        case Text::EITHER_TEXT_OR_ARROW:
+            // If either item fits alone, keep the one that uses more of the available span.
+            if (textFits && arrowsFit) {
+                return {textSpan < arrowSpan, textSpan >= arrowSpan};
+            }
+            return {!textFits, !arrowsFit};
+    }
+    return {!textFits, !arrowsFit};
+}
+}
+
 /**
  * Creates an aligned-text dimensioning line (line with one, two or no arrows
  * and aligned text).
@@ -724,190 +785,72 @@ void RS_Dimension::createAlignedTextDimensionLine(const RS_Vector& p1, const RS_
         dimgap = -dimgap;
     }
 
-    // length of dimension line:
     const double distance = p1.distanceTo(p2);
-    // arrow size:
-    double arrowSize = getArrowSize() * dimscale;
+    const double dimAngle1 = p1.angleTo(p2);
+    const double dimAngle2 = p2.angleTo(p1);
     const double dimtsz = getTickSize() * dimscale;
-    if (dimtsz > 0.01) {
-        arrowSize = dimtsz;
-    }
+    const bool useTicks = dimtsz >= 0.01;
+    const double arrowSize = useTicks ? dimtsz : getArrowSize() * dimscale;
+    const auto* arrowStyle = m_dimStyleTransient->arrowhead();
+    const auto tickName = LC_DimArrowRegistry::ArrowInfo::ARROW_TYPE_OBLIQUE;
+    const QString firstName = useTicks ? tickName : arrowStyle->obtainFirstArrowName();
+    const QString secondName = useTicks ? tickName : arrowStyle->obtainSecondArrowName();
+    const bool directional1 = showArrow1 && isDirectionalArrow(firstName);
+    const bool directional2 = showArrow2 && isDirectionalArrow(secondName);
 
-    // do we have to put the arrows outside the line?
-    bool outsideArrows = distance < arrowSize * 2.5;
-
-    // arrow angles:
-    double arrowAngle1, arrowAngle2;
-    double dimAngle1 = p1.angleTo(p2);
-
-    const RS_Vector firstArrowOffsetVector = RS_Vector::polar(arrowSize, dimAngle1);
-    const RS_Vector dimP1 = p1 + firstArrowOffsetVector;
-
-    const RS_Vector secondArrowOffsetVector = RS_Vector::polar(arrowSize, dimAngle1);
-    const RS_Vector dimP2 = p2 - secondArrowOffsetVector;
-
-    RS_Pen dimensionPen = getPenDimensionLine();
-
-    // Create dimension line:
-    auto* dimensionLine = addDimComponentLine(dimP1, dimP2, dimensionPen);
-
-    // Text label:
-    RS_Vector textPos;
+    const RS_Pen dimensionPen = getPenDimensionLine();
+    auto* dimensionLine = addDimComponentLine(p1, p2, dimensionPen);
 
     bool corrected = false;
-    double textAngle = RS_Math::makeAngleReadable(dimAngle1, true, &corrected);
-
-    if (m_dimGenericData.middleOfText.valid && !forceAutoText) {
-        textPos = m_dimGenericData.middleOfText;
-    }
-    else {
-        auto midPoint = (dimP1 + dimP2) * 0.5;
-        textPos = midPoint;
-
-        // rotate text so it's readable from the bottom or right (ISO)
-        // quadrant 1 & 4
-        const double a = corrected ? -M_PI_2 : M_PI_2;
-
-        double dimOffset = getVerticalDistanceToDimLine() * dimscale;
-        RS_Vector distV = RS_Vector::polar(dimOffset + (dimtxt / 2.0), dimAngle1 + a);
-
-        // move text away from dimension line:
-        textPos += distV;
-
-        //// the next update should still be able to adjust this
-        ////   auto text position. leave it invalid
+    const double textAngle = RS_Math::makeAngleReadable(dimAngle1, true, &corrected);
+    const bool autoText = !m_dimGenericData.middleOfText.valid || forceAutoText;
+    RS_Vector textPos = m_dimGenericData.middleOfText;
+    if (autoText) {
+        const double normal = dimAngle1 + (corrected ? -M_PI_2 : M_PI_2);
+        const double offset = getVerticalDistanceToDimLine() * dimscale + dimtxt / 2.;
+        textPos = (p1 + p2) * 0.5 + RS_Vector::polar(offset, normal);
         m_dimGenericData.middleOfText = textPos;
     }
 
-    auto text = createDimText(textPos, dimtxt, textAngle);
-
-    // move text to the side:
-    double usedTextWidth = text->getUsedTextWidth();
-    if (usedTextWidth > distance) {
-        RS_Vector distH;
-        distH.setPolar((usedTextWidth / 2.0) + (distance / 2.0) + dimgap, textAngle);
-        text->move(distH);
+    auto* text = createDimText(textPos, dimtxt, textAngle);
+    const double usedTextWidth = text->getUsedTextWidth();
+    const double textSpan = autoText && usedTextWidth > 0. ? usedTextWidth + 2. * dimgap : 0.;
+    // Preserve the existing clearance of 2.5 arrow sizes for a pair of heads.
+    const double arrowSpan = (directional1 + directional2) * 1.25 * arrowSize;
+    const auto* textStyle = m_dimStyleTransient->text();
+    const auto fit = fitAlignedDimension(*textStyle, rtti(), distance, textSpan, arrowSpan);
+    if (fit.textOutside && textSpan > 0.) {
+        text->move(RS_Vector::polar((usedTextWidth + distance) / 2. + dimgap, textAngle));
     }
 
     if (drawFrameAroundText) {
         addBoundsAroundText(dimgap, text);
     }
 
-    // add arrows
-    // extend dimension line outside arrows
-    bool flipArrow1 = false;
-    bool flipArrow2 = false;
-
-    if (outsideArrows) {
-        arrowAngle1 = dimensionLine->getAngle1();
-        arrowAngle2 = dimensionLine->getAngle2();
-        RS_Vector dir = RS_Vector::polar(arrowSize * 2, arrowAngle2);
-
-        dimensionLine->setStartpoint(p1 + dir);
-        dimensionLine->setEndpoint(p2 - dir);
+    const bool suppress = fit.arrowsOutside && arrowStyle->isSuppressArrows() &&
+        textStyle->extLinesRelativePlacement() == LC_DimStyle::Text::PLACE_ALWAYS_INSIDE;
+    LC_DimArrowRegistry registry;
+    const double obliqueExtent = m_dimStyleTransient->dimensionLine()->distanceBeyondExtLinesForObliqueStroke() * dimscale;
+    const auto addEnd = [&](const RS_Vector& tip, double inward, double outward, const QString& name,
+                            bool directional, bool flipped) {
+        if (suppress && directional) {
+            return tip;
+        }
+        // A manual flip reverses this end's automatic direction without changing the stored flag.
+        const bool outside = (fit.arrowsOutside && directional) != (flipped && !useTicks);
+        const auto arrow = registry.createArrowBlock(this, name, tip, outside ? inward : outward, arrowSize);
+        addArrow(arrow.first, dimensionPen);
+        if (LC_LineMath::isMeaningful(obliqueExtent) && registry.isObliqueOrArchArrow(name)) {
+            addDimComponentLine(tip, tip + RS_Vector::polar(obliqueExtent, outward), dimensionPen);
+        }
+        const double inset = outside ? -2.0 : 1.0 - arrow.second;
+        return tip + RS_Vector::polar(inset * arrowSize, inward);
+    };
+    if (showArrow1) {
+        dimensionLine->setStartpoint(addEnd(p1, dimAngle1, dimAngle2, firstName, directional1, isFlipArrow1()));
     }
-    else {
-        flipArrow1 = isFlipArrow1();
-        flipArrow2 = isFlipArrow2();
-        if (flipArrow1) {
-            arrowAngle1 = dimensionLine->getAngle1();
-            RS_Vector dir = RS_Vector::polar(arrowSize * 2, arrowAngle1);
-            dimensionLine->setStartpoint(p1 - dir);
-        }
-        else {
-            arrowAngle1 = dimensionLine->getAngle2();
-        }
-        if (flipArrow2) {
-            arrowAngle2 = dimensionLine->getAngle2();
-            RS_Vector dir = RS_Vector::polar(arrowSize * 2, arrowAngle2);
-            dimensionLine->setEndpoint(p2 - dir);
-        }
-        else {
-            arrowAngle2 = dimensionLine->getAngle1();
-        }
-    }
-
-    LC_DimArrowRegistry dimArrowRegistry;
-    auto arrowStyle = m_dimStyleTransient->arrowhead();
-    bool firstArrowIsObliqueOrArch = false;
-    bool secondArrowIsObliqueOrArch = false;
-    double dimLineOffsetFirst{0.0};
-    double dimLineOffsetSecond{0.0};
-    if (dimtsz < 0.01) {
-        //display arrow
-        if (showArrow1) {
-            auto firstArrowName = arrowStyle->obtainFirstArrowName();
-            auto arrow = dimArrowRegistry.createArrowBlock(this, firstArrowName, p1, arrowAngle1, arrowSize);
-            addArrow(arrow.first, dimensionPen);
-            firstArrowIsObliqueOrArch = dimArrowRegistry.isObliqueOrArchArrow(firstArrowName);
-            RS_Vector firstArrowAdjustmentVector;
-            if (flipArrow1) {
-                dimLineOffsetFirst = (arrow.second * arrowSize) + (3 * arrowSize);
-                firstArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetFirst, dimAngle1);
-            }
-            else {
-                dimLineOffsetFirst = arrow.second * arrowSize;
-                firstArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetFirst, dimAngle1);
-            }
-            dimensionLine->setStartpoint(dimP1 - firstArrowAdjustmentVector);
-        }
-
-        if (showArrow2) {
-            auto secondArrowName = arrowStyle->obtainSecondArrowName();
-            auto arrow = dimArrowRegistry.createArrowBlock(this, secondArrowName, p2, arrowAngle2, arrowSize);
-            addArrow(arrow.first, dimensionPen);
-            secondArrowIsObliqueOrArch = dimArrowRegistry.isObliqueOrArchArrow(secondArrowName);
-            RS_Vector secondArrowAdjustmentVector;
-            if (flipArrow2) {
-                dimLineOffsetSecond = (arrow.second * arrowSize) + (3 * arrowSize);
-                secondArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetSecond, dimAngle1);
-            }
-            else {
-                dimLineOffsetSecond = arrow.second * arrowSize;
-                secondArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetSecond, dimAngle1);
-            }
-            dimensionLine->setEndpoint(dimP2 + secondArrowAdjustmentVector);
-        }
-    }
-    else {
-        if (showArrow1) {
-            // tick 1
-            auto arrow = dimArrowRegistry.createArrowBlock(this,
-                LC_DimArrowRegistry::ArrowInfo::ARROW_TYPE_OBLIQUE, p1, arrowAngle1,arrowSize);
-            addArrow(arrow.first, dimensionPen);
-            firstArrowIsObliqueOrArch = true;
-            dimLineOffsetFirst = arrow.second * arrowSize;
-            RS_Vector firstArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetFirst, dimAngle1);
-            dimensionLine->setEndpoint(dimP2 - firstArrowAdjustmentVector);
-        }
-        if (showArrow2) {
-            // tick 2:
-            auto arrow = dimArrowRegistry.createArrowBlock(this,
-                LC_DimArrowRegistry::ArrowInfo::ARROW_TYPE_OBLIQUE, p2, arrowAngle2,arrowSize);
-            addArrow(arrow.first, dimensionPen);
-            secondArrowIsObliqueOrArch = true;
-            dimLineOffsetSecond = arrow.second * arrowSize;
-            RS_Vector secondArrowAdjustmentVector = RS_Vector::polar(dimLineOffsetSecond, dimAngle1);
-            dimensionLine->setEndpoint(dimP2 + secondArrowAdjustmentVector);
-        }
-    }
-
-    // draw extent dim line for oblique arrow type, if any
-    double obliqueExtent = m_dimStyleTransient->dimensionLine()->distanceBeyondExtLinesForObliqueStroke();
-    if (LC_LineMath::isMeaningful(obliqueExtent)) {
-        RS_Vector extOffsetVector{false};
-        obliqueExtent = obliqueExtent * dimscale;
-        if (firstArrowIsObliqueOrArch) {
-            extOffsetVector = RS_Vector::polar(obliqueExtent, dimAngle1);
-            addDimComponentLine(p1, p1 - extOffsetVector, dimensionPen);
-        }
-
-        if (secondArrowIsObliqueOrArch) {
-            if (!extOffsetVector.valid) {
-                extOffsetVector = RS_Vector::polar(obliqueExtent, dimAngle1);
-            }
-            addDimComponentLine(p2, p2 + extOffsetVector, dimensionPen);
-        }
+    if (showArrow2) {
+        dimensionLine->setEndpoint(addEnd(p2, dimAngle2, dimAngle1, secondName, directional2, isFlipArrow2()));
     }
 }
 
