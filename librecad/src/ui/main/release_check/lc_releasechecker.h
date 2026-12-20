@@ -104,6 +104,7 @@ public:
     /** Whether the Microsoft Store installed this copy and so updates it;
      *  other MSIX installs report another package origin. */
     static bool runsFromStorePackage();
+    static bool shouldCheckOnStartup(bool setupAccepted, bool fromStore = runsFromStorePackage());
     void checkForNewVersion(bool forceCheck = false);
     const LC_ReleaseInfo &getLatestRelease() const;
     const LC_ReleaseInfo &getLatestPreRelease() const;

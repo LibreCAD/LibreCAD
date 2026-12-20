@@ -60,6 +60,7 @@
 #include "main.h"
 
 #include "lc_iconcolorsoptions.h"
+#include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
 #include "qg_dlginitial.h"
 #include "rs_debug.h"
@@ -584,19 +585,12 @@ int main(int argc, char** argv) {
         splash.release();
     }
 
-    LC_GROUP("Startup");
-    {
-        // fixme - sand - files - add support of command line flag to suppress version check (may be useful for automation)!
-        const bool checkForNewVersion = LC_GET_BOOL("CheckForNewVersions", true);
-        if (setupAccepted && checkForNewVersion) {
-            appWin.checkForNewVersion();
-        }
-
-        if (first_load){
-            LC_SET("FirstLoad", false);
-        }
+    if (LC_ReleaseChecker::shouldCheckOnStartup(setupAccepted)) {
+        appWin.checkForNewVersion();
     }
-    LC_GROUP_END();
+    if (first_load) {
+        LC_SET_ONE("Startup", "FirstLoad", false);
+    }
 
     return execApplication(app);
 #    endif

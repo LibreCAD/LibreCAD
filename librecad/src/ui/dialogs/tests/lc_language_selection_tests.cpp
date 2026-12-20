@@ -70,7 +70,7 @@ public:
 private:
     const QLocale m_locale;
     const QStringList m_keys{"Paths/Translations", "Appearance/Language",
-                             "Appearance/LanguageCmd", "Defaults/Unit"};
+                             "Appearance/LanguageCmd", "Defaults/Unit", "Startup/CheckForNewVersions"};
     QVariantList m_values;
 };
 
@@ -134,8 +134,7 @@ TEST_CASE("Welcome dialog preselects and saves a listed language", "[gui][langua
 TEST_CASE("Welcome shares the startup version check with Preferences", "[gui][startup][issue2394]") {
     REQUIRE(lc::test::application() != nullptr);
     LanguageFixture fixture;
-    lc::test::SettingGuard check(RS_SETTINGS, "Startup", "CheckForNewVersions");
-    check.set(true);
+    LC_SET_ONE("Startup", "CheckForNewVersions", true);
     QG_DlgInitial dialog;
     auto* choice = dialog.findChild<QCheckBox*>("cbCheckNewVersion");
     REQUIRE(choice != nullptr);
@@ -189,4 +188,60 @@ TEST_CASE("A canonical language code loads the catalog of its language", "[trans
 
     RS_SYSTEM->loadTranslation("en_US", "en_US");
     CHECK(QCoreApplication::translate("QG_DlgInitial", "Welcome") == "Welcome");
+}
+
+TEST_CASE("Fresh desktop profiles stay opted out across Welcome and restart", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    {
+        auto group = RS_SETTINGS->beginGroupGuard("Startup");
+        RS_SETTINGS->remove("CheckForNewVersions");
+    }
+    QG_DlgInitial welcome;
+    auto* choice = welcome.findChild<QCheckBox*>("cbCheckNewVersion");
+    REQUIRE(choice);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        CHECK(choice->isHidden());
+        welcome.ok();
+        CHECK_FALSE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+        return;
+    }
+    CHECK_FALSE(choice->isChecked());
+    bool enabled = false;
+    SECTION("Accepting the default") {
+        welcome.ok();
+    }
+    SECTION("Dismissing an unsaved change") {
+        choice->setChecked(true);
+        welcome.reject();
+    }
+    SECTION("Opting in") {
+        enabled = true;
+        choice->setChecked(true);
+        welcome.ok();
+    }
+    // Read the backing store directly. A cached default alone cannot survive a restart.
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(welcome.result() == QDialog::Accepted, false) == enabled);
+    REQUIRE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+    CHECK(RS_SETTINGS->getSettings()->value("Startup/CheckForNewVersions").toBool() == enabled);
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false) == enabled);
+    QG_DlgOptionsGeneral preferences;
+    CHECK(preferences.cbCheckNewVersion->isChecked() == enabled);
+}
+
+TEST_CASE("Automatic release checks respect prior choices, dismissal and Store updates", "[startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    lc::test::SettingGuard check(RS_SETTINGS, "Startup", "CheckForNewVersions");
+    {
+        auto group = RS_SETTINGS->beginGroupGuard("Startup");
+        RS_SETTINGS->remove("CheckForNewVersions");
+    }
+    // Established profiles skip Welcome and historically default to checking.
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+    check.set(false);
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+    check.set(true);
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(false, false));
+    CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(true, true));
+    CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
 }

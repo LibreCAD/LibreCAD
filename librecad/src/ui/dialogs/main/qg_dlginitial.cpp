@@ -26,6 +26,7 @@
 #include "qg_dlginitial.h"
 
 #include <QLocale>
+#include <QSettings>
 
 #include "lc_releasechecker.h"
 #include "rs_settings.h"
@@ -59,8 +60,16 @@ void QG_DlgInitial::languageChange(){
 }
 
 void QG_DlgInitial::init() const {
-    cbCheckNewVersion->setVisible(!LC_ReleaseChecker::runsFromStorePackage());
-    cbCheckNewVersion->setChecked(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true));
+    const bool fromStore = LC_ReleaseChecker::runsFromStorePackage();
+    cbCheckNewVersion->setVisible(!fromStore);
+    if (!fromStore) {
+        // FirstLoad is cleared even if Welcome is dismissed. Persist the opt-out
+        // before reading the setting, since RS_Settings also caches read defaults.
+        if (!RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions")) {
+            LC_SET_ONE("Startup", "CheckForNewVersions", false);
+        }
+        cbCheckNewVersion->setChecked(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", false));
+    }
 
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
