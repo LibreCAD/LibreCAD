@@ -128,6 +128,11 @@ bool LC_ReleaseChecker::runsFromStorePackage() {
 #endif
 }
 
+bool LC_ReleaseChecker::shouldCheckOnStartup(bool setupAccepted, bool fromStore) {
+    // Established profiles without a saved preference retain the historical default.
+    return setupAccepted && !fromStore && LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", true);
+}
+
 LC_ReleaseInfo LC_ReleaseChecker::getOwnReleaseInfo(const QString& tagName, const bool preRelease) const {
     constexpr bool draft = false;
     const LC_TagInfo ownTagInfo = parseTagInfo(tagName);

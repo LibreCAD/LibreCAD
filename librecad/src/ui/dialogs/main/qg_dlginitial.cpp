@@ -25,8 +25,11 @@
 **********************************************************************/
 #include "qg_dlginitial.h"
 
+#include <QLayout>
 #include <QLocale>
+#include <QSettings>
 
+#include "lc_releasechecker.h"
 #include "rs_settings.h"
 #include "rs_system.h"
 #include "rs_units.h"
@@ -49,6 +52,12 @@ QG_DlgInitial::QG_DlgInitial(QWidget* parent, const bool modal, const Qt::Window
 QG_DlgInitial::~QG_DlgInitial() {
 }
 
+void QG_DlgInitial::showEvent(QShowEvent* event) {
+    // Measure the wrapped instructions after the font, logo and visible rows are set.
+    setMinimumHeight(qMax(minimumHeight(), layout()->totalHeightForWidth(width())));
+    QDialog::showEvent(event);
+}
+
 /*
  *  Sets the strings of the subwidgets using the current
  *  language.
@@ -58,6 +67,17 @@ void QG_DlgInitial::languageChange(){
 }
 
 void QG_DlgInitial::init() const {
+    const bool fromStore = LC_ReleaseChecker::runsFromStorePackage();
+    cbCheckNewVersion->setVisible(!fromStore);
+    if (!fromStore) {
+        // FirstLoad is cleared even if Welcome is dismissed. Persist the opt-out
+        // before reading the setting, since RS_Settings also caches read defaults.
+        if (!RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions")) {
+            LC_SET_ONE("Startup", "CheckForNewVersions", false);
+        }
+        cbCheckNewVersion->setChecked(LC_GET_ONE_BOOL("Startup", "CheckForNewVersions", false));
+    }
+
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     QStringList listed;
@@ -111,5 +131,8 @@ void QG_DlgInitial::ok() {
 
     LC_SET_ONE("Defaults", "Unit", cbUnit->currentText());
 
+    if (!cbCheckNewVersion->isHidden()) {
+        LC_SET_ONE("Startup", "CheckForNewVersions", cbCheckNewVersion->isChecked());
+    }
     accept();
 }
