@@ -37,6 +37,8 @@ public slots:
     void setText( const QString & t ) const;
     void setPixmap( const QPixmap & p ) const;
     void ok();
+protected:
+    void showEvent(QShowEvent* event) override;
 protected slots:
     void languageChange();
 private:

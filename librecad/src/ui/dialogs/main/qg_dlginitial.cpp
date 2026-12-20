@@ -25,6 +25,7 @@
 **********************************************************************/
 #include "qg_dlginitial.h"
 
+#include <QLayout>
 #include <QLocale>
 #include <QSettings>
 
@@ -49,6 +50,12 @@ QG_DlgInitial::QG_DlgInitial(QWidget* parent, const bool modal, const Qt::Window
 }
 
 QG_DlgInitial::~QG_DlgInitial() {
+}
+
+void QG_DlgInitial::showEvent(QShowEvent* event) {
+    // Measure the wrapped instructions after the font, logo and visible rows are set.
+    setMinimumHeight(qMax(minimumHeight(), layout()->totalHeightForWidth(width())));
+    QDialog::showEvent(event);
 }
 
 /*

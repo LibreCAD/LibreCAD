@@ -10,9 +10,18 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QCoreApplication>
+#include <QDialogButtonBox>
+#include <QFont>
+#include <QLabel>
 #include <QLocale>
+#include <QPixmap>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QPushButton>
 #include <QSettings>
 #include <QStringList>
+#include <QTemporaryDir>
+#include <QTimer>
 #include <QVariant>
 
 #include <utility>
@@ -244,4 +253,83 @@ TEST_CASE("Automatic release checks respect prior choices, dismissal and Store u
     CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(false, false));
     CHECK_FALSE(LC_ReleaseChecker::shouldCheckOnStartup(true, true));
     CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true, false));
+}
+
+TEST_CASE("Welcome leaves room for the instructions at large font sizes", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    LanguageFixture fixture;
+    LanguageFixture::listShippedCatalogs();
+    QG_DlgInitial welcome;
+    QFont font = welcome.font();
+    font.setPixelSize(24);
+    welcome.setFont(font);
+    // The offscreen test target does not bundle the application's intro image.
+    QPixmap logo(73, 335);
+    logo.fill(Qt::transparent);
+    welcome.setPixmap(logo);
+    welcome.show();
+    auto* text = welcome.findChild<QLabel*>("lWelcome");
+    REQUIRE(text);
+    REQUIRE(text->hasHeightForWidth());
+    CHECK(text->height() >= text->heightForWidth(text->width()));
+}
+
+TEST_CASE("Welcome remembers the update decision in a new process", "[gui][startup][issue2394]") {
+    REQUIRE(lc::test::application() != nullptr);
+    if (LC_ReleaseChecker::runsFromStorePackage()) {
+        return;
+    }
+    for (const auto& action : {QStringLiteral("dismiss"), QStringLiteral("enable")}) {
+        QTemporaryDir profile;
+        REQUIRE(profile.isValid());
+        for (const auto& phase : {QStringLiteral("welcome"), QStringLiteral("restart")}) {
+            INFO(action.toStdString() << " / " << phase.toStdString());
+            auto env = QProcessEnvironment::systemEnvironment();
+            env.insert("LC_TEST_WELCOME_PROFILE", profile.path());
+            env.insert("LC_TEST_WELCOME_ACTION", action);
+            env.insert("LC_TEST_WELCOME_PHASE", phase);
+            QProcess child;
+            child.setProcessEnvironment(env);
+            child.setProcessChannelMode(QProcess::MergedChannels);
+            child.start(QCoreApplication::applicationFilePath(), {QStringLiteral("[welcome_restart_probe]")});
+            const bool finished = child.waitForFinished(30000);
+            INFO(child.readAllStandardOutput().toStdString());
+            REQUIRE(finished);
+            REQUIRE(child.exitStatus() == QProcess::NormalExit);
+            REQUIRE(child.exitCode() == 0);
+        }
+    }
+}
+
+// Only these two invocations share settings. The parent owns the temporary profile.
+TEST_CASE("Welcome restart probe", "[.][welcome_restart_probe]") {
+    const auto profile = qEnvironmentVariable("LC_TEST_WELCOME_PROFILE");
+    if (profile.isEmpty()) {
+        return;
+    }
+    REQUIRE(lc::test::application() != nullptr);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, profile);
+    RS_Settings::init("LibreCAD", "Welcome-tests");
+    const bool enable = qEnvironmentVariable("LC_TEST_WELCOME_ACTION") == "enable";
+    if (qEnvironmentVariable("LC_TEST_WELCOME_PHASE") == "welcome") {
+        QG_DlgInitial welcome;
+        auto* choice = welcome.findChild<QCheckBox*>("cbCheckNewVersion");
+        REQUIRE(choice);
+        REQUIRE_FALSE(choice->isChecked());
+        choice->setChecked(true);
+        if (enable) {
+            auto* ok = welcome.buttonBox->button(QDialogButtonBox::Ok);
+            REQUIRE(ok);
+            QTimer::singleShot(0, ok, &QPushButton::click);
+        }
+        else {
+            QTimer::singleShot(0, &welcome, &QDialog::close);
+        }
+        REQUIRE(welcome.exec() == (enable ? QDialog::Accepted : QDialog::Rejected));
+        RS_SETTINGS->getSettings()->sync();
+        REQUIRE(RS_SETTINGS->getSettings()->status() == QSettings::NoError);
+    } else {
+        REQUIRE(RS_SETTINGS->getSettings()->contains("Startup/CheckForNewVersions"));
+        CHECK(LC_ReleaseChecker::shouldCheckOnStartup(true) == enable);
+    }
 }
