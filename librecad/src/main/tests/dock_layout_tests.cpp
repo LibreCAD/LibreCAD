@@ -695,6 +695,30 @@ private slots:
     {
         isolatedLayout();
         auto* dock = addDock("tall_panel", QSize(150, 460));
+        dock->setMinimumHeight(qApp->primaryScreen()->availableGeometry().height() + 1);
+        settle();
+        QVERIFY(dock->isHidden());
+
+        // A rejected dock restore can resize the widget even when the native
+        // window stays put. The window manager's reply then triggers another fit.
+        struct ResizeCounter : QObject {
+            int count = 0;
+            bool eventFilter(QObject*, QEvent* event) override
+            {
+                if (event->type() == QEvent::Resize) ++count;
+                return false;
+            }
+        } resizes;
+        window->installEventFilter(&resizes);
+        const int height = window->height() - 3;
+        window->resize(window->width(), height);
+        settle();
+        QCOMPARE(resizes.count, 1);
+        QCOMPARE(window->height(), height);
+        QVERIFY(dock->isHidden());
+        QVERIFY(window->requestedDockVisibility.value(dock->objectName()));
+
+        dock->setMinimumHeight(0);
         window->resize(760, 550);
         settle();
         QVERIFY(!dock->isHidden());
@@ -703,19 +727,6 @@ private slots:
         settle();
         QCOMPARE(window->height(), 430);
         QVERIFY(dock->isHidden());
-        QVERIFY(window->requestedDockVisibility.value(dock->objectName()));
-
-        // A restore attempt on a width change must not enlarge the window.
-        QSignalSpy heightChanges(window->windowHandle(), &QWindow::heightChanged);
-        window->resize(770, 430);
-        settle();
-        QCOMPARE(heightChanges.count(), 0);
-        QCOMPARE(window->height(), 430);
-        QVERIFY(dock->isHidden());
-
-        window->resize(770, 550);
-        settle();
-        QVERIFY(!dock->isHidden());
     }
 
     void maximizedWindowFitsTallDock()
