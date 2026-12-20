@@ -3980,7 +3980,7 @@ if (BUILD_TESTS)
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS hatch TIMEOUT 300)
         add_test(NAME librecad_dimension_clipboard_tests
-            COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard]" --reporter compact)
+            COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard],[dimension]" --reporter compact)
         set_tests_properties(librecad_dimension_clipboard_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
