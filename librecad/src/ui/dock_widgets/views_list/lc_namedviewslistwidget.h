@@ -52,7 +52,7 @@ public:
     void viewsListDestroyed() override;
     void setGraphicView(RS_GraphicView* gv) override;
     void reload();
-    void restoreView(int index);
+    void restoreView(int number);
     void restoreView(const QString &name);
     void restoreSelectedView();
     void fillViewsList(QList<LC_View *> &list) const;
@@ -105,8 +105,6 @@ private:
     void renameExistingView(LC_View *selectedView);
     void updateButtonsState() const;
     void selectView(const LC_View *view) const;
-    int getSingleSelectedRow() const;
-    void restoreSingleSelectedRow(bool restoreSelectionIfPossible, int selectedRow) const;
 };
 
 #endif
