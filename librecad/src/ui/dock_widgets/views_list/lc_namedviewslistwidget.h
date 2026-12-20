@@ -105,8 +105,6 @@ private:
     void renameExistingView(LC_View *selectedView);
     void updateButtonsState() const;
     void selectView(const LC_View *view) const;
-    int getSingleSelectedRow() const;
-    void restoreSingleSelectedRow(bool restoreSelectionIfPossible, int selectedRow) const;
 };
 
 #endif

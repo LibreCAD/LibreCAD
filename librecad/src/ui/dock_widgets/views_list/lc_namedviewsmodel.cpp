@@ -22,6 +22,8 @@
 
 #include "lc_namedviewsmodel.h"
 
+#include <algorithm>
+
 #include "lc_namedviewslistoptions.h"
 #include "lc_ucslist.h"
 #include "lc_viewslist.h"
@@ -46,7 +48,6 @@ LC_NamedViewsModel::~LC_NamedViewsModel() {
 
 void LC_NamedViewsModel::setViewsList(LC_ViewList* viewsList, LC_Formatter* formatter) {
     m_formatter = formatter;
-    this->m_viewsList = viewsList;
     beginResetModel();
 
     qDeleteAll(m_views);
@@ -56,6 +57,19 @@ void LC_NamedViewsModel::setViewsList(LC_ViewList* viewsList, LC_Formatter* form
             LC_View* view = viewsList->at(i);
             ViewItem* item = createViewItem(view);
             m_views.append(item);
+        }
+        if (m_options->sortByName) {
+            // Sort the dock rows only, leaving the drawing's VIEW table in its original order.
+            std::stable_sort(m_views.begin(), m_views.end(), [](const ViewItem* a, const ViewItem* b) {
+                const auto& left = a->displayName;
+                const auto& right = b->displayName;
+                const bool leftNumber = !left.isEmpty() && left.front().isDigit();
+                const bool rightNumber = !right.isEmpty() && right.front().isDigit();
+                if (leftNumber != rightNumber) {
+                    return leftNumber;
+                }
+                return left.compare(right, Qt::CaseInsensitive) < 0;
+            });
         }
     }
 
@@ -263,10 +277,9 @@ QIcon LC_NamedViewsModel::getGridTypeIcon(const LC_View* view) const {
 
 QModelIndex LC_NamedViewsModel::getIndexForView(const LC_View* view) const {
     if (view != nullptr) {
-        for (unsigned int i = 0; i < m_viewsList->count(); i++) {
-            const LC_View* v = m_viewsList->at(i);
-            if (v == view) {
-                return createIndex(i, 0, view);
+        for (int i = 0; i < m_views.size(); ++i) {
+            if (m_views.at(i)->view == view) {
+                return index(i, 0);
             }
         }
     }

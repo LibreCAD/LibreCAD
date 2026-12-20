@@ -98,3 +98,36 @@ TEST_CASE("LC_NamedViewsModel rows follow the views list across refreshes", "[vi
     list.remove(unnamed);
     CHECK(list.isEmpty());
 }
+
+TEST_CASE("Named views can be sorted without changing the drawing order", "[views][model][issue1993]") {
+    lc::test::application();
+    LC_NamedViewsListOptions options;
+    LC_Formatter formatter(nullptr);
+    LC_ViewList list;
+    auto* zoo = addView(list, "Zoo", 0.0);
+    auto* apple = addView(list, "apple", 10.0);
+    auto* detail = addView(list, "01 Detail", 20.0);
+    LC_NamedViewsModel model(&options);
+    auto rows = [&]() {
+        model.setViewsList(&list, &formatter);
+        QList<LC_View*> result;
+        model.fillViewsList(result);
+        return result;
+    };
+
+    CHECK(rows() == QList<LC_View*>{zoo, apple, detail});
+    options.sortByName = true;
+    CHECK(rows() == QList<LC_View*>{detail, apple, zoo});
+    CHECK(model.getIndexForView(zoo).row() == 2);
+    CHECK(model.getItemForIndex(model.index(0, 0)) == detail);
+    CHECK(list.at(0) == zoo);
+
+    auto* arch = addView(list, "Architectural", 30.0);
+    CHECK(rows() == QList<LC_View*>{detail, apple, arch, zoo});
+    list.rename(zoo, "02 Zoo");
+    CHECK(rows() == QList<LC_View*>{detail, zoo, apple, arch});
+    CHECK(model.getIndexForView(zoo).row() == 1);
+
+    options.sortByName = false;
+    CHECK(rows() == QList<LC_View*>{zoo, apple, detail, arch});
+}
