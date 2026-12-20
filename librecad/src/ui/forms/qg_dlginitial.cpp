@@ -25,6 +25,8 @@
 **********************************************************************/
 #include "qg_dlginitial.h"
 
+#include <QLayout>
+
 #include "lc_releasechecker.h"
 #include "rs_system.h"
 #include "rs_settings.h"
@@ -44,6 +46,13 @@ QG_DlgInitial::QG_DlgInitial(QWidget* parent, bool modal, Qt::WindowFlags fl)
     setupUi(this);
 
     init();
+}
+
+void QG_DlgInitial::showEvent(QShowEvent* event)
+{
+    // Measure wrapped instructions after the font, logo and visible rows are set.
+    setMinimumHeight(qMax(minimumHeight(), layout()->totalHeightForWidth(width())));
+    QDialog::showEvent(event);
 }
 
 /*
