@@ -243,6 +243,11 @@ QPair<QString, QString> LC_AppWindowDialogsInvoker::showExportFileSelectionDialo
     return {"", ""};
 }
 
+QString LC_AppWindowDialogsInvoker::requestTemplateFileName() const {
+    QG_FileDialog dlg(m_appWin, {}, QG_FileDialog::TemplateFile);
+    return dlg.getOpenFile();
+}
+
 QPair<QString, RS2::FormatType> LC_AppWindowDialogsInvoker::requestDrawingFileName(const RS2::FormatType format) const {
     QG_FileDialog dlg(m_appWin);
     RS2::FormatType type = format;

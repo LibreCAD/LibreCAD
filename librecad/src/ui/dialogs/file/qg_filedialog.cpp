@@ -113,7 +113,7 @@ RS2::FormatType QG_FileDialog::getType(const QString& filter) const {
 }
 
 QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
-    : QFileDialog(parent, f) {
+    : QFileDialog(parent, f), m_fileType(type) {
     // obsolete:
     //    check if system are linux+KDE to use QFileDialog instead "native" FileDialog
     //    KDE returns the first filter that match the pattern "*.dxf" instead the selected
@@ -145,6 +145,9 @@ QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
     fShp = tr("ESRI Shapefile %1").arg("(*.shp)");
     fDxf1 = tr("QCad 1.x file %1").arg("(*.dxf)");
     switch (type) {
+        case TemplateFile:
+            m_name = tr("Template", "drawing template");
+            break;
         case BlockFile:
             m_name = tr("Block", "block file");
             break;
@@ -154,13 +157,21 @@ QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
 }
 
 QString QG_FileDialog::getOpenFile(RS2::FormatType* type) {
-    //    bool fileAccepted = false;
     setAcceptMode(QFileDialog::AcceptOpen);
-    // read default settings:
-    LC_GROUP("Paths");
-    const QString defDir = LC_GET_STR("Open", RS_SYSTEM->getHomeDir());
-    const QString openFilter = LC_GET_STR("OpenFilter", fDxfrw);
-    LC_GROUP_END();
+    const bool isTemplate = m_fileType == TemplateFile;
+    const QString directoryKey = isTemplate ? "OpenTemplate" : "Open";
+    const QString filterKey = isTemplate ? "OpenTemplateFilter" : "OpenFilter";
+
+    // RS_Settings caches defaults and skips writes equal to them. Apply the
+    // drawing folder fallback only after reading the saved template folder.
+    QString defDir = LC_GET_ONE_STR("Paths", "Open", RS_SYSTEM->getHomeDir());
+    if (isTemplate) {
+        const QString folder = LC_GET_ONE_STR("Paths", directoryKey, {});
+        if (!folder.isEmpty() && QDir(folder).exists()) {
+            defDir = folder;
+        }
+    }
+    const QString openFilter = LC_GET_ONE_STR("Paths", filterKey, {});
 
     RS_DEBUG->print("defDir: %s", defDir.toLatin1().data());
     QString fn = "";
@@ -175,7 +186,7 @@ QString QG_FileDialog::getOpenFile(RS2::FormatType* type) {
     setNameFilters(filters);
     setDirectory(defDir);
     setFileMode(QFileDialog::ExistingFile);
-    selectNameFilter(openFilter);
+    selectNameFilter(filters.contains(openFilter) ? openFilter : fDxfrw);
     m_type = RS2::FormatDXFRW;
     RS_DEBUG->print("defFilter: %s", fDxfrw.toLatin1().data());
 
@@ -200,11 +211,8 @@ QString QG_FileDialog::getOpenFile(RS2::FormatType* type) {
         }
 
         // store new default settings:
-        LC_GROUP_GUARD("Paths");
-        {
-            LC_SET("Open", QFileInfo(fn).absolutePath());
-            LC_SET("OpenFilter", selectedNameFilter());
-        }
+        LC_SET_ONE("Paths", directoryKey, QFileInfo(fn).absolutePath());
+        LC_SET_ONE("Paths", filterKey, selectedNameFilter());
     }
 
     RS_DEBUG->print("QG_FileDialog::getOpenFileName: fileName: %s", fn.toLatin1().data());

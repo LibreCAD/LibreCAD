@@ -818,10 +818,11 @@ void QG_DlgOptionsGeneral::setRestartNeeded(){
 }
 
 void QG_DlgOptionsGeneral::setTemplateFile(){
-    RS2::FormatType type = RS2::FormatDXFRW;
-    QG_FileDialog dlg(this);
-    const QString fileName = dlg.getOpenFile(&type);
-    leTemplate->setText(fileName);
+    QG_FileDialog dlg(this, {}, QG_FileDialog::TemplateFile);
+    const QString fileName = dlg.getOpenFile();
+    if (!fileName.isEmpty()) {
+        leTemplate->setText(fileName);
+    }
 }
 
 void QG_DlgOptionsGeneral::updateMainWindowTitle(bool showVersionInTitle) {

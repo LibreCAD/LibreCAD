@@ -1698,7 +1698,7 @@ void QC_ApplicationWindow::slotFileNewFromDefaultTemplate() {
 }
 
 void QC_ApplicationWindow::slotFileNewFromTemplate() {
-    const QString fileName = m_dlgHelpr->requestDrawingFileName().first;
+    const QString fileName = m_dlgHelpr->requestTemplateFileName();
     if (fileName.isEmpty()) {
         showStatusMessage(tr("Select Template aborted"), 2000);
         return;
