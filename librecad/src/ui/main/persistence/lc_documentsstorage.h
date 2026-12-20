@@ -38,7 +38,7 @@ class LC_DocumentsStorage: public QObject{
 public:
     LC_DocumentsStorage();
     bool saveDocument(RS_Document *document,RS_GraphicView * graphicView, bool &cancelled);
-    bool saveBlockAs(RS_Graphic* block, const QString& fileName);
+    bool saveBlockAs(RS_Graphic* block, const QString& fileName, RS2::FormatType format = RS2::FormatDXFRW);
     bool autoSaveDocument(RS_Document *document,RS_GraphicView * graphicView, QString& autosaveFileName);
     bool saveDocumentAs(const RS_Document *document,RS_GraphicView * graphicView, bool &cancelled);
     bool exportGraphics(RS_Graphic *graphic,const QString &fileName, RS2::FormatType formatType);
@@ -50,6 +50,8 @@ public:
 protected:
     bool doSaveGraphicAs(RS_Graphic* graphic, RS_GraphicView *graphicView, bool &cancelled, const QString& currentFileName = "",
                          RS2::FormatType preferredType = RS2::FormatUnknown);
+    virtual bool confirmLayerNames(const QString& details, bool blocked);
+    bool checkLayerNames(RS_Graphic& graphic, RS2::FormatType type);
     /** Asks for the name and format to save a drawing as; see LC_FileDialogService::getFileDetails(). */
     virtual LC_FileDialogService::FileDialogResult askSaveFileDetails(const QString& currentFileName,
                                                                       RS2::FormatType preferredType);

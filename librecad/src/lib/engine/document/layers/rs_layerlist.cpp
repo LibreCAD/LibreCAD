@@ -33,6 +33,7 @@
 #include <QSet>
 #include <QtAlgorithms>
 
+#include "lc_layerreferences.h"
 #include "rs_debug.h"
 #include "rs_layer.h"
 #include "rs_layerlistlistener.h"
@@ -50,7 +51,7 @@ QString nameKey(const QString& name) {
 /**
  * Default constructor.
  */
-RS_LayerList::RS_LayerList() {
+RS_LayerList::RS_LayerList(RS_Graphic* graphic) : m_graphic(graphic) {
     m_activeLayer = nullptr;
     setModified(false);
 }
@@ -371,6 +372,106 @@ RS_Layer* RS_LayerList::handOverCurrentLayer() {
     return replacement;
 }
 
+namespace {
+using LayerRenames = std::map<std::string, std::string>;
+
+const std::string* replacement(const DRW_Variant* value, const LayerRenames& names) {
+    if (!LC_LayerReferences::isName(value)) {
+        return nullptr;
+    }
+    auto it = names.find(nameKey(QString::fromStdString(*value->content.s)).toStdString());
+    return it == names.end() ? nullptr : &it->second;
+}
+
+void renameReferences(RS_Graphic& graphic, const LayerRenames& names) {
+    LC_LayerReferences::visit(graphic, true, [&](RS_Entity& entity) {
+        auto data = entity.getDrwExtData();
+        bool changed = false;
+        for (auto& value : data) {
+            if (const auto* name = replacement(value.get(), names)) {
+                // Copies in the clipboard or another drawing can share this value.
+                value = std::make_shared<DRW_Variant>(1003, *name, true);
+                changed = true;
+            }
+        }
+        if (changed) {
+            entity.setDrwExtData(std::move(data));
+        }
+    });
+}
+} // namespace
+
+void LC_DwgAdvancedMetadata::renameLayers(const LayerRenames& names) {
+    // Move table records simultaneously, so A -> B, B -> C keeps both records.
+    decltype(m_layerTableEntries) renamed;
+    for (auto it = m_layerTableEntries.begin(); it != m_layerTableEntries.end();) {
+        const auto key = nameKey(QString::fromStdString(it->first)).toStdString();
+        auto change = names.find(key);
+        if (change == names.end()) {
+            ++it;
+            continue;
+        }
+        auto node = m_layerTableEntries.extract(it++);
+        node.key() = change->second;
+        node.mapped().name = change->second;
+        renamed.insert(std::move(node));
+    }
+    for (const auto& change : names) {
+        m_layerTableEntries.erase(change.second); // stale record of a deleted destination
+    }
+    m_layerTableEntries.merge(renamed);
+
+    auto update = [&](auto& records) {
+        for (auto& entry : records) {
+            for (auto* value : entry.second.extData) {
+                if (const auto* name = replacement(value, names)) {
+                    *value = DRW_Variant(1003, *name, true);
+                }
+            }
+        }
+    };
+    update(m_layerTableEntries);
+    update(m_lineTypeTableEntries);
+    update(m_textStyleTableEntries);
+    update(m_dimStyleTableEntries);
+    update(m_appIdTableEntries);
+    update(m_vportTableEntries);
+}
+
+bool RS_LayerList::renameLayers(const QHash<RS_Layer*, QString>& names) {
+    LayerRenames changes;
+    QSet<QString> destinations;
+    for (auto it = names.cbegin(); it != names.cend(); ++it) {
+        auto* layer = it.key();
+        if (!m_layerSet.contains(layer)) {
+            return false;
+        }
+        // Use the same normalization as find(). A destination may be in use
+        // only if its current owner moves elsewhere in this batch.
+        const auto key = nameKey(it.value());
+        auto* existing = find(key);
+        if (destinations.contains(key) || (existing && !names.contains(existing))) {
+            return false;
+        }
+        destinations.insert(key);
+        if (layer->getName() != it.value()) {
+            changes.emplace(nameKey(layer->getName()).toStdString(), it.value().toStdString());
+        }
+    }
+    if (changes.empty()) {
+        return false;
+    }
+    for (auto it = names.cbegin(); it != names.cend(); ++it) {
+        it.key()->setName(it.value());
+    }
+    if (m_graphic) {
+        renameReferences(*m_graphic, changes);
+        m_graphic->dwgAdvancedMetadata().renameLayers(changes);
+    }
+    setModified(true);
+    return true;
+}
+
 /**
  * Changes a layer's attributes. The attributes of layer 'layer'
  * are copied from layer 'source'.
@@ -378,6 +479,9 @@ RS_Layer* RS_LayerList::handOverCurrentLayer() {
  */
 void RS_LayerList::edit(RS_Layer* layer, const RS_Layer& source) {
     if (layer == nullptr) {
+        return;
+    }
+    if (layer->getName() != source.getName() && !renameLayers({{layer, source.getName()}})) {
         return;
     }
     *layer = source;
