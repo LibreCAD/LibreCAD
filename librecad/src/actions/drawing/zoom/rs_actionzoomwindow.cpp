@@ -26,6 +26,10 @@
 
 #include "rs_actionzoomwindow.h"
 
+#include <cmath>
+#include <optional>
+
+#include <QKeyEvent>
 #include <QMouseEvent>
 
 #include "lc_graphicviewport.h"
@@ -33,7 +37,8 @@
 #include "rs_preview.h"
 
 struct RS_ActionZoomWindow::ActionData {
-    RS_Vector ucsV1;
+    bool snapping{false};
+    std::optional<QPointF> cursor;
     RS_Vector v1;
     RS_Vector v2;
 };
@@ -58,27 +63,73 @@ void RS_ActionZoomWindow::init(const int status) {
 
     RS_PreviewActionInterface::init(status);
     m_actionData.reset(new ActionData{});
-    //deleteSnapper();
-    // snapMode.clear();
-    // snapMode.restriction = RS2::RestrictNothing;
+    deleteSnapper();
+}
+
+bool RS_ActionZoomWindow::isSnapExpected() {
+    return m_actionData && m_actionData->snapping;
+}
+
+RS_Vector RS_ActionZoomWindow::windowCorner(QMouseEvent* event) {
+    m_actionData->cursor = event->position();
+    const bool snapping = isControl(event);
+    if (m_actionData->snapping && !snapping) {
+        deleteInfoCursor();
+    }
+    m_actionData->snapping = snapping;
+    if (m_actionData->snapping) {
+        return snapPoint(event);
+    }
+    deleteSnapper();
+    return snapFree(event);
+}
+
+void RS_ActionZoomWindow::keyPressEvent(QKeyEvent* e) {
+    RS_PreviewActionInterface::keyPressEvent(e);
+    refreshSnap(e);
+}
+
+void RS_ActionZoomWindow::keyReleaseEvent(QKeyEvent* e) {
+    RS_PreviewActionInterface::keyReleaseEvent(e);
+    refreshSnap(e);
+}
+
+void RS_ActionZoomWindow::refreshSnap(QKeyEvent* event) {
+    if (!m_actionData->cursor || event->isAutoRepeat() ||
+        (event->key() != Qt::Key_Control && event->key() != Qt::Key_Meta)) {
+        return;
+    }
+
+    // The pointer can stay still while either of the two snap modifiers changes.
+    auto modifiers = event->modifiers();
+    const auto key = event->key() == Qt::Key_Control ? Qt::ControlModifier : Qt::MetaModifier;
+    modifiers.setFlag(key, event->type() == QEvent::KeyPress);
+    const auto pos = *m_actionData->cursor;
+    const auto buttons = getStatus() == SetSecondCorner ? Qt::LeftButton : Qt::NoButton;
+    QMouseEvent move(QEvent::MouseMove, pos, pos, Qt::NoButton, buttons, modifiers);
+    if (isControl(&move) != m_actionData->snapping) {
+        mouseMoveEvent(&move);
+    }
 }
 
 void RS_ActionZoomWindow::doTrigger() {
     RS_DEBUG->print("RS_ActionZoomWindow::trigger()");
     if (m_actionData->v1.valid && m_actionData->v2.valid) {
-        if (m_viewport->toGuiDX(m_actionData->v1.distanceTo(m_actionData->v2)) > 5) {
-            const RS_Vector point1 = toUCS(m_actionData->v1);
-            const RS_Vector point2 = toUCS(m_actionData->v2);
+        // Use the same axes as the preview and measure the drag in screen pixels.
+        const RS_Vector point1 = toUCS(m_actionData->v1);
+        const RS_Vector point2 = toUCS(m_actionData->v2);
+        const RS_Vector delta = point2 - point1;
+        if (std::abs(delta.x) >= RS_TOLERANCE && std::abs(delta.y) >= RS_TOLERANCE &&
+            std::hypot(m_viewport->toGuiDX(delta.x), m_viewport->toGuiDY(delta.y)) > 5.) {
             m_viewport->zoomWindow(point1, point2, m_keepAspectRatio);
-            init(SetFirstCorner);
         }
     }
+    init(SetFirstCorner);
 }
 
 void RS_ActionZoomWindow::mouseMoveEvent(QMouseEvent* e) {
     deletePreview();
-    const auto snap = snapFree(e);
-    drawSnapper();
+    const auto snap = windowCorner(e);
     if (getStatus() == SetSecondCorner && m_actionData->v1.valid) {
         m_actionData->v2 = snap;
 
@@ -97,8 +148,7 @@ void RS_ActionZoomWindow::mousePressEvent(QMouseEvent* e) {
     if (e->button() == Qt::LeftButton) {
         switch (getStatus()) {
             case SetFirstCorner:
-                m_actionData->v1 = snapFree(e);
-                drawSnapper();
+                m_actionData->v1 = windowCorner(e);
                 setStatus(SetSecondCorner);
                 break;
 
@@ -113,12 +163,7 @@ void RS_ActionZoomWindow::mousePressEvent(QMouseEvent* e) {
 void RS_ActionZoomWindow::onMouseLeftButtonRelease(const int status, const LC_MouseEvent* e) {
     RS_DEBUG->print("RS_ActionZoomWindow::mouseReleaseEvent()");
     if (status == SetSecondCorner) {
-        m_actionData->v2 = e->graphPoint;
-        if (fabs(m_actionData->v1.x - m_actionData->v2.x) < RS_TOLERANCE || fabs(m_actionData->v1.y - m_actionData->v2.y) < RS_TOLERANCE) {
-            //invalid zoom window
-            deletePreview();
-            initPrevious(status);
-        }
+        m_actionData->v2 = e->isControl ? e->snapPoint : e->graphPoint;
         trigger();
     }
 }
@@ -136,10 +181,10 @@ void RS_ActionZoomWindow::updateActionPrompt() {
 
     switch (getStatus()) {
         case SetFirstCorner:
-            updatePromptTRCancel(tr("Specify first edge"));
+            updatePromptTRCancel(tr("Specify first edge"), MOD_CTRL(tr("Snap to drawing")));
             break;
         case SetSecondCorner:
-            updatePromptTRBack(tr("Specify second edge"));
+            updatePromptTRBack(tr("Specify second edge"), MOD_CTRL(tr("Snap to drawing")));
             break;
         default:
             updatePrompt();

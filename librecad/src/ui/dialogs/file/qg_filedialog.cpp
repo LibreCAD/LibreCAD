@@ -62,26 +62,7 @@ namespace {
                 return QString(".dxf");
         }
     }
-
-/**
- * @brief hasExtension whether the file name as proper extension for the the format type
- * @param fileName - file name
- * @param type - the format type
- * @return bool - true, if the file name extension matches the format
- */
-bool hasExtension(const QString& fileName, RS2::FormatType ftype)
-{
-    QString extension = getExtension(ftype);
-#ifdef DWGSUPPORT
-    QStringList supported = {".cxf", ".dxf", ".lff", ".dwg", ".shp"};
-#else
-    QStringList supported = {".cxf", ".dxf", ".lff", ".shp"};
-#endif
-    auto testExt = [&fileName, ftype](const QString& ext) {
-        return getExtension(ftype) == ext && fileName.endsWith(ext, Qt::CaseInsensitive);};
-    return std::any_of(supported.cbegin(), supported.cend(), testExt);
-}
-} // anonymouse namespace
+} // namespace
 
 RS2::FormatType QG_FileDialog::getType(const QString& filter) const {
     if (filter == fLff) {
@@ -294,18 +275,16 @@ QString QG_FileDialog::getSaveFile(RS2::FormatType* type, const QString& current
     setNameFilters(filters);
     selectNameFilter(fDxfrw2007);
     selectFile(defaultFileName);
-    auto ext = extension;
-    if (ext.size() == 4) {
-        if (ext[0] == '.') {
-            ext.remove(0, 1);
-        }
-    }
-    if (ext.size() == 3) {
-        setDefaultSuffix(ext);
-    }
+    setDefaultSuffix(extension.mid(1));
+    // Keep the filename offered for overwrite confirmation in sync with the
+    // format the block exporter will actually write.
+    const auto suffixConnection = connect(this, &QFileDialog::filterSelected, this,
+        [this](const QString& filter) { setDefaultSuffix(getExtension(getType(filter)).mid(1)); });
 
     // only return non empty string when we have a complete, user approved, file name.
-    if (exec() != Accepted) {
+    const auto result = exec();
+    disconnect(suffixConnection);
+    if (result != Accepted) {
         return QString();
     }
 
@@ -321,9 +300,17 @@ QString QG_FileDialog::getSaveFile(RS2::FormatType* type, const QString& current
         *type = m_type;
     }
 
-    // append default extension:
-    if (!hasExtension(firstSelectedFile.fileName(), m_type)) {
-        defaultFileName += extension;
+    // A native panel may leave the suffix off. If we have to change the
+    // path, the panel did not confirm replacement of that final file.
+    const auto selectedExtension = getExtension(m_type);
+    if (!defaultFileName.endsWith(selectedExtension, Qt::CaseInsensitive)) {
+        defaultFileName += selectedExtension;
+        if (QFileInfo::exists(defaultFileName) &&
+            QMessageBox::question(parentWidget(), windowTitle(),
+                                  tr("Replace the existing file “%1”?").arg(defaultFileName),
+                                  QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes) {
+            return {};
+        }
     }
     // store new default settings:
     LC_SET_ONE("Paths", "Save", firstSelectedFile.absolutePath());

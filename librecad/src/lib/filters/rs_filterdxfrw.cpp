@@ -82,6 +82,7 @@
 #include "lc_extentitydata.h"
 #include "lc_hyperbola.h"
 #include "lc_hyperbolaspline.h"
+#include "lc_layernames.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
 #include "lc_mleader.h"
@@ -11533,6 +11534,8 @@ void RS_FilterDXFRW::addHeader(const DRW_Header *data) {
   }
   RS_Graphic *container = static_cast<RS_Graphic *>(m_currentContainer);
 
+  container->dwgAdvancedMetadata().setHeaderFlags(data->dwgFlags);
+
   // initialize units vars if not are present in dxf file - they will be
   // overriden if they are present
   m_graphic->addVariable("$LUNITS", 2, 70);
@@ -11737,6 +11740,15 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_shapeLeftOut.clear();
   m_shapeExportDirectory = QFileInfo(file).absoluteDir().canonicalPath();
   m_exportAttribScaleDataLeftOut = 0;
+#ifdef DWGSUPPORT
+  m_lastDwgWriteSkipCounters = {};
+  m_lastDwgOptionalReferenceDropCount = 0;
+#endif
+  m_layerNameError = LC_LayerNames::blockingError(g, type);
+  if (!m_layerNameError.isEmpty()) {
+    LC_ERR << m_layerNameError;
+    return false;
+  }
   // What becomes of each block attribute's text is the same for every
   // callback of this export, the DWG handle pre-pass included.
   buildInsertAttribPlan();
@@ -11801,8 +11813,6 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       break;
     }
     m_exactColor = false;
-    m_lastDwgWriteSkipCounters = {};
-    m_lastDwgOptionalReferenceDropCount = 0;
     // Keep failed filter-side validation from exposing a partial target.
     // The low-level writer already removes its own incomplete output, but
     // the filter can discover dropped metadata after that writer succeeds.
@@ -17168,6 +17178,8 @@ RS2::FormatType RS_FilterDXFRW::formatForDwgVersion(const DRW::Version version) 
 }
 
 QString RS_FilterDXFRW::exportReport() const {
+  if (!m_layerNameError.isEmpty())
+    return m_layerNameError;
   QStringList lines;
   if (m_dxfLeftOutRawRecords > 0) {
     lines << QObject::tr("%1 object(s) read from another DXF version, which "
@@ -18369,6 +18381,7 @@ void RS_FilterDXFRW::rollbackDwgEntityWrite(const RS_Entity *entity) {
 #endif
 
 void RS_FilterDXFRW::writeHeader(DRW_Header &data) {
+  data.dwgFlags = m_graphic->dwgAdvancedMetadata().headerFlags();
   RS_Vector v;
   /*TODO $ISOMETRICGRID == $SNAPSTYLE and "GRID on/off" not handled because is
    part of active vport to save is required read/write VPORT table */
