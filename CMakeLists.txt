@@ -3669,7 +3669,13 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
+    # The Welcome dialog normally belongs to the application executable.
+    set_target_properties(librecad_translation_fallback_tests PROPERTIES AUTOMOC ON AUTOUIC ON)
     target_sources(librecad_translation_fallback_tests PRIVATE
+        librecad/src/ui/dialogs/main/qg_dlginitial.cpp
+        librecad/src/ui/dialogs/main/qg_dlginitial.h
+        librecad/src/ui/dialogs/main/qg_dlginitial.ui
+        librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
