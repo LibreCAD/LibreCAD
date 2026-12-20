@@ -132,7 +132,7 @@ RS2::FormatType QG_FileDialog::getType(const QString& filter) const {
 }
 
 QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
-    : QFileDialog(parent, f) {
+    : QFileDialog(parent, f), m_fileType(type) {
     // obsolete:
     //    check if system are linux+KDE to use QFileDialog instead "native" FileDialog
     //    KDE returns the first filter that match the pattern "*.dxf" instead the selected
@@ -164,6 +164,9 @@ QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
     fShp = tr("ESRI Shapefile %1").arg("(*.shp)");
     fDxf1 = tr("QCad 1.x file %1").arg("(*.dxf)");
     switch (type) {
+        case TemplateFile:
+            m_name = tr("Template", "drawing template");
+            break;
         case BlockFile:
             m_name = tr("Block", "block file");
             break;
@@ -173,12 +176,15 @@ QG_FileDialog::QG_FileDialog(QWidget* parent, Qt::WindowFlags f, FileType type)
 }
 
 QString QG_FileDialog::getOpenFile(RS2::FormatType* type) {
-    //    bool fileAccepted = false;
     setAcceptMode(QFileDialog::AcceptOpen);
     // read default settings:
     LC_GROUP("Paths");
-    const QString defDir = LC_GET_STR("Open", RS_SYSTEM->getHomeDir());
-    const QString openFilter = LC_GET_STR("OpenFilter", fDxfrw);
+    const bool isTemplate = m_fileType == TemplateFile;
+    const QString directoryKey = isTemplate ? "OpenTemplate" : "Open";
+    const QString filterKey = isTemplate ? "OpenTemplateFilter" : "OpenFilter";
+    const QString defaultDir = isTemplate ? LC_GET_STR("Open", RS_SYSTEM->getHomeDir()) : RS_SYSTEM->getHomeDir();
+    const QString defDir = LC_GET_STR(directoryKey, defaultDir);
+    const QString openFilter = LC_GET_STR(filterKey, fDxfrw);
     LC_GROUP_END();
 
     RS_DEBUG->print("defDir: %s", defDir.toLatin1().data());
@@ -221,8 +227,8 @@ QString QG_FileDialog::getOpenFile(RS2::FormatType* type) {
         // store new default settings:
         LC_GROUP_GUARD("Paths");
         {
-            LC_SET("Open", QFileInfo(fn).absolutePath());
-            LC_SET("OpenFilter", selectedNameFilter());
+            LC_SET(directoryKey, QFileInfo(fn).absolutePath());
+            LC_SET(filterKey, selectedNameFilter());
         }
     }
 

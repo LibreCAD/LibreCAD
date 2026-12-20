@@ -47,6 +47,7 @@ public:
     int requestOptionsDrawingDialog(RS_Graphic& graphic, int tabIndex) const;
     int showCloseDialog(const QC_MDIWindow *w, bool showSaveAll) const;
     QPair<QString, QString> showExportFileSelectionDialog(const QString& drawingFileName) const;
+    QString requestTemplateFileName() const;
     QPair<QString, RS2::FormatType> requestDrawingFileName(RS2::FormatType format = RS2::FormatDXFRW) const;
 };
 
