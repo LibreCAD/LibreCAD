@@ -59,6 +59,13 @@
         </property>
        </widget>
       </item>
+      <item row="2" column="1">
+       <widget class="QCheckBox" name="cbSortByName">
+        <property name="text">
+         <string>Sort views by name</string>
+        </property>
+       </widget>
+      </item>
       <item row="6" column="0">
        <widget class="QCheckBox" name="cbShowColumnVIewDetails">
         <property name="toolTip">

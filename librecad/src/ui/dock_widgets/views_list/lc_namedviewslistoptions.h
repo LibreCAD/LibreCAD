@@ -46,6 +46,7 @@ public:
     bool showColumnViewDetails{true};
     bool showViewInfoToolTip{true};
     bool restoreViewBySingleClick{true};
+    bool sortByName{false};
     bool showGrid {false};
 };
 

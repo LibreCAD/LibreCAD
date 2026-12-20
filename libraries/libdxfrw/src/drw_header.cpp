@@ -1559,11 +1559,10 @@ void DRW_Header::write(const std::unique_ptr<dxfWriter>& writer, DRW::Version ve
             else
                 writer->writeString(2, nullGuid);
         }
-        writer->writeString(9, "$EXTNAMES"); //RLZ bool flag, verify in bin version
-        if (getInt("$EXTNAMES", &varInt))
-            writer->writeBool(290, varInt != 0);
-        else
-            writer->writeBool(290, true);
+        if (ver > DRW::AC1014) {
+            writer->writeString(9, "$EXTNAMES");
+            writer->writeBool(290, !getInt("$EXTNAMES", &varInt) || varInt != 0);
+        }
         writer->writeString(9, "$PSVPSCALE");
         if (getDouble("$PSVPSCALE", &varDouble))
             writer->writeDouble(40, varDouble);
@@ -2392,7 +2391,9 @@ bool DRW_Header::parseDwgImpl(DRW::Version version, dwgBuffer *buf,
         DRW_DBG("\nUNKNOWN HANDLE: "); DRW_DBGHL(CONTROL.code, CONTROL.size, CONTROL.ref);
     }
     if (version > DRW::AC1014) {//2000+
-        DRW_DBG("\nFlags: "); DRW_DBGH(buf->getBitLong());//RLZ TODO change to 8 vars
+        dwgFlags = buf->getBitLong();
+        DRW_DBG("\nFlags: "); DRW_DBGH(dwgFlags);
+        storeVar("EXTNAMES", new DRW_Variant(290, (dwgFlags & ExtendedNames) != 0 ? 1 : 0));
         storeVar("INSUNITS", new DRW_Variant(70, buf->getBitShort()));
         std::uint16_t cepsntype = buf->getBitShort();
         storeVar("CEPSNTYPE", new DRW_Variant(70, cepsntype));
@@ -3103,7 +3104,8 @@ bool DRW_Header::encodeDwg(DRW::Version version, dwgBufferW *buf, dwgBufferW *hB
     }
 
     // -------- Flags (BL) + INSUNITS (BS) + CEPSNTYPE (BS) -------------------
-    buf->putBitLong(0);  // Flags — 8 sub-fields per parseDwg comment; defaults to 0
+    const bool extended = intVar(*this, "EXTNAMES", dwgFlags & ExtendedNames) != 0;
+    buf->putBitLong(extended ? dwgFlags | ExtendedNames : dwgFlags & ~ExtendedNames);
     buf->putBitShort(static_cast<std::uint16_t>(intVar(*this, "INSUNITS")));
     std::uint16_t cepsntype = static_cast<std::uint16_t>(intVar(*this, "CEPSNTYPE"));
     buf->putBitShort(cepsntype);

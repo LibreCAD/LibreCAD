@@ -85,7 +85,6 @@ protected:
     };
 
     LC_Formatter* m_formatter {nullptr};
-    LC_ViewList* m_viewsList {nullptr};
     QList<ViewItem*> m_views;
     QIcon m_iconViewPaperSpace;
     QIcon m_iconViewDrawingSpace;

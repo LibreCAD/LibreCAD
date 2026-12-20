@@ -22,6 +22,8 @@
 
 #include "lc_namedviewslistwidget.h"
 
+#include <algorithm>
+
 #include <QInputDialog>
 #include <QMenu>
 #include <QMessageBox>
@@ -190,8 +192,8 @@ void LC_NamedViewsListWidget::setViewsList(LC_ViewList* viewsList) {
         viewsList->addListener(this);
     }
     updateData(false);
-    if (nullptr != viewsList && m_viewsModel->count() > 0) {
-        selectView(m_currentViewList->at(0));
+    if (m_viewsModel->count() > 0) {
+        ui->tvTable->selectRow(0);
     }
 }
 
@@ -208,13 +210,15 @@ QLayout* LC_NamedViewsListWidget::getTopLevelLayout() const {
 }
 
 void LC_NamedViewsListWidget::updateData(const bool restoreSelectionIfPossible) {
-    const int selectedRow = getSingleSelectedRow();
+    const LC_View* selected = restoreSelectionIfPossible ? getSelectedView() : nullptr;
     LC_Formatter* formatter = nullptr;
     if (m_viewport != nullptr) {
         formatter = m_viewport->getFormatter();
     }
     m_viewsModel->setViewsList(m_currentViewList, formatter);
-    restoreSingleSelectedRow(restoreSelectionIfPossible, selectedRow);
+    if (selected != nullptr) {
+        selectView(selected);
+    }
     updateButtonsState();
     if (m_options->showColumnIconType) {
         ui->tvTable->setColumnWidth(m_viewsModel->translateColumn(LC_NamedViewsModel::ICON_TYPE), m_itemHeight);
@@ -222,40 +226,12 @@ void LC_NamedViewsListWidget::updateData(const bool restoreSelectionIfPossible) 
     emit viewListChanged(m_viewsModel->count());
 }
 
-void LC_NamedViewsListWidget::restoreSingleSelectedRow(const bool restoreSelectionIfPossible, int selectedRow) const {
-    if (restoreSelectionIfPossible && selectedRow > 0) {
-        const int itemsCount = m_viewsModel->count();
-        if (itemsCount > 0) {
-            ui->tvTable->clearSelection();
-            if (selectedRow >= itemsCount) {
-                selectedRow = itemsCount - 1;
-            }
-            ui->tvTable->selectRow(selectedRow);
-        }
-    }
-}
-
-int LC_NamedViewsListWidget::getSingleSelectedRow() const {
-    const QModelIndexList selectedIndexes = ui->tvTable->selectionModel()->selectedRows();
-    const qsizetype selectedSize = selectedIndexes.size();
-    int selectedRow = -1;
-    if (selectedSize > 0) {
-        if (selectedSize == 1) {
-            const QModelIndex selectedIndex = selectedIndexes.at(0);
-            selectedRow = selectedIndex.row();
-        }
-    }
-    return selectedRow;
-}
-
 void LC_NamedViewsListWidget::invokeOptionsDialog() {
     auto dlg = LC_DlgNamedViewsListOptions(m_options, this);
     const int dialogResult = dlg.exec();
     if (dialogResult == QDialog::Accepted) {
-        const int selectedRow = getSingleSelectedRow();
         m_options->save();
-        updateData(false);
-        restoreSingleSelectedRow(true, selectedRow);
+        updateData(true);
     }
 }
 
@@ -283,7 +259,7 @@ void LC_NamedViewsListWidget::removeAllViews() {
 
         if (remove) {
             m_currentViewList->clear();
-            refresh();
+            updateData(false);
         }
     }
 }
@@ -310,8 +286,13 @@ void LC_NamedViewsListWidget::removeView() {
                         remove = true;
                     }
                     if (remove) {
+                        const int row = selectedIndex.row();
                         removeExistingView(selectedView);
-                        refresh();
+                        // The selected view is gone. Keep its displayed row, or the new last row.
+                        updateData(false);
+                        if (m_viewsModel->count() > 0) {
+                            ui->tvTable->selectRow(std::min(row, m_viewsModel->count() - 1));
+                        }
                     }
                 }
             }
@@ -594,12 +575,15 @@ void LC_NamedViewsListWidget::updateExistingView(LC_View* view) {
     doUpdateView(view);
 }
 
-void LC_NamedViewsListWidget::restoreView(const int index) {
-    if (m_currentViewList != nullptr) {
-        const LC_View* view = m_currentViewList->at(index);
-        if (view != nullptr) {
-            restoreView(view);
-        }
+void LC_NamedViewsListWidget::restoreView(const int number) {
+    // Restore View 1 through 5 refer to one-based positions in the dock.
+    if (m_viewport == nullptr || number < 1 || number > m_viewsModel->count()) {
+        return;
+    }
+    const auto index = m_viewsModel->index(number - 1, 0);
+    if (const auto* view = m_viewsModel->getItemForIndex(index)) {
+        restoreView(view);
+        selectView(view);
     }
 }
 
