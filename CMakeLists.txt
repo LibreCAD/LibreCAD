@@ -2899,6 +2899,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_filedialog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
         librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_infocursor_colors_tests.cpp
@@ -3636,9 +3637,10 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
-    # Share the Qt resource bundle between the Layer and Named Views dock tests.
+    # Share the Qt resources with the block-save and file-dialog tests.
     target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
         librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_filedialog_tests.cpp
         librecad/src/ui/dock_widgets/views_list/tests/lc_namedviewsmodel_tests.cpp)
     set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE

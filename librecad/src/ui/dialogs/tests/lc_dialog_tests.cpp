@@ -27,7 +27,6 @@
 #include <QComboBox>
 #include <QDateTimeEdit>
 #include <QDoubleSpinBox>
-#include <QFile>
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QLabel>
@@ -35,15 +34,11 @@
 #include <QLocale>
 #include <QMouseEvent>
 #include <QSpinBox>
-#include <QTemporaryDir>
-#include <QTimer>
 #include <QVBoxLayout>
 
 #include "lc_actiongroupmanager.h"
 #include "lc_actionsshortcutsdialog.h"
 #include "lc_actiontestsupport.h"
-#include "lc_settingguard.h"
-#include "qg_filedialog.h"
 #include "qg_dimensionlabeleditor.h"
 #include "qg_dimoptions.h"
 #include "rs_actiondimaligned.h"
@@ -402,46 +397,4 @@ TEST_CASE("Snap Middle fits its label and a two-digit point count at large font 
     CHECK(label->width() >= label->sizeHint().width());
     CHECK(count->width() >= count->sizeHint().width());
     CHECK(options.height() >= count->sizeHint().height());
-}
-
-TEST_CASE("Opening a template keeps the drawing and template folders separate", "[gui][file-dialog][issue987]") {
-    REQUIRE(lc::test::application() != nullptr);
-    QTemporaryDir drawings;
-    QTemporaryDir templates;
-    REQUIRE(drawings.isValid());
-    REQUIRE(templates.isValid());
-    QFile file(templates.filePath("border.dxf"));
-    REQUIRE(file.open(QIODevice::WriteOnly));
-    file.close();
-
-    using lc::test::SettingGuard;
-    SettingGuard open(RS_SETTINGS, "Paths", "Open");
-    SettingGuard filter(RS_SETTINGS, "Paths", "OpenFilter");
-    SettingGuard folder(RS_SETTINGS, "Paths", "OpenTemplate");
-    SettingGuard templateFilter(RS_SETTINGS, "Paths", "OpenTemplateFilter");
-    open.set(drawings.path());
-    filter.set(QStringLiteral("drawing filter"));
-    folder.set(drawings.path());
-
-    QG_FileDialog picker(nullptr, {}, QG_FileDialog::TemplateFile);
-    picker.setOption(QFileDialog::DontUseNativeDialog);
-    QTimer::singleShot(0, &picker, [&] {
-        picker.setDirectory(templates.path());
-        picker.selectFile(file.fileName());
-        static_cast<QDialog&>(picker).accept();
-    });
-    REQUIRE(QFileInfo(picker.getOpenFile()) == QFileInfo(file));
-    CHECK(LC_GET_ONE_STR("Paths", "Open", "") == drawings.path());
-    CHECK(LC_GET_ONE_STR("Paths", "OpenFilter", "") == "drawing filter");
-    CHECK(LC_GET_ONE_STR("Paths", "OpenTemplate", "") == templates.path());
-
-    QG_FileDialog next(nullptr, {}, QG_FileDialog::TemplateFile);
-    next.setOption(QFileDialog::DontUseNativeDialog);
-    QTimer::singleShot(0, &next, [&] {
-        CHECK(next.directory() == QDir(templates.path()));
-        next.setDirectory(drawings.path());
-        next.reject();
-    });
-    CHECK(next.getOpenFile().isEmpty());
-    CHECK(LC_GET_ONE_STR("Paths", "OpenTemplate", "") == templates.path());
 }
