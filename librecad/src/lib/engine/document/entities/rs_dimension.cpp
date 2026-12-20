@@ -779,8 +779,9 @@ void RS_Dimension::createAlignedTextDimensionLine(const RS_Vector& p1, const RS_
     auto text = createDimText(textPos, dimtxt, textAngle);
 
     // move text to the side:
-    double usedTextWidth = text->getUsedTextWidth();
-    if (usedTextWidth > distance) {
+    const double usedTextWidth = text->getUsedTextWidth();
+    const bool textOutside = usedTextWidth > distance;
+    if (textOutside) {
         RS_Vector distH;
         distH.setPolar((usedTextWidth / 2.0) + (distance / 2.0) + dimgap, textAngle);
         text->move(distH);
@@ -804,8 +805,12 @@ void RS_Dimension::createAlignedTextDimensionLine(const RS_Vector& p1, const RS_
         dimensionLine->setEndpoint(p2 - dir);
     }
     else {
-        flipArrow1 = isFlipArrow1();
-        flipArrow2 = isFlipArrow2();
+        // A longer label can move outside even when both arrows would fit by themselves.
+        // Use the same stem extensions as flipped arrows, without changing the saved flags.
+        const bool moveBoth = textOutside && showArrow1 && showArrow2 && dimtsz < 0.01
+            && m_dimStyleTransient->text()->unsufficientSpacePolicy() != LC_DimStyle::Text::TEXT_FIRST_THEN_ARROW;
+        flipArrow1 = moveBoth || isFlipArrow1();
+        flipArrow2 = moveBoth || isFlipArrow2();
         if (flipArrow1) {
             arrowAngle1 = dimensionLine->getAngle1();
             RS_Vector dir = RS_Vector::polar(arrowSize * 2, arrowAngle1);

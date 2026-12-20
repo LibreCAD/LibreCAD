@@ -12,9 +12,11 @@
 
 #include "lc_actiontestsupport.h"
 #include "lc_dimarc.h"
+#include "lc_dimarrowblock.h"
 #include "lc_dimordinate.h"
 #include "lc_dimstyle.h"
 #include "lc_settingguard.h"
+#include "lc_sourcefonts.h"
 #include "rs_dimaligned.h"
 #include "rs_dimangular.h"
 #include "rs_dimdiametric.h"
@@ -22,6 +24,7 @@
 #include "rs_dimradial.h"
 #include "rs_graphic.h"
 #include "rs_insert.h"
+#include "rs_line.h"
 
 TEST_CASE("Dimension values are geometric and independent of labels", "[dimension][clipboard]") {
     RS_DimensionData data;
@@ -325,4 +328,55 @@ TEST_CASE("Changing a zero suppression property preserves the other options", "[
     CHECK_FALSE(zeros.isSuppressZeroInches());
     zeros.setSuppressZeroInches(true);
     CHECK(zeros.linearRaw() == 12);
+}
+
+TEST_CASE("Aligned dimension arrows follow a label that no longer fits", "[dimension][arrow][issue1273]") {
+    (void)lc::test::application();
+    lc::test::SourceFonts fonts;
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* style = graphic.getResolvedDimStyle("Standard", RS2::EntityDimAligned);
+    REQUIRE(style != nullptr);
+    style->scaling()->setScale(1.0);
+    style->text()->setHeight(2.5);
+    style->text()->setAlignedIfInside(true);
+    style->arrowhead()->setSize(2.0);
+    style->arrowhead()->setTickSize(0.0);
+
+    RS_DimensionData data;
+    data.definitionPoint = RS_Vector(20, 5);
+    data.style = "Standard";
+    data.autoText = true;
+    RS_DimAligned dim(&graphic, data, {RS_Vector(0, 0), RS_Vector(20, 0)});
+
+    const auto checkLayout = [&](const QString& label, bool outside) {
+        dim.setLabel(label);
+        dim.update();
+        int arrows = 0;
+        bool foundLine = false;
+        for (auto* entity : dim) {
+            if (entity->rtti() == RS2::EntityDimArrowBlock) {
+                const auto* arrow = static_cast<LC_DimArrow*>(entity);
+                const bool atLeft = arrow->getPosition().x < 10;
+                CHECK((std::cos(arrow->getAngle()) > 0) == (atLeft == outside));
+                ++arrows;
+            }
+            if (entity->rtti() == RS2::EntityLine) {
+                const auto* line = static_cast<RS_Line*>(entity);
+                if (line->getStartpoint().y == line->getEndpoint().y) {
+                    CHECK((line->getStartpoint().x < 0) == outside);
+                    CHECK((line->getEndpoint().x > 20) == outside);
+                    foundLine = true;
+                }
+            }
+        }
+        CHECK(arrows == 2);
+        CHECK(foundLine);
+    };
+
+    checkLayout("20", false);
+    checkLayout("Overall width (<>)", true);
+    checkLayout("20", false);
+    style->text()->setUnsufficientSpacePolicy(LC_DimStyle::Text::TEXT_FIRST_THEN_ARROW);
+    checkLayout("Overall width (<>)", false);
 }
