@@ -204,6 +204,19 @@ QPointer<QMessageBox> waitForMessageBox(QC_ApplicationWindow& window, const QEla
     }
 }
 
+const QString offsetFixtureDir = QString(LIBRECAD_SOURCE_DIR) +
+    "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
+const QString nativeDxf = offsetFixtureDir + "dxf-binary-R2018-native-degree3.dxf";
+const QString lineDxf = offsetFixtureDir + "dxf-binary-R2018-line-control.dxf";
+const QString odaOffsetDwg = offsetFixtureDir + "oda-dwg-R2018-native-degree3.dwg";
+
+QString copyWritableOffsetDxf(const QTemporaryDir& directory) {
+    const QString fileName = directory.filePath("drawing.dxf");
+    REQUIRE(QFile::copy(nativeDxf, fileName));
+    REQUIRE(QFile::setPermissions(fileName, QFile::ReadOwner | QFile::WriteOwner));
+    return fileName;
+}
+
 QString writeMalformedDxf(const QTemporaryDir& directory) {
     QFile file(directory.filePath("broken.dxf"));
     REQUIRE(file.open(QIODevice::WriteOnly));
@@ -697,12 +710,10 @@ TEST_CASE("Opening a drawing keeps its saved current layer", "[.gui][dock-window
 TEST_CASE("GUI open publishes a validated native offset only after staging", "[.gui][dock-window][offset-import]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString root = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
     QString fileName; bool expectNative = true;
-    SECTION("binary DXF") { fileName = root + "dxf-binary-R2018-native-degree3.dxf"; }
-    SECTION("ODA DWG") { fileName = root + "oda-dwg-R2018-native-degree3.dwg"; }
-    SECTION("DWG counted-NUL marker") { fileName = root + "dwg-R2018-native-degree3.dwg"; expectNative = false; }
+    SECTION("binary DXF") { fileName = nativeDxf; }
+    SECTION("ODA DWG") { fileName = odaOffsetDwg; }
+    SECTION("DWG counted-NUL marker") { fileName = offsetFixtureDir + "dwg-R2018-native-degree3.dwg"; expectNative = false; }
     REQUIRE(QFileInfo::exists(fileName));
     window.openFile(fileName);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
@@ -738,9 +749,7 @@ TEST_CASE("An MDI window owns and destroys a transferred graphic", "[.gui][dock-
 TEST_CASE("Cancelling a pending GUI import publishes no drawing", "[.gui][dock-window][offset-import]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(fileName)); window.openFile(fileName);
+    REQUIRE(QFileInfo::exists(nativeDxf)); window.openFile(nativeDxf);
     REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
     LC_DockLayoutTestAccess::cancelImports(window); settle(25);
     CHECK(LC_DockLayoutTestAccess::pendingImports(window) == 0);
@@ -749,9 +758,8 @@ TEST_CASE("Cancelling a pending GUI import publishes no drawing", "[.gui][dock-w
 
 TEST_CASE("Startup restores the active file after asynchronous opens", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window;
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString active = root + "dxf-binary-R2018-line-control.dxf";
-    const QString other = root + "dxf-binary-R2018-native-degree3.dxf";
+    const QString active = lineDxf;
+    const QString other = nativeDxf;
     REQUIRE(QFileInfo::exists(active)); REQUIRE(QFileInfo::exists(other));
     window.openFile(active); window.openFile(other);
     window.restoreActiveFileAfterPendingImports(active);
@@ -766,11 +774,9 @@ TEST_CASE("Startup restores the active file after asynchronous opens", "[.gui][d
 #ifdef Q_OS_UNIX
 TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
     const QString active = directory.filePath("active.dxf"), selected = directory.filePath("selected.dxf");
-    const QString pending = root + "dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, selected));
+    const QString pending = nativeDxf;
+    REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed);
@@ -819,11 +825,9 @@ TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-win
 
 TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
     const QString active = directory.filePath("active.dxf"), requested = directory.filePath("requested.dxf");
-    const QString pending = root + "dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, requested));
+    const QString pending = nativeDxf;
+    REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, requested));
     window.openFile(active);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed);
@@ -851,18 +855,16 @@ TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock
 
 TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
     const QString active = directory.filePath("active.dxf"), selected = directory.filePath("selected.dxf");
-    const QString pending = root + "dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, selected));
+    const QString pending = nativeDxf;
+    REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed);
     QC_MDIWindow* selectedWindow = nullptr;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) selectedWindow = mdi;
     REQUIRE(selectedWindow);
-    window.openFile(line);
+    window.openFile(lineDxf);
     window.restoreActiveFileAfterPendingImports(active);
     window.openFile(pending);
     auto* slow = LC_DockLayoutTestAccess::lastPendingImport(window); REQUIRE(slow);
@@ -900,11 +902,9 @@ TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui]
 
 TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-window][offset-import][startup][queue]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
     const QString active = directory.filePath("active.dxf"), requested = directory.filePath("requested.dxf");
     const QString selected = directory.filePath("selected.dxf");
-    REQUIRE(QFile::copy(line, active)); REQUIRE(QFile::copy(line, requested)); REQUIRE(QFile::copy(line, selected));
+    REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, requested)); REQUIRE(QFile::copy(lineDxf, selected));
     window.openFile(active); window.openFile(selected);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed);
@@ -912,7 +912,7 @@ TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) existing = mdi;
     REQUIRE(existing);
     for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) {
-        window.openFile(line);
+        window.openFile(lineDxf);
     }
     REQUIRE(LC_DockLayoutTestAccess::activeImports(window) == LC_DockLayoutTestAccess::maxActiveImports());
     window.restoreActiveFileAfterPendingImports(active);
@@ -931,19 +931,16 @@ TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-
 TEST_CASE("Staged GUI imports are bounded and queued work completes", "[.gui][dock-window][offset-import][queue]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
-    const QString native = root + "dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(line)); REQUIRE(QFileInfo::exists(native));
-    for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) window.openFile(line);
-    window.openFile(native); REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, native));
+    REQUIRE(QFileInfo::exists(lineDxf)); REQUIRE(QFileInfo::exists(nativeDxf));
+    for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) window.openFile(lineDxf);
+    window.openFile(nativeDxf); REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, nativeDxf));
     CHECK(LC_DockLayoutTestAccess::activeImports(window) == LC_DockLayoutTestAccess::maxActiveImports());
     CHECK(LC_DockLayoutTestAccess::queuedImports(window) == 2);
-    CHECK(LC_DockLayoutTestAccess::queuedFile(window, 0) == native);
+    CHECK(LC_DockLayoutTestAccess::queuedFile(window, 0) == nativeDxf);
     CHECK_FALSE(LC_DockLayoutTestAccess::queuedTemplate(window, 0));
-    CHECK(LC_DockLayoutTestAccess::queuedFile(window, 1) == native);
+    CHECK(LC_DockLayoutTestAccess::queuedFile(window, 1) == nativeDxf);
     CHECK(LC_DockLayoutTestAccess::queuedTemplate(window, 1));
-    window.restoreActiveFileAfterPendingImports(line);
+    window.restoreActiveFileAfterPendingImports(lineDxf);
     int peak = LC_DockLayoutTestAccess::activeImports(window);
     QTimer monitor; monitor.setInterval(1);
     QObject::connect(&monitor, &QTimer::timeout, [&] { peak = std::max(peak, LC_DockLayoutTestAccess::activeImports(window)); });
@@ -952,26 +949,23 @@ TEST_CASE("Staged GUI imports are bounded and queued work completes", "[.gui][do
     monitor.stop();
     CHECK(peak <= LC_DockLayoutTestAccess::maxActiveImports());
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial + LC_DockLayoutTestAccess::maxActiveImports() + 2);
-    REQUIRE(window.getCurrentMDIWindow()); CHECK(window.getCurrentMDIWindow()->getFileName() == line);
+    REQUIRE(window.getCurrentMDIWindow()); CHECK(window.getCurrentMDIWindow()->getFileName() == lineDxf);
     LC_DockLayoutTestAccess::closeDrawings(window);
 }
 
 TEST_CASE("Forced application destruction closes live imported drawings", "[.gui][dock-window][offset-import][forced-destruction]") {
     auto& window = testWindow(); window.resize(700, 500); window.prepareWindowForShow(); window.show(); settle();
-    const QString root = QString(LIBRECAD_SOURCE_DIR) + "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
-    const QString line = root + "dxf-binary-R2018-line-control.dxf";
-    const QString native = root + "dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(line)); REQUIRE(QFileInfo::exists(native));
-    for (int i = 0; i < 4; ++i) window.openFile(line);
-    window.openFile(native); REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, native));
-    window.restoreActiveFileAfterPendingImports(line);
+    REQUIRE(QFileInfo::exists(lineDxf)); REQUIRE(QFileInfo::exists(nativeDxf));
+    for (int i = 0; i < 4; ++i) window.openFile(lineDxf);
+    window.openFile(nativeDxf); REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, nativeDxf));
+    window.restoreActiveFileAfterPendingImports(lineDxf);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed, 60000);
     bool helperStarted = false; qint64 helperPid = 0; int suspended = -1;
     SECTION("live drawings") {}
 #ifdef Q_OS_UNIX
     SECTION("live drawings and an active helper") {
-        window.openFile(native); auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
+        window.openFile(nativeDxf); auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
         LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
             helperPid = process.processId(); suspended = ::kill(static_cast<pid_t>(helperPid), SIGSTOP); helperStarted = true;
         });
@@ -995,11 +989,9 @@ TEST_CASE("Forced application destruction closes live imported drawings", "[.gui
 TEST_CASE("Staged GUI import queue reports overflow and cancellation clears it", "[.gui][dock-window][offset-import][queue]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(fileName));
+    REQUIRE(QFileInfo::exists(nativeDxf));
     for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports() + LC_DockLayoutTestAccess::maxQueuedImports() + 1; ++i)
-        window.openFile(fileName);
+        window.openFile(nativeDxf);
     CHECK(LC_DockLayoutTestAccess::activeImports(window) == LC_DockLayoutTestAccess::maxActiveImports());
     CHECK(LC_DockLayoutTestAccess::queuedImports(window) == LC_DockLayoutTestAccess::maxQueuedImports());
     bool reported = false;
@@ -1014,12 +1006,10 @@ TEST_CASE("Staged GUI import queue reports overflow and cancellation clears it",
 TEST_CASE("A queued import failure does not strand later requests", "[.gui][dock-window][offset-import][queue]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString line = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-line-control.dxf";
-    REQUIRE(QFileInfo::exists(line));
+    REQUIRE(QFileInfo::exists(lineDxf));
     const QString broken = writeMalformedDxf(directory);
-    for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) window.openFile(line);
-    window.openFile(broken); window.openFile(line);
+    for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) window.openFile(lineDxf);
+    window.openFile(broken); window.openFile(lineDxf);
     REQUIRE(LC_DockLayoutTestAccess::queuedImports(window) == 2);
     QElapsedTimer elapsed; elapsed.start();
     const auto box = waitForMessageBox(window, elapsed, 30000);
@@ -1033,9 +1023,7 @@ TEST_CASE("A queued import failure does not strand later requests", "[.gui][dock
 TEST_CASE("GUI import cancels and reaps its running helper before retry", "[.gui][dock-window][offset-import][worker]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(fileName)); window.openFile(fileName);
+    REQUIRE(QFileInfo::exists(nativeDxf)); window.openFile(nativeDxf);
     auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool started = false; pid_t pid = 0; int suspended = -1;
     LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
@@ -1049,7 +1037,7 @@ TEST_CASE("GUI import cancels and reaps its running helper before retry", "[.gui
         LC_DockLayoutTestAccess::cancelImports(window);
         errno = 0; CHECK(::kill(pid, 0) == -1); CHECK(errno == ESRCH);
         CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
-        window.openFile(fileName);
+        window.openFile(nativeDxf);
         waitForImports(window, elapsed);
         CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
         auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
@@ -1082,9 +1070,7 @@ TEST_CASE("GUI recovery import stays modified after automatic zoom", "[.gui][doc
 TEST_CASE("A GUI import helper failure publishes an ordinary fallback", "[.gui][dock-window][offset-import][worker]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(QFileInfo::exists(fileName)); window.openFile(fileName);
+    REQUIRE(QFileInfo::exists(nativeDxf)); window.openFile(nativeDxf);
     auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool started = false;
     LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) { started = true; process.kill(); });
@@ -1106,10 +1092,7 @@ TEST_CASE("A GUI import helper failure publishes an ordinary fallback", "[.gui][
 
 TEST_CASE("A source changed during GUI validation cannot be saved in place", "[.gui][dock-window][offset-import][source-change]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString fixturePath = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    const QString fileName = directory.filePath("drawing.dxf"); REQUIRE(QFile::copy(fixturePath, fileName));
-    REQUIRE(QFile::setPermissions(fileName, QFile::ReadOwner | QFile::WriteOwner));
+    const QString fileName = copyWritableOffsetDxf(directory);
     const QDateTime originalTime = QFileInfo(fileName).lastModified(); REQUIRE(originalTime.isValid());
     window.openFile(fileName); auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool changed = false;
@@ -1131,10 +1114,7 @@ TEST_CASE("A source changed during GUI validation cannot be saved in place", "[.
 TEST_CASE("A source changed at the read boundary is not published", "[.gui][dock-window][offset-import][source-change]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fixturePath = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    const QString fileName = directory.filePath("drawing.dxf"); REQUIRE(QFile::copy(fixturePath, fileName));
-    REQUIRE(QFile::setPermissions(fileName, QFile::ReadOwner | QFile::WriteOwner));
+    const QString fileName = copyWritableOffsetDxf(directory);
     const QDateTime originalTime = QFileInfo(fileName).lastModified(); REQUIRE(originalTime.isValid());
     window.openFile(fileName); auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool changed = false;
@@ -1155,10 +1135,7 @@ TEST_CASE("A source changed at the read boundary is not published", "[.gui][dock
 TEST_CASE("A same-size source edit with restored mtime is detected where metadata time is available",
           "[.gui][dock-window][offset-import][source-change]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
-    const QString fixturePath = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    const QString fileName = directory.filePath("drawing.dxf"); REQUIRE(QFile::copy(fixturePath, fileName));
-    REQUIRE(QFile::setPermissions(fileName, QFile::ReadOwner | QFile::WriteOwner));
+    const QString fileName = copyWritableOffsetDxf(directory);
     const QFileInfo original(fileName); const QDateTime originalTime = original.lastModified();
     REQUIRE(originalTime.isValid());
     if (!original.metadataChangeTime().isValid()) SKIP("Filesystem metadata-change time is unavailable");
@@ -1197,11 +1174,9 @@ TEST_CASE("A malformed DXF is reported without publishing a GUI drawing", "[.gui
 TEST_CASE("GUI templates publish validated untitled native drawings", "[.gui][dock-window][offset-template]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString root = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/";
     QString fileName;
-    SECTION("binary DXF") { fileName = root + "dxf-binary-R2018-native-degree3.dxf"; }
-    SECTION("DWG") { fileName = root + "oda-dwg-R2018-native-degree3.dwg"; }
+    SECTION("binary DXF") { fileName = nativeDxf; }
+    SECTION("DWG") { fileName = odaOffsetDwg; }
     QFile source(fileName); REQUIRE(source.open(QIODevice::ReadOnly)); const auto original = source.readAll(); source.close();
     REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
@@ -1242,9 +1217,7 @@ TEST_CASE("Blank new drawings remain immediate", "[.gui][dock-window][offset-tem
 TEST_CASE("Default-template action stages its drawing before publication", "[.gui][dock-window][offset-template]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    lc::test::SettingGuard setting(RS_SETTINGS, "Paths", "Template"); setting.set(fileName);
+    lc::test::SettingGuard setting(RS_SETTINGS, "Paths", "Template"); setting.set(nativeDxf);
     window.slotFileNewFromDefaultTemplate();
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
@@ -1272,9 +1245,7 @@ TEST_CASE("Malformed GUI template reports failure without a new drawing", "[.gui
 TEST_CASE("Cancelling a GUI template reaps its active helper without publication", "[.gui][dock-window][offset-template][worker]") {
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
-    const QString fileName = QString(LIBRECAD_SOURCE_DIR) +
-        "/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/dxf-binary-R2018-native-degree3.dxf";
-    REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
+    REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, nativeDxf));
     auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
     bool started = false; pid_t pid = 0; int suspended = -1;
     LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
@@ -1287,7 +1258,7 @@ TEST_CASE("Cancelling a GUI template reaps its active helper without publication
     LC_DockLayoutTestAccess::cancelImports(window);
     errno = 0; CHECK(::kill(pid, 0) == -1); CHECK(errno == ESRCH);
     settle(25); CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
-    REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
+    REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, nativeDxf));
     waitForImports(window, elapsed);
     REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
     auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
