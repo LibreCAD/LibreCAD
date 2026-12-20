@@ -36,11 +36,18 @@ bool managedPackage(bool fromStore)
     return fromStore || qgetenv("SNAP_NAME") == "librecad";
 }
 
-bool enabled()
+bool readStartupChoice(bool firstRun = false)
 {
-    // The stable branch never checked automatically. Only an explicit opt-in
-    // should start a request, including when upgrading an existing profile.
-    const QString value = QSettings().value(startupKey).toString();
+    // Only this profile can opt in. Qt normally inherits organization and
+    // system defaults when a key is missing from the user's application store.
+    QSettings settings;
+    settings.setFallbacksEnabled(false);
+    // Dismissing Welcome also completes setup. Persist the unchecked default
+    // before the user can edit the checkbox, without changing existing choices.
+    if (firstRun && !settings.contains(startupKey))
+        settings.setValue(startupKey, false);
+
+    const QString value = settings.value(startupKey).toString();
     return value == "true" || value == "1";
 }
 }
@@ -51,12 +58,7 @@ void LC_ReleaseChecker::initOption(QCheckBox* option, bool firstRun)
         option->hide();
         return;
     }
-    // Closing Welcome also completes first-run setup. Keep the default saved
-    // even when the user checks the box but closes without accepting.
-    QSettings settings;
-    if (firstRun && !settings.contains(startupKey))
-        settings.setValue(startupKey, false);
-    option->setChecked(enabled());
+    option->setChecked(readStartupChoice(firstRun));
 }
 
 void LC_ReleaseChecker::saveOption(const QCheckBox* option)
@@ -67,7 +69,7 @@ void LC_ReleaseChecker::saveOption(const QCheckBox* option)
 
 bool LC_ReleaseChecker::shouldCheckOnStartup(bool setupAccepted, bool fromStore)
 {
-    return setupAccepted && !managedPackage(fromStore) && enabled();
+    return setupAccepted && !managedPackage(fromStore) && readStartupChoice();
 }
 
 QString LC_ReleaseChecker::newerReleaseTag(const QString& currentVersion, const QByteArray& response)
@@ -96,7 +98,7 @@ constexpr int maxResponseSize = 1024 * 1024;
 void showNewRelease(QWidget* parent, const QByteArray& response)
 {
     const auto tag = LC_ReleaseChecker::newerReleaseTag(QCoreApplication::applicationVersion(), response);
-    if (tag.isEmpty() || !enabled())
+    if (tag.isEmpty() || !readStartupChoice())
         return;
 
     auto* prompt = new QMessageBox(QMessageBox::Information,

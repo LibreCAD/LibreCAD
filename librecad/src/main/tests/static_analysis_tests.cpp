@@ -760,8 +760,19 @@ private slots:
         const QString key = "Startup/CheckForNewVersions";
         const QString action = qEnvironmentVariable("LC_TEST_WELCOME_ACTION");
         const bool enable = action == "enable";
+        settings.setFallbacksEnabled(false);
         if (qEnvironmentVariable("LC_TEST_WELCOME_PHASE") == "welcome") {
+            // Exercise both kinds of inherited defaults in the isolated INI stores.
+            if (action == "dismiss") {
+                QSettings organization(QSettings::IniFormat, QSettings::UserScope, qApp->organizationName());
+                organization.setValue(key, true);
+            } else if (action == "default") {
+                QSettings system(QSettings::IniFormat, QSettings::SystemScope,
+                                 qApp->organizationName(), qApp->applicationName());
+                system.setValue(key, true);
+            }
             QVERIFY(!settings.contains(key));
+            QCOMPARE(QSettings().value(key).toBool(), !enable);
             QVERIFY(!LC_ReleaseChecker::shouldCheckOnStartup(true));
             QG_DlgInitial welcome;
             QVERIFY(!welcome.cbCheckNewVersion->isHidden());
