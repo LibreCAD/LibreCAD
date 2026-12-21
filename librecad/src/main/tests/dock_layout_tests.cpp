@@ -610,6 +610,7 @@ private slots:
         window->requestDockVisible(command);
         settle();
         QVERIFY(!command->isHidden());
+        QVERIFY(window->rect().contains(command->geometry()));
         window->requestDockVisible(command);
         window->fitDockLayout();
         QCOMPARE(window->priorityDockName, command->objectName());
@@ -671,6 +672,77 @@ private slots:
         window->resizeDocks({command}, {600}, Qt::Horizontal);
         window->layout()->activate();
         QCOMPARE(command->width(), savedWidth);
+    }
+
+    void commandHistoryShrinksBeforeHidingDock()
+    {
+        isolatedLayout();
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestedDockVisibility[command->objectName()] = true;
+        window->applyDockVisibility();
+        auto* panel = addDock("stacked_panel", QSize(150, 290));
+        window->resize(796, 500);
+        settle();
+        QCOMPARE(window->height(), 500);
+        QVERIFY(!panel->isHidden());
+        QVERIFY(!command->isHidden());
+        QVERIFY(command->height() < command->sizeHint().height());
+        QVERIFY(command->height() >= command->widget()->minimumSizeHint().height());
+    }
+
+    void shortWindowKeepsRequestedHeight()
+    {
+        isolatedLayout();
+        auto* dock = addDock("tall_panel", QSize(150, 460));
+        dock->setMinimumHeight(qApp->primaryScreen()->availableGeometry().height() + 1);
+        settle();
+        QVERIFY(dock->isHidden());
+
+        // A rejected dock restore can resize the widget even when the native
+        // window stays put. The window manager's reply then triggers another fit.
+        struct ResizeCounter : QObject {
+            int count = 0;
+            bool eventFilter(QObject*, QEvent* event) override
+            {
+                if (event->type() == QEvent::Resize) ++count;
+                return false;
+            }
+        } resizes;
+        window->installEventFilter(&resizes);
+        const int height = window->height() - 3;
+        window->resize(window->width(), height);
+        settle();
+        QCOMPARE(resizes.count, 1);
+        QCOMPARE(window->height(), height);
+        QVERIFY(dock->isHidden());
+        QVERIFY(window->requestedDockVisibility.value(dock->objectName()));
+
+        dock->setMinimumHeight(0);
+        window->resize(760, 550);
+        settle();
+        QVERIFY(!dock->isHidden());
+
+        window->resize(760, 430);
+        settle();
+        QCOMPARE(window->height(), 430);
+        QVERIFY(dock->isHidden());
+    }
+
+    void maximizedWindowFitsTallDock()
+    {
+        isolatedLayout();
+        window->showMaximized();
+        settle();
+        const QSize maximized = window->size();
+        auto* dock = addDock("oversized_tall");
+        // Leave too little room for the dock and menu bar together.
+        dock->setMinimumHeight(maximized.height() - window->menuBar()->sizeHint().height() + 1);
+        window->requestDockVisible(dock);
+        settle();
+        QCOMPARE(window->size(), maximized);
+        QVERIFY(dock->isHidden());
+        QVERIFY(window->requestedDockVisibility.value(dock->objectName()));
     }
 
     void firstRunMaximizeFitsScreen()
