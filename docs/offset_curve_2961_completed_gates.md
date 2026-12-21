@@ -541,6 +541,54 @@ did not supply final release evidence or a human review of that candidate.
 | [`1e24ea14e`](https://github.com/LibreCAD/LibreCAD/commit/1e24ea14e3f1c56f37b0c25d380a6fde61fb1cba) | `c44c5057f191d24db18b41c5330f1aa32082e68b`<br>`56dee25301789d9c57334cfc3c9a07931396b226` | Merge master through #3427 for the template picker test |
 | [`27d08a364`](https://github.com/LibreCAD/LibreCAD/commit/27d08a364b38290dcd7fa4ec6b851b27aa1a0e33) | `1e24ea14e3f1c56f37b0c25d380a6fde61fb1cba` | Keep DWG field calls close to master and share elliptic arc setup |
 
+### Offset feature review
+
+[Draft #3428](https://github.com/LibreCAD/LibreCAD/pull/3428) published
+[`e8f4b4a08`](https://github.com/LibreCAD/LibreCAD/commit/e8f4b4a08120addbd8d2e7ddd17f6deb94e079f5)
+on parent `947d616173b6f0d674a72ba9c51b9f079083fdfa`. Only the plan and
+archive changed. The [progress vector](#recent-published-commit-snapshots)
+is unchanged, including D 0/8 and H 0/5. No milestones changed or reopened.
+
+**Direct file tests.** On that revision, macOS arm64 Release with DWG
+support and seed 3193 passed the ten [focused CTests](plan_offset_curve_2961.md#focused-verification).
+The format matrix passed 22 cases and 60,923 assertions, persistence fixtures
+55 and 40,912. [Update from Source](../librecad/src/lib/filters/tests/lc_offsetcurve_source_actions_persistence_tests.cpp)
+passed 45 source and format combinations (4,968 assertions). A local copy
+of that test substituted R2004, R2007, R2010 and R2013 in both formats.
+All 72 additional combinations passed (9,108 assertions). The two
+[correctness probes](plan_offset_curve_2961.md#reproduced-correctness-gaps)
+failed separately on the same production code.
+
+**Independent conversion.** Generate the nine-source drawings with
+`LIBRECAD_DWG_FIXTURE_DIR` and `librecad_offset_properties_dialog_tests`
+filtered by `[gui][dialog][offsetcurve][source][typed][matrix]`. Use ODA
+File Converter 27.1.0.0 with `ACAD2018 DXF 0 1 '*.dwg'` on the six DWGs.
+Set `LIBRECAD_ALL_FAMILY_ODA_DWG_DIR` and `LIBRECAD_ALL_FAMILY_ODA_DXF_DIR`
+to the input and output directories. Both `librecad_offset_hostilefile_tests`
+cases under `[external][oda]` passed (21,917 assertions). The
+[18 stored pairs](../librecad/src/lib/filters/tests/testdata/offsetcurve_independent/README.md#oda-typed-source-round-trip-inputs)
+intentionally have unrelated curves. The fresh files check source data,
+attributes and spline geometry within tolerance.
+
+Additional local checks went beyond those assertions.
+
+- Reopen each fresh DXF through `LC_OffsetImportSession`. All nine sources
+  were native in each direct LibreCAD DXF. After conversion, spline, line,
+  arc and polyline remained native. Typed ellipse, spline points, parabola,
+  bounded hyperbola and circle fell back with `NotCacheRepresentable`.
+  Restoring only the original SPLINE flags (group 70) in diagnostic copies
+  raised admission from four to five. Restoring only the original control
+  coordinates (10 and 20) raised it to seven. Restoring both gave nine.
+  Keep the [validation limits](../librecad/src/lib/offset_worker/lc_offsetworkerkernel.cpp)
+  until any proposed change also rejects altered curves.
+- Test schema 1 separately. All 12 converted short-arc cases from
+  `[g-matrix][edit][dwg]` accepted a distance change from 0.5 to 0.25
+  and reopened with that value. A full ellipse and an elliptic arc with
+  semiaxes 40 and 20 also accepted a change from 5 to 8 and a second save
+  and reopen via direct R2018 DXF, R2018 DWG and ODA-converted R2018 DXF.
+  These results cover the tested drawings. Packaged UI and AutoCAD
+  acceptance remain open.
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.
