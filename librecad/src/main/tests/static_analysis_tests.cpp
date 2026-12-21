@@ -25,6 +25,7 @@
 #include "lc_layertreemodel.h"
 #include "lc_layertreeview.h"
 #include "lc_layertreewidget.h"
+#include "lc_releasechecker.h"
 #include "lc_storepackage.h"
 #include "lc_widgetfactory.h"
 #include "lc_widgetoptionsdialog.h"
@@ -38,6 +39,7 @@
 #include "qg_widthbox.h"
 #include "qg_dlghatch.h"
 #include "qg_dlgimageoptions.h"
+#include "qg_dlginitial.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
@@ -669,7 +671,8 @@ private slots:
     void cleanupTestCase()
     {
         QC_ApplicationWindow::getAppWindow().reset();
-        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") == 1) {
+        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") == 1 ||
+            qEnvironmentVariableIsSet("LC_TEST_WELCOME_PROFILE")) {
             QSettings settings(qApp->organizationName(), qApp->applicationName());
             settings.clear();
         }
@@ -720,6 +723,144 @@ private slots:
 
         QVERIFY(writeAlias("gl\tgapline\n"));
         lineGapCommands();
+    }
+
+    void welcomeVersionChecks()
+    {
+        // Only the two launches of one scenario share the same INI profile.
+        const QString profile = qEnvironmentVariable("LC_TEST_WELCOME_PROFILE");
+        if (profile.isEmpty()) {
+            for (const QString& action : {QStringLiteral("dismiss"), QStringLiteral("default"),
+                                          QStringLiteral("enable")}) {
+                QTemporaryDir settingsDir;
+                QVERIFY(settingsDir.isValid());
+                for (const QString& phase : {QStringLiteral("welcome"), QStringLiteral("restart")}) {
+                    auto env = QProcessEnvironment::systemEnvironment();
+                    env.insert("LC_TEST_WELCOME_PROFILE", settingsDir.path());
+                    env.insert("LC_TEST_WELCOME_ACTION", action);
+                    env.insert("LC_TEST_WELCOME_PHASE", phase);
+                    QProcess child;
+                    child.setProcessEnvironment(env);
+                    child.setProcessChannelMode(QProcess::MergedChannels);
+                    child.start(QCoreApplication::applicationFilePath(), {"welcomeVersionChecks"});
+                    QVERIFY2(child.waitForFinished(30000), qPrintable(child.errorString()));
+                    const QByteArray output = child.readAll();
+                    QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0,
+                             output.constData());
+                }
+            }
+            return;
+        }
+
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, profile);
+        const QString originalName = qApp->applicationName();
+        const auto restore = qScopeGuard([&] { qApp->setApplicationName(originalName); });
+        qApp->setApplicationName("Welcome");
+        QSettings settings;
+        const QString key = "Startup/CheckForNewVersions";
+        const QString action = qEnvironmentVariable("LC_TEST_WELCOME_ACTION");
+        const bool enable = action == "enable";
+        settings.setFallbacksEnabled(false);
+        if (qEnvironmentVariable("LC_TEST_WELCOME_PHASE") == "welcome") {
+            // Exercise both kinds of inherited defaults in the isolated INI stores.
+            if (action == "dismiss") {
+                QSettings organization(QSettings::IniFormat, QSettings::UserScope, qApp->organizationName());
+                organization.setValue(key, true);
+            } else if (action == "default") {
+                QSettings system(QSettings::IniFormat, QSettings::SystemScope,
+                                 qApp->organizationName(), qApp->applicationName());
+                system.setValue(key, true);
+            }
+            QVERIFY(!settings.contains(key));
+            QCOMPARE(QSettings().value(key).toBool(), !enable);
+            QVERIFY(!LC_ReleaseChecker::shouldCheckOnStartup(true));
+            QG_DlgInitial welcome;
+            QVERIFY(!welcome.cbCheckNewVersion->isHidden());
+            QVERIFY(!welcome.cbCheckNewVersion->isChecked());
+            welcome.cbCheckNewVersion->setChecked(action != "default");
+            if (action == "dismiss")
+                QTimer::singleShot(0, &welcome, &QDialog::close);
+            else
+                QTimer::singleShot(0, welcome.buttonBox->button(QDialogButtonBox::Ok), &QPushButton::click);
+            const int result = welcome.exec();
+            QCOMPARE(result, int(action == "dismiss" ? QDialog::Rejected : QDialog::Accepted));
+            QCOMPARE(LC_ReleaseChecker::shouldCheckOnStartup(result == QDialog::Accepted), enable);
+            settings.sync();
+            QCOMPARE(settings.status(), QSettings::NoError);
+            return;
+        }
+
+        QVERIFY(settings.contains(key));
+        QCOMPARE(settings.value(key).toBool(), enable);
+        QCOMPARE(LC_ReleaseChecker::shouldCheckOnStartup(true), enable);
+        QVERIFY(!LC_ReleaseChecker::shouldCheckOnStartup(false));
+        QVERIFY(!LC_ReleaseChecker::shouldCheckOnStartup(true, true));
+
+        const auto snapName = qgetenv("SNAP_NAME");
+        qputenv("SNAP_NAME", "librecad");
+        {
+            const auto restoreSnap = qScopeGuard([snapName] {
+                if (snapName.isNull())
+                    qunsetenv("SNAP_NAME");
+                else
+                    qputenv("SNAP_NAME", snapName);
+            });
+            QG_DlgInitial managed;
+            QVERIFY(managed.cbCheckNewVersion->isHidden());
+            managed.cbCheckNewVersion->setChecked(!enable);
+            managed.ok();
+            QVERIFY(!LC_ReleaseChecker::shouldCheckOnStartup(true));
+            QCOMPARE(settings.value(key).toBool(), enable);
+        }
+
+        QG_DlgInitial reopened;
+        QCOMPARE(reopened.cbCheckNewVersion->isChecked(), enable);
+        reopened.cbCheckNewVersion->setChecked(!enable);
+        reopened.reject();
+        QCOMPARE(LC_ReleaseChecker::shouldCheckOnStartup(true), enable);
+
+        QG_DlgOptionsGeneral preferences;
+        QVERIFY(!preferences.cbCheckNewVersion->isHidden());
+        QCOMPARE(preferences.cbCheckNewVersion->isChecked(), enable);
+        preferences.cbCheckNewVersion->setChecked(!enable);
+        preferences.ok();
+        QCOMPARE(LC_ReleaseChecker::shouldCheckOnStartup(true), !enable);
+    }
+
+    void welcomeLargeFont()
+    {
+        QG_DlgInitial welcome;
+        QFont font = welcome.font();
+        font.setPixelSize(24);
+        welcome.setFont(font);
+        const QPixmap logo(":/main/intro_librecad.png");
+        QVERIFY(!logo.isNull());
+        welcome.setPixmap(logo);
+        welcome.show();
+        QVERIFY(welcome.lWelcome->hasHeightForWidth());
+        QVERIFY(welcome.lWelcome->height() >= welcome.lWelcome->heightForWidth(welcome.lWelcome->width()));
+        QVERIFY(welcome.cbCheckNewVersion->width() >= welcome.cbCheckNewVersion->sizeHint().width());
+    }
+
+    void stableReleaseVersions()
+    {
+        using LC_ReleaseChecker::newerReleaseTag;
+        const QByteArray latest = R"({"tag_name":"v2.2.1.10","prerelease":false,"draft":false})";
+        QCOMPARE(newerReleaseTag("2.2.1.9", latest), QString("v2.2.1.10"));
+        QCOMPARE(newerReleaseTag("v2.2.1.6-25-gabc123", latest), QString("v2.2.1.10"));
+        QCOMPARE(newerReleaseTag("2.2.1.10_rc3", latest), QString("v2.2.1.10"));
+        QCOMPARE(newerReleaseTag("v2.2.1.10-rc1-4-gabc123", latest), QString("v2.2.1.10"));
+        QVERIFY(newerReleaseTag("2.2.1.11_rc1", latest).isEmpty());
+        QVERIFY(newerReleaseTag("v2.2.1.10", latest).isEmpty());
+        QVERIFY(newerReleaseTag("2.2.2", latest).isEmpty());
+        QVERIFY(newerReleaseTag("unknown", latest).isEmpty());
+        QVERIFY(newerReleaseTag("2.2.1", "not JSON").isEmpty());
+        QVERIFY(newerReleaseTag("2.2.1", R"({"tag_name":"v3.0.0"})").isEmpty());
+        for (const char* replacement : {"v2.2.1.0", "continuous", "2.2.1-latest", "v3.0.0-rc1"}) {
+            QVERIFY(newerReleaseTag("2.2.1", QByteArray(latest).replace("v2.2.1.10", replacement)).isEmpty());
+        }
+        QVERIFY(newerReleaseTag("2.2.1", QByteArray(latest).replace("\"draft\":false", "\"draft\":true")).isEmpty());
+        QVERIFY(newerReleaseTag("2.2.1", QByteArray(latest).replace("\"prerelease\":false", "\"prerelease\":true")).isEmpty());
     }
 
     // Only a copy the Microsoft Store installed leaves out Help > Online > Release

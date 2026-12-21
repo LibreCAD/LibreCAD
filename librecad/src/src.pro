@@ -27,6 +27,12 @@ CONFIG += qt \
     depend_includepath
 
 QT += widgets printsupport
+win32 {
+    QT += concurrent
+    LIBS += -lwinhttp
+} else {
+    QT += network
+}
 CONFIG += c++17
 *-g++ {
     QMAKE_CXXFLAGS += -fext-numeric-literals
@@ -46,7 +52,11 @@ DEFINES += QC_APPDIR=librecad
 
 # Make translations at the end of the process
 unix {
-    LC_VERSION=$$system([ "$(which git)x" != "x" -a -d ../../.git ] && echo "$(git describe)" || echo "$${LC_VERSION}")
+    # Shallow checkouts may have no reachable tag. Keep the release version then.
+    exists(../../.git) {
+        describedVersion = $$system(git describe 2>/dev/null)
+        !isEmpty(describedVersion): LC_VERSION = $$describedVersion
+    }
 
     macx {
         TARGET = LibreCAD
@@ -259,6 +269,7 @@ HEADERS += \
     lib/printing/lc_printing.h \
     actions/lc_actiondrawlinepolygon3.h \
     main/lc_application.h \
+    main/lc_releasechecker.h \
     main/lc_storepackage.h \
     ui/generic/lc_flexlayout.h \
     ui/forms/lc_linefrompointtolineoptions.h \
@@ -413,6 +424,7 @@ SOURCES += \
     lib/printing/lc_printing.cpp \
     actions/lc_actiondrawlinepolygon3.cpp \
     main/lc_application.cpp \
+    main/lc_releasechecker.cpp \
     main/lc_storepackage.cpp \
     ui/forms/LC_DlgParabola.cpp \
     ui/generic/lc_flexlayout.cpp \

@@ -44,6 +44,7 @@
 #include "qg_dlginitial.h"
 
 #include "lc_application.h"
+#include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
 #include "rs_debug.h"
 #include "lc_crashhandler.h"
@@ -232,6 +233,7 @@ int main(int argc, char** argv)
 
     QString unit = settings.value("Defaults/Unit", "Invalid").toString();
 
+    bool setupAccepted = true;
     // show initial config dialog:
     if (first_load)
     {
@@ -239,7 +241,8 @@ int main(int argc, char** argv)
         QG_DlgInitial di(nullptr);
         QPixmap pxm(":/main/intro_librecad.png");
         di.setPixmap(pxm);
-        if (di.exec())
+        setupAccepted = di.exec() == QDialog::Accepted;
+        if (setupAccepted)
         {
             RS_SETTINGS->beginGroup("/Defaults");
             unit = RS_SETTINGS->readEntry("/Unit", "None");
@@ -386,6 +389,8 @@ int main(int argc, char** argv)
 
     if (first_load)
         settings.setValue("Startup/FirstLoad", 0);
+
+    LC_ReleaseChecker::checkOnStartup(&appWin, setupAccepted);
 
     RS_DEBUG->print("main: entering Qt event loop");
 

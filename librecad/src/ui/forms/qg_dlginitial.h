@@ -41,6 +41,9 @@ public slots:
     virtual void setPixmap( const QPixmap & p );
     virtual void ok();
 
+protected:
+    void showEvent(QShowEvent* event) override;
+
 protected slots:
     virtual void languageChange();
 

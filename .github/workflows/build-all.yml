@@ -48,6 +48,7 @@ jobs:
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           elif grep -Eq \
               -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
+              -e '^librecad/src/(src\.pro|main/lc_releasechecker\.(cpp|h))$' \
               -e '^(plugins/.*\.(cpp|h|json|pro)|librecad/src/plugins/(document_interface|qc_plugininterface)\.h)$' <<< "$files"; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
@@ -64,15 +65,13 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.ref }}
 
-      - name: Install Qt5
-        uses: jurplel/install-qt-action@v3
-        with:
-          version: '5.15.*'
-
+      # Use Jammy's Qt Network linked to libssl3, as on arm64. The Qt 5.15.2
+      # binary SDK expects libssl1.1, which is absent on recent Linux systems.
       - name: Install dependencies
         run: |
           sudo apt-get -y update
           sudo apt-get -qq install \
+          qt5-qmake qtbase5-dev libqt5svg5-dev qttools5-dev-tools qttranslations5-l10n \
           libgl-dev libmuparser-dev libboost-dev librsvg2-bin libfreetype6-dev libicu-dev pkg-config libfuse2
           sudo apt-get -qq install clang clang-tools
           sudo rm -rf /usr/local/lib/android
@@ -81,7 +80,7 @@ jobs:
         run: |
           export CC=g++
           export ANALYZE="scan-build -o out --use-cc=g++ --use-analyzer=/usr/bin/clang++ "
-          ${ANALYZE}qmake -r librecad.pro CONFIG+=debug_and_release PREFIX=/usr
+          ${ANALYZE}/usr/lib/qt5/bin/qmake -r librecad.pro CONFIG+=debug_and_release PREFIX=/usr
           ${ANALYZE}make release -j$(nproc)
 
       - name: Create report repository
@@ -107,6 +106,8 @@ jobs:
           directory: out
 
       - name: Create AppImage
+        env:
+          QMAKE: /usr/lib/qt5/bin/qmake
         run: |
           ./CI/build-appimg.sh
           pwd

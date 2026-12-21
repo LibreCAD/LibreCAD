@@ -1138,6 +1138,16 @@
            </widget>
           </item>
           <item>
+           <widget class="QCheckBox" name="cbCheckNewVersion">
+            <property name="text">
+             <string>Check for new versions on startup</string>
+            </property>
+            <property name="toolTip">
+             <string>Contact GitHub at startup to check for a newer stable release of LibreCAD.</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QCheckBox" name="tab_mode_check_box">
             <property name="text">
              <string>Start in tab mode</string>

@@ -25,6 +25,9 @@
 **********************************************************************/
 #include "qg_dlginitial.h"
 
+#include <QLayout>
+
+#include "lc_releasechecker.h"
 #include "rs_system.h"
 #include "rs_settings.h"
 #include "rs_units.h"
@@ -45,6 +48,13 @@ QG_DlgInitial::QG_DlgInitial(QWidget* parent, bool modal, Qt::WindowFlags fl)
     init();
 }
 
+void QG_DlgInitial::showEvent(QShowEvent* event)
+{
+    // Measure wrapped instructions after the font, logo and visible rows are set.
+    setMinimumHeight(qMax(minimumHeight(), layout()->totalHeightForWidth(width())));
+    QDialog::showEvent(event);
+}
+
 /*
  *  Sets the strings of the subwidgets using the current
  *  language.
@@ -55,6 +65,8 @@ void QG_DlgInitial::languageChange()
 }
 
 void QG_DlgInitial::init() {
+    LC_ReleaseChecker::initOption(cbCheckNewVersion, true);
+
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     QString defaultLanguage=RS_SYSTEM->symbolToLanguage(QString("en"));
@@ -97,5 +109,6 @@ void QG_DlgInitial::ok() {
     RS_SETTINGS->beginGroup("/Defaults");
     RS_SETTINGS->writeEntry("/Unit", cbUnit->currentText());
     RS_SETTINGS->endGroup();
+    LC_ReleaseChecker::saveOption(cbCheckNewVersion);
     accept();
 }

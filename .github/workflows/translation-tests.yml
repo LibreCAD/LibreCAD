@@ -6,8 +6,14 @@ on:
     paths:
       - '.github/workflows/translation-tests.yml'
       - 'CMakeLists.txt'
+      - 'librecad/src/src.pro'
       - 'librecad/src/lib/engine/rs_system.*'
       - 'librecad/src/main/tests/static_analysis_tests.cpp'
+      - 'librecad/src/main/main.cpp'
+      - 'librecad/src/main/lc_releasechecker.*'
+      - 'librecad/src/main/lc_storepackage.*'
+      - 'librecad/src/ui/forms/qg_dlginitial.*'
+      - 'librecad/src/ui/forms/qg_dlgoptionsgeneral.*'
       - 'librecad/src/ui/forms/qg_dlgimageoptions.*'
       - 'librecad/src/ui/lc_actiongroupmanager.*'
       - 'librecad/src/ui/generic/widgetcreator.*'
@@ -28,6 +34,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools libboost-dev libfreetype6-dev
           test -x /usr/lib/qt5/bin/lrelease
+      - name: Check qmake embeds a version in the shallow checkout
+        working-directory: librecad/src
+        run: |
+          /usr/lib/qt5/bin/qmake -E src.pro > "$RUNNER_TEMP/qmake-settings"
+          grep -Eq '^LC_VERSION = v?[0-9]+[.][0-9]+[.][0-9]+' "$RUNNER_TEMP/qmake-settings"
       - name: Build translation regression test
         run: |
           cmake -S . -B build -G Ninja -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
@@ -36,3 +47,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: ./build/librecad_static_analysis_tests imageExportAutoRespectsTranslation regionalTranslationsUseBaseAndRegionalCatalogs translatedActionCategoriesRetainTheirActions
+      - name: Test Welcome, saved startup choices and release comparisons
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ./build/librecad_static_analysis_tests welcomeVersionChecks welcomeLargeFont stableReleaseVersions onlineMenuKeepsReleasesOutsideTheStore
