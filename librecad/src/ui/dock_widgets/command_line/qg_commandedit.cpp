@@ -277,7 +277,7 @@ void QG_CommandEdit::processInput(QString input) {
     // author: ravas
 
     // convert 10..0 to @10,0
-    const QRegularExpression regex(R"~(([-\w\.\\]+)\.\.)~");
+    const QRegularExpression regex(R"~(@?([-\w\.\\]+)\.\.)~");
     input.replace(regex, "@\\1,");
 
     if (isForeignCommand(input)) {

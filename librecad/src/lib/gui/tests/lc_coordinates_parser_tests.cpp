@@ -116,6 +116,10 @@ TEST_CASE("Command line variables can be terms in coordinate expressions",
         submit(R"(\draw)");
         const QStringList expected{"line", "0,0", "@12,4"};
         CHECK(commands == expected);
+
+        submit(R"(@\x..4)");
+        REQUIRE(commands.size() == 4);
+        CHECK(commands.last() == "@12,4");
     }
 
     SECTION("unknown names cannot turn into math constants or partial matches") {
