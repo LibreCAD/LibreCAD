@@ -389,9 +389,9 @@ and subplan vector applies to **every row**, with D 0/8 (0.0%) and H 0/5
 
 This is a retrospective assessment. Each SHA links to the original change
 and its commit message. Where a message omits the vector or test results,
-no additional credit is inferred. The [plan](plan_offset_curve_2961.md#candidate-status)
+no additional credit is inferred. The [December 15 plan](https://github.com/LibreCAD/LibreCAD/blob/99b557448a4e61bbb4c3f5615ce63f29e7f3175f/docs/plan_offset_curve_2961.md#candidate-status)
 records the previous head's hosted checks and the merged source's local
-[verification and limitations](plan_offset_curve_2961.md#focused-verification).
+[verification and limitations](https://github.com/LibreCAD/LibreCAD/blob/99b557448a4e61bbb4c3f5615ce63f29e7f3175f/docs/plan_offset_curve_2961.md#focused-verification).
 Merge parents appear in order, with the previous PR head first.
 
 | Commit and record | Parent(s) | Subject |
@@ -464,6 +464,82 @@ Merge parents appear in order, with the previous PR head first.
 | [`0ab0666e7307dd33ab6299560262836bb4e0eaab`](https://github.com/LibreCAD/LibreCAD/commit/0ab0666e7307dd33ab6299560262836bb4e0eaab) | `611455b4e8a5b016ef05e3ee5c518d9810f4ff07`<br>`376d5f87efc0e20b52e1cabc74cc6170283e10d7` | Merge master through #3368 into the Offset worker branch |
 | [`0e10923d9d71fb63f5c08da485448f15bbbe35ed`](https://github.com/LibreCAD/LibreCAD/commit/0e10923d9d71fb63f5c08da485448f15bbbe35ed) | `0ab0666e7307dd33ab6299560262836bb4e0eaab`<br>`3c21806b05bc247ee6f06245b907347311b516e5` | Merge master through #3370 into the Offset worker branch |
 | [`5459d9fc5e5c1769ecec284020db5f253cf0d436`](https://github.com/LibreCAD/LibreCAD/commit/5459d9fc5e5c1769ecec284020db5f253cf0d436) | `0e10923d9d71fb63f5c08da485448f15bbbe35ed`<br>`99aac5b0881157e542d6710b4e35be84a2cd8559` | Merge master through #3371 and drop the redundant CSV plugin fix |
+
+### Merge of #3193
+
+On 2026-12-21 [#3193](https://github.com/LibreCAD/LibreCAD/pull/3193) was
+squashed into `master` as [`947d61617`](https://github.com/LibreCAD/LibreCAD/commit/947d616173b6f0d674a72ba9c51b9f079083fdfa).
+Its only parent is `b8a60e1c39d3948856200123a73335fe1f4722f8`. Combining
+that parent with the published head `27d08a364b38290dcd7fa4ec6b851b27aa1a0e33`
+using `git merge-tree --write-tree` reproduced the squash tree
+`e0532e45303348c5a3f6a85724ba4663b12f04e8`. The five files that differ
+from the PR head came from #3423 and #3424.
+
+**Evidence on `27d08a364`.** All eight PR workflows and both push workflows
+passed, with 29 successful checks and five skips. The [push verification](https://github.com/LibreCAD/LibreCAD/actions/runs/50801694390)
+passed on retry after the PR run cancelled the first attempt.
+[CodeQL](https://github.com/LibreCAD/LibreCAD/actions/runs/50801708289)
+ran its analysis and skipped the Clang scan on the PR event. The
+[Linux, Linux AArch64 and Snap builds](https://github.com/LibreCAD/LibreCAD/actions/runs/50801708433)
+require a push. The asset update runs only on upstream `master`.
+[DWG/DXF verification](https://github.com/LibreCAD/LibreCAD/actions/runs/50801708171)
+passed 97 CTests on Linux and 99 each on Windows x64 and ARM64.
+Profiles 19, 44 and 1079 passed on all three platforms. Local macOS arm64
+Release passed 97/97 CTests and 338 DWG object round trips. All 10,294
+Catch2 registrations kept their order. The 512 focused case executions
+passed with the same optional `datatable_r2010.dwg` fixture skip.
+
+**Scope.** The 755-file squash added 473,462 lines and removed 45,686.
+The [size table](plan_offset_curve_2961.md#file-sizes-and-duplication) counts
+surviving `.c .cc .cpp .cxx .h .hpp .ipp .py .sh` paths outside `docs/`
+with renames disabled. Paths containing `test` or `fixture` ignoring case
+count as tests. Of 13 repeated blocks in the 22 files above 2,000 lines,
+11 now share code. DXF and JWW dispatch retain two format-specific blocks.
+
+**Regression coverage.** `543dbe8e0` returns the normal sample-limit refusal
+during worker cache validation. `d1168ef54` preserves disconnected Trim knot
+intervals and clears the stage on success. `917195da0` carries intersection
+counts through Trim and covers a second DWG save with block representation
+data. `03318ebf0` gives the periodic spline process test ten seconds per
+child within its 60-second profile budget. These changes leave the original
+[Trim observations](offset_curve_trim_observation_inventory.md) open.
+
+The following 27 first-parent commits were published on #3193 after
+`5459d9fc5`. The full [progress vector](#recent-published-commit-snapshots)
+applies to every row and the squash, including D 0/8 and H 0/5. No IDs
+changed or reopened. The recorded totals remain 26/63 milestones (41.3%)
+and 7/21 gates (33.3%). PR checks apply to the cited revision. The merge
+did not supply final release evidence or a human review of that candidate.
+
+| Published commit and evidence | Parent(s) in order | Change |
+| --- | --- | --- |
+| [`99b557448`](https://github.com/LibreCAD/LibreCAD/commit/99b557448a4e61bbb4c3f5615ce63f29e7f3175f) | `5459d9fc5e5c1769ecec284020db5f253cf0d436` | Consolidate the Offset closeout plan and refresh #3193 evidence |
+| [`61f3fe3b0`](https://github.com/LibreCAD/LibreCAD/commit/61f3fe3b06d5ed747407f2c3831a249f79a87e13) | `99b557448a4e61bbb4c3f5615ce63f29e7f3175f` | Share Offset budget checks, output creation and regression fixtures |
+| [`9af47e96f`](https://github.com/LibreCAD/LibreCAD/commit/9af47e96f38f5fdbb974caaaae6db6771c7e7759) | `61f3fe3b06d5ed747407f2c3831a249f79a87e13` | Reuse DWG metadata traversal and share ellipse and Trim test setup |
+| [`bf8a8210c`](https://github.com/LibreCAD/LibreCAD/commit/bf8a8210c6849234b6b8df7173ab36e9d0c653c3) | `9af47e96f38f5fdbb974caaaae6db6771c7e7759` | Share spline sampling, preview admission and Trim rounding |
+| [`c65103509`](https://github.com/LibreCAD/LibreCAD/commit/c651035092951e02870d2cf60d0fbd4f5543695d) | `bf8a8210c6849234b6b8df7173ab36e9d0c653c3` | Share Trim fixture assertions and tabulate worker cusp profiles |
+| [`543dbe8e0`](https://github.com/LibreCAD/LibreCAD/commit/543dbe8e066685124ab4f64b5af595a3b81111fe) | `c651035092951e02870d2cf60d0fbd4f5543695d` | Return the worker refusal when source-cache validation hits its sample limit |
+| [`c5f425c2c`](https://github.com/LibreCAD/LibreCAD/commit/c5f425c2c649dc0cc343468350316f7aa842ba82) | `543dbe8e066685124ab4f64b5af595a3b81111fe` | Share DXF export paths and offset fixtures, and exercise missing edit cases |
+| [`87f2f447c`](https://github.com/LibreCAD/LibreCAD/commit/87f2f447cfac0128cac8dfeed17d845cfd05e3f5) | `c5f425c2c649dc0cc343468350316f7aa842ba82`<br>`b1691ed590d39d6b0728fc1dd3d3c71089979340` | Merge master into the offset worker branch and keep the upstream DWG dispatch |
+| [`408c72cb1`](https://github.com/LibreCAD/LibreCAD/commit/408c72cb13dc0a3e76c83b7aade61e197ed5f231) | `87f2f447cfac0128cac8dfeed17d845cfd05e3f5`<br>`c1201bbb07af4514dabf2f350f82ccaccf8de7d8` | Merge master and keep split filter coverage in the DWG inventory |
+| [`c88347c90`](https://github.com/LibreCAD/LibreCAD/commit/c88347c90e3a9ca5298860019560d7fd414e01cd) | `408c72cb13dc0a3e76c83b7aade61e197ed5f231`<br>`1277bedb15791b2bf27727233cd5d2780f1f590c` | Merge master and link startup parsing into the console import tests |
+| [`d1168ef54`](https://github.com/LibreCAD/LibreCAD/commit/d1168ef547ab0df513097f8c05d822fb8d7017a7) | `c88347c90e3a9ca5298860019560d7fd414e01cd` | Preserve disconnected Trim knot intervals and clear successful diagnostics |
+| [`cd6d4e81a`](https://github.com/LibreCAD/LibreCAD/commit/cd6d4e81a76dd82c0979685fb0a505dac28f9687) | `d1168ef547ab0df513097f8c05d822fb8d7017a7` | Share DWG object writes, raw replay lookups and polyline fixtures |
+| [`917195da0`](https://github.com/LibreCAD/LibreCAD/commit/917195da0de9de2b0b82443aa41eb8b42533383c) | `cd6d4e81a76dd82c0979685fb0a505dac28f9687` | Preserve Trim diagnostics and allow repeated DWG block representation saves |
+| [`99c0cfa09`](https://github.com/LibreCAD/LibreCAD/commit/99c0cfa09061ffced79a31a70378a41e51fe9641) | `917195da0de9de2b0b82443aa41eb8b42533383c`<br>`dee6d7b4a83ed5fedef83cd05166f1d1879f4648` | Merge master and preserve source identity with autosave protection |
+| [`5e5b476bc`](https://github.com/LibreCAD/LibreCAD/commit/5e5b476bc93735f2c9e33204fd15cc4458f5aaa7) | `99c0cfa09061ffced79a31a70378a41e51fe9641` | Share DWG EED staging, replay rules and polyline and conic helpers |
+| [`fc5043efe`](https://github.com/LibreCAD/LibreCAD/commit/fc5043efe4bfe031a2184ff9e10dfcca7ab53051) | `5e5b476bc93735f2c9e33204fd15cc4458f5aaa7` | Separate cache bounds and retained glyphs and share offset fixtures |
+| [`2ec9050d5`](https://github.com/LibreCAD/LibreCAD/commit/2ec9050d5d3d35b0ebf2500a46f7dd499c908ab6) | `fc5043efe4bfe031a2184ff9e10dfcca7ab53051`<br>`f94bc55fda820697b8102a9fd496e4252823ee42` | Merge master through #3408 and retain the dock test dependencies |
+| [`34f6ba2cc`](https://github.com/LibreCAD/LibreCAD/commit/34f6ba2cc492e2150c4d7debee0516b752b61eac) | `2ec9050d5d3d35b0ebf2500a46f7dd499c908ab6`<br>`b6e85acfc91415665c3e900066b9d70e702b89b5` | Merge master through #3409 and share stream and thumbnail DXF reading |
+| [`03318ebf0`](https://github.com/LibreCAD/LibreCAD/commit/03318ebf0ad114885aba48ec444693b3e7d3639f) | `34f6ba2cc492e2150c4d7debee0516b752b61eac` | Allow for slow child processes in the periodic spline regression |
+| [`fe16f593c`](https://github.com/LibreCAD/LibreCAD/commit/fe16f593c66960c2ab186bcef0b75bdf394f424c) | `03318ebf0ad114885aba48ec444693b3e7d3639f`<br>`8103c69133db9c6b355927889eb66f02e010d246` | Merge master through #3417 and build the Windows thumbnail tests |
+| [`6700f5e00`](https://github.com/LibreCAD/LibreCAD/commit/6700f5e00542b280e53554c8fd1da2879314fc5a) | `fe16f593c66960c2ab186bcef0b75bdf394f424c`<br>`f58ad9940c705d16e6b44f0af2328957a9edc182` | Merge master through #3419 and retain Named Views verification |
+| [`9552d06a1`](https://github.com/LibreCAD/LibreCAD/commit/9552d06a1c976fbdda7ac0dc071347ff77d805ae) | `6700f5e00542b280e53554c8fd1da2879314fc5a` | Share spline updates, drawing codecs and regression fixtures |
+| [`b6a09628a`](https://github.com/LibreCAD/LibreCAD/commit/b6a09628a88e1bf5ec9059567e358312d0f9854b) | `9552d06a1c976fbdda7ac0dc071347ff77d805ae`<br>`895b64de010f7939a78be3e9b3b31618822c17f5` | Merge master through #3421 and preserve drawing and template filters |
+| [`f7a712243`](https://github.com/LibreCAD/LibreCAD/commit/f7a712243f13c3f9dda1da1290d184611af7bd1a) | `b6a09628a88e1bf5ec9059567e358312d0f9854b` | Reuse the native and control drawing fixtures in dock tests |
+| [`c44c5057f`](https://github.com/LibreCAD/LibreCAD/commit/c44c5057f191d24db18b41c5330f1aa32082e68b) | `f7a712243f13c3f9dda1da1290d184611af7bd1a` | Share DWG field handling, spline dashes and import test setup |
+| [`1e24ea14e`](https://github.com/LibreCAD/LibreCAD/commit/1e24ea14e3f1c56f37b0c25d380a6fde61fb1cba) | `c44c5057f191d24db18b41c5330f1aa32082e68b`<br>`56dee25301789d9c57334cfc3c9a07931396b226` | Merge master through #3427 for the template picker test |
+| [`27d08a364`](https://github.com/LibreCAD/LibreCAD/commit/27d08a364b38290dcd7fa4ec6b851b27aa1a0e33) | `1e24ea14e3f1c56f37b0c25d380a6fde61fb1cba` | Keep DWG field calls close to master and share elliptic arc setup |
 
 ## Earlier progress procedure (superseded)
 
