@@ -133,7 +133,9 @@ void LC_HatchPropertiesEditingWidget::setEntity(RS_Entity* entity) {
     }
 
     const QString name = m_entity->getPattern();
-    if (name.isEmpty() || name.compare("SOLID", Qt::CaseInsensitive) == 0) {
+    if (name.isEmpty() && !m_entity->isSolid()) {
+        ui->cbPattern->setCurrentIndex(-1);
+    } else if (name.isEmpty() || name.compare("SOLID", Qt::CaseInsensitive) == 0) {
         // Offer a usable pattern if the user unchecks Solid.
         ui->cbPattern->setCurrentText("ansi31");
     } else {
@@ -239,6 +241,11 @@ void LC_HatchPropertiesEditingWidget::onSolidToggled(bool checked) {
     if (!checked) {
         // RS_Hatch also treats a pattern named SOLID as a solid fill.
         m_entity->setPattern(ui->cbPattern->currentText());
+        // Solid DXF hatches can omit the pattern scale.
+        if (std::abs(m_entity->getScale()) <= RS_TOLERANCE) {
+            m_entity->setScale(1.0);
+            setValue(1.0, ui->leScale);
+        }
     }
     saveSettings();
 }

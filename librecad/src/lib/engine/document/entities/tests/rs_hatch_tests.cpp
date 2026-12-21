@@ -1562,6 +1562,7 @@ TEST_CASE("Hatch Properties selects an installed pattern for the edited hatch",
         lc::test::SettingGuard patternSetting{RS_SETTINGS, "Draw", "HatchPattern"};
         lc::test::SettingGuard scaleSetting{RS_SETTINGS, "Draw", "HatchScale"};
         lc::test::SettingGuard angleSetting{RS_SETTINGS, "Draw", "HatchAngle"};
+        hatch->setScale(0.); // Reopening a solid DXF hatch without group 41.
         widget.setEntity(hatch.get());
         REQUIRE(solid->isChecked());
         CHECK_FALSE(picker->isEnabled());
@@ -1571,10 +1572,22 @@ TEST_CASE("Hatch Properties selects an installed pattern for the edited hatch",
         CHECK_FALSE(hatch->isSolid());
         CHECK(hatch->getPattern() == picker->currentText());
         picker->setCurrentText("cross");
+        hatch->update();
+        CHECK(hatch->getScale() == 1.);
+        CHECK(patternLineDirections(*hatch).size() == 2);
         solid->click();
         CHECK(hatch->isSolid());
         solid->click();
         CHECK(hatch->getPattern() == "cross");
+    }
+
+    SECTION("an unnamed hatch can select the default pattern") {
+        hatch->setSolid(false);
+        hatch->setPattern({});
+        widget.setEntity(hatch.get());
+        CHECK(picker->currentIndex() == -1);
+        picker->setCurrentText("ansi31");
+        CHECK(hatch->getPattern() == "ansi31");
     }
 
     SECTION("an imported name is preserved only for the hatch it belongs to") {
