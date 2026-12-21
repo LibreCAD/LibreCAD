@@ -298,7 +298,11 @@ TEST_CASE("Collinear pattern pieces: bottom and right drawn, top and left not",
         return p;
     };
 
-    auto makeOuter = [] { return makeLoopContainer(lc::test::rectRing(0, 0, 30, 20)); };
+    // Build an outer container of RS_Line edges and run it through
+    // LoopOptimizer to get an LC_Loops tree.
+    auto makeOuter = []() {
+        return makeLoopContainer(lc::test::rectRing(0, 0, 30, 20));
+    };
 
     SECTION("horizontal pattern: bottom drawn, top not") {
         auto pattern = buildPattern(true);
@@ -357,6 +361,20 @@ auto requireLoopRoots(const RS_EntityContainer& boundary) {
     REQUIRE(roots);
     REQUIRE_FALSE(roots->empty());
     return roots;
+}
+
+auto ellipticArcBoundary(const RS_Vector& translation, double rotation, double majorRadius,
+                         double ratio, bool reversed) {
+    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
+    const RS_Vector majorP{majorRadius * std::cos(rotation),
+                           majorRadius * std::sin(rotation)};
+    auto* arc = new RS_Ellipse(boundary.get(),
+        RS_EllipseData{translation, majorP, ratio,
+                       reversed ? M_PI : 0.0, reversed ? 0.0 : M_PI, reversed});
+    boundary->addEntity(arc);
+    boundary->addEntity(new RS_Line(boundary.get(),
+        RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
+    return boundary;
 }
 
 auto rotatedClipBox(double right, double rotation, const RS_Vector& translation) {
@@ -516,15 +534,7 @@ TEST_CASE("High-origin parabola clipping uses local elliptic-arc intersections",
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
-    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
-    const RS_Vector majorP{majorRadius * std::cos(rotation),
-                           majorRadius * std::sin(rotation)};
-    auto* arc = new RS_Ellipse(boundary.get(),
-        RS_EllipseData{translation, majorP, ratio,
-                       reversed ? M_PI : 0.0, reversed ? 0.0 : M_PI, reversed});
-    boundary->addEntity(arc);
-    boundary->addEntity(new RS_Line(boundary.get(),
-        RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
+    const auto boundary = ellipticArcBoundary(translation, rotation, majorRadius, ratio, reversed);
     const auto roots = requireLoopRoots(*boundary);
     CAPTURE(reversed, roots->size(), roots->front().getTotalArea(),
             roots->front().isInside(toWorld({0.0, 0.5})));
@@ -569,15 +579,7 @@ TEST_CASE("High-origin parabola clipping handles independently rotated elliptic 
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
-    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
-    const RS_Vector majorP{majorRadius * std::cos(ellipseRotation),
-                           majorRadius * std::sin(ellipseRotation)};
-    auto* arc = new RS_Ellipse(boundary.get(),
-        RS_EllipseData{translation, majorP, ratio,
-                       reversedArc ? M_PI : 0.0, reversedArc ? 0.0 : M_PI, reversedArc});
-    boundary->addEntity(arc);
-    boundary->addEntity(new RS_Line(boundary.get(),
-        RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
+    const auto boundary = ellipticArcBoundary(translation, ellipseRotation, majorRadius, ratio, reversedArc);
     const auto roots = requireLoopRoots(*boundary);
 
     const auto resultControls = clippedParabolaControls(
