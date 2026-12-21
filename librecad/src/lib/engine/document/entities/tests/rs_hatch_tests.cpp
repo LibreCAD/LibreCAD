@@ -39,6 +39,8 @@
 #include <map>
 
 #include <QApplication>
+#include <QCheckBox>
+#include <QComboBox>
 #include <QCoreApplication>
 #include <QLayout>
 #include <QFont>
@@ -65,6 +67,8 @@
 #include "rs_hatch.h"
 #include "rs_line.h"
 #include "rs_painter.h"
+#include "rs_pattern.h"
+#include "rs_patternlist.h"
 #include "rs_polyline.h"
 #include "rs_settings.h"
 #include "rs_vector.h"
@@ -1515,6 +1519,86 @@ std::map<long, int> patternLineDirections(const RS_Hatch& hatch) {
 }
 
 } // namespace
+
+TEST_CASE("Hatch Properties selects an installed pattern for the edited hatch",
+          "[hatch][properties][widget][issue2702]") {
+    widgetApplication();
+    lc::test::SourcePatterns patterns;
+    REQUIRE(RS_PATTERNLIST->requestPattern("ansi31") != nullptr);
+    REQUIRE(RS_PATTERNLIST->requestPattern("cross") != nullptr);
+    std::unique_ptr<RS_Hatch> hatch{makeRectHatch(0., 0., 200., 200.)};
+    LC_GraphicViewport viewport;
+    LC_HatchPropertiesEditingWidget widget;
+    widget.setGraphicViewport(&viewport);
+    auto* picker = widget.findChild<QComboBox*>("cbPattern");
+    auto* solid = widget.findChild<QCheckBox*>("cbSolid");
+    REQUIRE(picker);
+    REQUIRE(solid);
+
+    SECTION("switching patterns replaces the lines on the clone only") {
+        hatch->setPattern("ANSI31");
+        hatch->setSolid(false);
+        hatch->setScale(0.5);
+        hatch->setAngle(M_PI / 6.);
+        hatch->update();
+        REQUIRE(patternLineDirections(*hatch).size() == 1);
+        std::unique_ptr<RS_Entity> copy{hatch->clone()};
+        auto* edited = static_cast<RS_Hatch*>(copy.get());
+        widget.setEntity(edited);
+        REQUIRE(picker->isEnabled());
+        CHECK(picker->currentText().toLower() == "ansi31");
+        CHECK(edited->getPattern() == "ANSI31");
+        picker->setCurrentText("cross");
+        edited->update();
+        CHECK(edited->getPattern() == "cross");
+        CHECK(edited->getScale() == 0.5);
+        CHECK(edited->getAngle() == Catch::Approx(M_PI / 6.));
+        CHECK(patternLineDirections(*edited).size() == 2);
+        CHECK(hatch->getPattern() == "ANSI31");
+    }
+
+    SECTION("unchecking Solid replaces the literal SOLID pattern") {
+        lc::test::SettingGuard solidSetting{RS_SETTINGS, "Draw", "HatchSolid"};
+        lc::test::SettingGuard patternSetting{RS_SETTINGS, "Draw", "HatchPattern"};
+        lc::test::SettingGuard scaleSetting{RS_SETTINGS, "Draw", "HatchScale"};
+        lc::test::SettingGuard angleSetting{RS_SETTINGS, "Draw", "HatchAngle"};
+        hatch->setScale(0.); // Reopening a solid DXF hatch without group 41.
+        widget.setEntity(hatch.get());
+        REQUIRE(solid->isChecked());
+        CHECK_FALSE(picker->isEnabled());
+        CHECK(hatch->getPattern() == "SOLID");
+        solid->click();
+        REQUIRE(picker->isEnabled());
+        CHECK_FALSE(hatch->isSolid());
+        CHECK(hatch->getPattern() == picker->currentText());
+        picker->setCurrentText("cross");
+        hatch->update();
+        CHECK(hatch->getScale() == 1.);
+        CHECK(patternLineDirections(*hatch).size() == 2);
+        solid->click();
+        CHECK(hatch->isSolid());
+        solid->click();
+        CHECK(hatch->getPattern() == "cross");
+    }
+
+    SECTION("an unnamed hatch can select the default pattern") {
+        hatch->setSolid(false);
+        hatch->setPattern({});
+        widget.setEntity(hatch.get());
+        CHECK(picker->currentIndex() == -1);
+        picker->setCurrentText("ansi31");
+        CHECK(hatch->getPattern() == "ansi31");
+    }
+
+    SECTION("an imported name is preserved only for the hatch it belongs to") {
+        RS_Hatch imported(nullptr, RS_HatchData(false, 1., 0., "CustomPattern"));
+        widget.setEntity(&imported);
+        CHECK(picker->currentText() == "CustomPattern");
+        CHECK(imported.getPattern() == "CustomPattern");
+        widget.setEntity(hatch.get());
+        CHECK(picker->findText("CustomPattern") == -1);
+    }
+}
 
 TEST_CASE("RS_Hatch keeps one set of pattern lines across updates and edits", "[rs_hatch][pattern]") {
     lc::test::SourcePatterns patterns;

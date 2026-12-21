@@ -26,13 +26,16 @@
 #include <array>
 #include <cmath>
 
+#include <QComboBox>
 #include <QEvent>
 #include <QFontMetrics>
 #include <QLineEdit>
+#include <QSignalBlocker>
 
 #include "lc_convert.h"
 #include "lc_secondmoment.h"
 #include "rs_hatch.h"
+#include "rs_patternlist.h"
 #include "rs_settings.h"
 #include "ui_lc_hatchpropertieseditingwidget.h"
 
@@ -46,9 +49,8 @@ namespace {
      */
     constexpr auto g_widestValue = QLatin1StringView("-1.2345678e-308");
 
-    //! Every field of the widget that shows a value.
-    std::array<QLineEdit*, 13> valueFields(Ui::LC_HatchPropertiesEditingWidget* ui) {
-        return {ui->lePattern, ui->leScale, ui->leAngle,
+    std::array<QLineEdit*, 12> valueFields(Ui::LC_HatchPropertiesEditingWidget* ui) {
+        return {ui->leScale, ui->leAngle,
                 ui->leArea, ui->leCentroidX, ui->leCentroidY,
                 ui->leIxx, ui->leIyy, ui->leIxy,
                 ui->leI1, ui->leI2, ui->lePrincipalAngle, ui->leDegenerate};
@@ -65,6 +67,9 @@ LC_HatchPropertiesEditingWidget::LC_HatchPropertiesEditingWidget(QWidget *parent
     connect(ui->leScale, &QLineEdit::editingFinished, this, &LC_HatchPropertiesEditingWidget::onScaleEditingFinished);
     connect(ui->leAngle, &QLineEdit::editingFinished, this, &LC_HatchPropertiesEditingWidget::onAngleEditingFinished);
     connect(ui->cbSolid, &QCheckBox::toggled, this, &LC_HatchPropertiesEditingWidget::onSolidToggled);
+    connect(ui->cbPattern, &QComboBox::currentTextChanged, this, [this](const QString& name) {
+        m_entity->setPattern(name);
+    });
 }
 
 /**
@@ -117,9 +122,33 @@ LC_HatchPropertiesEditingWidget::~LC_HatchPropertiesEditingWidget() {
 void LC_HatchPropertiesEditingWidget::setEntity(RS_Entity* entity) {
     m_entity = static_cast<RS_Hatch*>(entity);
 
-    LC_GROUP_GUARD("Draw");
+    const QSignalBlocker blockSolid(ui->cbSolid);
+    const QSignalBlocker blockPattern(ui->cbPattern);
     toUIBool(m_entity->isSolid(), ui->cbSolid);
-    ui->lePattern->setText(m_entity->getPattern());
+    ui->cbPattern->clear();
+    for (const auto& entry : *RS_PATTERNLIST) {
+        if (entry.first.compare("SOLID", Qt::CaseInsensitive) != 0) {
+            ui->cbPattern->addItem(entry.first);
+        }
+    }
+
+    const QString name = m_entity->getPattern();
+    if (name.isEmpty() && !m_entity->isSolid()) {
+        ui->cbPattern->setCurrentIndex(-1);
+    } else if (name.isEmpty() || name.compare("SOLID", Qt::CaseInsensitive) == 0) {
+        // Offer a usable pattern if the user unchecks Solid.
+        ui->cbPattern->setCurrentText("ansi31");
+    } else {
+        int index = ui->cbPattern->findText(name, Qt::MatchFixedString);
+        if (index < 0) {
+            // An imported pattern may not be installed locally.
+            index = ui->cbPattern->count();
+            ui->cbPattern->addItem(name);
+        }
+        ui->cbPattern->setCurrentIndex(index);
+    }
+    ui->cbPattern->setEnabled(!m_entity->isSolid());
+    ui->cbSolid->setEnabled(!m_entity->isSolid() || ui->cbPattern->count() > 0);
     setValue(m_entity->getScale(), ui->leScale);
     setAngle(m_entity->getAngle(), ui->leAngle);
 
@@ -206,7 +235,17 @@ void LC_HatchPropertiesEditingWidget::onAngleEditingFinished() {
     saveSettings();
 }
 
-void LC_HatchPropertiesEditingWidget::onSolidToggled([[maybe_unused]] bool checked) {
-    m_entity->setSolid(ui->cbSolid->isChecked());
+void LC_HatchPropertiesEditingWidget::onSolidToggled(bool checked) {
+    ui->cbPattern->setEnabled(!checked);
+    m_entity->setSolid(checked);
+    if (!checked) {
+        // RS_Hatch also treats a pattern named SOLID as a solid fill.
+        m_entity->setPattern(ui->cbPattern->currentText());
+        // Solid DXF hatches can omit the pattern scale.
+        if (std::abs(m_entity->getScale()) <= RS_TOLERANCE) {
+            m_entity->setScale(1.0);
+            setValue(1.0, ui->leScale);
+        }
+    }
     saveSettings();
 }
