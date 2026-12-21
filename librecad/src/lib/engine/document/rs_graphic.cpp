@@ -296,7 +296,9 @@ RS_Graphic::RS_Graphic(RS_EntityContainer* parent)
 /**
  * Destructor.
  */
-RS_Graphic::~RS_Graphic() = default;
+RS_Graphic::~RS_Graphic() {
+    invalidateLifetime();
+}
 
 void RS_Graphic::onLoadingCompleted() {
     m_layerList.settleActiveLayer();
@@ -525,6 +527,7 @@ void RS_Graphic::initForNewDocument() {
     RS_DEBUG->print("RS_Graphic::newDoc: before clear, autosaveFilename='%s'", m_autosaveFilename.toLatin1().data());
     m_dwgAdvancedMetadata.clear();
     m_plotSettings->setManualPrintLayout(false);
+    clearSourceFileIdentity();
     m_dxfRecoverySourceFile.clear();
     m_autosaveFingerprint.clear();
     m_lineTypeList.clear();

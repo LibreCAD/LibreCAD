@@ -26,12 +26,21 @@
 
 #include "rs_insert.h"
 #include "lc_insert_transform.h"
+#include "lc_insertexpansionvalidation.h"
+#include "lc_offsetcurve.h"
+#include "lc_offsetcurvetransform.h"
 
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <new>
+#include <optional>
+#include <stdexcept>
+#include <type_traits>
+#include <typeinfo>
+#include <unordered_map>
 #include <vector>
 
 #include "lc_hatchdensity.h"
@@ -42,8 +51,51 @@
 #include "rs_debug.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
+#include "rs_hatch.h"
 #include "rs_layer.h"
+#include "rs_line.h"
+#include "rs_point.h"
 #include "rs_pen.h"
+
+namespace {
+bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& transform,
+                            const LC_InsertTransformParts& parts);
+bool transformedSplineFinite(const RS_Spline& spline, const LC_InsertTransform& transform,
+                             const LC_InsertTransformParts& parts);
+}
+
+bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
+    const LC_InsertTransform& transform, const LC_InsertTransformParts& parts) {
+    const auto finite = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    const auto transformPoint = [&](RS_Vector point) {
+        if (!finite(point)) return false;
+        point.scale(lcInsertTransformOrigin(), {parts.scaleX, std::abs(parts.scaleY)});
+        if (!finite(point)) return false;
+        if (parts.reversesOrientation) {
+            point.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+            if (!finite(point)) return false;
+        }
+        point.rotate(lcInsertTransformOrigin(), parts.angle);
+        if (!finite(point)) return false;
+        point.move({transform.tx, transform.ty});
+        return finite(point);
+    };
+    // Do not assume an inherited virtual transform has these semantics.
+    if (typeid(entity) == typeid(RS_Line)) {
+        const auto& line = static_cast<const RS_Line&>(entity);
+        return transformPoint(line.getStartpoint()) && transformPoint(line.getEndpoint());
+    }
+    if (typeid(entity) == typeid(RS_Point))
+        return transformPoint(static_cast<const RS_Point&>(entity).getPos());
+    if (typeid(entity) == typeid(RS_Circle) || typeid(entity) == typeid(RS_Arc) ||
+        typeid(entity) == typeid(RS_Ellipse))
+        return transformedConicFinite(entity, transform, parts);
+    if (typeid(entity) == typeid(RS_Spline))
+        return transformedSplineFinite(static_cast<const RS_Spline&>(entity), transform, parts);
+    return true;
+}
 
 namespace {
 
@@ -90,6 +142,7 @@ enum class InsertTransformCapability {
     NativeOrthogonal,
     CircleToEllipse,
     ArcToEllipse,
+    OffsetToSpline,
     NestedInsert,
     Unsupported
 };
@@ -102,6 +155,8 @@ InsertTransformCapability transformCapability(const RS_Entity& entity) {
         return InsertTransformCapability::ArcToEllipse;
     case RS2::EntityInsert:
         return InsertTransformCapability::NestedInsert;
+    case RS2::EntityOffsetCurve:
+        return InsertTransformCapability::OffsetToSpline;
     // These entity families currently own a two-dimensional scale/rotate/move
     // implementation. Each remains explicitly listed so a new EntityType is
     // rejected until its INSERT-transform semantics are reviewed.
@@ -174,8 +229,125 @@ bool isUniformScale(const LC_InsertTransformParts& parts) {
     return std::abs(std::abs(parts.scaleX) - std::abs(parts.scaleY)) <= tolerance;
 }
 
+constexpr std::size_t offsetCloneWalkLimit = 1U << 20;
+
+bool demoteOffsetDescendants(RS_Entity& clone, bool& demoted) {
+    if (!clone.isContainer())
+        return true;
+    struct Pending {
+        RS_EntityContainer* container;
+        bool privatePath;
+    };
+    struct Replacement {
+        RS_EntityContainer* container;
+        int index;
+        std::unique_ptr<RS_Spline> spline;
+    };
+    std::vector<Pending> pending{{static_cast<RS_EntityContainer*>(&clone), true}};
+    std::unordered_map<RS_EntityContainer*, unsigned> visited;
+    std::vector<Replacement> replacements;
+    std::size_t work = 0;
+    bool borrowedPath = false;
+    while (!pending.empty()) {
+        if (work++ >= offsetCloneWalkLimit) return false;
+        const auto item = pending.back();
+        pending.pop_back();
+        const bool privatePath = item.privatePath && item.container->isOwner();
+        borrowedPath |= !privatePath;
+        const unsigned state = privatePath ? 1u : 2u;
+        auto& seen = visited[item.container];
+        if ((seen & state) != 0)
+            continue;
+        seen |= state;
+        if (item.container->count() > static_cast<unsigned>(std::numeric_limits<int>::max()))
+            return false;
+        for (int index = 0; index < static_cast<int>(item.container->count()); ++index) {
+            if (work++ >= offsetCloneWalkLimit) return false;
+            RS_Entity* child = item.container->entityAt(index);
+            if (child == nullptr)
+                continue;
+            if (child->rtti() == RS2::EntityOffsetCurve) {
+                // Inspect borrowed paths too, but never replace or transform
+                // their source offsets through an allegedly private clone.
+                if (!privatePath)
+                    return false;
+                demoted = true;
+                auto plain = static_cast<const LC_OffsetCurve*>(child)->toPlainSpline();
+                if (!plain)
+                    return false;
+                plain->reparent(item.container);
+                pending.push_back({plain.get(), true});
+                replacements.push_back({item.container, index, std::move(plain)});
+            } else if (child->isContainer()) {
+                pending.push_back({static_cast<RS_EntityContainer*>(child), privatePath});
+            }
+        }
+    }
+    // A later generic container transform would also edit borrowed non-offset
+    // siblings. Refuse the whole new fallback before publishing replacements.
+    if (demoted && borrowedPath) return false;
+    // Prepare everything and reject borrowed aliases before deleting any child.
+    for (auto& replacement : replacements) {
+        replacement.container->setEntityAt(replacement.index, replacement.spline.get());
+        replacement.spline.release();
+    }
+    return true;
+}
+
+// These checks are for the new offset-cache fallback only, not a change to
+// legacy transforms of drawings which contain no native offsets.
+bool finiteOffsetClone(const RS_Entity& root, const LC_InsertTransform* transform = nullptr,
+                       const LC_InsertTransformParts* parts = nullptr) {
+    std::vector<const RS_Entity*> pending{&root};
+    std::unordered_map<const RS_Entity*, bool> visited;
+    std::size_t work = 0;
+    const auto finite = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    while (!pending.empty()) {
+        if (work++ >= offsetCloneWalkLimit) return false;
+        const auto* entity = pending.back(); pending.pop_back();
+        if (!visited.emplace(entity, true).second) continue;
+        if (const auto* spline = dynamic_cast<const RS_Spline*>(entity)) {
+            const auto& data = spline->getData();
+            const LC_OffsetCheckLimits limits;
+            if (data.degree < 1 || data.degree > 3 || data.controlPoints.size() > limits.maxVertices ||
+                data.fitPoints.size() > limits.maxVertices || !spline->validate()) return false;
+            if (!std::all_of(data.weights.begin(), data.weights.end(), [](double w) { return std::isfinite(w) && w > 0; }) ||
+                !std::all_of(data.knotslist.begin(), data.knotslist.end(), [](double k) { return std::isfinite(k); })) return false;
+            for (const auto* points : {&data.controlPoints, &data.fitPoints}) for (const auto& point : *points) {
+                if (work++ >= offsetCloneWalkLimit) return false;
+                if (!finite(point)) return false;
+                if (transform && parts) {
+                    // Check the actual decomposed operation sequence as well as
+                    // the complete matrix; neither may publish infinities.
+                    auto mapped = point;
+                    mapped.scale(lcInsertTransformOrigin(), {parts->scaleX, std::abs(parts->scaleY)});
+                    if (!finite(mapped)) return false;
+                    if (parts->reversesOrientation)
+                        mapped.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+                    if (!finite(mapped)) return false;
+                    mapped.rotate(lcInsertTransformOrigin(), parts->angle);
+                    if (!finite(mapped)) return false;
+                    mapped.move({transform->tx, transform->ty});
+                    if (!finite(mapped) || !finite(transform->mapLeafPoint(point))) return false;
+                }
+            }
+        }
+        if (entity->isContainer()) {
+            const auto& container = static_cast<const RS_EntityContainer&>(*entity);
+            for (const auto* child : container) {
+                if (work++ >= offsetCloneWalkLimit) return false;
+                if (child) pending.push_back(child);
+            }
+        }
+    }
+    return true;
+}
+
 std::unique_ptr<RS_Entity> cloneForTransform(const RS_Entity& source,
-                                              const LC_InsertTransformParts& parts) {
+                                              const LC_InsertTransformParts& parts, bool& offsetFallback) {
+    offsetFallback = false;
     switch (transformCapability(source)) {
     case InsertTransformCapability::CircleToEllipse:
         if (!isUniformScale(parts)) {
@@ -202,10 +374,22 @@ std::unique_ptr<RS_Entity> cloneForTransform(const RS_Entity& source,
     case InsertTransformCapability::NestedInsert:
     case InsertTransformCapability::Unsupported:
         return nullptr;
+    case InsertTransformCapability::OffsetToSpline: {
+        // Native proof transport can refuse rounded moves/rotations. Expand a
+        // plain cache so the complete INSERT transform always reaches its geometry.
+        auto plain = static_cast<const LC_OffsetCurve&>(source).toPlainSpline();
+        offsetFallback = true;
+        if (plain && !demoteOffsetDescendants(*plain, offsetFallback))
+            return nullptr;
+        return plain;
+    }
     case InsertTransformCapability::NativeOrthogonal:
         break;
     }
-    return std::unique_ptr<RS_Entity>(source.clone());
+    auto clone = std::unique_ptr<RS_Entity>(source.clone());
+    if (clone && !demoteOffsetDescendants(*clone, offsetFallback))
+        return nullptr;
+    return clone;
 }
 
 void copyExpansionProperties(const RS_Entity& source, RS_Entity& target) {
@@ -230,7 +414,53 @@ private:
     bool m_previous;
 };
 
-void applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
+bool scaleExpansionLeaf(RS_Entity& entity, const RS_Vector& factor,
+                        std::size_t& visits, unsigned depth = 0) {
+    if (++visits > 1000000U || depth > 256U) return false;
+    // Font glyphs may contain cloned RS_Block nodes. They inherit the generic
+    // container scale, so descend explicitly to observe a spline refusal.
+    if (entity.rtti() == RS2::EntityHatch) {
+        return static_cast<RS_Hatch&>(entity).scaleStaged(factor, [&](RS_Entity& loop) {
+            return scaleExpansionLeaf(loop, factor, visits, depth + 1);
+        });
+    }
+    if (entity.rtti() == RS2::EntityContainer || entity.rtti() == RS2::EntityBlock ||
+        entity.rtti() == RS2::EntityFontChar) {
+        auto& block = static_cast<RS_EntityContainer&>(entity);
+        if (!(std::abs(factor.x) > RS_TOLERANCE && std::abs(factor.y) > RS_TOLERANCE))
+            return true;
+        if (!block.isOwner()) return false;
+        for (auto* child : block)
+            if (child && !scaleExpansionLeaf(*child, factor, visits, depth + 1)) return false;
+        block.calculateBorders();
+        return true;
+    }
+    return LC_OffsetCurveTransform::scaleStagedEntity(entity, lcInsertTransformOrigin(), factor);
+}
+
+bool rotateExpansionLeaf(RS_Entity& entity, double angle,
+                         std::size_t& visits, unsigned depth = 0) {
+    if (++visits > 1000000U || depth > 256U) return false;
+    // Font glyph expansion may contain block nodes with inherited container
+    // rotation; descend to observe status from any ordinary splines.
+    if (entity.rtti() == RS2::EntityHatch) {
+        return static_cast<RS_Hatch&>(entity).rotateStaged(RS_Vector{angle}, [&](RS_Entity& loop) {
+            return rotateExpansionLeaf(loop, angle, visits, depth + 1);
+        });
+    }
+    if (entity.rtti() == RS2::EntityContainer || entity.rtti() == RS2::EntityBlock ||
+        entity.rtti() == RS2::EntityFontChar) {
+        auto& block = static_cast<RS_EntityContainer&>(entity);
+        if (!block.isOwner()) return false;
+        for (auto* child : block)
+            if (child && !rotateExpansionLeaf(*child, angle, visits, depth + 1)) return false;
+        block.calculateBorders();
+        return true;
+    }
+    return LC_OffsetCurveTransform::rotateStagedEntity(entity, lcInsertTransformOrigin(), angle);
+}
+
+bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
                     const LC_InsertTransformParts& parts) {
     ScopedEntityUpdateState updateState(entity);
     // The decomposition carries the determinant sign in sy.  Route that
@@ -238,12 +468,188 @@ void applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
     // scale() implementation updates directional state (arc sweeps, hatch
     // angles, text alignment, image frames, and similar metadata) for a
     // negative component scale.
-    entity.scale(lcInsertTransformOrigin(),
-                 RS_Vector(parts.scaleX, std::abs(parts.scaleY)));
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(entity, RS_Vector(parts.scaleX, std::abs(parts.scaleY)), visits))
+        return false;
     if (parts.reversesOrientation)
         entity.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
-    entity.rotate(lcInsertTransformOrigin(), parts.angle);
-    entity.move(RS_Vector(transform.tx, transform.ty));
+    visits = 0;
+    if (!rotateExpansionLeaf(entity, parts.angle, visits)) return false;
+    const RS_Vector offset(transform.tx, transform.ty);
+    if (typeid(entity) == typeid(RS_Spline))
+        return static_cast<RS_Spline&>(entity).tryMove(offset);
+    entity.move(offset);
+    return true;
+}
+
+// Ordinary splines regenerate their display during each transform. Check the
+// owned value data and every generated display line, including dormant fit and
+// saved-open fields, before allowing a candidate to reach observable tables.
+bool finiteSplineState(const RS_Spline& spline) {
+    constexpr std::size_t limit = 1000000;
+    std::size_t remaining = limit;
+    const auto charge = [&](std::size_t n) {
+        if (n > remaining) return false;
+        remaining -= n;
+        return true;
+    };
+    const auto finitePoint = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    const auto finiteNumber = [](double x) { return std::isfinite(x); };
+    const auto& d = spline.getData();
+    if (!spline.isOwner() || !charge(d.controlPoints.size()) || !charge(d.fitPoints.size()) ||
+        !charge(d.knotslist.size()) || !charge(d.weights.size()) || !charge(d.savedOpenKnots.size()) ||
+        !charge(spline.size()) || !finiteNumber(d.fitTolerance) ||
+        !finitePoint(d.fitStartTangent) || !finitePoint(d.fitEndTangent) ||
+        !std::all_of(d.controlPoints.begin(), d.controlPoints.end(), finitePoint) ||
+        !std::all_of(d.fitPoints.begin(), d.fitPoints.end(), finitePoint) ||
+        !std::all_of(d.knotslist.begin(), d.knotslist.end(), finiteNumber) ||
+        !std::all_of(d.savedOpenKnots.begin(), d.savedOpenKnots.end(), finiteNumber) ||
+        !std::all_of(d.weights.begin(), d.weights.end(),
+                     [&](double value) { return finiteNumber(value) && value > 0.0; }) ||
+        !spline.validate()) return false;
+    for (const RS_Entity* child : spline) {
+        if (!child || child->getParent() != &spline || typeid(*child) != typeid(RS_Line)) return false;
+        const auto& line = static_cast<const RS_Line&>(*child);
+        if (!finitePoint(line.getStartpoint()) || !finitePoint(line.getEndpoint())) return false;
+    }
+    return spline.count() == 0 || (finitePoint(spline.getMin()) && finitePoint(spline.getMax()));
+}
+
+bool transformedSplineFinite(const RS_Spline& source, const LC_InsertTransform& transform,
+                             const LC_InsertTransformParts& parts) {
+    if (!finiteSplineState(source)) return false;
+    bool offsetFallback = false;
+    auto clone = cloneForTransform(source, parts, offsetFallback);
+    if (!clone || offsetFallback || typeid(*clone) != typeid(RS_Spline)) return false;
+    auto& spline = static_cast<RS_Spline&>(*clone);
+    const bool hadDisplay = source.count() != 0;
+    const auto hasDistinctControls = [](const RS_Spline& value) {
+        const auto& points = value.getData().controlPoints;
+        if (points.empty()) return false;
+        const auto& first = points.front();
+        return std::any_of(points.begin() + 1, points.end(), [&](const RS_Vector& p) {
+            return p.x != first.x || p.y != first.y || p.z != first.z;
+        });
+    };
+    const bool hadDistinctControls = hasDistinctControls(source);
+    const auto finiteStage = [&] {
+        return finiteSplineState(spline) && (!hadDisplay || spline.count() != 0) &&
+               (!hadDistinctControls || hasDistinctControls(spline));
+    };
+    if (!finiteStage()) return false;
+    ScopedEntityUpdateState updateState(spline);
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(spline, {parts.scaleX, std::abs(parts.scaleY)}, visits) || !finiteStage()) return false;
+    if (parts.reversesOrientation) {
+        spline.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+        if (!finiteStage()) return false;
+    }
+    visits = 0;
+    if (!rotateExpansionLeaf(spline, parts.angle, visits) || !finiteStage()) return false;
+    return spline.tryMove({transform.tx, transform.ty}) && finiteStage();
+}
+
+// Validate the geometry actually produced by the same conversion and staged
+// transform path used for expansion. This is intentionally limited to exact
+// built-in conics; arbitrary derived virtual transforms are not assumed safe.
+bool finiteConicState(const RS_Entity& entity) {
+    const auto finite = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    if (!finite(entity.getMin()) || !finite(entity.getMax())) return false;
+    if (typeid(entity) == typeid(RS_Circle)) {
+        const auto& d = static_cast<const RS_Circle&>(entity).getData();
+        return finite(d.center) && std::isfinite(d.radius);
+    }
+    if (typeid(entity) == typeid(RS_Arc)) {
+        const auto& arc = static_cast<const RS_Arc&>(entity);
+        const auto& d = arc.getData();
+        return finite(d.center) && std::isfinite(d.radius) && std::isfinite(d.angle1) &&
+               std::isfinite(d.angle2) && std::isfinite(d.startAngleDegrees) &&
+               std::isfinite(d.otherAngleDegrees) && std::isfinite(d.angularLength) &&
+               finite(arc.getStartpoint()) && finite(arc.getEndpoint());
+    }
+    if (typeid(entity) == typeid(RS_Ellipse)) {
+        const auto& ellipse = static_cast<const RS_Ellipse&>(entity);
+        const auto& d = ellipse.getData();
+        if (!finite(d.center) || !finite(d.majorP) || !std::isfinite(d.ratio) ||
+            !std::isfinite(d.angle1) || !std::isfinite(d.angle2) ||
+            !std::isfinite(d.angleDegrees) || !std::isfinite(d.startAngleDegrees) ||
+            !std::isfinite(d.otherAngleDegrees) || !std::isfinite(d.angularLength)) return false;
+        const double minorX = -d.majorP.y * d.ratio, minorY = d.majorP.x * d.ratio;
+        if (!std::isfinite(minorX) || !std::isfinite(minorY)) return false;
+        if (d.isArc) return finite(ellipse.getStartpoint()) && finite(ellipse.getEndpoint());
+        // For a full ellipse, check actual coordinate extrema independently of
+        // potentially stale or numerically incomplete cached bounding boxes.
+        const double extentX = std::hypot(d.majorP.x, minorX);
+        const double extentY = std::hypot(d.majorP.y, minorY);
+        return std::isfinite(extentX) && std::isfinite(extentY) &&
+               std::isfinite(d.center.x - extentX) && std::isfinite(d.center.x + extentX) &&
+               std::isfinite(d.center.y - extentY) && std::isfinite(d.center.y + extentY);
+    }
+    return false;
+}
+
+bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& transform,
+                            const LC_InsertTransformParts& parts) {
+    if (!finiteConicState(entity)) return false;
+    const bool wasNondegenerate = [&] {
+        if (typeid(entity) == typeid(RS_Circle)) return static_cast<const RS_Circle&>(entity).getRadius() > 0.0;
+        if (typeid(entity) == typeid(RS_Arc)) return static_cast<const RS_Arc&>(entity).getRadius() > 0.0;
+        const auto& d = static_cast<const RS_Ellipse&>(entity).getData();
+        return (d.majorP.x != 0.0 || d.majorP.y != 0.0) && d.ratio > 0.0;
+    }();
+    bool offsetFallback = false;
+    auto clone = cloneForTransform(entity, parts, offsetFallback);
+    if (!clone || offsetFallback) return false;
+    const auto finiteStage = [&] {
+        if (!finiteConicState(*clone)) return false;
+        if (wasNondegenerate) {
+            if (typeid(*clone) == typeid(RS_Circle) &&
+                !(static_cast<const RS_Circle&>(*clone).getRadius() > 0.0)) return false;
+            if (typeid(*clone) == typeid(RS_Arc) &&
+                !(static_cast<const RS_Arc&>(*clone).getRadius() > 0.0)) return false;
+            if (typeid(*clone) == typeid(RS_Ellipse)) {
+                const auto& d = static_cast<const RS_Ellipse&>(*clone).getData();
+                // Ellipse reflection reconstructs the major axis by adding and
+                // subtracting the center; rounding can otherwise collapse it.
+                if ((d.majorP.x == 0.0 && d.majorP.y == 0.0) || !(d.ratio > 0.0)) return false;
+            }
+        }
+        return true;
+    };
+    if (!finiteStage()) return false;
+    ScopedEntityUpdateState updateState(*clone);
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(*clone, {parts.scaleX, std::abs(parts.scaleY)}, visits) ||
+        !finiteStage()) return false;
+    if (parts.reversesOrientation) {
+        clone->mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+        if (!finiteStage()) return false;
+    }
+    visits = 0;
+    if (!rotateExpansionLeaf(*clone, parts.angle, visits) || !finiteStage()) return false;
+    clone->move({transform.tx, transform.ty});
+    return finiteStage();
+}
+
+void swapInsertData(RS_InsertData& a, RS_InsertData& b) noexcept {
+    static_assert(std::is_nothrow_swappable_v<RS_Vector>);
+    static_assert(std::is_nothrow_copy_assignable_v<RS_Vector>);
+    static_assert(noexcept(a.name.swap(b.name)));
+    using std::swap;
+    a.name.swap(b.name);
+    swap(a.insertionPoint, b.insertionPoint);
+    swap(a.scaleFactor, b.scaleFactor);
+    swap(a.extrusion, b.extrusion);
+    swap(a.angle, b.angle);
+    swap(a.cols, b.cols);
+    swap(a.rows, b.rows);
+    swap(a.spacing, b.spacing);
+    swap(a.blockSource, b.blockSource);
+    swap(a.updateMode, b.updateMode);
 }
 
 // update the entity pen according to the blockPen
@@ -356,6 +762,23 @@ RS_Entity* RS_Insert::clone() const{
 	return new RS_Insert(*this);
 }
 
+RS_Insert::RS_Insert(const RS_Insert& other, bool copyChildren)
+    : RS_EntityContainer(other, copyChildren), m_data(other.m_data),
+      m_lastSourceEditStatus(other.m_lastSourceEditStatus) {}
+
+bool RS_Insert::bindOwnedBlockSource(std::shared_ptr<RS_BlockList> source) {
+    if (!source || !source->isOwner() || !source->find(m_data.name)) return false;
+    m_data.blockSource = source.get();
+    invalidateBlockCache();
+    // Releasing a previous list may notify a listener that deletes this INSERT.
+    setOwnedInsertBlockSource(std::move(source));
+    return true;
+}
+
+std::unique_ptr<RS_Insert> RS_Insert::cloneWithoutCache() const {
+    return std::unique_ptr<RS_Insert>(new RS_Insert(*this, false));
+}
+
 /**
  * Updates the entity buffer of this insert entity. This method
  * needs to be called whenever the block this insert is based on changes.
@@ -370,6 +793,37 @@ void RS_Insert::calculateBorders() {
 
 void RS_Insert::update() {
     update(RS_InsertExpansionBudget{});
+}
+
+bool RS_Insert::replaceDetachedDisabledCache(std::vector<std::unique_ptr<RS_Entity>>&& children) {
+    if (getParent() != nullptr || m_updateEnabled || !isOwner()) return false;
+    // No ancestor selection domain can observe an unpublished detached
+    // candidate. Keep retired nested domains alive until bounds are complete.
+    auto retired = replaceOwnedEntities(std::move(children), RetiredDocumentPolicy::Retire);
+    calculateBorders();
+    return true;
+}
+
+bool RS_Insert::tryRefresh() {
+    if (!m_updateEnabled) return true;
+    std::optional<OwnedReplacement> notification;
+    try {
+        RS_Block* block = getBlockForInsert();
+        if (!block || isDeleted() || !isOwner()) return false;
+        std::vector<std::unique_ptr<RS_Entity>> expanded;
+        RS_Vector minimum(false), maximum(false);
+        if (!prepareExpansion(m_data, *block, RS_InsertExpansionBudget{}, expanded,
+                              &minimum, &maximum)) return false;
+        notification.emplace(replaceOwnedEntities(std::move(expanded), RetiredDocumentPolicy::Retire));
+        m_minV = minimum;
+        m_maxV = maximum;
+    } catch (const std::bad_alloc&) {
+        return false;
+    } catch (const std::length_error&) {
+        return false;
+    }
+    notification->notify();
+    return true;
 }
 
 void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
@@ -391,13 +845,37 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         calculateBorders();
         return;
     }
-    const bool fontLetterInsert = blk->rtti() == RS2::EntityFontChar
-                                  || m_data.blockSource != nullptr;
+    std::vector<std::unique_ptr<RS_Entity>> expanded;
+    const bool success = prepareExpansion(m_data, *blk, budget, expanded);
+    // Ordinary refresh/import keeps its established empty-on-failure behavior.
+    clear();
+    if (!success) {
+        RS_DEBUG->print(RS_Debug::D_ERROR,
+                        "RS_Insert::update: expansion rejected without partial children");
+        calculateBorders();
+        return;
+    }
+    const bool oldAutoUpdateBorders = getAutoUpdateBorders();
+    setAutoUpdateBorders(false);
+    for (auto& entity : expanded) {
+        entity->setParent(this);
+        appendEntity(entity.release());
+    }
+    setAutoUpdateBorders(oldAutoUpdateBorders);
+    calculateBorders();
+    RS_DEBUG->print("RS_Insert::update: OK");
+}
+
+bool RS_Insert::prepareExpansion(const RS_InsertData& data, RS_Block& block,
+                                 const RS_InsertExpansionBudget& budget,
+                                 std::vector<std::unique_ptr<RS_Entity>>& expanded,
+                                 RS_Vector* minimum, RS_Vector* maximum) {
+    const bool fontLetterInsert = block.rtti() == RS2::EntityFontChar
+                                  || data.blockSource != nullptr;
     RS_Pen expansionPen = fontLetterInsert ? getPen(false) : getPen(true);
     if (fontLetterInsert && !expansionPen.isValid() && m_parent != nullptr)
         expansionPen = m_parent->getPen(false);
 
-    std::vector<std::unique_ptr<RS_Entity>> expanded;
     std::vector<const RS_Block*> activeBlocks;
     std::vector<LC_InsertExpansionWork> work;
     const auto arrayFitsBudget = [&budget](const RS_InsertData& data) {
@@ -424,7 +902,10 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
                             lcInsertTransformDecompositionStatusName(decompositionStatus));
             return false;
         }
-        auto clone = cloneForTransform(source, parts);
+        if (!lcInsertPrimitiveTransformFinite(source, transform, parts)) return false;
+        bool offsetFallback = false;
+        if (!LC_OffsetCurveTransform::canCloneOwnedHatches(source)) return false;
+        auto clone = cloneForTransform(source, parts, offsetFallback);
         if (clone)
             copyExpansionProperties(source, *clone);
         if (!clone) {
@@ -432,7 +913,14 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
                             "RS_Insert::update: unsupported derived entity transform");
             return false;
         }
-        applyTransform(*clone, transform, parts);
+        if (offsetFallback &&
+            ((clone->rtti() != RS2::EntitySpline &&
+              (std::abs(parts.scaleX) <= RS_TOLERANCE || std::abs(parts.scaleY) <= RS_TOLERANCE)) ||
+             !finiteOffsetClone(*clone, &transform, &parts))) {
+            RS_DEBUG->print(RS_Debug::D_ERROR, "RS_Insert::update: offset cache transform is not representable");
+            return false;
+        }
+        if (!applyTransform(*clone, transform, parts)) return false;
         RS_Layer* layer = clone->getLayer();
         // Validate once and reuse -- layer can be a dangling pointer left
         // over from the block clone (see RS_Entity::validatedLayer), so this
@@ -445,10 +933,11 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         clone->setParent(this);
         clone->setVisible(hasEffectiveInsertVisibility(source, inheritedVisibility));
         clone->setPen(updatePen(clone->getPen(false), blockPen));
-        if (m_data.updateMode != RS2::PreviewUpdate)
+        if (data.updateMode != RS2::PreviewUpdate)
             clone->update();
         // Set the flag after the update so regenerated children draw in the insert's pass (#3013).
         clone->setSelectionFlag(getFlag(RS2::FlagSelected));
+        if (offsetFallback && !finiteOffsetClone(*clone)) return false;
         expanded.push_back(std::move(clone));
         return true;
     };
@@ -474,9 +963,9 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
     };
 
     std::size_t arrayInstances = 0U;
-    bool success = budget.isValid() && arrayFitsBudget(m_data);
+    bool success = budget.isValid() && arrayFitsBudget(data);
     if (success) {
-        queueArrayCell(*blk, m_data, LC_InsertTransform{}, expansionPen, getLayer(),
+        queueArrayCell(block, data, LC_InsertTransform{}, expansionPen, getLayer(),
                        isVisible(), 0, 0);
     }
     // Shared hatch-piece budget: every pattern-hatch clone of this expansion
@@ -628,22 +1117,34 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         }
     }
 
-    // Commit only a fully expanded tree.  Failed cycles, unsupported non-planar
-    // OCS, and nonrepresentable shear leave this INSERT empty, never partial.
-    clear();
-    if (!success) {
-        RS_DEBUG->print(RS_Debug::D_ERROR,
-                        "RS_Insert::update: expansion rejected without partial children");
-        calculateBorders();
-        return;
+    // Match calculateBorders() before publication: only visible children
+    // contribute, and visible child bounds are refreshed first. Keep this
+    // potentially virtual work in the staging phase.
+    if (success && minimum && maximum) {
+        RS_Vector low(false), high(false);
+        for (const auto& entity : expanded) {
+            if (!entity->isVisible()) continue;
+            entity->calculateBorders();
+            if (entity->isContainer() && entity->count() == 0) continue;
+            const RS_Vector childLow = entity->getMin(), childHigh = entity->getMax();
+            if (!childLow.valid || !childHigh.valid) continue;
+            low = RS_Vector::minimum(childLow, low);
+            high = RS_Vector::maximum(childHigh, high);
+        }
+        if (!low.valid || !high.valid || low.x > high.x || low.y > high.y ||
+            !std::isfinite(low.x) || !std::isfinite(low.y) ||
+            !std::isfinite(high.x) || !std::isfinite(high.y)) {
+            low = RS_Vector(false);
+            high = RS_Vector(false);
+        }
+        *minimum = low;
+        *maximum = high;
     }
-    const bool oldAutoUpdateBorders = getAutoUpdateBorders();
-    setAutoUpdateBorders(false);
-    for (auto& entity : expanded)
-        appendEntity(entity.release());
-    setAutoUpdateBorders(oldAutoUpdateBorders);
-    calculateBorders();
-    RS_DEBUG->print("RS_Insert::update: OK");
+    // The staged children used this insert as their layer/document context.
+    // Detach them for atomic ownership transfer; on failure the vector owns
+    // and destroys every partial result without publishing it.
+    if (success) for (auto& entity : expanded) entity->setParent(nullptr);
+    return success;
 }
 
 /**
@@ -767,9 +1268,43 @@ void RS_Insert::applySourceEdit(const LC_InsertTransform& edit, const char* oper
                         operation, lcInsertSourceEditStatusName(status));
         return;
     }
-    m_data = std::move(transformed);
-    setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
-    update();
+    // Disabled updates and missing/deleted block references retain their
+    // established source-edit/empty-expansion semantics.
+    RS_Block* block = m_updateEnabled ? getBlockForInsert() : nullptr;
+    if (!m_updateEnabled || !block || isDeleted()) {
+        swapInsertData(m_data, transformed);
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+        update();
+        return;
+    }
+    if (!isOwner()) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    }
+    std::optional<OwnedReplacement> notification;
+    try {
+        std::vector<std::unique_ptr<RS_Entity>> expanded;
+        RS_Vector minimum(false), maximum(false);
+        if (!prepareExpansion(transformed, *block, RS_InsertExpansionBudget{}, expanded,
+                              &minimum, &maximum)) {
+            setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+            return;
+        }
+        notification.emplace(replaceOwnedEntities(std::move(expanded), RetiredDocumentPolicy::Retire));
+        swapInsertData(m_data, transformed);
+        m_minV = minimum;
+        m_maxV = maximum;
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+    } catch (const std::bad_alloc&) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    } catch (const std::length_error&) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    }
+    // Notifications are postcommit; exceptions from observers must not be
+    // mistaken for a refused, unchanged source edit.
+    notification->notify();
 }
 
 std::ostream& operator << (std::ostream& os, const RS_Insert& i) {

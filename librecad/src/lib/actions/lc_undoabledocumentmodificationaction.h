@@ -33,6 +33,8 @@ protected:
     LC_UndoableDocumentModificationAction(const QString& name,LC_ActionContext *actionContext, const RS2::ActionType actionType = RS2::ActionNone):
      RS_PreviewActionInterface(name, actionContext, actionType){}
     ~LC_UndoableDocumentModificationAction() override = default;
+    // The selection or view is being destroyed. Do not query the document or repaint.
+    void detachDocument(RS_GraphicView* liveView);
     void previewEntitiesToAdd(LC_DocumentModificationBatch& ctx) const;
     virtual bool doTriggerModifications(LC_DocumentModificationBatch& ctx)  = 0;
     virtual void doTriggerCompletion([[maybe_unused]]bool success) {}

@@ -40,6 +40,8 @@
 #include "lc_hyperbola.h"
 #include "lc_linemath.h"
 #include "lc_offsetresultcheck.h"
+#include "lc_offsetcurve.h"
+#include "lc_offsetcurvetransform.h"
 #include "lc_splinepoints.h"
 #include "lc_trimbatch.h"
 #include "rs_spline.h"
@@ -69,6 +71,7 @@
 #endif
 
 class LC_SplinePoints;
+namespace offsetTx = LC_OffsetCurveTransform;
 
 namespace {
       // fixme - sand - add option for intersection tolerance????
@@ -76,6 +79,24 @@ namespace {
     bool acceptedInsertSourceEdit(const RS_Entity& entity) {
         return entity.rtti() != RS2::EntityInsert
                || static_cast<const RS_Insert&>(entity).lastSourceEditSucceeded();
+    }
+
+    void addTransformedCopy(LC_DocumentModificationBatch& ctx, QList<RS_Entity*>& originals,
+                            RS_Entity* original, RS_Entity* clone) {
+        if (clone && acceptedInsertSourceEdit(*clone)) {
+            ctx += clone;
+        } else {
+            originals.removeAll(original);
+            delete clone;
+        }
+    }
+
+    // RS_Modification::trim() replaces what it trims by a copy it adds to the document, which is right only for
+    // an entity the document holds itself. A segment of a polyline would leave a gap in it, and a line of a block
+    // reference, dimension or spline would be freed by its owner when that rebuilds its lines, while the undo
+    // history still holds it.
+    bool isNativeCacheChild(const RS_Entity& entity) {
+        return entity.getParent() && entity.getParent()->rtti() == RS2::EntityOffsetCurve;
     }
 
     RS_VectorSolutions findIntersection(const RS_Entity& trimEntity, const RS_Entity& limitEntity, double tolerance = 1e-4) {
@@ -985,14 +1006,8 @@ void RS_Modification::move(const RS_MoveData& data, const QList<RS_Entity*>& ent
     for (const auto e : entitiesList) {
         // Create new entities
         for (int num = 1; num <= numberOfCopies; num++) {
-            RS_Entity* clone = getClone(forPreviewOnly, e);
-            clone->move(data.offset * num);
-            if (!acceptedInsertSourceEdit(*clone)) {
-                transformedOriginals.removeAll(e);
-                delete clone;
-                continue;
-            }
-            ctx += clone;
+            RS_Entity* clone = getTransformedClone(forPreviewOnly, e, {offsetTx::Step::move(data.offset * num)});
+            addTransformedCopy(ctx, transformedOriginals, e, clone);
         }
     }
 
@@ -1036,745 +1051,62 @@ RS_Entity* RS_Modification::getClone(const bool forPreviewOnly, const RS_Entity*
     return result;
 }
 
+RS_Entity* RS_Modification::getTransformedClone(const bool preview, const RS_Entity* e,
+    const LC_OffsetCurveTransform::Steps& steps, const bool forcePlain) {
+    if (!e || !steps.valid() || !offsetTx::canCloneOwnedHatches(*e)) return nullptr;
+    if (LC_OffsetCurveTransform::needsStaging(*e)) {
+        auto prepared = LC_OffsetCurveTransform::prepare(*e, steps, forcePlain || preview);
+        if (!prepared) return nullptr;
+        if (prepared.keptPlain && !preview)
+            RS_DEBUG->print(RS_Debug::D_WARNING, "Offset definition demoted to a transformed ordinary spline");
+        return prepared.entity.release();
+    }
+    auto clone = std::unique_ptr<RS_Entity>{getClone(preview, e)};
+    if (!clone) return nullptr;
+    using Kind = LC_OffsetCurveTransform::Step::Kind;
+    for (std::size_t i = 0; i < steps.size(); ++i) {
+        const auto& step = steps[i];
+        switch (step.kind) {
+        case Kind::Move:
+            if (!offsetTx::moveStagedEntity(*clone, step.first)) return nullptr;
+            break;
+        case Kind::Rotate:
+            if (!offsetTx::rotateStagedEntity(*clone, step.first, step.scalar)) return nullptr;
+            break;
+        case Kind::Scale:
+            if (!offsetTx::scaleStagedEntity(*clone, step.first, step.second)) return nullptr;
+            break;
+        case Kind::Mirror: clone->mirror(step.first, step.second); break;
+        case Kind::Shear:
+            if (!offsetTx::shearStagedEntity(*clone, step.scalar)) return nullptr;
+            break;
+        case Kind::Reverse: clone->revertDirection(); break;
+        }
+    }
+    return clone.release();
+}
+
 bool RS_Modification::alignRef(const LC_AlignRefData& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
                                LC_DocumentModificationBatch& ctx) {
     constexpr int numberOfCopies = 1; /*data.obtainNumberOfCopies();*/
     const RS_Vector offset = data.offset;
+    bool succeeded = false;
     // too slow:
     for (const auto e : entitiesList) {
         // Create new entities
         for (int num = 1; num <= numberOfCopies; num++) {
-            RS_Entity* clone = getClone(forPreviewOnly, e);
-            clone->rotate(data.rotationCenter, data.rotationAngle);
-            if (data.scale && LC_LineMath::isMeaningful(data.scaleFactor - 1.0)) {
-                clone->scale(data.rotationCenter, data.scaleFactor);
+            offsetTx::Steps steps{offsetTx::Step::rotate(data.rotationCenter, data.rotationAngle)};
+            if (data.scale && (!std::isfinite(data.scaleFactor) || LC_LineMath::isMeaningful(data.scaleFactor - 1.0))) {
+                steps.append(offsetTx::Step::scale(data.rotationCenter, {data.scaleFactor, data.scaleFactor}));
             }
-            clone->move(offset * num);
+            steps.append(offsetTx::Step::move(offset * num));
+            RS_Entity* clone = getTransformedClone(forPreviewOnly, e, steps);
+            if (!clone) continue;
             ctx.replace(e, clone);
+            succeeded = true;
         }
     }
-    return true;
-}
-
-bool LC_OffsetBatchOutcome::anySourceSucceeded() const {
-    return std::any_of(sources.begin(), sources.end(),
-                       [](const LC_OffsetSourceOutcome& source) { return source.succeeded(); });
-}
-
-namespace {
-/** How near @p p may be to @p e and lie on it, to rounding: no drawing tolerance. */
-double onEntityTolerance(const RS_Entity& e, const RS_Vector& p) {
-    const RS_Vector lo = e.getMin();
-    const RS_Vector hi = e.getMax();
-    const double extent = lo.valid && hi.valid ? lo.distanceTo(hi) : 0.0;
-    return 1e-9 * std::max({1.0, p.magnitude(), extent});
-}
-
-/**
- * How far from its curve a point @p p on @p source can be and still be on it
- * as the user sees it: an RS_Spline is drawn with chords within a thousandth
- * of its control points' extent (RS_Spline::fillDisplayPoints()), so a point
- * snapped onto its drawing lies that near the curve and gives no side the
- * user chose. An ellipse is drawn by the painter's own ellipse calls, exactly:
- * a point near it is on it only to rounding.
- */
-double drawnCurveTolerance(const RS_Entity& source, const RS_Vector& p) {
-    if (source.rtti() == RS2::EntityEllipse) {
-        return onEntityTolerance(source, p);
-    }
-    RS_Vector lo = source.getMin();
-    RS_Vector hi = source.getMax();
-    if (const auto* spline = dynamic_cast<const RS_Spline*>(&source)) {
-        for (const RS_Vector& p : spline->getData().controlPoints) {
-            lo = RS_Vector::minimum(lo, p);
-            hi = RS_Vector::maximum(hi, p);
-        }
-    }
-    return (lo.valid && hi.valid) ? 1e-3 * lo.distanceTo(hi) : 0.0;
-}
-
-/**
- * Selected segments of polylines, grouped: each run of consecutive selected
- * segments of one polyline, in the polyline's order and, on a closed one,
- * across its seam. A run is offset as one chain, as its polyline would be,
- * so that its segments stay joined; a lone segment is offset on its own.
- */
-struct LC_SegmentRun {
-    std::vector<RS_Entity*> members;
-    /** The chain offset for a run of two or more segments; null for one. */
-    std::unique_ptr<RS_Entity> chain;
-};
-
-/** The polyline that holds @p e as one of its segments, or null. */
-RS_Polyline* holdingPolyline(const RS_Entity* e) {
-    RS_EntityContainer* parent = e != nullptr ? e->getParent() : nullptr;
-    return (parent != nullptr && parent->rtti() == RS2::EntityPolyline) ? static_cast<RS_Polyline*>(parent) : nullptr;
-}
-
-/** Whether @p a and @p b are the same point, to the tolerance a polyline's vertices meet to. */
-bool meet(const RS_Vector& a, const RS_Vector& b) {
-    return a.distanceTo(b) <= RS_TOLERANCE * std::max(1.0, a.magnitude());
-}
-
-/** Whether segment @p next shares an end with segment @p previous. */
-bool touches(const RS_Entity* previous, const RS_Entity* next) {
-    for (const RS_Vector& p : {previous->getStartpoint(), previous->getEndpoint()}) {
-        if (meet(p, next->getStartpoint()) || meet(p, next->getEndpoint())) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/**
- * Whether a polyline offsets @p segment with the others: a line or an arc.
- * RS_Polyline::offset() leaves an elliptic segment where it is, so one is
- * offset on its own.
- */
-bool chainable(const RS_Entity* segment) {
-    return segment->rtti() == RS2::EntityLine || segment->rtti() == RS2::EntityArc;
-}
-
-/** A copy of @p e that is neither selected nor highlighted, nor are its children. */
-RS_Entity* plainCopy(const RS_Entity& e) {
-    RS_Entity* copy = e.clone();
-    copy->setSelectionFlag(false);
-    copy->setHighlighted(false);
-    if (copy->isContainer()) {
-        for (RS_Entity* child : *static_cast<RS_EntityContainer*>(copy)) {
-            child->setSelectionFlag(false);
-            child->setHighlighted(false);
-        }
-    }
-    return copy;
-}
-
-/**
- * An open polyline through copies of @p segments, in order, with the layer
- * and pen of @p polyline; a segment stored the other way round is turned.
- */
-std::unique_ptr<RS_Entity> chainThrough(const RS_Polyline& polyline, const std::vector<RS_Entity*>& segments) {
-    auto chain = std::make_unique<RS_Polyline>(polyline.getParent());
-    chain->setLayer(polyline.getLayer(false));
-    chain->setPen(polyline.getPen(false));
-    RS_Entity* previous = nullptr;
-    for (size_t i = 0; i < segments.size(); ++i) {
-        RS_Entity* piece = plainCopy(*segments[i]);
-        bool turned = false;
-        if (previous != nullptr) {
-            turned = !meet(previous->getEndpoint(), piece->getStartpoint()) &&
-                     meet(previous->getEndpoint(), piece->getEndpoint());
-        }
-        else if (i + 1 < segments.size()) {
-            // the first turns when it starts, rather than ends, where the second one is
-            const RS_Entity* next = segments[i + 1];
-            const auto atNext = [next](const RS_Vector& p) {
-                return meet(p, next->getStartpoint()) || meet(p, next->getEndpoint());
-            };
-            turned = !atNext(piece->getEndpoint()) && atNext(piece->getStartpoint());
-        }
-        if (turned) {
-            piece->revertDirection();
-        }
-        piece->setParent(chain.get());
-        chain->RS_EntityContainer::addEntity(piece);
-        previous = piece;
-    }
-    chain->setStartpoint(chain->firstEntity()->getStartpoint());
-    chain->setEndpoint(previous->getEndpoint());
-    chain->calculateBorders();
-    return chain;
-}
-
-/**
- * The runs of the selected segments among @p sources, by the segments they
- * hold. A polyline that is itself among the sources takes its segments with
- * it, so they are not offset twice. A deleted segment, or a gap between two
- * segments, ends a run; an elliptic segment is a run of its own.
- */
-std::vector<std::unique_ptr<LC_SegmentRun>> segmentRuns(const QList<RS_Entity*>& sources,
-                                                        std::unordered_map<const RS_Entity*, LC_SegmentRun*>& runOf) {
-    std::unordered_set<const RS_Entity*> selected{sources.cbegin(), sources.cend()};
-    std::vector<RS_Polyline*> polylines;
-    std::unordered_set<const RS_Polyline*> known;
-    for (const RS_Entity* e : sources) {
-        RS_Polyline* polyline = holdingPolyline(e);
-        if (polyline != nullptr && selected.count(polyline) == 0 && known.insert(polyline).second) {
-            polylines.push_back(polyline);
-        }
-    }
-    std::vector<std::unique_ptr<LC_SegmentRun>> runs;
-    for (RS_Polyline* polyline : polylines) {
-        std::vector<RS_Entity*> segments;
-        for (RS_Entity* segment : *polyline) {
-            segments.push_back(segment);
-        }
-        const size_t n = segments.size();
-        std::vector<bool> chosen(n);
-        size_t count = 0;
-        for (size_t i = 0; i < n; ++i) {
-            chosen[i] = selected.count(segments[i]) != 0 && !segments[i]->isDeleted();
-            count += chosen[i] ? 1 : 0;
-        }
-        if (count == 0) {
-            continue;
-        }
-        // whether a run through segment a goes on into segment b
-        const auto continues = [&](const size_t a, const size_t b) {
-            return chosen[a] && chosen[b] && chainable(segments[a]) && chainable(segments[b]) &&
-                   touches(segments[a], segments[b]);
-        };
-        // on a closed polyline, start where a run cannot come in from the
-        // segment before, so that a run across the seam is one run
-        size_t first = 0;
-        if (polyline->isClosed()) {
-            for (size_t i = 0; i < n; ++i) {
-                if (!continues((i + n - 1) % n, i)) {
-                    first = i;
-                    break;
-                }
-            }
-        }
-        std::vector<std::vector<RS_Entity*>> found;
-        for (size_t step = 0; step < n; ++step) {
-            const size_t i = (first + step) % n;
-            if (!chosen[i]) {
-                continue;
-            }
-            if (step == 0 || !continues((i + n - 1) % n, i)) {
-                found.emplace_back();
-            }
-            found.back().push_back(segments[i]);
-        }
-        for (std::vector<RS_Entity*>& members : found) {
-            auto run = std::make_unique<LC_SegmentRun>();
-            if (members.size() == n && n > 1) {
-                run->chain.reset(plainCopy(*polyline)); // every segment: the polyline, closed if it is
-                run->chain->setParent(polyline->getParent());
-            }
-            else if (members.size() > 1) {
-                run->chain = chainThrough(*polyline, members);
-            }
-            run->members = std::move(members);
-            for (const RS_Entity* member : run->members) {
-                runOf[member] = run.get();
-            }
-            runs.push_back(std::move(run));
-        }
-    }
-    return runs;
-}
-
-/** total += more, unless a count would overflow. */
-bool addUsage(LC_OffsetOutputUsage& total, const LC_OffsetOutputUsage& more) {
-    constexpr std::size_t max = std::numeric_limits<std::size_t>::max();
-    if (more.cubicPieces > max - total.cubicPieces || more.outputEntities > max - total.outputEntities ||
-        more.deepEntities > max - total.deepEntities) {
-        return false;
-    }
-    total.cubicPieces += more.cubicPieces;
-    total.outputEntities += more.outputEntities;
-    total.deepEntities += more.deepEntities;
-    return true;
-}
-
-/** What is left of @p budget after @p used; a field exhausted to zero makes it invalid. */
-LC_OffsetSourceBudget remainingBudget(const LC_OffsetSourceBudget& budget, const LC_OffsetOutputUsage& used) {
-    auto left = [](const std::size_t cap, const std::size_t spent) { return cap > spent ? cap - spent : 0; };
-    return {left(budget.maxCubicPieces, used.cubicPieces), left(budget.maxOutputEntities, used.outputEntities),
-            left(budget.maxDeepEntities, used.deepEntities)};
-}
-
-bool withinBudget(const LC_OffsetOutputUsage& used, const LC_OffsetSourceBudget& budget) {
-    return used.cubicPieces <= budget.maxCubicPieces && used.outputEntities <= budget.maxOutputEntities &&
-           used.deepEntities <= budget.maxDeepEntities;
-}
-
-LC_OffsetSourceStatus engineFailure(const LC_CurveOffsetStatus status) {
-    return status == LC_CurveOffsetStatus::LimitExceeded ? LC_OffsetSourceStatus::LimitExceeded
-                                                         : LC_OffsetSourceStatus::OffsetFailed;
-}
-
-/** Every field of @p a at most that of @p b. */
-bool noLargerThan(const LC_OffsetSourceBudget& a, const LC_OffsetSourceBudget& b) {
-    return a.maxCubicPieces <= b.maxCubicPieces && a.maxOutputEntities <= b.maxOutputEntities &&
-           a.maxDeepEntities <= b.maxDeepEntities;
-}
-
-/** Whether @p polyline holds an elliptic segment, as a non-uniform scale makes. */
-bool hasEllipticSegment(const RS_Polyline& polyline) {
-    return std::any_of(polyline.begin(), polyline.end(),
-                       [](const RS_Entity* child) { return child != nullptr && child->rtti() == RS2::EntityEllipse; });
-}
-
-/**
- * The band, relative to the larger of a source's extent and the distance,
- * within which an exact offset has nothing left: the curve-offset engine's
- * tolerance and classification margin (lc_curveoffset.cpp, trimBranches()).
- */
-constexpr double kOffsetVanishBand = 1.25e-6;
-
-/**
- * Whether @p p lies on @p e, to rounding: on a line's infinite line, on a
- * circle's or an arc's circle, on a polyline's nearest segment. Such a point
- * gives no side. Only the types offset without the curve-offset engine,
- * which judges its own sources, are known here.
- */
-bool sideIsAmbiguous(const RS_Entity& e, const RS_Vector& p) {
-    if (!p.valid) {
-        return true;
-    }
-    const double onIt = onEntityTolerance(e, p);
-    switch (e.rtti()) {
-        case RS2::EntityLine: {
-            const RS_Vector a = e.getStartpoint();
-            const RS_Vector along = e.getEndpoint() - a;
-            const RS_Vector off = p - a;
-            const double length = std::hypot(along.x, along.y);
-            return length > 0.0 ? std::abs(along.x * off.y - along.y * off.x) / length <= onIt
-                                : p.distanceTo(a) <= onIt;
-        }
-        case RS2::EntityCircle:
-        case RS2::EntityArc:
-            return std::abs(p.distanceTo(e.getCenter()) - e.getRadius()) <= onIt;
-        case RS2::EntityPolyline:
-            for (const RS_Entity* child : static_cast<const RS_Polyline&>(e)) {
-                LC_OffsetSegment segment;
-                if (child != nullptr && makeOffsetSegment(*child, segment) &&
-                    pointSegmentDistance(p, segment) <= onIt) {
-                    return true;
-                }
-            }
-            return false;
-        default:
-            return false;
-    }
-}
-} // namespace
-
-LC_OffsetBatchLimits LC_OffsetBatchLimits::preview() {
-    LC_OffsetBatchLimits limits;
-    limits.perSource = {kDefaultOffsetCubicPiecesPerSource / 8, kDefaultOffsetOutputEntitiesPerSource / 8,
-                        kDefaultOffsetDeepEntitiesPerSource / 8};
-    limits.maxDeepEntitiesPerRequest = kDefaultOffsetDeepEntitiesPerRequest / 8;
-    limits.maxSamples = LC_CurveOffset::kDefaultMaxSamples / 8;
-    limits.maxIntersectionPairs = LC_CurveOffset::kDefaultMaxIntersectionPairs / 8;
-    return limits;
-}
-
-struct LC_OffsetPreviewCache::Entry {
-    LC_OffsetSourceBudget budget;
-    LC_CurveOffsetStatus status;
-    LC_OffsetOutputUsage usage;
-    LC_OffsetValidationLevel validationLevel;
-    double maxObservedError;
-    std::vector<std::unique_ptr<RS_Entity>> entities;
-};
-
-LC_OffsetPreviewCache::LC_OffsetPreviewCache() = default;
-LC_OffsetPreviewCache::~LC_OffsetPreviewCache() = default;
-
-bool LC_OffsetPreviewCache::find(const RS_Entity* source, const LC_CurveOffsetSide side, const double magnitude,
-                                 const LC_OffsetSourceBudget& budget, LC_CurveOffsetMaterializationResult& out) const {
-    const auto it = m_entries.find({source, static_cast<int>(side), magnitude});
-    if (it == m_entries.end()) {
-        return false;
-    }
-    const Entry& entry = *it->second;
-    bool reusable = true; // a refusal on the geometry holds under any budget
-    if (entry.status == LC_CurveOffsetStatus::Ok) {
-        reusable = withinBudget(entry.usage, budget);
-    }
-    else if (entry.status == LC_CurveOffsetStatus::LimitExceeded) {
-        reusable = noLargerThan(budget, entry.budget);
-    }
-    if (!reusable) {
-        return false;
-    }
-    out = LC_CurveOffsetMaterializationResult{};
-    out.status = entry.status;
-    out.usage = entry.usage;
-    out.validationLevel = entry.validationLevel;
-    out.maxObservedError = entry.maxObservedError;
-    for (const std::unique_ptr<RS_Entity>& entity : entry.entities) {
-        out.entities.emplace_back(entity->clone());
-    }
-    return true;
-}
-
-void LC_OffsetPreviewCache::keep(const RS_Entity* source, const LC_CurveOffsetSide side, const double magnitude,
-                                 const LC_OffsetSourceBudget& budget, const LC_CurveOffsetMaterializationResult& result) {
-    constexpr std::size_t maxEntries = 256;
-    if (m_entries.size() >= maxEntries) {
-        m_entries.clear();
-    }
-    auto entry = std::make_unique<Entry>(
-        Entry{budget, result.status, result.usage, result.validationLevel, result.maxObservedError, {}});
-    for (const std::unique_ptr<RS_Entity>& entity : result.entities) {
-        entry->entities.emplace_back(entity->clone());
-    }
-    m_entries[{source, static_cast<int>(side), magnitude}] = std::move(entry);
-}
-
-void LC_OffsetPreviewCache::clear() {
-    m_entries.clear();
-}
-
-/**
- * Offset all selected entities with the given mouse position and distance
- *
- *@Author: Dongxu Li
- */
-bool RS_Modification::offset(const RS_OffsetData& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
-                             LC_DocumentModificationBatch& ctx) {
-    return offsetWithOutcome(data, entitiesList, forPreviewOnly, LC_OffsetBatchLimits{}, ctx).anySourceSucceeded();
-}
-
-LC_OffsetBatchOutcome RS_Modification::offsetWithOutcome(const RS_OffsetData& data, const QList<RS_Entity*>& entitiesList,
-                                                         const bool forPreviewOnly, const LC_OffsetBatchLimits& limits,
-                                                         LC_DocumentModificationBatch& ctx,
-                                                         LC_OffsetPreviewCache* const cache) {
-    LC_OffsetBatchOutcome outcome;
-    ctx.setActiveLayer = data.useCurrentLayer;
-    ctx.setActivePen = data.useCurrentAttributes;
-
-    // each identity once, in the order given
-    QList<RS_Entity*> sources;
-    std::unordered_set<const RS_Entity*> seen;
-    for (RS_Entity* e : entitiesList) {
-        if (seen.insert(e).second) {
-            sources.append(e);
-        }
-    }
-
-    const int numberOfCopies = data.obtainNumberOfCopies();
-    bool distancesFinite = std::isfinite(data.distance);
-    for (int num = 1; distancesFinite && num <= numberOfCopies; ++num) {
-        distancesFinite = std::isfinite(num * data.distance);
-    }
-
-    // The current layer, when asked for, is resolved once: a missing, frozen or
-    // locked layer would receive entities the user cannot see or edit.
-    bool targetUsable = true;
-    if (data.useCurrentLayer) {
-        for (const RS_Entity* e : sources) {
-            if (e == nullptr) {
-                continue;
-            }
-            if (RS_Graphic* graphic = e->getGraphic()) {
-                const RS_Layer* layer = graphic->getActiveLayer();
-                targetUsable = layer != nullptr && !layer->isFrozen() && !layer->isLocked();
-            }
-            break;
-        }
-    }
-
-    // The copies of one source, built in local ownership. A copy with nothing
-    // left, or one that cannot be made, ends the series and the copies before
-    // it are kept; the first copy failing fails the source, and exceeding the
-    // output limits fails it whichever copy does.
-    auto offsetOneSource = [&](RS_Entity& e, const std::size_t requestDeepLeft,
-                               std::vector<std::unique_ptr<RS_Entity>>& roots,
-                               LC_OffsetSourceOutcome& result) -> LC_OffsetSourceStatus {
-        LC_OffsetOutputUsage& usage = result.usage;
-        LC_OffsetSourceBudget budget = limits.perSource;
-        budget.maxDeepEntities = std::min(budget.maxDeepEntities, requestDeepLeft);
-        auto measureAll = [&roots, &budget]() {
-            std::vector<const RS_Entity*> all;
-            for (const std::unique_ptr<RS_Entity>& root : roots) {
-                all.push_back(root.get());
-            }
-            return measureOffsetOutput(all, budget.maxDeepEntities);
-        };
-        // whether a copy that cannot be made ends the series rather than fails the source
-        auto stopsSeries = [&result]() {
-            if (result.copiesMade == 0) {
-                return false;
-            }
-            result.stoppedBy = LC_OffsetSourceStatus::OffsetFailed;
-            return true;
-        };
-
-        // causes known before anything is offset
-        if (e.rtti() == RS2::EntityLine && (e.getEndpoint() - e.getStartpoint()).magnitude() < RS_TOLERANCE) {
-            result.detail = LC_OffsetFailureDetail::ZeroLength;
-            return LC_OffsetSourceStatus::OffsetFailed;
-        }
-        if (const auto* hyperbola = dynamic_cast<const LC_Hyperbola*>(&e);
-            hyperbola != nullptr && hyperbola->isInfinite()) {
-            result.detail = LC_OffsetFailureDetail::Unbounded;
-            return LC_OffsetSourceStatus::OffsetFailed;
-        }
-
-        if (LC_CurveOffset::isSupportedSource(e)) {
-            // The side is resolved once, so no copy can land on another side.
-            const LC_CurveOffsetOptions sideOptions = LC_CurveOffset::makeOffsetOptions(e, std::abs(data.distance));
-            LC_OffsetSideResolution side = LC_CurveOffset::resolveSide(e, data.coord, sideOptions);
-            // a point on the curve, or on the segments it is drawn with, gives no
-            // side the user chose: the fallback point decides, when it can
-            const bool onCurve =
-                side.status == LC_CurveOffsetStatus::AmbiguousSide ||
-                (side.status == LC_CurveOffsetStatus::Ok && side.distance <= drawnCurveTolerance(e, data.coord));
-            if (onCurve && data.sideFallback.valid) {
-                const LC_OffsetSideResolution fallback = LC_CurveOffset::resolveSide(e, data.sideFallback, sideOptions);
-                if (fallback.status == LC_CurveOffsetStatus::Ok) {
-                    side = fallback;
-                }
-            }
-            if (side.status != LC_CurveOffsetStatus::Ok) {
-                result.engineStatus = side.status;
-                return engineFailure(side.status);
-            }
-            for (int num = 1; num <= numberOfCopies; ++num) {
-                const LC_OffsetSourceBudget left = remainingBudget(budget, usage);
-                if (!isValidOffsetBudget(left)) {
-                    return LC_OffsetSourceStatus::LimitExceeded;
-                }
-                const double magnitude = std::abs(num * data.distance);
-                LC_CurveOffsetMaterializationResult copy;
-                if (cache == nullptr || !cache->find(&e, side.side, magnitude, left, copy)) {
-                    LC_CurveOffsetOptions options = LC_CurveOffset::makeOffsetOptions(e, magnitude);
-                    if (limits.maxSamples > 0) {
-                        options.maxSamples = std::min(options.maxSamples, limits.maxSamples);
-                    }
-                    if (limits.maxIntersectionPairs > 0) {
-                        options.maxIntersectionPairs = std::min(options.maxIntersectionPairs, limits.maxIntersectionPairs);
-                    }
-                    copy = LC_CurveOffset::createEntities(e, LC_CurveOffset::makeSideRequest(side.side, magnitude),
-                                                          options, left);
-                    if (cache != nullptr) {
-                        cache->keep(&e, side.side, magnitude, left, copy);
-                    }
-                }
-                if (copy.status != LC_CurveOffsetStatus::Ok) {
-                    result.engineStatus = copy.status;
-                    if (copy.status != LC_CurveOffsetStatus::LimitExceeded && stopsSeries()) {
-                        break;
-                    }
-                    return engineFailure(copy.status);
-                }
-                if (copy.entities.empty()) {
-                    result.stoppedBy = LC_OffsetSourceStatus::Vanished;
-                    break; // trimmed away entirely, as it is at any larger distance on this side
-                }
-                if (!addUsage(usage, copy.usage)) {
-                    return LC_OffsetSourceStatus::LimitExceeded;
-                }
-                for (std::unique_ptr<RS_Entity>& entity : copy.entities) {
-                    roots.push_back(std::move(entity));
-                }
-                ++result.copiesMade;
-            }
-        }
-        else {
-            // RS_Polyline::offset() moves lines and arcs only: an elliptic
-            // segment would stay where it is, between offset neighbours.
-            const auto* const polyline = e.rtti() == RS2::EntityPolyline ? static_cast<const RS_Polyline*>(&e) : nullptr;
-            if (polyline != nullptr && hasEllipticSegment(*polyline)) {
-                result.detail = LC_OffsetFailureDetail::EllipticSegments;
-                return LC_OffsetSourceStatus::OffsetFailed;
-            }
-            // A point on the entity gives no side the user chose, and each
-            // type would settle it its own way (a line to the left, a circle
-            // inwards): the second click decides, and without one, nothing.
-            RS_Vector coord = data.coord;
-            if (sideIsAmbiguous(e, coord)) {
-                if (!data.sideFallback.valid || sideIsAmbiguous(e, data.sideFallback)) {
-                    result.engineStatus = LC_CurveOffsetStatus::AmbiguousSide;
-                    result.detail = LC_OffsetFailureDetail::AmbiguousSide;
-                    return LC_OffsetSourceStatus::OffsetFailed;
-                }
-                coord = data.sideFallback;
-            }
-            // Inwards, a circle or an arc has nothing left once its radius is
-            // within the band every exact offset vanishes in, relative to its size.
-            const bool circular = e.rtti() == RS2::EntityCircle || e.rtti() == RS2::EntityArc;
-            const bool inwards = circular && coord.distanceTo(e.getCenter()) < e.getRadius();
-            const double extent = e.getMin().valid && e.getMax().valid ? e.getMin().distanceTo(e.getMax()) : 0.0;
-            for (int num = 1; num <= numberOfCopies; ++num) {
-                if (!isValidOffsetBudget(remainingBudget(budget, usage))) {
-                    return LC_OffsetSourceStatus::LimitExceeded;
-                }
-                const double magnitude = std::abs(num * data.distance);
-                if (inwards && e.getRadius() - magnitude <= kOffsetVanishBand * std::max(extent, magnitude)) {
-                    result.stoppedBy = LC_OffsetSourceStatus::Vanished;
-                    break; // as it is at any larger distance inwards
-                }
-                std::vector<std::unique_ptr<RS_Entity>> copy;
-                // First try the type-changing path (e.g. ellipse → spline).
-                for (RS_Entity* off : e.createOffset(coord, magnitude)) {
-                    copy.emplace_back(off);
-                }
-                if (copy.empty()) {
-                    // Fall back to the in-place clone+offset path.
-                    std::unique_ptr<RS_Entity> clone{getClone(forPreviewOnly, &e)};
-                    if (!clone->offset(coord, magnitude)) {
-                        if (e.rtti() == RS2::EntityCircle || e.rtti() == RS2::EntityArc) {
-                            result.stoppedBy = LC_OffsetSourceStatus::Vanished;
-                            break; // the radius would vanish, as it does at any larger distance inwards
-                        }
-                        if (stopsSeries()) {
-                            break;
-                        }
-                        return LC_OffsetSourceStatus::OffsetFailed;
-                    }
-                    if (polyline != nullptr) {
-                        // RS_Polyline::offset() joins neighbouring offsets and
-                        // never trims a loop, and it always reports success:
-                        // what it made is used only if it is a trimmed offset
-                        const LC_OffsetCheckReport check =
-                            checkLegacyPolylineOffset(*polyline, static_cast<const RS_Polyline&>(*clone), magnitude);
-                        if (check.verdict == LC_OffsetCheckVerdict::NothingLeft) {
-                            result.stoppedBy = LC_OffsetSourceStatus::Vanished;
-                            break; // shrunk past its size, as it is at any larger distance
-                        }
-                        if (check.verdict == LC_OffsetCheckVerdict::Invalid) {
-                            result.detail = LC_OffsetFailureDetail::PolylineNotTrimmed;
-                            if (stopsSeries()) {
-                                break;
-                            }
-                            return LC_OffsetSourceStatus::OffsetFailed;
-                        }
-                    }
-                    copy.push_back(std::move(clone));
-                }
-                std::vector<const RS_Entity*> copyRoots;
-                for (const std::unique_ptr<RS_Entity>& entity : copy) {
-                    copyRoots.push_back(entity.get());
-                }
-                // against what the earlier copies left, as for splines
-                const LC_OffsetTreeCost cost =
-                    measureOffsetOutput(copyRoots, remainingBudget(budget, usage).maxDeepEntities);
-                if (cost.status != LC_OffsetTreeStatus::Ok ||
-                    !addUsage(usage, LC_OffsetOutputUsage{0, copy.size(), cost.deepEntities}) ||
-                    !withinBudget(usage, budget)) {
-                    return LC_OffsetSourceStatus::LimitExceeded;
-                }
-                for (std::unique_ptr<RS_Entity>& entity : copy) {
-                    roots.push_back(std::move(entity));
-                }
-                ++result.copiesMade;
-            }
-        }
-        if (result.copiesMade == 0) {
-            return LC_OffsetSourceStatus::Vanished;
-        }
-        // the whole provisional set: within the source's limits, and no root
-        // or child shared between copies
-        const LC_OffsetTreeCost all = measureAll();
-        if (all.status != LC_OffsetTreeStatus::Ok || !withinBudget(usage, budget)) {
-            return LC_OffsetSourceStatus::LimitExceeded;
-        }
-        usage.deepEntities = all.deepEntities;
-        return LC_OffsetSourceStatus::Succeeded;
-    };
-
-    // Selected segments of a polyline: each run of consecutive ones is offset
-    // once, as a chain; its other segments report the same outcome. A
-    // segment is never removed, whatever the options say: that would cut
-    // its polyline.
-    std::unordered_map<const RS_Entity*, LC_SegmentRun*> runOf;
-    const std::vector<std::unique_ptr<LC_SegmentRun>> runs = segmentRuns(sources, runOf);
-    std::unordered_map<const LC_SegmentRun*, LC_OffsetSourceOutcome> runOutcome;
-    // a segment whose polyline is a source too, and that polyline
-    std::unordered_map<const RS_Entity*, const RS_Polyline*> coveredByPolyline;
-    for (RS_Entity* e : sources) {
-        const RS_Polyline* polyline = holdingPolyline(e);
-        if (polyline != nullptr && seen.count(polyline) != 0) {
-            coveredByPolyline.emplace(e, polyline);
-        }
-    }
-
-    std::size_t requestDeepLeft = limits.maxDeepEntitiesPerRequest;
-    QList<RS_Entity*> offsetOriginals;
-    for (RS_Entity* e : sources) {
-        if (coveredByPolyline.count(e) != 0) {
-            continue; // offset with its polyline, and reported after it
-        }
-        const auto run = runOf.find(e);
-        LC_SegmentRun* const segmentRun = run != runOf.end() ? run->second : nullptr;
-        if (segmentRun != nullptr) {
-            const auto done = runOutcome.find(segmentRun);
-            if (done != runOutcome.end()) {
-                LC_OffsetSourceOutcome member = done->second;
-                member.source = e;
-                member.createdEntities.clear(); // handed over once, with the run's first segment
-                outcome.sources.append(member);
-                continue;
-            }
-        }
-        RS_Entity* const target =
-            (segmentRun != nullptr && segmentRun->chain != nullptr) ? segmentRun->chain.get() : e;
-        LC_OffsetSourceOutcome result;
-        result.source = e;
-        result.copiesRequested = numberOfCopies;
-        std::vector<std::unique_ptr<RS_Entity>> roots;
-        if (e == nullptr) {
-            result.status = LC_OffsetSourceStatus::InvalidSource;
-        }
-        else if (e->isDeleted() || !e->isVisible() || e->isLocked()) {
-            result.status = LC_OffsetSourceStatus::NotVisibleOrLocked;
-        }
-        else if (!targetUsable) {
-            result.status = LC_OffsetSourceStatus::TargetLayerUnavailable;
-        }
-        else if (!distancesFinite || !isValidOffsetBudget(limits.perSource)) {
-            result.status = LC_OffsetSourceStatus::OffsetFailed;
-        }
-        else if (std::abs(data.distance) <= RS_TOLERANCE) {
-            // the distance is its size, whatever its sign; none makes a duplicate
-            result.status = LC_OffsetSourceStatus::OffsetFailed;
-            result.detail = LC_OffsetFailureDetail::InvalidDistance;
-        }
-        else if (requestDeepLeft == 0) {
-            result.status = LC_OffsetSourceStatus::LimitExceeded; // not evaluated
-        }
-        else {
-            result.status = offsetOneSource(*target, requestDeepLeft, roots, result);
-            if (!result.succeeded()) {
-                result.copiesMade = 0; // none is handed over
-            }
-        }
-        if (result.succeeded()) {
-            // only a source that succeeded is handed over, and only then debits the request
-            requestDeepLeft -= std::min(requestDeepLeft, result.usage.deepEntities);
-            for (std::unique_ptr<RS_Entity>& root : roots) {
-                //highlight is used by trim actions. do not carry over flag
-                root->setHighlighted(false);
-                result.createdEntities.append(root.get());
-                ctx += root.release();
-            }
-            if (result.complete() && segmentRun == nullptr) {
-                offsetOriginals.append(e); // a source short of copies is kept
-                result.sourceRemoved = !data.keepOriginals && !forPreviewOnly;
-            }
-        }
-        if (segmentRun != nullptr) {
-            runOutcome[segmentRun] = result;
-        }
-        outcome.sources.append(result);
-    }
-    // a segment offset with its polyline fares as the polyline does
-    for (RS_Entity* e : sources) {
-        const auto covered = coveredByPolyline.find(e);
-        if (covered == coveredByPolyline.end()) {
-            continue;
-        }
-        const auto done = std::find_if(outcome.sources.cbegin(), outcome.sources.cend(),
-                                       [&covered](const LC_OffsetSourceOutcome& o) { return o.source == covered->second; });
-        if (done != outcome.sources.cend()) {
-            LC_OffsetSourceOutcome member = *done;
-            member.source = e;
-            member.createdEntities.clear(); // handed over once, with the polyline
-            outcome.sources.append(member);
-        }
-    }
-
-    if (!data.keepOriginals && !forPreviewOnly) {
-        ctx -= offsetOriginals;
-    }
-    ctx.success = outcome.anySourceSucceeded();
-    return outcome;
+    return succeeded;
 }
 
 /**
@@ -1787,11 +1119,8 @@ bool RS_Modification::rotate(const RS_RotateData& data, const QList<RS_Entity*>&
     QList<RS_Entity*> transformedOriginals = entitiesList;
     for (const auto e : entitiesList) {
         for (int num = 1; num <= numberOfCopies; num++) {
-            RS_Entity* clone = getClone(forPreviewOnly, e);
-
             const double rotationAngle = data.angle * num;
-            clone->rotate(data.center, rotationAngle);
-            bool accepted = acceptedInsertSourceEdit(*clone);
+            offsetTx::Steps steps{offsetTx::Step::rotate(data.center, rotationAngle)};
 
             bool rotateTwice = data.twoRotations;
             const double distance = data.refPoint.distanceTo(data.center);
@@ -1807,10 +1136,10 @@ bool RS_Modification::rotate(const RS_RotateData& data, const QList<RS_Entity*>&
                 if (data.secondAngleIsAbsolute) {
                     secondRotationAngle -= rotationAngle;
                 }
-                clone->rotate(rotatedRefPoint, secondRotationAngle);
-                accepted = accepted && acceptedInsertSourceEdit(*clone);
+                steps.append(offsetTx::Step::rotate(rotatedRefPoint, secondRotationAngle));
             }
-            if (!accepted) {
+            RS_Entity* clone = getTransformedClone(forPreviewOnly, e, steps);
+            if (!clone) {
                 transformedOriginals.removeAll(e);
                 delete clone;
                 continue;
@@ -1868,19 +1197,23 @@ bool RS_Modification::scale(const RS_ScaleData& data, const QList<RS_Entity*>& e
     QList<RS_Entity*> transformedOriginals = entitiesList;
 
     // Create new entities
-    for (const RS_Entity* e : entitiesToScale) {
-        if (e != nullptr) {
-            for (int num = 1; num <= numberOfCopies; num++) {
-                RS_Entity* clone = getClone(forPreviewOnly, e);
-                clone->scale(data.referencePoint, RS_Math::pow(data.factor, num));
-                if (!acceptedInsertSourceEdit(*clone)) {
-                    transformedOriginals.removeAll(const_cast<RS_Entity*>(e));
-                    delete clone;
-                    continue;
-                }
-                ctx += clone;
-            }
+    for (decltype(entitiesToScale.size()) index = 0; index < entitiesToScale.size(); ++index) {
+        const RS_Entity* e = entitiesToScale.at(index);
+        std::vector<std::unique_ptr<RS_Entity>> copies;
+        bool accepted = e != nullptr;
+        for (int num = 1; accepted && num <= numberOfCopies; ++num) {
+            const auto factor = RS_Math::pow(data.factor, num);
+            std::unique_ptr<RS_Entity> clone{getTransformedClone(forPreviewOnly, e,
+                {offsetTx::Step::scale(data.referencePoint, factor)}, std::abs(factor.x) != std::abs(factor.y))};
+            if (!clone || !acceptedInsertSourceEdit(*clone)) accepted = false;
+            else copies.push_back(std::move(clone));
         }
+        if (!accepted) {
+            // Temporary image/ellipse sources are not the original selection.
+            transformedOriginals.removeAll(entitiesList.at(index));
+            continue;
+        }
+        for (auto& copy : copies) ctx += copy.release();
     }
 
     // delete temporary entities created for scale
@@ -1902,23 +1235,11 @@ bool RS_Modification::scale(const RS_ScaleData& data, const QList<RS_Entity*>& e
 
 bool RS_Modification::mirror(const RS_MirrorData& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
                              LC_DocumentModificationBatch& ctx) {
-    //    int numberOfCopies = obtainNumberOfCopies(data);
-    constexpr int numberOfCopies = 1;
-    // fixme - think about support of multiple copies.... may it be something like moving the central point of selection? Like mirror+move?
-
     QList<RS_Entity*> transformedOriginals = entitiesList;
-    // Create new entities
     for (const auto e : entitiesList) {
-        for (int num = 1; num <= numberOfCopies; ++num) {
-            RS_Entity* clone = getClone(forPreviewOnly, e);
-            clone->mirror(data.axisPoint1, data.axisPoint2);
-            if (!acceptedInsertSourceEdit(*clone)) {
-                transformedOriginals.removeAll(e);
-                delete clone;
-                continue;
-            }
-            ctx += clone;
-        }
+        auto* clone = getTransformedClone(forPreviewOnly, e,
+            {offsetTx::Step::mirror(data.axisPoint1, data.axisPoint2)});
+        addTransformedCopy(ctx, transformedOriginals, e, clone);
     }
 
     if (!data.keepOriginals) {
@@ -1934,28 +1255,26 @@ bool RS_Modification::mirror(const RS_MirrorData& data, const QList<RS_Entity*>&
 bool RS_Modification::rotate2(const RS_Rotate2Data& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
                               LC_DocumentModificationBatch& ctx) {
     const int numberOfCopies = data.obtainNumberOfCopies();
+    QList<RS_Entity*> transformedOriginals = entitiesList;
 
     // Create new entities
     for (const auto e : entitiesList) {
         for (int num = 1; num <= numberOfCopies; num++) {
-            RS_Entity* clone = getClone(forPreviewOnly, e);
-
             const double angle1ForCopy = /*data.sameAngle1ForCopies ?  data.angle1 :*/ data.angle1 * num;
             const double angle2ForCopy = data.sameAngle2ForCopies ? data.angle2 : data.angle2 * num;
-            clone->rotate(data.center1, angle1ForCopy);
-
             RS_Vector center2 = data.center2;
             center2.rotate(data.center1, angle1ForCopy);
-            clone->rotate(center2, angle2ForCopy);
-
+            RS_Entity* clone = getTransformedClone(forPreviewOnly, e,
+                {offsetTx::Step::rotate(data.center1, angle1ForCopy), offsetTx::Step::rotate(center2, angle2ForCopy)});
+            if (!clone) { transformedOriginals.removeAll(e); continue; }
             ctx += clone;
         }
     }
 
     if (!data.keepOriginals) {
-        ctx -= entitiesList;
+        ctx -= transformedOriginals;
     }
-    return true;
+    return !transformedOriginals.isEmpty();
 }
 
 /**
@@ -1964,25 +1283,24 @@ bool RS_Modification::rotate2(const RS_Rotate2Data& data, const QList<RS_Entity*
 bool RS_Modification::moveRotate(const RS_MoveRotateData& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
                                  LC_DocumentModificationBatch& ctx) {
     const int numberOfCopies = data.obtainNumberOfCopies();
+    QList<RS_Entity*> transformedOriginals = entitiesList;
 
     // Create new entities
     for (const auto entity : entitiesList) {
         for (int num = 1; num <= numberOfCopies; ++num) {
-            RS_Entity* clone = getClone(forPreviewOnly, entity);
-
             const RS_Vector& offset = data.offset * num;
-            clone->move(offset);
             const double angleForCopy = data.sameAngleForCopies ? data.angle : data.angle * num;
-            clone->rotate(data.referencePoint + offset, angleForCopy);
-
+            RS_Entity* clone = getTransformedClone(forPreviewOnly, entity,
+                {offsetTx::Step::move(offset), offsetTx::Step::rotate(data.referencePoint + offset, angleForCopy)});
+            if (!clone) { transformedOriginals.removeAll(entity); continue; }
             ctx += clone;
         }
     }
 
     if (!data.keepOriginals) {
-        ctx -= entitiesList;
+        ctx -= transformedOriginals;
     }
-    return true;
+    return !transformedOriginals.isEmpty();
 }
 
 /**
@@ -2002,6 +1320,7 @@ bool RS_Modification::moveRotate(const RS_MoveRotateData& data, const QList<RS_E
 LC_TrimResult RS_Modification::trim(const RS_Vector& trimCoord, RS_AtomicEntity* trimEntity, const RS_Vector& limitCoord,
                                     RS_Entity* limitEntity, const bool both, LC_DocumentModificationBatch& ctx) {
     Q_ASSERT(trimEntity != nullptr && limitEntity != nullptr);
+    if (both && (limitEntity->rtti() == RS2::EntityOffsetCurve || isNativeCacheChild(*limitEntity))) return {};
 
     // A container limit entity can still bound a one-sided trim, but it must never
     // be cast to RS_AtomicEntity: trimStartpoint(), trimEndpoint() and getTrimPoint()
@@ -2142,6 +1461,7 @@ void RS_Modification::trimEnding(const RS_Vector& trimCoord, RS_AtomicEntity* tr
 RS_Entity* RS_Modification::trimAmount(const RS_Vector& trimCoord, RS_AtomicEntity* entityToTrim, const double dist, const bool trimBoth,
                                        bool& trimStart, bool& trimEnd, LC_DocumentModificationBatch& ctx) {
     Q_ASSERT(entityToTrim != nullptr);
+    if (isNativeCacheChild(*entityToTrim)) return nullptr;
 
     if (entityToTrim->isLocked() || !entityToTrim->isVisible()) {
         return nullptr;
@@ -2191,6 +1511,7 @@ bool RS_Modification::cut(const RS_Vector& cutCoord, RS_AtomicEntity* cutEntity,
 #endif
 
     Q_ASSERT(cutEntity != nullptr);
+    if (isNativeCacheChild(*cutEntity)) return false;
 
     if (cutEntity->isLocked() || !cutEntity->isVisible()) {
         return false;
@@ -2767,6 +2088,12 @@ static void updateExplodedChildrenRecursively(const RS_EntityContainer* ec, cons
 
 bool RS_Modification::explode(const QList<RS_Entity*>& entitiesList, LC_DocumentModificationBatch& ctx) {
     for (const auto e : entitiesList) {
+        if (const auto* native = dynamic_cast<const LC_OffsetCurve*>(e)) {
+            auto plain = native->toPlainSpline();
+            ctx += plain.release();
+            ctx -= e;
+            continue;
+        }
         if (e->isContainer()) {
             // add entities from container:
             const auto* container = static_cast<RS_EntityContainer*>(e);

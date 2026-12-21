@@ -1,0 +1,1933 @@
+/* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
+// End-to-end source generation, editing and persistence across curve families.
+
+#include "lc_offsetworkerclient_fixture.h"
+
+TEST_CASE("Worker client joins typed source generation for every modeled source family", Tags) {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    RS_EntityContainer owner;
+    RS_Layer layer{QStringLiteral("typed source")};
+    RS_Line attributes{&owner, RS_LineData{{0, 0}, {1, 0}}};
+    attributes.setLayer(&layer);
+
+    RS_SplineData spline{2, false};
+    spline.controlPoints = {{0, 0}, {1, 2}, {3, 0}};
+    spline.knotslist = {0, 0, 0, 1, 1, 1};
+    spline.weights = {1, .7, 1};
+    LC_SplinePointsData points{false, false};
+    points.useControlPoints = true;
+    points.controlPoints = {{0, 0}, {1, 1}, {2, 0}};
+    LC_SplinePointsData fitPoints{false, false};
+    fitPoints.splinePoints = {{0, 0}, {1, 2}, {2, 0}};
+    LC_SplinePointsData tangentFitPoints{false, false};
+    tangentFitPoints.splinePoints = {{0, 0}, {1, 2}, {3, 1.5}, {4, 0}};
+    tangentFitPoints.fitTangentsConstrained = true;
+    tangentFitPoints.fitTolerance = 1e-10;
+    LC_SplinePoints tangentFitPointEntity{nullptr, tangentFitPoints};
+    LC_CurveJet tangentFitStart;
+    LC_CurveJet tangentFitEnd;
+    REQUIRE(tangentFitPointEntity.tryEvaluateJet(
+        0.0, LC_CurveEvaluationSide::Right, tangentFitStart));
+    REQUIRE(tangentFitPointEntity.tryEvaluateJet(
+        static_cast<double>(tangentFitPointEntity.getSegmentCount()),
+        LC_CurveEvaluationSide::Left, tangentFitEnd));
+    tangentFitPointEntity.getData().fitStartTangent = tangentFitStart.first;
+    tangentFitPointEntity.getData().fitEndTangent = tangentFitEnd.first;
+    REQUIRE(tangentFitPointEntity.fitTangentsMatchCurve());
+    tangentFitPoints = tangentFitPointEntity.getData();
+    LC_SplinePoints reversedTangentFitPointEntity{nullptr, tangentFitPoints};
+    reversedTangentFitPointEntity.revertDirection();
+    REQUIRE(reversedTangentFitPointEntity.fitTangentsMatchCurve());
+    const LC_SplinePointsData reversedTangentFitPoints =
+        reversedTangentFitPointEntity.getData();
+    const auto makeTangentFitPoints = [](std::vector<RS_Vector> points) {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = std::move(points);
+        data.fitTangentsConstrained = true;
+        data.fitTolerance = 1e-10;
+        LC_SplinePoints entity{nullptr, data};
+        LC_CurveJet start;
+        LC_CurveJet end;
+        REQUIRE(entity.tryEvaluateJet(0.0, LC_CurveEvaluationSide::Right, start));
+        REQUIRE(entity.tryEvaluateJet(static_cast<double>(entity.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left, end));
+        entity.getData().fitStartTangent = start.first;
+        entity.getData().fitEndTangent = end.first;
+        REQUIRE(entity.fitTangentsMatchCurve());
+        return entity.getData();
+    };
+    const LC_SplinePointsData threePointTangentFitPoints =
+        makeTangentFitPoints({{0, 0}, {2, 3}, {4, 0}});
+    const LC_SplinePointsData fivePointTangentFitPoints =
+        makeTangentFitPoints({{0, 0}, {1, 2}, {3, 1.5}, {4, 0}, {6, -2}});
+    const LC_SplinePointsData sixPointTangentFitPoints =
+        makeTangentFitPoints({{0, 0}, {1, 1}, {2, 2}, {3, 1}, {4, -1}, {5, 0}});
+    const LC_SplinePointsData sevenPointTangentFitPoints =
+        makeTangentFitPoints({{0, 0}, {1, 2}, {2, 2.5}, {3, 1.5}, {4, 0},
+                              {5, -1}, {6, 0}});
+    const LC_SplinePointsData eightPointTangentFitPoints =
+        makeTangentFitPoints({{0, 0}, {1, 1.5}, {2, 2}, {3, 1}, {4, -1},
+                              {5, -2}, {6, -1}, {7, 0}});
+    LC_SplinePoints transformedTangentFitPointEntity{nullptr, tangentFitPoints};
+    transformedTangentFitPointEntity.rotate({0, 0}, M_PI / 4.0);
+    transformedTangentFitPointEntity.scale({0, 0}, {1.5, 1.5});
+    transformedTangentFitPointEntity.move({1e4, -1e4});
+    REQUIRE(transformedTangentFitPointEntity.fitTangentsMatchCurve());
+    const LC_SplinePointsData transformedTangentFitPoints =
+        transformedTangentFitPointEntity.getData();
+    LC_SplinePoints nonuniformTangentFitPointEntity{nullptr, tangentFitPoints};
+    nonuniformTangentFitPointEntity.scale({0, 0}, {1.5, 0.75});
+    REQUIRE(nonuniformTangentFitPointEntity.fitTangentsMatchCurve());
+    const LC_SplinePointsData nonuniformTangentFitPoints =
+        nonuniformTangentFitPointEntity.getData();
+    LC_SplinePoints shearedTangentFitPointEntity{nullptr, tangentFitPoints};
+    shearedTangentFitPointEntity.shear(0.4);
+    REQUIRE(shearedTangentFitPointEntity.fitTangentsMatchCurve());
+    const LC_SplinePointsData shearedTangentFitPoints =
+        shearedTangentFitPointEntity.getData();
+    LC_SplinePointsData startOnlyTangentFitPoints = tangentFitPoints;
+    startOnlyTangentFitPoints.fitEndTangent = {0, 0};
+    LC_SplinePoints startOnlyTangentFitEntity{nullptr, startOnlyTangentFitPoints};
+    REQUIRE(startOnlyTangentFitEntity.fitTangentsMatchCurve());
+    startOnlyTangentFitPoints = startOnlyTangentFitEntity.getData();
+    LC_SplinePointsData endOnlyTangentFitPoints = tangentFitPoints;
+    endOnlyTangentFitPoints.fitStartTangent = {0, 0};
+    LC_SplinePoints endOnlyTangentFitEntity{nullptr, endOnlyTangentFitPoints};
+    REQUIRE(endOnlyTangentFitEntity.fitTangentsMatchCurve());
+    endOnlyTangentFitPoints = endOnlyTangentFitEntity.getData();
+    LC_SplinePointsData closedFitPoints{true, false};
+    closedFitPoints.splinePoints = {{0, 0}, {10, 0}, {13, 8}, {4, 13}, {-3, 8}};
+    RS_SplineData degreeOne{1, false};
+    degreeOne.controlPoints = {{0, 0}, {1, 1}, {2, 0}};
+    degreeOne.knotslist = {0, 0, .5, 1, 1};
+    RS_SplineData cubic{3, false};
+    cubic.controlPoints = {{0, 0}, {1, 2}, {2, 2}, {3, 0}};
+    cubic.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    RS_Spline periodic{nullptr, RS_SplineData{3, false}};
+    for (const RS_Vector& point : {RS_Vector{0, 0}, RS_Vector{40, -10}, RS_Vector{60, 30},
+                                   RS_Vector{20, 50}, RS_Vector{-15, 25}})
+        periodic.addControlPoint(point);
+    periodic.setClosed(true);
+    auto wrapped = periodic.getData();
+    wrapped.weights.clear();
+    RS_Spline periodicLinear{nullptr, RS_SplineData{1, false}};
+    for (const RS_Vector& point :
+         {RS_Vector{0, 0}, RS_Vector{30, -15}, RS_Vector{60, 0}, RS_Vector{55, 35}, RS_Vector{20, 50}, RS_Vector{-15, 25}})
+        periodicLinear.addControlPoint(point);
+    periodicLinear.setKnotVector({0, 0, .5, 1.5, 2.5, 4, 5, 5});
+    periodicLinear.setClosed(true);
+    auto wrappedLinear = periodicLinear.getData();
+    wrappedLinear.weights.clear();
+    const double pi = std::acos(-1.0);
+    LC_OffsetPolylineData closedArcPolyline{{2, 0},
+                                            {2, 0},
+                                            true,
+                                            {RS_ArcData{{0, 0}, 2, 0, pi / 2, false}, RS_ArcData{{0, 0}, 2, pi / 2, pi, false},
+                                             RS_ArcData{{0, 0}, 2, pi, 3 * pi / 2, false},
+                                             RS_ArcData{{0, 0}, 2, 3 * pi / 2, 2 * pi, false}}};
+    const auto clampedRationalSpline = [](const std::size_t degree) {
+        RS_SplineData data;
+        data.degree = degree;
+        data.type = RS_SplineData::SplineType::ClampedOpen;
+        data.savedOpenType = data.type;
+        for (std::size_t i = 0; i <= degree; ++i) {
+            const double t = static_cast<double>(i) / static_cast<double>(degree);
+            data.controlPoints.emplace_back(4.0 * t, 2.0 * t * (1.0 - t));
+            data.weights.push_back(0.75 + 0.5 * t);
+        }
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 0.0);
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 1.0);
+        return data;
+    };
+    const auto multiSpanRationalSpline = [](const std::size_t degree) {
+        RS_SplineData data;
+        data.degree = degree;
+        data.type = RS_SplineData::SplineType::ClampedOpen;
+        data.savedOpenType = data.type;
+        const std::size_t count = degree + 4;
+        for (std::size_t i = 0; i < count; ++i) {
+            const double t = static_cast<double>(i) / static_cast<double>(count - 1);
+            data.controlPoints.emplace_back(8.0 * t,
+                2.5 * t * (1.0 - t) * (1.0 + 0.15 * (2.0 * t - 1.0)));
+            data.weights.push_back(0.6 + 0.9 * t);
+        }
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 0.0);
+        data.knotslist.insert(data.knotslist.end(), {0.35, 0.65, 0.65});
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 1.0);
+        return data;
+    };
+    RS_Spline tangentConstrainedSpline{nullptr, RS_SplineData{3, false}};
+    REQUIRE(tangentConstrainedSpline.setFitPointsWithTangents(
+        {{0, 0}, {2, 3}, {6, 4}, {9, 0}}, {2, 1}, {1, -3}));
+    const LC_ParabolaData endpointTangentParabola = LC_ParabolaData::FromEndPointsTangents(
+        {RS_Vector{7, -2}, RS_Vector{-5, 0.5}},
+        {RS_Vector{-2, 9.25}, RS_Vector{-10, -6.75}});
+    REQUIRE(endpointTangentParabola.isValid());
+    const std::array<RS_Vector, 3> reconstructedControls{{{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}}};
+    const auto reconstructedQuadraticAt = [&reconstructedControls](const double t) {
+        const double u = 1.0 - t;
+        return reconstructedControls[0] * (u * u) + reconstructedControls[1] * (2.0 * u * t) +
+               reconstructedControls[2] * (t * t);
+    };
+    const std::vector<RS_Vector> reconstructedSamples{
+        reconstructedQuadraticAt(0.0), reconstructedQuadraticAt(0.3),
+        reconstructedQuadraticAt(0.7), reconstructedQuadraticAt(1.0)};
+    const auto reconstructedParabolas = LC_ParabolaData::From4Points(reconstructedSamples);
+    const auto reconstructedParabola = std::find_if(
+        reconstructedParabolas.begin(), reconstructedParabolas.end(),
+        [](const LC_ParabolaData& candidate) { return candidate.isValid(); });
+    REQUIRE(reconstructedParabola != reconstructedParabolas.end());
+    const std::array<RS_Vector, 3> secondParabolaControls{{{0.0, 0.0}, {5.0, 10.0}, {11.0, 2.0}}};
+    const auto secondParabolaAt = [&secondParabolaControls](const double t) {
+        const double u = 1.0 - t;
+        return secondParabolaControls[0] * (u * u) + secondParabolaControls[1] * (2.0 * u * t) + secondParabolaControls[2] * (t * t);
+    };
+    const std::vector<RS_Vector> secondParabolaSamples{secondParabolaAt(0.0), secondParabolaAt(0.3), secondParabolaAt(0.7),
+                                                       secondParabolaAt(1.0)};
+    const auto secondParabolas = LC_ParabolaData::From4Points(secondParabolaSamples);
+    const auto secondParabola =
+        std::find_if(secondParabolas.begin(), secondParabolas.end(), [](const LC_ParabolaData& candidate) { return candidate.isValid(); });
+    REQUIRE(secondParabola != secondParabolas.end());
+    RS_Polyline mixedBulgePolyline;
+    mixedBulgePolyline.addVertex({0, 0}, .2);
+    mixedBulgePolyline.addVertex({8, 0}, -.2);
+    mixedBulgePolyline.addVertex({8, 6});
+    mixedBulgePolyline.addVertex({0, 6});
+    mixedBulgePolyline.setClosed(true);
+    mixedBulgePolyline.endPolyline();
+    const auto mixedBulgeSource = LC_OffsetSourceGeometry::capture(mixedBulgePolyline);
+    REQUIRE(mixedBulgeSource);
+    REQUIRE(mixedBulgeSource->kind() == LC_OffsetSourceGeometry::Kind::Polyline);
+    const LC_HyperbolaData reversedBoundsHyperbolaData{{-5.0, 9.0}, {6.128355544951824, -5.142300877492315}, 1.5, 1.7, -1.9, false};
+    const LC_HyperbolaData translatedThinLeftHyperbolaData{{350.0, -275.0}, {17.32050807568877, 10.0}, 0.2, -1.4, 1.8, true};
+    std::vector<LC_OffsetSourceGeometry> sources{
+        LC_OffsetSourceGeometry{RS_EllipseData{{0, 0}, {5, 0}, .5, 0, 1.5, false}},
+        LC_OffsetSourceGeometry{spline},
+        LC_OffsetSourceGeometry{points},
+        LC_OffsetSourceGeometry{fitPoints},
+        LC_OffsetSourceGeometry{degreeOne},
+        LC_OffsetSourceGeometry{cubic},
+        LC_OffsetSourceGeometry{*reconstructedParabola},
+        LC_OffsetSourceGeometry{LC_HyperbolaData{{0, 0}, {2, 0}, .5, -.5, .5}},
+        LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {2, 0}}},
+        LC_OffsetSourceGeometry{RS_ArcData{{0, 0}, 2, .25, 1.5, false}},
+        LC_OffsetSourceGeometry{RS_CircleData{{0, 0}, 2}},
+        LC_OffsetSourceGeometry{
+            LC_OffsetPolylineData{{0, 0}, {2, 2}, false, {RS_ArcData{{1, 0}, 1, M_PI, 0, false}, RS_LineData{{2, 0}, {2, 2}}}}},
+        LC_OffsetSourceGeometry{LC_OffsetPolylineData{
+            {0, 0},
+            {0, 0},
+            true,
+            {RS_LineData{{0, 0}, {2, 0}}, RS_LineData{{2, 0}, {2, 2}}, RS_LineData{{2, 2}, {0, 2}}, RS_LineData{{0, 2}, {0, 0}}}}},
+        LC_OffsetSourceGeometry{wrapped},
+        LC_OffsetSourceGeometry{closedArcPolyline},
+        LC_OffsetSourceGeometry{wrappedLinear},
+        LC_OffsetSourceGeometry{clampedRationalSpline(4)},
+        LC_OffsetSourceGeometry{clampedRationalSpline(5)},
+        LC_OffsetSourceGeometry{clampedRationalSpline(6)},
+        LC_OffsetSourceGeometry{LC_HyperbolaData{{0, 0}, {2, 0}, .5, -.5, .5, true}},
+        LC_OffsetSourceGeometry{LC_HyperbolaData{{12, -7}, {3, 1}, 1.2, -2.0, 1.8, false}},
+        LC_OffsetSourceGeometry{RS_EllipseData{{0, 0}, {100, 0}, .03, 0, 0, false}},
+        LC_OffsetSourceGeometry{RS_EllipseData{{0, 0}, {5, 0}, .5, .25, 1.5, true}},
+        LC_OffsetSourceGeometry{closedFitPoints},
+        LC_OffsetSourceGeometry{RS_CircleData{{5, -2}, 2}},
+        LC_OffsetSourceGeometry{RS_ArcData{{3, -4}, 4, .25, 1.5, true}},
+        LC_OffsetSourceGeometry{RS_LineData{{1.0e9, -2.0e9}, {1.0e9 + 1000.0, -2.0e9 + 250.0}}},
+        LC_OffsetSourceGeometry{LC_ParabolaData{{RS_Vector{4.0, -3.0}, RS_Vector{15.0, 3.0}, RS_Vector{19.0, -5.0}}}},
+        LC_OffsetSourceGeometry{endpointTangentParabola},
+        LC_OffsetSourceGeometry{tangentConstrainedSpline.getData()},
+        *mixedBulgeSource,
+        LC_OffsetSourceGeometry{LC_HyperbolaData{{0.0, 0.0}, {17.32050807568877, 10.0}, 0.2, -1.4, 1.8, true}},
+        LC_OffsetSourceGeometry{*secondParabola}};
+    struct MultiSpanRationalFixture { std::size_t index; std::size_t degree; };
+    std::vector<MultiSpanRationalFixture> multiSpanRationalFixtures;
+    for (const std::size_t degree : {4U, 5U, 6U}) {
+        multiSpanRationalFixtures.push_back({sources.size(), degree});
+        sources.emplace_back(LC_OffsetSourceGeometry{multiSpanRationalSpline(degree)});
+    }
+    struct DegreeMultiplicityCornerFixture {
+        std::size_t index;
+        std::size_t degree;
+        double joinAngle;
+        double signedDistance;
+        RS_Vector translation;
+        double rotation;
+    };
+    std::vector<DegreeMultiplicityCornerFixture> degreeMultiplicityCornerFixtures;
+    for (const std::size_t degree : {4U, 5U, 6U}) {
+        const double alpha = std::atan2(2.0 * std::sin(M_PI / static_cast<double>(degree)), 4.0 / static_cast<double>(degree));
+        for (const double joinAngle : {M_PI / 6.0, M_PI / 2.0, 5.0 * M_PI / 6.0}) {
+            for (const RS_Vector translation : {RS_Vector{0.0, 0.0}, RS_Vector{1.0e6, -2.0e6}}) {
+                for (const double rotation : {0.0, M_PI / 180.0 * 37.0}) {
+                    for (const double signedDistance : {-0.1, 0.1}) {
+                        RS_SplineData corner;
+                        corner.degree = degree;
+                        corner.type = RS_SplineData::SplineType::ClampedOpen;
+                        corner.savedOpenType = corner.type;
+                        for (std::size_t i = 0; i <= degree; ++i) {
+                            const double t = static_cast<double>(i) / static_cast<double>(degree);
+                            corner.controlPoints.emplace_back(4.0 * t, 2.0 * std::sin(M_PI * t));
+                            corner.weights.push_back(0.75 + 0.25 * t);
+                        }
+                        const double cornerHeading = joinAngle - 2.0 * alpha;
+                        const double cosine = std::cos(cornerHeading);
+                        const double sine = std::sin(cornerHeading);
+                        for (std::size_t i = 1; i <= degree; ++i) {
+                            const double t = static_cast<double>(i) / static_cast<double>(degree);
+                            const double x = 4.0 * t;
+                            const double y = 2.0 * std::sin(M_PI * t);
+                            corner.controlPoints.emplace_back(4.0 + cosine * x - sine * y, sine * x + cosine * y);
+                            corner.weights.push_back(1.0 + 0.25 * t);
+                        }
+                        corner.knotslist.insert(corner.knotslist.end(), degree + 1, 0.0);
+                        corner.knotslist.insert(corner.knotslist.end(), degree, 0.5);
+                        corner.knotslist.insert(corner.knotslist.end(), degree + 1, 1.0);
+                        const double cosineRotation = std::cos(rotation);
+                        const double sineRotation = std::sin(rotation);
+                        for (RS_Vector& point : corner.controlPoints) {
+                            point = {cosineRotation * point.x - sineRotation * point.y + translation.x,
+                                     sineRotation * point.x + cosineRotation * point.y + translation.y};
+                        }
+                        degreeMultiplicityCornerFixtures.push_back(
+                            {sources.size(), degree, joinAngle, signedDistance, translation, rotation});
+                        sources.emplace_back(LC_OffsetSourceGeometry{corner});
+                    }
+                }
+            }
+        }
+    }
+    constexpr std::array<double, 7> broadWeights{0.45, 2.1, 0.6, 1.8, 0.8, 1.4, 2.4};
+    const auto degreeMinusOneMultiplicitySpline = [&broadWeights](const std::size_t degree, const double interiorKnot, const std::size_t weightProfile) {
+        RS_SplineData data;
+        data.degree = degree;
+        data.type = RS_SplineData::SplineType::ClampedOpen;
+        data.savedOpenType = data.type;
+        std::vector<RS_Vector> firstSpan;
+        for (std::size_t i = 0; i <= degree; ++i) {
+            const double t = static_cast<double>(i) / static_cast<double>(degree);
+            firstSpan.emplace_back(4.0 * t, 2.0 * std::sin(M_PI * t));
+        }
+        data.controlPoints = firstSpan;
+        const RS_Vector joint = firstSpan.back();
+        const RS_Vector derivativeControl = joint - firstSpan[firstSpan.size() - 2];
+        const RS_Vector secondHandle = joint + derivativeControl * ((1.0 - interiorKnot) / interiorKnot);
+        const RS_Vector endpoint{8.0, 1.0};
+        for (std::size_t i = 2; i <= degree; ++i) {
+            const double t = static_cast<double>(i - 1) / static_cast<double>(degree - 1);
+            data.controlPoints.push_back(secondHandle + (endpoint - secondHandle) * t);
+        }
+        data.weights.resize(data.controlPoints.size());
+        for (std::size_t i = 0; i < data.weights.size(); ++i) {
+            data.weights[i] = weightProfile == 0 ? 0.65 + 0.17 * static_cast<double>(i % 5) : broadWeights[i % broadWeights.size()];
+        }
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 0.0);
+        data.knotslist.insert(data.knotslist.end(), degree - 1, interiorKnot);
+        data.knotslist.insert(data.knotslist.end(), degree + 1, 1.0);
+        return data;
+    };
+    struct DegreeMinusOneMultiplicityFixture {
+        std::size_t index;
+        std::size_t degree;
+        double signedDistance;
+        RS_Vector translation;
+        double rotation;
+    };
+    std::vector<DegreeMinusOneMultiplicityFixture> degreeMinusOneMultiplicityFixtures;
+    for (const std::size_t degree : {4U, 5U, 6U}) {
+        for (const std::size_t weightProfile : {0U, 1U}) {
+            for (const double interiorKnot : {0.05, 0.15, 0.37, 0.63, 0.85, 0.95}) {
+                for (const RS_Vector translation : {RS_Vector{0.0, 0.0}, RS_Vector{1.0e6, -2.0e6}}) {
+                    for (const double rotation : {0.0, M_PI / 180.0 * 37.0}) {
+                        for (const double signedDistance : {-0.1, 0.1}) {
+                                const bool nearEndKnot = interiorKnot == 0.05 || interiorKnot == 0.15 ||
+                                    interiorKnot == 0.85 || interiorKnot == 0.95;
+                                if (nearEndKnot &&
+                                    (weightProfile != 0 || translation.x != 0.0 || translation.y != 0.0 || rotation != 0.0))
+                                    continue;
+                            RS_SplineData spline = degreeMinusOneMultiplicitySpline(degree, interiorKnot, weightProfile);
+                            const double cosine = std::cos(rotation);
+                            const double sine = std::sin(rotation);
+                            for (RS_Vector& point : spline.controlPoints) {
+                                point = {cosine * point.x - sine * point.y + translation.x, sine * point.x + cosine * point.y + translation.y};
+                            }
+                            degreeMinusOneMultiplicityFixtures.push_back({sources.size(), degree, signedDistance, translation, rotation});
+                            sources.emplace_back(LC_OffsetSourceGeometry{spline});
+                        }
+                    }
+                }
+            }
+        }
+    }
+    const auto appendSource = [&](const auto& source) {
+        const auto index = sources.size();
+        sources.emplace_back(LC_OffsetSourceGeometry{source});
+        return index;
+    };
+    const auto appendWideEllipse = [&](double start, double end, bool reversed) {
+        return appendSource(RS_EllipseData{{1.0e4, -2.0e4}, {4.0 * std::cos(M_PI / 7.0), 4.0 * std::sin(M_PI / 7.0)},
+                                          1.5, start, end, reversed});
+    };
+    const auto rotatedWideAxisEllipseFixture = appendWideEllipse(0.0, 0.0, false);
+    const auto rotatedWideAxisEllipseArcFixture = appendWideEllipse(0.2, 1.4, false);
+    const auto rotatedWideAxisReversedEllipseArcFixture = appendWideEllipse(1.4, 0.2, true);
+    const auto rotatedWideAxisNearCuspEllipseFixture = appendWideEllipse(0.0, 0.0, false);
+    const auto rotatedWideAxisAtCuspEllipseFixture = appendWideEllipse(0.0, 0.0, false);
+    const auto rotatedWideAxisOverCuspEllipseFixture = appendWideEllipse(0.0, 0.0, false);
+    const auto rotatedWideAxisOutwardNearCuspEllipseFixture = appendWideEllipse(0.0, 0.0, false);
+    const auto rotatedWideAxisNearCuspEllipseArcFixture = appendWideEllipse(-0.2, 0.2, false);
+    const auto rotatedWideAxisReversedNearCuspEllipseArcFixture = appendWideEllipse(0.2, -0.2, true);
+    const auto rotatedWideAxisAtCuspEllipseArcFixture = appendWideEllipse(-0.2, 0.2, false);
+    const auto rotatedWideAxisOverCuspEllipseArcFixture = appendWideEllipse(-0.2, 0.2, false);
+    const auto rotatedWideAxisAtCuspReversedEllipseArcFixture = appendWideEllipse(0.2, -0.2, true);
+    const auto rotatedWideAxisOverCuspReversedEllipseArcFixture = appendWideEllipse(0.2, -0.2, true);
+    const auto wideCuspDistance = [&](std::size_t fixture) -> std::optional<double> {
+        constexpr double cusp = 16.0 / 6.0;
+        if (fixture == rotatedWideAxisAtCuspEllipseFixture || fixture == rotatedWideAxisAtCuspEllipseArcFixture ||
+            fixture == rotatedWideAxisAtCuspReversedEllipseArcFixture) return cusp;
+        if (fixture == rotatedWideAxisOverCuspEllipseFixture || fixture == rotatedWideAxisOverCuspEllipseArcFixture ||
+            fixture == rotatedWideAxisOverCuspReversedEllipseArcFixture) return 1.1 * cusp;
+        if (fixture == rotatedWideAxisNearCuspEllipseFixture || fixture == rotatedWideAxisOutwardNearCuspEllipseFixture ||
+            fixture == rotatedWideAxisNearCuspEllipseArcFixture || fixture == rotatedWideAxisReversedNearCuspEllipseArcFixture)
+            return 2.4;
+        return std::nullopt;
+    };
+    struct SplinePointsFixture {
+        std::size_t index;
+        bool negative;
+        bool stationary;
+        std::optional<double> pickParameter;
+        bool transformed = false;
+    };
+    std::vector<SplinePointsFixture> splinePointsFixtures;
+    const auto appendTangentProfiles = [&](bool negative) {
+        struct Profile {
+            const LC_SplinePointsData& data;
+            double pickParameter;
+            bool transformed = false;
+        };
+        const Profile profiles[]{
+            {tangentFitPoints, 1.5},
+            {reversedTangentFitPoints, 1.5, true},
+            {transformedTangentFitPoints, 1.5, true},
+            {nonuniformTangentFitPoints, 1.5, true},
+            {shearedTangentFitPoints, 1.5, true},
+            {startOnlyTangentFitPoints, 1.5},
+            {endOnlyTangentFitPoints, 1.5},
+            {threePointTangentFitPoints, 0.5},
+            {fivePointTangentFitPoints, 1.5},
+            {sixPointTangentFitPoints, 2.5},
+            {sevenPointTangentFitPoints, 2.5},
+            {eightPointTangentFitPoints, 2.5},
+        };
+        for (const auto& profile : profiles)
+            splinePointsFixtures.push_back({appendSource(profile.data), negative, false, profile.pickParameter, profile.transformed});
+    };
+    appendTangentProfiles(false);
+    const auto reversedBoundsHyperbolaNearFixture = appendSource(reversedBoundsHyperbolaData);
+    const auto reversedBoundsHyperbolaFarFixture = appendSource(reversedBoundsHyperbolaData);
+    const auto translatedThinHyperbolaNearFixture = appendSource(translatedThinLeftHyperbolaData);
+    const auto translatedThinHyperbolaFarFixture = appendSource(translatedThinLeftHyperbolaData);
+    const auto smallCircleFixture = appendSource(RS_CircleData{{0.0, 0.0}, 2e-4});
+    const auto largeCircleFixture = appendSource(RS_CircleData{{1e10, -1e10}, 2e4});
+    const LC_ParabolaData nearParallelParabola = LC_ParabolaData::FromEndPointsTangents(
+        {{{0.0, 0.0}, {10.0, 0.0}}}, {{{1.0, 1e-8}, {1.0, -1e-8}}});
+    REQUIRE(nearParallelParabola.isValid());
+    const auto nearParallelParabolaFixture = appendSource(nearParallelParabola);
+    constexpr double largeOriginParabolaScale = 1e4;
+    const RS_Vector largeOriginParabolaOrigin{1e6, -2e6};
+    const LC_ParabolaData largeOriginParabola{
+        {largeOriginParabolaOrigin, largeOriginParabolaOrigin + RS_Vector{5.0 * largeOriginParabolaScale, 10.0 * largeOriginParabolaScale},
+         largeOriginParabolaOrigin + RS_Vector{10.0 * largeOriginParabolaScale, 0.0}}};
+    REQUIRE(largeOriginParabola.isValid());
+    const auto largeOriginParabolaFixture = appendSource(largeOriginParabola);
+    constexpr double translatedSmallParabolaScale = 1e-3;
+    const RS_Vector translatedSmallParabolaOrigin{10.0, -20.0};
+    const LC_ParabolaData translatedSmallParabola{
+        {translatedSmallParabolaOrigin,
+         translatedSmallParabolaOrigin + RS_Vector{5.0 * translatedSmallParabolaScale, 10.0 * translatedSmallParabolaScale},
+         translatedSmallParabolaOrigin + RS_Vector{10.0 * translatedSmallParabolaScale, 0.0}}};
+    REQUIRE(translatedSmallParabola.isValid());
+    const auto translatedSmallParabolaFixture = appendSource(translatedSmallParabola);
+    constexpr double smallLargeOriginParabolaScale = 1e-2;
+    const RS_Vector smallLargeOriginParabolaOrigin{1e6, -2e6};
+    const LC_ParabolaData smallLargeOriginParabola{
+        {smallLargeOriginParabolaOrigin,
+         smallLargeOriginParabolaOrigin + RS_Vector{5.0 * smallLargeOriginParabolaScale, 10.0 * smallLargeOriginParabolaScale},
+         smallLargeOriginParabolaOrigin + RS_Vector{10.0 * smallLargeOriginParabolaScale, 0.0}}};
+    REQUIRE(smallLargeOriginParabola.isValid());
+    const auto smallLargeOriginParabolaFixture = appendSource(smallLargeOriginParabola);
+    constexpr double rotatedSmallLargeOriginParabolaScale = 1e-2;
+    constexpr double rotatedSmallLargeOriginParabolaAngle = 0.6435011087932844;
+    const RS_Vector rotatedSmallLargeOriginParabolaOrigin{1e6, -2e6};
+    const auto rotateScaleTranslateParabolaPoint = [&](const RS_Vector& point) {
+        return rotatedSmallLargeOriginParabolaOrigin +
+               (point * rotatedSmallLargeOriginParabolaScale).rotated(rotatedSmallLargeOriginParabolaAngle);
+    };
+    const LC_ParabolaData rotatedSmallLargeOriginParabola{{rotateScaleTranslateParabolaPoint({0.0, 0.0}),
+                                                           rotateScaleTranslateParabolaPoint({5.0, 10.0}),
+                                                           rotateScaleTranslateParabolaPoint({10.0, 0.0})}};
+    REQUIRE(rotatedSmallLargeOriginParabola.isValid());
+    const auto rotatedSmallLargeOriginParabolaFixture = appendSource(rotatedSmallLargeOriginParabola);
+    const RS_Vector reversedTraversalParabolaOrigin{2.0, -3.0};
+    const LC_ParabolaData reversedTraversalParabola{
+        {reversedTraversalParabolaOrigin + RS_Vector{10.0, 0.0},
+         reversedTraversalParabolaOrigin + RS_Vector{5.0, 10.0}, reversedTraversalParabolaOrigin}};
+    REQUIRE(reversedTraversalParabola.isValid());
+    const auto reversedTraversalParabolaFixture = appendSource(reversedTraversalParabola);
+    const double arcSeam = 1e-4;
+    const std::size_t nearFullArcFixture = sources.size();
+    sources.emplace_back(LC_OffsetSourceGeometry{
+        RS_ArcData{{3.0, -4.0}, 4.0, arcSeam, 2.0 * M_PI - arcSeam, false}});
+    constexpr double narrowArcSeam = 1e-8;
+    const RS_ArcData narrowSeamArc{{3.0, -4.0}, 4.0,
+        narrowArcSeam, 2.0 * M_PI - narrowArcSeam, false};
+    REQUIRE(narrowSeamArc.isValid());
+    const auto narrowSeamArcFixture = appendSource(narrowSeamArc);
+    const RS_ArcData reversedNarrowSeamArc{{3.0, -4.0}, 4.0,
+        2.0 * M_PI - narrowArcSeam, narrowArcSeam, true};
+    REQUIRE(reversedNarrowSeamArc.isValid());
+    const auto reversedNarrowSeamArcFixture = appendSource(reversedNarrowSeamArc);
+    const RS_ArcData shortSeamCrossingArc{{3.0, -4.0}, 4.0,
+        2.0 * M_PI - arcSeam, arcSeam, false};
+    REQUIRE(shortSeamCrossingArc.isValid());
+    const auto shortSeamCrossingArcFixture = appendSource(shortSeamCrossingArc);
+    const RS_ArcData narrowShortSeamArc{{3.0, -4.0}, 4.0,
+        2.0 * M_PI - narrowArcSeam, narrowArcSeam, false};
+    REQUIRE(narrowShortSeamArc.isValid());
+    const auto narrowShortSeamArcFixture = appendSource(narrowShortSeamArc);
+    const RS_ArcData reversedNarrowShortSeamArc{{3.0, -4.0}, 4.0,
+        narrowArcSeam, 2.0 * M_PI - narrowArcSeam, true};
+    REQUIRE(reversedNarrowShortSeamArc.isValid());
+    const auto reversedNarrowShortSeamArcFixture = appendSource(reversedNarrowShortSeamArc);
+    const std::size_t scaledLineFixtureStart = sources.size();
+    std::vector<double> scaledLineScales;
+    std::vector<double> scaledLineDistances;
+    const std::array<std::pair<RS_Vector, RS_Vector>, 3> lineProfiles{{
+        {{0.0, 0.0}, {10.0, 0.0}},
+        {{0.0, 0.0}, {6.0, 8.0}},
+        {{6.0, 8.0}, {0.0, 0.0}},
+    }};
+    for (const double scale : {1e-6, 1e-8, 1.0, 1e8, 1e10}) {
+        for (const double translationRatio : {0.0, 1e6}) {
+            const RS_Vector translation{translationRatio * scale, -translationRatio * scale};
+            for (const auto& [start, end] : lineProfiles) {
+                sources.emplace_back(LC_OffsetSourceGeometry{
+                    RS_LineData{start * scale + translation, end * scale + translation}});
+                scaledLineScales.push_back(scale);
+                scaledLineDistances.push_back(.02 * scale);
+            }
+        }
+    }
+    const std::size_t scaledLineFixtureEnd = sources.size();
+    struct ScaledCircleFixture {
+        std::size_t fixture;
+        double scale;
+        bool inward;
+    };
+    std::vector<ScaledCircleFixture> scaledCircleFixtures;
+    for (const double scale : {1e-6, 1e-4, 1.0, 1e4, 1e8}) {
+        for (const double translationRatio : {0.0, 1e6}) {
+            const RS_Vector center{translationRatio * scale, -translationRatio * scale};
+            for (const bool inward : {false, true}) {
+                const std::size_t fixture = sources.size();
+                sources.emplace_back(LC_OffsetSourceGeometry{RS_CircleData{center, 2.0 * scale}});
+                scaledCircleFixtures.push_back({fixture, scale, inward});
+            }
+        }
+    }
+    std::vector<std::pair<std::size_t, double>> thinEllipseFixtures;
+    for (const double major : {10.0, 100.0}) {
+        const std::size_t fixture = sources.size();
+        sources.emplace_back(LC_OffsetSourceGeometry{RS_EllipseData{{0.0, 0.0}, {major, 0.0}, 1e-4, 0.0, 0.0, false}});
+        thinEllipseFixtures.emplace_back(fixture, 0.001 * major);
+    }
+    std::vector<std::pair<std::size_t, double>> thinEllipseCuspFixtures;
+    std::vector<std::pair<std::size_t, std::size_t>> expectedVanishingThinCuspFixtures;
+    std::vector<std::size_t> expectedSingularThinCuspFixtures;
+    std::vector<std::size_t> expectedLimitExceededProduceFixtures;
+    std::vector<std::size_t> expectedAmbiguousTopologyProduceFixtures;
+    // This exact-curvature interior offset may be conservatively refused on some platforms.
+    std::vector<std::size_t> platformDependentAmbiguousTopologyProduceFixtures;
+    expectedLimitExceededProduceFixtures.push_back(rotatedWideAxisAtCuspEllipseFixture);
+    std::vector<std::size_t> reversed100To1InteriorPickFixtures;
+    std::vector<std::size_t> reversed100To1ExteriorPickFixtures;
+    std::vector<std::size_t> reversed1000To1ExteriorPickFixtures;
+    std::vector<std::size_t> reversed1000To1InteriorPickFixtures;
+    struct CuspProfile {
+        RS_EllipseData ellipse;
+        std::vector<double> distances;
+        std::size_t vanishedBranches = 0;
+    };
+    const RS_Vector axis30{100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)};
+    const RS_Vector axis45{100.0 * std::cos(M_PI / 4.0), 100.0 * std::sin(M_PI / 4.0)};
+    const std::array<CuspProfile, 79> cuspProfiles{{
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{100.0, -100.0}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}, {1.0e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, axis45, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {0.0, 100.0}, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{1e4, -1e4}, axis30, 1e-4, 0.0, 0.0, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {-1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.0, 0.2, false}, {0.5e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.2, -0.2, true}, {-0.5e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, -0.2, 0.2, false}, {1.0e-6}},
+        {{{100.0, -100.0}, axis30, 1e-4, 0.2, -0.2, true}, {-1.0e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, 0.2, -0.2, true}, {-1.0e-6}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {0.9e-4}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {1.0e-4}},
+        {{{100.0, -100.0}, axis30, 1e-3, -0.2, 0.2, false}, {1.1e-4}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {0.9e-2}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {1.0e-2}},
+        {{{100.0, -100.0}, axis30, 1e-2, -0.2, 0.2, false}, {1.1e-2}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {0.9e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {1.0e-6}},
+        {{{0.0, 0.0}, axis30, 1e-4, 0.0, 0.0, false}, {1.1e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {0.9e-6}},
+        {{{0.0, 0.0}, {100.0, 0.0}, 1e-4, -0.2, 0.2, false}, {1.0e-6}},
+        {{{1e4, -1e4}, axis45, 1e-4, -0.2, 0.2, false}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{100.0, -100.0}, axis30, 1e-4, 0.2, -0.2, true}, {-0.9e-6, -1.0e-6, -1.1e-6}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {0.9}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {1.0}},
+        {{{100.0, -100.0}, axis30, 1e-1, -0.2, 0.2, false}, {1.1}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {0.9 * 100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 1.0 / 3.0, -0.2, 0.2, false}, {1.1 * 100.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {22.5}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {25.0}},
+        {{{100.0, -100.0}, axis30, 0.5, -0.2, 0.2, false}, {27.5}, 3},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {40.0}},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {400.0 / 9.0}},
+        {{{100.0, -100.0}, axis30, 2.0 / 3.0, -0.2, 0.2, false}, {440.0 / 9.0}, 1},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {57.6}},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {64.0}},
+        {{{100.0, -100.0}, axis30, 0.8, -0.2, 0.2, false}, {70.4}, 1},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {9000.0 / 121.0}},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {11000.0 / 121.0}, 1},
+        {{{100.0, -100.0}, axis30, 10.0 / 11.0, -0.2, 0.2, false}, {10000.0 / 121.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {36000.0 / 441.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {40000.0 / 441.0}},
+        {{{100.0, -100.0}, axis30, 20.0 / 21.0, -0.2, 0.2, false}, {44000.0 / 441.0}, 1},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {144000.0 / 1681.0}},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {160000.0 / 1681.0}},
+        {{{100.0, -100.0}, axis30, 40.0 / 41.0, -0.2, 0.2, false}, {176000.0 / 1681.0}, 1},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {576000.0 / 6561.0}},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {640000.0 / 6561.0}},
+        {{{100.0, -100.0}, axis30, 80.0 / 81.0, -0.2, 0.2, false}, {704000.0 / 6561.0}, 1},
+        {{{100.0, -100.0}, axis30, 1e-2, 0.2, -0.2, true}, {2304000.0 / 25921.0}},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {2560000.0 / 25921.0}},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {2816000.0 / 25921.0}, 1},
+        {{{100.0, -100.0}, axis30, 160.0 / 161.0, -0.2, 0.2, false}, {9216000.0 / 103041.0}},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {10240000.0 / 103041.0}},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {11264000.0 / 103041.0}, 1},
+        {{{100.0, -100.0}, axis30, 320.0 / 321.0, -0.2, 0.2, false}, {36864000.0 / 410881.0}},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {40960000.0 / 410881.0}},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {45056000.0 / 410881.0}, 1},
+        {{{100.0, -100.0}, axis30, 640.0 / 641.0, -0.2, 0.2, false}, {147456000.0 / 1640961.0}},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {163840000.0 / 1640961.0}},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {180224000.0 / 1640961.0}, 1},
+        {{{100.0, -100.0}, axis30, 1280.0 / 1281.0, -0.2, 0.2, false}, {90.0}},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {100.0}},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {110.0}, 1},
+        {{{100.0, -100.0}, axis30, 1.0, -0.2, 0.2, false}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e4, -1e4}, axis45, 1e-3, 0.2, -0.2, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e4, -1e4}, axis45, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-2, 0.2, 0.0, true}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e6, -1e6}, axis30, 1e-4, 0.2, 0.0, true}, {0.9e-6, 1.0e-6, 1.1e-6}},
+        {{{1e7, -1e7}, axis30, 1e-2, 0.2, 0.0, true}, {0.9e-2, 1.0e-2, 1.1e-2}},
+        {{{1e7, -1e7}, axis30, 1e-3, 0.2, 0.0, true}, {0.9e-4, 1.0e-4, 1.1e-4}},
+        {{{1e6, -1e6}, axis30, 1e-4, 0.2, 0.0, true}, {0.9e-6, 1.0e-6, 1.1e-6}},
+    }};
+    const auto appendCusp = [&](const CuspProfile& profile, double distance) {
+        const std::size_t fixture = sources.size();
+        sources.emplace_back(LC_OffsetSourceGeometry{profile.ellipse});
+        thinEllipseCuspFixtures.emplace_back(fixture, distance);
+        return fixture;
+    };
+    const auto appendCuspProfile = [&](std::size_t index) {
+        const auto& profile = cuspProfiles[index];
+        for (const double distance : profile.distances) {
+            const auto fixture = appendCusp(profile, distance);
+            if (profile.vanishedBranches)
+                expectedVanishingThinCuspFixtures.emplace_back(fixture, profile.vanishedBranches);
+            else if (index == 68)
+                expectedSingularThinCuspFixtures.push_back(fixture);
+            else if ((index == 75 || index == 78) && distance >= 1.0e-6)
+                expectedAmbiguousTopologyProduceFixtures.push_back(fixture);
+        }
+    };
+    for (std::size_t index = 0; index < cuspProfiles.size(); ++index)
+        appendCuspProfile(index);
+
+    const auto appendReversedPicks = [&](std::size_t index, std::vector<std::size_t>& picks,
+                                         bool mayRefuseAtCusp = false) {
+        const auto& profile = cuspProfiles[index];
+        for (const double distance : profile.distances) {
+            const auto fixture = appendCusp(profile, distance);
+            picks.push_back(fixture);
+            if (mayRefuseAtCusp && distance == 1.0e-4)
+                platformDependentAmbiguousTopologyProduceFixtures.push_back(fixture);
+        }
+    };
+    appendReversedPicks(70, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(71, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(71, reversed1000To1InteriorPickFixtures);
+    appendReversedPicks(72, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(72, reversed1000To1InteriorPickFixtures);
+    appendReversedPicks(73, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(73, reversed1000To1InteriorPickFixtures, /*mayRefuseAtCusp=*/true);
+    appendReversedPicks(74, reversed100To1ExteriorPickFixtures);
+    appendReversedPicks(74, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(75, reversed1000To1ExteriorPickFixtures);
+    appendCuspProfile(75); // Repeat the center pick after the exterior pick.
+    appendReversedPicks(76, reversed100To1ExteriorPickFixtures);
+    appendReversedPicks(76, reversed100To1InteriorPickFixtures);
+    appendReversedPicks(77, reversed1000To1ExteriorPickFixtures);
+    appendReversedPicks(77, reversed1000To1InteriorPickFixtures);
+    const std::size_t translatedThinEllipseFixture = sources.size();
+    sources.emplace_back(LC_OffsetSourceGeometry{RS_EllipseData{{1e8, -1e8}, {100.0, 0.0}, 1e-4, 0.0, 0.0, false}});
+    thinEllipseFixtures.emplace_back(translatedThinEllipseFixture, 0.1);
+    std::vector<std::pair<std::size_t, double>> thinEllipseArcFixtures;
+    const std::array<RS_EllipseData, 15> thinEllipseArcs{{
+        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.25, 1.5, false},
+        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 1.5, 0.25, true},
+        {{1e8, -1e8}, {100.0, 0.0}, 1e-4, 0.25, 1.5, false},
+        {{1e8, -1e8}, {100.0, 0.0}, 1e-4, 1.5, 0.25, true},
+        {{0.0, 0.0}, {100.0 * std::cos(M_PI / 6.0), 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 0.25, 1.5, false},
+        {{1e8, -1e8}, {50.0, 100.0 * std::sin(M_PI / 6.0)}, 1e-4, 1.5, 0.25, true},
+        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 2.0 * M_PI - 0.1, 0.1, false},
+        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 0.1, 2.0 * M_PI - 0.1, false},
+        {{0.0, 0.0}, {100.0, 0.0}, 1e-4, 2.0 * M_PI - 0.1, 0.1, true},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .1, -.45, .75, false},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .2, -.45, .75, false},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .4, -.45, .75, false},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .1, -.45, .75, true},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .2, -.45, .75, true},
+        {{4.0, -3.0}, {3.0 * std::cos(.37), 3.0 * std::sin(.37)}, .4, -.45, .75, true},
+    }};
+    for (const RS_EllipseData& arc : thinEllipseArcs) {
+        const std::size_t fixture = sources.size();
+        sources.emplace_back(LC_OffsetSourceGeometry{arc});
+        thinEllipseArcFixtures.emplace_back(fixture, 0.1);
+    }
+    const auto appendStationary = [&](std::vector<RS_Vector> points, bool closed = false,
+                                      std::optional<double> pickParameter = std::nullopt) {
+        LC_SplinePointsData stationary{closed, false};
+        stationary.useControlPoints = true;
+        stationary.controlPoints = std::move(points);
+        for (bool negative : {false, true})
+            splinePointsFixtures.push_back({appendSource(stationary), negative, true, pickParameter});
+    };
+    appendStationary({{0, 0}, {1, 1}, {1, 1}, {1, 1}, {2, 0}});
+    appendStationary({{0, 0}, {1, 1}, {1, 1}, {1, 1}, {2, 0}, {3, 1}, {3, 1}, {3, 1}, {4, 0}});
+    appendStationary({{0, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {2, 0}, {3, 1}, {3, 1}, {3, 1}, {4, 0}});
+    appendStationary({{0, 0}, {0, 0}, {0, 0}, {1, 1}, {2, 0}, {3, 1}});
+    appendStationary({{0, 0}, {1, 1}, {2, 0}, {3, 1}, {3, 1}, {3, 1}});
+    appendTangentProfiles(true);
+    appendStationary({{0, 0}, {1, 1}, {1, 1}, {1, 1}, {2, 0}, {-1, -1}}, true, 0.5);
+    appendStationary({{0, 0}, {0, 0}, {10, 0}, {13, 8}, {4, 13}, {0, 0}}, true, 2.5);
+    LC_SplinePointsData closedControlPoints{true, false};
+    closedControlPoints.useControlPoints = true;
+    closedControlPoints.controlPoints = {{0, 0}, {10, 0}, {13, 8}, {4, 13}, {-3, 8}};
+    const auto closedControlPointsFixture = appendSource(closedControlPoints);
+    const auto arcLine = [](double bulge, RS_Vector start, RS_Vector corner, RS_Vector end) {
+        RS_Polyline polyline;
+        polyline.addVertex(start, bulge);
+        polyline.addVertex(corner);
+        polyline.addVertex(end);
+        polyline.endPolyline();
+        return LC_OffsetSourceGeometry::capture(polyline);
+    };
+    for (const double bulge : {0.2, 2.0}) {
+        const auto openArcLineSource = arcLine(bulge, {0.0, 0.0}, {2.0, 0.0}, {2.0, 2.0});
+        REQUIRE(openArcLineSource);
+        appendSource(*openArcLineSource);
+    }
+    const auto scaledMajorSweepSource = arcLine(2.0, {1e6, -2e6}, {1e6 + 2e4, -2e6}, {1e6 + 2e4, -2e6 + 2e4});
+    REQUIRE(scaledMajorSweepSource);
+    const auto scaledMajorSweepFixture = appendSource(*scaledMajorSweepSource);
+    const auto scaledCornerSource = arcLine(0.2, {10.0, -20.0}, {10.002, -20.0}, {10.002, -19.998});
+    REQUIRE(scaledCornerSource);
+    const auto scaledCornerFixture = appendSource(*scaledCornerSource);
+    const auto scaledCornerAtLargerScaleSource = arcLine(0.2, {10.0, -20.0}, {10.02, -20.0}, {10.02, -19.98});
+    REQUIRE(scaledCornerAtLargerScaleSource);
+    const auto scaledCornerAtLargerScaleFixture = appendSource(*scaledCornerAtLargerScaleSource);
+    const auto scaledCornerLargeSource = arcLine(0.2, {1e6, -2e6}, {1e6 + 2e4, -2e6}, {1e6 + 2e4, -2e6 + 2e4});
+    REQUIRE(scaledCornerLargeSource);
+    const auto scaledCornerLargeFixture = appendSource(*scaledCornerLargeSource);
+    const std::array<std::size_t, 2> initialCircleFixtures{{smallCircleFixture, largeCircleFixture}};
+    std::vector<std::pair<LC_OffsetSourceDefinition, RS_SplineData>> cacheCandidates;
+    std::size_t multiBranchCacheCount = 0;
+    const auto findIndexed = [](const auto& fixtures, std::size_t index) {
+        return std::find_if(fixtures.begin(), fixtures.end(), [index](const auto& fixture) { return fixture.index == index; });
+    };
+    const auto findPaired = [](const auto& fixtures, std::size_t index) {
+        return std::find_if(fixtures.begin(), fixtures.end(), [index](const auto& fixture) { return fixture.first == index; });
+    };
+    const auto contains = [](const auto& fixtures, std::size_t index) {
+        return std::find(fixtures.begin(), fixtures.end(), index) != fixtures.end();
+    };
+    const auto ulp = [](const double value) {
+        return std::nextafter(std::abs(value), std::numeric_limits<double>::infinity()) - std::abs(value);
+    };
+    for (std::size_t i = 0; i < sources.size(); ++i) {
+        CAPTURE(i);
+        const qint64 requestId = static_cast<qint64>(i + 1);
+        const auto scaledCircle = std::find_if(scaledCircleFixtures.begin(), scaledCircleFixtures.end(),
+            [i](const auto& fixture) { return fixture.fixture == i; });
+        const auto thinEllipse = findPaired(thinEllipseFixtures, i);
+        const auto thinEllipseCusp = findPaired(thinEllipseCuspFixtures, i);
+        const auto thinEllipseArc = findPaired(thinEllipseArcFixtures, i);
+        const auto splinePoints = findIndexed(splinePointsFixtures, i);
+        const bool negativeSplinePoints = splinePoints != splinePointsFixtures.end() && splinePoints->negative;
+        const auto multiSpanRational = findIndexed(multiSpanRationalFixtures, i);
+        const auto degreeMultiplicityCorner = findIndexed(degreeMultiplicityCornerFixtures, i);
+        const auto degreeMinusOneMultiplicity = findIndexed(degreeMinusOneMultiplicityFixtures, i);
+        const auto wideCusp = wideCuspDistance(i);
+        const double sourceDistance = negativeSplinePoints                                                      ? -.25
+            : i >= scaledLineFixtureStart && i < scaledLineFixtureEnd
+            ? scaledLineDistances[i - scaledLineFixtureStart]
+            : degreeMinusOneMultiplicity != degreeMinusOneMultiplicityFixtures.end()        ? degreeMinusOneMultiplicity->signedDistance
+            : degreeMultiplicityCorner != degreeMultiplicityCornerFixtures.end()             ? degreeMultiplicityCorner->signedDistance
+            : multiSpanRational != multiSpanRationalFixtures.end()                           ? .15
+            : scaledCircle != scaledCircleFixtures.end()                                 ? 0.2 * scaledCircle->scale
+            : thinEllipseCusp != thinEllipseCuspFixtures.end()                           ? thinEllipseCusp->second
+            : thinEllipse != thinEllipseFixtures.end()                                   ? thinEllipse->second
+            : thinEllipseArc != thinEllipseArcFixtures.end()                             ? thinEllipseArc->second
+            : (i == narrowShortSeamArcFixture || i == reversedNarrowShortSeamArcFixture) ? 1e-6
+            : i == reversedNarrowSeamArcFixture                                          ? -.25
+            : i == smallCircleFixture                                                    ? 2e-5
+            : i == largeCircleFixture                                                    ? 2e3
+            : i == nearParallelParabolaFixture                                           ? .01
+            : i == rotatedWideAxisEllipseArcFixture ||
+                  i == rotatedWideAxisReversedEllipseArcFixture                          ? .1
+            : wideCusp                                                                   ? *wideCusp
+            : i == largeOriginParabolaFixture                                            ? 2500.0
+            : i == translatedSmallParabolaFixture                                        ? 0.00025
+            : i == smallLargeOriginParabolaFixture                                       ? 0.0005
+            : i == rotatedSmallLargeOriginParabolaFixture                               ? 0.0005
+            : i == reversedTraversalParabolaFixture                                     ? 0.25
+            : i == reversedBoundsHyperbolaNearFixture                                    ? .9
+            : i == reversedBoundsHyperbolaFarFixture                                     ? 3.6
+            : i == translatedThinHyperbolaNearFixture                                    ? .04
+            : i == translatedThinHyperbolaFarFixture                                     ? .16
+            : i == 21                                                                    ? .1
+            : i == 24                                                                    ? 1.9
+            : i == scaledMajorSweepFixture                                               ? 2500.0
+            : i == scaledCornerLargeFixture                                              ? 2500.0
+            : i == scaledCornerAtLargerScaleFixture                                      ? 0.0025
+            : i == scaledCornerFixture                                                   ? 0.00025
+                                                                                         : .25;
+        const Req::Request input{token(requestId),
+                                 Req::GenerateSource{LC_OffsetSourceDefinition{sources[i], sourceDistance, 1e-4, false}, {}}};
+        Receipts receipts;
+        REQUIRE(owned.get().submit(input, Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        const auto& completion = completed(receipts.at(0), requestId, 7);
+        const auto& result = std::get<Reply::Native>(completion.reply().result);
+        CAPTURE(i, result.ordinary.size());
+        REQUIRE(result.engineStatus);
+        if (contains(expectedSingularThinCuspFixtures, i)) {
+            CHECK(*result.engineStatus == LC_CurveOffsetStatus::SingularOffset);
+            CHECK(result.ordinaryStatus == Reply::OrdinaryStatus::None);
+            CHECK(result.ordinary.empty());
+            CHECK_FALSE(completion.native(attributes));
+            CHECK_FALSE(completion.ordinary(attributes));
+            continue;
+        }
+        CHECK(*result.engineStatus == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.ordinaryStatus == Reply::OrdinaryStatus::Complete);
+        if (negativeSplinePoints) {
+            REQUIRE_FALSE(result.ordinary.empty());
+            for (const auto& branch : result.ordinary)
+                CHECK(((std::holds_alternative<RS_SplineData>(branch)) ||
+                       (std::holds_alternative<Req::Segment>(branch))));
+        }
+        else if (splinePoints != splinePointsFixtures.end() && splinePoints->stationary) {
+            CHECK(result.ordinary.size() == 1);
+            REQUIRE(result.ordinary.size() == 1);
+            CHECK(std::holds_alternative<RS_SplineData>(result.ordinary.front()));
+        }
+        if (i == closedControlPointsFixture) {
+            REQUIRE(result.ordinary.size() == 1);
+            CHECK(std::holds_alternative<RS_SplineData>(result.ordinary.front()));
+        }
+        const auto expectedVanished = findPaired(expectedVanishingThinCuspFixtures, i);
+        if (expectedVanished != expectedVanishingThinCuspFixtures.end()) {
+            REQUIRE(result.ordinary.size() == expectedVanished->second);
+            CHECK_FALSE(completion.native(attributes));
+            auto branches = completion.ordinary(attributes);
+            REQUIRE(branches);
+            CHECK(branches->size() == expectedVanished->second);
+            continue;
+        }
+        if (i == 13) {
+            REQUIRE(result.ordinary.size() == 1);
+            const auto* cache = std::get_if<RS_SplineData>(&result.ordinary.front());
+            REQUIRE(cache);
+            auto directSource = sources[i].makeEntity();
+            REQUIRE(directSource);
+            const LC_OffsetSourceDefinition directDefinition{sources[i], .25, 1e-4, false};
+            const auto directOptionsValue = LC_OffsetWorkerTolerance::directOptions(directDefinition, *directSource);
+            REQUIRE(directOptionsValue);
+            const auto directOptions = *directOptionsValue;
+            const auto directGeometry =
+                LC_CurveOffset::buildDirectBranches(*directSource, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, .25),
+                                                    directOptions, LC_CurveOffset::makeDirectSourceBudget());
+            REQUIRE(directGeometry.status == LC_CurveOffsetStatus::Ok);
+            const auto directMaterialized =
+                LC_CurveOffset::materializeBranches(*directSource, directGeometry, directOptions, LC_CurveOffset::makeDirectSourceBudget());
+            REQUIRE(directMaterialized.status == LC_CurveOffsetStatus::Ok);
+            REQUIRE(directMaterialized.entities.size() == 1);
+            const auto* directSpline = dynamic_cast<const RS_Spline*>(directMaterialized.entities.front().get());
+            REQUIRE(directSpline);
+            const auto& directCache = directSpline->getData();
+            INFO("direct controls=" << directCache.controlPoints.size() << " knots=" << directCache.knotslist.size()
+                                    << " weights=" << directCache.weights.size() << " degree=" << directCache.degree
+                                    << " type=" << static_cast<int>(directCache.type));
+            CHECK(directSpline->validate());
+            CHECK(directCache.knotslist.size() == directCache.controlPoints.size() + static_cast<std::size_t>(directCache.degree) + 1);
+            CHECK(directCache.weights.size() == directCache.controlPoints.size());
+            exactCache(directCache, *cache);
+        }
+        CHECK_FALSE(completion.native(attributes));
+        auto entities = completion.ordinary(attributes);
+        REQUIRE(entities);
+        REQUIRE_FALSE(entities->empty());
+        for (const auto& entity : *entities) {
+            CHECK(entity->getParent() == &owner);
+            CHECK(entity->getLayer(false) == &layer);
+            CHECK((entity->rtti() == RS2::EntityLine || entity->rtti() == RS2::EntitySpline));
+        }
+        auto editable = completion.nativeSource(attributes);
+        RS_SplineData canonicalCache;
+        const bool cacheRepresentable = LC_OffsetWorkerSourceCache::combine(result.ordinary, canonicalCache);
+        if (i == 13 || i == 15 || i == 20 || i == smallCircleFixture || i == largeCircleFixture || i == nearParallelParabolaFixture ||
+            i == nearFullArcFixture || i == narrowSeamArcFixture || i == reversedNarrowSeamArcFixture || i == shortSeamCrossingArcFixture ||
+            i == narrowShortSeamArcFixture || i == reversedNarrowShortSeamArcFixture || i == reversedBoundsHyperbolaNearFixture ||
+            i == reversedBoundsHyperbolaFarFixture || i == translatedThinHyperbolaNearFixture || i == translatedThinHyperbolaFarFixture ||
+            i == smallLargeOriginParabolaFixture || i == rotatedSmallLargeOriginParabolaFixture ||
+            i == reversedTraversalParabolaFixture ||
+            i + 3 >= sources.size() || (i >= scaledLineFixtureStart && i < scaledLineFixtureEnd) ||
+            multiSpanRational != multiSpanRationalFixtures.end() ||
+            scaledCircle != scaledCircleFixtures.end() || thinEllipse != thinEllipseFixtures.end() ||
+            thinEllipseCusp != thinEllipseCuspFixtures.end() || thinEllipseArc != thinEllipseArcFixtures.end() ||
+            i == rotatedWideAxisEllipseFixture || i == rotatedWideAxisEllipseArcFixture ||
+            i == rotatedWideAxisReversedEllipseArcFixture || wideCusp)
+            REQUIRE(cacheRepresentable);
+        CHECK(static_cast<bool>(editable) == cacheRepresentable);
+        if (cacheRepresentable) {
+            if (result.ordinary.size() > 1)
+                ++multiBranchCacheCount;
+            REQUIRE(editable);
+            REQUIRE(editable->hasGeneralizedSourceDefinition());
+            CHECK_FALSE(editable->hasEditableDefinition());
+            exactCache(editable->getData(), canonicalCache);
+            REQUIRE(editable->sourceDefinition());
+            cacheCandidates.emplace_back(*editable->sourceDefinition(), editable->getData());
+            auto toleranceSource = editable->sourceDefinition()->source.makeEntity();
+            REQUIRE(toleranceSource);
+            const auto expectedOptions = LC_OffsetWorkerTolerance::directOptions(*editable->sourceDefinition(), *toleranceSource);
+            REQUIRE(expectedOptions);
+            CHECK(editable->checkedWorldTolerance() == expectedOptions->tolerance.requestedGeometry);
+            CHECK(Req::Values::encodeSourceDefinition(*editable->sourceDefinition()) ==
+                  Req::Values::encodeSourceDefinition(std::get<Req::GenerateSource>(input.operation).definition));
+            std::unique_ptr<RS_Entity> cloned{editable->clone()};
+            const auto* clonedOffset = dynamic_cast<const LC_OffsetCurve*>(cloned.get());
+            REQUIRE(clonedOffset);
+            CHECK(clonedOffset->hasGeneralizedSourceDefinition());
+            CHECK(Req::Values::encodeSourceDefinition(*clonedOffset->sourceDefinition()) ==
+                  Req::Values::encodeSourceDefinition(*editable->sourceDefinition()));
+            const auto cacheStamp = RS_Spline::geometryFingerprint(editable->getData());
+            const auto sourceBeforeMove = Req::Values::encodeSourceGeometry(editable->sourceDefinition()->source);
+            CHECK(editable->setDistance(.5).refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+            editable->move({2, 3});
+            REQUIRE(editable->hasGeneralizedSourceDefinition());
+            CHECK(editable->sourceDefinition()->signedDistance == sourceDistance);
+            const bool movedExactly = RS_Spline::geometryFingerprint(editable->getData()) != cacheStamp;
+            auto movedSource = std::get<Req::GenerateSource>(input.operation).definition.source.makeEntity();
+            REQUIRE(movedSource);
+            movedSource->move({2, 3});
+            const auto expectedSource = LC_OffsetSourceGeometry::capture(*movedSource);
+            REQUIRE(expectedSource);
+            if (movedExactly) {
+                if (thinEllipseArc != thinEllipseArcFixtures.end() || thinEllipseCusp != thinEllipseCuspFixtures.end()) {
+                    const auto* actual = std::get_if<RS_EllipseData>(&editable->sourceDefinition()->source.value);
+                    const auto* expected = std::get_if<RS_EllipseData>(&expectedSource->value);
+                    REQUIRE(actual);
+                    REQUIRE(expected);
+                    const auto checkCoordinate = [&](const double value, const double reference) {
+                        CHECK(std::abs(value - reference) <= std::max(1e-12 * 100.0, 8.0 * ulp(reference)));
+                    };
+                    checkCoordinate(actual->center.x, expected->center.x);
+                    checkCoordinate(actual->center.y, expected->center.y);
+                    checkCoordinate(actual->majorP.x, expected->majorP.x);
+                    checkCoordinate(actual->majorP.y, expected->majorP.y);
+                    CHECK(actual->ratio == expected->ratio);
+                    CHECK(actual->angle1 == expected->angle1);
+                    CHECK(actual->angle2 == expected->angle2);
+                    CHECK(actual->reversed == expected->reversed);
+                }
+                else if (splinePoints != splinePointsFixtures.end() && splinePoints->transformed) {
+                    const auto* actual = std::get_if<LC_SplinePointsData>(
+                        &editable->sourceDefinition()->source.value);
+                    const auto* expected = std::get_if<LC_SplinePointsData>(
+                        &expectedSource->value);
+                    REQUIRE(actual);
+                    REQUIRE(expected);
+                    CHECK(actual->closed == expected->closed);
+                    CHECK(actual->cut == expected->cut);
+                    CHECK(actual->useControlPoints == expected->useControlPoints);
+                    CHECK(actual->fitTangentsConstrained == expected->fitTangentsConstrained);
+                    CHECK(actual->fitTolerance == expected->fitTolerance);
+                    const auto checkPoints = [](const std::vector<RS_Vector>& lhs,
+                                                const std::vector<RS_Vector>& rhs) {
+                        REQUIRE(lhs.size() == rhs.size());
+                        for (std::size_t point = 0; point < lhs.size(); ++point) {
+                            const double scale = std::max({1.0, std::abs(lhs[point].x),
+                                std::abs(lhs[point].y), std::abs(rhs[point].x),
+                                std::abs(rhs[point].y)});
+                            CHECK(lhs[point].distanceTo(rhs[point]) <=
+                                  256.0 * std::numeric_limits<double>::epsilon() * scale);
+                        }
+                    };
+                    checkPoints(actual->splinePoints, expected->splinePoints);
+                    checkPoints(actual->controlPoints, expected->controlPoints);
+                    const double tangentScale = std::max({1.0,
+                        actual->fitStartTangent.magnitude(),
+                        actual->fitEndTangent.magnitude(),
+                        expected->fitStartTangent.magnitude(),
+                        expected->fitEndTangent.magnitude()});
+                    const double tangentTolerance = 256.0 *
+                        std::numeric_limits<double>::epsilon() * tangentScale;
+                    CHECK(actual->fitStartTangent.distanceTo(expected->fitStartTangent) <=
+                          tangentTolerance);
+                    CHECK(actual->fitEndTangent.distanceTo(expected->fitEndTangent) <=
+                          tangentTolerance);
+                }
+                else if (i == rotatedWideAxisEllipseFixture || i == rotatedWideAxisEllipseArcFixture ||
+                         i == rotatedWideAxisReversedEllipseArcFixture || wideCusp) {
+                    const auto* actual = std::get_if<RS_EllipseData>(
+                        &editable->sourceDefinition()->source.value);
+                    const auto* expected = std::get_if<RS_EllipseData>(
+                        &expectedSource->value);
+                    REQUIRE(actual);
+                    REQUIRE(expected);
+                    auto actualCanonical = *actual;
+                    auto expectedCanonical = *expected;
+                    REQUIRE(Geo::normaliseBasis(actualCanonical));
+                    REQUIRE(Geo::normaliseBasis(expectedCanonical));
+                    CHECK(Req::Values::encodeSourceGeometry(
+                              LC_OffsetSourceGeometry{actualCanonical}) ==
+                          Req::Values::encodeSourceGeometry(
+                              LC_OffsetSourceGeometry{expectedCanonical}));
+                }
+                else {
+                    CHECK(Req::Values::encodeSourceGeometry(editable->sourceDefinition()->source) ==
+                          Req::Values::encodeSourceGeometry(*expectedSource));
+                }
+            }
+            else {
+                CHECK(RS_Spline::geometryFingerprint(editable->getData()) == cacheStamp);
+                CHECK(Req::Values::encodeSourceGeometry(editable->sourceDefinition()->source) == sourceBeforeMove);
+            }
+            const auto previousDirection = editable->sourceDefinition()->cacheReversed;
+            if (result.ordinary.size() > 1) {
+                Geo::WorkBudget layoutBudget;
+                const auto layout = Geo::inspectCacheLayout(editable->getData(), layoutBudget);
+                CHECK(layout.status == Geo::CacheLayoutStatus::Ok);
+                INFO("composite layout=" << static_cast<int>(layout.status) << " controls=" << editable->getData().controlPoints.size()
+                                         << " knots=" << editable->getData().knotslist.size()
+                                         << " midpoint valid=" << Geo::isFinite2D(editable->getMiddlePoint()));
+                auto reversedData = editable->getData();
+                const double knotSum = reversedData.knotslist.front() + reversedData.knotslist.back();
+                for (double& knot : reversedData.knotslist)
+                    knot = knotSum - knot;
+                std::reverse(reversedData.knotslist.begin(), reversedData.knotslist.end());
+                std::reverse(reversedData.controlPoints.begin(), reversedData.controlPoints.end());
+                std::reverse(reversedData.weights.begin(), reversedData.weights.end());
+                RS_Spline reversedCheck{nullptr, reversedData};
+                CHECK(reversedCheck.validate());
+            }
+            editable->revertDirection();
+            REQUIRE(editable->hasGeneralizedSourceDefinition());
+            CHECK(editable->sourceDefinition()->cacheReversed == !previousDirection);
+        }
+        else
+            CHECK_FALSE(editable);
+    }
+    CHECK(multiBranchCacheCount > 0);
+
+    // A dyadic linear spline and offset have exactly representable geometry,
+    // so this case proves typed movement succeeds when the cache certificate
+    // can be transported exactly rather than only testing refusal behavior.
+    RS_SplineData linear;
+    linear.degree = 1;
+    linear.controlPoints = {{0, 0}, {2, 0}};
+    linear.knotslist = {0, 0, 1, 1};
+    linear.weights = {1, 1};
+    const LC_OffsetSourceDefinition linearDefinition{LC_OffsetSourceGeometry{linear}, .25, 0, false};
+    REQUIRE_FALSE(cacheCandidates.empty());
+    qint64 nextRequestId = static_cast<qint64>(sources.size() + 1);
+    std::size_t replacementsApplied = 0;
+    std::vector<LC_OffsetSourceGeometry::Kind> replacementRefusals;
+    for (const auto& [sourceDefinition, cache] : cacheCandidates) {
+        const Req::Request validationInput{token(nextRequestId), Req::ValidateSourceCache{cache, sourceDefinition, {}}};
+        Receipts validationReceipts;
+        REQUIRE(owned.get().submit(validationInput, Client::Mode::Commit, validationReceipts.into(0)));
+        rt.until([&] { return validationReceipts.calls[0] != 0; });
+        auto& validationCompletion = completed(validationReceipts.at(0), nextRequestId, 8);
+        const auto& validation = std::get<Reply::Native>(validationCompletion.reply().result);
+        CHECK(validation.refusal == LC_OffsetCurveRefusal::None);
+        CHECK(validation.changed);
+        auto validatedNative = validationCompletion.nativeValidatedSource(attributes);
+        REQUIRE(validatedNative);
+        REQUIRE(validatedNative->sourceDefinition());
+        auto toleranceSource = validatedNative->sourceDefinition()->source.makeEntity();
+        REQUIRE(toleranceSource);
+        const auto expectedOptions = LC_OffsetWorkerTolerance::directOptions(*validatedNative->sourceDefinition(), *toleranceSource);
+        REQUIRE(expectedOptions);
+        CHECK(validatedNative->checkedWorldTolerance() == expectedOptions->tolerance.requestedGeometry);
+        CHECK(Req::Values::encodeSourceDefinition(*validatedNative->sourceDefinition()) ==
+              Req::Values::encodeSourceDefinition(sourceDefinition));
+        exactCache(validatedNative->getData(), cache);
+
+        auto replacementDefinition = *validatedNative->sourceDefinition();
+        auto replacementSource = replacementDefinition.source.makeEntity();
+        REQUIRE(replacementSource);
+        replacementSource->move({2, 3});
+        const auto replacementGeometry = LC_OffsetSourceGeometry::capture(*replacementSource);
+        REQUIRE(replacementGeometry);
+        replacementDefinition.source = *replacementGeometry;
+        const auto previousFingerprint = RS_Spline::geometryFingerprint(validatedNative->getData());
+        const auto previousDefinition = Req::Values::encodeSourceDefinition(*validatedNative->sourceDefinition());
+        auto edit = LC_OffsetWorkerEdit::prepareSourceDefinition(*validatedNative, replacementDefinition, {});
+        REQUIRE(edit.generateSource());
+        const qint64 replacementId = nextRequestId + 1;
+        Receipts editReceipts;
+        REQUIRE(owned.get().submit({token(replacementId), *edit.generateSource()}, Client::Mode::Commit,
+            editReceipts.into(0)));
+        rt.until([&] { return editReceipts.calls[0] != 0; });
+        const auto& editCompletion = completed(editReceipts.at(0), replacementId, 7);
+        const auto editOutcome = editCompletion.apply(*validatedNative);
+        if (editOutcome) {
+            ++replacementsApplied;
+            CHECK(editOutcome.changed);
+            REQUIRE(validatedNative->sourceDefinition());
+            CHECK(Req::Values::encodeSourceDefinition(*validatedNative->sourceDefinition()) ==
+                Req::Values::encodeSourceDefinition(replacementDefinition));
+            CHECK(RS_Spline::geometryFingerprint(validatedNative->getData()) != previousFingerprint);
+        } else {
+            CAPTURE(sourceDefinition.source.kind(), editOutcome.refusal);
+            CHECK(editOutcome.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+            replacementRefusals.push_back(sourceDefinition.source.kind());
+            CHECK(Req::Values::encodeSourceDefinition(*validatedNative->sourceDefinition()) == previousDefinition);
+            CHECK(RS_Spline::geometryFingerprint(validatedNative->getData()) == previousFingerprint);
+        }
+        nextRequestId += 2;
+    }
+    CHECK(replacementsApplied + replacementRefusals.size() == cacheCandidates.size());
+    CHECK(replacementsApplied == cacheCandidates.size());
+    CHECK(replacementRefusals.empty());
+
+    const auto scaledCornerOppositeFixture = appendSource(*scaledCornerSource);
+    const auto scaledCornerOppositeAtLargerScaleFixture = appendSource(*scaledCornerAtLargerScaleSource);
+    const auto scaledCornerLargeOppositeFixture = appendSource(*scaledCornerLargeSource);
+    const auto largeOriginParabolaOppositeFixture = appendSource(largeOriginParabola);
+    const auto largeOriginParabolaNearFixture = appendSource(largeOriginParabola);
+    const auto largeOriginParabolaNearOppositeFixture = appendSource(largeOriginParabola);
+    const auto translatedSmallParabolaOppositeFixture = appendSource(translatedSmallParabola);
+    const auto translatedSmallParabolaNearFixture = appendSource(translatedSmallParabola);
+    const auto translatedSmallParabolaNearOppositeFixture = appendSource(translatedSmallParabola);
+    const auto smallLargeOriginParabolaOppositeFixture = appendSource(smallLargeOriginParabola);
+    const auto rotatedSmallLargeOriginParabolaOppositeFixture = appendSource(rotatedSmallLargeOriginParabola);
+    const auto reversedTraversalParabolaOppositeFixture = appendSource(reversedTraversalParabola);
+    const auto reversedBoundsHyperbolaNearOppositeFixture = appendSource(reversedBoundsHyperbolaData);
+    const auto reversedBoundsHyperbolaFarOppositeFixture = appendSource(reversedBoundsHyperbolaData);
+    const auto translatedThinHyperbolaNearOppositeFixture = appendSource(translatedThinLeftHyperbolaData);
+    const auto translatedThinHyperbolaFarOppositeFixture = appendSource(translatedThinLeftHyperbolaData);
+
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::OutputDirectory persistenceDirectory("offset-worker-produced-legacy-roundtrip");
+    RS_Graphic persistenceGraphic;
+    persistenceGraphic.initForNewDocument();
+    auto* persistenceLayer = persistenceGraphic.findLayer("0");
+    REQUIRE(persistenceLayer);
+    struct PersistedGeometry {
+        std::size_t sourceFixture;
+        RS2::EntityType type;
+        RS_Vector start;
+        RS_Vector end;
+        RS_Vector minimum;
+        RS_Vector maximum;
+        RS_VectorSolutions references;
+        double length = 0.0;
+        bool reversedArc = false;
+        std::optional<RS_SplineData> splineData;
+    };
+    std::vector<PersistedGeometry> persistedGeometry;
+    std::array<std::optional<LC_CurveOffsetSide>, 2> reversedBoundsHyperbolaResolvedSides{};
+    std::array<std::optional<LC_CurveOffsetSide>, 2> translatedThinHyperbolaResolvedSides{};
+    const auto persistenceGeometry = [](const RS_Entity& entity, const std::size_t sourceFixture) {
+        PersistedGeometry result{sourceFixture, entity.rtti(), entity.getStartpoint(), entity.getEndpoint(),
+                                 entity.getMin(), entity.getMax(), entity.getRefPoints(), entity.getLength(), false,
+                                 std::nullopt};
+        if (const auto* arc = dynamic_cast<const RS_Arc*>(&entity))
+            result.reversedArc = arc->getData().reversed;
+        if (const auto* spline = dynamic_cast<const RS_Spline*>(&entity))
+            result.splineData = spline->getData();
+        return result;
+    };
+    const auto persistOutput = [&](const RS_Entity& generated, std::size_t fixture) {
+        const auto geometry = persistenceGeometry(generated, fixture);
+        std::unique_ptr<RS_Entity> copy{generated.clone()};
+        REQUIRE(copy);
+        copy->setLayer(persistenceLayer);
+        persistedGeometry.push_back(geometry);
+        persistenceGraphic.addEntity(copy.release());
+    };
+    struct OppositeLineFixture {
+        std::size_t fixture;
+        std::size_t profile;
+    };
+    std::vector<OppositeLineFixture> oppositeLineFixtures;
+    for (std::size_t profile = 0; profile < scaledLineFixtureEnd - scaledLineFixtureStart; ++profile) {
+        const std::size_t fixture = sources.size();
+        sources.push_back(sources[scaledLineFixtureStart + profile]);
+        oppositeLineFixtures.push_back({fixture, profile});
+    }
+    const auto scaledLineProfile = [&](const std::size_t fixture) -> std::optional<std::size_t> {
+        if (fixture >= scaledLineFixtureStart && fixture < scaledLineFixtureEnd)
+            return fixture - scaledLineFixtureStart;
+        const auto found = std::find_if(oppositeLineFixtures.begin(), oppositeLineFixtures.end(),
+            [fixture](const OppositeLineFixture& candidate) { return candidate.fixture == fixture; });
+        if (found == oppositeLineFixtures.end()) return std::nullopt;
+        return found->profile;
+    };
+    std::vector<std::size_t> allScaledLineFixtures;
+    allScaledLineFixtures.reserve((scaledLineFixtureEnd - scaledLineFixtureStart) + oppositeLineFixtures.size());
+    for (std::size_t fixture = scaledLineFixtureStart; fixture < scaledLineFixtureEnd; ++fixture)
+        allScaledLineFixtures.push_back(fixture);
+    for (const OppositeLineFixture& fixture : oppositeLineFixtures)
+        allScaledLineFixtures.push_back(fixture.fixture);
+#ifdef DWGSUPPORT
+    QString libreDwgReader = qEnvironmentVariable("DWGREAD");
+    if (libreDwgReader.isEmpty())
+        libreDwgReader = QStandardPaths::findExecutable("dwgread");
+#endif
+
+    for (std::size_t i = 0; i < sources.size(); ++i) {
+        CAPTURE(i, sources[i].kind());
+        const auto expectedVanished = findPaired(expectedVanishingThinCuspFixtures, i);
+        auto entity = sources[i].makeEntity();
+        REQUIRE(entity);
+        const bool reversedBoundsHyperbolaFixture = i == reversedBoundsHyperbolaNearFixture || i == reversedBoundsHyperbolaFarFixture ||
+            i == reversedBoundsHyperbolaNearOppositeFixture || i == reversedBoundsHyperbolaFarOppositeFixture;
+        const bool reversedBoundsHyperbolaOpposite =
+            i == reversedBoundsHyperbolaNearOppositeFixture || i == reversedBoundsHyperbolaFarOppositeFixture;
+        const bool translatedThinHyperbolaFixture = i == translatedThinHyperbolaNearFixture || i == translatedThinHyperbolaFarFixture ||
+            i == translatedThinHyperbolaNearOppositeFixture || i == translatedThinHyperbolaFarOppositeFixture;
+        const bool translatedThinHyperbolaOpposite =
+            i == translatedThinHyperbolaNearOppositeFixture || i == translatedThinHyperbolaFarOppositeFixture;
+        const auto scaledCircle =
+            std::find_if(scaledCircleFixtures.begin(), scaledCircleFixtures.end(),
+                         [i](const auto& fixture) { return fixture.fixture == i; });
+        const auto thinEllipse = findPaired(thinEllipseFixtures, i);
+        const auto thinEllipseCusp = findPaired(thinEllipseCuspFixtures, i);
+        const auto thinEllipseArc = findPaired(thinEllipseArcFixtures, i);
+        const bool interiorPick = contains(reversed100To1InteriorPickFixtures, i);
+        const bool exterior100To1Pick = contains(reversed100To1ExteriorPickFixtures, i);
+        const bool exteriorPick = contains(reversed1000To1ExteriorPickFixtures, i);
+        const bool interior1000To1Pick = contains(reversed1000To1InteriorPickFixtures, i);
+        RS_OffsetData offset;
+        offset.coord = {3, 2};
+        offset.sideFallback = {10, 10};
+        offset.distance = .25;
+        if (scaledCircle != scaledCircleFixtures.end()) {
+            const auto& circle = std::get<RS_CircleData>(sources[i].value);
+            offset.distance = 0.2 * scaledCircle->scale;
+            const double pickRadius = (scaledCircle->inward ? 1.5 : 2.5) * scaledCircle->scale;
+            offset.coord = circle.center + RS_Vector{pickRadius, 0.0};
+            offset.sideFallback = offset.coord;
+        }
+        const auto lineProfile = scaledLineProfile(i);
+        const auto oppositeLine = std::find_if(oppositeLineFixtures.begin(), oppositeLineFixtures.end(),
+            [i](const OppositeLineFixture& fixture) { return fixture.fixture == i; });
+        if (lineProfile) {
+            const auto& line = std::get<RS_LineData>(sources[i].value);
+            const double scale = scaledLineScales[*lineProfile];
+            const RS_Vector tangent = (line.endpoint - line.startpoint).normalized();
+            const RS_Vector leftNormal{-tangent.y, tangent.x};
+            const RS_Vector midpoint = (line.startpoint + line.endpoint) * 0.5;
+            const double side = oppositeLine == oppositeLineFixtures.end() ? 1.0 : -1.0;
+            offset.distance = scaledLineDistances[*lineProfile];
+            offset.coord = midpoint + leftNormal * (side * 4.0 * scale);
+            offset.sideFallback = offset.coord;
+        }
+        const auto multiSpanRational = findIndexed(multiSpanRationalFixtures, i);
+        const auto degreeMultiplicityCorner = findIndexed(degreeMultiplicityCornerFixtures, i);
+        const auto degreeMinusOneMultiplicity = findIndexed(degreeMinusOneMultiplicityFixtures, i);
+        const auto pickSpline = [&](double parameter, double distance, double normalOffset) {
+            auto source = sources[i].makeEntity();
+            auto* spline = dynamic_cast<RS_Spline*>(source.get());
+            REQUIRE(spline);
+            LC_CurveJet jet;
+            REQUIRE(spline->tryEvaluateJet(parameter, LC_CurveEvaluationSide::Interior, jet));
+            const RS_Vector tangent = jet.first.normalized();
+            const RS_Vector leftNormal{-tangent.y, tangent.x};
+            offset.distance = std::abs(distance);
+            offset.coord = jet.point + leftNormal * (distance > 0.0 ? normalOffset : -normalOffset);
+            offset.sideFallback = offset.coord;
+        };
+        if (multiSpanRational != multiSpanRationalFixtures.end())
+            pickSpline(0.5, 0.15, 1.0);
+        if (degreeMultiplicityCorner != degreeMultiplicityCornerFixtures.end())
+            pickSpline(0.25, degreeMultiplicityCorner->signedDistance, 0.2);
+        if (degreeMinusOneMultiplicity != degreeMinusOneMultiplicityFixtures.end())
+            pickSpline(0.2, degreeMinusOneMultiplicity->signedDistance, 0.2);
+        if (i == rotatedWideAxisEllipseFixture) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            const RS_Vector majorDirection = ellipse.majorP.normalized();
+            offset.distance = 0.25;
+            offset.coord = ellipse.center + ellipse.majorP + majorDirection * offset.distance;
+            offset.sideFallback = offset.coord;
+        }
+        if (i == rotatedWideAxisEllipseArcFixture || i == rotatedWideAxisReversedEllipseArcFixture) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            const double major = ellipse.majorP.magnitude();
+            const double parameter = (ellipse.angle1 + ellipse.angle2) / 2.0;
+            const RS_Vector majorUnit = ellipse.majorP / major;
+            const RS_Vector minorUnit{-majorUnit.y, majorUnit.x};
+            const RS_Vector minorP = minorUnit * (major * ellipse.ratio);
+            const RS_Vector point = ellipse.center + ellipse.majorP * std::cos(parameter) + minorP * std::sin(parameter);
+            const RS_Vector outward =
+                (majorUnit * (major * ellipse.ratio * std::cos(parameter)) +
+                 minorUnit * (major * std::sin(parameter))).normalized();
+            offset.distance = 0.1;
+            offset.coord = point + outward * offset.distance;
+            offset.sideFallback = offset.coord;
+        }
+        if (const auto distance = wideCuspDistance(i)) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            offset.distance = *distance;
+            offset.coord = i == rotatedWideAxisOutwardNearCuspEllipseFixture
+                ? ellipse.center + ellipse.majorP.normalized() * (ellipse.majorP.magnitude() + offset.distance)
+                : ellipse.center;
+            offset.sideFallback = offset.coord;
+        }
+        if (thinEllipse != thinEllipseFixtures.end()) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            const double major = ellipse.majorP.magnitude();
+            offset.distance = thinEllipse->second;
+            offset.coord = ellipse.center + ellipse.majorP * ((major + offset.distance) / major);
+            offset.sideFallback = offset.coord;
+        }
+        if (thinEllipseCusp != thinEllipseCuspFixtures.end()) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            offset.distance = thinEllipseCusp->second;
+            offset.coord = ellipse.center;
+            if ((ellipse.reversed && ellipse.ratio == 1e-2 && !interiorPick) || exterior100To1Pick ||
+                (ellipse.reversed && ellipse.ratio == 1e-3 && !interior1000To1Pick) || exteriorPick)
+                offset.coord += ellipse.majorP * 2.0;
+            offset.sideFallback = offset.coord;
+        }
+        if (thinEllipseArc != thinEllipseArcFixtures.end()) {
+            const auto& ellipse = std::get<RS_EllipseData>(sources[i].value);
+            const double major = ellipse.majorP.magnitude();
+            double end = ellipse.angle2;
+            if (!ellipse.reversed && end < ellipse.angle1)
+                end += 2.0 * M_PI;
+            else if (ellipse.reversed && end > ellipse.angle1)
+                end -= 2.0 * M_PI;
+            const double parameter = (ellipse.angle1 + end) / 2.0;
+            const RS_Vector majorUnit = ellipse.majorP / major;
+            const RS_Vector minorUnit{-majorUnit.y, majorUnit.x};
+            const RS_Vector minorP = minorUnit * (major * ellipse.ratio);
+            const RS_Vector point = ellipse.center + ellipse.majorP * std::cos(parameter) + minorP * std::sin(parameter);
+            const RS_Vector outward =
+                (majorUnit * (major * ellipse.ratio * std::cos(parameter)) + minorUnit * (major * std::sin(parameter))).normalized();
+            offset.distance = thinEllipseArc->second;
+            offset.coord = point;
+            offset.sideFallback = point + outward * offset.distance;
+        }
+        if (i == scaledCornerFixture || i == scaledCornerAtLargerScaleFixture) {
+            const double scale = i == scaledCornerFixture ? 1e-3 : 1e-2;
+            offset.distance = 0.25 * scale;
+            offset.coord = {10.0 + 3.0 * scale, -20.0 + 2.0 * scale};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == scaledCornerLargeFixture) {
+            offset.distance = 2500.0;
+            offset.coord = {1e6 + 3e4, -2e6 + 2e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == scaledCornerLargeOppositeFixture) {
+            offset.distance = 2500.0;
+            offset.coord = {1e6 + 1e4, -2e6 + 3e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == largeOriginParabolaFixture) {
+            offset.distance = 2500.0;
+            offset.coord = {1e6 + 5e4, -2e6 + 5.3e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == largeOriginParabolaOppositeFixture) {
+            offset.distance = 2500.0;
+            offset.coord = {1e6 + 5e4, -2e6 + 4.7e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == largeOriginParabolaNearFixture) {
+            offset.distance = 500.0;
+            offset.coord = {1e6 + 5e4, -2e6 + 5.07e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == largeOriginParabolaNearOppositeFixture) {
+            offset.distance = 500.0;
+            offset.coord = {1e6 + 5e4, -2e6 + 4.93e4};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == translatedSmallParabolaFixture) {
+            offset.distance = 0.00025;
+            offset.coord = {10.005, -19.9947};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == translatedSmallParabolaOppositeFixture) {
+            offset.distance = 0.00025;
+            offset.coord = {10.005, -19.9953};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == translatedSmallParabolaNearFixture) {
+            offset.distance = 0.00005;
+            offset.coord = {10.005, -19.99494};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == translatedSmallParabolaNearOppositeFixture) {
+            offset.distance = 0.00005;
+            offset.coord = {10.005, -19.99506};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == smallLargeOriginParabolaFixture || i == smallLargeOriginParabolaOppositeFixture) {
+            offset.distance = 0.0005;
+            offset.coord = {1e6 + 0.05, -2e6 + (i == smallLargeOriginParabolaFixture ? 0.053 : 0.047)};
+            offset.sideFallback = offset.coord;
+        }
+        if (i == rotatedSmallLargeOriginParabolaFixture || i == rotatedSmallLargeOriginParabolaOppositeFixture) {
+            offset.distance = 0.0005;
+            const auto& data = std::get<LC_ParabolaData>(sources[i].value);
+            const RS_Vector midpoint = (data.m_controlPoints[0] + data.m_controlPoints[1] * 2.0 + data.m_controlPoints[2]) * 0.25;
+            const RS_Vector tangent = (data.m_controlPoints[2] - data.m_controlPoints[0]).normalized();
+            const RS_Vector normal{-tangent.y, tangent.x};
+            const double side = i == rotatedSmallLargeOriginParabolaFixture ? 1.0 : -1.0;
+            offset.coord = midpoint + normal * (side * 0.003);
+            offset.sideFallback = offset.coord;
+        }
+        if (i == reversedTraversalParabolaFixture || i == reversedTraversalParabolaOppositeFixture) {
+            offset.distance = 0.25;
+            const auto& data = std::get<LC_ParabolaData>(sources[i].value);
+            const RS_Vector midpoint = (data.m_controlPoints[0] + data.m_controlPoints[1] * 2.0 + data.m_controlPoints[2]) * 0.25;
+            const RS_Vector tangent = (data.m_controlPoints[2] - data.m_controlPoints[0]).normalized();
+            const RS_Vector normal{-tangent.y, tangent.x};
+            const double side = i == reversedTraversalParabolaFixture ? 1.0 : -1.0;
+            offset.coord = midpoint + normal * (side * 1.5);
+            offset.sideFallback = offset.coord;
+        }
+        if (reversedBoundsHyperbolaFixture || translatedThinHyperbolaFixture) {
+            const auto& data = std::get<LC_HyperbolaData>(sources[i].value);
+            const double a = data.majorP.magnitude();
+            const double b = a * data.ratio;
+            const double branchSign = data.reversed ? -1.0 : 1.0;
+            const RS_Vector vertex = data.center + RS_Vector{branchSign * a, 0.0}.rotated(data.majorP.angle());
+            const double traversalSign = data.angle2 >= data.angle1 ? 1.0 : -1.0;
+            const RS_Vector tangent = (RS_Vector{0.0, b}.rotated(data.majorP.angle()) * traversalSign).normalized();
+            const RS_Vector leftNormal{-tangent.y, tangent.x};
+            const bool near = i == reversedBoundsHyperbolaNearFixture || i == reversedBoundsHyperbolaNearOppositeFixture ||
+                i == translatedThinHyperbolaNearFixture || i == translatedThinHyperbolaNearOppositeFixture;
+            offset.distance = (i == reversedBoundsHyperbolaNearFixture || i == reversedBoundsHyperbolaNearOppositeFixture) ? .9 : 3.6;
+            if (translatedThinHyperbolaFixture)
+                offset.distance = near ? .04 : .16;
+            offset.coord = vertex +
+                leftNormal * (offset.distance * ((reversedBoundsHyperbolaOpposite || translatedThinHyperbolaOpposite) ? -2.0 : 2.0));
+            offset.sideFallback = offset.coord;
+        }
+        const auto splinePoints = findIndexed(splinePointsFixtures, i);
+        if (splinePoints != splinePointsFixtures.end() && splinePoints->pickParameter) {
+            const auto* spline = dynamic_cast<const LC_SplinePoints*>(entity.get());
+            REQUIRE(spline);
+            LC_CurveJet jet;
+            REQUIRE(spline->tryEvaluateJet(*splinePoints->pickParameter, LC_CurveEvaluationSide::Interior, jet));
+            const double speed = jet.first.magnitude();
+            REQUIRE(speed > 0.0);
+            const RS_Vector normal{-jet.first.y / speed, jet.first.x / speed};
+            const double pickSide = splinePoints->negative ? -1.0 : 1.0;
+            offset.coord = jet.point + normal * (pickSide * 0.5);
+            offset.sideFallback = offset.coord;
+        }
+        if (i == scaledCornerOppositeFixture || i == scaledCornerOppositeAtLargerScaleFixture) {
+            const double scale = i == scaledCornerOppositeFixture ? 1e-3 : 1e-2;
+            offset.distance = 0.25 * scale;
+            offset.coord = {10.0 + scale, -20.0 + 3.0 * scale};
+            offset.sideFallback = offset.coord;
+        }
+        if (splinePoints != splinePointsFixtures.end() && splinePoints->negative) {
+            offset.distance = -0.25;
+        }
+            offset.number = 1;
+            offset.multipleCopies = true;
+            offset.keepOriginals = true;
+            LC_OffsetBatchPreparation prepared{offset, {entity.get()}, false, {}};
+            LC_DocumentModificationBatch batch;
+            if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Polyline) {
+                REQUIRE(prepared.advance(batch));
+                REQUIRE(prepared.outcome().sources.size() == 1);
+                CHECK(prepared.outcome().sources.front().complete());
+                REQUIRE_FALSE(batch.entitiesToAdd.empty());
+                for (const RS_Entity* generated : batch.entitiesToAdd) {
+                    REQUIRE(generated);
+                    CHECK(generated->rtti() == RS2::EntityPolyline);
+                    persistOutput(*generated, i);
+                }
+                prepared.release();
+                qDeleteAll(batch.entitiesToAdd);
+                continue;
+            }
+            REQUIRE_FALSE(prepared.advance(batch));
+            const qint64 requestId = nextRequestId++;
+            const auto workerRequest = prepared.request(token(requestId));
+            REQUIRE(workerRequest);
+            REQUIRE(std::holds_alternative<Req::Produce>(workerRequest->operation));
+            const auto& produce = std::get<Req::Produce>(workerRequest->operation);
+            if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Ellipse) {
+                CHECK(produce.source.index() == 0);
+            }
+            else if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Spline) {
+                CHECK(produce.source.index() == 1);
+            }
+            else {
+                REQUIRE(produce.source.index() == 2);
+                const auto* typed = std::get_if<LC_OffsetSourceGeometry>(&produce.source);
+                REQUIRE(typed);
+                CHECK(typed->kind() == sources[i].kind());
+            }
+            CHECK(Req::admitted(*workerRequest));
+            const auto sourceBefore = Req::Values::encodeSourceGeometry(sources[i]);
+            REQUIRE(sourceBefore);
+            Receipts producedReceipts;
+            REQUIRE(owned.get().submit(*workerRequest, Client::Mode::Commit, producedReceipts.into(0)));
+            rt.until([&] { return producedReceipts.calls[0] != 0; });
+            const auto& produced = completed(producedReceipts.at(0), requestId, 5);
+            const auto& producedReply = produced.reply();
+            const auto* producedValue = std::get_if<Reply::Produced>(&producedReply.result);
+            REQUIRE(producedValue);
+            CAPTURE(i, producedValue->outputStatus, producedValue->source.status, producedValue->source.copiesMade,
+                    producedValue->source.engineStatus, producedValue->source.detail, producedValue->outputs.size());
+            INFO("worker diagnostics: " << producedReceipts.at(0).diagnostics.toStdString());
+            const auto checkRefusal = [&](LC_OffsetSourceStatus status, std::optional<LC_CurveOffsetStatus> engineStatus) {
+                CHECK(producedValue->outputStatus == Reply::OrdinaryStatus::None);
+                CHECK(producedValue->source.status == status);
+                CHECK(producedValue->source.copiesMade == 0);
+                if (engineStatus)
+                    CHECK(producedValue->source.engineStatus == *engineStatus);
+                CHECK(producedValue->outputs.empty());
+                REQUIRE(prepared.accept(produced));
+                REQUIRE(prepared.advance(batch));
+                REQUIRE(prepared.outcome().sources.size() == 1);
+                CHECK(prepared.outcome().sources.front().status == status);
+                CHECK_FALSE(prepared.outcome().sources.front().complete());
+                CHECK(batch.entitiesToAdd.empty());
+                CHECK(batch.entitiesToDelete.empty());
+            };
+            if (contains(expectedSingularThinCuspFixtures, i)) {
+                checkRefusal(LC_OffsetSourceStatus::OffsetFailed, LC_CurveOffsetStatus::SingularOffset);
+                continue;
+            }
+            if (contains(expectedLimitExceededProduceFixtures, i)) {
+                checkRefusal(LC_OffsetSourceStatus::LimitExceeded, LC_CurveOffsetStatus::LimitExceeded);
+                continue;
+            }
+            if (contains(expectedAmbiguousTopologyProduceFixtures, i)) {
+                checkRefusal(LC_OffsetSourceStatus::OffsetFailed, LC_CurveOffsetStatus::AmbiguousTopology);
+                continue;
+            }
+            if (contains(platformDependentAmbiguousTopologyProduceFixtures, i) &&
+                producedValue->source.engineStatus == LC_CurveOffsetStatus::AmbiguousTopology) {
+                checkRefusal(LC_OffsetSourceStatus::OffsetFailed, std::nullopt);
+                continue;
+            }
+            if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Line) {
+                REQUIRE(producedValue->outputs.size() == 1);
+                CHECK(std::holds_alternative<Req::Segment>(producedValue->outputs.front()));
+                if (lineProfile) {
+                    const auto& line = std::get<RS_LineData>(sources[i].value);
+                    const double scale = scaledLineScales[*lineProfile];
+                    const RS_Vector tangent = (line.endpoint - line.startpoint).normalized();
+                    const RS_Vector leftNormal{-tangent.y, tangent.x};
+                    const double side = oppositeLine == oppositeLineFixtures.end() ? 1.0 : -1.0;
+                    const RS_Vector displacement = leftNormal * (side * scaledLineDistances[*lineProfile]);
+                    const auto* segment = std::get_if<Req::Segment>(&producedValue->outputs.front());
+                    REQUIRE(segment);
+                    const auto exactOffsetPoint = [scale](const RS_Vector& actual, const RS_Vector& expected) {
+                        const double coordinateScale = std::max({1.0, std::abs(expected.x), std::abs(expected.y)});
+                        const double tolerance = std::max(1e-12 * scale,
+                            64.0 * std::numeric_limits<double>::epsilon() * coordinateScale);
+                        CHECK(std::hypot(actual.x - expected.x, actual.y - expected.y) <= tolerance);
+                    };
+                    exactOffsetPoint(segment->start, line.startpoint + displacement);
+                    exactOffsetPoint(segment->end, line.endpoint + displacement);
+                }
+            }
+            else if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Arc ||
+                     sources[i].kind() == LC_OffsetSourceGeometry::Kind::Circle ||
+                     sources[i].kind() == LC_OffsetSourceGeometry::Kind::Polyline) {
+                REQUIRE(producedValue->outputs.size() == 1);
+                const auto* output = std::get_if<LC_OffsetSourceGeometry>(&producedValue->outputs.front());
+                REQUIRE(output);
+                CHECK(output->kind() == sources[i].kind());
+            }
+            REQUIRE(prepared.accept(produced));
+            REQUIRE(prepared.advance(batch));
+            REQUIRE(prepared.outcome().sources.size() == 1);
+            const auto* diagnosticEllipse = std::get_if<RS_EllipseData>(&sources[i].value);
+            CAPTURE(i, static_cast<int>(sources[i].kind()), diagnosticEllipse != nullptr,
+                    diagnosticEllipse ? diagnosticEllipse->center.x : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->center.y : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->majorP.x : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->majorP.y : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->ratio : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->angle1 : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->angle2 : 0.0,
+                    diagnosticEllipse ? diagnosticEllipse->reversed : false,
+                    offset.distance, offset.coord.x, offset.coord.y,
+                    offset.sideFallback.x, offset.sideFallback.y);
+            if (expectedVanished != expectedVanishingThinCuspFixtures.end()) {
+                CHECK(producedValue->source.status == LC_OffsetSourceStatus::Vanished);
+                CHECK(producedValue->source.copiesMade == 0);
+                CHECK(prepared.outcome().sources.front().status == LC_OffsetSourceStatus::Vanished);
+                CHECK_FALSE(prepared.outcome().sources.front().complete());
+                CHECK(batch.entitiesToAdd.empty());
+                CHECK(batch.entitiesToDelete.empty());
+                continue;
+            }
+            CHECK(prepared.outcome().sources.front().source == entity.get());
+            CHECK(prepared.outcome().sources.front().complete());
+            if (reversedBoundsHyperbolaFixture || translatedThinHyperbolaFixture) {
+                REQUIRE(prepared.outcome().sources.front().resolvedSide);
+                const std::size_t sideSlot = i == reversedBoundsHyperbolaNearFixture || i == reversedBoundsHyperbolaNearOppositeFixture ||
+                        i == translatedThinHyperbolaNearFixture || i == translatedThinHyperbolaNearOppositeFixture
+                    ? 0
+                    : 1;
+                auto& resolvedSides =
+                    translatedThinHyperbolaFixture ? translatedThinHyperbolaResolvedSides : reversedBoundsHyperbolaResolvedSides;
+                auto& firstSide = resolvedSides[sideSlot];
+                if (reversedBoundsHyperbolaOpposite || translatedThinHyperbolaOpposite) {
+                    REQUIRE(firstSide);
+                    CHECK(*prepared.outcome().sources.front().resolvedSide != *firstSide);
+                }
+                else {
+                    firstSide = prepared.outcome().sources.front().resolvedSide;
+                }
+            }
+            CHECK(Req::Values::encodeSourceGeometry(sources[i]) == sourceBefore);
+            REQUIRE_FALSE(batch.entitiesToAdd.empty());
+            RS2::EntityType expectedOutputType = RS2::EntitySpline;
+            switch (sources[i].kind()) {
+                case LC_OffsetSourceGeometry::Kind::Line:
+                    expectedOutputType = RS2::EntityLine;
+                    break;
+                case LC_OffsetSourceGeometry::Kind::Arc:
+                    expectedOutputType = RS2::EntityArc;
+                    break;
+                case LC_OffsetSourceGeometry::Kind::Circle:
+                    expectedOutputType = RS2::EntityCircle;
+                    break;
+                case LC_OffsetSourceGeometry::Kind::Polyline:
+                    expectedOutputType = RS2::EntityPolyline;
+                    break;
+                default:
+                    break;
+            }
+            for (const RS_Entity* generated : batch.entitiesToAdd) {
+                REQUIRE(generated);
+                CAPTURE(i, sources[i].kind(), expectedOutputType, generated->rtti());
+                CHECK(generated->rtti() == expectedOutputType);
+                persistOutput(*generated, i);
+            }
+            prepared.release();
+            qDeleteAll(batch.entitiesToAdd);
+        }
+
+    REQUIRE_FALSE(persistedGeometry.empty());
+    CHECK(reversedBoundsHyperbolaResolvedSides[0]);
+    CHECK(reversedBoundsHyperbolaResolvedSides[1]);
+    CHECK(translatedThinHyperbolaResolvedSides[0]);
+    CHECK(translatedThinHyperbolaResolvedSides[1]);
+    struct PersistenceLane {
+        RS2::FormatType format;
+        const char* extension;
+    };
+    const std::array<PersistenceLane, 5> persistenceLanes{{
+        {RS2::FormatDXFRW14, "r14.dxf"},
+        {RS2::FormatDXFRW2000, "r2000.dxf"},
+        {RS2::FormatDWG, "r2000.dwg"},
+        {RS2::FormatDXFRW2018, "r2018.dxf"},
+        {RS2::FormatDWG2018, "r2018.dwg"},
+    }};
+    for (const auto& lane : persistenceLanes) {
+        CAPTURE(lane.extension);
+        const auto path = persistenceDirectory.file(lane.extension);
+        REQUIRE(lc::test::exportDrawing(persistenceGraphic, path, lane.format));
+#ifdef DWGSUPPORT
+        if (!libreDwgReader.isEmpty() &&
+            (lane.format == RS2::FormatDWG || lane.format == RS2::FormatDWG2018)) {
+            QProcess reader;
+            reader.start(libreDwgReader, {"-O", "minJSON", lc::test::toQString(path)});
+            REQUIRE(reader.waitForStarted());
+            REQUIRE(reader.waitForFinished(30000));
+            INFO(reader.readAllStandardError().toStdString());
+            REQUIRE(reader.exitStatus() == QProcess::NormalExit);
+            REQUIRE(reader.exitCode() == 0);
+            const QByteArray output = reader.readAllStandardOutput();
+            REQUIRE_FALSE(output.isEmpty());
+            QJsonParseError parseError;
+            const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
+            REQUIRE(parseError.error == QJsonParseError::NoError);
+            REQUIRE(document.isObject());
+            const QJsonArray objects = document.object().value("OBJECTS").toArray();
+            for (const std::size_t fixture : allScaledLineFixtures) {
+                const auto profile = scaledLineProfile(fixture);
+                REQUIRE(profile);
+                const PersistedGeometry* expected = nullptr;
+                for (const PersistedGeometry& candidate : persistedGeometry) {
+                    if (candidate.sourceFixture != fixture)
+                        continue;
+                    REQUIRE(candidate.type == RS2::EntityLine);
+                    REQUIRE(expected == nullptr);
+                    expected = &candidate;
+                }
+                REQUIRE(expected);
+                const double scale = scaledLineScales[*profile];
+                const auto matchesPoint = [&](const QJsonArray& actual, const RS_Vector& point) {
+                    if (actual.size() != 3)
+                        return false;
+                    const double tolerance = std::max({1e-12 * scale, 64.0 * ulp(point.x), 64.0 * ulp(point.y), 64.0 * ulp(point.z)});
+                    return std::abs(actual[0].toDouble() - point.x) <= tolerance && std::abs(actual[1].toDouble() - point.y) <= tolerance &&
+                        std::abs(actual[2].toDouble() - point.z) <= tolerance;
+                };
+                QJsonObject externalLine;
+                std::size_t matchingLines = 0;
+                for (const QJsonValue& value : objects) {
+                    const QJsonObject candidate = value.toObject();
+                    if (candidate.value("entity").toString() != "LINE")
+                        continue;
+                    if (!matchesPoint(candidate.value("start").toArray(), expected->start) ||
+                        !matchesPoint(candidate.value("end").toArray(), expected->end))
+                        continue;
+                    externalLine = candidate;
+                    ++matchingLines;
+                }
+                CAPTURE(fixture, lane.extension, scale);
+                REQUIRE(matchingLines == 1);
+                const QJsonArray start = externalLine.value("start").toArray();
+                const QJsonArray end = externalLine.value("end").toArray();
+                const std::array<QJsonArray, 2> actualPoints{start, end};
+                const std::array<RS_Vector, 2> expectedPoints{expected->start, expected->end};
+                for (std::size_t pointIndex = 0; pointIndex < actualPoints.size(); ++pointIndex) {
+                    const auto& expectedPoint = expectedPoints[pointIndex];
+                    const std::array<double, 3> coordinates{expectedPoint.x, expectedPoint.y, expectedPoint.z};
+                    const double tolerance = std::max({1e-12 * scale, 64.0 * ulp(expectedPoint.x),
+                        64.0 * ulp(expectedPoint.y), 64.0 * ulp(expectedPoint.z)});
+                    for (std::size_t coordinate = 0; coordinate < coordinates.size(); ++coordinate) {
+                        CHECK(std::abs(actualPoints[pointIndex][static_cast<qsizetype>(coordinate)].toDouble() -
+                                       coordinates[coordinate]) <= tolerance);
+                    }
+                }
+            }
+            std::vector<std::size_t> circleFixtures(initialCircleFixtures.begin(), initialCircleFixtures.end());
+            for (const auto& fixture : scaledCircleFixtures) {
+                circleFixtures.push_back(fixture.fixture);
+            }
+            for (const std::size_t fixture : circleFixtures) {
+                const PersistedGeometry* expected = nullptr;
+                for (const PersistedGeometry& candidate : persistedGeometry) {
+                    if (candidate.sourceFixture != fixture) continue;
+                    REQUIRE(candidate.type == RS2::EntityCircle);
+                    REQUIRE(expected == nullptr);
+                    expected = &candidate;
+                }
+                REQUIRE(expected);
+                const RS_Vector center{0.5 * (expected->minimum.x + expected->maximum.x),
+                                       0.5 * (expected->minimum.y + expected->maximum.y)};
+                const double radius = expected->length / (2.0 * M_PI);
+                const double centerTolerance = std::max({1e-12 * radius, 64.0 * ulp(center.x),
+                                                         64.0 * ulp(center.y)});
+                const double radiusTolerance = std::max(1e-12 * radius, 64.0 * ulp(radius));
+                QJsonObject externalCircle;
+                std::size_t matchingCircles = 0;
+                for (const QJsonValue& value : objects) {
+                    const QJsonObject candidate = value.toObject();
+                    if (candidate.value("entity").toString() != "CIRCLE") continue;
+                    const QJsonArray actualCenter = candidate.value("center").toArray();
+                    if (actualCenter.size() != 3 ||
+                        std::abs(actualCenter[0].toDouble() - center.x) > centerTolerance ||
+                        std::abs(actualCenter[1].toDouble() - center.y) > centerTolerance ||
+                        std::abs(candidate.value("radius").toDouble() - radius) > radiusTolerance)
+                        continue;
+                    externalCircle = candidate;
+                    ++matchingCircles;
+                }
+                CAPTURE(fixture, lane.extension, center.x, center.y, radius,
+                        centerTolerance, radiusTolerance);
+                REQUIRE(matchingCircles == 1);
+                const QJsonArray actualCenter = externalCircle.value("center").toArray();
+                CHECK(std::abs(actualCenter[0].toDouble() - center.x) <= centerTolerance);
+                CHECK(std::abs(actualCenter[1].toDouble() - center.y) <= centerTolerance);
+                CHECK(std::abs(externalCircle.value("radius").toDouble() - radius) <= radiusTolerance);
+            }
+        }
+#endif
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
+        std::vector<PersistedGeometry> reopenedGeometry;
+        for (const RS_Entity* entity : reopened) {
+            if (entity->isDeleted()) continue;
+            CAPTURE(entity->rtti());
+            reopenedGeometry.push_back(persistenceGeometry(*entity, 0));
+        }
+        REQUIRE(reopenedGeometry.size() == persistedGeometry.size());
+        for (std::size_t i = 0; i < persistedGeometry.size(); ++i) {
+            CAPTURE(i, persistedGeometry[i].sourceFixture, persistedGeometry[i].type, reopenedGeometry[i].type);
+            CHECK(reopenedGeometry[i].type == persistedGeometry[i].type);
+            // Bulge-derived coordinates can accumulate a small extra rounding delta on text DXF round-trips.
+            const double coordinateTolerance = persistedGeometry[i].type == RS2::EntityPolyline ? 1.1e-8 : 1e-8;
+            const bool canonicalArcOrder = persistedGeometry[i].reversedArc &&
+                persistedGeometry[i].type == RS2::EntityArc;
+            const auto checkVector = [coordinateTolerance](const RS_Vector& actual, const RS_Vector& expected,
+                                                            const char* field) {
+                INFO("geometry field=" << field);
+                const double scale = std::max({1.0, std::abs(expected.x), std::abs(expected.y)});
+                CHECK(std::abs(actual.x - expected.x) <= coordinateTolerance * scale);
+                CHECK(std::abs(actual.y - expected.y) <= coordinateTolerance * scale);
+            };
+            // DXF/DWG ARC has canonical CCW endpoint order; reversed LibreCAD arcs
+            // round-trip with the same locus but swapped start/end references.
+            checkVector(reopenedGeometry[i].start,
+                        canonicalArcOrder ? persistedGeometry[i].end : persistedGeometry[i].start, "start");
+            checkVector(reopenedGeometry[i].end,
+                        canonicalArcOrder ? persistedGeometry[i].start : persistedGeometry[i].end, "end");
+            if (persistedGeometry[i].type != RS2::EntitySpline) {
+                checkVector(reopenedGeometry[i].minimum, persistedGeometry[i].minimum, "minimum");
+                checkVector(reopenedGeometry[i].maximum, persistedGeometry[i].maximum, "maximum");
+            }
+            REQUIRE(reopenedGeometry[i].references.size() == persistedGeometry[i].references.size());
+            for (std::size_t point = 0; point < persistedGeometry[i].references.size(); ++point) {
+                std::size_t expectedPoint = point;
+                if (canonicalArcOrder && point == 0) expectedPoint = persistedGeometry[i].references.size() - 1;
+                else if (canonicalArcOrder && point + 1 == persistedGeometry[i].references.size()) expectedPoint = 0;
+                checkVector(reopenedGeometry[i].references[point], persistedGeometry[i].references[expectedPoint], "reference");
+            }
+            const double lengthScale = std::max(1.0, std::abs(persistedGeometry[i].length));
+            CHECK(std::abs(reopenedGeometry[i].length - persistedGeometry[i].length) <= 1e-8 * lengthScale);
+            REQUIRE(reopenedGeometry[i].splineData.has_value() == persistedGeometry[i].splineData.has_value());
+            if (persistedGeometry[i].splineData) {
+                const auto& expected = *persistedGeometry[i].splineData;
+                const auto& actual = *reopenedGeometry[i].splineData;
+                CAPTURE(expected.degree, expected.type, expected.controlPoints.size(), expected.knotslist.size(),
+                        expected.weights.size(), actual.degree, actual.type, actual.controlPoints.size(),
+                        actual.knotslist.size(), actual.weights.size());
+                CHECK(actual.degree == expected.degree);
+                CHECK(actual.type == expected.type);
+                CHECK(actual.fitTolerance == expected.fitTolerance);
+                CHECK(actual.fitTangentsConstrained == expected.fitTangentsConstrained);
+                checkVector(actual.fitStartTangent, expected.fitStartTangent, "fit start tangent");
+                checkVector(actual.fitEndTangent, expected.fitEndTangent, "fit end tangent");
+                REQUIRE(actual.controlPoints.size() == expected.controlPoints.size());
+                REQUIRE(actual.knotslist.size() == expected.knotslist.size());
+                REQUIRE(actual.weights.size() == expected.weights.size());
+                REQUIRE(actual.fitPoints.size() == expected.fitPoints.size());
+                for (std::size_t point = 0; point < expected.controlPoints.size(); ++point)
+                    checkVector(actual.controlPoints[point], expected.controlPoints[point], "spline control");
+                for (std::size_t point = 0; point < expected.fitPoints.size(); ++point)
+                    checkVector(actual.fitPoints[point], expected.fitPoints[point], "spline fit point");
+                for (std::size_t knot = 0; knot < expected.knotslist.size(); ++knot)
+                    CHECK(std::abs(actual.knotslist[knot] - expected.knotslist[knot]) <=
+                          1e-8 * std::max(1.0, std::abs(expected.knotslist[knot])));
+                for (std::size_t weight = 0; weight < expected.weights.size(); ++weight)
+                    CHECK(std::abs(actual.weights[weight] - expected.weights[weight]) <=
+                          1e-8 * std::max(1.0, std::abs(expected.weights[weight])));
+                const auto fixture = persistedGeometry[i].sourceFixture;
+                const auto thinEllipse = findPaired(thinEllipseFixtures, fixture);
+                const auto thinEllipseCusp = findPaired(thinEllipseCuspFixtures, fixture);
+                const auto thinEllipseArc = findPaired(thinEllipseArcFixtures, fixture);
+                if (thinEllipse != thinEllipseFixtures.end() || thinEllipseCusp != thinEllipseCuspFixtures.end() ||
+                    thinEllipseArc != thinEllipseArcFixtures.end()) {
+                    double distance = 0.0;
+                    if (thinEllipseCusp != thinEllipseCuspFixtures.end()) {
+                        distance = thinEllipseCusp->second;
+                    }
+                    else if (thinEllipse != thinEllipseFixtures.end()) {
+                        distance = thinEllipse->second;
+                    }
+                    else {
+                        REQUIRE(thinEllipseArc != thinEllipseArcFixtures.end());
+                        distance = thinEllipseArc->second;
+                    }
+                    const double major = 1000.0 * std::abs(distance);
+                    const auto checkLocalPoint = [&](const RS_Vector& actualPoint, const RS_Vector& expectedPoint) {
+                        const double tolerance = std::max({1e-9 * major, 64.0 * ulp(expectedPoint.x), 64.0 * ulp(expectedPoint.y)});
+                        CHECK(std::abs(actualPoint.x - expectedPoint.x) <= tolerance);
+                        CHECK(std::abs(actualPoint.y - expectedPoint.y) <= tolerance);
+                    };
+                    for (std::size_t point = 0; point < expected.controlPoints.size(); ++point)
+                        checkLocalPoint(actual.controlPoints[point], expected.controlPoints[point]);
+                    for (std::size_t point = 0; point < expected.fitPoints.size(); ++point)
+                        checkLocalPoint(actual.fitPoints[point], expected.fitPoints[point]);
+                }
+            }
+            const auto lineProfile = scaledLineProfile(persistedGeometry[i].sourceFixture);
+            if (lineProfile) {
+                REQUIRE(persistedGeometry[i].type == RS2::EntityLine);
+                const double scale = scaledLineScales[*lineProfile];
+                const auto checkScaledLineVector = [&](const RS_Vector& actual, const RS_Vector& expected) {
+                    const double tolerance = std::max({1e-12 * scale, 64.0 * ulp(expected.x), 64.0 * ulp(expected.y)});
+                    CHECK(std::abs(actual.x - expected.x) <= tolerance);
+                    CHECK(std::abs(actual.y - expected.y) <= tolerance);
+                };
+                checkScaledLineVector(reopenedGeometry[i].start, persistedGeometry[i].start);
+                checkScaledLineVector(reopenedGeometry[i].end, persistedGeometry[i].end);
+            }
+        }
+    }
+
+    const qint64 linearRequestId = nextRequestId;
+    Receipts linearReceipts;
+    REQUIRE(owned.get().submit({token(linearRequestId), Req::GenerateSource{linearDefinition, {}}}, Client::Mode::Commit,
+                               linearReceipts.into(0)));
+    rt.until([&] { return linearReceipts.calls[0] != 0; });
+    auto& linearCompletion = completed(linearReceipts.at(0), linearRequestId, 7);
+    auto linearEditable = linearCompletion.nativeSource(attributes);
+    REQUIRE(linearEditable);
+    REQUIRE(linearEditable->hasGeneralizedSourceDefinition());
+    auto linearToleranceSource = linearDefinition.source.makeEntity();
+    REQUIRE(linearToleranceSource);
+    const auto linearOptions = LC_OffsetWorkerTolerance::directOptions(
+        linearDefinition, *linearToleranceSource);
+    REQUIRE(linearOptions);
+    CHECK(linearEditable->checkedWorldTolerance() ==
+          linearOptions->tolerance.requestedGeometry);
+    const auto linearCacheStamp = RS_Spline::geometryFingerprint(linearEditable->getData());
+    linearEditable->move({2, 3});
+    REQUIRE(linearEditable->hasGeneralizedSourceDefinition());
+    CHECK(RS_Spline::geometryFingerprint(linearEditable->getData()) != linearCacheStamp);
+    auto movedLinearSource = linearDefinition.source.makeEntity();
+    REQUIRE(movedLinearSource);
+    movedLinearSource->move({2, 3});
+    const auto expectedLinearSource = LC_OffsetSourceGeometry::capture(*movedLinearSource);
+    REQUIRE(expectedLinearSource);
+    CHECK(Req::Values::encodeSourceGeometry(linearEditable->sourceDefinition()->source) ==
+        Req::Values::encodeSourceGeometry(*expectedLinearSource));
+    CHECK(owned.get().healthyAndIdle());
+    }

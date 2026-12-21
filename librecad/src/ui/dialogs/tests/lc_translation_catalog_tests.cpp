@@ -106,7 +106,7 @@ const ExpectedString RECENT_UI_STRINGS[] = {
     {"LC_GraphicViewport", "Requested zooming factor out of range. Zooming not changed", "librecad/src/lib/gui/lc_graphicviewport.cpp"},
     {"LC_LayoutTabBar", "Model", "librecad/src/ui/main/lc_layouttabbar.cpp"},
     {"LC_LayoutTabBar", "(unnamed)", "librecad/src/ui/main/lc_layouttabbar.cpp"},
-    {"LC_PropertiesEditingWidgetSpline", "Degree must be 1-3", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Degree must be 1-6", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
     {"LC_PropertiesEditingWidgetSpline", "The spline operation could not be completed.", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
     {"LC_AppWindowDialogsInvoker", "Mouse", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
     {"LC_AppWindowDialogsInvoker", "Tablet", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},

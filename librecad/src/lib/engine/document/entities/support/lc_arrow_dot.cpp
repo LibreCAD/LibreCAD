@@ -23,6 +23,8 @@
 
 #include "lc_arrow_dot.h"
 
+#include <cmath>
+
 #include "rs_painter.h"
 
 LC_ArrowDot::LC_ArrowDot(RS_EntityContainer* container, const RS_Vector& point, const double dirAngle, const double size, const DotArrowSubtype subType):
@@ -32,7 +34,7 @@ LC_ArrowDot::LC_ArrowDot(RS_EntityContainer* container, const RS_Vector& point, 
 }
 
 RS_Entity* LC_ArrowDot::clone() const {
-    return new LC_ArrowDot(getParent(), getPosition(), getAngle(), getArrowSize(), m_subType);
+    return new LC_ArrowDot(*this);
 }
 
 void LC_ArrowDot::draw(RS_Painter* painter) {
@@ -49,6 +51,14 @@ void LC_ArrowDot::draw(RS_Painter* painter) {
         }
     }
     painter->drawLineWCS(vertexAt(0), vertexAt(1));
+}
+
+void LC_ArrowDot::doCalculateBorders() {
+    LC_DimArrowPoly::doCalculateBorders();
+    const RS_Vector center = vertexAt(2);
+    const double radius = std::abs(getArrowSize()) * (m_subType == BLANK ? 0.25 : 0.1);
+    m_minV = RS_Vector::minimum(m_minV, {center.x - radius, center.y - radius, center.z});
+    m_maxV = RS_Vector::maximum(m_maxV, {center.x + radius, center.y + radius, center.z});
 }
 
 void LC_ArrowDot::createVertexes(const double size) {

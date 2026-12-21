@@ -55,6 +55,12 @@ def read_text(path: Path) -> str:
         raise SystemExit(f"error: cannot read {path}: {exc}") from exc
 
 
+def filter_sources(root: Path) -> str:
+    directory = root / "librecad/src/lib/filters"
+    files = [directory / "rs_filterdxfrw.cpp", *sorted(directory.glob("lc_filterdxfrw*.cpp"))]
+    return "\n".join(map(read_text, files))
+
+
 def markdown_cell(value: object) -> str:
     text = str(value).replace("\n", " ").replace("|", "\\|")
     return text if text else "-"

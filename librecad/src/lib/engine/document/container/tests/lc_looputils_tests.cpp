@@ -301,15 +301,7 @@ TEST_CASE("Collinear pattern pieces: bottom and right drawn, top and left not",
     // Build an outer container of RS_Line edges and run it through
     // LoopOptimizer to get an LC_Loops tree.
     auto makeOuter = []() {
-        auto outer = std::make_unique<RS_EntityContainer>(nullptr, true);
-        const Ring rect{RS_Vector(0, 0), RS_Vector(30, 0),
-                        RS_Vector(30, 20), RS_Vector(0, 20)};
-        for (size_t i = 0; i < rect.size(); ++i) {
-            const RS_Vector& a = rect[i];
-            const RS_Vector& b = rect[(i + 1) % rect.size()];
-            outer->addEntity(new RS_Line(outer.get(), a, b));
-        }
-        return outer;
+        return makeLoopContainer(lc::test::rectRing(0, 0, 30, 20));
     };
 
     SECTION("horizontal pattern: bottom drawn, top not") {
@@ -359,6 +351,264 @@ TEST_CASE("Collinear pattern pieces: bottom and right drawn, top and left not",
         }
         REQUIRE(right > 0);
         REQUIRE(left == 0);
+    }
+}
+
+namespace {
+auto requireLoopRoots(const RS_EntityContainer& boundary) {
+    const LC_LoopUtils::LoopOptimizer optimizer(boundary);
+    auto roots = optimizer.getResults();
+    REQUIRE(roots);
+    REQUIRE_FALSE(roots->empty());
+    return roots;
+}
+
+auto ellipticArcBoundary(const RS_Vector& translation, double rotation, double majorRadius,
+                         double ratio, bool reversed) {
+    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
+    const RS_Vector majorP{majorRadius * std::cos(rotation),
+                           majorRadius * std::sin(rotation)};
+    auto* arc = new RS_Ellipse(boundary.get(),
+        RS_EllipseData{translation, majorP, ratio,
+                       reversed ? M_PI : 0.0, reversed ? 0.0 : M_PI, reversed});
+    boundary->addEntity(arc);
+    boundary->addEntity(new RS_Line(boundary.get(),
+        RS_LineData{arc->getEndpoint(), arc->getStartpoint()}));
+    return boundary;
+}
+
+auto rotatedClipBox(double right, double rotation, const RS_Vector& translation) {
+    auto corners = lc::test::rectRing(-1.0, -2.0, right, 2.0);
+    for (auto& point : corners)
+        point = point.rotated(rotation) + translation;
+    return makeLoopContainer(corners);
+}
+
+std::array<RS_Vector, 3> rotatedParabolaControls(double rotation, const RS_Vector& translation,
+                                                 double scale = 1.0) {
+    std::array<RS_Vector, 3> controls{{{-2.0 * scale, 0.0}, {0.0, 2.0 * scale}, {2.0 * scale, 0.0}}};
+    for (auto& point : controls)
+        point = point.rotated(rotation) + translation;
+    return controls;
+}
+
+std::array<RS_Vector, 3> clippedParabolaControls(
+    const std::vector<LC_LoopUtils::LC_Loops>& roots, const LC_ParabolaData& sourceData,
+    const QString& patternName) {
+    RS_Pattern pattern{patternName};
+    pattern.addEntity(new LC_Parabola(&pattern, sourceData));
+    const std::vector<LC_LoopUtils::LC_TileSlot> tiles{{RS_Vector{0.0, 0.0}, false}};
+    LC_HatchPieceBudget budget{std::numeric_limits<std::size_t>::max()};
+    const auto trimmed = LC_LoopUtils::trimPatternEntities(roots, pattern, tiles, budget);
+    REQUIRE(trimmed);
+    REQUIRE(trimmed->count() == 1);
+    REQUIRE(trimmed->entityAt(0)->rtti() == RS2::EntityParabola);
+    return static_cast<const LC_Parabola*>(trimmed->entityAt(0))->getData().m_controlPoints;
+}
+
+RS_Vector bezierAt(const std::array<RS_Vector, 3>& points, const double t) {
+    const double u = 1.0 - t;
+    return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
+}
+
+void checkSourcePoint(const LC_ParabolaData& sourceData, const std::array<RS_Vector, 3>& controls,
+                      const RS_Vector& point) {
+    const double sourceParameter =
+        (sourceData.findX(point) - sourceData.findX(controls.front())) /
+        (sourceData.findX(controls.back()) - sourceData.findX(controls.front()));
+    CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < 2e-6);
+}
+} // namespace
+
+TEST_CASE("Rotated parabola pattern clipping preserves the exact subcurve",
+          "[lc-hatchfix][pattern][parabola][trim]") {
+    constexpr double rotation = 0.73;
+    const RS_Vector translation{1e9, -2e9};
+    const auto worldControls = rotatedParabolaControls(rotation, translation);
+    const LC_ParabolaData sourceData{worldControls};
+    REQUIRE(sourceData.isValid());
+
+    const auto boundary = rotatedClipBox(1.0, rotation, translation);
+    const auto roots = requireLoopRoots(*boundary);
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLA"));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const double sourceParameter = 0.25 + 0.5 * parameter;
+        CHECK(bezierAt(resultControls, parameter).distanceTo(
+                  bezierAt(worldControls, sourceParameter)) < 2e-6);
+    }
+}
+
+TEST_CASE("Reversed near-vertical parabola clipping preserves directed order",
+          "[lc-hatchfix][pattern][parabola][trim][reversed]") {
+    constexpr double rotation = 1.5707963267948966;
+    const RS_Vector translation{-13.0, 21.0};
+    auto controls = rotatedParabolaControls(rotation, translation);
+    std::reverse(controls.begin(), controls.end());
+    const LC_ParabolaData sourceData{controls};
+    REQUIRE(sourceData.isValid());
+
+    const auto boundary = rotatedClipBox(0.5, rotation, translation);
+    const auto roots = requireLoopRoots(*boundary);
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTREVERSEDPARABOLA"));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const double sourceParameter = 0.375 + 0.375 * parameter;
+        CHECK(bezierAt(resultControls, parameter).distanceTo(
+                  bezierAt(controls, sourceParameter)) < 1e-7);
+    }
+}
+
+TEST_CASE("High-origin parabola clipping uses local circle intersections",
+          "[lc-hatchfix][pattern][parabola][trim][large-origin][circle]") {
+    constexpr double rotation = 0.73;
+    const RS_Vector translation{1e9, -2e9};
+    const auto controls = rotatedParabolaControls(rotation, translation);
+    const LC_ParabolaData sourceData{controls};
+    REQUIRE(sourceData.isValid());
+
+    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
+    boundary->addEntity(new RS_Circle(boundary.get(),
+                                      RS_CircleData{translation, 1.8}));
+    const auto roots = requireLoopRoots(*boundary);
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLACIRCLE"));
+    const RS_Circle* circle = static_cast<const RS_Circle*>(boundary->entityAt(0));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const RS_Vector point = bezierAt(resultControls, parameter);
+        checkSourcePoint(sourceData, controls, point);
+        const double radialDistance = point.distanceTo(circle->getCenter());
+        if (parameter == 0.0 || parameter == 1.0)
+            CHECK(std::abs(radialDistance - circle->getRadius()) < 2e-6);
+        else
+            CHECK(radialDistance < circle->getRadius() + 2e-6);
+    }
+}
+
+TEST_CASE("High-origin parabola clipping uses local ellipse intersections",
+          "[lc-hatchfix][pattern][parabola][trim][large-origin][ellipse]") {
+    constexpr double sourceRotation = 0.73;
+    constexpr double ellipseRotation = 0.25;
+    const RS_Vector translation{1e9, -2e9};
+    const auto controls = rotatedParabolaControls(sourceRotation, translation);
+    const LC_ParabolaData sourceData{controls};
+    REQUIRE(sourceData.isValid());
+
+    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
+    const RS_Vector majorP{2.0 * std::cos(ellipseRotation),
+                           2.0 * std::sin(ellipseRotation)};
+    boundary->addEntity(new RS_Ellipse(boundary.get(),
+        RS_EllipseData{translation, majorP, 0.7, 0.0, 0.0, false}));
+    const auto roots = requireLoopRoots(*boundary);
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPSE"));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const RS_Vector point = bezierAt(resultControls, parameter);
+        checkSourcePoint(sourceData, controls, point);
+        const RS_Vector local = (point - translation).rotated(-ellipseRotation);
+        const double normalizedRadius =
+            local.x * local.x / 4.0 + local.y * local.y / (4.0 * 0.7 * 0.7);
+        if (parameter == 0.0 || parameter == 1.0)
+            CHECK(std::abs(normalizedRadius - 1.0) < 2e-6);
+        else
+            CHECK(normalizedRadius < 1.0 + 2e-6);
+    }
+}
+
+TEST_CASE("High-origin parabola clipping uses local elliptic-arc intersections",
+          "[lc-hatchfix][pattern][parabola][trim][large-origin][elliptic-arc]") {
+    const bool reversed = GENERATE(false, true);
+    CAPTURE(reversed);
+    constexpr double rotation = 0.73;
+    constexpr double majorRadius = 1.8;
+    constexpr double ratio = 0.7;
+    const RS_Vector translation{1e9, -2e9};
+    const auto toWorld = [rotation, translation](const RS_Vector& point) {
+        return point.rotated(rotation) + translation;
+    };
+    const auto controls = rotatedParabolaControls(rotation, translation);
+    const LC_ParabolaData sourceData{controls};
+    REQUIRE(sourceData.isValid());
+
+    const auto boundary = ellipticArcBoundary(translation, rotation, majorRadius, ratio, reversed);
+    const auto roots = requireLoopRoots(*boundary);
+    CAPTURE(reversed, roots->size(), roots->front().getTotalArea(),
+            roots->front().isInside(toWorld({0.0, 0.5})));
+    REQUIRE(roots->front().isInside(toWorld({0.0, 0.5})));
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPTICARC"));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const RS_Vector point = bezierAt(resultControls, parameter);
+        const RS_Vector local = (point - translation).rotated(-rotation);
+        const double sourceParameter = (local.x + 2.0) / 4.0;
+        CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < 2e-6);
+        const double normalizedRadius =
+            local.x * local.x / (majorRadius * majorRadius) +
+            local.y * local.y / (majorRadius * majorRadius * ratio * ratio);
+        if (parameter == 0.0 || parameter == 1.0)
+            CHECK(std::abs(normalizedRadius - 1.0) < 2e-6);
+        else {
+            CHECK(normalizedRadius < 1.0 + 2e-6);
+            CHECK(local.y >= -2e-6);
+        }
+    }
+}
+
+TEST_CASE("High-origin parabola clipping handles independently rotated elliptic arcs",
+          "[lc-hatchfix][pattern][parabola][trim][large-origin][elliptic-arc][rotated]") {
+    const bool reversedArc = GENERATE(false, true);
+    const bool reversedSource = GENERATE(false, true);
+    const double scale = GENERATE(1e-3, 1.0, 1e3);
+    CAPTURE(reversedArc, reversedSource, scale);
+    constexpr double sourceRotation = 0.73;
+    constexpr double ellipseRotation = 0.25;
+    const double majorRadius = 1.8 * scale;
+    constexpr double ratio = 0.7;
+    const RS_Vector translation{1e9, -2e9};
+    const double worldUlp = std::max(
+        std::nextafter(translation.x, std::numeric_limits<double>::infinity()) - translation.x,
+        std::nextafter(translation.y, std::numeric_limits<double>::infinity()) - translation.y);
+    const double worldTolerance = std::max(2e-6, 4.0 * worldUlp);
+    auto controls = rotatedParabolaControls(sourceRotation, translation, scale);
+    if (reversedSource) std::reverse(controls.begin(), controls.end());
+    const LC_ParabolaData sourceData{controls};
+    REQUIRE(sourceData.isValid());
+
+    const auto boundary = ellipticArcBoundary(translation, ellipseRotation, majorRadius, ratio, reversedArc);
+    const auto roots = requireLoopRoots(*boundary);
+
+    const auto resultControls = clippedParabolaControls(
+        *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPTICARCROTATED"));
+    for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
+        const RS_Vector point = bezierAt(resultControls, parameter);
+        const RS_Vector sourceLocal = (point - translation).rotated(-sourceRotation);
+        const double sourceParameter = reversedSource
+                                           ? (2.0 * scale - sourceLocal.x) / (4.0 * scale)
+                                           : (sourceLocal.x + 2.0 * scale) / (4.0 * scale);
+        CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < worldTolerance);
+
+        const RS_Vector ellipseLocal = (point - translation).rotated(-ellipseRotation);
+        const double normalizedRadius =
+            ellipseLocal.x * ellipseLocal.x / (majorRadius * majorRadius) +
+            ellipseLocal.y * ellipseLocal.y /
+                (majorRadius * majorRadius * ratio * ratio);
+        const double normalizedTolerance =
+            std::max(2e-6, 4.0 * worldUlp / (majorRadius * ratio));
+        if (parameter == 0.0 || parameter == 1.0) {
+            const bool onArc = ellipseLocal.y >= -worldTolerance &&
+                               std::abs(normalizedRadius - 1.0) < normalizedTolerance;
+            const bool onChord = std::abs(ellipseLocal.y) < worldTolerance &&
+                                 std::abs(ellipseLocal.x) <= majorRadius + worldTolerance;
+            CHECK((onArc || onChord));
+        } else {
+            CHECK(ellipseLocal.y >= -worldTolerance);
+            CHECK(normalizedRadius < 1.0 + normalizedTolerance);
+        }
     }
 }
 

@@ -50626,8 +50626,8 @@ Beigas: (%8 ,%9)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>Pakāpei jābūt no 1 līdz 3.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>Pakāpei jābūt no 1 līdz 6.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

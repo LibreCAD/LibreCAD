@@ -22,7 +22,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import sys
 import tempfile
 import unittest
@@ -30,12 +29,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).with_name("dwg_cross_read_parity_inventory.py")
-SPEC = importlib.util.spec_from_file_location("dwg_cross_read_parity_inventory", SCRIPT)
-assert SPEC is not None and SPEC.loader is not None
-MODULE = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = MODULE
-SPEC.loader.exec_module(MODULE)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dwg_cross_read_parity_inventory as MODULE
 
 
 class CrossReadParityInventoryTests(unittest.TestCase):
@@ -53,10 +48,9 @@ class CrossReadParityInventoryTests(unittest.TestCase):
         self.assertIsNone(MODULE.callback_for("UNKNOWN", callbacks))
 
     def test_resolve_each_route_once_and_keep_unmatched_callbacks(self) -> None:
-        root = SCRIPT.resolve().parents[1]
         with patch.object(MODULE, "interface_callbacks", return_value={"addLine", "addUnmatched"}), \
              patch.object(MODULE, "callback_for", wraps=MODULE.callback_for) as resolve:
-            rows = MODULE.build_rows(root, None, {})
+            rows = MODULE.build_rows(MODULE.ROOT, None, {})
         named = [row for row in rows if row.format != "interface-callback"]
         self.assertIn("LINE", {row.name for row in named})
         self.assertEqual(resolve.call_count, len(named))
@@ -157,6 +151,9 @@ class CrossReadParityInventoryTests(unittest.TestCase):
                 "virtual void addLine(const X&);\nvirtual void addArc(const X&);\n", encoding="utf-8"
             )
             (root / "librecad/src/lib/filters/rs_filterdxfrw.cpp").write_text(
+                "void RS_FilterDXFRW::addArc(const X&) {}\n", encoding="utf-8"
+            )
+            (root / "librecad/src/lib/filters/lc_filterdxfrwimportgeometry.cpp").write_text(
                 "void RS_FilterDXFRW::addLine(const X&) {}\n", encoding="utf-8"
             )
             (root / "librecad/src/lib/filters/rs_filterdxfrw.h").write_text(
@@ -179,7 +176,9 @@ class CrossReadParityInventoryTests(unittest.TestCase):
             rows = MODULE.build_rows(root, None, {})
             by_name = {row.name: row for row in rows}
             self.assertTrue(by_name["LINE"].lib_dispatched)
+            self.assertTrue(by_name["LINE"].lib_filter_override)
             self.assertFalse(by_name["ARC"].lib_dispatched)
+            self.assertTrue(by_name["ARC"].lib_filter_override)
             self.assertTrue(all(row.dwg_registered is False for row in rows))
 
 

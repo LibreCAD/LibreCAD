@@ -1,48 +1,7 @@
-/*
- * ********************************************************************************
- * This file is part of the LibreCAD project, a 2D CAD program
- *
- * Copyright (C) 2026 LibreCAD.org
- * Copyright (C) 2026 sand1024
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
- * ********************************************************************************
- */
-// File: rs_spline_tests.cpp
+/* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
+// RS_Spline: construction, knots, wrapped data, jets, display breaks and grips.
 
-#include <catch2/catch_approx.hpp>
-#include <catch2/catch_test_macros.hpp>
-
-#include <cmath>
-#include <memory>
-#include <vector>
-
-#include "lc_splinehelper.h"
-#include "lc_splinepoints.h"
-#include "rs_debug.h"
-#include "rs_math.h"
-#include "rs_spline.h"
-#include "rs_vector.h"
-
-using Catch::Approx;
-
-namespace {
-    bool compareVector(const RS_Vector& va, const RS_Vector& vb, double tol = 1e-4) {
-        return va.distanceTo(vb) <= tol;
-    }
-}
+#include "lc_spline_test_fixture.h"
 
 TEST_CASE("RS_Spline Basic Functionality", "[RS_Spline]")
 {
@@ -61,36 +20,12 @@ TEST_CASE("RS_Spline Basic Functionality", "[RS_Spline]")
     {
         spline.setDegree(2);
         REQUIRE(spline.getDegree() == 2);
+        spline.setDegree(4);
+        REQUIRE(spline.getDegree() == 4);
 
         REQUIRE_THROWS_AS(spline.setDegree(0), std::invalid_argument);
-        REQUIRE_THROWS_AS(spline.setDegree(4), std::invalid_argument);
-    }
-}
-
-namespace {
-    std::unique_ptr<RS_Spline> makeCubic(const bool closed) {
-        auto spline = std::make_unique<RS_Spline>(nullptr, RS_SplineData(3, false));
-        for (const RS_Vector& p : {RS_Vector(0., 0.), RS_Vector(10., 20.), RS_Vector(20., -20.), RS_Vector(30., 0.), RS_Vector(40., 15.)}) {
-            spline->addControlPoint(p);
-        }
-        if (closed) {
-            spline->setClosed(true);
-            spline->update();
-        }
-        return spline;
-    }
-
-    // the lines the spline is drawn and hit-tested by match a fresh rebuild from its data
-    void requireRebuilt(RS_Spline& spline) {
-        const std::unique_ptr<RS_Spline> rebuilt{static_cast<RS_Spline*>(spline.clone())};
-        rebuilt->update();
-        REQUIRE(spline.count() > 0);
-        REQUIRE(spline.count() == rebuilt->count());
-        const unsigned last = spline.count() - 1;
-        CHECK(compareVector(spline.entityAt(0)->getStartpoint(), rebuilt->entityAt(0)->getStartpoint(), 1e-9));
-        CHECK(compareVector(spline.entityAt(last)->getEndpoint(), rebuilt->entityAt(last)->getEndpoint(), 1e-9));
-        CHECK(compareVector(spline.getMin(), rebuilt->getMin(), 1e-9));
-        CHECK(compareVector(spline.getMax(), rebuilt->getMax(), 1e-9));
+        REQUIRE_THROWS_AS(spline.setDegree(RS_Spline::MaxSupportedDegree + 1),
+                          std::invalid_argument);
     }
 }
 
@@ -111,6 +46,886 @@ TEST_CASE("RS_Spline transforms rebuild the lines it is drawn with", "[RS_Spline
     requireRebuilt(*spline);
     spline->shear(0.3);
     requireRebuilt(*spline);
+}
+
+TEST_CASE("Spline transforms snapshot arguments that alias their own geometry",
+          "[RS_Spline][alias-transform]")
+{
+    RS_Spline actual(nullptr, RS_SplineData(3, false));
+    actual.setFitPoints({{0., 0.}, {0., 1.}, {5., 3.}, {8., 0.}});
+    REQUIRE(actual.validate());
+    actual.getData().fitTangentsConstrained = true;
+    actual.getData().fitStartTangent = {0., 1.};
+    actual.getData().fitEndTangent = {1., 0.};
+    std::unique_ptr<RS_Spline> expected{static_cast<RS_Spline*>(actual.clone())};
+    const RS_Vector control = actual.getData().controlPoints[1];
+    const RS_Vector fit = actual.getData().fitPoints[1];
+
+    SECTION("Translation offset aliases a control") {
+        actual.move(actual.getData().controlPoints[1]);
+        expected->move(control);
+    }
+    SECTION("Rotation vector aliases a fit point") {
+        actual.rotate(actual.getData().controlPoints[1], actual.getData().fitPoints[1]);
+        expected->rotate(control, fit);
+    }
+    SECTION("Rotation vector aliases a tangent") {
+        const RS_Vector tangent = actual.getData().fitStartTangent;
+        actual.rotate({0., 0.}, actual.getData().fitStartTangent);
+        expected->rotate({0., 0.}, tangent);
+    }
+    SECTION("Scalar rotation center aliases a control") {
+        actual.rotate(actual.getData().controlPoints[1], .4);
+        expected->rotate(control, .4);
+    }
+    SECTION("Scale factor aliases a control") {
+        actual.scale(actual.getData().fitPoints[1], actual.getData().controlPoints[1]);
+        expected->scale(fit, control);
+    }
+    SECTION("Mirror axis aliases points") {
+        actual.mirror(actual.getData().controlPoints[1], actual.getData().fitPoints[1]);
+        expected->mirror(control, fit);
+    }
+    const auto check = [](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+        REQUIRE(a.size() == b.size());
+        for (std::size_t i = 0; i < a.size(); ++i) {
+            CHECK(a[i].x == b[i].x);
+            CHECK(a[i].y == b[i].y);
+            CHECK(a[i].z == b[i].z);
+            CHECK(a[i].valid == b[i].valid);
+        }
+    };
+    check(actual.getData().controlPoints, expected->getData().controlPoints);
+    check(actual.getData().fitPoints, expected->getData().fitPoints);
+    CHECK(actual.getData().fitTangentsConstrained == expected->getData().fitTangentsConstrained);
+    CHECK(actual.getData().fitStartTangent.x == expected->getData().fitStartTangent.x);
+    CHECK(actual.getData().fitStartTangent.y == expected->getData().fitStartTangent.y);
+    CHECK(actual.getData().fitEndTangent.x == expected->getData().fitEndTangent.x);
+    CHECK(actual.getData().fitEndTangent.y == expected->getData().fitEndTangent.y);
+}
+
+TEST_CASE("RS_Spline mirror preserves wrapped fit data and reflects its locus",
+          "[RS_Spline][mirror][wrapped]") {
+    const auto reflectAcrossXAxis = [](const RS_Vector& point) {
+        return RS_Vector{point.x, -point.y, point.z};
+    };
+    const auto checkMirror = [&](const RS_SplineData& data, const bool closed,
+                                 const bool requireContinuousSeam) {
+        RS_Spline source{nullptr, data};
+        RS_Spline mirrored{nullptr, data};
+        REQUIRE(source.validate());
+        REQUIRE(source.count() > 0);
+        REQUIRE(source.isClosed() == closed);
+
+        const RS_SplineData before = source.getData();
+        const RS_Vector beforeMin = source.getMin();
+        const RS_Vector beforeMax = source.getMax();
+        double start = 0.0;
+        double end = 0.0;
+        REQUIRE(source.getParameterDomain(start, end));
+        REQUIRE(start < end);
+
+        mirrored.mirror({0.0, 0.0}, {1.0, 0.0});
+
+        REQUIRE(mirrored.validate());
+        CHECK(mirrored.isClosed() == source.isClosed());
+        CHECK(mirrored.getData().degree == before.degree);
+        CHECK(mirrored.getData().type == before.type);
+        CHECK(mirrored.getData().savedOpenType == before.savedOpenType);
+        CHECK(mirrored.getData().m_closedFlag == before.m_closedFlag);
+        CHECK(mirrored.getData().m_periodicFlag == before.m_periodicFlag);
+        CHECK(sameDoublesBits(mirrored.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(mirrored.getData().savedOpenKnots,
+                              before.savedOpenKnots));
+        CHECK(sameDoublesBits(mirrored.getData().weights, before.weights));
+        CHECK(mirrored.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(sameDoubleBits(mirrored.getData().fitTolerance,
+                             before.fitTolerance));
+        CHECK(compareVector(mirrored.getMin(),
+                            {beforeMin.x, -beforeMax.y, beforeMin.z}, 1e-9));
+        CHECK(compareVector(mirrored.getMax(),
+                            {beforeMax.x, -beforeMin.y, beforeMax.z}, 1e-9));
+
+        REQUIRE(mirrored.getData().controlPoints.size() ==
+                before.controlPoints.size());
+        for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(compareVector(mirrored.getData().controlPoints[i],
+                                reflectAcrossXAxis(before.controlPoints[i]),
+                                1e-12));
+        }
+        REQUIRE(mirrored.getData().fitPoints.size() == before.fitPoints.size());
+        for (size_t i = 0; i < before.fitPoints.size(); ++i) {
+            CHECK(compareVector(mirrored.getData().fitPoints[i],
+                                reflectAcrossXAxis(before.fitPoints[i]), 1e-12));
+        }
+        CHECK(compareVector(mirrored.getData().fitStartTangent,
+                            reflectAcrossXAxis(before.fitStartTangent), 1e-12));
+        CHECK(compareVector(mirrored.getData().fitEndTangent,
+                            reflectAcrossXAxis(before.fitEndTangent), 1e-12));
+
+        if (closed) {
+            const size_t degree = before.degree;
+            REQUIRE(before.controlPoints.size() > 2 * degree);
+            for (size_t i = 0; i < degree; ++i) {
+                CHECK(samePointBits(mirrored.getData().controlPoints[i],
+                                    mirrored.getData().controlPoints[
+                                        mirrored.getData().controlPoints.size() -
+                                        degree + i]));
+            }
+        }
+
+        double mirroredStart = 0.0;
+        double mirroredEnd = 0.0;
+        REQUIRE(mirrored.getParameterDomain(mirroredStart, mirroredEnd));
+        CHECK(sameDoubleBits(mirroredStart, start));
+        CHECK(sameDoubleBits(mirroredEnd, end));
+
+        std::vector<double> samples{start, end};
+        for (size_t i = 0; i + 1 < before.knotslist.size(); ++i) {
+            const double left = std::max(start, before.knotslist[i]);
+            const double right = std::min(end, before.knotslist[i + 1]);
+            if (right <= left) {
+                continue;
+            }
+            samples.push_back(std::nextafter(left, right));
+            samples.push_back((left + right) * 0.5);
+            samples.push_back(std::nextafter(right, left));
+
+            LC_CurveJet sourceJet;
+            LC_CurveJet mirroredJet;
+            const double middle = (left + right) * 0.5;
+            REQUIRE(source.tryEvaluateJet(middle,
+                                          LC_CurveEvaluationSide::Interior,
+                                          sourceJet));
+            REQUIRE(mirrored.tryEvaluateJet(middle,
+                                            LC_CurveEvaluationSide::Interior,
+                                            mirroredJet));
+            CHECK(compareVector(mirroredJet.first,
+                                reflectAcrossXAxis(sourceJet.first),
+                                1e-8 * std::max(1.0, sourceJet.first.magnitude())));
+        }
+        for (size_t i = 1; i < before.knotslist.size(); ++i) {
+            const double knot = before.knotslist[i];
+            if (knot == before.knotslist[i - 1] && knot > start && knot < end) {
+                samples.push_back(std::nextafter(knot, start));
+                samples.push_back(std::nextafter(knot, end));
+            }
+        }
+
+        for (const double parameter : samples) {
+            const RS_Vector originalPoint = source.getPointAt(parameter);
+            const RS_Vector mirroredPoint = mirrored.getPointAt(parameter);
+            INFO("parameter " << parameter);
+            REQUIRE(originalPoint.valid);
+            REQUIRE(mirroredPoint.valid);
+            CHECK(compareVector(mirroredPoint,
+                                reflectAcrossXAxis(originalPoint), 1e-9));
+        }
+
+        if (closed) {
+            const RS_Vector sourceSeamStart = source.getPointAt(start);
+            const RS_Vector sourceSeamEnd = source.getPointAt(end);
+            const RS_Vector mirrorSeamStart = mirrored.getPointAt(start);
+            const RS_Vector mirrorSeamEnd = mirrored.getPointAt(end);
+            REQUIRE(sourceSeamStart.valid);
+            REQUIRE(sourceSeamEnd.valid);
+            REQUIRE(mirrorSeamStart.valid);
+            REQUIRE(mirrorSeamEnd.valid);
+            const double sourceGap =
+                sourceSeamStart.distanceTo(sourceSeamEnd);
+            const double mirroredGap =
+                mirrorSeamStart.distanceTo(mirrorSeamEnd);
+            INFO("closed seam interval [" << start << ", " << end
+                 << "]: source gap=" << sourceGap
+                 << ", mirrored gap=" << mirroredGap);
+            if (requireContinuousSeam) {
+                CHECK(sourceGap <= 1e-9);
+                CHECK(mirroredGap <= 1e-9);
+            } else {
+                CHECK(mirroredGap == Approx(sourceGap).margin(1e-9));
+            }
+        }
+
+        requireRebuilt(mirrored);
+        REQUIRE(mirrored.count() == source.count());
+        for (unsigned i = 0; i < source.count(); ++i) {
+            CHECK(compareVector(mirrored.entityAt(i)->getStartpoint(),
+                                reflectAcrossXAxis(
+                                    source.entityAt(i)->getStartpoint()),
+                                1e-9));
+            CHECK(compareVector(mirrored.entityAt(i)->getEndpoint(),
+                                reflectAcrossXAxis(
+                                    source.entityAt(i)->getEndpoint()),
+                                1e-9));
+        }
+    };
+
+    SECTION("wrapped rational fit retains aliases and constrained tangents") {
+        const RS_SplineData data = makeCanonicalWrappedData();
+        REQUIRE(data.fitTangentsConstrained);
+        REQUIRE_FALSE(data.weights.empty());
+        checkMirror(data, true, true);
+    }
+
+    SECTION("wrapped repeated-knot fit preserves both one-sided loci") {
+        const RS_SplineData data = makeNoncanonicalWrappedData();
+        REQUIRE(data.fitTangentsConstrained);
+        REQUIRE_FALSE(data.weights.empty());
+        checkMirror(data, true, false);
+    }
+
+    SECTION("open spline retains source closed and periodic flags") {
+        const std::unique_ptr<RS_Spline> open = makeCubic(false);
+        RS_SplineData data = open->getData();
+        data.savedOpenType = data.type;
+        data.savedOpenKnots = data.knotslist;
+        data.m_closedFlag = true;
+        data.m_periodicFlag = true;
+        CHECK(data.type == RS_SplineData::SplineType::ClampedOpen);
+        checkMirror(data, false, false);
+    }
+}
+
+TEST_CASE("Unchanged controls and transforms preserve spline fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 4);
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    spline.setControlPoint(1, spline.getData().controlPoints[1]);
+    spline.moveRef(spline.getData().controlPoints[1], {0., 0.});
+    spline.move({0.1, 0.2});
+    spline.rotate({0., 0.}, 0.1);
+    spline.scale({0., 0.}, {2., 3.});
+    CHECK(spline.getData().fitPoints.size() == 4);
+    CHECK(spline.getData().fitTangentsConstrained);
+}
+
+TEST_CASE("Control-net edits invalidate stale spline fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 4);
+    // A constrained fit definition must be invalidated along with fit points.
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    std::unique_ptr<RS_Spline> undo{static_cast<RS_Spline*>(spline.clone())};
+    SECTION("Small control-point edit") {
+        spline.setControlPoint(1, spline.getData().controlPoints[1] + RS_Vector{1e-10, 0.});
+    }
+    SECTION("One ULP control edit") {
+        RS_Vector value = spline.getData().controlPoints[1];
+        value.x = std::nextafter(value.x, std::numeric_limits<double>::infinity());
+        spline.setControlPoint(1, value);
+    }
+    SECTION("Signed-zero control edit") {
+        RS_Vector value = spline.getData().controlPoints.front();
+        REQUIRE(value.x == 0.);
+        value.x = std::signbit(value.x) ? 0. : -0.;
+        spline.setControlPoint(0, value);
+    }
+    SECTION("Grip edit") {
+        spline.moveRef(spline.getData().controlPoints[1], {1e-10, 0.});
+    }
+    SECTION("Move ref with aliased arguments") {
+        const RS_Vector expected = spline.getData().controlPoints[1] + spline.getData().fitPoints[1];
+        spline.moveRef(spline.getData().controlPoints[1], spline.getData().fitPoints[1]);
+        CHECK(spline.getData().controlPoints[1].x == expected.x);
+        CHECK(spline.getData().controlPoints[1].y == expected.y);
+    }
+    SECTION("Aliased reference remains fixed when several controls match") {
+        spline.getData().controlPoints[1] = spline.getData().controlPoints[0] + RS_Vector{1e-5, 0.};
+        const RS_Vector expected0 = spline.getData().controlPoints[0] + RS_Vector{1., 2.};
+        const RS_Vector expected1 = spline.getData().controlPoints[1] + RS_Vector{1., 2.};
+        spline.moveRef(spline.getData().controlPoints[0], {1., 2.});
+        CHECK(spline.getData().controlPoints[0].x == expected0.x);
+        CHECK(spline.getData().controlPoints[0].y == expected0.y);
+        CHECK(spline.getData().controlPoints[1].x == expected1.x);
+        CHECK(spline.getData().controlPoints[1].y == expected1.y);
+    }
+    SECTION("Control argument aliases a fit point") {
+        const RS_Vector expected = spline.getData().fitPoints[1];
+        spline.setControlPoint(1, spline.getData().fitPoints[1]);
+        CHECK(spline.getData().controlPoints[1].x == expected.x);
+        CHECK(spline.getData().controlPoints[1].y == expected.y);
+    }
+    CHECK(spline.getData().fitPoints.empty());
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(undo->getData().fitPoints.size() == 4);
+    CHECK(undo->getData().fitTangentsConstrained);
+}
+
+TEST_CASE("Weight and knot edits invalidate only changed fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 5);
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    const auto oldWeights = spline.getData().weights;
+    const auto oldKnots = spline.getData().knotslist;
+    spline.setWeight(1, oldWeights[1]);
+    spline.setWeights(spline.getData().weights); // aliased no-op
+    spline.setKnotVector(spline.getData().knotslist); // aliased no-op
+    REQUIRE(spline.getData().fitPoints.size() == 5);
+    REQUIRE(spline.getData().fitTangentsConstrained);
+
+    SECTION("one-ULP weight setter") {
+        spline.setWeight(1, std::nextafter(oldWeights[1], INFINITY));
+        CHECK(spline.getData().weights[1] != oldWeights[1]);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("one-ULP weight vector") {
+        auto weights = oldWeights;
+        weights[1] = std::nextafter(weights[1], INFINITY);
+        spline.setWeights(weights);
+        CHECK(spline.getData().weights == weights);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("one-ULP interior knot vector") {
+        auto knots = oldKnots;
+        knots[4] = std::nextafter(knots[4], INFINITY);
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == knots);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("rejected knot vector keeps both original data and fit intent") {
+        auto knots = oldKnots;
+        knots[4] = std::numeric_limits<double>::quiet_NaN();
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == oldKnots);
+        CHECK(spline.getData().fitPoints.size() == 5);
+        CHECK(spline.getData().fitTangentsConstrained);
+        knots = oldKnots;
+        knots.resize(3); // sorted but invalid layout
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == oldKnots);
+        CHECK(spline.getData().fitPoints.size() == 5);
+        CHECK(spline.getData().fitTangentsConstrained);
+    }
+}
+
+TEST_CASE("Single knot no-op preserves a clamped fit spline", "[RS_Spline][fit-points]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    const auto knots = spline.getData().knotslist;
+    const auto original = spline.getData();
+    const auto before = spline.getPointAt(knots[4]);
+    REQUIRE(before.valid);
+    REQUIRE(spline.count() > 0);
+    spline.clear();
+    REQUIRE(spline.count() == 0);
+
+    SECTION("first clamped knot") { spline.setKnot(0, knots[0]); }
+    SECTION("interior knot") { spline.setKnot(4, knots[4]); }
+    SECTION("last clamped knot") { spline.setKnot(knots.size() - 1, knots.back()); }
+
+    CHECK(spline.validate());
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
+    const auto after = spline.getPointAt(knots[4]);
+    CHECK(after.valid);
+    CHECK(after.x == before.x);
+    CHECK(after.y == before.y);
+    CHECK(spline.count() > 0); // no-op still rebuilds the display
+}
+
+TEST_CASE("Out-of-range single knot setter leaves spline and display untouched", "[RS_Spline]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    const auto knots = spline.getData().knotslist;
+    spline.clear();
+    spline.setKnot(knots.size(), 1.);
+    CHECK(spline.getData().knotslist == knots);
+    CHECK(spline.getData().fitTangentsConstrained);
+    CHECK(spline.count() == 0);
+}
+
+TEST_CASE("Changed open knot edits validate atomically and invalidate fit data",
+          "[RS_Spline][fit-points][knots]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    const auto original = spline.getData();
+    constexpr size_t interior = 4;
+
+    SECTION("a valid one ULP interior edit commits once") {
+        const double replacement =
+            std::nextafter(original.knotslist[interior], INFINITY);
+        spline.clear();
+        spline.setKnot(interior, replacement);
+
+        REQUIRE(spline.validate());
+        CHECK(sameDoubleBits(spline.getData().knotslist[interior], replacement));
+        for (size_t index = 0; index < original.knotslist.size(); ++index) {
+            if (index == interior) continue;
+            CHECK(sameDoubleBits(spline.getData().knotslist[index],
+                                 original.knotslist[index]));
+        }
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             original.controlPoints));
+        CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.count() > 0);
+    }
+
+    SECTION("a nonfinite edit preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        const double replacement = std::numeric_limits<double>::quiet_NaN();
+        spline.setKnot(interior, replacement);
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(samePointBits(spline.getData().fitStartTangent,
+                            before.fitStartTangent));
+        CHECK(samePointBits(spline.getData().fitEndTangent,
+                            before.fitEndTangent));
+        CHECK(spline.count() == 0);
+    }
+
+    SECTION("an unsorted edit preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        spline.setKnot(interior, -1.0);
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(spline.count() == 0);
+    }
+
+    SECTION("an invalid repeated endpoint preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        spline.setKnot(interior, original.knotslist.back());
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(spline.count() == 0);
+    }
+}
+
+TEST_CASE("Single knot no-op preserves exact floating-point representations", "[RS_Spline][fit-points][knot-bits]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    size_t index = 0;
+    SECTION("negative zero") {
+        spline.getData().knotslist[index] = -0.0;
+        REQUIRE(std::signbit(spline.getData().knotslist[index]));
+    }
+    SECTION("quiet NaN") {
+        index = 4;
+        spline.getData().knotslist[index] = std::numeric_limits<double>::quiet_NaN();
+    }
+    SECTION("positive infinity") {
+        index = 4;
+        spline.getData().knotslist[index] = std::numeric_limits<double>::infinity();
+    }
+    const auto original = spline.getData();
+    spline.setKnot(index, spline.getData().knotslist[index]);
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
+}
+
+TEST_CASE("Different signed zero is not a bit-identical knot no-op", "[RS_Spline][knot-bits]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().knotslist[0] = -0.0;
+    spline.getData().fitTangentsConstrained = true;
+    spline.setKnot(0, 0.0);
+    CHECK_FALSE(std::signbit(spline.getData().knotslist[0]));
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+}
+
+TEST_CASE("Wrapped spline no-op setters preserve its original knot and weight tails",
+          "[RS_Spline][fit-points][nonuniform]") {
+    RS_SplineData data(3, true);
+    data.controlPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.},
+                          {0., 0.}, {2., 4.}, {5., 3.}};
+    data.controlPoints[5].x = std::nextafter(0.0, 1.0);
+    data.weights.assign(8, 1.0);
+    data.weights[5] = std::nextafter(1.0, INFINITY);
+    data.knotslist = {0., 1., 2., 3., 4., 5., 7., 9., 11., 13., 15., 17.};
+    data.fitPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1., 0.};
+    data.fitEndTangent = {0., 1.};
+    RS_Spline spline(nullptr, data);
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().knotslist == data.knotslist);
+    REQUIRE(spline.getData().weights == data.weights);
+    REQUIRE(spline.getData().controlPoints[5].x == data.controlPoints[5].x);
+    const auto original = spline.getData();
+    const RS_Vector before = spline.getPointAt(8.5);
+    REQUIRE(before.valid);
+
+    SECTION("single first knot matches bitwise") {
+        spline.setKnot(0, spline.getData().knotslist[0]);
+    }
+    SECTION("single interior knot matches bitwise") {
+        spline.setKnot(4, spline.getData().knotslist[4]);
+    }
+    SECTION("single wrapped-tail knot matches bitwise") {
+        const auto last = spline.getData().knotslist.size() - 1;
+        spline.setKnot(last, spline.getData().knotslist[last]);
+    }
+    SECTION("full knot vector aliases existing nonuniform wrapped data") {
+        spline.setKnotVector(spline.getData().knotslist);
+    }
+    SECTION("single weight matches bitwise") {
+        spline.setWeight(0, spline.getData().weights[0]);
+    }
+    SECTION("full weight vector aliases existing wrapped data") {
+        spline.setWeights(spline.getData().weights);
+    }
+    SECTION("control point matches bitwise") {
+        spline.setControlPoint(0, spline.getData().controlPoints[0]);
+    }
+    SECTION("zero grip move") {
+        spline.moveRef(spline.getData().controlPoints[0], {0., 0.});
+    }
+    SECTION("invalid knot vector is rejected") {
+        auto invalid = data.knotslist;
+        invalid.resize(3);
+        spline.setKnotVector(invalid);
+    }
+    CHECK(spline.validate());
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
+    const RS_Vector after = spline.getPointAt(8.5);
+    CHECK(after.x == before.x);
+    CHECK(after.y == before.y);
+}
+
+TEST_CASE("Changed wrapped knot edits preserve stored indexing and periodic aliases",
+          "[RS_Spline][fit-points][knots][wrapped]") {
+    const auto original = makeCanonicalWrappedData();
+    RS_Spline spline{nullptr, original};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+
+    SECTION("first stored knot translates its periodic copies") {
+        constexpr size_t edited = 0;
+        const double replacement = -0.25;
+        spline.setKnot(edited, replacement);
+
+        REQUIRE(spline.validate());
+        CHECK(spline.getData().knotslist[0] == replacement);
+        CHECK(spline.getData().knotslist[5] == 4.75);
+        CHECK(spline.getData().knotslist[10] == 9.75);
+        CHECK(spline.getData().knotslist[1] == original.knotslist[1]);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.getData().fitTolerance == original.fitTolerance);
+        CHECK(spline.count() > 0);
+        requireRebuilt(spline);
+        requireEvaluationsMatchFreshRebuild(spline);
+    }
+
+    SECTION("interior one-ULP edit is copied to the matching period") {
+        constexpr size_t edited = 4;
+        const double replacement = std::nextafter(original.knotslist[edited], INFINITY);
+        const double delta = replacement - original.knotslist[edited];
+        spline.setKnot(edited, replacement);
+
+        REQUIRE(spline.validate());
+        CHECK(sameDoubleBits(spline.getData().knotslist[edited], replacement));
+        CHECK(spline.getData().knotslist[9] == original.knotslist[9] + delta);
+        CHECK(spline.getData().knotslist[3] == original.knotslist[3]);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.count() > 0);
+        requireRebuilt(spline);
+        requireEvaluationsMatchFreshRebuild(spline);
+    }
+
+    SECTION("wrapped-tail stored index updates its interior-period aliases") {
+        constexpr size_t edited = 11;
+        const double replacement = 11.25;
+        spline.setKnot(edited, replacement);
+
+        REQUIRE(spline.validate());
+        CHECK(spline.getData().knotslist[11] == replacement);
+        CHECK(spline.getData().knotslist[1] == 1.25);
+        CHECK(spline.getData().knotslist[6] == 6.25);
+        CHECK(spline.getData().knotslist[0] == original.knotslist[0]);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.count() > 0);
+        requireRebuilt(spline);
+        requireEvaluationsMatchFreshRebuild(spline);
+    }
+
+    SECTION("a later period-boundary edit adjusts each following period") {
+        spline.setKnot(10, 10.5);
+
+        REQUIRE(spline.validate());
+        CHECK(spline.getData().knotslist[5] == 5.25);
+        CHECK(spline.getData().knotslist[10] == 10.5);
+        CHECK(spline.getData().knotslist[11] == 11.5);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.count() > 0);
+        requireRebuilt(spline);
+        requireEvaluationsMatchFreshRebuild(spline);
+    }
+
+    SECTION("a signed-zero change is a real edit and keeps the periodic vector") {
+        auto signedZeroData = original;
+        signedZeroData.knotslist[0] = -0.0;
+        RS_Spline signedZeroSpline{nullptr, signedZeroData};
+        REQUIRE(signedZeroSpline.validate());
+        REQUIRE(std::signbit(signedZeroSpline.getData().knotslist[0]));
+
+        signedZeroSpline.setKnot(0, 0.0);
+
+        REQUIRE(signedZeroSpline.validate());
+        CHECK_FALSE(std::signbit(signedZeroSpline.getData().knotslist[0]));
+        CHECK(signedZeroSpline.getData().knotslist[5] == 5.0);
+        CHECK(signedZeroSpline.getData().fitPoints.empty());
+        CHECK_FALSE(signedZeroSpline.getData().fitTangentsConstrained);
+        requireRebuilt(signedZeroSpline);
+        requireEvaluationsMatchFreshRebuild(signedZeroSpline);
+    }
+}
+
+TEST_CASE("Changed noncanonical wrapped tail knot retains layout after display clear",
+          "[RS_Spline][fit-points][knots][wrapped][nonuniform]") {
+    const auto data = makeNoncanonicalWrappedData();
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(std::is_sorted(data.knotslist.begin(), data.knotslist.end()));
+    REQUIRE(spline.count() > 0);
+
+    constexpr size_t edited = 10;
+    const double replacement = 15.25;
+    spline.clear();
+    CHECK(spline.count() == 0);
+    spline.setKnot(edited, replacement);
+
+    REQUIRE(spline.validate());
+    CHECK(spline.getData().knotslist[edited] == replacement);
+    CHECK(samePointsBits(spline.getData().controlPoints, data.controlPoints));
+    CHECK(sameDoublesBits(spline.getData().weights, data.weights));
+    for (size_t index = 0; index < data.knotslist.size(); ++index) {
+        if (index == edited) continue;
+        CHECK(sameDoubleBits(spline.getData().knotslist[index], data.knotslist[index]));
+    }
+    CHECK(spline.getData().fitPoints.empty());
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(spline.count() > 0);
+    requireRebuilt(spline);
+    // The valid edit rebuilds display state from its staged candidate.
+    requireEvaluationsMatchFreshRebuild(spline);
+}
+
+TEST_CASE("Changed wrapped repeated knot keeps multiplicity without normalization",
+          "[RS_Spline][fit-points][knots][wrapped][nonuniform]") {
+    const auto data = makeNoncanonicalWrappedData();
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+
+    spline.setKnot(5, 4.25);
+
+    REQUIRE(spline.validate());
+    CHECK(spline.getData().knotslist[4] == 4.0);
+    CHECK(spline.getData().knotslist[5] == 4.25);
+    CHECK(spline.getData().knotslist[6] == 7.0);
+    CHECK(spline.getData().fitPoints.empty());
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(spline.count() > 0);
+    requireRebuilt(spline);
+    requireEvaluationsMatchFreshRebuild(spline);
+}
+
+TEST_CASE("Invalid changed wrapped knot edits leave complete state and display untouched",
+          "[RS_Spline][fit-points][knots][wrapped]") {
+    const auto original = makeCanonicalWrappedData();
+    RS_Spline spline{nullptr, original};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+
+    double replacement = std::numeric_limits<double>::quiet_NaN();
+    size_t edited = 4;
+    SECTION("nonfinite value") {
+        replacement = std::numeric_limits<double>::quiet_NaN();
+    }
+    SECTION("infinite value") {
+        replacement = std::numeric_limits<double>::infinity();
+    }
+    SECTION("descending value") {
+        replacement = -1.0;
+    }
+
+    const auto before = spline.getData();
+    const unsigned beforeCount = spline.count();
+    const RS_Entity* firstChild = spline.entityAt(0);
+    const RS_Vector beforeMin = spline.getMin();
+    const RS_Vector beforeMax = spline.getMax();
+    const RS_Vector beforeStart = spline.entityAt(0)->getStartpoint();
+    const RS_Vector beforeEnd = spline.entityAt(beforeCount - 1)->getEndpoint();
+
+    spline.setKnot(edited, replacement);
+
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.count() == beforeCount);
+    CHECK(spline.entityAt(0) == firstChild);
+    CHECK(samePointBits(spline.getMin(), beforeMin));
+    CHECK(samePointBits(spline.getMax(), beforeMax));
+    CHECK(samePointBits(spline.entityAt(0)->getStartpoint(), beforeStart));
+    CHECK(samePointBits(spline.entityAt(spline.count() - 1)->getEndpoint(), beforeEnd));
+}
+
+TEST_CASE("Excess wrapped knot multiplicity is rejected transactionally",
+          "[RS_Spline][fit-points][knots][wrapped][nonuniform]") {
+    RS_SplineData data{3, true};
+    data.controlPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.},
+                          {0., 0.}, {2., 4.}, {5., 3.}};
+    data.weights.assign(data.controlPoints.size(), 1.0);
+    data.knotslist = {0., 1., 2., 3., 3., 3., 3., 4., 5., 6., 7., 8.};
+    data.fitPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1., 0.};
+    data.fitEndTangent = {0., 1.};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+
+    const auto before = spline.getData();
+    const unsigned beforeCount = spline.count();
+    const RS_Entity* firstChild = beforeCount > 0 ? spline.entityAt(0) : nullptr;
+    const RS_Vector beforeMin = spline.getMin();
+    const RS_Vector beforeMax = spline.getMax();
+    spline.setKnot(2, 3.0); // creates a run of five equal knots (degree + 2)
+
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.count() == beforeCount);
+    CHECK(spline.entityAt(0) == firstChild);
+    CHECK(samePointBits(spline.getMin(), beforeMin));
+    CHECK(samePointBits(spline.getMax(), beforeMax));
+}
+
+TEST_CASE("Changed knot edit refuses an already malformed wrapped layout",
+          "[RS_Spline][fit-points][knots][wrapped]") {
+    auto data = makeCanonicalWrappedData();
+    data.knotslist.pop_back();
+    RS_Spline spline{nullptr, data};
+    REQUIRE_FALSE(spline.validate());
+    const auto before = spline.getData();
+    const unsigned beforeCount = spline.count();
+
+    spline.setKnot(4, 4.25);
+
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.count() == beforeCount);
+}
+
+TEST_CASE("RS_Spline transforms fit tangent vectors without translating them", "[RS_Spline]")
+{
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0.0, 0.0}, {4.0, 2.0}};
+    data.knotslist = {0.0, 0.0, 1.0, 1.0};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1.0, 2.0, 0.0};
+    data.fitEndTangent = {-2.0, 3.0, 0.0};
+    RS_Spline spline{nullptr, data};
+
+    spline.move({10.0, -7.0});
+    CHECK(spline.getData().fitStartTangent.x == 1.0);
+    CHECK(spline.getData().fitStartTangent.y == 2.0);
+
+    spline.rotate({3.0, 4.0}, M_PI_2);
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 2.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y - 1.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.x + 3.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.y + 2.0) < 1e-12);
+
+    spline.scale({100.0, 100.0}, {2.0, 3.0});
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 4.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y - 3.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.x + 6.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.y + 6.0) < 1e-12);
+
+    spline.mirror({0.0, 0.0}, {1.0, 0.0});
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 4.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y + 3.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.x + 6.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.y - 6.0) < 1e-12);
+
+    spline.shear(0.5);
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 5.5) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.x + 3.0) < 1e-12);
+
+    spline.revertDirection();
+    CHECK(std::abs(spline.getData().fitStartTangent.x - 3.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y + 6.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.x - 5.5) < 1e-12);
+    CHECK(std::abs(spline.getData().fitEndTangent.y - 3.0) < 1e-12);
+    CHECK(spline.getData().fitTangentsConstrained);
+
+    spline.setControlPoint(0, {20.0, 20.0});
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(spline.getData().fitStartTangent.magnitude() == 0.0);
+    CHECK(spline.getData().fitEndTangent.magnitude() == 0.0);
 }
 
 TEST_CASE("RS_Spline::setDegree keeps the spline drawable", "[RS_Spline]")
@@ -157,7 +972,6 @@ TEST_CASE("LC_SplinePoints length with fewer than four control points", "[LC_Spl
     CHECK(spline.getLength() > 20.);
     CHECK(spline.getLength() < 2. * std::hypot(10., 20.));
 }
-
 
 TEST_CASE("RS_Spline grips move its control points", "[RS_Spline]")
 {
@@ -298,136 +1112,31 @@ TEST_CASE("Non-uniform knot vectors - validation and type handling", "[RS_Spline
     }
 }
 
-// Regression: setFitPoints with num == p+1 (single Bezier patch) used to
-// short-circuit before solving the interior system, leaving interior control
-// points as RS_Vector(false) (which read back as (0,0)).
-//
-// Reproduces the bug seen in ~/doc/dwg/Pool_Detail.dwg where a degree-3
-// scenario-2 spline with 4 fit points rendered with control-point list
-// [(223.754,152.933), (0,0), (0,0), (221.427,150.761)].
-TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
-          "[RS_Spline][regression][fitpoints]") {
-  SECTION("Pool_Detail.dwg cubic, 4 fit points") {
-    RS_SplineData d(3, false);
-    RS_Spline spline(nullptr, d);
+TEST_CASE("RS_Spline::setKnotVector preserves repeated knots and rejects invalid input",
+          "[RS_Spline][nonuniform][knots]") {
+    RS_SplineData data{3, false};
+    data.controlPoints = {{0, 0}, {10, 15}, {20, -5}, {30, 20}, {40, 0}, {50, 10}};
+    data.weights.assign(data.controlPoints.size(), 1.0);
+    RS_Spline spline{nullptr, data};
 
-    std::vector<RS_Vector> fps = {{223.754, 152.933},
-                                  {221.937, 153.336},
-                                  {221.244, 152.653},
-                                  {221.427, 150.761}};
-    spline.setFitPoints(fps);
+    const std::vector<double> repeatedKnots{
+        0, 0, 0, 0, 1, 1, 2, 2, 2, 2};
+    spline.setKnotVector(repeatedKnots);
+    CHECK(spline.validate());
+    CHECK(spline.getData().knotslist == repeatedKnots);
 
-    REQUIRE(spline.getNumberOfControlPoints() == 4);
-    const auto &cps = spline.getData().controlPoints;
+    auto descendingKnots = repeatedKnots;
+    descendingKnots[5] = 0.5;
+    spline.setKnotVector(descendingKnots);
+    CHECK(spline.validate());
+    CHECK(spline.getData().knotslist == repeatedKnots);
 
-    // Endpoints: must equal the first/last fit points.
-    REQUIRE(compareVector(cps.front(), fps.front()));
-    REQUIRE(compareVector(cps.back(), fps.back()));
-
-    // Interior: must be valid (was the bug — left as RS_Vector(false))
-    // and must lie within a reasonable bounding box of the fit points.
-    for (size_t i = 1; i + 1 < cps.size(); ++i) {
-      REQUIRE(cps[i].valid);
-      REQUIRE(std::abs(cps[i].x) > 1.0); // definitely not (0, 0)
-      REQUIRE(std::abs(cps[i].y) > 1.0);
-    }
-
-    // Spline must actually pass through every fit point.
-    for (const auto &fp : fps) {
-      const RS_Vector nearest = spline.getNearestPointOnEntity(fp, true);
-      REQUIRE(compareVector(nearest, fp, 1e-3));
-    }
-  }
-
-  SECTION("Quadratic, 3 fit points (num == p+1)") {
-    RS_SplineData d(2, false);
-    RS_Spline spline(nullptr, d);
-
-    std::vector<RS_Vector> fps = {{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}};
-    spline.setFitPoints(fps);
-
-    const auto &cps = spline.getData().controlPoints;
-    REQUIRE(cps.size() == 3);
-    REQUIRE(cps[1].valid);
-    // Was the bug: interior CP left as RS_Vector(false) → (0,0).
-    REQUIRE(!compareVector(cps[1], RS_Vector(0, 0)));
-  }
-
-  // Degenerate inputs: degree higher than num-1.  Without the
-  // degree-clamping in setFitPoints, the basis-function loop indexes
-  // A[row][idx-1] past sys=num-2 and corrupts memory / segfaults.
-  SECTION("Cubic, 3 fit points (num == p) — degree clamped to 2") {
-    RS_SplineData d(3, false);
-    RS_Spline spline(nullptr, d);
-
-    std::vector<RS_Vector> fps = {{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}};
-    spline.setFitPoints(fps);
-
-    // Degree must have been lowered so the spline is well-formed.
-    REQUIRE(spline.getDegree() == 2);
-    const auto &cps = spline.getData().controlPoints;
-    REQUIRE(cps.size() == 3);
-    REQUIRE(compareVector(cps.front(), fps.front()));
-    REQUIRE(compareVector(cps.back(), fps.back()));
-    REQUIRE(cps[1].valid);
-    REQUIRE(!compareVector(cps[1], RS_Vector(0, 0)));
-  }
-
-  SECTION("Cubic, 2 fit points (num < p) — degree clamped to 1") {
-    RS_SplineData d(3, false);
-    RS_Spline spline(nullptr, d);
-
-    std::vector<RS_Vector> fps = {{0.0, 0.0}, {10.0, 5.0}};
-    spline.setFitPoints(fps);
-
-    REQUIRE(spline.getDegree() == 1);
-    const auto &cps = spline.getData().controlPoints;
-    REQUIRE(cps.size() == 2);
-    REQUIRE(compareVector(cps.front(), fps.front()));
-    REQUIRE(compareVector(cps.back(), fps.back()));
-  }
+    auto nonFiniteKnots = repeatedKnots;
+    nonFiniteKnots[4] = std::numeric_limits<double>::infinity();
+    spline.setKnotVector(nonFiniteKnots);
+    CHECK(spline.validate());
+    CHECK(spline.getData().knotslist == repeatedKnots);
 }
-
-// ---------------------------------------------------------------------------
-// Checked jet evaluation (tryEvaluateJet). Analytic fixtures are the oracle;
-// central differences are only a secondary check away from knots.
-// ---------------------------------------------------------------------------
-namespace {
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls,
-                     const std::vector<double>& knots, std::vector<double> weights = {}) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights = weights.empty() ? std::vector<double>(controls.size(), 1.0) : std::move(weights);
-    return RS_Spline(nullptr, data);
-}
-
-LC_CurveJet jetAt(const RS_Spline& spline, const double t,
-                  const LC_CurveEvaluationSide side = LC_CurveEvaluationSide::Interior) {
-    LC_CurveJet jet;
-    REQUIRE(spline.tryEvaluateJet(t, side, jet));
-    return jet;
-}
-
-// The cubic Bezier the review of the old evaluator used: it returned NaN
-// derivatives for it at every parameter.
-const std::vector<RS_Vector> g_bezier{{0.0, 0.0}, {1.0, 3.0}, {2.0, -3.0}, {3.0, 0.0}};
-
-RS_Vector bezierPoint(const double t) {
-    const double s = 1.0 - t;
-    return g_bezier[0] * (s * s * s) + g_bezier[1] * (3.0 * s * s * t) +
-           g_bezier[2] * (3.0 * s * t * t) + g_bezier[3] * (t * t * t);
-}
-RS_Vector bezierFirst(const double t) {
-    const double s = 1.0 - t;
-    return ((g_bezier[1] - g_bezier[0]) * (s * s) + (g_bezier[2] - g_bezier[1]) * (2.0 * s * t) +
-            (g_bezier[3] - g_bezier[2]) * (t * t)) * 3.0;
-}
-RS_Vector bezierSecond(const double t) {
-    return ((g_bezier[2] - g_bezier[1] * 2.0 + g_bezier[0]) * (1.0 - t) +
-            (g_bezier[3] - g_bezier[2] * 2.0 + g_bezier[1]) * t) * 6.0;
-}
-} // namespace
 
 TEST_CASE("RS_Spline::tryEvaluateJet matches a cubic Bezier exactly", "[spline][jet]") {
     const RS_Spline spline = makeSpline(3, g_bezier, {0, 0, 0, 0, 1, 1, 1, 1});
@@ -723,8 +1432,10 @@ TEST_CASE("RS_Spline::tryStroke bounds each chord by the second derivative", "[s
     polygon.controlPoints = {{0, 0}, {3, 1}, {5, -2}, {9, 4}};
     polygon.knotslist = {0, 0, 1, 2, 3, 3};
     polygon.weights.assign(4, 1.0);
-    std::vector<RS_Vector> vertices;
-    REQUIRE(RS_Spline(nullptr, polygon).tryStroke(1e-3, 100, vertices));
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(RS_Spline(nullptr, polygon).tryStroke(1e-3, 100, components));
+    REQUIRE(components.size() == 1);
+    const auto& vertices = components.front();
     REQUIRE(vertices.size() == 4);
     for (size_t i = 0; i < 4; ++i) {
         CHECK(vertices[i].distanceTo(polygon.controlPoints[i]) < 1e-12);
@@ -739,19 +1450,21 @@ TEST_CASE("RS_Spline::tryStroke bounds each chord by the second derivative", "[s
     parabola.weights.assign(3, 1.0);
     const RS_Spline arc(nullptr, parabola);
     const double tolerance = 1e-3;
-    REQUIRE(arc.tryStroke(tolerance, 1000, vertices));
-    CHECK(vertices.size() > 2);
-    for (size_t i = 1; i < vertices.size(); ++i) {
-        CHECK(std::abs(vertices[i].y - vertices[i].x * vertices[i].x) < 1e-12);
-        const double h = (vertices[i].x - vertices[i - 1].x) / 2.0; // in parameter
+    REQUIRE(arc.tryStroke(tolerance, 1000, components));
+    REQUIRE(components.size() == 1);
+    CHECK(components.front().size() > 2);
+    const auto& arcVertices = components.front();
+    for (size_t i = 1; i < arcVertices.size(); ++i) {
+        CHECK(std::abs(arcVertices[i].y - arcVertices[i].x * arcVertices[i].x) < 1e-12);
+        const double h = (arcVertices[i].x - arcVertices[i - 1].x) / 2.0; // in parameter
         CHECK(h * h <= tolerance);
     }
 
     // past the vertex limit, or with no usable tolerance: nothing
-    CHECK_FALSE(arc.tryStroke(tolerance, 3, vertices));
-    CHECK(vertices.empty());
-    CHECK_FALSE(arc.tryStroke(0.0, 1000, vertices));
-    CHECK_FALSE(arc.tryStroke(std::nan(""), 1000, vertices));
+    CHECK_FALSE(arc.tryStroke(tolerance, 3, components));
+    CHECK(components.empty());
+    CHECK_FALSE(arc.tryStroke(0.0, 1000, components));
+    CHECK_FALSE(arc.tryStroke(std::nan(""), 1000, components));
 }
 
 TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "[spline][jet][RS_Spline]") {
@@ -762,24 +1475,148 @@ TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "
     broken.weights.assign(4, 1.0);
     const RS_Spline spline(nullptr, broken);
     REQUIRE(spline.validate());
-    std::vector<RS_Vector> vertices;
-    REQUIRE(spline.tryStroke(1e-3, 100, vertices));
-    REQUIRE(vertices.size() == 4);
-    CHECK(vertices[1].distanceTo(RS_Vector{4, 0}) < 1e-12);
-    CHECK(vertices[2].distanceTo(RS_Vector{4, 3}) < 1e-12);
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(spline.tryStroke(1e-3, 100, components));
+    REQUIRE(components.size() == 2);
+    REQUIRE(components[0].size() == 2);
+    REQUIRE(components[1].size() == 2);
+    CHECK(components[0].back().distanceTo(RS_Vector{4, 0}) < 1e-12);
+    CHECK(components[1].front().distanceTo(RS_Vector{4, 3}) < 1e-12);
 }
 
-namespace {
-    // A Standard spline with a repeated inner knot where the periodic knot vector made from its knots
-    // ends: closing it gives two equal last knots, which validate() rejects.
-    RS_SplineData repeatedKnotSpline() {
-        RS_SplineData data(3, false);
-        data.type = RS_SplineData::SplineType::Standard;
-        data.controlPoints = {{0., 0.}, {10., 20.}, {20., -20.}, {30., 0.}, {40., 15.}, {50., -5.}};
-        data.weights.assign(data.controlPoints.size(), 1.);
-        data.knotslist = {0., 1., 2., 3., 4., 5., 5., 6., 7., 8.};
-        return data;
+TEST_CASE("RS_Spline stroke preserves sub-tolerance knot breaks", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    // A full-multiplicity interior knot joins two independently defined spans.
+    // Even a gap smaller than RS_TOLERANCE must not become a drawn chord.
+    for (const double gap : {5.0e-11, -5.0e-11}) {
+        RS_SplineData data(1, false);
+        data.controlPoints = {{0, 0}, {1, 0}, {1, gap}, {2, gap}};
+        data.knotslist = {0, 0, 1, 1, 2, 2};
+        data.weights = {1, 1, 1, 1};
+        RS_Spline spline(nullptr, data);
+        REQUIRE(spline.validate());
+        REQUIRE(spline.count() > 0);
+        for (const RS_Entity *segment : spline) {
+            REQUIRE(segment != nullptr);
+            const double startY = segment->getStartpoint().y;
+            const double endY = segment->getEndpoint().y;
+            CHECK(((startY == 0.0 && endY == 0.0) ||
+                   (startY == gap && endY == gap)));
+        }
+        std::vector<std::vector<RS_Vector>> components;
+        REQUIRE(spline.tryStroke(1e-4, 100, components));
+        REQUIRE(components.size() == 2);
+        CHECK(components[0].back().y == 0.0);
+        CHECK(components[1].front().y == gap);
+        CHECK_FALSE(spline.tryStroke(1e-4, 3, components));
+        CHECK(components.empty());
+
+        // Full multiplicity can also describe a continuous join, including
+        // when the adjacent endpoints are exactly equal.
+        data.controlPoints[2] = data.controlPoints[1];
+        RS_Spline continuous(nullptr, data);
+        REQUIRE(continuous.tryStroke(1e-4, 100, components));
+        REQUIRE(components.size() == 1);
     }
+}
+
+TEST_CASE("RS_Spline stroke distinguishes full-multiplicity rational joins", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    RS_SplineData data(2, false);
+    data.controlPoints = {{-1, 0}, {-0.5, 0}, {0, 0},
+                          {0, 5.0e-11}, {0.5, 5.0e-11}, {1, 5.0e-11}};
+    data.knotslist = {0, 0, 0, 1, 1, 1, 2, 2, 2};
+    data.weights = {1, 1, 1, 2, 2, 2};
+    std::vector<std::vector<RS_Vector>> components;
+    RS_Spline broken(nullptr, data);
+    REQUIRE(broken.validate());
+    REQUIRE(broken.tryStroke(1e-3, 1000, components));
+    REQUIRE(components.size() == 2);
+    CHECK(components[0].back().y == 0.0);
+    CHECK(components[1].front().y == 5.0e-11);
+
+    data.controlPoints[3] = data.controlPoints[2];
+    RS_Spline continuous(nullptr, data);
+    REQUIRE(continuous.tryStroke(1e-3, 1000, components));
+    CHECK(components.size() == 1);
+}
+
+TEST_CASE("RS_Spline stroke finds a later break", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    RS_SplineData data(2, false);
+    data.controlPoints = {{-2, 0}, {-1, 0}, {0, 0}, {1, 0},
+                          {1, 5.0e-11}, {2, 5.0e-11}, {3, 5.0e-11}};
+    data.knotslist = {0, 0, 0, 1, 2, 2, 2, 3, 3, 3};
+    data.weights = {1, 1, 1, 1, 2, 2, 2};
+    RS_Spline spline(nullptr, data);
+    REQUIRE(spline.validate());
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(spline.tryStroke(1e-3, 1000, components));
+    REQUIRE(components.size() == 2);
+    CHECK(components[0].back().x == 1.0);
+    CHECK(components[0].back().y == 0.0);
+    CHECK(components[1].front().x == 1.0);
+    CHECK(components[1].front().y == 5.0e-11);
+}
+
+TEST_CASE("RS_Spline display and hit testing preserve discontinuities",
+          "[spline][display-break][RS_Spline]") {
+    RS_SplineData broken(1, false);
+    broken.controlPoints = {{0, 0}, {4, 0}, {4, 3}, {8, 3}};
+    broken.knotslist = {0, 0, 1, 1, 2, 2};
+    broken.weights.assign(4, 1.0);
+    RS_Spline discontinuous(nullptr, broken);
+    REQUIRE(discontinuous.validate());
+
+    CHECK(discontinuous.count() == 32);
+    for (unsigned i = 0; i < discontinuous.count(); ++i) {
+        const RS_Entity* segment = discontinuous.entityAt(static_cast<int>(i));
+        REQUIRE(segment != nullptr);
+        const double startY = segment->getStartpoint().y;
+        const double endY = segment->getEndpoint().y;
+        CHECK(((std::abs(startY) < 1e-12 && std::abs(endY) < 1e-12) ||
+               (std::abs(startY - 3.0) < 1e-12 && std::abs(endY - 3.0) < 1e-12)));
+    }
+
+    double distance = 0.0;
+    const RS_Vector gapPoint = discontinuous.getNearestPointOnEntity({4, 1.5}, true, &distance);
+    CHECK(gapPoint.valid);
+    CHECK(distance == Approx(1.5).margin(1e-12));
+
+    RS_SplineData continuous(1, false);
+    continuous.controlPoints = {{0, 0}, {4, 0}, {4, 0}, {8, 0}};
+    continuous.knotslist = {0, 0, 1, 1, 2, 2};
+    continuous.weights.assign(4, 1.0);
+    RS_Spline repeated(nullptr, continuous);
+    REQUIRE(repeated.validate());
+    CHECK(repeated.count() == 32);
+    for (unsigned i = 0; i < repeated.count(); ++i) {
+        const RS_Entity* segment = repeated.entityAt(static_cast<int>(i));
+        REQUIRE(segment != nullptr);
+        CHECK(std::abs(segment->getStartpoint().y) < 1e-12);
+        CHECK(std::abs(segment->getEndpoint().y) < 1e-12);
+    }
+
+    const std::unique_ptr<RS_Spline> closed = makeCubic(true);
+    REQUIRE(closed->validate());
+    REQUIRE(closed->count() > 0);
+    CHECK(closed->entityAt(0)->getStartpoint().distanceTo(
+              closed->entityAt(static_cast<int>(closed->count() - 1))->getEndpoint()) < 1e-8);
+}
+
+TEST_CASE("RS_Spline display component budget is bounded",
+          "[spline][display-break][RS_Spline]") {
+    RS_Spline atLimit(nullptr, disconnectedLineComponents(4096));
+    REQUIRE(atLimit.validate());
+    CHECK(atLimit.count() == 4096);
+    const auto atLimitBound = RS_Spline::displayEntityUpperBound(atLimit.getData());
+    REQUIRE(atLimitBound.has_value());
+    CHECK(*atLimitBound >= atLimit.count());
+
+    RS_Spline overLimit(nullptr, disconnectedLineComponents(4097));
+    REQUIRE(overLimit.validate());
+    CHECK(overLimit.count() == 0);
+    const auto overLimitBound = RS_Spline::displayEntityUpperBound(overLimit.getData());
+    REQUIRE(overLimitBound.has_value());
+    CHECK(*overLimitBound >= overLimit.count());
+    CHECK_FALSE(overLimit.getNearestPointOnEntity({4, 1.5}, true).valid);
 }
 
 TEST_CASE("RS_Spline stays drawn when a type change would make it invalid", "[RS_Spline]")
@@ -821,4 +1658,204 @@ TEST_CASE("RS_Spline keeps its type when the data cannot be converted", "[RS_Spl
     CHECK(spline.getData().type == RS_SplineData::SplineType::Standard);
     CHECK_FALSE(spline.isClosed());
     CHECK(spline.getData().controlPoints.size() == data.controlPoints.size());
+}
+
+TEST_CASE("RS_Vector mirror degenerate sentinels are isolated per thread",
+          "[RS_Spline][mirror]") {
+    std::mutex callMutex;
+    std::mutex stateMutex;
+    std::condition_variable stateChanged;
+    const RS_Vector* results[2] = {nullptr, nullptr};
+    int ready = 0;
+    bool release = false;
+
+    const auto mirrorDegenerateAxis = [&](const size_t index) {
+        RS_Vector point{3.0, 4.0};
+        {
+            // Serialize the calls so the pre-fix shared static is not raced;
+            // the returned objects remain alive while the main thread checks
+            // whether each thread received its own sentinel.
+            std::lock_guard<std::mutex> callLock(callMutex);
+            results[index] = &point.mirror({0.0, 0.0}, {0.0, 0.0});
+        }
+        std::unique_lock<std::mutex> stateLock(stateMutex);
+        ++ready;
+        stateChanged.notify_all();
+        stateChanged.wait(stateLock, [&] { return release; });
+    };
+
+    std::thread first(mirrorDegenerateAxis, 0);
+    std::thread second(mirrorDegenerateAxis, 1);
+    {
+        std::unique_lock<std::mutex> stateLock(stateMutex);
+        stateChanged.wait(stateLock, [&] { return ready == 2; });
+        CHECK(results[0] != nullptr);
+        CHECK(results[1] != nullptr);
+        CHECK(results[0] != results[1]);
+        if (results[0] != nullptr) CHECK_FALSE(results[0]->valid);
+        if (results[1] != nullptr) CHECK_FALSE(results[1]->valid);
+        release = true;
+        stateChanged.notify_all();
+    }
+    first.join();
+    second.join();
+}
+
+TEST_CASE("Wrapped spline construction preserves mismatched weight data without wrapping",
+          "[RS_Spline][wrapped][malformed-weights]") {
+    const RS_SplineData wrapped = makeCanonicalWrappedData();
+    RS_SplineData unwrapped = wrapped;
+    unwrapped.controlPoints.resize(unwrapped.controlPoints.size() - unwrapped.degree);
+    unwrapped.weights.resize(unwrapped.weights.size() - unwrapped.degree);
+    unwrapped.knotslist.resize(unwrapped.controlPoints.size() + unwrapped.degree + 1);
+
+    for (const RS_SplineData& base : {wrapped, unwrapped}) {
+        for (int variant = 0; variant != 3; ++variant) {
+            RS_SplineData malformed = base;
+            if (variant == 0) malformed.weights.clear();
+            if (variant == 1) malformed.weights.pop_back();
+            if (variant == 2) malformed.weights.push_back(1.0);
+
+            RS_Spline spline(nullptr, malformed);
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            CHECK_FALSE(spline.validate());
+            CHECK_FALSE(spline.hasWrappedControlPoints());
+            CHECK(spline.getUnwrappedWeights().empty());
+            CHECK(spline.getWeights().empty());
+            CHECK(spline.count() == 0);
+            spline.addWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            spline.removeWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            spline.updateControlAndWeightWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            RS_SplineData direct = malformed;
+            LC_SplineHelper::addWrapping(direct);
+            CHECK(sameSplineDataBits(direct, malformed));
+        }
+    }
+
+    RS_Spline alreadyWrapped(nullptr, wrapped);
+    REQUIRE(alreadyWrapped.validate());
+    CHECK(sameSplineDataBits(alreadyWrapped.getData(), wrapped));
+    RS_Spline newlyWrapped(nullptr, unwrapped);
+    REQUIRE(newlyWrapped.validate());
+    CHECK(newlyWrapped.hasWrappedControlPoints());
+    CHECK(newlyWrapped.getUnwrappedWeights() == unwrapped.weights);
+
+    RS_SplineData extreme = unwrapped;
+    extreme.degree = std::numeric_limits<decltype(extreme.degree)>::max();
+    const RS_SplineData before = extreme;
+    LC_SplineHelper::addWrapping(extreme);
+    CHECK(sameSplineDataBits(extreme, before));
+    RS_Spline extremeSpline(nullptr, extreme);
+    CHECK(sameSplineDataBits(extremeSpline.getData(), before));
+    CHECK_FALSE(extremeSpline.validate());
+}
+
+TEST_CASE("RS_Spline uniform weight scaling preserves analytic jet and product bounds",
+          "[RS_Spline][bounds][weight-products]") {
+  // This Bezier curve is exactly C(t) = (3t, 3t^2). Its first three
+  // derivatives and both offset-product quantities below are independent of
+  // the spline evaluator and of a common positive scaling of all weights.
+  for (const double weight : {1e-100, 0.5, 1.0, 2.0, 1e100}) {
+    INFO("uniform weight=" << weight);
+    RS_SplineData data{3, false};
+    data.controlPoints = {{0,0}, {1,0}, {2,1}, {3,3}};
+    data.knotslist = {0,0,0,0,1,1,1,1};
+    data.weights = {weight, weight, weight, weight};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    LC_CurveJetBounds bounds;
+    REQUIRE(spline.tryBoundJet(0.25, 0.75, bounds, true));
+    REQUIRE(bounds.speedSquaredProduct.isPositive());
+    REQUIRE(bounds.crossProduct.isPositive());
+    for (const double t : {0.25, 0.5, 0.75}) {
+      INFO("t=" << t);
+      CHECK(bounds.x.contains(3.0 * t));
+      CHECK(bounds.y.contains(3.0 * t * t));
+      CHECK(bounds.dx.contains(3.0));
+      CHECK(bounds.dy.contains(6.0 * t));
+      CHECK(bounds.ddx.contains(0.0));
+      CHECK(bounds.ddy.contains(6.0));
+      CHECK(bounds.dddx.contains(0.0));
+      CHECK(bounds.dddy.contains(0.0));
+      const double speedSquared = 9.0 + 36.0 * t * t;
+      CHECK(bounds.speedSquaredProduct.contains(speedSquared));
+      CHECK(bounds.crossProduct.contains(18.0));
+      CHECK(bounds.speedSquared().contains(speedSquared));
+      CHECK(bounds.cross().contains(18.0));
+    }
+  }
+}
+
+TEST_CASE("RS_Spline bounds include retained visible display and control net",
+          "[RS_Spline][bounds][cached-display]") {
+  RS_SplineData data{2, false};
+  data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+  data.knotslist = {0, 0, 0, 1, 1, 1};
+  data.weights = {1, 1, 1};
+  RS_EntityContainer parent(nullptr);
+  auto* spline = new RS_Spline(&parent, data);
+  parent.addEntity(spline);
+  spline->clear();
+  auto* visible = new RS_Line(spline, {40, 50}, {42, 51});
+  spline->addEntity(visible);
+  auto* hidden = new RS_Line(spline, {-500, -500}, {-400, -400});
+  hidden->setVisible(false);
+  spline->addEntity(hidden);
+  parent.calculateBorders();
+  CHECK(spline->getMin().distanceTo({1, 2}) < 1e-12);
+  CHECK(spline->getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(parent.getMin().distanceTo({1, 2}) < 1e-12);
+  CHECK(parent.getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(spline->entityAt(0) == visible);
+  CHECK(spline->entityAt(1) == hidden);
+
+  // A temporarily empty net can still retain visible drawing children.
+  spline->getData().controlPoints.clear();
+  parent.calculateBorders();
+  CHECK(spline->getMin().distanceTo({40, 50}) < 1e-12);
+  CHECK(spline->getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(parent.getMin().distanceTo({40, 50}) < 1e-12);
+  CHECK(parent.getMax().distanceTo({42, 51}) < 1e-12);
+}
+
+TEST_CASE("Spline bounds avoid stale detached layers and respect attached frozen layers",
+          "[RS_Spline][bounds][cached-display][layer]") {
+  RS_SplineData data{2, false};
+  data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+  data.knotslist = {0, 0, 0, 1, 1, 1};
+  data.weights = {1, 1, 1};
+  SECTION("a detached retained line may hold a stale layer pointer") {
+    RS_Spline spline(nullptr, data);
+    spline.clear();
+    auto* line = new RS_Line(&spline, {40, 50}, {42, 51});
+    auto layer = std::make_unique<RS_Layer>("temporary");
+    line->setLayer(layer.get());
+    spline.addEntity(line);
+    layer.reset();
+    spline.calculateBorders();
+    CHECK(spline.getMin().distanceTo({1, 2}) < 1e-12);
+    CHECK(spline.getMax().distanceTo({42, 51}) < 1e-12);
+    // Do not leave a dangling pointer for unrelated destructor behavior.
+    line->setLayer(nullptr);
+  }
+  SECTION("a line on a frozen layer in a graphic is excluded") {
+    REQUIRE(lc::test::ensureSettings());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* layer = new RS_Layer("frozen");
+    graphic.addLayer(layer);
+    layer->freeze(true);
+    auto* spline = new RS_Spline(&graphic, data);
+    graphic.addEntity(spline);
+    spline->clear();
+    auto* line = new RS_Line(spline, {40, 50}, {42, 51});
+    line->setLayer(layer);
+    spline->addEntity(line);
+    spline->calculateBorders();
+    CHECK(spline->getMin().distanceTo({1, 2}) < 1e-12);
+    CHECK(spline->getMax().distanceTo({4, 4}) < 1e-12);
+  }
 }

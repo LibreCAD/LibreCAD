@@ -28,6 +28,10 @@
 #ifndef RS_PREVIEW_H
 #define RS_PREVIEW_H
 
+#include <functional>
+#include <memory>
+#include <vector>
+
 #include "rs_document.h"
 #include "rs_entitycontainer.h"
 #include "rs_layerlist.h"
@@ -55,10 +59,17 @@ public:
 class RS_Preview : public LC_PreviewDocument {
 public:
     RS_Preview(RS_EntityContainer* parent, LC_GraphicViewport* viewport);
+    ~RS_Preview() override;
+    void calculateBorders() override;
     RS2::EntityType rtti() const override{
         return RS2::EntityPreview;
     }
     void addEntity(const RS_Entity* entity) override;
+    // The caller owns the prepared roots up to a successful append.
+    // Guides are consumed on both paths. Existing snap guides survive.
+    [[nodiscard]] bool appendPrepared(const QList<RS_Entity*>& roots,
+                                      std::vector<std::unique_ptr<RS_Entity>> guides,
+                                      const std::function<bool()>& stillCurrent);
     void calcRectCorners(const RS_Vector& worldCorner1, const RS_Vector& worldCorner3, RS_Vector& worldCorner2,
                          RS_Vector& worldCorner4) const;
     void addAllFrom(RS_EntityContainer& container, LC_GraphicViewport* view);
@@ -75,6 +86,7 @@ public:
     int getMaxAllowedEntities() const;
 
 private:
+    std::uint64_t m_preparedRevision = 0;
     unsigned int m_maxEntities {0};
     QList<RS_Entity*> m_referenceEntities;
     LC_GraphicViewport* m_viewport {nullptr};

@@ -1,180 +1,167 @@
-/*******************************************************************************
- *
- This file is part of the LibreCAD project, a 2D CAD program
+/* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
+// Parametric curve intersections: broad phase, contacts and offset topology.
 
- Copyright (C) 2026 LibreCAD.org
+#include "lc_parametriccurveintersection_fixture.h"
 
- This program is free software; you can redistribute it and/or
- modify it under the terms of the GNU General Public License
- as published by the Free Software Foundation; either version 2
- of the License, or (at your option) any later version.
-
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
-
- You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
- ******************************************************************************/
-
-// Parameter-pair intersections of parametric branches, and noded offsets (T1).
-
-#include <catch2/catch_approx.hpp>
-#include <catch2/catch_test_macros.hpp>
-
-#include <algorithm>
-#include <cmath>
-#include <memory>
-#include <vector>
-
-#include "lc_curveoffset.h"
-#include "lc_parametriccurveintersection.h"
-#include "rs_spline.h"
-
-using Catch::Approx;
-using Kind = LC_ParametricIntersection::Kind;
-
-namespace {
-
-RS_Spline makeSpline(const size_t degree, const std::vector<RS_Vector>& controls, const std::vector<double>& knots) {
-    RS_SplineData data(static_cast<int>(degree), false);
-    data.controlPoints = controls;
-    data.knotslist = knots;
-    data.weights.assign(controls.size(), 1.0);
-    return RS_Spline(nullptr, data);
-}
-
-RS_Spline line(const RS_Vector& a, const RS_Vector& b) {
-    return makeSpline(1, {a, b}, {0, 0, 1, 1});
-}
-
-/**
- * How many piece ends of the output lie at @p p: an entity's own ends, and
- * twice every joint inside a spline that is one chain of pieces, where one
- * piece ends and the next starts (every control point of a degree-1 spline,
- * every third of a cubic one with triple knots).
- */
-size_t endsAt(const std::vector<std::unique_ptr<RS_Entity>>& entities, const RS_Vector& p) {
-    size_t ends = 0;
-    for (const std::unique_ptr<RS_Entity>& e : entities) {
-        ends += (e->getStartpoint() == p) ? 1 : 0;
-        ends += (e->getEndpoint() == p) ? 1 : 0;
-        if (const auto* spline = dynamic_cast<const RS_Spline*>(e.get())) {
-            const std::vector<RS_Vector>& c = spline->getData().controlPoints;
-            const size_t step = static_cast<size_t>(spline->getDegree());
-            for (size_t k = step; k + step < c.size(); k += step) {
-                ends += (c[k] == p) ? 2 : 0;
-            }
-        }
-    }
-    return ends;
-}
-
-/** Each spline one branch, each of its knot spans one segment. */
-class SplineCurves final : public LC_ParametricCurves {
-public:
-    explicit SplineCurves(std::vector<const RS_Spline*> splines) : m_splines{std::move(splines)} {
-        for (size_t b = 0; b < m_splines.size(); ++b) {
-            const std::vector<double> breaks = m_splines[b]->getBreakParameters();
-            for (size_t i = 0; i + 1 < breaks.size(); ++i) {
-                m_segments.push_back({b, breaks[i], breaks[i + 1]});
-            }
-        }
-    }
-
-    const std::vector<LC_ParametricSegment>& segments() const override {
-        return m_segments;
-    }
-
-    std::size_t branchCount() const override {
-        return m_splines.size();
-    }
-
-    std::ptrdiff_t next(const std::size_t branch) const override {
-        return m_splines[branch]->isClosed() ? static_cast<std::ptrdiff_t>(branch) : -1;
-    }
-
-    bool evaluate(const std::size_t segment, const double t, RS_Vector& point, RS_Vector& derivative) const override {
-        const LC_ParametricSegment& s = m_segments[segment];
-        const LC_CurveEvaluationSide side = (t == s.t0)   ? LC_CurveEvaluationSide::Right
-                                            : (t == s.t1) ? LC_CurveEvaluationSide::Left
-                                                          : LC_CurveEvaluationSide::Interior;
-        LC_CurveJet jet;
-        if (!m_splines[s.branch]->tryEvaluateJet(t, side, jet)) {
-            return false;
-        }
-        point = jet.point;
-        derivative = jet.first;
-        return true;
-    }
-
-    bool bound(const std::size_t segment, const double a, const double b, LC_Interval& x, LC_Interval& y,
-               LC_Interval& dx, LC_Interval& dy) const override {
-        LC_CurveJetBounds bounds;
-        if (!m_splines[m_segments[segment].branch]->tryBoundJet(a, b, bounds)) {
-            return false;
-        }
-        x = bounds.x;
-        y = bounds.y;
-        dx = bounds.dx;
-        dy = bounds.dy;
-        return true;
-    }
-
-private:
-    std::vector<const RS_Spline*> m_splines;
-    std::vector<LC_ParametricSegment> m_segments;
-};
-
-LC_IntersectionResult intersect(std::vector<const RS_Spline*> splines, const double tolerance = 1e-9) {
+TEST_CASE("Intersection work is reported for invalid input and leaf or topology refusals",
+          "[lc-offsetcurve][geometry][intersection-budget][curve-offset][topology]") {
+    const RS_Spline a = line({0, 0}, {4, 0});
+    const RS_Spline overlapping = line({2, 0}, {6, 0});
     LC_IntersectionOptions options;
-    options.tolerance = tolerance;
-    return findIntersections(SplineCurves{std::move(splines)}, options);
-}
+    options.tolerance = 1e-9;
 
-/** Crossings of polylines through dense samples of each spline: an independent count. */
-size_t sampledCrossings(const std::vector<const RS_Spline*>& splines) {
-    std::vector<std::vector<RS_Vector>> polylines;
-    for (const RS_Spline* s : splines) {
-        double t0 = 0.0;
-        double t1 = 0.0;
-        REQUIRE(s->getParameterDomain(t0, t1));
-        std::vector<RS_Vector> points;
-        for (int i = 0; i <= 1000; ++i) {
-            points.push_back(s->getPointAt(t0 + (t1 - t0) * i / 1000.0));
+    SECTION("Invalid tolerance and empty input consume no work") {
+        for (const double tolerance : {0.0, -1.0, std::numeric_limits<double>::infinity(),
+                                       std::numeric_limits<double>::quiet_NaN()}) {
+            options.tolerance = tolerance;
+            const LC_IntersectionResult invalid = findIntersections(SplineCurves{{&a}}, options);
+            REQUIRE(invalid.status == LC_IntersectionStatus::InvalidInput);
+            checkWork(invalid, options);
+            CHECK(invalid.work.totalBoxPairs == 0);
+            CHECK(invalid.work.generatedLeaves == 0);
+            CHECK(invalid.intersections.empty());
         }
-        polylines.push_back(points);
+        options.tolerance = 1e-9;
+        const LC_IntersectionResult empty = findIntersections(SplineCurves{std::vector<const RS_Spline*>{}}, options);
+        REQUIRE(empty.status == LC_IntersectionStatus::InvalidInput);
+        checkWork(empty, options);
+        CHECK(empty.work.totalBoxPairs == 0);
+        CHECK(empty.work.generatedLeaves == 0);
+        CHECK(empty.intersections.empty());
     }
-    auto cross = [](const RS_Vector& a, const RS_Vector& b) { return a.x * b.y - a.y * b.x; };
-    size_t count = 0;
-    for (size_t p = 0; p < polylines.size(); ++p) {
-        for (size_t q = p; q < polylines.size(); ++q) {
-            for (size_t i = 0; i + 1 < polylines[p].size(); ++i) {
-                for (size_t j = (p == q) ? i + 2 : 0; j + 1 < polylines[q].size(); ++j) {
-                    if (p == q && splines[p]->isClosed() && i == 0 && j + 2 == polylines[q].size()) {
-                        continue; // the seam joins them
-                    }
-                    const RS_Vector a = polylines[p][i];
-                    const RS_Vector r = polylines[p][i + 1] - a;
-                    const RS_Vector c = polylines[q][j];
-                    const RS_Vector s = polylines[q][j + 1] - c;
-                    const double d = cross(r, s);
-                    if (d == 0.0) {
-                        continue;
-                    }
-                    const double u = cross(c - a, s) / d;
-                    const double v = cross(c - a, r) / d;
-                    count += (u >= 0.0 && u < 1.0 && v >= 0.0 && v < 1.0) ? 1 : 0;
-                }
-            }
+
+    SECTION("A leaf cap reports the generated prefix without any pair work") {
+        for (const std::size_t cap : {0u, 1u}) {
+            CAPTURE(cap);
+            options.maxLeaves = cap;
+            const LC_IntersectionResult refused = findIntersections(SplineCurves{{&a, &overlapping}}, options);
+            REQUIRE(refused.status == LC_IntersectionStatus::LimitExceeded);
+            checkWork(refused, options);
+            CHECK(refused.work.generatedLeaves == cap);
+            CHECK(refused.work.totalBoxPairs == 0);
+            CHECK(refused.intersections.empty());
         }
     }
-    return count;
+
+    SECTION("An unresolvable leaf reports no generated leaves or pair work") {
+        const RS_Spline loop = makeSpline(3, {{0, 0}, {15, 10}, {-5, 10}, {10, 0}},
+                                         {0, 0, 0, 0, 1, 1, 1, 1});
+        options.maxLeafDepth = 0;
+        const LC_IntersectionResult ambiguous = findIntersections(SplineCurves{{&loop}}, options);
+        REQUIRE(ambiguous.status == LC_IntersectionStatus::AmbiguousTopology);
+        checkWork(ambiguous, options);
+        CHECK(ambiguous.work.generatedLeaves == 0);
+        CHECK(ambiguous.work.totalBoxPairs == 0);
+        CHECK(ambiguous.intersections.empty());
+    }
+
+    SECTION("An ambiguous contact reports both phases of pair work") {
+        options.maxDepth = 0;
+        const LC_IntersectionResult ambiguous = findIntersections(SplineCurves{{&a, &overlapping}}, options);
+        REQUIRE(ambiguous.status == LC_IntersectionStatus::AmbiguousTopology);
+        checkWork(ambiguous, options);
+        CHECK(ambiguous.work.generatedLeaves == 2);
+        CHECK(ambiguous.work.candidateBoxPairs == 1);
+        CHECK(ambiguous.work.refinementBoxPairs == 1);
+        CHECK(ambiguous.work.totalBoxPairs == 2);
+        CHECK(ambiguous.intersections.empty());
+    }
 }
 
-} // namespace
+TEST_CASE("Contact classification refuses an underflowed initial probe step",
+          "[lc-offsetcurve][geometry][intersection-progress][curve-offset][topology]") {
+    const double scale = 1e200;
+    const RS_Vector direction{scale, scale};
+    const AnalyticLines curves{{scale, 0.0}, direction};
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-200;
+    options.maxDepth = 0;
+    REQUIRE(std::isfinite(direction.magnitude()));
+    REQUIRE(8.0 * options.tolerance / direction.magnitude() == 0.0);
+
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    REQUIRE(result.status == LC_IntersectionStatus::AmbiguousTopology);
+    CHECK(result.intersections.empty());
+    CHECK(result.work.refinementBoxPairs == 1);
+    checkWork(result, options);
+}
+
+TEST_CASE("Contact classification refuses a nonfinite speed with finite derivative components",
+          "[lc-offsetcurve][geometry][intersection-progress][curve-offset][topology]") {
+    const double scale = 1.4e308;
+    const RS_Vector direction{scale, scale};
+    const AnalyticLines curves{{scale, 0.0}, direction};
+    LC_IntersectionOptions options;
+    options.tolerance = 1.0;
+    options.maxDepth = 0;
+    REQUIRE(std::isfinite(direction.x));
+    REQUIRE(std::isfinite(direction.y));
+    REQUIRE_FALSE(std::isfinite(direction.magnitude()));
+
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    REQUIRE(result.status == LC_IntersectionStatus::AmbiguousTopology);
+    CHECK(result.intersections.empty());
+    CHECK(result.work.refinementBoxPairs == 1);
+    checkWork(result, options);
+}
+
+TEST_CASE("Contact classification refuses an overflowed initial probe step",
+          "[lc-offsetcurve][geometry][intersection-progress][curve-offset][topology]") {
+    const double scale = 1e308;
+    const RS_Vector direction{0.0, scale};
+    const AnalyticLines curves{{scale, 0.0}, direction};
+    LC_IntersectionOptions options;
+    options.tolerance = 3e307;
+    options.maxDepth = 0;
+    REQUIRE(std::isfinite(direction.magnitude()));
+    REQUIRE_FALSE(std::isfinite(8.0 * options.tolerance / direction.magnitude()));
+    REQUIRE(RS_Vector(-0.5 * scale, 0.0).distanceTo({0.0, -0.5 * scale}) > options.tolerance);
+
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    REQUIRE(result.status == LC_IntersectionStatus::AmbiguousTopology);
+    CHECK(result.intersections.empty());
+    CHECK(result.work.refinementBoxPairs == 1);
+    checkWork(result, options);
+}
+
+TEST_CASE("Positive contact probe steps grow through rounded parameters to a shallow crossing",
+          "[lc-offsetcurve][geometry][intersection-progress][curve-offset][topology]") {
+    const double t0 = 1e16;
+    const double t1 = t0 + 16.0;
+    const double middle = t0 + 8.0;
+    const RS_Vector direction{1.0, 1e-14};
+    const AnalyticLines curves{{1.0, 0.0}, direction, t0, t1};
+    LC_IntersectionOptions options;
+    options.maxDepth = 0;
+    for (const double tolerance : {1e-16, std::numeric_limits<double>::denorm_min()}) {
+        CAPTURE(tolerance);
+        options.tolerance = tolerance;
+        const double step = 8.0 * tolerance / direction.magnitude();
+        REQUIRE(std::isfinite(step));
+        REQUIRE(step > 0.0);
+        REQUIRE(middle + step == middle);
+        REQUIRE(middle - step == middle);
+        REQUIRE(8.0 * direction.y > tolerance);
+
+        const LC_IntersectionResult result = findIntersections(curves, options);
+        REQUIRE(result.status == LC_IntersectionStatus::Ok);
+        REQUIRE(result.intersections.size() == 1);
+        checkWork(result, options);
+        CHECK(result.work.refinementBoxPairs == 1);
+        const LC_ParametricIntersection& contact = result.intersections.front();
+        CHECK(contact.kind == Kind::Transverse);
+        CHECK(contact.branchA == 0);
+        CHECK(contact.branchB == 1);
+        CHECK(contact.parameterA == middle);
+        CHECK(contact.parameterB == middle);
+        CHECK(contact.parameterA > t0);
+        CHECK(contact.parameterA < t1);
+        CHECK(contact.parameterB > t0);
+        CHECK(contact.parameterB < t1);
+        CHECK(contact.point.x == 0.0);
+        CHECK(contact.point.y == 0.0);
+    }
+}
 
 TEST_CASE("A loop crosses itself once, found as two occurrences on one branch", "[curve-offset][topology]") {
     const RS_Spline loop = makeSpline(3, {{0, 0}, {15, 10}, {-5, 10}, {10, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
@@ -294,6 +281,164 @@ TEST_CASE("A branch that turns back along itself at a corner does not cross itse
     CHECK(open.intersections.empty());
 }
 
+TEST_CASE("Strict output topology does not prune sub-tolerance self-crossings",
+          "[curve-offset][topology][precision]") {
+    constexpr double origin = 1e6;
+    constexpr double extent = 1e-7;
+    const std::array<RS_Vector, 5> points{{{origin, origin},
+                                           {origin + extent, origin + extent},
+                                           {origin, origin + extent},
+                                           {origin + extent, origin},
+                                           {origin, origin}}};
+    std::vector<PolynomialPiece> pieces;
+    pieces.reserve(points.size() - 1);
+    for (std::size_t i = 0; i + 1 < points.size(); ++i) {
+        const RS_Vector direction = points[i + 1] - points[i];
+        const double t0 = static_cast<double>(i);
+        const RS_Vector intercept = points[i] - direction * t0;
+        pieces.push_back(polynomialLine(0, intercept, direction, t0, t0 + 1.0));
+    }
+    CertifiedPolynomials curves{std::move(pieces), 1};
+    curves.closed = true;
+
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-6;
+    const LC_IntersectionResult approximate = findIntersections(curves, options);
+    REQUIRE(approximate.status == LC_IntersectionStatus::Ok);
+    CHECK(approximate.intersections.empty());
+
+    options.allowSubToleranceSelfLoops = false;
+    const LC_IntersectionResult strict = findIntersections(curves, options);
+    CAPTURE(strict.status, strict.intersections.size(), strict.work.totalBoxPairs,
+            strict.work.deepestPairRefinement, strict.work.bvhLeafCandidates,
+            strict.work.bvhMonotonePathPrunes, strict.work.bvhDisjointPairs);
+    const bool crossingWasNotSilentlyPruned =
+        strict.status != LC_IntersectionStatus::Ok || !strict.intersections.empty();
+    CHECK(crossingWasNotSilentlyPruned);
+}
+
+TEST_CASE("Strict topology detects a sub-tolerance crossing on one segment",
+          "[curve-offset][topology][precision]") {
+    constexpr double origin = 1e6;
+    constexpr double scale = 1e-7;
+    // x(t) = (t - 1/4)(t - 3/4), y(t) = (t - 1/2)x(t).
+    // The distinct parameters 1/4 and 3/4 meet with different tangents.
+    CertifiedPolynomials curves{{{{0, 0, 1},
+                                   {origin + .1875 * scale, -scale, scale, 0},
+                                   {origin - .09375 * scale, .6875 * scale, -1.5 * scale, scale}}}};
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-6;
+    options.allowSubToleranceSelfLoops = false;
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    CAPTURE(result.status, result.intersections.size(), result.work.totalBoxPairs);
+    CHECK((result.status != LC_IntersectionStatus::Ok || !result.intersections.empty()));
+
+    CertifiedPolynomials monotone{{polynomialLine(0, {origin, origin}, {scale, scale})}};
+    const LC_IntersectionResult control = findIntersections(monotone, options);
+    CHECK(control.status == LC_IntersectionStatus::Ok);
+    CHECK(control.intersections.empty());
+}
+
+TEST_CASE("Strict topology checks crossings across ordered piece ranges",
+          "[curve-offset][topology][precision]") {
+    // The first and third pieces cross at parameters .2 and 2.21. The middle
+    // piece turns back outside the corresponding local-parameter interval.
+    CertifiedPolynomials curves{{
+        {{0, 0, 1}, {0, 1, 0, 0}, {0, 0, 0, 0}},
+        {{0, 1, 2}, {-2.22, 5.44, -2.22, 0}, {.21, -.21, 0, 0}},
+        {{0, 2, 3}, {-4.22, 2, 0, 0}, {-2.21, 1, 0, 0}}}};
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-6;
+    options.allowSubToleranceSelfLoops = false;
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    CAPTURE(result.status, result.intersections.size(), result.work.totalBoxPairs);
+    CHECK(result.status != LC_IntersectionStatus::InvalidInput);
+    CHECK((result.status != LC_IntersectionStatus::Ok || !result.intersections.empty()));
+}
+
+TEST_CASE("Strict topology does not hide a crossing near a join",
+          "[curve-offset][topology][precision]") {
+    constexpr double origin = 1e6;
+    constexpr double scale = 0x1p-33; // One double ULP at origin.
+    // The two quadratic arcs share their endpoint and cross again at t=.2, u=.8.
+    CertifiedPolynomials curves{{
+        {{0, 0, 1}, {origin + 12 * scale, -22 * scale, 0, 0},
+         {origin - 2 * scale, 12 * scale, -10 * scale, 0}},
+        {{0, 1, 2}, {origin - 32 * scale, 22 * scale, 0, 0},
+         {origin + 18 * scale, -28 * scale, 10 * scale, 0}}}};
+    RS_Vector end, endDerivative, start, startDerivative;
+    REQUIRE(curves.evaluate(0, 1, end, endDerivative));
+    REQUIRE(curves.evaluate(1, 1, start, startDerivative));
+    REQUIRE(end.x == start.x);
+    REQUIRE(end.y == start.y);
+    // Compare y at equal x using the stored double coefficients, in wide arithmetic.
+    const auto difference = [&](const long double t) {
+        const long double x0 = static_cast<double>(origin + 12 * scale);
+        const long double x1 = static_cast<double>(origin - 32 * scale);
+        const long double y0 = static_cast<double>(origin - 2 * scale);
+        const long double y1 = static_cast<double>(origin + 18 * scale);
+        const long double s = scale;
+        const long double u = (x0 - x1 - 22 * s * t) / (22 * s);
+        return (y0 - y1) + 12 * s * t - 10 * s * t * t + 28 * s * u - 10 * s * u * u;
+    };
+    CHECK(difference(.1L) < 0);
+    CHECK(difference(.3L) > 0);
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-6;
+    options.allowSubToleranceSelfLoops = false;
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    CAPTURE(result.status, result.intersections.size(), result.work.totalBoxPairs);
+    CHECK(result.status != LC_IntersectionStatus::InvalidInput);
+    checkWork(result, options);
+    const bool crossingReported = std::any_of(result.intersections.begin(), result.intersections.end(),
+        [](const auto& crossing) { return crossing.point.x > origin + 4 * scale; });
+    CHECK((result.status != LC_IntersectionStatus::Ok || crossingReported));
+
+    CertifiedPolynomials corner{{polynomialLine(0, {origin, origin}, {1, 0}, 0, 1),
+                                  polynomialLine(0, {origin + 1, origin - 1}, {0, 1}, 1, 2)}};
+    const LC_IntersectionResult control = findIntersections(corner, options);
+    CHECK(control.status == LC_IntersectionStatus::Ok);
+    CHECK(control.intersections.empty());
+
+    // At equal x the first arc is above the second by 8 * scale * (1 - t^2),
+    // so they meet only at the common endpoint.
+    CertifiedPolynomials separated{{
+        {{0, 0, 1}, {origin + 12 * scale, -22 * scale, 0, 0},
+         {origin - 2 * scale, 12 * scale, -10 * scale, 0}},
+        {{0, 1, 2}, {origin - 32 * scale, 22 * scale, 0, 0},
+         {origin + 6 * scale, -4 * scale, -2 * scale, 0}}}};
+    const LC_IntersectionResult separatedResult = findIntersections(separated, options);
+    CAPTURE(separatedResult.status, separatedResult.work.totalBoxPairs);
+    CHECK(separatedResult.status == LC_IntersectionStatus::Ok);
+    CHECK(separatedResult.intersections.empty());
+}
+
+TEST_CASE("Strict topology checks connected branch tails for another crossing",
+          "[curve-offset][topology][precision]") {
+    constexpr double origin = 1e6;
+    constexpr double scale = 0x1p-33;
+    CertifiedPolynomials curves{{
+        {{0, 0, 1}, {origin + 12 * scale, -22 * scale, 0, 0},
+         {origin - 2 * scale, 12 * scale, -10 * scale, 0}},
+        {{1, 0, 1}, {origin - 10 * scale, 22 * scale, 0, 0},
+         {origin, -8 * scale, 10 * scale, 0}}}, 2};
+    curves.successor = [](std::size_t branch) -> std::ptrdiff_t { return branch == 0 ? 1 : -1; };
+    RS_Vector end, endDerivative, start, startDerivative;
+    REQUIRE(curves.evaluate(0, 1, end, endDerivative));
+    REQUIRE(curves.evaluate(1, 0, start, startDerivative));
+    REQUIRE(end.x == start.x);
+    REQUIRE(end.y == start.y);
+    LC_IntersectionOptions options;
+    options.tolerance = 1e-6;
+    options.allowSubToleranceSelfLoops = false;
+    const LC_IntersectionResult result = findIntersections(curves, options);
+    CAPTURE(result.status, result.intersections.size(), result.work.totalBoxPairs);
+    const bool crossingReported = std::any_of(result.intersections.begin(), result.intersections.end(),
+        [](const auto& crossing) { return crossing.point.x > origin + 4 * scale; });
+    CHECK(result.status != LC_IntersectionStatus::InvalidInput);
+    CHECK((result.status != LC_IntersectionStatus::Ok || crossingReported));
+}
+
 TEST_CASE("A corner exclusion does not hide later crossings on its branch", "[curve-offset][topology]") {
     const RS_Spline branch = makeSpline(2,
         {{8, 1}, {1, 0}, {0, 0}, {1, 0}, {8, -1}, {8, -2}, {4, -2}, {4, 0}, {4, 2}},
@@ -309,13 +454,20 @@ TEST_CASE("A corner exclusion does not hide later crossings on its branch", "[cu
     }));
 }
 
-TEST_CASE("Unresolved corner intersections respect the depth limit", "[curve-offset][topology]") {
+TEST_CASE("Unresolved corner intersections respect the depth limit",
+          "[lc-offsetcurve][geometry][intersection-budget][curve-offset][topology]") {
     const RS_Spline lens = makeSpline(2, {{12, -2}, {1, 4}, {-10, 0}, {1, -4}, {12, 2}},
                                      {0, 0, 0, 1, 1, 2, 2, 2});
     LC_IntersectionOptions options;
     options.tolerance = 1e-9;
     options.maxDepth = 0;
-    CHECK(findIntersections(SplineCurves{{&lens}}, options).status == LC_IntersectionStatus::LimitExceeded);
+    const LC_IntersectionResult refused = findIntersections(SplineCurves{{&lens}}, options);
+    REQUIRE(refused.status == LC_IntersectionStatus::LimitExceeded);
+    checkWork(refused, options);
+    CHECK(refused.work.generatedLeaves > 0);
+    CHECK(refused.work.candidateBoxPairs > 0);
+    CHECK(refused.work.refinementBoxPairs > 0);
+    CHECK(refused.intersections.empty());
 }
 
 TEST_CASE("Curved sides of a tangent corner can separate and cross again", "[curve-offset][topology]") {
@@ -398,8 +550,23 @@ TEST_CASE("A noded offset ends pieces at its crossing", "[curve-offset][topology
     // The entities pass the check that their fits add no crossing: four piece ends meet at the node.
     const LC_CurveOffsetMaterializationResult entities = LC_CurveOffset::materializeBranches(
         parabola, noded, options, LC_CurveOffset::makeDirectSourceBudget());
+    CAPTURE(entities.intersectionDiagnostics.stage, entities.intersectionDiagnostics.status,
+            entities.intersectionDiagnostics.work.totalBoxPairs, entities.intersectionDiagnostics.hasFailureDomain,
+            entities.intersectionDiagnostics.failureDepth, entities.intersectionDiagnostics.failureDomain.segmentA,
+            entities.intersectionDiagnostics.failureDomain.parameterA.lo(), entities.intersectionDiagnostics.failureDomain.parameterA.hi(),
+            entities.intersectionDiagnostics.failureDomain.segmentB, entities.intersectionDiagnostics.failureDomain.parameterB.lo(),
+            entities.intersectionDiagnostics.failureDomain.parameterB.hi());
     REQUIRE(entities.status == LC_CurveOffsetStatus::Ok);
     CHECK(endsAt(entities.entities, x.point) == 4);
+
+    LC_CurveOffsetGeometryResult corrupted = noded;
+    corrupted.intersections.front().parameterA =
+        std::nextafter(corrupted.intersections.front().parameterB,
+                       std::numeric_limits<double>::infinity());
+    const LC_CurveOffsetMaterializationResult ambiguous = LC_CurveOffset::materializeBranches(
+        parabola, corrupted, options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(ambiguous.status == LC_CurveOffsetStatus::AmbiguousTopology);
+    CHECK(ambiguous.entities.empty());
 }
 
 TEST_CASE("A noded offset of a crossing source keeps every crossing", "[curve-offset][topology]") {

@@ -44,6 +44,20 @@
 
 namespace {
 
+// Spline weights and knots need enough decimal digits to recover their exact
+// binary64 values. Restore the surrounding record's formatting afterwards.
+struct SplinePrecisionGuard {
+    std::ostream *stream;
+    std::streamsize previous;
+    explicit SplinePrecisionGuard(std::ostream *output)
+        : stream(output), previous(output ? output->precision() : 0) {
+        if (stream) stream->precision(std::numeric_limits<double>::max_digits10);
+    }
+    ~SplinePrecisionGuard() {
+        if (stream) stream->precision(previous);
+    }
+};
+
 bool updateRawDxfApplicationDepth(const DRW_Variant& value, int& depth);
 bool validateCapturedRawDxfObject(const DRW_RawDxfObject& object,
                                   bool binaryOutput);
@@ -665,8 +679,13 @@ bool canWriteDxfFieldList(const DRW_FieldList& list) {
 }
 
 void writeDxfSplineBody(dxfWriter *writer, DRW_Spline *ent) {
-    // Normal vector is optional; omit when it is the default (0,0,1).
-    if (ent->normalVec.x != 0.0 || ent->normalVec.y != 0.0 || ent->normalVec.z != 1.0) {
+    // DRW_Spline value-initializes this optional vector to zero. DXF defines
+    // an omitted extrusion vector as +Z, so do not serialize that sentinel.
+    const bool unspecifiedNormal = ent->normalVec.x == 0.0
+        && ent->normalVec.y == 0.0 && ent->normalVec.z == 0.0;
+    const bool defaultNormal = ent->normalVec.x == 0.0
+        && ent->normalVec.y == 0.0 && ent->normalVec.z == 1.0;
+    if (!unspecifiedNormal && !defaultNormal) {
         writer->writeDouble(210, ent->normalVec.x);
         writer->writeDouble(220, ent->normalVec.y);
         writer->writeDouble(230, ent->normalVec.z);
@@ -1192,8 +1211,7 @@ static std::unique_ptr<dxfReader> binaryDxfReader(std::istream& input, char seco
     return std::make_unique<dxfReaderBinary>(&input);
 }
 
-bool dxfRW::read(DRW_Interface *interface_, bool ext){
-    drw_assert(fileName.empty() == false);
+void dxfRW::resetReadSession(DRW_Interface *interface_, bool ext) {
     version = DRW::UNKNOWNV;
     m_sourceVersion = DRW::UNKNOWNV;
     error = DRW::BAD_NONE;
@@ -1204,98 +1222,88 @@ bool dxfRW::read(DRW_Interface *interface_, bool ext){
     m_readingContext.blockRecordMap.clear();
     m_readRawHandles.clear();
     applyExt = ext;
-    std::ifstream filestr;
+    binFile = false;
+    iface = interface_;
+    reader.reset();
+}
+
+bool dxfRW::read(DRW_Interface *interface_, bool ext){
+    drw_assert(fileName.empty() == false);
     if (nullptr == interface_) {
         return setError(DRW::BAD_UNKNOWN);
     }
+    resetReadSession(interface_, ext);
     DRW_DBG("dxfRW::read 1def\n");
-    filestr.open (fileName.c_str(), std::ios_base::in | std::ios::binary);
+    std::ifstream filestr(fileName.c_str(), std::ios_base::in | std::ios::binary);
     if (!filestr.is_open()
         || !filestr.good()) {
         return setError(DRW::BAD_OPEN);
     }
-
-    char line[24]{};
-    // Read the 22-byte sentinel plus the first 2 bytes of the group stream so
-    // the binary sub-format can be detected before any group is parsed.
-    filestr.read (line, 24);
-    filestr.close();
-    iface = interface_;
-    DRW_DBG("dxfRW::read 2\n");
-    // `line` is filled by an unterminated read; compare the sentinel by exact
-    // length to avoid strcmp reading past the buffer when the sentinel
-    // bytes don't include an embedded NUL.
-    if (std::memcmp(line, binaryDxfSentinel, sizeof(binaryDxfSentinel)) == 0) {
-        filestr.open (fileName.c_str(), std::ios_base::in | std::ios::binary);
-        if (!filestr.is_open() || !filestr.good())
-            return setError(DRW::BAD_OPEN);
-        binFile = true;
-        //skip sentinel
-        filestr.seekg (22, std::ios::beg);
-        if (!filestr.good())
-            return setError(DRW::BAD_OPEN);
-        reader = binaryDxfReader(filestr, line[23]);
-        DRW_DBG("dxfRW::read binary file\n");
-    } else {
-        binFile = false;
-        filestr.open (fileName.c_str(), std::ios_base::in);
-        if (!filestr.is_open() || !filestr.good())
-            return setError(DRW::BAD_OPEN);
-        reader = std::make_unique<dxfReaderAscii>(&filestr);
-    }
-
-    reader->setDxfTextEncoding(m_dxfTextEncoding);
-    bool isOk {processDxf()};
-    filestr.close();
-    version = (DRW::Version) reader->getVersion();
-    m_sourceVersion = reader->getSourceVersion();
-    reader.reset();
-    return isOk;
+    return readStream(interface_, ext, filestr);
 }
 
+bool dxfRW::readStream(DRW_Interface *interface_, bool ext, std::istream& input) {
+    if (nullptr == interface_) return setError(DRW::BAD_UNKNOWN);
+    resetReadSession(interface_, ext);
+    const auto start = input.tellg();
+    if (start == std::streampos(-1)) return setError(DRW::BAD_OPEN);
 
-bool dxfRW::readAscii(DRW_Interface *interface_, bool ext, std::string& content) {
-    return readMemory(interface_, ext, content, false);
+    constexpr auto sentinelSize = sizeof(binaryDxfSentinel);
+    char line[sentinelSize + 2]{};
+    input.read(line, sizeof(line));
+    const auto probed = input.gcount();
+    if (input.bad()) return setError(DRW::BAD_OPEN);
+    if (m_testAfterProbe) {
+        auto hook = std::move(m_testAfterProbe);
+        m_testAfterProbe = {};
+        hook();
+    }
+    DRW_DBG("dxfRW::read 2\n");
+    binFile = probed >= std::streamsize(sentinelSize) &&
+              std::memcmp(line, binaryDxfSentinel, sentinelSize) == 0;
+    if (binFile && probed < std::streamsize(sizeof(line)))
+        return setError(DRW::BAD_READ_ENTITIES);
+    input.clear();
+    input.seekg(start);
+    if (binFile && input.good()) input.seekg(sentinelSize, std::ios::cur);
+    if (!input.good()) return setError(DRW::BAD_OPEN);
+    if (binFile) {
+        reader = binaryDxfReader(input, line[sentinelSize + 1]);
+        DRW_DBG("dxfRW::read binary file\n");
+    } else {
+        reader = std::make_unique<dxfReaderAscii>(&input);
+    }
+
+    return processReadSession();
 }
 
 bool dxfRW::readBuffer(DRW_Interface *interface_, bool ext, const std::string& content) {
-    const bool binary = content.size() >= sizeof(binaryDxfSentinel)
-        && std::memcmp(content.data(), binaryDxfSentinel, sizeof(binaryDxfSentinel)) == 0;
-    return readMemory(interface_, ext, content, binary);
+    std::istringstream input(content);
+    return readStream(interface_, ext, input);
 }
 
-bool dxfRW::readMemory(DRW_Interface *interface_, bool ext, const std::string& content, bool binary) {
+bool dxfRW::readAscii(DRW_Interface *interface_, bool ext, std::string& content) {
     if (nullptr == interface_) {
         return setError(DRW::BAD_UNKNOWN);
     }
-    version = DRW::UNKNOWNV;
-    m_sourceVersion = DRW::UNKNOWNV;
-    error = DRW::BAD_NONE;
-    nextentity.clear();
-    m_hasPendingEntityBoundary = false;
-    m_readingBlockEntities = false;
-    m_readingContext.lineTypeNameMap.clear();
-    m_readingContext.blockRecordMap.clear();
-    m_readRawHandles.clear();
-    applyExt = ext;
-    iface = interface_;
-    binFile = binary;
+    resetReadSession(interface_, ext);
     std::istringstream strstream(content);
-    if (binary) {
-        constexpr auto start = sizeof(binaryDxfSentinel);
-        if (content.size() < start + 2)
-            return setError(DRW::BAD_READ_ENTITIES);
-        strstream.seekg(start);
-        reader = binaryDxfReader(strstream, content[start + 1]);
-    } else {
-        reader = std::make_unique<dxfReaderAscii>(&strstream);
-    }
+    reader = std::make_unique<dxfReaderAscii>(&strstream);
+    return processReadSession();
+}
+
+bool dxfRW::processReadSession() {
     reader->setDxfTextEncoding(m_dxfTextEncoding);
-    bool isOk {processDxf()};
-    version = (DRW::Version) reader->getVersion();
-    m_sourceVersion = reader->getSourceVersion();
-    reader.reset();
-    return isOk;
+    try {
+        bool isOk {processDxf()};
+        version = (DRW::Version) reader->getVersion();
+        m_sourceVersion = reader->getSourceVersion();
+        reader.reset();
+        return isOk;
+    } catch (...) {
+        reader.reset();
+        throw;
+    }
 }
 
 std::uint32_t dxfRW::getBlockRecordHandleToWrite(const std::string& blockName) const {
@@ -1466,20 +1474,36 @@ void dxfRW::resetDxfWriteSession() {
 }
 
 bool dxfRW::write(DRW_Interface *interface_, DRW::Version ver, bool bin) {
-    return writeImpl(interface_, ver, bin, nullptr, nullptr);
+    return writeImpl(interface_, ver, bin, nullptr, nullptr, nullptr, nullptr);
+}
+
+bool dxfRW::writeGuarded(DRW_Interface *interface_, DRW::Version ver, bool bin,
+                         DRW_OutputPublishGuard guard, void* guardContext) {
+    if (!guard) {
+        error = DRW::BAD_OPEN;
+        return false;
+    }
+    return writeImpl(interface_, ver, bin, nullptr, nullptr, guard, guardContext);
 }
 
 bool dxfRW::writeVerified(DRW_Interface *interface_, DRW::Version ver, bool bin,
                          DRW_StagedFileVerifier verifier, void* context) {
+    return writeVerified(interface_, ver, bin, verifier, context, nullptr, nullptr);
+}
+
+bool dxfRW::writeVerified(DRW_Interface *interface_, DRW::Version ver, bool bin,
+                         DRW_StagedFileVerifier verifier, void* context,
+                         DRW_OutputPublishGuard guard, void* guardContext) {
     if (!verifier) {
         error = DRW::BAD_OPEN;
         return false;
     }
-    return writeImpl(interface_, ver, bin, verifier, context);
+    return writeImpl(interface_, ver, bin, verifier, context, guard, guardContext);
 }
 
 bool dxfRW::writeImpl(DRW_Interface *interface_, DRW::Version ver, bool bin,
-                     DRW_StagedFileVerifier verifier, void* context) try {
+                     DRW_StagedFileVerifier verifier, void* context,
+                     DRW_OutputPublishGuard guard, void* guardContext) try {
     if (!isSupportedDxfWriteVersion(ver)) {
         error = DRW::BAD_VERSION;
         return false;
@@ -1506,7 +1530,7 @@ bool dxfRW::writeImpl(DRW_Interface *interface_, DRW::Version ver, bool bin,
         error = DRW::BAD_OPEN;
         return false;
     }
-    std::ofstream& filestr = output.stream();
+    std::ostream& filestr = output.stream();
     const auto failWrite = [&]() {
         writer.reset();
         output.abort();
@@ -1651,7 +1675,9 @@ bool dxfRW::writeImpl(DRW_Interface *interface_, DRW::Version ver, bool bin,
     // exactly as it was.
     if (!iface->finalizeDxfWrite())
         return failWrite();
-    if (!(verifier ? output.commitVerified(verifier, context) : output.commit()))
+    if (!(verifier
+              ? output.commitVerified(verifier, context, guard, guardContext)
+              : output.commit(guard, guardContext)))
         return failWrite();
     return true;
 }
@@ -3821,6 +3847,7 @@ bool dxfRW::writeSpline(DRW_Spline *ent){
             m_writeError = true;
             return false;
         }
+        SplinePrecisionGuard precisionGuard(writer->stream());
         EntityRecordScope scope(*this, ent);
         writer->writeString(0, "SPLINE");
         if (!writeEntity(ent))
@@ -3987,6 +4014,7 @@ bool dxfRW::writeHatch(DRW_Hatch *ent){
                             break;
                         }
                         case DRW::SPLINE:{
+                        SplinePrecisionGuard precisionGuard(writer->stream());
                         writer->writeInt16(72, 4);
                             DRW_Spline* sp = (DRW_Spline*)loop->objlist.at(j).get();
                         writer->writeInt32(94, sp->degree);
@@ -7894,11 +7922,11 @@ bool dxfRW::writeExtData(const std::vector<DRW_Variant*> &ed){
                             break;
                         }
                     }
-                    // ASCII DXF cannot hold a line break inside a value:
-                    // write control characters as caret codes (^J, ^M, ...).
+                    // ASCII XDATA needs canonical control and literal-caret
+                    // escaping; binary DXF and other text codes stay unchanged.
                     recordResult(writer->writeUtf8String(
                         cc, cc == 1000 && !binFile
-                                ? dxfCaretEncodedControls(value)
+                                ? DRW_TextCodec::encodeDxfXDataString(value)
                                 : value));
                     break;
                 }
@@ -14815,7 +14843,8 @@ bool dxfRW::writePlotSettings(DRW_PlotSettings *ent) {
     return result && !writer->hasWriteError();
 }
 
-void dxfRW::writePlotSettingsFields(const DRW_PlotSettings *ent) {
+template<class Plot>
+void dxfRW::writePlotSettingsFields(const Plot *ent) {
     // Full AcDbPlotSettings field set in ezdxf layout.py order. Previously only
     // 6/40/41/42/43 were emitted, so page size, margins, plot window, scale,
     // rotation, units and shade-plot settings were all lost on export.
@@ -14846,7 +14875,8 @@ void dxfRW::writePlotSettingsFields(const DRW_PlotSettings *ent) {
     if (version > DRW::AC1015) {   // shade-plot settings are R2004+
         writer->writeInt16(76, ent->shadePlotMode);
         writer->writeInt16(77, ent->shadePlotResLevel);
-        writer->writeInt16(78, ent->shadePlotCustomDPI);
+        // Zero is the legacy in-memory "unspecified" value, not a valid DPI.
+        writer->writeInt16(78, ent->shadePlotCustomDPI == 0 ? 300 : ent->shadePlotCustomDPI);
     }
     writer->writeDouble(147, ent->scaleFactor);
     writer->writeDouble(148, ent->paperImageOriginX);
@@ -14869,38 +14899,7 @@ bool dxfRW::writeLayout(DRW_Layout *ent) {
     writer->writeString(5, toHexStr(handle));
     writeObjectOwner(static_cast<std::uint32_t>(ent->parentHandle));
     writer->writeString(100, "AcDbPlotSettings");
-    DRW_PlotSettings plotSettings;
-    plotSettings.pageSetupName = ent->pageSetupName;
-    plotSettings.printerConfig = ent->printerConfig;
-    plotSettings.plotLayoutFlags = ent->plotLayoutFlags;
-    plotSettings.marginLeft = ent->marginLeft;
-    plotSettings.marginBottom = ent->marginBottom;
-    plotSettings.marginRight = ent->marginRight;
-    plotSettings.marginTop = ent->marginTop;
-    plotSettings.paperWidth = ent->paperWidth;
-    plotSettings.paperHeight = ent->paperHeight;
-    plotSettings.paperSize = ent->paperSize;
-    plotSettings.plotOriginX = ent->plotOriginX;
-    plotSettings.plotOriginY = ent->plotOriginY;
-    plotSettings.paperUnits = ent->paperUnits;
-    plotSettings.plotRotation = ent->plotRotation;
-    plotSettings.plotType = ent->plotType;
-    plotSettings.windowMinX = ent->windowMinX;
-    plotSettings.windowMinY = ent->windowMinY;
-    plotSettings.windowMaxX = ent->windowMaxX;
-    plotSettings.windowMaxY = ent->windowMaxY;
-    plotSettings.plotViewName = ent->plotViewName;
-    plotSettings.realWorldUnits = ent->realWorldUnits;
-    plotSettings.drawingUnits = ent->drawingUnits;
-    plotSettings.currentStyleSheet = ent->currentStyleSheet;
-    plotSettings.scaleType = ent->scaleType;
-    plotSettings.scaleFactor = ent->scaleFactor;
-    plotSettings.paperImageOriginX = ent->paperImageOriginX;
-    plotSettings.paperImageOriginY = ent->paperImageOriginY;
-    plotSettings.shadePlotMode = ent->shadePlotMode;
-    plotSettings.shadePlotResLevel = ent->shadePlotResLevel;
-    plotSettings.shadePlotCustomDPI = ent->shadePlotCustomDPI;
-    writePlotSettingsFields(&plotSettings);
+    writePlotSettingsFields(ent);
 
     writer->writeString(100, "AcDbLayout");
     writer->writeUtf8String(1, ent->name);

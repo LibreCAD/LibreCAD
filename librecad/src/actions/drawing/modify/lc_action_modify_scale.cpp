@@ -115,9 +115,9 @@ bool LC_ActionModifyScale::doTriggerModifications(LC_DocumentModificationBatch& 
     if (scaleData.isotropicScaling){
         scaleData.factor.y = scaleData.factor.x;
     }
-    RS_Modification::scale(scaleData, m_selectedEntities, false, ctx);
+    const bool changed = RS_Modification::scale(scaleData, m_selectedEntities, false, ctx);
     ctx.setActiveLayerAndPen(scaleData.useCurrentLayer, scaleData.useCurrentAttributes);
-    return true;
+    return changed;
 }
 
 void LC_ActionModifyScale::doTriggerSelectionUpdate(const bool keepSelected, const LC_DocumentModificationBatch& ctx) {

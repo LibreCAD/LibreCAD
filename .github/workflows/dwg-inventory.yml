@@ -27,6 +27,7 @@ on:
       - 'libraries/libdxfrw/src/drw_objects.h'
       - 'librecad/src/lib/filters/rs_filterdxfrw.h'
       - 'librecad/src/lib/filters/rs_filterdxfrw.cpp'
+      - 'librecad/src/lib/filters/lc_filterdxfrw*.cpp'
       - 'libraries/libdxfrw/src/intern/dwgreader.cpp'
       - 'libraries/libdxfrw/src/intern/dwgwriter15.cpp'
       - 'libraries/libdxfrw/src/intern/dwgutil.h'

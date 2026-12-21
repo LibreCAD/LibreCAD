@@ -45,6 +45,7 @@ from dwg_inventory_common import (
     extract_cpp_enum_cases,
     extract_cpp_enum_values,
     extract_function,
+    filter_sources,
 )
 
 
@@ -375,7 +376,7 @@ def markdown_cell(value: object) -> str:
 def build_rows(root: Path, dwg_parser: Path | None, seed: dict[str, dict[str, str]]) -> list[RouteRow]:
     iface = interface_callbacks(read(root / "libraries/libdxfrw/src/drw_interface.h"))
     overrides = filter_overrides(
-        read(root / "librecad/src/lib/filters/rs_filterdxfrw.cpp"),
+        filter_sources(root),
         read(root / "librecad/src/lib/filters/rs_filterdxfrw.h"),
     )
     local_dxf_entities, local_dxf_objects = local_dxf_routes(root)
@@ -507,7 +508,7 @@ def render(root: Path, dwg_parser: Path | None, seed_path: Path) -> str:
     missing_callbacks = sorted(
         interface_callbacks(read(root / "libraries/libdxfrw/src/drw_interface.h"))
         - filter_overrides(
-            read(root / "librecad/src/lib/filters/rs_filterdxfrw.cpp"),
+            filter_sources(root),
             read(root / "librecad/src/lib/filters/rs_filterdxfrw.h"),
         )
     )

@@ -185,7 +185,7 @@ protected:
     LC_PropertyValueStorage<ValueType>* m_valueStorage{nullptr};
 
 private:
-    bool m_storageOwner;
+    bool m_storageOwner{false};
 };
 
 template class LC_PropertySingle<bool>;

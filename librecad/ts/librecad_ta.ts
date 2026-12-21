@@ -50597,8 +50597,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>ஸ்ப்லைனின் படி 1 முதல் 3 வரை இருக்க வேண்டும்.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>ஸ்ப்லைனின் படி 1 முதல் 6 வரை இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

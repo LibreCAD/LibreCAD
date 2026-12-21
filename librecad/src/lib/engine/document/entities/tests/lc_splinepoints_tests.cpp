@@ -19,28 +19,40 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  ******************************************************************************/
 
+#include <boost/multiprecision/cpp_int.hpp>
+
 #include <catch2/catch_approx.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
+#include <cfenv>
 #include <cmath>
+#include <cstring>
+#include <limits>
+#include <utility>
 #include <vector>
 
-#include "lc_splinepoints.h"
+#include <QPainterPath>
+
+#include "lc_splinebuilders.h"
+#include "rs_circle.h"
+#include "rs_arc.h"
+#include "rs_ellipse.h"
+#include "rs_information.h"
+#include "lc_quadratic.h"
+#include "lc_parabola.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
 
+double drawPatternQuad(const std::vector<double>& pattern, int count, double offset,
+                       QPainterPath& path, const RS_Vector& start,
+                       const RS_Vector& control, const RS_Vector& end);
+
 namespace {
 bool near(const RS_Vector& a, const RS_Vector& b, const double tol = 1e-12) {
     return a.valid && b.valid && a.distanceTo(b) <= tol;
-}
-
-/** A spline built from these control points, as they are. */
-LC_SplinePoints fromControlPoints(const std::vector<RS_Vector>& controls, const bool closed = false) {
-    LC_SplinePointsData data(closed, false);
-    data.useControlPoints = true;
-    data.controlPoints = controls;
-    return LC_SplinePoints(nullptr, data);
 }
 
 LC_CurveJet jetAt(const LC_SplinePoints& spline, const double t,
@@ -209,7 +221,7 @@ TEST_CASE("LC_SplinePoints offsets a two-point spline to the requested side",
     CHECK(line.getEndpoint().y == Approx(8.0));
 }
 
-TEST_CASE("LC_SplinePoints keeps its control points when fit points cannot be solved",
+TEST_CASE("LC_SplinePoints normalizes duplicate fit points after edits",
           "[spline][LC_SplinePoints]") {
     auto allFinite = [](const LC_SplinePoints& spline) {
         for (const RS_Vector& v : spline.getControlPoints()) {
@@ -226,19 +238,1343 @@ TEST_CASE("LC_SplinePoints keeps its control points when fit points cannot be so
     const LC_SplinePoints fromDuplicates(nullptr, duplicate);
     CHECK(allFinite(fromDuplicates));
 
-    // A solvable spline keeps its control points when an edit makes it unsolvable.
+    // Editing to repeated fit points normalizes the derived geometry while
+    // retaining the original fit-point metadata.
     LC_SplinePointsData good(false, false);
     good.splinePoints = {{0, 0}, {1, 2}, {3, 2}, {4, 0}, {6, 1}};
     LC_SplinePoints spline(nullptr, good);
-    const std::vector<RS_Vector> before = spline.getControlPoints();
-    REQUIRE(before.size() == 5);
-    REQUIRE(allFinite(spline));
     spline.getData().splinePoints = {{0, 0}, {2, 2}, {2, 2}, {2, 2}, {6, 1}};
     spline.update();
-    REQUIRE(spline.getControlPoints().size() == before.size());
-    for (size_t i = 0; i < before.size(); ++i) {
-        CHECK(near(spline.getControlPoints()[i], before[i]));
+    REQUIRE(spline.getData().splinePoints.size() == 5);
+    CHECK(spline.getData().splinePoints[1].x == 2.0);
+    CHECK(spline.getData().splinePoints[2].x == 2.0);
+    CHECK(spline.getData().splinePoints[3].x == 2.0);
+    CHECK(allFinite(spline));
+
+    LC_SplinePointsData normalized(false, false);
+    normalized.splinePoints = {{0, 0}, {2, 2}, {6, 1}};
+    const LC_SplinePoints equivalent(nullptr, normalized);
+    REQUIRE(spline.getControlPoints().size() == equivalent.getControlPoints().size());
+    for (size_t i = 0; i < spline.getControlPoints().size(); ++i) {
+        CHECK(near(spline.getControlPoints()[i], equivalent.getControlPoints()[i]));
     }
+}
+
+TEST_CASE("LC_SplinePoints transforms fit tangent vectors as directions",
+          "[spline][LC_SplinePoints][fit-tangents]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0.0, 0.0}, {2.0, 1.0}, {4.0, 0.0}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1.0, 2.0, 0.0};
+    data.fitEndTangent = {-2.0, 3.0, 0.0};
+    LC_SplinePoints spline{nullptr, data};
+
+    spline.move({10.0, -7.0});
+    CHECK(spline.getData().fitStartTangent.x == 1.0);
+    CHECK(spline.getData().fitStartTangent.y == 2.0);
+
+    spline.rotate({3.0, 4.0}, M_PI_2);
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 2.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y - 1.0) < 1e-12);
+    spline.scale({100.0, 100.0}, {2.0, 3.0});
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 4.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y - 3.0) < 1e-12);
+    spline.mirror({0.0, 0.0}, {1.0, 0.0});
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 4.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y + 3.0) < 1e-12);
+    spline.shear(0.5);
+    CHECK(std::abs(spline.getData().fitStartTangent.x + 5.5) < 1e-12);
+    spline.revertDirection();
+    CHECK(std::abs(spline.getData().fitStartTangent.x - 3.0) < 1e-12);
+    CHECK(std::abs(spline.getData().fitStartTangent.y + 6.0) < 1e-12);
+    CHECK(spline.getData().fitTangentsConstrained);
+
+    const RS_Vector firstPoint = spline.getData().splinePoints.front();
+    spline.moveRef(firstPoint, {1.0, 0.0});
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(spline.getData().fitStartTangent.magnitude() == 0.0);
+    CHECK(spline.getData().fitEndTangent.magnitude() == 0.0);
+}
+
+TEST_CASE("LC_SplinePoints transforms snapshot aliased arguments",
+          "[spline][LC_SplinePoints][alias-transform]") {
+    for (bool controlMode : {false, true}) {
+        for (int operation = 0; operation < 14; ++operation) {
+            INFO("controlMode=" << controlMode << " operation=" << operation);
+            LC_SplinePointsData data{false, false};
+            data.useControlPoints = controlMode;
+            if (controlMode) {
+                data.controlPoints = {{0., 1.}, {2., 1.}, {2., 1.}, {5., 2.}};
+            } else {
+                data.splinePoints = {{0., 1.}, {2., 1.}, {2., 1.}, {5., 2.}, {7., 0.}};
+            }
+            data.fitTangentsConstrained = true;
+            data.fitStartTangent = {0., 1.};
+            data.fitEndTangent = {1., 0.};
+            LC_SplinePoints actual(nullptr, data);
+            LC_SplinePoints expected(actual);
+            auto& points = controlMode ? actual.getData().controlPoints : actual.getData().splinePoints;
+            REQUIRE(points.size() >= 4);
+            const RS_Vector first = points[0], second = points[1];
+            const RS_Vector tangent = actual.getData().fitStartTangent;
+            switch (operation) {
+            case 0: actual.move(points[0]); expected.move(first); break;
+            case 1: actual.rotate(points[1], 0.4); expected.rotate(second, 0.4); break;
+            case 2: actual.rotate(points[1], points[0]); expected.rotate(second, first); break;
+            case 3: actual.rotate({0., 0.}, actual.getData().fitStartTangent);
+                    expected.rotate({0., 0.}, tangent); break;
+            case 4: actual.scale(points[1], points[0]); expected.scale(second, first); break;
+            case 5: actual.mirror(points[0], points[1]); expected.mirror(first, second); break;
+            case 6: actual.moveRef(points[1], points[0]); expected.moveRef(second, first); break;
+            case 7: actual.moveRef(points[1], {0., 0.}); expected.moveRef(second, {0., 0.}); break;
+            case 8: actual.move(actual.getData().fitStartTangent); expected.move(tangent); break;
+            case 9: actual.scale({0., 0.}, actual.getData().fitStartTangent);
+                    expected.scale({0., 0.}, tangent); break;
+            case 10: actual.mirror(actual.getData().fitStartTangent, points[1]);
+                     expected.mirror(tangent, second); break;
+            case 11: actual.moveRef(points[1], actual.getData().fitStartTangent);
+                     expected.moveRef(second, tangent); break;
+            case 12: actual.rotate(actual.getData().fitStartTangent, 0.4);
+                     expected.rotate(tangent, 0.4); break;
+            case 13: actual.mirror(points[1], actual.getData().fitEndTangent);
+                     expected.mirror(second, {1., 0.}); break;
+            }
+            const auto equal = [](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+                CHECK(a.size() == b.size());
+                for (size_t i = 0; i < std::min(a.size(), b.size()); ++i) {
+                    CHECK(a[i].x == b[i].x);
+                    CHECK(a[i].y == b[i].y);
+                    CHECK(a[i].z == b[i].z);
+                    CHECK(a[i].valid == b[i].valid);
+                }
+            };
+            equal(actual.getData().splinePoints, expected.getData().splinePoints);
+            equal(actual.getData().controlPoints, expected.getData().controlPoints);
+            CHECK(actual.getData().fitTangentsConstrained == expected.getData().fitTangentsConstrained);
+            CHECK(actual.getData().fitStartTangent.x == expected.getData().fitStartTangent.x);
+            CHECK(actual.getData().fitStartTangent.y == expected.getData().fitStartTangent.y);
+            CHECK(actual.getData().fitStartTangent.z == expected.getData().fitStartTangent.z);
+            CHECK(actual.getData().fitStartTangent.valid == expected.getData().fitStartTangent.valid);
+            CHECK(actual.getData().fitEndTangent.x == expected.getData().fitEndTangent.x);
+            CHECK(actual.getData().fitEndTangent.y == expected.getData().fitEndTangent.y);
+            CHECK(actual.getData().fitEndTangent.z == expected.getData().fitEndTangent.z);
+            CHECK(actual.getData().fitEndTangent.valid == expected.getData().fitEndTangent.valid);
+        }
+    }
+}
+
+TEST_CASE("Aliased nonuniform scale preserves consistent fit-tangent semantics",
+          "[spline][LC_SplinePoints][alias-transform][fit-tangents]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+    LC_SplinePoints actual(nullptr, data);
+    LC_CurveJet start, end;
+    REQUIRE(actual.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+    REQUIRE(actual.tryEvaluateJet(static_cast<double>(actual.getSegmentCount()),
+                                 LC_CurveEvaluationSide::Left, end));
+    actual.getData().fitTangentsConstrained = true;
+    actual.getData().fitTolerance = 1e-10;
+    actual.getData().fitStartTangent = start.first;
+    actual.getData().fitEndTangent = end.first;
+    REQUIRE(actual.fitTangentsMatchCurve());
+    LC_SplinePoints expected(actual);
+    const RS_Vector scaling = actual.getData().splinePoints[1];
+    actual.scale({0., 0.}, actual.getData().splinePoints[1]);
+    expected.scale({0., 0.}, scaling);
+    REQUIRE(actual.fitTangentsMatchCurve());
+    REQUIRE(expected.fitTangentsMatchCurve());
+    const auto check = [](const RS_Vector& a, const RS_Vector& b) {
+        CHECK(a.x == b.x);
+        CHECK(a.y == b.y);
+        CHECK(a.z == b.z);
+        CHECK(a.valid == b.valid);
+    };
+    REQUIRE(actual.getData().splinePoints.size() == expected.getData().splinePoints.size());
+    for (size_t i = 0; i < actual.getData().splinePoints.size(); ++i)
+        check(actual.getData().splinePoints[i], expected.getData().splinePoints[i]);
+    REQUIRE(actual.getData().controlPoints.size() == expected.getData().controlPoints.size());
+    for (size_t i = 0; i < actual.getData().controlPoints.size(); ++i)
+        check(actual.getData().controlPoints[i], expected.getData().controlPoints[i]);
+    check(actual.getData().fitStartTangent, expected.getData().fitStartTangent);
+    check(actual.getData().fitEndTangent, expected.getData().fitEndTangent);
+}
+
+TEST_CASE("LC_SplinePoints no-op reference moves preserve fit state and geometry",
+          "[spline][LC_SplinePoints][fit-tangents][noop-reference]") {
+    const auto sameDouble = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
+    const auto checkPoint = [&](const RS_Vector& a, const RS_Vector& b) {
+        CHECK(sameDouble(a.x, b.x)); CHECK(sameDouble(a.y, b.y)); CHECK(sameDouble(a.z, b.z));
+        CHECK(a.valid == b.valid);
+    };
+    const auto checkState = [&](const LC_SplinePointsData& a, const LC_SplinePointsData& b) {
+        CHECK(a.closed == b.closed); CHECK(a.cut == b.cut); CHECK(a.useControlPoints == b.useControlPoints);
+        CHECK(a.fitTangentsConstrained == b.fitTangentsConstrained);
+        CHECK(sameDouble(a.fitTolerance, b.fitTolerance));
+        checkPoint(a.fitStartTangent, b.fitStartTangent); checkPoint(a.fitEndTangent, b.fitEndTangent);
+        REQUIRE(a.splinePoints.size() == b.splinePoints.size());
+        REQUIRE(a.controlPoints.size() == b.controlPoints.size());
+        for (size_t i = 0; i < a.splinePoints.size(); ++i) checkPoint(a.splinePoints[i], b.splinePoints[i]);
+        for (size_t i = 0; i < a.controlPoints.size(); ++i) checkPoint(a.controlPoints[i], b.controlPoints[i]);
+    };
+
+    SECTION("Genuine constrained fit retains net and tangent data") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+        CountingSpline spline(data);
+        // Retain a slightly perturbed control net that a refit would overwrite.
+        spline.getData().controlPoints[1].x += 1e-12;
+        LC_CurveJet start, end;
+        REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+        REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left, end));
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitTolerance = 1e-7;
+        spline.getData().fitStartTangent = start.first;
+        spline.getData().fitEndTangent = end.first;
+        REQUIRE(spline.fitTangentsMatchCurve());
+        const auto before = spline.getData();
+        SECTION("signed-zero displacement aliases the source") {
+            spline.moveRef(spline.getData().splinePoints.front(), spline.getData().splinePoints.front());
+            spline.moveRef(spline.getData().splinePoints[1], {-0., 0., -0.});
+        }
+        SECTION("unmatched and invalid inputs") {
+            spline.moveRef({100., 100.}, {1., 2.});
+            spline.moveRef(RS_Vector(false), {1., 2.});
+            spline.moveRef(spline.getData().splinePoints[1], RS_Vector(false));
+        }
+        CHECK(spline.updates == 0);
+        checkState(spline.getData(), before);
+        CHECK(spline.fitTangentsMatchCurve());
+    }
+    SECTION("Control-net and cut modes preserve signed-zero controls") {
+        for (bool cut : {false, true}) {
+            INFO("cut=" << cut);
+            LC_SplinePointsData data{false, cut};
+            data.useControlPoints = true;
+            data.controlPoints = {{-0., -0.}, {2., 3.}, {4., 0.}};
+            data.fitTangentsConstrained = true;
+            data.fitStartTangent = {1., 2.}; data.fitEndTangent = {2., 1.};
+            CountingSpline spline(data);
+            const auto before = spline.getData();
+            spline.moveRef(spline.getData().controlPoints.front(), {0., -0., 0.});
+            CHECK(spline.updates == 0);
+            checkState(spline.getData(), before);
+        }
+    }
+    SECTION("Real edit still updates once and invalidates fit tangents") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+        CountingSpline spline(data);
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitStartTangent = {1., 2.};
+        const RS_Vector old = spline.getData().splinePoints[1];
+        spline.moveRef(spline.getData().splinePoints[1], {1., 0.});
+        CHECK(spline.updates == 1);
+        CHECK(spline.getData().splinePoints[1].x == old.x + 1.);
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("Nonzero sub-ULP motion does not refit") {
+        LC_SplinePointsData data{false, false};
+        const double origin = 1e16;
+        data.splinePoints = {{origin, origin}, {origin+1e6, origin+2e6},
+                             {origin+3e6, origin+1.5e6}, {origin+4e6, origin}};
+        CountingSpline spline(data);
+        LC_CurveJet start, end;
+        REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+        REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left, end));
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitStartTangent = start.first;
+        spline.getData().fitEndTangent = end.first;
+        REQUIRE(spline.fitTangentsMatchCurve());
+        const auto before = spline.getData();
+        spline.moveRef(spline.getData().splinePoints.front(), {0.25, 0.25});
+        CHECK(spline.updates == 0);
+        checkState(spline.getData(), before);
+    }
+}
+
+TEST_CASE("LC_SplinePoints admits only tangent metadata matching its represented fit curve",
+          "[spline][LC_SplinePoints][fit-tangents][consistency]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0.0, 0.0}, {2.0, 1.0}, {4.0, 0.0}, {6.0, 2.0}};
+    LC_SplinePoints spline{nullptr, data};
+    const double endParameter = static_cast<double>(spline.getSegmentCount());
+    LC_CurveJet startJet;
+    LC_CurveJet endJet;
+    REQUIRE(spline.tryEvaluateJet(0.0, LC_CurveEvaluationSide::Right, startJet));
+    REQUIRE(spline.tryEvaluateJet(endParameter, LC_CurveEvaluationSide::Left, endJet));
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitTolerance = 1e-7;
+    spline.getData().fitStartTangent = startJet.first;
+    spline.getData().fitEndTangent = endJet.first;
+    CHECK(spline.fitTangentsMatchCurve());
+
+    spline.getData().fitStartTangent *= -1.0;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+
+    spline.getData().fitStartTangent = startJet.first;
+    spline.getData().fitEndTangent = {0.0, 0.0};
+    CHECK(spline.fitTangentsMatchCurve());
+
+    spline.getData().cut = true;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+}
+
+TEST_CASE("LC_SplinePoints compares tiny tangent directions independently of magnitude",
+          "[spline][LC_SplinePoints][fit-tangents][tiny-direction]") {
+    for (const double lineLength : {1e-11, 1.0}) {
+        for (const double tangentLength : {1e-11, 1.0}) {
+            INFO("line=" << lineLength << ", tangent=" << tangentLength);
+            LC_SplinePointsData data{false, false};
+            data.splinePoints = {{0, 0}, {lineLength, 0}};
+            data.fitTolerance = 1e-13;
+            LC_SplinePoints spline{nullptr, data};
+            auto& fit = spline.getData();
+            REQUIRE(fit.controlPoints.size() == 2);
+            fit.fitTangentsConstrained = true;
+            fit.fitStartTangent = {tangentLength, 0};
+            fit.fitEndTangent = {tangentLength, 0};
+            LC_CurveJet jet;
+            REQUIRE(spline.tryEvaluateJet(0, LC_CurveEvaluationSide::Right, jet));
+            REQUIRE(jet.first.x > 0);
+            bool exceeded = true;
+            CHECK(spline.fitTangentsMatchCurve());
+            CHECK(spline.fitTangentsMatchCurve(0, exceeded));
+            CHECK_FALSE(exceeded);
+
+            fit.fitStartTangent = {-tangentLength, 0};
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+            fit.fitStartTangent = {tangentLength, 0};
+            fit.fitEndTangent = {-tangentLength, 0};
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+            fit.fitStartTangent = {0, 0};
+            fit.fitEndTangent = {tangentLength, 0};
+            CHECK(spline.fitTangentsMatchCurve());
+        }
+    }
+}
+
+TEST_CASE("LC_SplinePoints nearest quadratic stays on the finite segment",
+          "[spline][LC_SplinePoints][fit-tangents][nearest-parameter]") {
+    // These controls represent (t, t^2) for t in [0,1]. The two off-curve
+    // samples lie exactly on its polynomial extension but outside its segment.
+    for (const double parameter : {-0.5, 0.5, 1.5}) {
+        INFO("parameter=" << parameter);
+        const RS_Vector sample{parameter, parameter * parameter};
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, sample, {1, 1}};
+        data.fitTolerance = 1e-10;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        // Simulate stale fit metadata on a still-authoritative control net.
+        fit.controlPoints = {{0, 0}, {0.5, 0}, {1, 1}};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = {1, 0};
+        fit.fitEndTangent = {1, 2};
+        const RS_Vector nearest = spline.getNearestPointOnEntity(sample, true);
+        REQUIRE(nearest.valid);
+        if (parameter < 0.0) {
+            CHECK(nearest.distanceTo({0, 0}) < 1e-12);
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+        } else if (parameter > 1.0) {
+            CHECK(nearest.distanceTo({1, 1}) < 1e-12);
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+        } else {
+            CHECK(nearest.distanceTo(sample) < 1e-10);
+            CHECK(spline.fitTangentsMatchCurve());
+        }
+    }
+
+    SECTION("constant segment returns its endpoint, not an extrapolation") {
+        const auto constant = fromControlPoints({{2, 3}, {2, 3}, {2, 3}});
+        const RS_Vector nearest = constant.getNearestPointOnEntity({5, 6}, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.distanceTo({2, 3}) < 1e-12);
+    }
+    SECTION("small nonconstant quadratic retains an interior nearest point") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {5e-7, 2.5e-7}, {1e-6, 1e-6}};
+        data.fitTolerance = 1e-13;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints = {{0, 0}, {0.5e-6, 0}, {1e-6, 1e-6}};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = {1e-6, 0};
+        fit.fitEndTangent = {1e-6, 2e-6};
+        const RS_Vector nearest = spline.getNearestPointOnEntity(fit.splinePoints[1], true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.distanceTo(fit.splinePoints[1]) < 1e-13);
+        CHECK(spline.fitTangentsMatchCurve());
+    }
+}
+
+TEST_CASE("Quadratic spline length and arc midpoint include the third coordinate",
+          "[spline][LC_SplinePoints][length][xyz]") {
+    SECTION("collinear nonuniform speed") {
+        // B(t)=(2t+t^2,0,2t+t^2): its length is the chord length.
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,1}, {3,0,3}});
+        CHECK(spline.getLength() == Approx(std::sqrt(18.)).margin(1e-12));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle({1.5,0,1.5}, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(1.5).margin(1e-10));
+        CHECK(middle.y == Approx(0.).margin(1e-12));
+        CHECK(middle.z == Approx(1.5).margin(1e-10));
+        CHECK(distance == Approx(0.).margin(1e-10));
+    }
+    SECTION("collinear turnaround counts both legs") {
+        for (const bool in3d : {false, true}) {
+            const double z = in3d ? 1. : 0.;
+            const auto spline = fromControlPoints({{0,0,0}, {1,0,z}, {0,0,0}});
+            const double expectedLength = std::hypot(1., z);
+            CHECK(spline.getLength() == Approx(expectedLength).margin(1e-12));
+            double distance = -1.;
+            const auto middle = spline.getNearestMiddle({.5,0,.5*z}, &distance, 1);
+            REQUIRE(middle.valid);
+            CHECK(middle.x == Approx(.5).margin(1e-10));
+            CHECK(middle.z == Approx(.5*z).margin(1e-10));
+            CHECK(distance == Approx(0.).margin(1e-10));
+        }
+    }
+    SECTION("short intervals across multiple collinear quadratic segments") {
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,0}, {4,0,0}, {8,0,0}});
+        constexpr int middlePoints = 9999;
+        const double expected = 8. * middlePoints / (middlePoints + 1.);
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle({expected,0,0}, &distance, middlePoints);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(expected).epsilon(0.).margin(1e-12));
+        CHECK(distance == Approx(0.).margin(1e-12));
+    }
+    SECTION("curved XYZ speed and independent numerical midpoint") {
+        // Integrate B'(t)=(2+2t, 0, 4-6t) independently using composite
+        // Simpson quadrature, then bisect that integral to half its length.
+        const auto integral = [](double end) {
+            constexpr int n = 8192;
+            const double h = end / n;
+            const auto speed = [](double t) { return std::hypot(2. + 2.*t, 4. - 6.*t); };
+            double sum = speed(0.) + speed(end);
+            for (int i = 1; i < n; ++i) sum += (i % 2 ? 4. : 2.) * speed(i*h);
+            return sum*h/3.;
+        };
+        const double expectedLength = integral(1.);
+        double lo = 0., hi = 1.;
+        for (int i = 0; i < 48; ++i) {
+            const double mid = (lo + hi)*.5;
+            if (integral(mid) < expectedLength*.5) lo = mid; else hi = mid;
+        }
+        const double t = (lo + hi)*.5;
+        const RS_Vector expected{2.*t + t*t, 0., 4.*t - 3.*t*t};
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,2}, {3,0,1}});
+        CHECK(spline.getLength() == Approx(expectedLength).margin(1e-10));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle(expected, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(expected.x).margin(1e-8));
+        CHECK(middle.z == Approx(expected.z).margin(1e-8));
+        CHECK(distance == Approx(0.).margin(1e-8));
+    }
+}
+
+TEST_CASE("Quadratic arc length is scale invariant for curved XYZ geometry",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    // Independent Simpson integration of B'(t)=(2+2t, 2-4t, 4-4t),
+    // followed by bisection of its accumulated arc length.
+    const auto integral = [](double end) {
+        constexpr int steps = 8192;
+        const double h = end / steps;
+        const auto speed = [](double t) {
+            return std::hypot(std::hypot(2. + 2.*t, 2. - 4.*t), 4. - 4.*t);
+        };
+        double sum = speed(0.) + speed(end);
+        for (int i = 1; i < steps; ++i) sum += (i % 2 ? 4. : 2.) * speed(i*h);
+        return sum*h/3.;
+    };
+    const double expectedLength = integral(1.);
+    double low = 0., high = 1.;
+    for (int i = 0; i < 48; ++i) {
+        const double mid = (low + high)*.5;
+        if (integral(mid) < expectedLength*.5) low = mid; else high = mid;
+    }
+    const double t = (low + high)*.5;
+    const RS_Vector expected{2.*t + t*t, 2.*t*(1. - t), 4.*t - 2.*t*t};
+    for (double scale : {1e-100, 1e-8, 1., 1e80, 1e150}) {
+        CAPTURE(scale);
+        const auto spline = fromControlPoints({{0,0,0}, {scale,scale,2*scale}, {3*scale,0,2*scale}});
+        CHECK(spline.getLength()/scale == Approx(expectedLength).epsilon(1e-12));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle(expected*scale, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x/scale == Approx(expected.x).epsilon(1e-10));
+        CHECK(middle.y/scale == Approx(expected.y).epsilon(1e-10));
+        CHECK(middle.z/scale == Approx(expected.z).epsilon(1e-10));
+    }
+}
+
+TEST_CASE("Quadratic arc length handles near-turnarounds and extreme coordinates",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    SECTION("independent quadrature near a turnaround") {
+        for (double bend : {1e-2, 1e-4, 1e-6, 1e-8}) {
+            constexpr int steps = 262144;
+            const auto speed = [bend](double t) { return std::hypot(2.-4.*t, 2.*bend*t); };
+            double sum = speed(0.) + speed(1.);
+            for (int i = 1; i < steps; ++i)
+                sum += (i % 2 ? 4. : 2.) * speed(double(i)/steps);
+            const double expected = sum/(3.*steps);
+            for (double scale : {1e-100, 1., 1e100}) {
+                CAPTURE(bend, scale);
+                const auto spline = fromControlPoints({{0,0}, {scale,0}, {0,bend*scale}});
+                CHECK(spline.getLength()/scale == Approx(expected).epsilon(2e-11));
+            }
+        }
+    }
+    SECTION("noncentral narrow bend does not fool quadrature agreement") {
+        // 100-digit analytic integral for the exact binary64 controls below.
+        const auto spline = fromControlPoints({{0,0}, {-.025,5e-7}, {.45,1e-6}});
+        CHECK(spline.getLength() == Approx(.4525000000134851562649755797623621).epsilon(2e-15));
+    }
+    SECTION("inverse arc length before a near-turnaround") {
+        for (double bend : {1e-2, 1e-4, 1e-6}) {
+            const auto integral = [bend](double end, int steps) {
+                const double h = end/steps;
+                const auto speed = [bend](double t) { return std::hypot(2.-4.*t, 2.*bend*t); };
+                double sum = speed(0.) + speed(end);
+                for (int i = 1; i < steps; ++i)
+                    sum += (i % 2 ? 4. : 2.) * speed(i*h);
+                return sum*h/3.;
+            };
+            const double third = integral(1., 262144)/3.;
+            double low = 0., high = .5;
+            for (int i = 0; i < 44; ++i) {
+                const double mid = (low+high)*.5;
+                if (integral(mid, 4096) < third) low = mid; else high = mid;
+            }
+            const double t = (low+high)*.5;
+            for (double scale : {1e-8, 1., 1e80}) {
+                CAPTURE(bend, scale);
+                const auto spline = fromControlPoints({{0,0}, {scale,0}, {0,bend*scale}});
+                const RS_Vector expected{2.*t*(1.-t)*scale, bend*t*t*scale};
+                const auto point = spline.getNearestMiddle(expected, nullptr, 2);
+                REQUIRE(point.valid);
+                CHECK(point.x/scale == Approx(expected.x/scale).epsilon(2e-9));
+                CHECK(point.y/scale == Approx(expected.y/scale).epsilon(2e-9));
+            }
+        }
+    }
+    SECTION("represented increments survive a high origin") {
+        const double origin = 1e16, scale = 8.;
+        const auto local = fromControlPoints({{0,0}, {scale,scale}, {3*scale,0}});
+        const auto translated = fromControlPoints({{origin,origin}, {origin+scale,origin+scale},
+                                                   {origin+3*scale,origin}});
+        CHECK(translated.getLength() == Approx(local.getLength()).epsilon(1e-14));
+    }
+    SECTION("subnormal finite length and unrepresentable length") {
+        const double tiny = std::numeric_limits<double>::denorm_min();
+        if (tiny != 0.) {
+            const auto spline = fromControlPoints({{0,0}, {tiny,0}, {0,0}});
+            CHECK(spline.getLength() == tiny);
+        }
+        const double large = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-large,0}, {0,0}, {large,0}});
+        CHECK(std::isinf(spline.getLength()));
+    }
+}
+
+TEST_CASE("Quadratic arc-length callers handle nonrepresentable results",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    const double large = std::numeric_limits<double>::max();
+    SECTION("single and multi-segment midpoint refuse an infinite length") {
+        for (const auto& controls : {std::vector<RS_Vector>{{-large,0}, {0,0}, {large,0}},
+                                     std::vector<RS_Vector>{{-large,0}, {0,0}, {large,0}, {large,1}}}) {
+            const auto spline = fromControlPoints(controls);
+            REQUIRE(std::isinf(spline.getLength()));
+            double distance = -1.;
+            const auto point = spline.getNearestMiddle({0,0}, &distance, 2);
+            CHECK_FALSE(point.valid);
+            CHECK(distance == RS_MAXDOUBLE);
+        }
+    }
+    SECTION("finite high-origin midpoint stays inside its control hull") {
+        const auto spline = fromControlPoints({{large*.89,0}, {large*.90,0}, {large*.91,0}});
+        REQUIRE(std::isfinite(spline.getLength()));
+        const auto point = spline.getNearestMiddle({large*.90,0}, nullptr, 1);
+        REQUIRE(point.valid);
+        CHECK(std::isfinite(point.x));
+        CHECK(point.x/large == Approx(.90).epsilon(1e-14));
+    }
+    SECTION("rounded multi-segment steps refuse beyond the final segment") {
+        const double tiny = std::numeric_limits<double>::denorm_min();
+        if (tiny != 0.) {
+            const auto spline = fromControlPoints({{0,0}, {tiny,0}, {3*tiny,0}, {5*tiny,0}});
+            double distance = -1.;
+            const auto point = spline.getNearestMiddle({0,0}, &distance, 6);
+            CHECK_FALSE(point.valid);
+            CHECK(distance == RS_MAXDOUBLE);
+        }
+    }
+    SECTION("pattern refuses unrepresentable arc without changing path or offset") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath path;
+        path.moveTo(0,0);
+        path.lineTo(1,1);
+        const QPainterPath before(path);
+        CHECK(drawPatternQuad(pattern, 2, .1, path, {-large,0}, {0,0}, {large,0}) == .1);
+        CHECK(path == before);
+    }
+    SECTION("finite pattern keeps its existing path and reaches the endpoint") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath path;
+        path.moveTo(0,0);
+        const double offset = drawPatternQuad(pattern, 2, .1, path, {0,0}, {1,1}, {2,0});
+        CHECK(std::isfinite(offset));
+        CHECK(path.elementCount() > 1);
+        CHECK(path.currentPosition().x() == Approx(2.).margin(1e-12));
+        CHECK(path.currentPosition().y() == Approx(0.).margin(1e-12));
+    }
+    SECTION("successive quadratic segments preserve the dash offset and prefix") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath whole;
+        whole.moveTo(-1,0);
+        whole.lineTo(0,0);
+        QPainterPath split(whole);
+        const double wholeOffset = drawPatternQuad(pattern, 2, .1, whole, {0,0}, {1,1}, {2,0});
+        const double firstOffset = drawPatternQuad(pattern, 2, .1, split, {0,0}, {.5,.5}, {1,.5});
+        const int prefixCount = split.elementCount();
+        const QPainterPath prefix(split);
+        const double splitOffset = drawPatternQuad(pattern, 2, firstOffset, split, {1,.5}, {1.5,.5}, {2,0});
+        CHECK(splitOffset == Approx(wholeOffset).margin(1e-11));
+        REQUIRE(split.elementCount() > prefixCount);
+        for (int i = 0; i < prefixCount; ++i) {
+            CHECK(split.elementAt(i).x == prefix.elementAt(i).x);
+            CHECK(split.elementAt(i).y == prefix.elementAt(i).y);
+            CHECK(split.elementAt(i).type == prefix.elementAt(i).type);
+        }
+        CHECK(split.currentPosition().x() == Approx(2.).margin(1e-12));
+        CHECK(split.currentPosition().y() == Approx(0.).margin(1e-12));
+    }
+}
+
+TEST_CASE("Spline-points line intersections retain crossings across scales",
+          "[spline][LC_SplinePoints][intersection][scaled]") {
+    const double root = std::sqrt(.5);
+    for (double scale : {1e-200, 1e-8, 1e-6, 1., 1e80, 1e160}) {
+        CAPTURE(scale);
+        const auto spline = fromControlPoints({{0,0,0}, {scale,scale,scale}, {2*scale,0,2*scale}});
+        const auto hits = spline.getLineIntersect({0,.25*scale}, {2*scale,.25*scale});
+        REQUIRE(hits.size() == 2);
+        std::vector<double> x;
+        for (const auto& hit : hits) {
+            REQUIRE(hit.valid);
+            REQUIRE(std::isfinite(hit.x));
+            REQUIRE(std::isfinite(hit.y));
+            REQUIRE(std::isfinite(hit.z));
+            CHECK(hit.y/scale == Approx(.25).epsilon(1e-13));
+            CHECK(hit.z/scale == Approx(hit.x/scale).epsilon(1e-13));
+            x.push_back(hit.x/scale);
+        }
+        std::sort(x.begin(), x.end());
+        CHECK(x[0] == Approx(1.-root).epsilon(1e-13));
+        CHECK(x[1] == Approx(1.+root).epsilon(1e-13));
+
+        const auto line = fromControlPoints({{0,0,0}, {2*scale,0,2*scale}});
+        const auto lineHits = line.getLineIntersect({scale,-scale}, {scale,scale});
+        REQUIRE(lineHits.size() == 1);
+        CHECK(lineHits[0].valid);
+        CHECK(std::isfinite(lineHits[0].x));
+        CHECK(std::isfinite(lineHits[0].y));
+        CHECK(lineHits[0].x/scale == Approx(1.).epsilon(1e-13));
+        CHECK(lineHits[0].y == 0.);
+        CHECK(lineHits[0].z/scale == Approx(1.).epsilon(1e-13));
+    }
+}
+
+TEST_CASE("Spline-points line intersections respect bounded topology",
+          "[spline][LC_SplinePoints][intersection][scaled]") {
+    const auto spline = fromControlPoints({{0,0}, {1,1}, {2,0}});
+    SECTION("tangent, close crossings and a nearby miss") {
+        const auto tangent = spline.getLineIntersect({0,.5}, {2,.5});
+        REQUIRE(tangent.size() == 1);
+        CHECK(tangent[0].x == Approx(1.));
+        const double below = std::nextafter(.5, 0.);
+        const auto crossing = spline.getLineIntersect({0,below}, {2,below});
+        REQUIRE(crossing.size() == 2);
+        CHECK(crossing[0].x != crossing[1].x);
+        CHECK(spline.getLineIntersect({0,std::nextafter(.5,1.)}, {2,std::nextafter(.5,1.)}).empty());
+    }
+    SECTION("clipping, endpoints, reversed and zero-length line") {
+        const auto clipped = spline.getLineIntersect({0,.25}, {.5,.25});
+        REQUIRE(clipped.size() == 1);
+        CHECK(clipped[0].x == Approx(1.-std::sqrt(.5)));
+        CHECK(spline.getLineIntersect({.8,.25}, {1.2,.25}).empty());
+        CHECK(spline.getLineIntersect({2,0}, {0,0}).size() == 2);
+        CHECK(spline.getLineIntersect({1,.5}, {1,.5}).empty());
+    }
+    SECTION("parallel/overlapping line and nonfinite input") {
+        const auto line = fromControlPoints({{0,0}, {2,0}});
+        CHECK(line.getLineIntersect({0,0}, {2,0}).empty());
+        CHECK(line.getLineIntersect({0,1}, {2,1}).empty());
+        CHECK(spline.getLineIntersect({0,0}, {std::numeric_limits<double>::infinity(),1}).empty());
+    }
+    SECTION("high-origin represented coordinates") {
+        const double origin = 1e16;
+        const auto shifted = fromControlPoints({{origin,origin}, {origin+8,origin+16}, {origin+16,origin}});
+        const auto hits = shifted.getLineIntersect({origin+8,origin-8}, {origin+8,origin+16});
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == origin+8);
+        CHECK(hits[0].y == origin+8);
+    }
+    SECTION("open multi-segment curve clips the query once") {
+        const auto multi = fromControlPoints({{-2,-2}, {-1,-1}, {0,0}, {1,1}, {2,2}});
+        const auto hits = multi.getLineIntersect({-2,.3}, {2,.3});
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == Approx(.3).epsilon(1e-13));
+        CHECK(hits[0].y == Approx(.3).epsilon(1e-13));
+    }
+    SECTION("axis crossings preserve an exact zero coordinate") {
+        const auto crossing = fromControlPoints({{-1,-1}, {.13,1.3}, {1,-1}});
+        const auto horizontal = crossing.getLineIntersect({-2,0}, {2,0});
+        REQUIRE(horizontal.size() == 2);
+        CHECK(horizontal[0].y == 0.);
+        CHECK(horizontal[1].y == 0.);
+        const auto vertical = crossing.getLineIntersect({0,-2}, {0,2});
+        REQUIRE(vertical.size() == 1);
+        CHECK(vertical[0].x == 0.);
+    }
+    SECTION("fractional coordinates at multiple scales") {
+        const double discriminant = 1.-4.*(.4/2.34);
+        for (double scale : {1e-120, 1., 1e120}) {
+            const auto fractional = fromControlPoints({{.13*scale,.2*scale}, {.97*scale,1.37*scale},
+                                                       {2.36*scale,.2*scale}});
+            const auto hits = fractional.getLineIntersect({-.4*scale,.6*scale}, {3.*scale,.6*scale});
+            REQUIRE(hits.size() == 2);
+            std::vector<double> xs;
+            for (const auto& point : hits) {
+                CHECK(point.y/scale == Approx(.6).epsilon(1e-12));
+                xs.push_back(point.x/scale);
+            }
+            std::sort(xs.begin(), xs.end());
+            for (int i = 0; i < 2; ++i) {
+                const double t = .5*(1. + (i == 0 ? -1. : 1.)*std::sqrt(discriminant));
+                const double expected = .13*(1.-t)*(1.-t)+1.94*t*(1.-t)+2.36*t*t;
+                CHECK(xs[i] == Approx(expected).epsilon(1e-12));
+            }
+        }
+    }
+    SECTION("parameter tolerance does not accept an outside line") {
+        const auto line = fromControlPoints({{0,0}, {1,0}});
+        constexpr double tol = RS_TOLERANCE;
+        CHECK(line.getLineIntersect({-tol-1e-14,-1}, {-tol-1e-14,1}).empty());
+        const auto near = line.getLineIntersect({-tol+1e-14,-1}, {-tol+1e-14,1});
+        REQUIRE(near.size() == 1);
+        CHECK(near[0].x == 0.);
+        CHECK(line.getLineIntersect({-tol,-1}, {-tol,1}).size() == 1);
+        CHECK(line.getLineIntersect({1.+tol,-1}, {1.+tol,1}).size() == 1);
+        // Quadratic callers historically use strict parameter bounds.
+        CHECK(spline.getLineIntersect({-2.*tol,-1}, {-2.*tol,1}).empty());
+        CHECK(spline.getLineIntersect({2.*(1.+tol),-1}, {2.*(1.+tol),1}).empty());
+    }
+    SECTION("representable intersection survives extreme cancellation") {
+        const auto longLine = fromControlPoints({{-1e16,0,-1e16}, {1e16,0,1e16}});
+        const auto center = longLine.getLineIntersect({1,-1}, {1,1});
+        REQUIRE(center.size() == 1);
+        CHECK(center[0].x == 1.);
+        CHECK(center[0].z == 1.);
+
+        const auto hugeLine = fromControlPoints({{0,0}, {1e308,0}});
+        const auto tiny = hugeLine.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(tiny.size() == 1);
+        CHECK(tiny[0].x == 1e-100);
+
+        const auto linearX = fromControlPoints({{-1e308,0,-1e308}, {0,1,1e-100}, {1e308,0,1e308}});
+        const auto exactRoot = linearX.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(exactRoot.size() == 1);
+        CHECK(exactRoot[0].x == 1e-100);
+        CHECK(exactRoot[0].z == Approx(1.5e-100).epsilon(1e-14));
+
+        const auto curvedX = fromControlPoints({{-1e308,0,-1e308}, {2.5e307,1,0}, {5e307,0,1e308}});
+        const auto irrationalRoot = curvedX.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(irrationalRoot.size() == 1);
+        CHECK(irrationalRoot[0].x == Approx(1e-100).epsilon(1e-14));
+        CHECK(irrationalRoot[0].y == Approx(.5).epsilon(1e-14));
+        CHECK(irrationalRoot[0].z == Approx((4./3.)*1e-100).epsilon(1e-14));
+    }
+    SECTION("nondefault rounding mode uses the exact fallback") {
+        const int original = std::fegetround();
+        struct RestoreRounding {
+            int mode;
+            ~RestoreRounding() { if (mode != -1) std::fesetround(mode); }
+        } restore{original};
+        if (original != -1 && std::fesetround(FE_DOWNWARD) == 0) {
+            const auto hits = spline.getLineIntersect({0,.25}, {2,.25});
+            REQUIRE(hits.size() == 2);
+            CHECK(hits[0].valid);
+            CHECK(hits[1].valid);
+        }
+    }
+}
+
+TEST_CASE("Spline-points line intersects bounded circle and arc conics",
+          "[spline][LC_SplinePoints][intersection][conic-line]") {
+    const RS_Circle circle(RS_CircleData({0,0},1.));
+    const RS_Arc arc(RS_ArcData({0,0},1.,0.,std::acos(-1.)*.5,false));
+    SECTION("secant has two independently known intersections in both directions") {
+        for (bool reversed : {false,true}) {
+            const auto spline = reversed ? fromControlPoints({{2,0},{-2,0}})
+                                         : fromControlPoints({{-2,0},{2,0}});
+            for (bool wrapper : {false,true}) {
+                const auto hits = wrapper ? RS_Information::getIntersection(&spline,&circle,true)
+                                          : LC_SplinePoints::getIntersection(&spline,&circle);
+                REQUIRE(hits.size() == 2);
+                std::vector<double> xs;
+                for (const auto& hit : hits) { REQUIRE(hit.valid); CHECK(hit.y == Approx(0.).margin(1e-14)); xs.push_back(hit.x); }
+                std::sort(xs.begin(),xs.end());
+                CHECK(xs[0] == Approx(-1.).margin(1e-14));
+                CHECK(xs[1] == Approx(1.).margin(1e-14));
+            }
+        }
+    }
+    SECTION("tangent, miss and line endpoint clipping") {
+        const auto tangent = fromControlPoints({{-2,1},{2,1}}).getQuadraticIntersect(&circle);
+        REQUIRE(tangent.size() == 1);
+        CHECK(tangent[0].x == Approx(0.).margin(1e-14)); CHECK(tangent[0].y == Approx(1.).margin(1e-14));
+        CHECK(fromControlPoints({{-2,1.1},{2,1.1}}).getQuadraticIntersect(&circle).empty());
+        CHECK(fromControlPoints({{-.5,0},{.5,0}}).getQuadraticIntersect(&circle).empty());
+        const auto fromCenter = fromControlPoints({{0,0},{2,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(fromCenter.size() == 1); CHECK(fromCenter[0].x == Approx(1.).margin(1e-14));
+        const auto endAtCircle = fromControlPoints({{-2,0},{-1,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(endAtCircle.size() == 1); CHECK(endAtCircle[0].x == Approx(-1.).margin(1e-14));
+    }
+    SECTION("parameter tolerance clamps just-inside roots only") {
+        const auto insideStart=fromControlPoints({{-1.+5e-11,0}, {0,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(insideStart.size() == 1); CHECK(insideStart[0].x == -1.+5e-11);
+        CHECK(fromControlPoints({{-1.+2e-10,0}, {0,0}}).getQuadraticIntersect(&circle).empty());
+        const auto insideEnd=fromControlPoints({{0,0}, {1.-5e-11,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(insideEnd.size() == 1); CHECK(insideEnd[0].x == 1.-5e-11);
+        CHECK(fromControlPoints({{0,0}, {1.-2e-10,0}}).getQuadraticIntersect(&circle).empty());
+    }
+    SECTION("small circles and narrow tangents use local geometry") {
+        for (double radius : {1.,1e-4,1e-6,1e-8,1e-100}) {
+            CAPTURE(radius);
+            const RS_Circle small(RS_CircleData({0,0},radius));
+            const auto chord=fromControlPoints({{-2*radius,0},{2*radius,0}}).getQuadraticIntersect(&small);
+            REQUIRE(chord.size() == 2);
+            std::vector<double> xs;
+            for(const auto& point:chord) xs.push_back(point.x/radius);
+            std::sort(xs.begin(),xs.end());
+            CHECK(xs[0] == Approx(-1.).epsilon(1e-14)); CHECK(xs[1] == Approx(1.).epsilon(1e-14));
+        }
+        for (double span : {1.,1e-3,1e-6,1e-8}) {
+            CAPTURE(span);
+            const auto tangent=fromControlPoints({{-span,1},{span,1}}).getQuadraticIntersect(&circle);
+            REQUIRE(tangent.size() == 1);
+            CHECK(tangent[0].x == 0.); CHECK(tangent[0].y == 1.);
+        }
+        const auto lineBelow=fromControlPoints({{-2,std::nextafter(1.,0.)},{2,std::nextafter(1.,0.)}});
+        CHECK(lineBelow.getQuadraticIntersect(&circle).size() == 2);
+        const auto lineAbove=fromControlPoints({{-2,std::nextafter(1.,2.)},{2,std::nextafter(1.,2.)}});
+        CHECK(lineAbove.getQuadraticIntersect(&circle).empty());
+    }
+    SECTION("circle center at high origin does not lose its radius") {
+        const double origin=1e12;
+        const RS_Circle moved(RS_CircleData({origin,origin},16.));
+        const auto chord=fromControlPoints({{origin-32,origin},{origin+32,origin}}).getQuadraticIntersect(&moved);
+        REQUIRE(chord.size() == 2);
+        std::vector<double> xs; for(const auto& point:chord) xs.push_back(point.x-origin);
+        std::sort(xs.begin(),xs.end()); CHECK(xs[0] == -16.); CHECK(xs[1] == 16.);
+    }
+    SECTION("extreme cancellation retains tiny finite intersections") {
+        const auto longSegment=fromControlPoints({{-1e308,0},{1e308,0}});
+        const RS_Circle tinyCircle(RS_CircleData({1e-100,0},1e-101));
+        const auto circleHits=longSegment.getQuadraticIntersect(&tinyCircle);
+        REQUIRE(circleHits.size() == 2);
+        std::vector<double> xs;for(const auto& point:circleHits) xs.push_back(point.x/1e-100);
+        std::sort(xs.begin(),xs.end());CHECK(xs[0] == Approx(.9).epsilon(1e-14)); CHECK(xs[1] == Approx(1.1).epsilon(1e-14));
+        RS_EllipseData data{{1e-100,0},{2e-101,0},.5,0,0,false};
+        const RS_Ellipse tinyEllipse(nullptr,data);
+        const auto ellipseHits=longSegment.getQuadraticIntersect(&tinyEllipse);
+        REQUIRE(ellipseHits.size() == 2);
+        xs.clear();for(const auto& point:ellipseHits) xs.push_back(point.x/1e-100);
+        std::sort(xs.begin(),xs.end());CHECK(xs[0] == Approx(.8).epsilon(1e-14)); CHECK(xs[1] == Approx(1.2).epsilon(1e-14));
+    }
+    SECTION("ellipse major-axis hits survive rotation, scale and translation") {
+        for (double origin : {0.,1e12}) {
+            RS_EllipseData data{{origin,origin}, {3,4}, .5, 0,0,false};
+            const RS_Ellipse ellipse(nullptr,data);
+            const auto chord=fromControlPoints({{origin-6,origin-8,-2}, {origin+6,origin+8,2}}).getQuadraticIntersect(&ellipse);
+            REQUIRE(chord.size() == 2);
+            std::vector<RS_Vector> sorted(chord.begin(),chord.end());
+            std::sort(sorted.begin(),sorted.end(),[](const RS_Vector& a,const RS_Vector& b){return a.x<b.x;});
+            CHECK(sorted[0].x == origin-3); CHECK(sorted[0].y == origin-4); CHECK(sorted[0].z == Approx(-1.));
+            CHECK(sorted[1].x == origin+3); CHECK(sorted[1].y == origin+4); CHECK(sorted[1].z == Approx(1.));
+        }
+        RS_EllipseData elevatedData{{0,0}, {3,4,12}, .5, 0,0,false};
+        const RS_Ellipse elevated(nullptr,elevatedData);
+        const auto elevatedHits=fromControlPoints({{-15.6,-20.8},{15.6,20.8}}).getQuadraticIntersect(&elevated);
+        REQUIRE(elevatedHits.size() == 2);
+        std::vector<RS_Vector> elevatedSorted(elevatedHits.begin(),elevatedHits.end());
+        std::sort(elevatedSorted.begin(),elevatedSorted.end(),[](const RS_Vector& a,const RS_Vector& b){return a.x<b.x;});
+        CHECK(elevatedSorted[0].x == Approx(-7.8).epsilon(1e-14)); CHECK(elevatedSorted[0].y == Approx(-10.4).epsilon(1e-14));
+        CHECK(elevatedSorted[1].x == Approx(7.8).epsilon(1e-14)); CHECK(elevatedSorted[1].y == Approx(10.4).epsilon(1e-14));
+        RS_EllipseData data{{0,0}, {2e-6,0}, .5, 0,0,false};
+        const RS_Ellipse tiny(nullptr,data);
+        const auto chord=fromControlPoints({{-3e-6,0},{3e-6,0}}).getQuadraticIntersect(&tiny);
+        REQUIRE(chord.size() == 2);
+        std::vector<double> xs; for(const auto& point:chord) xs.push_back(point.x/1e-6);
+        std::sort(xs.begin(),xs.end()); CHECK(xs[0] == Approx(-2.).epsilon(1e-14)); CHECK(xs[1] == Approx(2.).epsilon(1e-14));
+    }
+    SECTION("derived conic preserves its virtual quadratic definition") {
+        struct DerivedCircle final : RS_Circle {
+            using RS_Circle::RS_Circle;
+            LC_Quadratic getQuadratic() const override { return LC_Quadratic(std::vector<double>{1.,0.,-.25}); }
+        } derived(RS_CircleData({0,0},1.));
+        const auto hits=fromControlPoints({{-2,0}, {2,0}}).getQuadraticIntersect(&derived);
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == Approx(.25).margin(1e-14)); CHECK(hits[0].y == 0.);
+    }
+    SECTION("invalid dimensions and null dispatcher inputs refuse") {
+        const auto line=fromControlPoints({{-2,0}, {2,0}});
+        for (double radius : {0.,-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+            const RS_Circle invalid(RS_CircleData({0,0},radius));
+            CHECK(line.getQuadraticIntersect(&invalid).empty());
+        }
+        for (double ratio : {0.,-.5,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+            RS_EllipseData data{{0,0},{2,0},ratio,0,0,false};
+            const RS_Ellipse invalid(nullptr,data);
+            CHECK(line.getQuadraticIntersect(&invalid).empty());
+        }
+        CHECK(LC_SplinePoints::getIntersection(nullptr,&line).empty());
+        CHECK(LC_SplinePoints::getIntersection(&line,nullptr).empty());
+        CHECK(LC_SplinePoints::getIntersection(nullptr,nullptr).empty());
+    }
+    SECTION("selected bounded arc cases retain their old generic result") {
+        const double pi=std::acos(-1.);
+        for (double radius : {1.,1e-8,1e-100}) {
+            const auto chord=fromControlPoints({{-2*radius,.5*radius},{2*radius,.5*radius}});
+            const RS_Arc arc(RS_ArcData({0,0},radius,0.,pi/2.,false));
+            CHECK(LC_SplinePoints::getIntersection(&chord,&arc).empty());
+            CHECK(RS_Information::getIntersection(&chord,&arc,true).empty());
+            CHECK(RS_Information::getIntersection(&arc,&chord,true).empty());
+            RS_EllipseData data{{0,0},{2*radius,0},.5,0.,pi/2.,false};
+            const RS_Ellipse ellipticArc(nullptr,data);
+            CHECK(LC_SplinePoints::getIntersection(&chord,&ellipticArc).empty());
+            CHECK(RS_Information::getIntersection(&chord,&ellipticArc,true).empty());
+            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).empty());
+        }
+    }
+
+}
+
+TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
+    SECTION("short nonzero segment is not collapsed") {
+        const auto spline = fromControlPoints({{0,0}, {1e-8,0}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({5e-9,1e-9}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == Approx(5e-9).margin(1e-22));
+        CHECK(distance == Approx(1e-9).margin(1e-22));
+    }
+    SECTION("all three coordinates contribute") {
+        const auto spline = fromControlPoints({{0,0,0}, {2,0,2}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({0,0,2}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == Approx(1)); CHECK(point.z == Approx(1));
+        CHECK(distance == Approx(std::sqrt(2.)));
+    }
+    SECTION("opposite finite extremes have an interior nearest point") {
+        const double m = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-m,0}, {m,0}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({0,1}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == 0.); CHECK(point.y == 0.); CHECK(distance == Approx(1.));
+    }
+    SECTION("high origin preserves the represented local midpoint") {
+        const double origin = std::ldexp(1., 1020), step = std::ldexp(1., 970);
+        for (const double sign : {1., -1.}) {
+            const auto spline = fromControlPoints({{sign*origin,0}, {sign*origin + 4*step,0}});
+            double distance = -1;
+            const auto point = spline.getNearestPointOnEntity({sign*origin + 2*step,step}, true, &distance);
+            REQUIRE(point.valid);
+            CHECK(point.x == sign*origin + 2*step);
+            CHECK(distance / step == Approx(1.));
+        }
+    }
+    SECTION("coincident endpoints return their point") {
+        const auto spline = fromControlPoints({{2,3,4}, {2,3,4}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({2,3,6}, true, &distance);
+        REQUIRE(point.valid); CHECK(point == RS_Vector(2,3,4)); CHECK(distance == Approx(2.));
+    }
+}
+
+TEST_CASE("Spline-points line integer projection agrees with a rational oracle",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        for (int k = 0; k != 32; ++k) {
+            const double a = sign * (8388608. - k * 7919.);
+            const RS_Vector start{a, -3., 7.};
+            const RS_Vector end{a - sign * (31. + k), 11., -5.};
+            const RS_Vector query{a - sign * (7. + k/2), 5., 13.};
+            const Exact dx = Exact{end.x} - Exact{start.x};
+            const Exact dy = Exact{end.y} - Exact{start.y};
+            const Exact dz = Exact{end.z} - Exact{start.z};
+            const Exact den = dx*dx + dy*dy + dz*dz;
+            const Exact num = (Exact{query.x} - Exact{start.x})*dx +
+                              (Exact{query.y} - Exact{start.y})*dy +
+                              (Exact{query.z} - Exact{start.z})*dz;
+            const double t = num <= 0 ? 0. : num >= den ? 1. : (num/den).convert_to<double>();
+            const auto spline = fromControlPoints({start, end});
+            double distance = -1.;
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            const RS_Vector expected{start.x + (end.x-start.x)*t,
+                                     start.y + (end.y-start.y)*t,
+                                     start.z + (end.z-start.z)*t};
+            const double epsilon = 8 * std::numeric_limits<double>::epsilon();
+            CHECK(std::abs(nearest.x - expected.x) <= epsilon * std::max(1., std::abs(expected.x)));
+            CHECK(std::abs(nearest.y - expected.y) <= epsilon * std::max(1., std::abs(expected.y)));
+            CHECK(std::abs(nearest.z - expected.z) <= epsilon * std::max(1., std::abs(expected.z)));
+            CHECK(distance == Approx((query - expected).magnitude()));
+        }
+    }
+}
+
+TEST_CASE("Quadratic nearest points retain local geometry at large origins",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    // The middle open segment is (2+s, .5+2s^2), s in [-.5,.5].
+    // For a query at (2, .625), the unique minimum is s=0; the other
+    // segments are at least .5 away in x. Translate and scale this exact
+    // oracle without relying on the nearest-point implementation.
+    for (const double sign : {1., -1.}) {
+        for (const auto& values : {std::pair<double, double>{1e16, 8.},
+                                   {std::ldexp(1., 1020), std::ldexp(1., 970)}}) {
+            const double origin = sign * values.first;
+            const double step = values.second;
+            const auto spline = fromControlPoints({{origin, 0}, {origin + step, 2*step},
+                {origin + 2*step, 0}, {origin + 3*step, 2*step}, {origin + 4*step, 0}});
+            const RS_Vector query{origin + 2*step, .625*step};
+            double distance = -1.;
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == query.x);
+            CHECK(nearest.y / step == Approx(.5).margin(1e-10));
+            CHECK(distance / step == Approx(.125).margin(1e-10));
+        }
+    }
+}
+
+TEST_CASE("Closed quadratic nearest selection compares large distances across segments",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    const double origin = std::ldexp(1., 1020), step = std::ldexp(1., 970);
+    for (const double sign : {1., -1.}) {
+        const double o = sign * origin;
+        const auto spline = fromControlPoints({{o - 2*step, 0}, {o, -2*step},
+                                                {o + 2*step, 0}, {o, 2*step}}, true);
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({o, -2*step}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == o);
+        CHECK(nearest.y / step == Approx(-1.5).margin(1e-10));
+        CHECK(distance / step == Approx(.5).margin(1e-10));
+    }
+}
+
+TEST_CASE("Quadratic nearest handles finite opposite extremes and z coordinates",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    SECTION("finite convex interpolation survives an overflowing difference") {
+        const double m = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-m, 0}, {0, 0}, {m, 0}});
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({0, 1}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == 0.);
+        CHECK(nearest.y == 0.);
+        CHECK(distance == Approx(1.));
+    }
+    SECTION("stationary point uses all three coordinates") {
+        const auto spline = fromControlPoints({{0, 0, 0}, {1, 0, 1}, {2, 0, 2}});
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({0, 0, 2}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == Approx(1.));
+        CHECK(nearest.y == Approx(0.));
+        CHECK(nearest.z == Approx(1.));
+        CHECK(distance == Approx(std::sqrt(2.)));
+    }
+}
+
+TEST_CASE("Quadratic nearest orders distances above the double range",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        const Exact dz = Exact{a.z} - Exact{b.z};
+        return dx*dx + dy*dy + dz*dz;
+    };
+    const double m = std::numeric_limits<double>::max();
+    SECTION("subtraction exceeds the double range") {
+        for (const double sign : {1., -1.}) {
+            const RS_Vector query{-sign * .9*m, 0};
+            const std::vector<RS_Vector> controls{{sign * .9*m, 0}, {sign * .8*m, 0},
+                                                   {sign * .6*m, 0}, {sign * .4*m, 0}};
+            const Exact nearestSquared = squaredDistance(query, controls.back());
+            CHECK(nearestSquared > Exact{m}*Exact{m});
+            for (size_t i = 0; i + 1 < controls.size(); ++i)
+                CHECK(nearestSquared < squaredDistance(query, controls[i]));
+            const auto spline = fromControlPoints(controls);
+            double distance = 0.;
+            const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == controls.back().x);
+            CHECK(nearest.y == controls.back().y);
+            CHECK(std::isinf(distance));
+        }
+    }
+    SECTION("finite coordinate differences have an overflowing norm") {
+        for (const double sign : {1., -1.}) {
+            const RS_Vector query{0, 0};
+            const std::vector<RS_Vector> controls{{sign * .95*m, sign * .95*m},
+                {sign * .9*m, sign * .9*m}, {sign * .8*m, sign * .8*m},
+                {sign * .75*m, sign * .75*m}};
+            const Exact nearestSquared = squaredDistance(query, controls.back());
+            CHECK(nearestSquared > Exact{m}*Exact{m});
+            for (size_t i = 0; i + 1 < controls.size(); ++i)
+                CHECK(nearestSquared < squaredDistance(query, controls[i]));
+            const auto spline = fromControlPoints(controls);
+            double distance = 0.;
+            const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == controls.back().x);
+            CHECK(nearest.y == controls.back().y);
+            CHECK(std::isinf(distance));
+        }
+    }
+    SECTION("three dimensional norm exceeds the range") {
+        const RS_Vector query{0, 0, 0};
+        const std::vector<RS_Vector> controls{{.9*m, .9*m, .9*m}, {.8*m, .8*m, .8*m},
+            {.7*m, .7*m, .7*m}, {.65*m, .65*m, .65*m}};
+        const Exact nearestSquared = squaredDistance(query, controls.back());
+        CHECK(nearestSquared > Exact{m}*Exact{m});
+        for (size_t i = 0; i + 1 < controls.size(); ++i)
+            CHECK(nearestSquared < squaredDistance(query, controls[i]));
+        const auto spline = fromControlPoints(controls);
+        double distance = 0.;
+        const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == controls.back().x);
+        CHECK(nearest.y == controls.back().y);
+        CHECK(nearest.z == controls.back().z);
+        CHECK(std::isinf(distance));
+    }
+    SECTION("a finite distance wins against an overflowing one") {
+        const RS_Vector query{0, 0};
+        const std::vector<RS_Vector> controls{{.95*m, .95*m}, {.9*m, .9*m},
+                                               {.75*m, .75*m}, {.5*m, .5*m}};
+        CHECK(squaredDistance(query, controls.front()) > Exact{m}*Exact{m});
+        CHECK(squaredDistance(query, controls.back()) < Exact{m}*Exact{m});
+        const auto spline = fromControlPoints(controls);
+        double distance = 0.;
+        const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == controls.back().x);
+        CHECK(nearest.y == controls.back().y);
+        CHECK(std::isfinite(distance));
+    }
+
+}
+
+TEST_CASE("Quadratic nearest resolves rounded distance ties at large offsets",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        const Exact dz = Exact{a.z} - Exact{b.z};
+        return dx * dx + dy * dy + dz * dz;
+    };
+    for (const double sign : {1., -1.}) {
+        const RS_Vector query{0., sign * 1e16};
+        const RS_Vector start{0., 0.}, control{.5, 0.}, end{1., sign};
+        // Both floating-point norms round to the same number, while exact
+        // binary64 differences show that the end is strictly closer.
+        REQUIRE((query - start).magnitude() == (query - end).magnitude());
+        REQUIRE(squaredDistance(query, end) < squaredDistance(query, start));
+        const auto spline = fromControlPoints({start, control, end});
+        double distance = 0.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == end.x);
+        CHECK(nearest.y == end.y);
+        CHECK(distance == 1e16);
+
+        // A decreasing span exposes the opposite candidate order: the old
+        // rounded comparison selected the end although the start is closer.
+        const RS_Vector start2{0., sign * .25}, control2{.5, 0.}, end2{1., 0.};
+        REQUIRE((query - start2).magnitude() == (query - end2).magnitude());
+        REQUIRE(squaredDistance(query, start2) < squaredDistance(query, end2));
+        const auto descending = fromControlPoints({start2, control2, end2});
+        const RS_Vector nearest2 = descending.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest2.valid);
+        CHECK(nearest2.x == start2.x);
+        CHECK(nearest2.y == start2.y);
+        CHECK(distance == 1e16);
+    }
+}
+
+TEST_CASE("Quadratic nearest separates close distances without losing symmetry",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    // For |query.y|=1e16, the ordinate of the nearest point is the maximum
+    // of this scalar quadratic to within less than 1e-8 in its parameter.
+    // Its maximum is independently given by the endpoints and derivative.
+    for (const double sign : {1., -1.}) {
+        for (const double a : {0., .25, .5, .75, 1.})
+        for (const double b : {0., .25, .5, .75, 1.})
+        for (const double c : {0., .25, .5, .75, 1.}) {
+            CAPTURE(sign, a, b, c);
+            const double curvature = a - 2*b + c;
+            double expected = c > a ? 1. : 0.;
+            if (curvature < 0.) {
+                const double vertex = (a - b) / curvature;
+                if (vertex > 0. && vertex < 1.) expected = vertex;
+            }
+            const auto spline = fromControlPoints({{0., sign*a}, {.5, sign*b}, {1., sign*c}});
+            const RS_Vector nearest = spline.getNearestPointOnEntity({0., sign*1e16}, true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == Approx(expected).margin(1e-8));
+        }
+    }
+    // The factored interval overflows at the largest finite query; the exact
+    // fallback must still choose the closer start point for both signs.
+    for (const double sign : {1., -1.}) {
+        const auto spline = fromControlPoints({{0., sign*.25}, {.5, 0.}, {1., 0.}});
+        const RS_Vector nearest = spline.getNearestPointOnEntity(
+            {0., sign*std::numeric_limits<double>::max()}, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == 0.);
+        CHECK(nearest.y == sign*.25);
+    }
+}
+
+TEST_CASE("Quadratic nearest corrects a reversed rounded-distance order",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        const RS_Vector query{sign * std::ldexp(1., 53), sign * std::ldexp(1., 53)};
+        const RS_Vector a{sign * 6.75, sign * 7.5}, b{sign * 7.25, sign * 7.25};
+        const auto squared = [&](const RS_Vector& p) -> Exact {
+            const Exact x = Exact{query.x} - Exact{p.x};
+            const Exact y = Exact{query.y} - Exact{p.y};
+            return x*x + y*y;
+        };
+        // Exact binary64 coordinates show that b is closer. On some libm
+        // implementations the rounded subtraction and hypot instead choose a.
+        // The entire spline lies on ab, so b is the unique nearest point.
+        REQUIRE(squared(b) < squared(a));
+        for (const bool reverse : {false, true}) {
+            const auto spline = reverse ? fromControlPoints({b,b,a,a}) : fromControlPoints({a,a,b,b});
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == b.x);
+            CHECK(nearest.y == b.y);
+        }
+    }
+}
+
+TEST_CASE("Quadratic distance ordering handles scale and cancellation",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        const double origin = sign * std::ldexp(1., 650);
+        const double step = sign * std::ldexp(1., 600);
+        const RS_Vector query{origin, origin};
+        const RS_Vector a{0, 0}, b{4*step, -step};
+        const auto squared = [&](const RS_Vector& p) -> Exact {
+            const Exact x = Exact{query.x} - Exact{p.x};
+            const Exact y = Exact{query.y} - Exact{p.y};
+            return x*x + y*y;
+        };
+        REQUIRE(squared(b) < squared(a));
+        const auto spline = fromControlPoints({a,a,b,b});
+        const auto nearest = spline.getNearestPointOnEntity(query, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == b.x);
+        CHECK(nearest.y == b.y);
+    }
+    // Scaling a minimum subnormal by the large query's exponent loses it.
+    // Exact fallback must retain that last bit of ordering.
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    const double m = std::numeric_limits<double>::max();
+    const auto tinySpline = fromControlPoints({{0,0}, {0,0}, {0,tiny}, {0,tiny}});
+    const auto tinyNearest = tinySpline.getNearestPointOnEntity({0,m}, true);
+    REQUIRE(tinyNearest.valid);
+    CHECK(tinyNearest.y == tiny);
+}
+
+TEST_CASE("Quadratic nearest retains the first segment on an extreme distance tie",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const double m = std::numeric_limits<double>::max();
+    const RS_Vector query{-m, 0};
+    const std::vector<RS_Vector> controls{{.5*m, -.3*m}, {.9*m, -.3*m},
+                                           {.9*m, .3*m}, {.5*m, .3*m}};
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        return dx*dx + dy*dy;
+    };
+    // The two ends are exactly equidistant; their joining arc moves to the
+    // right, away from the query, so the first endpoint wins a tie.
+    CHECK(squaredDistance(query, controls.front()) == squaredDistance(query, controls.back()));
+    CHECK(squaredDistance(query, controls.front()) > Exact{m}*Exact{m});
+    const auto spline = fromControlPoints(controls);
+    double distance = 0.;
+    const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+    REQUIRE(nearest.valid);
+    CHECK(nearest.x == controls.front().x);
+    CHECK(nearest.y == controls.front().y);
+    CHECK(std::isinf(distance));
+}
+
+TEST_CASE("LC_SplinePoints transforms keep constrained fit tangents consistent",
+          "[spline][LC_SplinePoints][fit-tangents][transform]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0.0, 0.0}, {1.0, 2.0}, {3.0, 1.5}, {4.0, 0.0}};
+    LC_SplinePoints source{nullptr, data};
+    LC_CurveJet startJet;
+    LC_CurveJet endJet;
+    REQUIRE(source.tryEvaluateJet(0.0, LC_CurveEvaluationSide::Right, startJet));
+    REQUIRE(source.tryEvaluateJet(static_cast<double>(source.getSegmentCount()),
+                                  LC_CurveEvaluationSide::Left, endJet));
+    source.getData().fitTangentsConstrained = true;
+    source.getData().fitTolerance = 1e-10;
+    source.getData().fitStartTangent = startJet.first;
+    source.getData().fitEndTangent = endJet.first;
+    REQUIRE(source.fitTangentsMatchCurve());
+
+    LC_SplinePoints scaled{nullptr, source.getData()};
+    scaled.scale({0.0, 0.0}, {1.5, 0.75});
+    CHECK(scaled.fitTangentsMatchCurve());
+
+    LC_SplinePoints sheared{nullptr, source.getData()};
+    sheared.shear(0.4);
+    CHECK(sheared.fitTangentsMatchCurve());
+
+    LC_SplinePoints startOnly{nullptr, source.getData()};
+    startOnly.getData().fitEndTangent = {0.0, 0.0};
+    startOnly.scale({0.0, 0.0}, {1.5, 0.75});
+    CHECK(startOnly.fitTangentsMatchCurve());
+    CHECK(startOnly.getData().fitEndTangent.magnitude() == 0.0);
+
+    LC_SplinePoints endOnly{nullptr, source.getData()};
+    endOnly.getData().fitStartTangent = {0.0, 0.0};
+    endOnly.shear(0.4);
+    CHECK(endOnly.fitTangentsMatchCurve());
+    CHECK(endOnly.getData().fitStartTangent.magnitude() == 0.0);
 }
 
 TEST_CASE("LC_SplinePoints: open control-net spline ends at its first and last control points",
@@ -269,5 +1605,123 @@ TEST_CASE("LC_SplinePoints: open control-net spline ends at its first and last c
         const LC_SplinePoints empty = fromControlPoints({}, /*closed=*/false);
         CHECK_FALSE(empty.getStartpoint().valid);
         CHECK_FALSE(empty.getEndpoint().valid);
+    }
+}
+
+TEST_CASE("Open spline endpoints follow the active control net",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    LC_SplinePointsData data(false, false);
+    data.useControlPoints = true;
+    data.controlPoints = {{10., 20.}, {12., 24.}, {15., 19.}};
+    data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+    LC_SplinePoints spline(nullptr, data);
+    const auto checkEndpoints = [&] {
+        const LC_CurveJet start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+        const LC_CurveJet end = jetAt(spline, double(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left);
+        CHECK(near(spline.getStartpoint(), start.point));
+        CHECK(near(spline.getEndpoint(), end.point));
+    };
+    checkEndpoints();
+    double distance = -1.;
+    RS_Entity* nearestEntity = nullptr;
+    CHECK(near(spline.getNearestEndpoint(RS_Vector{1., 2.}, &nearestEntity, &distance),
+               RS_Vector{10., 20.}));
+    CHECK(nearestEntity == &spline);
+    CHECK(distance == Approx(RS_Vector{1., 2.}.distanceTo(RS_Vector{10., 20.})));
+    CHECK(near(spline.getNearestEndpoint(RS_Vector{15., 19.}), RS_Vector{15., 19.}));
+    spline.move({1., -2.});
+    checkEndpoints();
+    CHECK(near(spline.getStartpoint(), RS_Vector{11., 18.}));
+    CHECK(near(spline.getEndpoint(), RS_Vector{16., 17.}));
+    spline.setClosed(true);
+    CHECK_FALSE(spline.getStartpoint().valid);
+    CHECK_FALSE(spline.getEndpoint().valid);
+}
+
+TEST_CASE("Control-mode endpoint fallbacks retain existing spline semantics",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    const std::vector<RS_Vector> controls{{10., 20.}, {12., 24.}, {15., 19.}, {20., 16.}};
+    for (size_t count = 1; count <= controls.size(); ++count) {
+        for (bool cut : {false, true}) {
+            INFO("controls=" << count << " cut=" << cut);
+            LC_SplinePointsData data(false, cut);
+            data.useControlPoints = true;
+            data.controlPoints.assign(controls.begin(), controls.begin() + count);
+            data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+            LC_SplinePoints spline(nullptr, data);
+            CHECK(near(spline.getStartpoint(), controls.front()));
+            CHECK(near(spline.getEndpoint(), controls[count - 1]));
+            const auto start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+            const auto end = jetAt(spline, double(spline.getSegmentCount()), LC_CurveEvaluationSide::Left);
+            CHECK(near(spline.getStartpoint(), start.point));
+            CHECK(near(spline.getEndpoint(), end.point));
+        }
+    }
+    SECTION("empty control net retains fit fallback") {
+        LC_SplinePointsData data(false, false);
+        data.useControlPoints = true;
+        data.splinePoints = {{1., 2.}, {3., 4.}};
+        const LC_SplinePoints spline(nullptr, data);
+        CHECK(near(spline.getStartpoint(), data.splinePoints.front()));
+        CHECK(near(spline.getEndpoint(), data.splinePoints.back()));
+    }
+    SECTION("fit-mode endpoints and transform remain unchanged") {
+        LC_SplinePointsData data(false, false);
+        data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+        LC_SplinePoints spline(nullptr, data);
+        CHECK(near(spline.getStartpoint(), data.splinePoints.front()));
+        CHECK(near(spline.getEndpoint(), data.splinePoints.back()));
+        spline.move({1., -2.});
+        CHECK(near(spline.getStartpoint(), RS_Vector{2., 0.}));
+        CHECK(near(spline.getEndpoint(), RS_Vector{6., 4.}));
+    }
+    SECTION("cut fit-mode uses retained controls") {
+        LC_SplinePointsData data(false, true);
+        data.useControlPoints = false;
+        data.splinePoints = {{1., 2.}, {3., 4.}};
+        LC_SplinePoints spline(nullptr, data);
+        spline.getData().controlPoints = controls;
+        spline.update();
+        CHECK(near(spline.getStartpoint(), controls.front()));
+        CHECK(near(spline.getEndpoint(), controls.back()));
+    }
+    SECTION("parabola endpoints remain unchanged") {
+        const LC_ParabolaData data({RS_Vector{0., 0.}, RS_Vector{1., 2.}, RS_Vector{2., 0.}});
+        REQUIRE(data.isValid());
+        LC_Parabola parabola(nullptr, data);
+        CHECK(near(parabola.getStartpoint(), data.m_controlPoints.front()));
+        CHECK(near(parabola.getEndpoint(), data.m_controlPoints.back()));
+        parabola.move({3., 4.});
+        CHECK(near(parabola.getStartpoint(), RS_Vector{3., 4.}));
+        CHECK(near(parabola.getEndpoint(), RS_Vector{5., 4.}));
+        parabola.scale({0., 0.}, {2., 3.});
+        CHECK(near(parabola.getStartpoint(), RS_Vector{6., 12.}));
+        CHECK(near(parabola.getEndpoint(), RS_Vector{10., 12.}));
+    }
+}
+
+TEST_CASE("Control-mode endpoints follow the current net after update and transform",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    const std::vector<RS_Vector> controls{{10., 20.}, {12., 24.}, {15., 19.}, {20., 16.}};
+    for (const size_t count : {size_t{1}, size_t{2}, size_t{4}}) {
+        INFO("controls=" << count);
+        LC_SplinePointsData data(false, false);
+        data.useControlPoints = true;
+        data.controlPoints.assign(controls.begin(), controls.begin() + count);
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.}, {4., 0.}};
+        LC_SplinePoints spline(nullptr, data);
+        const auto checkEndpoints = [&] {
+            REQUIRE(spline.getSegmentCount() > 0);
+            const auto start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+            const auto end = jetAt(spline, double(spline.getSegmentCount()), LC_CurveEvaluationSide::Left);
+            CHECK(near(spline.getStartpoint(), start.point));
+            CHECK(near(spline.getEndpoint(), end.point));
+        };
+        checkEndpoints();
+        spline.update();
+        checkEndpoints();
+        spline.move({0.25, -0.5});
+        checkEndpoints();
     }
 }

@@ -27,22 +27,50 @@
 #include "lc_action_modify_offset.h"
 
 #include <cmath>
+#include <algorithm>
+#include <vector>
 #include <unordered_set>
+#include <utility>
 
 #include <QStringList>
+#include <QKeyEvent>
+#include <QTimer>
 
 #include "lc_actioninfomessagebuilder.h"
 #include "lc_curveoffset.h"
 #include "lc_offset_options_filler.h"
 #include "lc_offset_options_widget.h"
+#include "lc_offsetcurveui.h"
+#include "lc_offsetcurveeditsnapshot.h"
+#include "lc_offsetcurvefinalinput.h"
+#include "../../../lib/offset_worker/lc_offsetworkerclient.h"
+#include "lc_actioncontext.h"
+#include "lc_graphicviewport.h"
 #include "rs_document.h"
+#include "rs_graphicview.h"
+#include "rs_preview.h"
+#include "rs_polyline.h"
 #include "rs_modification.h"
-#include "rs_settings.h"
+
+namespace {
+    void promoteNativeSources(QList<RS_Entity*>& sources) {
+        QList<RS_Entity*> promoted;
+        std::unordered_set<const RS_Entity*> natives;
+        for (auto* entity : sources) {
+            if (entity != nullptr && entity->getParent() != nullptr &&
+                entity->getParent()->rtti() == RS2::EntityOffsetCurve) entity = entity->getParent();
+            if (entity != nullptr && entity->rtti() == RS2::EntityOffsetCurve && !natives.insert(entity).second) continue;
+            promoted.append(entity);
+        }
+        sources.swap(promoted);
+    }
+}
 
 LC_ActionModifyOffset::LC_ActionModifyOffset(LC_ActionContext *actionContext)
     :LC_ActionModifyBase("ActionModifyOffset", actionContext,RS2::ActionModifyOffset,
                          {RS2::EntityArc, RS2::EntityCircle, RS2::EntityEllipse, RS2::EntityLine, RS2::EntityPolyline,
-                          RS2::EntitySpline, RS2::EntitySplinePoints, RS2::EntityParabola, RS2::EntityHyperbola})
+                          RS2::EntitySpline, RS2::EntityOffsetCurve, RS2::EntitySplinePoints,
+                          RS2::EntityParabola, RS2::EntityHyperbola})
     , m_offsetData(new RS_OffsetData())
     , m_previewCache(std::make_unique<LC_OffsetPreviewCache>()){
 
@@ -50,9 +78,88 @@ LC_ActionModifyOffset::LC_ActionModifyOffset(LC_ActionContext *actionContext)
     m_offsetData->number = 1;
     m_offsetData->useCurrentAttributes = true;
     m_offsetData->useCurrentLayer = true;
+    m_liveView = m_graphicView;
+    if (m_document) m_document->getSelection()->addListener(this);
+    if (m_graphic && m_graphic != m_document) m_graphic->getSelection()->addListener(this);
+    // QWidget::~QWidget emits destroyed() before QPointers clear, when the
+    // view's viewport is already gone: do not let detaching touch it.
+    connect(m_graphicView, &QObject::destroyed, this, [this] { m_liveView = nullptr; detachContext(); });
+    initWorker();
 }
 
-LC_ActionModifyOffset::~LC_ActionModifyOffset() = default;
+LC_ActionModifyOffset::~LC_ActionModifyOffset() { cancelPreparation(); m_worker.reset(); }
+
+bool LC_ActionModifyOffset::isPreparing() const noexcept { return bool(m_work); }
+
+bool LC_ActionModifyOffset::currentContext() const {
+    return m_actionContext && m_document && m_graphic && m_liveView && !m_liveView->isClosing() &&
+        m_liveView.data() == m_graphicView && m_liveView->getDocument() == m_document &&
+        m_liveView->getViewPort() == m_viewport && m_actionContext->getDocument() == m_document &&
+        m_actionContext->getGraphicView() == m_liveView.data() && m_document->isOwner() &&
+        (dynamic_cast<const RS_Graphic*>(m_document) || dynamic_cast<const RS_Block*>(m_document)) &&
+        LC_OffsetCurveFinalInput::available(*m_document, true, !dynamic_cast<const RS_Block*>(m_document));
+}
+
+void LC_ActionModifyOffset::selectedSetDestroyed() { detachContext(); }
+
+void LC_ActionModifyOffset::detachContext() {
+    cancelPreparation(); clearPreviewSources();
+    detachDocument(m_liveView.data());
+    m_liveView = nullptr;
+    m_selectedEntities.clear(); m_selectionComplete = false; m_finished = true; setFinished();
+}
+
+void LC_ActionModifyOffset::init(int status) {
+    cancelPreparation();
+    if (currentContext()) LC_ActionModifyBase::init(status);
+}
+
+void LC_ActionModifyOffset::suspend() {
+    cancelPreparation();
+    if (currentContext()) LC_ActionModifyBase::suspend();
+}
+
+void LC_ActionModifyOffset::keyPressEvent(QKeyEvent* event) {
+    if (isPreparing() && event->key() == Qt::Key_Escape) { finish(); event->accept(); return; }
+    if (currentContext()) LC_ActionModifyBase::keyPressEvent(event);
+    else event->accept();
+}
+
+bool LC_ActionModifyOffset::selectionNeedsWorker() const {
+    if (m_sourceInputs && m_previewSources == m_selectedEntities && m_sourceInputs->needsWorker()) return true;
+    std::unordered_set<const RS_Entity*> missing(m_selectedEntities.begin(), m_selectedEntities.end());
+    for (auto* entity : *m_document) {
+        if (missing.erase(entity) && (dynamic_cast<const RS_Ellipse*>(entity) || dynamic_cast<const LC_OffsetCurve*>(entity)))
+            return true;
+        if (missing.empty()) return false;
+    }
+    for (auto* entity : *m_document) {
+        const auto* container = dynamic_cast<const RS_EntityContainer*>(entity);
+        if (!container || (!dynamic_cast<const RS_Polyline*>(entity) && !dynamic_cast<const LC_OffsetCurve*>(entity))) continue;
+        for (const auto* child : *container) if (missing.erase(child) && dynamic_cast<const LC_OffsetCurve*>(entity)) return true;
+        if (missing.empty()) return false;
+    }
+    return true; // Unknown/stale retained addresses must refuse owned admission, never reach synchronous dereferences.
+}
+
+void LC_ActionModifyOffset::trigger() {
+    if (!currentContext() || isCommitting()) return;
+    if (!selectionNeedsWorker()) {
+        cancelPreparation();
+        LC_ActionModifyBase::trigger(); return;
+    }
+    const QPointer<LC_ActionModifyOffset> alive(this);
+    deletePreview(); deleteInfoCursor(); deleteHighlights(); deleteSnapper();
+    if (alive && currentContext()) beginPreparation(false);
+}
+
+bool LC_ActionModifyOffset::isEditableOffsetCurve() const {
+    return m_offsetData->asOffsetCurve;
+}
+
+void LC_ActionModifyOffset::setEditableOffsetCurve(bool enabled) const {
+    m_offsetData->asOffsetCurve = enabled;
+}
 
 void LC_ActionModifyOffset::doSaveOptions() {
     save("Distance", getDistance());
@@ -63,6 +170,7 @@ void LC_ActionModifyOffset::doSaveOptions() {
     save("KeepOriginals", isKeepOriginals());
     save("MultipleCopies", isUseMultipleCopies());
     save("Copies", getCopiesNumber());
+    save("EditableOffsetCurve", isEditableOffsetCurve());
 }
 
 void LC_ActionModifyOffset::doLoadOptions() {
@@ -86,6 +194,8 @@ void LC_ActionModifyOffset::doLoadOptions() {
 
     const int copies = loadInt("Copies", 1);
     setCopiesNumber(copies);
+    // The interactive default belongs to the saved-options lifecycle, not construction.
+    setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
 }
 
 bool LC_ActionModifyOffset::isInVisualSnapStatus(const int status) {
@@ -93,9 +203,9 @@ bool LC_ActionModifyOffset::isInVisualSnapStatus(const int status) {
 }
 
 bool LC_ActionModifyOffset::doTriggerModifications(LC_DocumentModificationBatch& ctx) {
+    promoteNativeSources(m_selectedEntities);
     // the sources may be replaced: what the preview kept for them is dropped
-    m_previewCache->clear();
-    m_previewSources.clear();
+    clearPreviewSources();
     m_pendingOutcome = std::make_unique<LC_OffsetBatchOutcome>(RS_Modification::offsetWithOutcome(
         *m_offsetData, m_selectedEntities, false, LC_OffsetBatchLimits{}, ctx));
     return m_pendingOutcome->anySourceSucceeded();
@@ -175,6 +285,103 @@ QString LC_ActionModifyOffset::offsetFailureReason(const LC_OffsetSourceOutcome&
     }
 }
 
+QString LC_ActionModifyOffset::keptPlainReason(
+    const LC_OffsetSourceOutcome& source, const LC_OffsetPlainOutcome& plain) {
+    switch (plain.reason) {
+    case LC_OffsetPlainReason::NotTopLevel:
+        return {}; // no native-request notices for nested, detached or staged-only sources
+    case LC_OffsetPlainReason::SeveralPieces:
+        return tr("the offset has several pieces");
+    case LC_OffsetPlainReason::OutputBudget:
+        return tr("the editable cache would exceed the output budget");
+    case LC_OffsetPlainReason::ZeroSum:
+        return tr("the accumulated offset is exactly zero");
+    case LC_OffsetPlainReason::UndefinedDefinition:
+        return tr("the native definition is undefined or inconsistent");
+    case LC_OffsetPlainReason::CheckFailed:
+    case LC_OffsetPlainReason::NotCacheRepresentable: {
+        LC_OffsetCurveEditResult result;
+        result.refusal = plain.reason == LC_OffsetPlainReason::CheckFailed
+            ? LC_OffsetCurveRefusal::CheckFailed : LC_OffsetCurveRefusal::NotCacheRepresentable;
+        result.checkReason = plain.checkReason;
+        return LC_OffsetCurveUI::refusalText(result);
+    }
+    case LC_OffsetPlainReason::RebaseRefused:
+        break;
+    }
+    for (const auto& attempt : source.rebases) {
+        if (attempt.copy != plain.copy) continue;
+        if (attempt.nativeRefusal && *attempt.nativeRefusal != LC_OffsetCurveRefusal::None) {
+            LC_OffsetCurveEditResult result;
+            result.refusal = *attempt.nativeRefusal;
+            result.engineStatus = attempt.engineStatus;
+            result.checkReason = attempt.checkReason;
+            return tr("native rebasing was refused: %1").arg(LC_OffsetCurveUI::refusalText(result));
+        }
+        if (attempt.proposalRefusal) {
+            using Refusal = LC_OffsetCurveAgain::Refusal;
+            switch (*attempt.proposalRefusal) {
+            case Refusal::None:
+                return tr("the remaining work allowance did not admit native rebasing");
+            case Refusal::InvalidDefinition:
+                return tr("the native source definition is invalid");
+            case Refusal::NonCanonicalBasis:
+                return tr("the native source basis is not canonical");
+            case Refusal::InvalidIncrement:
+                return tr("the offset increment is invalid");
+            case Refusal::UnresolvedSide:
+                return tr("the cache side could not be resolved");
+            case Refusal::InvalidCurrentProfile:
+                return tr("the retained native profile is invalid");
+            case Refusal::ZeroSum:
+                return tr("the accumulated offset is exactly zero");
+            case Refusal::NonFiniteCombination:
+                return tr("the accumulated distance is not finite");
+            case Refusal::InexactCombination:
+                return tr("the accumulated distance cannot be represented exactly");
+            case Refusal::FirstNotProvedUntrimmed:
+                return tr("the first inward profile is not proved untrimmed");
+            case Refusal::FinalNotProvedUntrimmed:
+                return tr("the final arc profile is not proved untrimmed");
+            }
+        }
+        break;
+    }
+    return tr("the native retained-set composition was not certified");
+}
+
+QString LC_ActionModifyOffset::keptPlainMessage(const LC_OffsetBatchOutcome& outcome) {
+    // Four fixed-vocabulary reason buckets plus one counted remainder: no
+    // per-source output, source names, pointer dereferences or unbounded text.
+    struct Bucket { QString reason; qulonglong count = 0; };
+    constexpr std::size_t maximumReasons = 4;
+    std::vector<Bucket> buckets;
+    buckets.reserve(maximumReasons);
+    qulonglong copies = 0, sources = 0, otherCopies = 0;
+    for (const auto& source : outcome.sources) {
+        if (!source.succeeded()) continue; // attempted/rolled-back output is not a committed plain copy
+        bool countedSource = false;
+        for (const auto& plain : source.keptPlain) {
+            const QString reason = keptPlainReason(source, plain);
+            if (reason.isEmpty()) continue;
+            ++copies;
+            if (!countedSource) { ++sources; countedSource = true; }
+            auto bucket = std::find_if(buckets.begin(), buckets.end(),
+                [&](const Bucket& item) { return item.reason == reason; });
+            if (bucket != buckets.end()) ++bucket->count;
+            else if (buckets.size() < maximumReasons) buckets.push_back({reason, 1});
+            else ++otherCopies;
+        }
+    }
+    if (!copies) return {};
+    QStringList reasons;
+    for (const auto& bucket : buckets)
+        reasons.append(tr("%1: %2").arg(bucket.count).arg(bucket.reason));
+    if (otherCopies) reasons.append(tr("%1 further copies had other plain fallback reasons").arg(otherCopies));
+    return tr("Offset copies kept plain: %1 (sources: %2). %3")
+        .arg(copies).arg(sources).arg(reasons.join(QStringLiteral("; ")));
+}
+
 void LC_ActionModifyOffset::doTriggerSelectionUpdate(const bool keepSelected, const LC_DocumentModificationBatch& ctx) {
     // Only sources that were offset change selection; a failed source stays
     // selected. A removed source is known by identity only and never touched.
@@ -213,6 +420,7 @@ void LC_ActionModifyOffset::doTriggerSelectionUpdate(const bool keepSelected, co
 }
 
 void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
+    const QPointer<LC_ActionModifyOffset> alive(this);
     int failed = 0;
     int total = 0;
     QStringList reasons;
@@ -225,6 +433,7 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
     int stoppedMade = 0;
     int stoppedRequested = 0;
     QStringList stopReasons;
+    QString plainNotice;
     if (m_pendingOutcome != nullptr) {
         for (const LC_OffsetSourceOutcome& source : std::as_const(m_pendingOutcome->sources)) {
             ++total;
@@ -253,36 +462,44 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
             }
         }
     }
+    if (m_pendingOutcome != nullptr) plainNotice = keptPlainMessage(*m_pendingOutcome);
     m_pendingOutcome.reset();
     if (failed > 0) {
         commandMessage(tr("%1 of %2 selected entities could not be offset: %3")
                            .arg(failed)
                            .arg(total)
                            .arg(reasons.join(QStringLiteral("; "))));
+        if (!alive || !currentContext()) return;
     }
     if (shortOfCopies == 1) {
         commandMessage(tr("Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept")
                            .arg(made)
                            .arg(requested));
+        if (!alive || !currentContext()) return;
     }
     else if (shortOfCopies > 1) {
         commandMessage(tr("%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; "
                           "their originals were kept")
                            .arg(shortOfCopies)
                            .arg(requested));
+        if (!alive || !currentContext()) return;
     }
     if (stoppedByFailure == 1) {
         commandMessage(tr("Only %1 of %2 copies were made: %3; the original was kept")
                            .arg(stoppedMade)
                            .arg(stoppedRequested)
                            .arg(stopReasons.join(QStringLiteral("; "))));
+        if (!alive || !currentContext()) return;
     }
     else if (stoppedByFailure > 1) {
         commandMessage(tr("%1 selected entities got fewer than %2 copies: %3; their originals were kept")
                            .arg(stoppedByFailure)
                            .arg(stoppedRequested)
                            .arg(stopReasons.join(QStringLiteral("; "))));
+        if (!alive || !currentContext()) return;
     }
+    if (!plainNotice.isEmpty()) commandMessage(plainNotice);
+    if (!alive || !currentContext()) return;
     if (success) {
         finish();
         return;
@@ -295,86 +512,15 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
 }
 
 void LC_ActionModifyOffset::finish() {
+    cancelPreparation();
     m_pendingOutcome.reset();
-    m_previewCache->clear();
-    m_previewSources.clear();
-    LC_ActionModifyBase::finish();
-}
-
-std::size_t LC_ActionModifyOffset::maxPreviewDetail() {
-    const int configured = LC_GET_ONE_INT("Appearance", "MaxPreview", 100);
-    return configured > 0 ? static_cast<std::size_t>(configured) : 0;
-}
-
-void LC_ActionModifyOffset::previewOffset() {
-    // made on every mouse move: with preview limits, and from what was made
-    // before for the same sources, side and distance
-    if (m_previewSources != m_selectedEntities) {
-        m_previewCache->clear();
-        m_previewSources = m_selectedEntities;
-    }
-    LC_DocumentModificationBatch ctx;
-    const LC_OffsetBatchOutcome outcome = RS_Modification::offsetWithOutcome(
-        *m_offsetData, m_selectedEntities, true, LC_OffsetBatchLimits::preview(), ctx, m_previewCache.get());
-    if (ctx.entitiesToAdd.isEmpty()) {
-        // no acceptable offset now: the preview stays empty, and says why
-        if (isInfoCursorForModificationEnabled()) {
-            for (const LC_OffsetSourceOutcome& source : outcome.sources) {
-                if (!source.succeeded()) {
-                    appendInfoCursorZoneMessage(failureReason(source, true), 2, false);
-                    break;
-                }
-            }
-        }
-        return;
-    }
-    if (isInfoCursorForModificationEnabled()) {
-        // some copies are drawn: say why the others are not
-        for (const LC_OffsetSourceOutcome& source : outcome.sources) {
-            if (!source.complete()) {
-                appendInfoCursorZoneMessage(source.succeeded() ? stopReason(source) : failureReason(source, true), 2,
-                                            false);
-                break;
-            }
-        }
-    }
-    if (static_cast<std::size_t>(ctx.entitiesToAdd.size()) <= maxPreviewDetail()) {
-        if (ctx.setActivePen && m_document != nullptr) {
-            // the pen the commit will give them
-            const RS_Pen pen = m_document->getActivePen();
-            for (RS_Entity* e : std::as_const(ctx.entitiesToAdd)) {
-                e->setPen(pen);
-            }
-        }
-        previewEntitiesToAdd(ctx); // the preview adopts each entity once
-        return;
-    }
-    // More output than the preview may draw in detail: draw its bounding box
-    // instead, from entities the preview never adopts. The committed offset is
-    // the same either way.
-    RS_Vector lo{false};
-    RS_Vector hi{false};
-    for (RS_Entity* e : std::as_const(ctx.entitiesToAdd)) {
-        e->calculateBorders();
-        const RS_Vector a = e->getMin();
-        const RS_Vector b = e->getMax();
-        if (a.valid && b.valid && std::isfinite(a.x) && std::isfinite(a.y) && std::isfinite(b.x) &&
-            std::isfinite(b.y)) {
-            lo = lo.valid ? RS_Vector::minimum(lo, a) : a;
-            hi = hi.valid ? RS_Vector::maximum(hi, b) : b;
-        }
-    }
-    qDeleteAll(ctx.entitiesToAdd);
-    ctx.entitiesToAdd.clear();
-    if (lo.valid && hi.valid) {
-        previewRefLine({lo.x, lo.y}, {hi.x, lo.y});
-        previewRefLine({hi.x, lo.y}, {hi.x, hi.y});
-        previewRefLine({hi.x, hi.y}, {lo.x, hi.y});
-        previewRefLine({lo.x, hi.y}, {lo.x, lo.y});
-    }
+    clearPreviewSources();
+    if (currentContext()) LC_ActionModifyBase::finish();
+    else { m_finished = true; setFinished(); }
 }
 
 void LC_ActionModifyOffset::onMouseMoveEventSelected(const int status, const LC_MouseEvent* e) {
+    if (!currentContext() || isCommitting()) return;
     const RS_Vector mouse = e->snapPoint;
     switch (status){
         case SetReferencePoint:{
@@ -390,13 +536,9 @@ void LC_ActionModifyOffset::onMouseMoveEventSelected(const int status, const LC_
             if (!m_distanceIsFixed){
                 m_offsetData->distance = offset.magnitude();
             }
+            const QPointer<LC_ActionModifyOffset> alive(this);
             previewOffset();
-            if (m_showRefEntitiesOnPreview) {
-                previewRefPoint(m_referencePoint);
-                previewRefSelectablePoint(mouse);
-                previewRefLine(m_referencePoint, mouse);
-            }
-
+            if (!alive || !currentContext()) return;
             if (isInfoCursorForModificationEnabled()){
                 msg(tr("Offset"))
                     .linear(tr("Distance:"), m_offsetData->distance)
@@ -445,6 +587,7 @@ bool LC_ActionModifyOffset::doProcessCommand(const int status, const QString& co
 }
 
 void LC_ActionModifyOffset::onMouseLeftButtonReleaseSelected(const int status, const LC_MouseEvent* e) {
+    if (!currentContext() || isCommitting()) return;
     switch (status){
         case SetReferencePoint:{
             m_referencePoint = getRelZeroAwarePoint(e, e->snapPoint);
@@ -502,6 +645,8 @@ bool LC_ActionModifyOffset::isAllowTriggerOnEmptySelection() {
 }
 
 void LC_ActionModifyOffset::onMouseRightButtonReleaseSelected(const int status, [[maybe_unused]] const LC_MouseEvent* event) {
+    cancelPreparation();
+    if (!currentContext()) return;
     deletePreview();
     if (status == SetReferencePoint){
         if (m_selectionComplete) {

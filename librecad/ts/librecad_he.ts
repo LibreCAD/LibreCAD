@@ -50614,8 +50614,8 @@ Polar: (%4 &lt;%)
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>דרגת הספליין חייבת להיות בין 1 ל־3.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>דרגת הספליין חייבת להיות בין 1 ל־6.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

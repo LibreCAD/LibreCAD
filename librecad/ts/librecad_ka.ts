@@ -50601,8 +50601,8 @@ End: (%8 , %9)</source>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
-        <source>Degree must be 1-3</source>
-        <translation>სპლაინის ხარისხი უნდა იყოს 1-დან 3-მდე.</translation>
+        <source>Degree must be 1-6</source>
+        <translation>სპლაინის ხარისხი უნდა იყოს 1-დან 6-მდე.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>

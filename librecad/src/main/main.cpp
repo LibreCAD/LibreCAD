@@ -58,12 +58,13 @@
 #include "lc_application.h"
 #include "lc_crash_handler.h"
 #include "main.h"
+#include "rs_debug.h"
 
+#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
 #include "lc_iconcolorsoptions.h"
 #include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
 #include "qg_dlginitial.h"
-#include "rs_debug.h"
 #include "rs_fontlist.h"
 #include "rs_patternlist.h"
 #include "rs_settings.h"
@@ -317,8 +318,6 @@ bool setupDebugLevel(const char level) {
  * Main. Creates Application window.
  */
  // fixme - sand - refactor and split to several specialized functions
-#ifndef BUILD_TESTS
-
 int main(int argc, char** argv) {
 
 #ifdef QUICK_TEST
@@ -647,6 +646,7 @@ QStringList handleArgs(const int argc, char** argv, const QList<int>& argClean){
     return ret;
 }
 
+#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
 namespace {
 
 // Update Splash image to show "ALPHA", "BETA", and "Release Candidate"
@@ -693,3 +693,4 @@ QPixmap getSplashImage(const std::unique_ptr<QSplashScreen>& splash, const QStri
         return pixmapSplash;
     }
 }
+#endif
