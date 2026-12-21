@@ -29,6 +29,8 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <QApplication>
+#include <QKeyEvent>
 #include <QString>
 
 #include "lc_actiontestsupport.h"
@@ -36,6 +38,7 @@
 #include "lc_coordinates_parser.h"
 #include "lc_formatter.h"
 #include "lc_graphicviewport.h"
+#include "qg_commandedit.h"
 #include "rs_graphic.h"
 #include "rs_math.h"
 #include "rs_vector.h"
@@ -73,6 +76,59 @@ void checkPoint(const RS_Vector& actual, const double x, const double y) {
 }
 
 } // namespace
+
+TEST_CASE("Command line variables can be terms in coordinate expressions",
+          "[coordinates_parser][command_line][issue1832]") {
+    ParserFixture fixture;
+    QG_CommandEdit edit;
+    QStringList commands;
+    QObject::connect(&edit, &QG_CommandEdit::command, [&](const QString& cmd) {
+        commands.append(cmd);
+    });
+    auto submit = [&](const QString& text) {
+        edit.setText(text);
+        QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+        QApplication::sendEvent(&edit, &enter);
+    };
+
+    SECTION("relative rectangle endpoint from the issue") {
+        fixture.m_view.getViewPort()->setRelativeZero(RS_Vector(3., 4.));
+        submit("cylinder_height=500");
+        submit("cylinder_diameter=50");
+        submit(R"(@\cylinder_diameter*pi,\cylinder_height)");
+        REQUIRE(commands.size() == 1);
+        checkPoint(fixture.parse(commands.first()), 3. + 50. * M_PI, 504.);
+    }
+
+    SECTION("each reference is a whole operand, even with shared name prefixes") {
+        submit("d=2+3");
+        submit("dx=-2");
+        submit(R"(!\d*4+\dx,\d-\dx)");
+        submit(R"(@2*\d<90)");
+        REQUIRE(commands.size() == 2);
+        checkPoint(fixture.parse(commands.first()), 18., 7.);
+        checkPoint(fixture.parse(commands.last()), 0., 10.);
+    }
+
+    SECTION("standalone commands and whole coordinate values still expand") {
+        submit("x=12");
+        submit(R"(draw=line;0,0;@\x,4)");
+        submit(R"(\draw)");
+        const QStringList expected{"line", "0,0", "@12,4"};
+        CHECK(commands == expected);
+
+        submit(R"(@\x..4)");
+        REQUIRE(commands.size() == 4);
+        CHECK(commands.last() == "@12,4");
+    }
+
+    SECTION("unknown names cannot turn into math constants or partial matches") {
+        submit("d=12");
+        submit(R"(\pi,\dx)");
+        REQUIRE(commands.size() == 1);
+        CHECK(commands.first() == R"(\pi,\dx)");
+    }
+}
 
 TEST_CASE("WCS polar input is a point at the distance along the angle", "[coordinates_parser]") {
     ParserFixture fixture;
