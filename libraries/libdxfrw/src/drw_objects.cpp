@@ -1609,59 +1609,64 @@ bool decodeDxfTimeBll(double value, std::uint32_t& days,
     return true;
 }
 
-bool readTableStyleContentFormat(DRW::Version version, dwgBuffer *buf,
-                                 dwgBuffer *strBuf, dwgBuffer *hdlBuf,
-                                 std::uint32_t bodySize,
-                                 std::uint32_t stringSize,
-                                 DRW_TableStyleContentFormat& format,
-                                 std::vector<DRW_DwgSubrecordRange> *ranges = nullptr,
-                                 std::uint64_t handleEndBit =
-                                     std::numeric_limits<std::uint64_t>::max()) {
-    const std::uint64_t startBit = currentObjectDwgBit(buf);
-    dwgBuffer *textBuf = strBuf ? strBuf : buf;
-    const auto readLong = [buf, version, bodySize](std::uint32_t& value) {
+struct TableStyleReader {
+    DRW::Version version;
+    dwgBuffer *buf;
+    dwgBuffer *textBuf;
+    std::uint32_t bodySize;
+    std::uint32_t stringSize;
+
+    template <typename Integer>
+    bool readLong(Integer& value) const {
         std::int32_t parsed = 0;
         if (!readBitLongWithinBody(buf, version, bodySize, parsed))
             return false;
-        value = static_cast<std::uint32_t>(parsed);
+        value = static_cast<Integer>(parsed);
         return true;
-    };
-    const auto readInt = [buf, version, bodySize](int& value) {
+    }
+
+    bool readShort(int& value) const {
         std::int32_t parsed = 0;
-        if (!readBitLongWithinBody(buf, version, bodySize, parsed))
+        if (!readBitShortWithinBody(buf, version, bodySize, parsed))
             return false;
         value = parsed;
         return true;
-    };
-    const auto readDouble = [buf, version, bodySize](double& value) {
-        return readBitDoubleWithinBody(buf, version, bodySize, value)
-            && std::isfinite(value);
-    };
-    // TABLESTYLE row colors are the true-color CMC form even in AC1015.
-    // This is a type-specific exception; ordinary AC1015 CMC fields remain
-    // index-only and must continue using the file version.
-    const DRW::Version colorVersion =
-        version < DRW::AC1018 ? DRW::AC1018 : version;
-    const auto readColor = [buf, textBuf, colorVersion, bodySize,
-                            stringSize](int& value) {
+    }
+
+    bool readDouble(double& value) const {
+        return readBitDoubleWithinBody(buf, version, bodySize, value);
+    }
+
+    bool readColor(int& value) const {
+        // TABLESTYLE and CELLSTYLEMAP use full CMC even in AC1015.
+        const auto colorVersion = std::max(version, DRW::AC1018);
         std::uint32_t parsed = 0;
         if (!readCmColorWithinBounds(buf, textBuf, colorVersion, bodySize,
                                      stringSize, parsed))
             return false;
         value = static_cast<int>(parsed);
         return true;
-    };
+    }
+
+    bool readContentFormat(DRW_TableStyleContentFormat& format, dwgBuffer *hdlBuf,
+                           std::vector<DRW_DwgSubrecordRange> *ranges, std::uint64_t handleEndBit) const;
+};
+
+bool TableStyleReader::readContentFormat(DRW_TableStyleContentFormat& format, dwgBuffer *hdlBuf,
+                                         std::vector<DRW_DwgSubrecordRange> *ranges,
+                                         std::uint64_t handleEndBit) const {
+    const std::uint64_t startBit = currentObjectDwgBit(buf);
     if (!readLong(format.m_propertyOverrideFlags)
         || !readLong(format.m_propertyFlags)
-        || !readInt(format.m_valueDataType)
-        || !readInt(format.m_valueUnitType))
+        || !readLong(format.m_valueDataType)
+        || !readLong(format.m_valueUnitType))
         return false;
     if (!readVariableTextWithinBounds(buf, textBuf, version, bodySize,
                                       stringSize, format.m_valueFormatString))
         return false;
     if (!readDouble(format.m_rotation)
         || !readDouble(format.m_blockScale)
-        || !readInt(format.m_cellAlignment)
+        || !readLong(format.m_cellAlignment)
         || !readColor(format.m_contentColor)
         || (hdlBuf != nullptr
             && !readObjectHandleRefTransactional(hdlBuf,
@@ -1690,43 +1695,7 @@ bool readTableStyleCellStyle(DRW::Version version, dwgBuffer *buf,
                              std::uint64_t handleEndBit =
                                  std::numeric_limits<std::uint64_t>::max()) {
     const std::uint64_t startBit = currentObjectDwgBit(buf);
-    const auto readLong = [buf, version, bodySize](std::uint32_t& value) {
-        std::int32_t parsed = 0;
-        if (!readBitLongWithinBody(buf, version, bodySize, parsed))
-            return false;
-        value = static_cast<std::uint32_t>(parsed);
-        return true;
-    };
-    const auto readInt = [buf, version, bodySize](int& value) {
-        std::int32_t parsed = 0;
-        if (!readBitLongWithinBody(buf, version, bodySize, parsed))
-            return false;
-        value = parsed;
-        return true;
-    };
-    const auto readShort = [buf, version, bodySize](int& value) {
-        std::int32_t parsed = 0;
-        if (!readBitShortWithinBody(buf, version, bodySize, parsed))
-            return false;
-        value = parsed;
-        return true;
-    };
-    const auto readDouble = [buf, version, bodySize](double& value) {
-        return readBitDoubleWithinBody(buf, version, bodySize, value)
-            && std::isfinite(value);
-    };
-    // Cell-style colors use full CMC just like their content-format colors,
-    // including populated CELLSTYLEMAP records carried in legacy files.
-    const DRW::Version colorVersion =
-        version < DRW::AC1018 ? DRW::AC1018 : version;
-    const auto readColor = [buf, strBuf, colorVersion, bodySize, stringSize](int& value) {
-        std::uint32_t parsed = 0;
-        if (!readCmColorWithinBounds(buf, strBuf ? strBuf : buf, colorVersion,
-                                     bodySize, stringSize, parsed))
-            return false;
-        value = static_cast<int>(parsed);
-        return true;
-    };
+    const TableStyleReader fields{version, buf, strBuf ? strBuf : buf, bodySize, stringSize};
     std::int32_t parsedType = 0;
     std::int32_t parsedHasData = 0;
     if (!readBitLongWithinBody(buf, version, bodySize, parsedType)
@@ -1749,26 +1718,23 @@ bool readTableStyleCellStyle(DRW::Version version, dwgBuffer *buf,
         return good;
     }
 
-    if (!readLong(style.m_propertyOverrideFlags)
-        || !readLong(style.m_mergeFlags)
-        || !readColor(style.m_backgroundColor)
-        || !readLong(style.m_contentLayout))
+    if (!fields.readLong(style.m_propertyOverrideFlags)
+        || !fields.readLong(style.m_mergeFlags)
+        || !fields.readColor(style.m_backgroundColor)
+        || !fields.readLong(style.m_contentLayout))
         return false;
-    if (!readTableStyleContentFormat(version, buf, strBuf, hdlBuf,
-                                     bodySize, stringSize,
-                                     style.m_contentFormat, ranges,
-                                     handleEndBit))
+    if (!fields.readContentFormat(style.m_contentFormat, hdlBuf, ranges, handleEndBit))
         return false;
 
-    if (!readShort(style.m_marginOverrideFlags))
+    if (!fields.readShort(style.m_marginOverrideFlags))
         return false;
     if (style.m_marginOverrideFlags != 0) {
-        if (!readDouble(style.m_verticalMargin)
-            || !readDouble(style.m_horizontalMargin)
-            || !readDouble(style.m_bottomMargin)
-            || !readDouble(style.m_rightMargin)
-            || !readDouble(style.m_marginHorizontalSpacing)
-            || !readDouble(style.m_marginVerticalSpacing))
+        if (!fields.readDouble(style.m_verticalMargin)
+            || !fields.readDouble(style.m_horizontalMargin)
+            || !fields.readDouble(style.m_bottomMargin)
+            || !fields.readDouble(style.m_rightMargin)
+            || !fields.readDouble(style.m_marginHorizontalSpacing)
+            || !fields.readDouble(style.m_marginVerticalSpacing))
             return false;
     }
 
@@ -1791,18 +1757,18 @@ bool readTableStyleCellStyle(DRW::Version version, dwgBuffer *buf,
         return false;
     for (std::uint32_t i = 0; i < borderCount; ++i) {
         DRW_TableStyleBorder border;
-        if (!readInt(border.m_edgeFlags))
+        if (!fields.readLong(border.m_edgeFlags))
             return false;
         if (border.m_edgeFlags != 0) {
-            if (!readInt(border.m_propertyOverrideFlags)
-                || !readInt(border.m_borderType)
-                    || !readColor(border.m_color)
-                || !readInt(border.m_lineWeight)
+            if (!fields.readLong(border.m_propertyOverrideFlags)
+                || !fields.readLong(border.m_borderType)
+                || !fields.readColor(border.m_color)
+                || !fields.readLong(border.m_lineWeight)
                 || (hdlBuf != nullptr
                     && !readObjectHandleRefTransactional(
                         hdlBuf, border.m_lineTypeHandle, handleEndBit))
-                || !readInt(border.m_visible)
-                || !readDouble(border.m_doubleLineSpacing))
+                || !fields.readLong(border.m_visible)
+                || !fields.readDouble(border.m_doubleLineSpacing))
                 return false;
         }
         style.m_borders.push_back(border);
@@ -1829,39 +1795,16 @@ bool readLegacyTableStyleRowStyle(DRW::Version version, dwgBuffer *buf,
                                   std::uint64_t handleEndBit =
                                       std::numeric_limits<std::uint64_t>::max()) {
     dwgBuffer *textBuf = strBuf ? strBuf : buf;
-    const auto readShort = [buf, version, bodySize](int& value) {
-        std::int32_t parsed = 0;
-        if (!readBitShortWithinBody(buf, version, bodySize, parsed))
-            return false;
-        value = parsed;
-        return true;
-    };
-    const auto readDouble = [buf, version, bodySize](double& value) {
-        return readBitDoubleWithinBody(buf, version, bodySize, value)
-            && std::isfinite(value);
-    };
-    // TABLESTYLE row colors use the full CMC form even in AC1015. This is a
-    // type-specific exception; ordinary AC1015 CMC fields remain index-only.
-    const DRW::Version colorVersion =
-        version < DRW::AC1018 ? DRW::AC1018 : version;
-    const auto readColor = [buf, textBuf, colorVersion, bodySize,
-                            stringSize](int& value) {
-        std::uint32_t parsed = 0;
-        if (!readCmColorWithinBounds(buf, textBuf, colorVersion, bodySize,
-                                     stringSize, parsed))
-            return false;
-        value = static_cast<int>(parsed);
-        return true;
-    };
+    const TableStyleReader fields{version, buf, textBuf, bodySize, stringSize};
     if (hdlBuf != nullptr
         && !readObjectHandleRefTransactional(hdlBuf,
                                              rowStyle.m_textStyleHandle,
                                              handleEndBit))
         return false;
-    if (!readDouble(rowStyle.m_textHeight)
-        || !readShort(rowStyle.m_textAlignment)
-        || !readColor(rowStyle.m_textColor)
-        || !readColor(rowStyle.m_fillColor))
+    if (!fields.readDouble(rowStyle.m_textHeight)
+        || !fields.readShort(rowStyle.m_textAlignment)
+        || !fields.readColor(rowStyle.m_textColor)
+        || !fields.readColor(rowStyle.m_fillColor))
         return false;
     bool hasBackgroundColor = false;
     if (!readBitWithinBody(buf, version, bodySize, hasBackgroundColor))
@@ -1873,9 +1816,9 @@ bool readLegacyTableStyleRowStyle(DRW::Version version, dwgBuffer *buf,
     for (int i = 0; i < 6; ++i) {
         DRW_TableStyleBorder border;
         border.m_edgeFlags = 1 << i;
-        if (!readShort(border.m_lineWeight)
+        if (!fields.readShort(border.m_lineWeight)
             || !readBitWithinBody(buf, version, bodySize, hasBackgroundColor)
-            || !readColor(border.m_color))
+            || !fields.readColor(border.m_color))
             return false;
         border.m_visible = hasBackgroundColor;
         rowStyle.m_borders.push_back(border);
@@ -5484,6 +5427,50 @@ bool DRW_PlotSettings::parseDwg(DRW::Version version, dwgBuffer *buf, std::uint3
     }
 }
 
+template <typename Plot>
+static void writePlotSettingsPrefix(const Plot& plot, DRW::Version version,
+                                    dwgBufferW *buf, dwgBufferW *sb) {
+    // AcDbPlotSettings data, in the order specified by libreDWG dwg.spec
+    // and shared by the prefix embedded in LAYOUT.
+    sb->putVariableText(version, plot.pageSetupName);
+    sb->putVariableText(version, plot.printerConfig);
+    buf->putBitShort(static_cast<std::uint16_t>(plot.plotLayoutFlags));
+    buf->putBitDouble(plot.marginLeft);
+    buf->putBitDouble(plot.marginBottom);
+    buf->putBitDouble(plot.marginRight);
+    buf->putBitDouble(plot.marginTop);
+    buf->putBitDouble(plot.paperWidth);
+    buf->putBitDouble(plot.paperHeight);
+    sb->putVariableText(version, plot.paperSize);
+    buf->putBitDouble(plot.plotOriginX);
+    buf->putBitDouble(plot.plotOriginY);
+    buf->putBitShort(static_cast<std::uint16_t>(plot.paperUnits));
+    buf->putBitShort(static_cast<std::uint16_t>(plot.plotRotation));
+    buf->putBitShort(static_cast<std::uint16_t>(plot.plotType));
+    buf->putBitDouble(plot.windowMinX);
+    buf->putBitDouble(plot.windowMinY);
+    buf->putBitDouble(plot.windowMaxX);
+    buf->putBitDouble(plot.windowMaxY);
+
+    if (hasLegacyPlotViewName(version))
+        sb->putVariableText(version, plot.plotViewName);
+
+    buf->putBitDouble(plot.realWorldUnits);
+    buf->putBitDouble(plot.drawingUnits);
+    sb->putVariableText(version, plot.currentStyleSheet);
+    buf->putBitShort(static_cast<std::uint16_t>(plot.scaleType));
+    buf->putBitDouble(plot.scaleFactor);
+    buf->putBitDouble(plot.paperImageOriginX);
+    buf->putBitDouble(plot.paperImageOriginY);
+
+    if (version >= DRW::AC1018) {
+        buf->putBitShort(static_cast<std::uint16_t>(plot.shadePlotMode));
+        buf->putBitShort(static_cast<std::uint16_t>(plot.shadePlotResLevel));
+        buf->putBitShort(static_cast<std::uint16_t>(
+            plot.shadePlotCustomDPI == 0 ? 300 : plot.shadePlotCustomDPI));
+    }
+}
+
 bool DRW_PlotSettings::encodeDwg(DRW::Version version, dwgBufferW *buf,
                                  dwgBufferW *strBuf,
                                  dwgBufferW *handleBuf) const {
@@ -5517,45 +5504,7 @@ bool DRW_PlotSettings::encodeDwg(DRW::Version version, dwgBufferW *buf,
     dwgBufferW *hb = (handleBuf != nullptr && version > DRW::AC1014)
         ? handleBuf : buf;
 
-    // AcDbPlotSettings data, in the order specified by libreDWG dwg.spec
-    // and shared by the prefix embedded in LAYOUT.
-    sb->putVariableText(version, pageSetupName);
-    sb->putVariableText(version, printerConfig);
-    buf->putBitShort(static_cast<std::uint16_t>(plotLayoutFlags));
-    buf->putBitDouble(marginLeft);
-    buf->putBitDouble(marginBottom);
-    buf->putBitDouble(marginRight);
-    buf->putBitDouble(marginTop);
-    buf->putBitDouble(paperWidth);
-    buf->putBitDouble(paperHeight);
-    sb->putVariableText(version, paperSize);
-    buf->putBitDouble(plotOriginX);
-    buf->putBitDouble(plotOriginY);
-    buf->putBitShort(static_cast<std::uint16_t>(paperUnits));
-    buf->putBitShort(static_cast<std::uint16_t>(plotRotation));
-    buf->putBitShort(static_cast<std::uint16_t>(plotType));
-    buf->putBitDouble(windowMinX);
-    buf->putBitDouble(windowMinY);
-    buf->putBitDouble(windowMaxX);
-    buf->putBitDouble(windowMaxY);
-
-    if (hasLegacyPlotViewName(version))
-        sb->putVariableText(version, plotViewName);
-
-    buf->putBitDouble(realWorldUnits);
-    buf->putBitDouble(drawingUnits);
-    sb->putVariableText(version, currentStyleSheet);
-    buf->putBitShort(static_cast<std::uint16_t>(scaleType));
-    buf->putBitDouble(scaleFactor);
-    buf->putBitDouble(paperImageOriginX);
-    buf->putBitDouble(paperImageOriginY);
-
-    if (version >= DRW::AC1018) {
-        buf->putBitShort(static_cast<std::uint16_t>(shadePlotMode));
-        buf->putBitShort(static_cast<std::uint16_t>(shadePlotResLevel));
-        buf->putBitShort(static_cast<std::uint16_t>(
-            shadePlotCustomDPI == 0 ? 300 : shadePlotCustomDPI));
-    }
+    writePlotSettingsPrefix(*this, version, buf, sb);
 
     putCommonObjectHandlePrefix(
         hb, static_cast<std::uint32_t>(parentHandle), numReactors,
@@ -15166,46 +15115,7 @@ bool DRW_Layout::encodeDwg(DRW::Version version, dwgBufferW *buf,
     dwgBufferW *hb = (handleBuf != nullptr && version > DRW::AC1014)
         ? handleBuf : buf;
 
-    // --- PLOTSETTINGS prefix ---
-    sb->putVariableText(version, pageSetupName);
-    sb->putVariableText(version, printerConfig);
-    buf->putBitShort(static_cast<std::uint16_t>(plotLayoutFlags));
-    buf->putBitDouble(marginLeft);
-    buf->putBitDouble(marginBottom);
-    buf->putBitDouble(marginRight);
-    buf->putBitDouble(marginTop);
-    buf->putBitDouble(paperWidth);
-    buf->putBitDouble(paperHeight);
-    sb->putVariableText(version, paperSize);
-    buf->putBitDouble(plotOriginX);
-    buf->putBitDouble(plotOriginY);
-    buf->putBitShort(static_cast<std::uint16_t>(paperUnits));
-    buf->putBitShort(static_cast<std::uint16_t>(plotRotation));
-    buf->putBitShort(static_cast<std::uint16_t>(plotType));
-    buf->putBitDouble(windowMinX);
-    buf->putBitDouble(windowMinY);
-    buf->putBitDouble(windowMaxX);
-    buf->putBitDouble(windowMaxY);
-
-    if (hasLegacyPlotViewName(version)) {
-        // R13-R2000: plotViewName precedes scale fields.
-        sb->putVariableText(version, plotViewName);
-    }
-
-    buf->putBitDouble(realWorldUnits);
-    buf->putBitDouble(drawingUnits);
-    sb->putVariableText(version, currentStyleSheet);
-    buf->putBitShort(static_cast<std::uint16_t>(scaleType));
-    buf->putBitDouble(scaleFactor);
-    buf->putBitDouble(paperImageOriginX);
-    buf->putBitDouble(paperImageOriginY);
-
-    if (version >= DRW::AC1018) {  // R2004+
-        buf->putBitShort(static_cast<std::uint16_t>(shadePlotMode));
-        buf->putBitShort(static_cast<std::uint16_t>(shadePlotResLevel));
-        buf->putBitShort(static_cast<std::uint16_t>(
-            shadePlotCustomDPI == 0 ? 300 : shadePlotCustomDPI));
-    }
+    writePlotSettingsPrefix(*this, version, buf, sb);
 
     // --- LAYOUT-specific fields ---
     sb->putVariableText(version, name);

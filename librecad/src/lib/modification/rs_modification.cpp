@@ -81,6 +81,16 @@ namespace {
                || static_cast<const RS_Insert&>(entity).lastSourceEditSucceeded();
     }
 
+    void addTransformedCopy(LC_DocumentModificationBatch& ctx, QList<RS_Entity*>& originals,
+                            RS_Entity* original, RS_Entity* clone) {
+        if (clone && acceptedInsertSourceEdit(*clone)) {
+            ctx += clone;
+        } else {
+            originals.removeAll(original);
+            delete clone;
+        }
+    }
+
     // RS_Modification::trim() replaces what it trims by a copy it adds to the document, which is right only for
     // an entity the document holds itself. A segment of a polyline would leave a gap in it, and a line of a block
     // reference, dimension or spline would be freed by its owner when that rebuilds its lines, while the undo
@@ -997,12 +1007,7 @@ void RS_Modification::move(const RS_MoveData& data, const QList<RS_Entity*>& ent
         // Create new entities
         for (int num = 1; num <= numberOfCopies; num++) {
             RS_Entity* clone = getTransformedClone(forPreviewOnly, e, {offsetTx::Step::move(data.offset * num)});
-            if (!clone || !acceptedInsertSourceEdit(*clone)) {
-                transformedOriginals.removeAll(e);
-                delete clone;
-                continue;
-            }
-            ctx += clone;
+            addTransformedCopy(ctx, transformedOriginals, e, clone);
         }
     }
 
@@ -1230,23 +1235,11 @@ bool RS_Modification::scale(const RS_ScaleData& data, const QList<RS_Entity*>& e
 
 bool RS_Modification::mirror(const RS_MirrorData& data, const QList<RS_Entity*>& entitiesList, const bool forPreviewOnly,
                              LC_DocumentModificationBatch& ctx) {
-    //    int numberOfCopies = obtainNumberOfCopies(data);
-    constexpr int numberOfCopies = 1;
-    // fixme - think about support of multiple copies.... may it be something like moving the central point of selection? Like mirror+move?
-
     QList<RS_Entity*> transformedOriginals = entitiesList;
-    // Create new entities
     for (const auto e : entitiesList) {
-        for (int num = 1; num <= numberOfCopies; ++num) {
-            RS_Entity* clone = getTransformedClone(forPreviewOnly, e,
-                {offsetTx::Step::mirror(data.axisPoint1, data.axisPoint2)});
-            if (!clone || !acceptedInsertSourceEdit(*clone)) {
-                transformedOriginals.removeAll(e);
-                delete clone;
-                continue;
-            }
-            ctx += clone;
-        }
+        auto* clone = getTransformedClone(forPreviewOnly, e,
+            {offsetTx::Step::mirror(data.axisPoint1, data.axisPoint2)});
+        addTransformedCopy(ctx, transformedOriginals, e, clone);
     }
 
     if (!data.keepOriginals) {

@@ -13,6 +13,7 @@
 #include <QElapsedTimer>
 #include <QProcess>
 #include <QThread>
+#include <memory>
 
 #include "lc_actiontestsupport.h"
 #include "lc_graphicviewport.h"
@@ -194,6 +195,48 @@ void waitForImports(QC_ApplicationWindow& window, const QElapsedTimer& elapsed, 
         settle(10);
     }
 }
+
+RS_Graphic* waitForStagedDrawing(QC_ApplicationWindow& window, int initial) {
+    CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
+    REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
+    QElapsedTimer elapsed; elapsed.start();
+    waitForImports(window, elapsed);
+    REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
+    auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi);
+    auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
+    return graphic;
+}
+
+QC_MDIWindow* openStartupDrawings(QC_ApplicationWindow& window, const QString& active,
+                                  const QString& selected, QElapsedTimer& elapsed) {
+    window.openFile(active); window.openFile(selected);
+    elapsed.start();
+    waitForImports(window, elapsed);
+    QC_MDIWindow* chosen = nullptr;
+    for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) chosen = mdi;
+    REQUIRE(chosen);
+    return chosen;
+}
+
+#ifdef Q_OS_UNIX
+pid_t suspendImportWorker(LC_OffsetImportSession* session, QElapsedTimer& elapsed, int timeoutMs = 35000) {
+    REQUIRE(session);
+    struct Start { pid_t pid = 0; int suspended = -1; bool started = false; };
+    const auto state = std::make_shared<Start>();
+    // A late start after a timeout must not suspend the worker.
+    LC_GuiImportTestAccess::onStarted(*session, [weak = std::weak_ptr<Start>(state)](QProcess& process) {
+        if (auto start = weak.lock()) {
+            start->pid = static_cast<pid_t>(process.processId());
+            if (start->pid > 0) start->suspended = ::kill(start->pid, SIGSTOP);
+            start->started = true;
+        }
+    });
+    if (!elapsed.isValid()) elapsed.start();
+    while (!state->started) { REQUIRE(elapsed.elapsed() < timeoutMs); settle(10); }
+    REQUIRE(state->pid > 0); REQUIRE(state->suspended == 0);
+    return state->pid;
+}
+#endif
 
 QPointer<QMessageBox> waitForMessageBox(QC_ApplicationWindow& window, const QElapsedTimer& elapsed, int timeoutMs) {
     for (;;) {
@@ -716,12 +759,7 @@ TEST_CASE("GUI open publishes a validated native offset only after staging", "[.
     SECTION("DWG counted-NUL marker") { fileName = offsetFixtureDir + "dwg-R2018-native-degree3.dwg"; expectNative = false; }
     REQUIRE(QFileInfo::exists(fileName));
     window.openFile(fileName);
-    CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
-    REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
-    auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
+    auto* graphic = waitForStagedDrawing(window, initial);
     CHECK(graphic->getFilename() == fileName); CHECK_FALSE(graphic->isModified());
     bool found = false, spline = false;
     for (const auto* entity : *graphic) {
@@ -775,22 +813,11 @@ TEST_CASE("Startup restores the active file after asynchronous opens", "[.gui][d
 TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const QString active = directory.filePath("active.dxf"), selected = directory.filePath("selected.dxf");
-    const QString pending = nativeDxf;
     REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, selected));
-    window.openFile(active); window.openFile(selected);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    QC_MDIWindow* chosen = nullptr;
-    for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) chosen = mdi;
-    REQUIRE(chosen);
-    window.openFile(pending);
-    auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
-    bool started = false; pid_t pid = 0; int suspended = -1;
-    LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
-        pid = static_cast<pid_t>(process.processId()); suspended = ::kill(pid, SIGSTOP); started = true;
-    });
-    while (!started) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
-    REQUIRE(pid > 0); REQUIRE(suspended == 0);
+    QElapsedTimer elapsed;
+    auto* chosen = openStartupDrawings(window, active, selected, elapsed);
+    window.openFile(nativeDxf);
+    const auto pid = suspendImportWorker(LC_DockLayoutTestAccess::pendingImport(window), elapsed);
     window.openFile(active);
     window.restoreActiveFileAfterPendingImports(active);
     REQUIRE(window.getCurrentMDIWindow()); REQUIRE(window.getCurrentMDIWindow()->getFileName() == active);
@@ -826,19 +853,12 @@ TEST_CASE("Startup imports preserve a later drawing selection", "[.gui][dock-win
 TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const QString active = directory.filePath("active.dxf"), requested = directory.filePath("requested.dxf");
-    const QString pending = nativeDxf;
     REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, requested));
     window.openFile(active);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed);
-    window.openFile(pending);
-    auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
-    bool started = false; pid_t pid = 0; int suspended = -1;
-    LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
-        pid = static_cast<pid_t>(process.processId()); suspended = ::kill(pid, SIGSTOP); started = true;
-    });
-    while (!started) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
-    REQUIRE(pid > 0); REQUIRE(suspended == 0);
+    window.openFile(nativeDxf);
+    const auto pid = suspendImportWorker(LC_DockLayoutTestAccess::pendingImport(window), elapsed);
     window.restoreActiveFileAfterPendingImports(active);
     const int before = LC_DockLayoutTestAccess::drawingCount(window);
     bool asTemplate = false;
@@ -856,24 +876,13 @@ TEST_CASE("New imports take precedence over older startup imports", "[.gui][dock
 TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui][dock-window][offset-import][startup]") {
     DockFixture fixture; auto& window = fixture.window; QTemporaryDir directory; REQUIRE(directory.isValid());
     const QString active = directory.filePath("active.dxf"), selected = directory.filePath("selected.dxf");
-    const QString pending = nativeDxf;
     REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, selected));
-    window.openFile(active); window.openFile(selected);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    QC_MDIWindow* selectedWindow = nullptr;
-    for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) selectedWindow = mdi;
-    REQUIRE(selectedWindow);
+    QElapsedTimer elapsed;
+    auto* selectedWindow = openStartupDrawings(window, active, selected, elapsed);
     window.openFile(lineDxf);
     window.restoreActiveFileAfterPendingImports(active);
-    window.openFile(pending);
-    auto* slow = LC_DockLayoutTestAccess::lastPendingImport(window); REQUIRE(slow);
-    bool secondStarted = false; pid_t secondPid = 0; int secondStopped = -1;
-    LC_GuiImportTestAccess::onStarted(*slow, [&](QProcess& process) {
-        secondPid = static_cast<pid_t>(process.processId()); secondStopped = ::kill(secondPid, SIGSTOP); secondStarted = true;
-    });
-    while (!secondStarted) { REQUIRE(elapsed.elapsed() < 35000); settle(10); }
-    REQUIRE(secondPid > 0); REQUIRE(secondStopped == 0);
+    window.openFile(nativeDxf);
+    const auto secondPid = suspendImportWorker(LC_DockLayoutTestAccess::lastPendingImport(window), elapsed);
     QC_MDIWindow* chosen = nullptr;
     SECTION("later open finishes first") {
         const int before = LC_DockLayoutTestAccess::drawingCount(window);
@@ -891,7 +900,7 @@ TEST_CASE("Later startup import choices win over slow earlier requests", "[.gui]
     CHECK(window.getCurrentMDIWindow() == chosen);
     bool native = false;
     for (auto* mdi : window.findChildren<QC_MDIWindow*>()) {
-        if (mdi->getFileName() != pending || !mdi->getGraphic()) continue;
+        if (mdi->getFileName() != nativeDxf || !mdi->getGraphic()) continue;
         for (auto* entity : *mdi->getGraphic()) native |= dynamic_cast<LC_OffsetCurve*>(entity) != nullptr;
     }
     CHECK(native);
@@ -905,12 +914,8 @@ TEST_CASE("Queued new import wins over remaining startup imports", "[.gui][dock-
     const QString active = directory.filePath("active.dxf"), requested = directory.filePath("requested.dxf");
     const QString selected = directory.filePath("selected.dxf");
     REQUIRE(QFile::copy(lineDxf, active)); REQUIRE(QFile::copy(lineDxf, requested)); REQUIRE(QFile::copy(lineDxf, selected));
-    window.openFile(active); window.openFile(selected);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    QC_MDIWindow* existing = nullptr;
-    for (auto* mdi : window.findChildren<QC_MDIWindow*>()) if (mdi->getFileName() == selected) existing = mdi;
-    REQUIRE(existing);
+    QElapsedTimer elapsed;
+    auto* existing = openStartupDrawings(window, active, selected, elapsed);
     for (int i = 0; i < LC_DockLayoutTestAccess::maxActiveImports(); ++i) {
         window.openFile(lineDxf);
     }
@@ -961,16 +966,12 @@ TEST_CASE("Forced application destruction closes live imported drawings", "[.gui
     window.restoreActiveFileAfterPendingImports(lineDxf);
     QElapsedTimer elapsed; elapsed.start();
     waitForImports(window, elapsed, 60000);
-    bool helperStarted = false; qint64 helperPid = 0; int suspended = -1;
     SECTION("live drawings") {}
 #ifdef Q_OS_UNIX
+    pid_t helperPid = 0;
     SECTION("live drawings and an active helper") {
-        window.openFile(nativeDxf); auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
-        LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
-            helperPid = process.processId(); suspended = ::kill(static_cast<pid_t>(helperPid), SIGSTOP); helperStarted = true;
-        });
-        while (!helperStarted) { REQUIRE(elapsed.elapsed() < 60000); settle(10); }
-        REQUIRE(helperPid > 0); REQUIRE(suspended == 0);
+        window.openFile(nativeDxf);
+        helperPid = suspendImportWorker(LC_DockLayoutTestAccess::pendingImport(window), elapsed, 60000);
     }
 #endif
     QList<QPointer<QC_MDIWindow>> drawings;
@@ -980,7 +981,7 @@ TEST_CASE("Forced application destruction closes live imported drawings", "[.gui
     QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     for (const auto& drawing : drawings) CHECK_FALSE(drawing);
 #ifdef Q_OS_UNIX
-    if (helperStarted) { errno = 0; CHECK(::kill(static_cast<pid_t>(helperPid), 0) == -1); CHECK(errno == ESRCH); }
+    if (helperPid) { errno = 0; CHECK(::kill(helperPid, 0) == -1); CHECK(errno == ESRCH); }
 #endif
     auto& replacement = testWindow(); replacement.resize(700, 500); replacement.prepareWindowForShow(); replacement.show(); settle();
     CHECK(LC_DockLayoutTestAccess::drawingCount(replacement) == 0);
@@ -1024,14 +1025,8 @@ TEST_CASE("GUI import cancels and reaps its running helper before retry", "[.gui
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
     REQUIRE(QFileInfo::exists(nativeDxf)); window.openFile(nativeDxf);
-    auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
-    bool started = false; pid_t pid = 0; int suspended = -1;
-    LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
-        pid = static_cast<pid_t>(process.processId()); suspended = ::kill(pid, SIGSTOP); started = true;
-    });
-    QElapsedTimer elapsed; elapsed.start();
-    while (!started) { REQUIRE(elapsed.elapsed() < 10000); settle(10); }
-    REQUIRE(pid > 0); REQUIRE(suspended == 0);
+    QElapsedTimer elapsed;
+    const auto pid = suspendImportWorker(LC_DockLayoutTestAccess::pendingImport(window), elapsed, 10000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     SECTION("cancel and retry") {
         LC_DockLayoutTestAccess::cancelImports(window);
@@ -1179,12 +1174,7 @@ TEST_CASE("GUI templates publish validated untitled native drawings", "[.gui][do
     SECTION("DWG") { fileName = odaOffsetDwg; }
     QFile source(fileName); REQUIRE(source.open(QIODevice::ReadOnly)); const auto original = source.readAll(); source.close();
     REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, fileName));
-    CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
-    REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
-    auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); auto* graphic = mdi->getGraphic(); REQUIRE(graphic);
+    auto* graphic = waitForStagedDrawing(window, initial);
     CHECK(graphic->getFilename().isEmpty()); CHECK(graphic->getFormatType() == RS2::FormatDXFRW);
     CHECK_FALSE(graphic->getAutoSaveFileName().isEmpty()); CHECK(graphic->getAutoSaveFileName() != fileName);
     CHECK_FALSE(LC_DockLayoutTestAccess::tracksOpenedFile(window, fileName));
@@ -1219,14 +1209,9 @@ TEST_CASE("Default-template action stages its drawing before publication", "[.gu
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
     lc::test::SettingGuard setting(RS_SETTINGS, "Paths", "Template"); setting.set(nativeDxf);
     window.slotFileNewFromDefaultTemplate();
-    CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
-    REQUIRE(LC_DockLayoutTestAccess::pendingImports(window) == 1);
-    QElapsedTimer elapsed; elapsed.start();
-    waitForImports(window, elapsed);
-    REQUIRE(LC_DockLayoutTestAccess::drawingCount(window) == initial + 1);
-    auto* mdi = window.getCurrentMDIWindow(); REQUIRE(mdi); REQUIRE(mdi->getGraphic());
-    bool native = false; for (const auto* entity : *mdi->getGraphic()) native |= dynamic_cast<const LC_OffsetCurve*>(entity) != nullptr;
-    CHECK(native); CHECK(mdi->getGraphic()->getFilename().isEmpty());
+    auto* graphic = waitForStagedDrawing(window, initial);
+    bool native = false; for (const auto* entity : *graphic) native |= dynamic_cast<const LC_OffsetCurve*>(entity) != nullptr;
+    CHECK(native); CHECK(graphic->getFilename().isEmpty());
 }
 
 TEST_CASE("Malformed GUI template reports failure without a new drawing", "[.gui][dock-window][offset-template]") {
@@ -1246,14 +1231,8 @@ TEST_CASE("Cancelling a GUI template reaps its active helper without publication
     DockFixture fixture; auto& window = fixture.window;
     const int initial = LC_DockLayoutTestAccess::drawingCount(window);
     REQUIRE(LC_DockLayoutTestAccess::newTemplate(window, nativeDxf));
-    auto* session = LC_DockLayoutTestAccess::pendingImport(window); REQUIRE(session);
-    bool started = false; pid_t pid = 0; int suspended = -1;
-    LC_GuiImportTestAccess::onStarted(*session, [&](QProcess& process) {
-        pid = static_cast<pid_t>(process.processId()); suspended = ::kill(pid, SIGSTOP); started = true;
-    });
-    QElapsedTimer elapsed; elapsed.start();
-    while (!started) { REQUIRE(elapsed.elapsed() < 10000); settle(10); }
-    REQUIRE(pid > 0); REQUIRE(suspended == 0);
+    QElapsedTimer elapsed;
+    const auto pid = suspendImportWorker(LC_DockLayoutTestAccess::pendingImport(window), elapsed, 10000);
     CHECK(LC_DockLayoutTestAccess::drawingCount(window) == initial);
     LC_DockLayoutTestAccess::cancelImports(window);
     errno = 0; CHECK(::kill(pid, 0) == -1); CHECK(errno == ESRCH);

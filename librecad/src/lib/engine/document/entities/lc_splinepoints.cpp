@@ -2301,67 +2301,35 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
     dSegOffs = 0.0;
 
     double dt1 = 0.0;
-    double dt2 = 1.0;
     double dCurLen = dLen;
-    if (dCurSegLen < dCurLen) {
-        dt2 = getQuadPointAtDist(x1, c1, x2, dt1, dCurSegLen);
-        if (!std::isfinite(dt2) || dt2 < dt1 || dt2 > 1.) return originalOffset;
-        dCurLen -= dCurSegLen;
-    }
-    else {
-        dSegOffs = dCurLen;
-        dCurLen = 0.0;
-    }
-
-    RS_Vector c2;
-
-    RS_Vector p2 = getQuadPoint(x1, c1, x2, dt2);
-    if (!finiteValidPoint(p2)) return originalOffset;
-    if (pdPattern[i] < 0) {
-        stagedSteps.push_back({false, {}, QPointF(p2.x, p2.y)});
-    }
-    else {
-        c2 = getSubQuadControlPoint(x1, c1, x2, dt1, dt2);
-        if (!finiteValidPoint(c2)) return originalOffset;
-        stagedSteps.push_back({true, QPointF(c2.x, c2.y), QPointF(p2.x, p2.y)});
-    }
-
-    i++;
-    dt1 = dt2;
-
-    while (dCurLen > RS_TOLERANCE) {
-        if (i >= iPattern) {
-            i = 0;
-        }
-
-        dCurSegLen = std::abs(pdPattern[i]);
+    for (;;) {
+        double dt2 = 1.0;
         if (dCurLen > dCurSegLen) {
             dt2 = getQuadPointAtDist(x1, c1, x2, dt1, dCurSegLen);
             if (!std::isfinite(dt2) || dt2 < dt1 || dt2 > 1.) return originalOffset;
             dCurLen -= dCurSegLen;
         }
         else {
-            dt2 = 1.0;
             dSegOffs = dCurLen;
             dCurLen = 0.0;
         }
 
-        p2 = getQuadPoint(x1, c1, x2, dt2);
+        const RS_Vector p2 = getQuadPoint(x1, c1, x2, dt2);
         if (!finiteValidPoint(p2)) return originalOffset;
         if (pdPattern[i] < 0) {
             stagedSteps.push_back({false, {}, QPointF(p2.x, p2.y)});
         }
         else {
-            c2 = getSubQuadControlPoint(x1, c1, x2, dt1, dt2);
+            const RS_Vector c2 = getSubQuadControlPoint(x1, c1, x2, dt1, dt2);
             if (!finiteValidPoint(c2)) return originalOffset;
             stagedSteps.push_back({true, QPointF(c2.x, c2.y), QPointF(p2.x, p2.y)});
         }
 
-        i++;
+        if (dCurLen <= RS_TOLERANCE) break;
         dt1 = dt2;
+        if (++i >= iPattern) i = 0;
+        dCurSegLen = std::abs(pdPattern[i]);
     }
-
-    i--;
 
     while (i > 0) {
         dSegOffs += std::abs(pdPattern[--i]);

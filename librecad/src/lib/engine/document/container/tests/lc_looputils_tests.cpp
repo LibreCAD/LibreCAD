@@ -298,19 +298,7 @@ TEST_CASE("Collinear pattern pieces: bottom and right drawn, top and left not",
         return p;
     };
 
-    // Build an outer container of RS_Line edges and run it through
-    // LoopOptimizer to get an LC_Loops tree.
-    auto makeOuter = []() {
-        auto outer = std::make_unique<RS_EntityContainer>(nullptr, true);
-        const Ring rect{RS_Vector(0, 0), RS_Vector(30, 0),
-                        RS_Vector(30, 20), RS_Vector(0, 20)};
-        for (size_t i = 0; i < rect.size(); ++i) {
-            const RS_Vector& a = rect[i];
-            const RS_Vector& b = rect[(i + 1) % rect.size()];
-            outer->addEntity(new RS_Line(outer.get(), a, b));
-        }
-        return outer;
-    };
+    auto makeOuter = [] { return makeLoopContainer(lc::test::rectRing(0, 0, 30, 20)); };
 
     SECTION("horizontal pattern: bottom drawn, top not") {
         auto pattern = buildPattern(true);
@@ -371,6 +359,13 @@ auto requireLoopRoots(const RS_EntityContainer& boundary) {
     return roots;
 }
 
+auto rotatedClipBox(double right, double rotation, const RS_Vector& translation) {
+    auto corners = lc::test::rectRing(-1.0, -2.0, right, 2.0);
+    for (auto& point : corners)
+        point = point.rotated(rotation) + translation;
+    return makeLoopContainer(corners);
+}
+
 std::array<RS_Vector, 3> rotatedParabolaControls(double rotation, const RS_Vector& translation,
                                                  double scale = 1.0) {
     std::array<RS_Vector, 3> controls{{{-2.0 * scale, 0.0}, {0.0, 2.0 * scale}, {2.0 * scale, 0.0}}};
@@ -397,25 +392,25 @@ RS_Vector bezierAt(const std::array<RS_Vector, 3>& points, const double t) {
     const double u = 1.0 - t;
     return points[0] * (u * u) + points[1] * (2.0 * u * t) + points[2] * (t * t);
 }
+
+void checkSourcePoint(const LC_ParabolaData& sourceData, const std::array<RS_Vector, 3>& controls,
+                      const RS_Vector& point) {
+    const double sourceParameter =
+        (sourceData.findX(point) - sourceData.findX(controls.front())) /
+        (sourceData.findX(controls.back()) - sourceData.findX(controls.front()));
+    CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < 2e-6);
+}
 } // namespace
 
 TEST_CASE("Rotated parabola pattern clipping preserves the exact subcurve",
           "[lc-hatchfix][pattern][parabola][trim]") {
     constexpr double rotation = 0.73;
     const RS_Vector translation{1e9, -2e9};
-    const auto toWorld = [rotation, translation](const RS_Vector& point) {
-        return point.rotated(rotation) + translation;
-    };
     const auto worldControls = rotatedParabolaControls(rotation, translation);
     const LC_ParabolaData sourceData{worldControls};
     REQUIRE(sourceData.isValid());
 
-    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
-    const Ring localBounds{{-1.0, -2.0}, {1.0, -2.0}, {1.0, 2.0}, {-1.0, 2.0}};
-    for (std::size_t i = 0; i < localBounds.size(); ++i) {
-        boundary->addEntity(new RS_Line(boundary.get(), toWorld(localBounds[i]),
-                                        toWorld(localBounds[(i + 1) % localBounds.size()])));
-    }
+    const auto boundary = rotatedClipBox(1.0, rotation, translation);
     const auto roots = requireLoopRoots(*boundary);
 
     const auto resultControls = clippedParabolaControls(
@@ -431,20 +426,12 @@ TEST_CASE("Reversed near-vertical parabola clipping preserves directed order",
           "[lc-hatchfix][pattern][parabola][trim][reversed]") {
     constexpr double rotation = 1.5707963267948966;
     const RS_Vector translation{-13.0, 21.0};
-    const auto toWorld = [rotation, translation](const RS_Vector& point) {
-        return point.rotated(rotation) + translation;
-    };
-    std::array<RS_Vector, 3> controls{{toWorld({2.0, 0.0}), toWorld({0.0, 2.0}),
-                                      toWorld({-2.0, 0.0})}};
+    auto controls = rotatedParabolaControls(rotation, translation);
+    std::reverse(controls.begin(), controls.end());
     const LC_ParabolaData sourceData{controls};
     REQUIRE(sourceData.isValid());
 
-    auto boundary = std::make_unique<RS_EntityContainer>(nullptr, true);
-    const Ring localBounds{{-1.0, -2.0}, {0.5, -2.0}, {0.5, 2.0}, {-1.0, 2.0}};
-    for (std::size_t i = 0; i < localBounds.size(); ++i) {
-        boundary->addEntity(new RS_Line(boundary.get(), toWorld(localBounds[i]),
-                                        toWorld(localBounds[(i + 1) % localBounds.size()])));
-    }
+    const auto boundary = rotatedClipBox(0.5, rotation, translation);
     const auto roots = requireLoopRoots(*boundary);
 
     const auto resultControls = clippedParabolaControls(
@@ -474,10 +461,7 @@ TEST_CASE("High-origin parabola clipping uses local circle intersections",
     const RS_Circle* circle = static_cast<const RS_Circle*>(boundary->entityAt(0));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
-        const double sourceParameter =
-            (sourceData.findX(point) - sourceData.findX(controls.front())) /
-            (sourceData.findX(controls.back()) - sourceData.findX(controls.front()));
-        CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < 2e-6);
+        checkSourcePoint(sourceData, controls, point);
         const double radialDistance = point.distanceTo(circle->getCenter());
         if (parameter == 0.0 || parameter == 1.0)
             CHECK(std::abs(radialDistance - circle->getRadius()) < 2e-6);
@@ -506,10 +490,7 @@ TEST_CASE("High-origin parabola clipping uses local ellipse intersections",
         *roots, sourceData, QStringLiteral("TESTPARABOLAELLIPSE"));
     for (const double parameter : {0.0, 0.2, 0.5, 0.8, 1.0}) {
         const RS_Vector point = bezierAt(resultControls, parameter);
-        const double sourceParameter =
-            (sourceData.findX(point) - sourceData.findX(controls.front())) /
-            (sourceData.findX(controls.back()) - sourceData.findX(controls.front()));
-        CHECK(point.distanceTo(bezierAt(controls, sourceParameter)) < 2e-6);
+        checkSourcePoint(sourceData, controls, point);
         const RS_Vector local = (point - translation).rotated(-ellipseRotation);
         const double normalizedRadius =
             local.x * local.x / 4.0 + local.y * local.y / (4.0 * 0.7 * 0.7);
