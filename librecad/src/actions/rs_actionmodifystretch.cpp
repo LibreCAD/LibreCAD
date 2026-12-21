@@ -77,7 +77,7 @@ void RS_ActionModifyStretch::trigger() {
 
 
 RS_Vector RS_ActionModifyStretch::mousePoint(QMouseEvent* e) {
-    if (getStatus() == SetFirstCorner || getStatus() == SetSecondCorner) {
+    if (isSelectingWindow()) {
         // Keep the indicator and coordinate readout at the pointer without applying snaps.
         return snapPoint(graphicView->toGraph(e->x(), e->y()), true);
     }

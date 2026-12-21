@@ -28,11 +28,13 @@
 #include <iostream>
 
 #include <QDebug>
+#include <QApplication>
 #include <QGridLayout>
 #include <QLabel>
 #include <QMenu>
 #include <QNativeGestureEvent>
 #include <QPoint>
+#include <QScopedValueRollback>
 #include <QTimer>
 
 #include "qc_applicationwindow.h"
@@ -46,6 +48,7 @@
 #include "rs_actiondefault.h"
 #include "rs_actionmodifydelete.h"
 #include "rs_actionmodifyentity.h"
+#include "rs_actionmodifystretch.h"
 #include "rs_actionselectsingle.h"
 #include "rs_actionzoomauto.h"
 #include "rs_actionzoomin.h"
@@ -264,7 +267,6 @@ QG_GraphicView::QG_GraphicView(QWidget* parent, Qt::WindowFlags f, RS_Document* 
     ,curMagnifier(new QCursor(QPixmap(":ui/cur_glass_bmp.png"), CURSOR_SIZE, CURSOR_SIZE))
     ,curHand(new QCursor(QPixmap(":ui/cur_hand_bmp.png"), CURSOR_SIZE, CURSOR_SIZE))
     ,redrawMethod(RS2::RedrawAll)
-    ,isSmoothScrolling(false)
     , m_panData{std::make_unique<AutoPanData>()}
 {
     RS_DEBUG->print("QG_GraphicView::QG_GraphicView()..");
@@ -592,29 +594,69 @@ void QG_GraphicView::mouseMoveEvent(QMouseEvent* event)
     eventHandler->mouseMoveEvent(event);
 }
 
+// Carry the fractional part of the viewport origin through a gesture. Starting
+// each increment from the rounded offsets makes the drawing slide under the cursor.
+void QG_GraphicView::zoomAtPointer(const QPointF& pos, double ratio, Qt::MouseButtons buttons) {
+    const auto oldFactor = getFactor();
+    const double scale = std::min(oldFactor.x, oldFactor.y) * ratio;
+    const double width = getWidth();
+    const double height = getHeight();
+    // zoomWindow treats spans this small as degenerate.
+    if (!(scale > 0.0 && width / scale > 1.0e-6 && height / scale > 1.0e-6)) {
+        return;
+    }
+    const QPoint oldOffset(getOffsetX(), getOffsetY());
+    const QPointF anchor(pos.x(), height - pos.y());
+    // zoomWindow uses the smaller scale when the axes have different factors.
+    const QPointF distance = oldOffset + m_scroll.zoomRemainder - anchor;
+    const QPointF target = anchor + QPointF(distance.x() * (scale / oldFactor.x),
+                                           distance.y() * (scale / oldFactor.y));
+    zoomWindow({-target.x() / scale, -target.y() / scale},
+               {(width - target.x()) / scale, (height - target.y()) / scale});
+    const QPoint offset(getOffsetX(), getOffsetY());
+    const auto factorAfter = getFactor();
+    if (offset != oldOffset || factorAfter.x != oldFactor.x || factorAfter.y != oldFactor.y) {
+        m_scroll.zoomRemainder = target - offset;
+        refreshStretchWindow(pos, buttons);
+    }
+}
+
+void QG_GraphicView::refreshStretchWindow(const QPointF& pos, Qt::MouseButtons buttons) {
+    if (buttons != Qt::NoButton || !container || !getEventHandler() ||
+        isPanning() || m_panData->panTimer ||
+        pos.x() < 0 || pos.x() >= getWidth() || pos.y() < 0 || pos.y() >= getHeight()) {
+        return;
+    }
+
+    // A general mouse move could start a drag or place a point in another tool.
+    auto* stretch = dynamic_cast<RS_ActionModifyStretch*>(getCurrentAction());
+    if (stretch && stretch->isSelectingWindow()) {
+        QMouseEvent move(QEvent::MouseMove, pos, QPointF(mapToGlobal(pos.toPoint())),
+                         Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        getEventHandler()->mouseMoveEvent(&move);
+    }
+}
+
 bool QG_GraphicView::event(QEvent *event)
 {
+    if (event->type() == QEvent::WindowDeactivate) {
+        m_scroll = {};
+    }
     if (event->type() == QEvent::NativeGesture) {
         QNativeGestureEvent *nge = static_cast<QNativeGestureEvent *>(event);
 
-        if (nge->gestureType() == Qt::ZoomNativeGesture) {
-            double v = nge->value();
-            RS2::ZoomDirection direction;
-            double factor;
-
-            if (v < 0) {
-                direction = RS2::Out;
-                factor = 1-v;
-            } else {
-                direction = RS2::In;
-                factor = 1+v;
+        if (nge->gestureType() == Qt::BeginNativeGesture || nge->gestureType() == Qt::EndNativeGesture) {
+            m_scroll.zoomRemainder = {};
+        }
+        if (nge->gestureType() == Qt::ZoomNativeGesture && container && getDefaultAction()) {
+            // Native magnification is a signed increment, including when shrinking.
+            const double scale = 1.0 + nge->value();
+            if (!std::isfinite(scale) || scale < 1.0e-6 || scale > 1.0e6 || scale == 1.0) {
+                return true;
             }
-
-            // It seems the NativeGestureEvent::pos() incorrectly reports global coordinates
-            QPoint g = mapFromGlobal(nge->globalPos());
-            RS_Vector mouse = toGraph(g.x(), g.y());
-            setCurrentAction(new RS_ActionZoomIn(*container, *this, direction,
-                                                 RS2::Both, &mouse, factor));
+            m_scroll.remainder = {};
+            // Some backends report a global point for the local gesture position.
+            zoomAtPointer(mapFromGlobal(nge->globalPos()), scale, QApplication::mouseButtons());
         }
 
         return true;
@@ -723,6 +765,7 @@ void QG_GraphicView::enterEvent(QEvent* e) {
 
 
 void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
+    m_scroll = {};
     QWidget::focusOutEvent(e);
 }
 
@@ -730,6 +773,43 @@ void QG_GraphicView::focusOutEvent(QFocusEvent* e) {
 void QG_GraphicView::focusInEvent(QFocusEvent* e) {
     eventHandler->mouseEnterEvent();
     QWidget::focusInEvent(e);
+}
+
+QPointF QG_GraphicView::trackpadDelta(const QWheelEvent* event, bool zoom, Qt::Orientations inverted) {
+    const bool phased = event->phase() != Qt::NoScrollPhase;
+    if (event->phase() == Qt::ScrollBegin || phased != m_scroll.phased) {
+        m_scroll = {};
+        m_scroll.phased = phased;
+    }
+
+    // Ignore spurious angles on empty pixel updates only within a smooth gesture.
+    QPointF delta = event->pixelDelta();
+    if (zoom || !delta.isNull() || m_scroll.inverted != inverted) {
+        m_scroll.remainder = {};
+    }
+    m_scroll.inverted = inverted;
+    if (!delta.isNull()) {
+        m_scroll.smooth = phased;
+    }
+    else if (!m_scroll.smooth) {
+        if (zoom) {
+            delta.setY(event->angleDelta().y() / 4.0);
+        }
+        else {
+            // Four angle units per pixel. Preserve signed fractions on both axes.
+            auto accumulate = [](int angle, int& remainder) {
+                const qint64 total = qint64(angle) + remainder;
+                remainder = int(total % 4);
+                return int(total / 4);
+            };
+            delta.setX(accumulate(event->angleDelta().x(), m_scroll.remainder.rx()));
+            delta.setY(accumulate(event->angleDelta().y(), m_scroll.remainder.ry()));
+        }
+    }
+    if (zoom) {
+        delta.setX(0);
+    }
+    return delta;
 }
 
 /**
@@ -747,73 +827,49 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
     }
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
-    RS_Vector mouse = toGraph(e->position());
+    const QPointF pos = e->position();
 #else
-    RS_Vector mouse = toGraph(e->x(), e->y());
+    const QPointF pos = e->posF();
 #endif
 
-    if (device == "Trackpad")
-    {
-        QPoint numPixels = e->pixelDelta();
-
-        // high-resolution scrolling triggers Pan instead of Zoom logic
-        isSmoothScrolling |= !numPixels.isNull();
-
-        if (isSmoothScrolling)
+    if (device == "Trackpad") {
+        const bool zoom = e->modifiers() == Qt::ControlModifier;
+        Qt::Orientations inverted;
+        bool invertZoom = false;
         {
-            if (e->phase() == Qt::ScrollEnd) isSmoothScrolling = false;
-        }
-        else // Trackpads that without high-resolution scrolling
-             // e.g. libinput-XWayland trackpads
-        {
-            numPixels = e->angleDelta() / 4;
-        }
-
-        if (!numPixels.isNull())
-        {
-            if (e->modifiers()==Qt::ControlModifier)
-            {
-                RS_SETTINGS->beginGroup("/Defaults");
-                bool invZoom = (RS_SETTINGS->readNumEntry("/InvertZoomDirection", 0) == 1);
-                RS_SETTINGS->endGroup();
-
-                // Hold ctrl to zoom. 1 % per pixel
-                double v = (invZoom) ? (numPixels.y() / zoomWheelDivisor) : (-numPixels.y() / zoomWheelDivisor);
-                RS2::ZoomDirection direction;
-                double factor;
-
-                if (v < 0) {
-                    direction = RS2::Out; factor = 1-v;
-                } else {
-                    direction = RS2::In;  factor = 1+v;
-                }
-
-                setCurrentAction(new RS_ActionZoomIn(*container, *this, direction,
-                                                     RS2::Both, &mouse, factor));
+            auto guard = RS_SETTINGS->beginGroupGuard("/Defaults");
+            if (zoom) {
+                invertZoom = RS_SETTINGS->readNumEntry("/InvertZoomDirection", 0) == 1;
             }
-            else
-            {
-                RS_SETTINGS->beginGroup("/Defaults");
-                bool inv_h = (RS_SETTINGS->readNumEntry("/WheelScrollInvertH", 0) == 1);
-                bool inv_v = (RS_SETTINGS->readNumEntry("/WheelScrollInvertV", 0) == 1);
-                RS_SETTINGS->endGroup();
-
-                int hDelta = (inv_h) ? -numPixels.x() : numPixels.x();
-                int vDelta = (inv_v) ? -numPixels.y() : numPixels.y();
-
-                // scroll by scrollbars: issue #479 (it has its own issues)
-                if (scrollbars)
-                {
-                    hScrollBar->setValue(hScrollBar->value() - hDelta);
-                    vScrollBar->setValue(vScrollBar->value() - vDelta);
-                }
-                else
-                {
-                    setCurrentAction(new RS_ActionZoomScroll(hDelta, vDelta,
-                                                             *container, *this));
+            else {
+                if (RS_SETTINGS->readNumEntry("/WheelScrollInvertH", 0) == 1) inverted |= Qt::Horizontal;
+                if (RS_SETTINGS->readNumEntry("/WheelScrollInvertV", 0) == 1) inverted |= Qt::Vertical;
+            }
+        }
+        const QPointF delta = trackpadDelta(e, zoom, inverted);
+        if (!zoom) {
+            m_scroll.zoomRemainder = {};
+        }
+        if (!delta.isNull()) {
+            if (zoom) {
+                const double v = (invertZoom ? delta.y() : -delta.y()) / zoomWheelDivisor;
+                zoomAtPointer(pos, v < 0 ? 1.0 / (1.0 - v) : 1.0 + v, e->buttons());
+            }
+            else {
+                const QPoint oldOffset(getOffsetX(), getOffsetY());
+                // Pan the viewport directly and keep both offsets representable.
+                const int dx = toOffset(inverted.testFlag(Qt::Horizontal) ? -delta.x() : delta.x());
+                const int dy = toOffset(inverted.testFlag(Qt::Vertical) ? -delta.y() : delta.y());
+                const int panX = toOffset(double(oldOffset.x()) + dx) - oldOffset.x();
+                const int panY = oldOffset.y() - toOffset(double(oldOffset.y()) - dy);
+                if (panX || panY) {
+                    zoomPan(panX, panY);
+                    refreshStretchWindow(pos, e->buttons());
                 }
             }
-            redraw();
+        }
+        if (e->phase() == Qt::ScrollEnd) {
+            m_scroll = {};
         }
         e->accept();
         return;
@@ -884,7 +940,7 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 
         RS2::ZoomDirection zoomDirection = ((e->angleDelta().y() > 0) != invZoom) ? RS2::In : RS2::Out;
 
-        RS_Vector& zoomCenter = mouse;
+        const RS_Vector zoomCenter = toGraph(pos);
 
         setCurrentAction(new RS_ActionZoomIn(*container, *this, zoomDirection, RS2::Both, &zoomCenter, zoomFactor));
     }
@@ -952,21 +1008,9 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
  * Called whenever the graphic view has changed.
  * Adjusts the scrollbar ranges / steps.
  */
-    void QG_GraphicView::adjustOffsetControls()
-    {
-        if (scrollbars) {
-            static bool running = false;
-
-            if (running) {
-                return;
-        }
-
-        running = true;
-
-        if (container==nullptr || hScrollBar==nullptr || vScrollBar==nullptr) {
-            return;
-        }
-
+void QG_GraphicView::adjustOffsetControls() {
+    if (scrollbars && container && hScrollBar && vScrollBar && !m_syncingScrollbars) {
+        const QScopedValueRollback<bool> guard(m_syncingScrollbars, true);
         int ox = getOffsetX();
         int oy = getOffsetY();
 
@@ -990,24 +1034,32 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 
         auto factor = getFactor();
 
+        // A direct Trackpad pan may leave the drawing behind. Keep the current
+        // offset reachable so the next scrollbar step starts where the pan ended.
+        const auto setRange = [this](QScrollBar* bar, int low, int high, int value) {
+            if (low > high) return;
+            if (device == "Trackpad") {
+                if (bar->isSliderDown()) return;
+                low = std::min(low, value);
+                high = std::max(high, value);
+            }
+            bar->setRange(low, high);
+        };
+
         // Deep in a zoom these leave the range of int.
         int minVal = toOffset(-getWidth()*0.75
                               + std::min(min.x, 0.)*factor.x);
         int maxVal = toOffset(-getWidth()*0.25
                               + std::max(max.x, 0.)*factor.x);
 
-        if (minVal<=maxVal) {
-            hScrollBar->setRange(minVal, maxVal);
-        }
+        setRange(hScrollBar, minVal, maxVal, -ox);
 
         minVal = toOffset(+getHeight()*0.25
                           - std::max(max.y, 0.)*factor.y);
         maxVal = toOffset(+getHeight()*0.75
                           - std::min(min.y, 0.)*factor.y);
 
-        if (minVal<=maxVal) {
-            vScrollBar->setRange(minVal, maxVal);
-        }
+        setRange(vScrollBar, minVal, maxVal, oy);
 
         hScrollBar->setPageStep(getWidth());
         vScrollBar->setPageStep(getHeight());
@@ -1028,8 +1080,6 @@ void QG_GraphicView::wheelEvent(QWheelEvent *e) {
 //                        vScrollBar->minimum(), vScrollBar->maximum(),
 //                        vScrollBar->pageStep(), oy);
 
-
-        running = false;
     }
 }
 

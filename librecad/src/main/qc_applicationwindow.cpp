@@ -2276,7 +2276,7 @@ QC_MDIWindow* QC_ApplicationWindow::slotFileNew(RS_Document* doc) {
 
     view->setAntialiasing(aa);
     view->setCursorHiding(cursor_hiding);
-    view->device = settings.value("Hardware/Device", "Mouse").toString();
+    view->setDeviceName(settings.value("Hardware/Device", "Mouse").toString());
     if (scrollbars) view->addScrollbars();
 
     settings.beginGroup("Activators");
@@ -3500,7 +3500,7 @@ void QC_ApplicationWindow::slotFilePrintPreview(bool on)
                 w->setWindowTitle(tr("Print preview for %1").arg(parent->windowTitle()));
                 w->setWindowIcon(QIcon(":/main/document.png"));
                 QG_GraphicView* gv = w->getGraphicView();
-                gv->device = settings.value("Hardware/Device", "Mouse").toString();
+                gv->setDeviceName(settings.value("Hardware/Device", "Mouse").toString());
                 gv->setPrintPreview(true);
                 gv->setBackground(RS_Color(255,255,255));
                 gv->setDefaultAction(new RS_ActionPrintPreview(*w->getDocument(), *w->getGraphicView()));
@@ -4308,6 +4308,15 @@ void QC_ApplicationWindow::showDeviceOptions()
                                   {tr("Touchscreen"), "Touchscreen"}});
     device_combo->setCurrentOption(settings.value("Hardware/Device", "Mouse").toString());
     layout->addWidget(device_combo);
+#ifdef Q_OS_MACOS
+    const QString modifier = tr("Command");
+#else
+    const QString modifier = tr("Ctrl");
+#endif
+    auto* hint = new QLabel(tr("With Trackpad selected, slide two fingers to pan. Pinch to zoom where supported, "
+                               "or hold %1 while scrolling. This setting also affects the mouse wheel.").arg(modifier), &dlg);
+    hint->setWordWrap(true);
+    layout->addWidget(hint);
     dlg.setLayout(layout);
     connect(device_combo, &ComboBoxOption::optionToSave,
             this, &QC_ApplicationWindow::updateDevice);
@@ -4321,7 +4330,7 @@ void QC_ApplicationWindow::updateDevice(QString device)
     settings.setValue("Hardware/Device", device);
     foreach (auto win, window_list)
     {
-        win->getGraphicView()->device = device;
+        win->getGraphicView()->setDeviceName(device);
     }
 }
 
