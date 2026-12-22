@@ -2,6 +2,7 @@
 // Copyright (C) 2026 LibreCAD.org
 // Copyright (C) 2026 Dongxu Li
 
+#include <limits>
 #include <memory>
 #include <utility>
 
@@ -52,6 +53,7 @@
 #include "rs_creation.h"
 #include "rs_debug.h"
 #include "rs_fileio.h"
+#include "rs_filterdxf1.h"
 #include "rs_filterdxfrw.h"
 #include "rs_fontlist.h"
 #include "rs_graphic.h"
@@ -1301,6 +1303,64 @@ private slots:
         RS_Polyline polyline;
         filter.writePolyline(&polyline);
         filter.writeLWPolyline(&polyline);
+    }
+
+    void dxf1ReadLimits()
+    {
+        struct Reader : RS_FilterDXF1 {
+            explicit Reader(const QString& path)
+            {
+                name = path;
+                fBuf = nullptr;
+                fSize = 0;
+            }
+            ~Reader() override { delBuffer(); }
+            unsigned size() const { return fSize; }
+        };
+
+        QFile file(directory.filePath("limited.dxf"));
+        const QByteArray data("0\nEOF\n");
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write(data), qint64(data.size()));
+        file.close();
+
+        for (int limit : {-1, 0, 2, 32}) {
+            Reader reader(file.fileName());
+            QVERIFY(reader.readFileInBuffer(limit));
+            QVERIFY(reader.getBuf());
+            const QByteArray expected = limit == -1 ? data : data.left(limit);
+            QCOMPARE(reader.size(), unsigned(expected.size()));
+            QCOMPARE(QByteArray(reader.getBuf(), expected.size()), expected);
+            QCOMPARE(reader.getBuf()[expected.size()], '\0');
+        }
+
+        for (int limit : {-2, std::numeric_limits<int>::max()}) {
+            Reader reader(file.fileName());
+            QVERIFY(!reader.readFileInBuffer(limit));
+            QVERIFY(!reader.getBuf());
+            QCOMPARE(reader.size(), 0u);
+        }
+    }
+
+    void dxf1ImportsUnicodePath()
+    {
+        QFile file(directory.filePath(QStringLiteral("line-\u03b1.dxf")));
+        const QByteArray data("0\r\nSECTION\r\n2\r\nENTITIES\r\n0\r\nLINE\r\n8\r\n0\r\n"
+                              "10\r\n1\r\n20\r\n2\r\n11\r\n3\r\n21\r\n4\r\n0\r\nENDSEC\r\n0\r\nEOF\r\n");
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write(data), qint64(data.size()));
+        file.close();
+
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_FilterDXF1 filter;
+        const auto cleanup = qScopeGuard([&] { filter.delBuffer(); });
+        QVERIFY(filter.fileImport(graphic, file.fileName(), RS2::FormatDXF1));
+        QCOMPARE(graphic.count(), 1u);
+        const auto* line = graphic.entityAt(0);
+        QCOMPARE(line->rtti(), RS2::EntityLine);
+        QVERIFY(line->getStartpoint().distanceTo({1, 2}) < RS_TOLERANCE);
+        QVERIFY(line->getEndpoint().distanceTo({3, 4}) < RS_TOLERANCE);
     }
 
     void polylineRoundTrip_data()
