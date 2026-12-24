@@ -31,9 +31,11 @@
 
 #include "qc_applicationwindow.h"
 
+#include <QApplication>
 #include <QByteArray>
 #include <QDockWidget>
 #include <QGuiApplication>
+#include <QMouseEvent>
 #include <QLayout>
 #include <QFileDialog>
 #include <QImageWriter>
@@ -429,6 +431,10 @@ void QC_ApplicationWindow::initializeDockLayout()
         factoryDockVisibility[dock->objectName()] = shown;
         requestedDockVisibility[dock->objectName()] = shown;
         dock->installEventFilter(this);
+        for (QWidget* child : dock->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
+            if (child->objectName().startsWith(QLatin1String("qt_dockwidget_")))
+                child->installEventFilter(this);
+        }
         connect(dock->toggleViewAction(), &QAction::triggered, this, [this, dock](bool shown) {
             if (dockLayoutApplying) return;
             requestedDockVisibility[dock->objectName()] = shown;
@@ -461,6 +467,7 @@ void QC_ApplicationWindow::initializeDockLayout()
                 [this](bool) { scheduleDockFit(); });
     statusBar()->installEventFilter(this);
     mdiAreaCAD->installEventFilter(this);
+    qApp->installEventFilter(this);
 }
 
 void QC_ApplicationWindow::prepareWindowForShow()
@@ -489,9 +496,63 @@ void QC_ApplicationWindow::clampToAvailableScreen()
                 qMax(available.top(), available.bottom() - frame.height() + 1)) + offset.y());
 }
 
+QDockWidget* QC_ApplicationWindow::dockForObject(QObject* obj) const
+{
+    for (QObject* current = obj; current; current = current->parent()) {
+        if (auto* dock = qobject_cast<QDockWidget*>(current))
+            return dock;
+    }
+    return nullptr;
+}
+
+bool QC_ApplicationWindow::dockDragInProgress() const
+{
+    if (dockDragGuard) return true;
+    if (QWidget* grabber = QWidget::mouseGrabber())
+        return dockForObject(grabber) != nullptr;
+    return false;
+}
+
+void QC_ApplicationWindow::beginDockDragGuard()
+{
+    dockDragGuard = true;
+    ++dockDragIdleSerial;
+}
+
+void QC_ApplicationWindow::noteDockDragActivity()
+{
+    if (!dockDragGuard) return;
+    ++dockDragIdleSerial;
+    // Qt 5 can crash in restoreState() after a dock drag has started.
+    dockRestoreUnsafe = true;
+}
+
+void QC_ApplicationWindow::scheduleDockDragGuardEnd()
+{
+    // Filters see the release before QDockWidget finishes the drop. A failed
+    // mouse grab can also emit a release while later moves continue the drag.
+    if (!dockDragGuard) return;
+    const int serial = ++dockDragIdleSerial;
+    QTimer::singleShot(150, this, [this, serial] {
+        if (serial != dockDragIdleSerial || !dockDragGuard) return;
+        if (QApplication::mouseButtons() & Qt::LeftButton) {
+            scheduleDockDragGuardEnd();
+            return;
+        }
+        dockDragGuard = false;
+        dockFitDeferred = false;
+        scheduleDockFit();
+    });
+}
+
 void QC_ApplicationWindow::scheduleDockFit()
 {
-    if (dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
+    if (factoryDockVisibility.isEmpty()) return;
+    if (dockDragInProgress()) {
+        dockFitDeferred = true;
+        return;
+    }
+    if (dockFitQueued || dockFitRunning) return;
     dockFitQueued = true;
     QTimer::singleShot(0, this, [this] {
         dockFitQueued = false;
@@ -667,6 +728,8 @@ void QC_ApplicationWindow::toggleFloatingDockwidgets(bool state) { setDockAreaRe
 
 QByteArray QC_ApplicationWindow::dockStateForSaving()
 {
+    // restoreState() during or after a dock drag can crash Qt 5.
+    if (dockDragInProgress()) return saveState();
     if (collapsedDockGroups.isEmpty()) return saveState();
     // Serialize the user's layout, not the temporary small-screen layout.
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
@@ -681,7 +744,8 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
     while (!collapsedDockGroups.isEmpty()) restoreCollapsedGroup(0);
     const QByteArray state = saveState();
     collapsedDockGroups = collapsed;
-    restoreState(effectiveState);
+    if (!dockRestoreUnsafe)
+        restoreState(effectiveState);
     applyDockVisibility();
     if (layout()) layout()->activate();
     if (!isMaximized() && !isFullScreen()) setGeometry(effectiveGeometry);
@@ -693,6 +757,10 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
 void QC_ApplicationWindow::fitDockLayout()
 {
     if (dockFitRunning || !isVisible()) return;
+    if (dockDragInProgress()) {
+        dockFitDeferred = true;
+        return;
+    }
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
     const auto activateLayout = [this] {
         if (layout()) {
@@ -703,7 +771,8 @@ void QC_ApplicationWindow::fitDockLayout()
     };
     const auto restoreLayout = [this, &activateLayout](const QByteArray& state, const QRect& rect) {
         QScopedValueRollback<bool> applying(dockLayoutApplying, true);
-        restoreState(state);
+        if (!dockRestoreUnsafe)
+            restoreState(state);
         applyDockVisibility();
         activateLayout();
         if (!isMaximized() && !isFullScreen()) setGeometry(rect);
@@ -4232,6 +4301,20 @@ void QC_ApplicationWindow::reloadStyleSheet()
 
 bool QC_ApplicationWindow::eventFilter(QObject *obj, QEvent *event)
 {
+    if (event->type() == QEvent::MouseButtonPress
+        || event->type() == QEvent::MouseMove
+        || event->type() == QEvent::MouseButtonRelease) {
+        const auto* mouse = static_cast<QMouseEvent*>(event);
+        if (event->type() == QEvent::MouseButtonPress
+            && mouse->button() == Qt::LeftButton && dockForObject(obj))
+            beginDockDragGuard();
+        else if (event->type() == QEvent::MouseMove
+                 && (mouse->buttons() & Qt::LeftButton))
+            noteDockDragActivity();
+        else if (event->type() == QEvent::MouseButtonRelease
+                 && mouse->button() == Qt::LeftButton)
+            scheduleDockDragGuardEnd();
+    }
     if (!dockLayoutApplying && !dockFitRunning) {
         if (obj == mdiAreaCAD && event->type() == QEvent::Resize) scheduleDockFit();
         if (obj == statusBar() && (event->type() == QEvent::Show || event->type() == QEvent::Hide))

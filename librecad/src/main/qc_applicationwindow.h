@@ -367,6 +367,11 @@ private:
     void initializeDockLayout();
     void scheduleDockFit();
     void fitDockLayout();
+    bool dockDragInProgress() const;
+    void beginDockDragGuard();
+    void noteDockDragActivity();
+    void scheduleDockDragGuardEnd();
+    QDockWidget* dockForObject(QObject* obj) const;
     void applyDockVisibility();
     void updateDockAreaActions();
     void setDockAreaRequested(Qt::DockWidgetArea area, bool state);
@@ -434,8 +439,12 @@ private:
     QVariantMap dockAreaSizes;
     QList<CollapsedDockGroup> collapsedDockGroups;
     bool dockFitQueued {false};
+    bool dockFitDeferred {false};
     bool dockFitRunning {false};
     bool dockLayoutApplying {false};
+    bool dockDragGuard {false};
+    bool dockRestoreUnsafe {false};
+    int dockDragIdleSerial {0};
     bool screenWatchInstalled {false};
     QString priorityDockName;
     QByteArray fittedDockState;

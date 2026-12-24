@@ -767,6 +767,72 @@ private slots:
         settle();
         QVERIFY(qApp->primaryScreen()->availableGeometry().contains(window->frameGeometry()));
     }
+
+    void draggingCommandDockKeepsLayoutAndSurvivesResize()
+    {
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        QVERIFY(!command->isHidden());
+
+        const int mdiHeightBefore = window->mdiAreaCAD->height();
+        const int centralTopBefore = window->centralWidget()->geometry().top();
+        QVERIFY(mdiHeightBefore > 80);
+
+        // Vertical title occupies the left edge of the docked command panel.
+        const QPoint start(10, 24);
+        const QPoint startGlobal = command->mapToGlobal(start);
+        auto sendMouse = [](QWidget* target, QEvent::Type type, const QPoint& global, Qt::MouseButtons buttons) {
+            QMouseEvent event(type, target->mapFromGlobal(global), global,
+                              type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
+                              buttons, Qt::NoModifier);
+            QApplication::sendEvent(target, &event);
+        };
+
+        sendMouse(command, QEvent::MouseButtonPress, startGlobal, Qt::LeftButton);
+        QTest::qWait(50);
+        QWidget* grabber = QWidget::mouseGrabber() ? QWidget::mouseGrabber() : command;
+        for (int step = 1; step <= 20; ++step) {
+            sendMouse(grabber, QEvent::MouseMove,
+                      startGlobal + QPoint(-16 * step, -8 * step), Qt::LeftButton);
+            QTest::qWait(30);
+        }
+        sendMouse(grabber, QEvent::MouseButtonRelease,
+                  startGlobal + QPoint(-320, -160), Qt::NoButton);
+        settle();
+
+        QVERIFY(window->isVisible());
+        QVERIFY2(window->mdiAreaCAD->height() >= mdiHeightBefore - 20,
+                 qPrintable(QString("MDI height collapsed after Command drag: %1 -> %2")
+                            .arg(mdiHeightBefore).arg(window->mdiAreaCAD->height())));
+        QVERIFY2(qAbs(window->centralWidget()->geometry().top() - centralTopBefore) <= 8,
+                 "Central widget moved after Command drag");
+
+        window->resize(qMax(320, window->width() - 40), qMax(240, window->height() - 40));
+        settle();
+        QVERIFY(window->isVisible());
+        QVERIFY2(window->mdiAreaCAD->height() > 80, "MDI collapsed after resize following Command drag");
+        QVERIFY(window->centralWidget()->geometry().top() < window->height() / 2);
+        QVERIFY(!window->dockStateForSaving().isEmpty());
+    }
+
+    void floatingCommandKeepsCanvasHeight()
+    {
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        const int before = window->mdiAreaCAD->height();
+        command->setFloating(true);
+        settle();
+        QVERIFY(command->isFloating());
+        QVERIFY(window->mdiAreaCAD->height() >= before - 20);
+        window->resize(qMax(320, window->width() - 40), qMax(240, window->height() - 40));
+        settle();
+        QVERIFY(window->isVisible());
+        QVERIFY(window->mdiAreaCAD->height() > 80);
+    }
 };
 
 QTEST_MAIN(LC_DockLayoutTests)
