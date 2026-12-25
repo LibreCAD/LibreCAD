@@ -166,12 +166,12 @@ inline bool hasIntersectingPolyline(const LC_OffsetSourceDefinition& definition,
 }
 
 inline std::optional<LC_CurveOffsetOptions> directOptions(
-    const RS_Entity& source, double distance, double relativeFactor) {
+    const RS_Entity& source, double distance, double relativeFactor, bool trimmed = false) {
     if (!std::isfinite(relativeFactor) || relativeFactor < 0.0 || !std::isfinite(distance)) {
         return std::nullopt;
     }
 
-    if (const auto* hyperbola = dynamic_cast<const LC_Hyperbola*>(&source)) {
+    if (const auto* hyperbola = dynamic_cast<const LC_Hyperbola*>(&source); hyperbola && !trimmed) {
         LC_HyperbolaData localData = hyperbola->getData();
         if (localData.center.x != 0.0 || localData.center.y != 0.0) {
             localData.center.x = 0.0;
@@ -188,8 +188,8 @@ inline std::optional<LC_CurveOffsetOptions> directOptions(
     const double worldTolerance = LC_CurveOffset::toleranceFor(source, distance, relativeFactor);
     if (!std::isfinite(worldTolerance) || !(worldTolerance > 0.0)) return std::nullopt;
 
-    LC_CurveOffsetOptions options =
-        LC_CurveOffset::makeDirectOptions(source, distance, worldTolerance);
+    const auto options = trimmed ? LC_CurveOffset::makeOffsetOptions(source, distance, worldTolerance)
+                                 : LC_CurveOffset::makeDirectOptions(source, distance, worldTolerance);
     if (!std::isfinite(options.tolerance.requestedGeometry) ||
         !(options.tolerance.requestedGeometry > 0.0) ||
         options.tolerance.requestedGeometry != worldTolerance) {
@@ -200,7 +200,8 @@ inline std::optional<LC_CurveOffsetOptions> directOptions(
 
 inline std::optional<LC_CurveOffsetOptions> directOptions(
     const LC_OffsetSourceDefinition& definition, const RS_Entity& source) {
-    auto options = directOptions(source, definition.signedDistance, definition.relativeTolerance);
+    auto options = directOptions(source, definition.signedDistance, definition.relativeTolerance, definition.trimmed);
+    if (definition.trimmed) return options;
     const auto orientation = simpleClosedPolylineOrientation(definition, source);
     if (options && ((orientation && definition.signedDistance * *orientation > 0.0) ||
                     hasIntersectingPolyline(definition, source))) {

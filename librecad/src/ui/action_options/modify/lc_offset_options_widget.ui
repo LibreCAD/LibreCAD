@@ -60,7 +60,7 @@
    <item row="0" column="11">
     <widget class="QCheckBox" name="cbEditableOffsetCurve">
      <property name="toolTip">
-      <string>Keep eligible ellipse offsets editable; other results remain plain.</string>
+      <string>Keep eligible offsets of ellipses, splines, parabolas and bounded hyperbolas editable.</string>
      </property>
      <property name="text">
       <string>Editable Offset Curve</string>

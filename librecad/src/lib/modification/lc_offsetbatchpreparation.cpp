@@ -33,6 +33,56 @@ bool isListedInDocument(const RS_Entity& entity) {
     const RS_EntityContainer* parent = entity.getParent();
     return parent && parent->isDocument() && !entity.isDeleted() && parent->findEntityIndex(&entity) >= 0;
 }
+
+void copyOffsetAttributes(RS_Entity& entity, const RS_Entity& source) {
+    entity.RS_Entity::operator=(source);
+    entity.setLayer(source.getLayer(false));
+    entity.clearDwgProvenance(RS_Entity::Identity);
+    entity.setLineage(RS_Entity::newLineage());
+    entity.setOwnerLineage(0);
+    entity.delFlag(RS2::FlagHatchChild);
+    entity.calculateBorders();
+}
+
+// Run once on the complete, owned series. Worker Produce carries ordinary
+// caches; only the joined batch has both those caches and the frozen source.
+// Reserve all unconverted siblings before expanding a one-leaf line.
+void adoptTypedCopies(const RS_Entity& source, const LC_OffsetSourceGeometry* snapshot, const double distance,
+                      const std::size_t deepLimit, std::vector<std::unique_ptr<RS_Entity>>& roots,
+                      LC_OffsetSourceOutcome& result) {
+    if (!result.resolvedSide) return;
+    for (auto& root : roots) copyOffsetAttributes(*root, source);
+    const bool listed = isListedInDocument(source);
+    const double step = *result.resolvedSide == LC_CurveOffsetSide::Left ? std::abs(distance) : -std::abs(distance);
+    std::size_t first = 0;
+    int ordinal = 0;
+    for (const auto count : result.copyOutputCounts) {
+        auto& cache = roots[first];
+        first += count;
+        ++ordinal;
+        const auto kept = [&](LC_OffsetPlainReason reason) {
+            result.keptPlain.push_back({ordinal, reason, std::nullopt});
+            ++result.copiesKeptPlain;
+        };
+        if (!listed) { kept(LC_OffsetPlainReason::NotTopLevel); continue; }
+        if (count != 1) { kept(LC_OffsetPlainReason::SeveralPieces); continue; }
+        if (!snapshot) { kept(LC_OffsetPlainReason::NotCacheRepresentable); continue; }
+        const auto before = measureOffsetOutput({cache.get()}, deepLimit);
+        if (before.status != LC_OffsetTreeStatus::Ok || before.deepEntities > result.usage.deepEntities)
+            throw std::logic_error("Invalid offset copy usage");
+        const auto others = result.usage.deepEntities - before.deepEntities;
+        const double d = ordinal * step;
+        const double tolerance = LC_CurveOffset::toleranceFor(source, std::abs(d),
+                                                              LC_CurveOffset::relativeOffsetTolerance(source));
+        ++result.adoptionAttempts;
+        auto native = LC_OffsetCurve::adoptTrimmed(*cache, *snapshot, d, tolerance);
+        if (!native) { kept(LC_OffsetPlainReason::NotCacheRepresentable); continue; }
+        const auto cost = measureOffsetOutput({native.get()}, deepLimit - others);
+        if (cost.status != LC_OffsetTreeStatus::Ok) { kept(LC_OffsetPlainReason::OutputBudget); continue; }
+        result.usage.deepEntities = others + cost.deepEntities;
+        cache = std::move(native);
+    }
+}
 } // namespace
 
 bool LC_OffsetBatchOutcome::anySourceSucceeded() const {
@@ -605,130 +655,64 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
                                    const LC_OffsetPlainReason nativeFallback,
                                    const std::optional<LC_OffsetCheckResult::Reason> nativeCheck) {
         if (!data.asOffsetCurve || forPreviewOnly ||
-            (!LC_CurveOffset::isSupportedSource(e) &&
-             e.rtti() != RS2::EntityOffsetCurve &&
-             !(sourceContext && sourceContext->nativeSource))) return;
+            (e.rtti() != RS2::EntityEllipse && e.rtti() != RS2::EntityOffsetCurve &&
+                !(sourceContext && sourceContext->nativeSource))) return;
         const auto kept = [&](const LC_OffsetPlainReason reason,
                               std::optional<LC_OffsetCheckResult::Reason> checked = std::nullopt) {
             result.keptPlain.push_back({ordinal, reason, checked});
             ++result.copiesKeptPlain;
         };
-        for (auto& entity : copy.entities) {
-            entity->RS_Entity::operator=(e);
-            entity->setLayer(e.getLayer(false));
-            entity->clearDwgProvenance(RS_Entity::Identity);
-            entity->setLineage(RS_Entity::newLineage()); entity->setOwnerLineage(0);
-            entity->delFlag(RS2::FlagHatchChild);
-            entity->calculateBorders();
-        }
+        for (auto& entity : copy.entities) copyOffsetAttributes(*entity, e);
         if (!topLevel()) {
             kept(LC_OffsetPlainReason::NotTopLevel); return;
         }
         if (copy.entities.size() != 1) { kept(LC_OffsetPlainReason::SeveralPieces); return; }
-        const auto* front = copy.entities.front().get();
-        const auto* splineData = dynamic_cast<const RS_Spline*>(front);
-        const auto* lineData = dynamic_cast<const RS_Line*>(front);
-        const RS_SplineData* cacheDataPtr = nullptr;
-        RS_SplineData cacheData;
-        if (splineData) { cacheDataPtr = &splineData->getData(); }
-        else if (lineData) {
-            cacheData.degree = 1;
-            cacheData.controlPoints = {lineData->getStartpoint(), lineData->getEndpoint()};
-            cacheData.weights = {1.0, 1.0};
-            cacheData.knotslist = {0.0, 0.0, 1.0, 1.0};
-            cacheData.type = RS_SplineData::SplineType::ClampedOpen;
-            cacheDataPtr = &cacheData;
-        }
-        if (!cacheDataPtr || cacheDataPtr->controlPoints.size() < 2) {
-            kept(nativeFallback, nativeCheck); return;
-        }
         const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&e);
-        if (ellipse) {
-            // A one-leaf LINE expands to a native spline's display children.
-            if (left.maxDeepEntities < kOffsetDeepEntitiesPerOutputSpline) {
-                kept(LC_OffsetPlainReason::OutputBudget); return;
-            }
-            LC_EllipseOffsetDefinition definition;
-            definition.basis = ellipse->getData(); definition.distance = magnitude;
-            definition.towardCentre = (side == LC_CurveOffsetSide::Left) != definition.basis.reversed;
-            definition.relTolerance = LC_CurveOffset::kEllipseRelativeOffsetTolerance;
-            const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, definition.relTolerance);
-            LC_OffsetCheckResult checked;
-            LC_OffsetCurveRefusal refusal;
-            if (result.adoptionAttempts == std::size_t(RS_OffsetData::kMaximumOffsetCopies))
-                throw std::overflow_error("Offset adoption attempt count exceeded");
-            ++result.adoptionAttempts;
-            auto native = LC_OffsetCurve::adopt(*copy.entities.front(), definition, tolerance, &checked, {}, &refusal);
-            auto total = result.adoptionCheckWork;
-            const LC_OffsetCheckLimits hard;
-            const auto add = [&](std::size_t& value, std::size_t more, std::size_t perCheck) {
-                const auto cap = result.adoptionAttempts * perCheck;
-                if (value > cap || more > cap - value)
-                    throw std::overflow_error("Offset adoption work exceeded");
-                value += more;
-            };
-            add(total.cacheSpans, checked.work.cacheSpans, hard.maxCacheSpans);
-            add(total.vertices, checked.work.vertices, hard.maxVertices);
-            add(total.distancePairs, checked.work.distancePairs, hard.maxDistancePairs);
-            add(total.orderingComparisons, checked.work.orderingComparisons, hard.maxOrderingComparisons);
-            if (checked.work.deepest > hard.maxDepth)
-                throw std::overflow_error("Offset adoption depth exceeded");
-            total.deepest = std::max(total.deepest, checked.work.deepest);
-            result.adoptionCheckWork = total;
-            if (!native) {
-                const auto reason = refusal == LC_OffsetCurveRefusal::CheckFailed || checked ?
-                    std::optional<LC_OffsetCheckResult::Reason>{checked.reason} : std::nullopt;
-                kept(refusal == LC_OffsetCurveRefusal::CheckFailed ? LC_OffsetPlainReason::CheckFailed :
-                     LC_OffsetPlainReason::NotCacheRepresentable, reason);
-                return;
-            }
-            const auto cost = measureOffsetOutput({native.get()}, left.maxDeepEntities);
-            if (cost.status != LC_OffsetTreeStatus::Ok) {
-                kept(LC_OffsetPlainReason::OutputBudget, checked.reason); return;
-            }
-            copy.usage.deepEntities = cost.deepEntities;
-            copy.entities.front() = std::move(native);
-            return;
-        }
-        // Generalized (typed) source: parabola, bounded hyperbola, spline points,
-        // plain spline, polyline, line, arc, circle. Not an offset curve itself:
-        // an LC_OffsetCurve source rebase outcome is handled by the ellipse branch
-        // above or falls through to the plain-spline result untouched.
-        // In the worker path, a typed-source Produce carries nativeSource=false;
-        // the kernel will emit the typed source geometry as an ordinary output
-        // entry.  Do not adopt it here: the result::Curve wire format has no
-        // typed-source definition field and admission would reject it.
-        if (e.rtti() == RS2::EntityOffsetCurve) { kept(nativeFallback, nativeCheck); return; }
-        if (sourceContext && !sourceContext->nativeSource) {
-            kept(nativeFallback, nativeCheck); return;
-        }
+        if (!ellipse) { kept(nativeFallback, nativeCheck); return; }
+        // A one-leaf LINE expands to a native spline's display children.
         if (left.maxDeepEntities < kOffsetDeepEntitiesPerOutputSpline) {
             kept(LC_OffsetPlainReason::OutputBudget); return;
         }
-        auto sourceGeometry = LC_OffsetSourceGeometry::captureForGeneration(e);
-        if (!sourceGeometry) { kept(nativeFallback, nativeCheck); return; }
-        LC_OffsetSourceDefinition sourceDefinition;
-        sourceDefinition.source = std::move(*sourceGeometry);
-        sourceDefinition.signedDistance = (side == LC_CurveOffsetSide::Left) ? magnitude : -magnitude;
-        sourceDefinition.relativeTolerance = LC_CurveOffset::relativeOffsetTolerance(e);
-        const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, sourceDefinition.relativeTolerance);
-        if (!std::isfinite(tolerance) || !(tolerance > 0.0)) {
-            kept(nativeFallback, nativeCheck); return;
-        }
+        LC_EllipseOffsetDefinition definition;
+        definition.basis = ellipse->getData(); definition.distance = magnitude;
+        definition.towardCentre = (side == LC_CurveOffsetSide::Left) != definition.basis.reversed;
+        definition.relTolerance = LC_CurveOffset::kEllipseRelativeOffsetTolerance;
+        const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, definition.relTolerance);
+        LC_OffsetCheckResult checked;
+        LC_OffsetCurveRefusal refusal;
         if (result.adoptionAttempts == std::size_t(RS_OffsetData::kMaximumOffsetCopies))
             throw std::overflow_error("Offset adoption attempt count exceeded");
         ++result.adoptionAttempts;
-        auto typedNative = LC_OffsetCurve::adoptSource(*copy.entities.front(), *cacheDataPtr, sourceDefinition, tolerance);
-        if (!typedNative) {
-            kept(LC_OffsetPlainReason::NotCacheRepresentable, nativeCheck);
+        auto native = LC_OffsetCurve::adopt(*copy.entities.front(), definition, tolerance, &checked, {}, &refusal);
+        auto total = result.adoptionCheckWork;
+        const LC_OffsetCheckLimits hard;
+        const auto add = [&](std::size_t& value, std::size_t more, std::size_t perCheck) {
+            const auto cap = result.adoptionAttempts * perCheck;
+            if (value > cap || more > cap - value)
+                throw std::overflow_error("Offset adoption work exceeded");
+            value += more;
+        };
+        add(total.cacheSpans, checked.work.cacheSpans, hard.maxCacheSpans);
+        add(total.vertices, checked.work.vertices, hard.maxVertices);
+        add(total.distancePairs, checked.work.distancePairs, hard.maxDistancePairs);
+        add(total.orderingComparisons, checked.work.orderingComparisons, hard.maxOrderingComparisons);
+        if (checked.work.deepest > hard.maxDepth)
+            throw std::overflow_error("Offset adoption depth exceeded");
+        total.deepest = std::max(total.deepest, checked.work.deepest);
+        result.adoptionCheckWork = total;
+        if (!native) {
+            const auto reason = refusal == LC_OffsetCurveRefusal::CheckFailed || checked ?
+                std::optional<LC_OffsetCheckResult::Reason>{checked.reason} : std::nullopt;
+            kept(refusal == LC_OffsetCurveRefusal::CheckFailed ? LC_OffsetPlainReason::CheckFailed :
+                 LC_OffsetPlainReason::NotCacheRepresentable, reason);
             return;
         }
-        const auto typedCost = measureOffsetOutput({typedNative.get()}, left.maxDeepEntities);
-        if (typedCost.status != LC_OffsetTreeStatus::Ok) {
-            kept(LC_OffsetPlainReason::OutputBudget, nativeCheck); return;
+        const auto cost = measureOffsetOutput({native.get()}, left.maxDeepEntities);
+        if (cost.status != LC_OffsetTreeStatus::Ok) {
+            kept(LC_OffsetPlainReason::OutputBudget, checked.reason); return;
         }
-        copy.usage.deepEntities = typedCost.deepEntities;
-        copy.entities.front() = std::move(typedNative);
+        copy.usage.deepEntities = cost.deepEntities;
+        copy.entities.front() = std::move(native);
     };
 
     // causes known before anything is offset
@@ -863,12 +847,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
                 break; // trimmed away entirely, as it is at any larger distance on this side
             }
             if (!rebased) adoptProduced(copy, num, magnitude, side.side, left, plainReason, nativeCheck);
-            else for (auto& entity : copy.entities) {
-                entity->RS_Entity::operator=(e); entity->setLayer(e.getLayer(false));
-                entity->clearDwgProvenance(RS_Entity::Identity);
-                entity->setLineage(RS_Entity::newLineage()); entity->setOwnerLineage(0);
-                entity->delFlag(RS2::FlagHatchChild); entity->calculateBorders();
-            }
+            else for (auto& entity : copy.entities) copyOffsetAttributes(*entity, e);
             if (!addUsage(usage, copy.usage)) {
                 return LC_OffsetSourceStatus::LimitExceeded;
             }
@@ -987,6 +966,11 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
         return LC_OffsetSourceStatus::LimitExceeded;
     }
     usage.deepEntities = all.deepEntities;
+    if (!sourceContext && data.asOffsetCurve && !forPreviewOnly && result.resolvedSide &&
+        e.rtti() != RS2::EntityEllipse && e.rtti() != RS2::EntityOffsetCurve) {
+        const auto snapshot = LC_OffsetSourceGeometry::capture(e);
+        adoptTypedCopies(e, snapshot ? &*snapshot : nullptr, data.distance, budget.maxDeepEntities, roots, result);
+    }
     return LC_OffsetSourceStatus::Succeeded;
 }
 
@@ -1070,7 +1054,9 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
         if (native->hasEditableDefinition())
             op.context.nativeDefinition = native->definition();
     }
-    else if (const auto* spline = dynamic_cast<const RS_Spline*>(&source)) {
+    // Ordinary splines use the legacy raw packet. Editable requests keep the
+    // frozen fit data, including tangents, in the typed source packet.
+    else if (const auto* spline = dynamic_cast<const RS_Spline*>(&source); spline && !d.data.asOffsetCurve) {
         const auto& raw = spline->getData();
         if (raw.controlPoints.size() > 16384 || raw.knotslist.size() > 32768 || raw.weights.size() > 16384 || raw.fitPoints.size() > 4096 ||
             raw.savedOpenKnots.size() > 32768)
@@ -1128,6 +1114,9 @@ bool LC_OffsetBatchPreparation::accept(const LC_OffsetWorkerCompletion& completi
     row.outcome = std::move(prepared->outcome);
     row.roots = std::move(prepared->entities);
     row.outcome.source = d.pending;
+    if (d.pendingTypedSource && d.data.asOffsetCurve && !d.preview && row.outcome.succeeded())
+        adoptTypedCopies(*d.pending, &*d.pendingTypedSource, d.data.distance,
+            std::min(d.remaining, d.limits.perSource.maxDeepEntities), row.roots, row.outcome);
     row.remaining = d.remaining;
     decltype(d.rows) staged;
     staged.emplace(d.pending, std::move(row));

@@ -33,6 +33,7 @@
 #include <QList>
 
 #include "lc_curveoffset.h"
+#include "lc_offsetcurve.h"
 #include "lc_parabola.h"
 #include "lc_splinepoints.h"
 #include "rs_creation.h"
@@ -103,6 +104,15 @@ Curve curveOf(const LC_SplinePoints& s) {
     };
 }
 
+const LC_OffsetCurve& typed(const RS_Entity* piece, LC_OffsetSourceGeometry::Kind kind) {
+    const auto* curve = dynamic_cast<const LC_OffsetCurve*>(piece);
+    REQUIRE(curve);
+    REQUIRE(curve->hasGeneralizedSourceDefinition());
+    CHECK(curve->sourceDefinition()->source.kind() == kind);
+    CHECK(curve->sourceDefinition()->trimmed);
+    return *curve;
+}
+
 struct Owned {
     std::vector<RS_Entity*> entities;
     ~Owned() {
@@ -123,7 +133,10 @@ TEST_CASE("RS_Spline::createOffset returns the offset as one cubic spline", "[cu
     Owned offset;
     offset.entities = source.createOffset(RS_Vector{6.0, 9.0}, 0.75);
     REQUIRE(offset.entities.size() == 1);
-    CHECK(offset.entities.front()->rtti() == RS2::EntitySpline);
+    const auto& native = typed(offset.entities.front(), LC_OffsetSourceGeometry::Kind::Spline);
+    CHECK(native.sourceDefinition()->signedDistance == .75);
+    CHECK(std::get<RS_SplineData>(native.sourceDefinition()->source.value).controlPoints == controlsBefore);
+    CHECK(native.checkedWorldTolerance() == LC_CurveOffset::makeOffsetOptions(source, .75).tolerance.requestedGeometry);
     CHECK(worstDistanceError(offset.entities, curveOf(source), 0.0, 1.0, 0.75) < 1e-3);
     for (const RS_Entity* piece : offset.entities) {
         CHECK(piece->getPen(false) == pen);
@@ -136,6 +149,7 @@ TEST_CASE("RS_Spline::createOffset returns the offset as one cubic spline", "[cu
     Owned negative;
     negative.entities = source.createOffset(RS_Vector{6.0, 9.0}, -0.75);
     REQUIRE(negative.entities.size() == offset.entities.size());
+    CHECK(typed(negative.entities.front(), LC_OffsetSourceGeometry::Kind::Spline).sourceDefinition()->signedDistance == .75);
     CHECK(negative.entities.front()->getStartpoint() == offset.entities.front()->getStartpoint());
 }
 
@@ -157,6 +171,8 @@ TEST_CASE("LC_SplinePoints::createOffset returns the offset as one cubic spline"
     Owned offset;
     offset.entities = source.createOffset(RS_Vector{7.0, -5.0}, 0.5);
     REQUIRE(offset.entities.size() == 1);
+    const auto& native = typed(offset.entities.front(), LC_OffsetSourceGeometry::Kind::SplinePoints);
+    CHECK(native.sourceDefinition()->signedDistance == -.5);
     CHECK(worstDistanceError(offset.entities, curveOf(source), 0.0,
                              static_cast<double>(source.getSegmentCount()), 0.5) < 1e-3);
 }
@@ -171,7 +187,8 @@ TEST_CASE("A parabola offsets through the engine, not to a coincident copy", "[c
     RS_Creation::createParallel(RS_Vector{0.0, -5.0}, 1.0, 1, const_cast<LC_Parabola*>(&parabola), false, created);
     Owned owned;
     owned.entities.assign(created.begin(), created.end());
-    REQUIRE_FALSE(owned.entities.empty());
+    REQUIRE(owned.entities.size() == 1);
+    typed(owned.entities.front(), LC_OffsetSourceGeometry::Kind::Parabola);
     CHECK(worstDistanceError(owned.entities, curveOf(static_cast<const LC_SplinePoints&>(parabola)), 0.0, 1.0,
                              1.0) < 1e-3);
 }
@@ -183,10 +200,10 @@ TEST_CASE("RS_Creation adds no failed copy of a spline", "[curve-offset][entity]
                                 created);
     Owned owned;
     owned.entities.assign(created.begin(), created.end());
-    // three copies, each several pieces, each at its own distance
-    REQUIRE(owned.entities.size() >= 3);
-    for (const RS_Entity* e : owned.entities) {
-        CHECK(e->rtti() == RS2::EntitySpline);
+    REQUIRE(owned.entities.size() == 3);
+    for (std::size_t i = 0; i < owned.entities.size(); ++i) {
+        const auto& curve = typed(owned.entities[i], LC_OffsetSourceGeometry::Kind::SplinePoints);
+        CHECK(curve.sourceDefinition()->signedDistance == -.25 * (i + 1));
     }
 
     // a copy that fails adds nothing: the old code appended an unmoved clone per copy

@@ -282,40 +282,30 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adopt(const RS_Entity &cache,
     return result;
 }
 
-std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adoptSource(const RS_Entity &attributes,
-    const RS_SplineData &cache, const LC_OffsetSourceDefinition &definition, double worldTolerance) {
-    // The ordinary cache was already produced by the offset engine; admit it as
-    // a generalized-source curve without re-running the engine or the ellipse C check.
-    if (!definition.isWellFormedForGeneration() || !boundedRepresentation(cache) ||
-        !std::isfinite(worldTolerance) || !(worldTolerance > 0.0))
-        return {};
-    // A one-leaf LINE expands to a native spline's display children.
-    if (cache.controlPoints.size() < 2)
-        return {};
-    RS_Spline checked{nullptr, cache};
-    if (!checked.validate() ||
-        RS_Spline::geometryFingerprint(checked.getData()) != RS_Spline::geometryFingerprint(cache))
+std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adoptTrimmed(const RS_Entity &cache,
+    const LC_OffsetSourceGeometry &source, const double signedDistance, const double worldTolerance) {
+    RS_SplineData line;
+    const auto *data = cacheData(cache, line);
+    if (!data) return {};
+    return fromSourceCache(cache, *data,
+        {source, signedDistance, LC_CurveOffset::kDefaultRelativeOffsetTolerance, false, true}, worldTolerance);
+}
+
+std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::fromSourceCache(const RS_Entity &attributes,
+    const RS_SplineData &cache, LC_OffsetSourceDefinition definition, const double worldTolerance) {
+    if (!definition.isWellFormed() || std::abs(definition.signedDistance) <= RS_TOLERANCE ||
+        !std::isfinite(worldTolerance) || worldTolerance <= 0 || !boundedRepresentation(cache) || !canStageSpline(cache) ||
+        cache.controlPoints.size() < 2 ||
+        !std::all_of(cache.controlPoints.begin(), cache.controlPoints.end(), geo::isFinite2D))
         return {};
     const auto display = RS_Spline::displayEntityUpperBound(cache);
-    if (!display || *display > makeDefaultOffsetSourceBudget().maxDeepEntities)
-        return {};
-    std::vector<RS_Vector> grips = cache.controlPoints;
-    RS_Vector midpoint = checked.getMiddlePoint();
-    if (!geo::isFinite2D(midpoint)) midpoint = cache.controlPoints.front();
-    if (!geo::isFinite2D(midpoint) ||
-        !std::all_of(grips.begin(), grips.end(), [](const RS_Vector &p) { return geo::isFinite2D(p); }))
-        return {};
-    auto source = definition.source.makeEntity();
-    if (!source) return {};
-    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, cache,
-        definition, worldTolerance, std::move(grips), midpoint,
-        LC_OffsetCurve::ReceivedSourceCache{})};
+    if (!display || *display > makeDefaultOffsetSourceBudget().maxDeepEntities) return {};
+    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, cache, std::move(definition), worldTolerance)};
+    // Construction must retain the admitted cache without repairing it.
     if (!curve->validate() || !curve->hasGeneralizedSourceDefinition() ||
-        RS_Spline::geometryFingerprint(curve->getData()) != RS_Spline::geometryFingerprint(cache))
-        return {};
+        curve->m_stamp != geometryFingerprint(cache)) return {};
     if (const auto *previous = dynamic_cast<const LC_OffsetCurve *>(&attributes))
-        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail()))
-            return {};
+        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail())) return {};
     return curve;
 }
 
@@ -643,12 +633,13 @@ LC_OffsetCurve::LC_OffsetCurve(const RS_Entity &source, const RS_SplineData &cac
 }
 
 LC_OffsetCurve::LC_OffsetCurve(const RS_Entity &source, const RS_SplineData &cache,
-    LC_OffsetSourceDefinition sourceDefinition, const double tolerance,
-    std::vector<RS_Vector> grips, const RS_Vector &midpoint, ReceivedSourceCache)
+    LC_OffsetSourceDefinition sourceDefinition, const double tolerance)
     : RS_Spline(source.getParent(), cache), m_sourceDefinition(std::move(sourceDefinition)),
-      m_worldTolerance(tolerance), m_grips(std::move(grips)), m_cachedMiddlePoint(midpoint) {
+      m_worldTolerance(tolerance), m_grips(cache.controlPoints) {
     RS_Entity::operator=(source);
     calculateBorders();
+    m_cachedMiddlePoint = RS_Spline::getMiddlePoint();
+    if (!geo::isFinite2D(m_cachedMiddlePoint)) m_cachedMiddlePoint = m_grips.front();
     m_closed = isClosed();
     m_stamp = geometryFingerprint(getData());
 }

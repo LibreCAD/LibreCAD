@@ -71,6 +71,11 @@ struct LC_OffsetSourceGeometry {
         }, value);
     }
 
+    bool supportsTrimmedOffset() const noexcept {
+        const auto k = kind();
+        return k == Kind::Spline || k == Kind::SplinePoints || k == Kind::Parabola || k == Kind::BoundedHyperbola;
+    }
+
     static std::optional<LC_OffsetSourceGeometry> capture(const RS_Entity& entity);
     static std::optional<LC_OffsetSourceGeometry> captureForGeneration(const RS_Entity& entity);
     std::unique_ptr<RS_Entity> makeEntity(RS_EntityContainer* parent = nullptr) const;
@@ -93,14 +98,16 @@ struct LC_OffsetSourceDefinition {
     double signedDistance = 0.0;
     double relativeTolerance = 0.0;
     bool cacheReversed = false;
+    // Modify Offset removes loops. Preserve this choice when editing or reopening the cache.
+    bool trimmed = false;
 
     bool isWellFormed() const noexcept {
-        return source.isWellFormed() && std::isfinite(signedDistance) &&
+        return (!trimmed || source.supportsTrimmedOffset()) && source.isWellFormed() && std::isfinite(signedDistance) &&
                std::isfinite(relativeTolerance) && relativeTolerance >= 0.0;
     }
 
     bool isWellFormedForGeneration() const noexcept {
-        return source.isWellFormedForGeneration() && std::isfinite(signedDistance) &&
+        return (!trimmed || source.supportsTrimmedOffset()) && source.isWellFormedForGeneration() && std::isfinite(signedDistance) &&
                std::isfinite(relativeTolerance) && relativeTolerance >= 0.0;
     }
 };

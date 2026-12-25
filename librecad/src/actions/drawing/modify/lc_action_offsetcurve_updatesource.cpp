@@ -460,6 +460,7 @@ void LC_ActionOffsetCurveUpdateSource::advance(const std::shared_ptr<Work>& work
                 definition.cacheReversed = original.cacheReversed;
             }
             definition.source = work->sourceGeometry;
+            if (!definition.source.supportsTrimmedOffset()) definition.trimmed = false;
             prepared.emplace(LC_OffsetWorkerEdit::prepareSourceDefinition(*row.clone, definition, work->limits));
         }
         if (!current()) { if (alive && m_work == work) completePreparation(work, tr("The Update from Source input changed.")); return; }

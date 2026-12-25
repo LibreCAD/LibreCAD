@@ -953,7 +953,7 @@ RS_Vector LC_Hyperbola::getNearestOrthTan(const RS_Vector& /*coord*/,
 
 std::vector<RS_Entity *> LC_Hyperbola::createOffset(const RS_Vector &coord,
                                                    const double &distance) const {
-  return LC_CurveOffset::createTypedOffset(*this, coord, distance);
+  return LC_CurveOffset::createLegacyOffset(*this, coord, distance, true);
 }
 
 bool LC_Hyperbola::isInfinite() const

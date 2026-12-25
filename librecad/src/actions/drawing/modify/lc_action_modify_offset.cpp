@@ -129,7 +129,8 @@ bool LC_ActionModifyOffset::selectionNeedsWorker() const {
     if (m_sourceInputs && m_previewSources == m_selectedEntities && m_sourceInputs->needsWorker()) return true;
     std::unordered_set<const RS_Entity*> missing(m_selectedEntities.begin(), m_selectedEntities.end());
     for (auto* entity : *m_document) {
-        if (missing.erase(entity) && (dynamic_cast<const RS_Ellipse*>(entity) || dynamic_cast<const LC_OffsetCurve*>(entity)))
+        if (missing.erase(entity) && (dynamic_cast<const RS_Ellipse*>(entity) || dynamic_cast<const LC_OffsetCurve*>(entity) ||
+            (m_offsetData->asOffsetCurve && LC_CurveOffset::isSupportedSource(*entity))))
             return true;
         if (missing.empty()) return false;
     }

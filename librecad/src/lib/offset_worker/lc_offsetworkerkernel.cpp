@@ -258,7 +258,9 @@ result::Native LC_OffsetWorkerKernel::generateSource(const req::GenerateSource& 
     LC_OffsetSourceDefinition definition = input.definition;
     RS_Vector outputTranslation{0, 0};
     std::unique_ptr<RS_Entity> source;
-    if (auto* ellipse = std::get_if<RS_EllipseData>(&definition.source.value)) {
+    // Replay Modify Offset in its original frame, including its own localization rules.
+    if (definition.trimmed) source = definition.source.makeEntity();
+    else if (auto* ellipse = std::get_if<RS_EllipseData>(&definition.source.value)) {
         // Keep offset predicates and approximation independent of large world coordinates.
         outputTranslation = {ellipse->center.x, ellipse->center.y};
         ellipse->center.x = 0.0;
@@ -369,6 +371,10 @@ result::Native LC_OffsetWorkerKernel::generateSource(const req::GenerateSource& 
         return output;
     }
 
+    if (definition.cacheReversed) {
+        for (auto& entity : materialized.entities) entity->revertDirection();
+        std::reverse(materialized.entities.begin(), materialized.entities.end());
+    }
     output.ordinaryStatus = result::OrdinaryStatus::Complete;
     output.outputUsage = materialized.usage;
     output.ordinaryUsage = materialized.usage;
@@ -379,6 +385,9 @@ result::Native LC_OffsetWorkerKernel::generateSource(const req::GenerateSource& 
         } else if (const auto* spline = dynamic_cast<const RS_Spline*>(entity.get());
                    spline && ordinarySpline(spline->getData())) {
             output.ordinary.emplace_back(spline->getData());
+            // Reversing an ordinary spline negates even its unused zero fit
+            // tangents. Keep their canonical representation for exact replay.
+            if (definition.cacheReversed) std::get<RS_SplineData>(output.ordinary.back()).clearFitTangents();
         } else {
             output.ordinary.clear();
             output.ordinaryStatus = result::OrdinaryStatus::Unsupported;

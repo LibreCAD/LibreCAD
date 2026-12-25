@@ -230,7 +230,12 @@ struct OffsetFixture {
 
 TEST_CASE("Offset creation worker preview cache is reused by a one-cycle native publication",
           "[lc-offsetcurve][creation-worker][cache][gui]") {
-    OffsetFixture f; auto* source = f.ellipse(); f.select({source}); f.start(.125, true);
+    OffsetFixture f;
+    RS_Entity* source = nullptr;
+    SECTION("Ellipse") { source = f.ellipse(); }
+    SECTION("Spline") { source = f.addSCurve(); }
+    REQUIRE(source);
+    f.select({source}); f.start(.125, true);
     f.m_action->setEditableOffsetCurve(true);
     int heartbeats = 0; QTimer heartbeat;
     QObject::connect(&heartbeat, &QTimer::timeout, [&] { ++heartbeats; }); heartbeat.start(0);
@@ -247,7 +252,14 @@ TEST_CASE("Offset creation worker preview cache is reused by a one-cycle native 
     CHECK(f.m_action->workerReport().sources.front().cacheEngineRuns == 0);
     CHECK(f.m_action->workerReport().sources.front().reusedCacheCopies == 1);
     auto* made = dynamic_cast<LC_OffsetCurve*>(f.m_graphic.lastEntity()); REQUIRE(made);
-    CHECK(made->hasEditableDefinition()); CHECK(made->getStartpoint().distanceTo(start) < 1e-10);
+    if (source->rtti() == RS2::EntitySpline) {
+        REQUIRE(made->hasGeneralizedSourceDefinition());
+        CHECK(made->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Spline);
+        CHECK(made->sourceDefinition()->trimmed);
+    } else {
+        CHECK(made->hasEditableDefinition());
+    }
+    CHECK(made->getStartpoint().distanceTo(start) < 1e-10);
     CHECK(made->getEndpoint().distanceTo(end) < 1e-10); CHECK_FALSE(source->isDeleted());
     REQUIRE(f.m_graphic.undo()); CHECK(made->isDeleted()); CHECK_FALSE(source->isDeleted());
     REQUIRE(f.m_graphic.redo()); CHECK_FALSE(made->isDeleted());
@@ -885,8 +897,10 @@ TEST_CASE("Parallel Through takes a spline, not a line it is drawn with, and pas
     REQUIRE_FALSE(created.empty());
     double nearest = RS_MAXDOUBLE;
     for (const RS_Entity* e : created) {
-        REQUIRE(e->rtti() == RS2::EntitySpline);
-        const auto* piece = static_cast<const RS_Spline*>(e);
+        const auto* piece = dynamic_cast<const LC_OffsetCurve*>(e);
+        REQUIRE(piece);
+        REQUIRE(piece->hasGeneralizedSourceDefinition());
+        CHECK(piece->sourceDefinition()->source.kind() == LC_OffsetSourceGeometry::Kind::Spline);
         double t0 = 0.0;
         double t1 = 0.0;
         REQUIRE(piece->getParameterDomain(t0, t1));

@@ -346,7 +346,8 @@ TEST_CASE("F actions parallel creation offsets the actual native cache as plain 
     const auto p = sidePoint(*curve);
     Output actual, expected;
     RS_Creation::createParallel(p, .125, 2, curve, false, actual.entities);
-    RS_Creation::createParallel(p, .125, 2, plain.get(), false, expected.entities);
+    for (int i : {1, 2})
+        append(LC_CurveOffset::createLegacyOffset(*plain, p, i * .125), expected);
     sameOutput(actual, expected);
     REQUIRE(actual.entities.size() == 2);
     for (const auto* entity : actual.entities) {
@@ -413,7 +414,8 @@ TEST_CASE("F actions native parallels through a point derive distance from the p
         CAPTURE(within);
         Output actual, expected;
         RS_Creation::createParallelThrough(p, 2, curve->entityAt(0), false, within, actual.entities);
-        RS_Creation::createParallelThrough(p, 2, plain.get(), false, within, expected.entities);
+        for (int i : {1, 2})
+            append(LC_CurveOffset::createLegacyOffset(*plain, p, i * (within ? .1 : .2)), expected);
         sameOutput(actual, expected);
         CHECK(actual.entities.back()->getStartpoint().distanceTo(curve->getStartpoint()) ==
             Catch::Approx(within ? .2 : .4).margin(1e-10));
@@ -465,7 +467,7 @@ TEST_CASE("F actions stale but finite native geometry offsets as plain without r
     Output actual, expected;
     const auto p = sidePoint(plain);
     RS_Creation::createParallel(p, .125, 1, curve, false, actual.entities);
-    RS_Creation::createParallel(p, .125, 1, &plain, false, expected.entities);
+    append(LC_CurveOffset::createLegacyOffset(plain, p, .125), expected);
     sameOutput(actual, expected);
     before.check();
     CHECK_FALSE(curve->hasEditableDefinition());
