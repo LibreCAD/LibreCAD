@@ -605,8 +605,9 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
                                    const LC_OffsetPlainReason nativeFallback,
                                    const std::optional<LC_OffsetCheckResult::Reason> nativeCheck) {
         if (!data.asOffsetCurve || forPreviewOnly ||
-            (e.rtti() != RS2::EntityEllipse && e.rtti() != RS2::EntityOffsetCurve &&
-                !(sourceContext && sourceContext->nativeSource))) return;
+            (!LC_CurveOffset::isSupportedSource(e) &&
+             e.rtti() != RS2::EntityOffsetCurve &&
+             !(sourceContext && sourceContext->nativeSource))) return;
         const auto kept = [&](const LC_OffsetPlainReason reason,
                               std::optional<LC_OffsetCheckResult::Reason> checked = std::nullopt) {
             result.keptPlain.push_back({ordinal, reason, checked});
@@ -624,52 +625,110 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
             kept(LC_OffsetPlainReason::NotTopLevel); return;
         }
         if (copy.entities.size() != 1) { kept(LC_OffsetPlainReason::SeveralPieces); return; }
+        const auto* front = copy.entities.front().get();
+        const auto* splineData = dynamic_cast<const RS_Spline*>(front);
+        const auto* lineData = dynamic_cast<const RS_Line*>(front);
+        const RS_SplineData* cacheDataPtr = nullptr;
+        RS_SplineData cacheData;
+        if (splineData) { cacheDataPtr = &splineData->getData(); }
+        else if (lineData) {
+            cacheData.degree = 1;
+            cacheData.controlPoints = {lineData->getStartpoint(), lineData->getEndpoint()};
+            cacheData.weights = {1.0, 1.0};
+            cacheData.knotslist = {0.0, 0.0, 1.0, 1.0};
+            cacheData.type = RS_SplineData::SplineType::ClampedOpen;
+            cacheDataPtr = &cacheData;
+        }
+        if (!cacheDataPtr || cacheDataPtr->controlPoints.size() < 2) {
+            kept(nativeFallback, nativeCheck); return;
+        }
         const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&e);
-        if (!ellipse) { kept(nativeFallback, nativeCheck); return; }
-        // A one-leaf LINE expands to a native spline's display children.
+        if (ellipse) {
+            // A one-leaf LINE expands to a native spline's display children.
+            if (left.maxDeepEntities < kOffsetDeepEntitiesPerOutputSpline) {
+                kept(LC_OffsetPlainReason::OutputBudget); return;
+            }
+            LC_EllipseOffsetDefinition definition;
+            definition.basis = ellipse->getData(); definition.distance = magnitude;
+            definition.towardCentre = (side == LC_CurveOffsetSide::Left) != definition.basis.reversed;
+            definition.relTolerance = LC_CurveOffset::kEllipseRelativeOffsetTolerance;
+            const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, definition.relTolerance);
+            LC_OffsetCheckResult checked;
+            LC_OffsetCurveRefusal refusal;
+            if (result.adoptionAttempts == std::size_t(RS_OffsetData::kMaximumOffsetCopies))
+                throw std::overflow_error("Offset adoption attempt count exceeded");
+            ++result.adoptionAttempts;
+            auto native = LC_OffsetCurve::adopt(*copy.entities.front(), definition, tolerance, &checked, {}, &refusal);
+            auto total = result.adoptionCheckWork;
+            const LC_OffsetCheckLimits hard;
+            const auto add = [&](std::size_t& value, std::size_t more, std::size_t perCheck) {
+                const auto cap = result.adoptionAttempts * perCheck;
+                if (value > cap || more > cap - value)
+                    throw std::overflow_error("Offset adoption work exceeded");
+                value += more;
+            };
+            add(total.cacheSpans, checked.work.cacheSpans, hard.maxCacheSpans);
+            add(total.vertices, checked.work.vertices, hard.maxVertices);
+            add(total.distancePairs, checked.work.distancePairs, hard.maxDistancePairs);
+            add(total.orderingComparisons, checked.work.orderingComparisons, hard.maxOrderingComparisons);
+            if (checked.work.deepest > hard.maxDepth)
+                throw std::overflow_error("Offset adoption depth exceeded");
+            total.deepest = std::max(total.deepest, checked.work.deepest);
+            result.adoptionCheckWork = total;
+            if (!native) {
+                const auto reason = refusal == LC_OffsetCurveRefusal::CheckFailed || checked ?
+                    std::optional<LC_OffsetCheckResult::Reason>{checked.reason} : std::nullopt;
+                kept(refusal == LC_OffsetCurveRefusal::CheckFailed ? LC_OffsetPlainReason::CheckFailed :
+                     LC_OffsetPlainReason::NotCacheRepresentable, reason);
+                return;
+            }
+            const auto cost = measureOffsetOutput({native.get()}, left.maxDeepEntities);
+            if (cost.status != LC_OffsetTreeStatus::Ok) {
+                kept(LC_OffsetPlainReason::OutputBudget, checked.reason); return;
+            }
+            copy.usage.deepEntities = cost.deepEntities;
+            copy.entities.front() = std::move(native);
+            return;
+        }
+        // Generalized (typed) source: parabola, bounded hyperbola, spline points,
+        // plain spline, polyline, line, arc, circle. Not an offset curve itself:
+        // an LC_OffsetCurve source rebase outcome is handled by the ellipse branch
+        // above or falls through to the plain-spline result untouched.
+        // In the worker path, a typed-source Produce carries nativeSource=false;
+        // the kernel will emit the typed source geometry as an ordinary output
+        // entry.  Do not adopt it here: the result::Curve wire format has no
+        // typed-source definition field and admission would reject it.
+        if (e.rtti() == RS2::EntityOffsetCurve) { kept(nativeFallback, nativeCheck); return; }
+        if (sourceContext && !sourceContext->nativeSource) {
+            kept(nativeFallback, nativeCheck); return;
+        }
         if (left.maxDeepEntities < kOffsetDeepEntitiesPerOutputSpline) {
             kept(LC_OffsetPlainReason::OutputBudget); return;
         }
-        LC_EllipseOffsetDefinition definition;
-        definition.basis = ellipse->getData(); definition.distance = magnitude;
-        definition.towardCentre = (side == LC_CurveOffsetSide::Left) != definition.basis.reversed;
-        definition.relTolerance = LC_CurveOffset::kEllipseRelativeOffsetTolerance;
-        const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, definition.relTolerance);
-        LC_OffsetCheckResult checked;
-        LC_OffsetCurveRefusal refusal;
+        auto sourceGeometry = LC_OffsetSourceGeometry::captureForGeneration(e);
+        if (!sourceGeometry) { kept(nativeFallback, nativeCheck); return; }
+        LC_OffsetSourceDefinition sourceDefinition;
+        sourceDefinition.source = std::move(*sourceGeometry);
+        sourceDefinition.signedDistance = (side == LC_CurveOffsetSide::Left) ? magnitude : -magnitude;
+        sourceDefinition.relativeTolerance = LC_CurveOffset::relativeOffsetTolerance(e);
+        const double tolerance = LC_CurveOffset::toleranceFor(e, magnitude, sourceDefinition.relativeTolerance);
+        if (!std::isfinite(tolerance) || !(tolerance > 0.0)) {
+            kept(nativeFallback, nativeCheck); return;
+        }
         if (result.adoptionAttempts == std::size_t(RS_OffsetData::kMaximumOffsetCopies))
             throw std::overflow_error("Offset adoption attempt count exceeded");
         ++result.adoptionAttempts;
-        auto native = LC_OffsetCurve::adopt(*copy.entities.front(), definition, tolerance, &checked, {}, &refusal);
-        auto total = result.adoptionCheckWork;
-        const LC_OffsetCheckLimits hard;
-        const auto add = [&](std::size_t& value, std::size_t more, std::size_t perCheck) {
-            const auto cap = result.adoptionAttempts * perCheck;
-            if (value > cap || more > cap - value)
-                throw std::overflow_error("Offset adoption work exceeded");
-            value += more;
-        };
-        add(total.cacheSpans, checked.work.cacheSpans, hard.maxCacheSpans);
-        add(total.vertices, checked.work.vertices, hard.maxVertices);
-        add(total.distancePairs, checked.work.distancePairs, hard.maxDistancePairs);
-        add(total.orderingComparisons, checked.work.orderingComparisons, hard.maxOrderingComparisons);
-        if (checked.work.deepest > hard.maxDepth)
-            throw std::overflow_error("Offset adoption depth exceeded");
-        total.deepest = std::max(total.deepest, checked.work.deepest);
-        result.adoptionCheckWork = total;
-        if (!native) {
-            const auto reason = refusal == LC_OffsetCurveRefusal::CheckFailed || checked ?
-                std::optional<LC_OffsetCheckResult::Reason>{checked.reason} : std::nullopt;
-            kept(refusal == LC_OffsetCurveRefusal::CheckFailed ? LC_OffsetPlainReason::CheckFailed :
-                 LC_OffsetPlainReason::NotCacheRepresentable, reason);
+        auto typedNative = LC_OffsetCurve::adoptSource(*copy.entities.front(), *cacheDataPtr, sourceDefinition, tolerance);
+        if (!typedNative) {
+            kept(LC_OffsetPlainReason::NotCacheRepresentable, nativeCheck);
             return;
         }
-        const auto cost = measureOffsetOutput({native.get()}, left.maxDeepEntities);
-        if (cost.status != LC_OffsetTreeStatus::Ok) {
-            kept(LC_OffsetPlainReason::OutputBudget, checked.reason); return;
+        const auto typedCost = measureOffsetOutput({typedNative.get()}, left.maxDeepEntities);
+        if (typedCost.status != LC_OffsetTreeStatus::Ok) {
+            kept(LC_OffsetPlainReason::OutputBudget, nativeCheck); return;
         }
-        copy.usage.deepEntities = cost.deepEntities;
-        copy.entities.front() = std::move(native);
+        copy.usage.deepEntities = typedCost.deepEntities;
+        copy.entities.front() = std::move(typedNative);
     };
 
     // causes known before anything is offset

@@ -282,6 +282,43 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adopt(const RS_Entity &cache,
     return result;
 }
 
+std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adoptSource(const RS_Entity &attributes,
+    const RS_SplineData &cache, const LC_OffsetSourceDefinition &definition, double worldTolerance) {
+    // The ordinary cache was already produced by the offset engine; admit it as
+    // a generalized-source curve without re-running the engine or the ellipse C check.
+    if (!definition.isWellFormedForGeneration() || !boundedRepresentation(cache) ||
+        !std::isfinite(worldTolerance) || !(worldTolerance > 0.0))
+        return {};
+    // A one-leaf LINE expands to a native spline's display children.
+    if (cache.controlPoints.size() < 2)
+        return {};
+    RS_Spline checked{nullptr, cache};
+    if (!checked.validate() ||
+        RS_Spline::geometryFingerprint(checked.getData()) != RS_Spline::geometryFingerprint(cache))
+        return {};
+    const auto display = RS_Spline::displayEntityUpperBound(cache);
+    if (!display || *display > makeDefaultOffsetSourceBudget().maxDeepEntities)
+        return {};
+    std::vector<RS_Vector> grips = cache.controlPoints;
+    RS_Vector midpoint = checked.getMiddlePoint();
+    if (!geo::isFinite2D(midpoint)) midpoint = cache.controlPoints.front();
+    if (!geo::isFinite2D(midpoint) ||
+        !std::all_of(grips.begin(), grips.end(), [](const RS_Vector &p) { return geo::isFinite2D(p); }))
+        return {};
+    auto source = definition.source.makeEntity();
+    if (!source) return {};
+    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, cache,
+        definition, worldTolerance, std::move(grips), midpoint,
+        LC_OffsetCurve::ReceivedSourceCache{})};
+    if (!curve->validate() || !curve->hasGeneralizedSourceDefinition() ||
+        RS_Spline::geometryFingerprint(curve->getData()) != RS_Spline::geometryFingerprint(cache))
+        return {};
+    if (const auto *previous = dynamic_cast<const LC_OffsetCurve *>(&attributes))
+        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail()))
+            return {};
+    return curve;
+}
+
 LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes,
     const LC_EllipseOffsetDefinition &definition, const LC_OffsetRunLimits &limits) {
     using Refusal = LC_OffsetCurveRefusal;

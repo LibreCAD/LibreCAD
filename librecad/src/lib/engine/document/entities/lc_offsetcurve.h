@@ -71,6 +71,17 @@ public:
         LC_OffsetCheckResult *outcome = nullptr, const LC_OffsetCheckLimits &limits = {},
         LC_OffsetCurveRefusal *refusal = nullptr);
 
+    /**
+     * Adopts an engine-produced ordinary spline (or one-leaf line) as a typed,
+     * generalized-source offset curve. The definition must already be well-formed
+     * for generation and its signed distance finite; tolerance is the offset
+     * tolerance the engine ran with. Returns nullptr when the cache cannot
+     * represent a native curve, without mutating @p attributes.
+     */
+    static std::unique_ptr<LC_OffsetCurve> adoptSource(const RS_Entity &attributes,
+        const RS_SplineData &cache, const LC_OffsetSourceDefinition &definition,
+        double worldTolerance);
+
     /** Creates a new identity; relativeTolerance=0 selects the ellipse engine default. */
     static LC_OffsetCurveCreateResult create(const RS_Ellipse &source, double distance, bool towardCentre,
         const LC_OffsetRunLimits &limits = {}, double relativeTolerance = 0, bool cacheReversed = false);
