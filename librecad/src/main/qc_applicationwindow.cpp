@@ -31,17 +31,16 @@
 
 #include "qc_applicationwindow.h"
 
-#include <QApplication>
 #include <QByteArray>
 #include <QDockWidget>
 #include <QGuiApplication>
-#include <QMouseEvent>
 #include <QLayout>
 #include <QFileDialog>
 #include <QImageWriter>
 #include <QMdiArea>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QMouseEvent>
 #include <QPagedPaintDevice>
 #include <QPluginLoader>
 #include <QPointer>
@@ -431,10 +430,6 @@ void QC_ApplicationWindow::initializeDockLayout()
         factoryDockVisibility[dock->objectName()] = shown;
         requestedDockVisibility[dock->objectName()] = shown;
         dock->installEventFilter(this);
-        for (QWidget* child : dock->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
-            if (child->objectName().startsWith(QLatin1String("qt_dockwidget_")))
-                child->installEventFilter(this);
-        }
         connect(dock->toggleViewAction(), &QAction::triggered, this, [this, dock](bool shown) {
             if (dockLayoutApplying) return;
             requestedDockVisibility[dock->objectName()] = shown;
@@ -467,7 +462,18 @@ void QC_ApplicationWindow::initializeDockLayout()
                 [this](bool) { scheduleDockFit(); });
     statusBar()->installEventFilter(this);
     mdiAreaCAD->installEventFilter(this);
-    qApp->installEventFilter(this);
+
+    // A failed mouse grab can deliver a release before the last drag move.
+    // Retry even when the release was lost or went to another widget.
+    dockDragIdle.setSingleShot(true);
+    dockDragIdle.setInterval(150);
+    connect(&dockDragIdle, &QTimer::timeout, this, [this] {
+        if ((QGuiApplication::mouseButtons() & Qt::LeftButton)
+            || qobject_cast<QDockWidget*>(QWidget::mouseGrabber()))
+            dockDragIdle.start();
+        else
+            scheduleDockFit();
+    });
 }
 
 void QC_ApplicationWindow::prepareWindowForShow()
@@ -496,63 +502,9 @@ void QC_ApplicationWindow::clampToAvailableScreen()
                 qMax(available.top(), available.bottom() - frame.height() + 1)) + offset.y());
 }
 
-QDockWidget* QC_ApplicationWindow::dockForObject(QObject* obj) const
-{
-    for (QObject* current = obj; current; current = current->parent()) {
-        if (auto* dock = qobject_cast<QDockWidget*>(current))
-            return dock;
-    }
-    return nullptr;
-}
-
-bool QC_ApplicationWindow::dockDragInProgress() const
-{
-    if (dockDragGuard) return true;
-    if (QWidget* grabber = QWidget::mouseGrabber())
-        return dockForObject(grabber) != nullptr;
-    return false;
-}
-
-void QC_ApplicationWindow::beginDockDragGuard()
-{
-    dockDragGuard = true;
-    ++dockDragIdleSerial;
-}
-
-void QC_ApplicationWindow::noteDockDragActivity()
-{
-    if (!dockDragGuard) return;
-    ++dockDragIdleSerial;
-    // Qt 5 can crash in restoreState() after a dock drag has started.
-    dockRestoreUnsafe = true;
-}
-
-void QC_ApplicationWindow::scheduleDockDragGuardEnd()
-{
-    // Filters see the release before QDockWidget finishes the drop. A failed
-    // mouse grab can also emit a release while later moves continue the drag.
-    if (!dockDragGuard) return;
-    const int serial = ++dockDragIdleSerial;
-    QTimer::singleShot(150, this, [this, serial] {
-        if (serial != dockDragIdleSerial || !dockDragGuard) return;
-        if (QApplication::mouseButtons() & Qt::LeftButton) {
-            scheduleDockDragGuardEnd();
-            return;
-        }
-        dockDragGuard = false;
-        dockFitDeferred = false;
-        scheduleDockFit();
-    });
-}
-
 void QC_ApplicationWindow::scheduleDockFit()
 {
-    if (factoryDockVisibility.isEmpty()) return;
-    if (dockDragInProgress()) {
-        dockFitDeferred = true;
-        return;
-    }
-    if (dockFitQueued || dockFitRunning) return;
+    if (dockDragIdle.isActive() || dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
     dockFitQueued = true;
     QTimer::singleShot(0, this, [this] {
         dockFitQueued = false;
@@ -726,15 +678,74 @@ void QC_ApplicationWindow::toggleTopDockArea(bool state) { setDockAreaRequested(
 void QC_ApplicationWindow::toggleBottomDockArea(bool state) { setDockAreaRequested(Qt::BottomDockWidgetArea, state); }
 void QC_ApplicationWindow::toggleFloatingDockwidgets(bool state) { setDockAreaRequested(Qt::NoDockWidgetArea, state); }
 
+QSize QC_ApplicationWindow::dockSizeWithTabs(QDockWidget* active, QSize size) const
+{
+    // resizeDocks sizes the whole tab group, including its tab bar.
+    // The snapshot contains the active dock's size, so include the
+    // adjacent tab bar when calculating the group's requested size.
+    const QRect dockRect(active->mapTo(this, QPoint()), active->size());
+    for (QTabBar* bar : findChildren<QTabBar*>()) {
+        if (!bar->isVisible() || bar->count() < 2) continue;
+        const QRect barRect(bar->mapTo(this, QPoint()), bar->size());
+        const bool horizontalOverlap = barRect.left() <= dockRect.right()
+            && barRect.right() >= dockRect.left();
+        const bool verticalOverlap = barRect.top() <= dockRect.bottom()
+            && barRect.bottom() >= dockRect.top();
+        if (horizontalOverlap && (qAbs(barRect.top() - dockRect.bottom() - 1) <= 1
+                                  || qAbs(dockRect.top() - barRect.bottom() - 1) <= 1)) {
+            size.rheight() += barRect.height();
+            break;
+        }
+        if (verticalOverlap && (qAbs(barRect.left() - dockRect.right() - 1) <= 1
+                                || qAbs(dockRect.left() - barRect.right() - 1) <= 1)) {
+            size.rwidth() += barRect.width();
+            break;
+        }
+    }
+    return size;
+}
+
+QC_ApplicationWindow::DockLayoutSnapshot QC_ApplicationWindow::captureDockLayout() const
+{
+    DockLayoutSnapshot snapshot;
+    if (!dockRestoreUnsafe) {
+        snapshot.state = saveState();
+        return snapshot;
+    }
+
+    // Qt 5 can crash in restoreState() even after the drop. Layout trials
+    // only need to undo visibility, active tabs and split sizes.
+    for (auto* dock : findChildren<QDockWidget*>()) {
+        if (dock->isFloating() || !dock->isVisible() || !rect().intersects(dock->geometry())) continue;
+        const QSize size = dockSizeWithTabs(dock, dock->size());
+        snapshot.docks.append(dock);
+        snapshot.widths.append(size.width());
+        snapshot.heights.append(size.height());
+    }
+    return snapshot;
+}
+
+void QC_ApplicationWindow::restoreDockLayout(const DockLayoutSnapshot& snapshot)
+{
+    if (!snapshot.state.isEmpty()) restoreState(snapshot.state);
+    applyDockVisibility();
+    if (snapshot.docks.isEmpty()) return;
+
+    for (auto* dock : snapshot.docks) {
+        if (!rect().intersects(dock->geometry())) dock->raise();
+    }
+    resizeDocks(snapshot.docks, snapshot.widths, Qt::Horizontal);
+    resizeDocks(snapshot.docks, snapshot.heights, Qt::Vertical);
+}
+
 QByteArray QC_ApplicationWindow::dockStateForSaving()
 {
     // restoreState() during or after a dock drag can crash Qt 5.
-    if (dockDragInProgress()) return saveState();
-    if (collapsedDockGroups.isEmpty()) return saveState();
+    if (dockDragIdle.isActive() || collapsedDockGroups.isEmpty()) return saveState();
     // Serialize the user's layout, not the temporary small-screen layout.
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
     QScopedValueRollback<bool> applying(dockLayoutApplying, true);
-    const QByteArray effectiveState = saveState();
+    const auto effectiveState = captureDockLayout();
     const QRect effectiveGeometry = geometry();
     const auto options = dockOptions();
     setDockOptions(options & ~QMainWindow::AnimatedDocks);
@@ -744,9 +755,7 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
     while (!collapsedDockGroups.isEmpty()) restoreCollapsedGroup(0);
     const QByteArray state = saveState();
     collapsedDockGroups = collapsed;
-    if (!dockRestoreUnsafe)
-        restoreState(effectiveState);
-    applyDockVisibility();
+    restoreDockLayout(effectiveState);
     if (layout()) layout()->activate();
     if (!isMaximized() && !isFullScreen()) setGeometry(effectiveGeometry);
     setDockOptions(options);
@@ -756,11 +765,7 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
 
 void QC_ApplicationWindow::fitDockLayout()
 {
-    if (dockFitRunning || !isVisible()) return;
-    if (dockDragInProgress()) {
-        dockFitDeferred = true;
-        return;
-    }
+    if (dockDragIdle.isActive() || dockFitRunning || !isVisible()) return;
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
     const auto activateLayout = [this] {
         if (layout()) {
@@ -769,11 +774,9 @@ void QC_ApplicationWindow::fitDockLayout()
         }
         if (centralWidget()->layout()) centralWidget()->layout()->activate();
     };
-    const auto restoreLayout = [this, &activateLayout](const QByteArray& state, const QRect& rect) {
+    const auto restoreLayout = [this, &activateLayout](const DockLayoutSnapshot& state, const QRect& rect) {
         QScopedValueRollback<bool> applying(dockLayoutApplying, true);
-        if (!dockRestoreUnsafe)
-            restoreState(state);
-        applyDockVisibility();
+        restoreDockLayout(state);
         activateLayout();
         if (!isMaximized() && !isFullScreen()) setGeometry(rect);
         activateLayout();
@@ -840,7 +843,7 @@ void QC_ApplicationWindow::fitDockLayout()
         || mdiAreaCAD->size() != fittedDockCanvas || available != fittedDockScreen;
     for (int i = collapsedDockGroups.size() - 1; capacityChanged && i >= 0; --i) {
         const CollapsedDockGroup group = collapsedDockGroups.at(i);
-        const QByteArray state = saveState();
+        const auto state = captureDockLayout();
         const QRect rect = geometry();
         restoreCollapsedGroup(i);
         activateLayout();
@@ -884,32 +887,9 @@ void QC_ApplicationWindow::fitDockLayout()
             groups.insert(group);
             QDockWidget* active = currentDock(dock);
             docks.append(active);
-            int width = size[0].toInt();
-            int height = size[1].toInt();
-            // resizeDocks sizes the whole tab group, including its tab bar.
-            // The snapshot contains the active dock's size, so include the
-            // adjacent tab bar when calculating the group's requested size.
-            const QRect dockRect(active->mapTo(this, QPoint()), active->size());
-            for (QTabBar* bar : findChildren<QTabBar*>()) {
-                if (!bar->isVisible() || bar->count() < 2) continue;
-                const QRect barRect(bar->mapTo(this, QPoint()), bar->size());
-                const bool horizontalOverlap = barRect.left() <= dockRect.right()
-                    && barRect.right() >= dockRect.left();
-                const bool verticalOverlap = barRect.top() <= dockRect.bottom()
-                    && barRect.bottom() >= dockRect.top();
-                if (horizontalOverlap && (qAbs(barRect.top() - dockRect.bottom() - 1) <= 1
-                                          || qAbs(dockRect.top() - barRect.bottom() - 1) <= 1)) {
-                    height += barRect.height();
-                    break;
-                }
-                if (verticalOverlap && (qAbs(barRect.left() - dockRect.right() - 1) <= 1
-                                        || qAbs(dockRect.left() - barRect.right() - 1) <= 1)) {
-                    width += barRect.width();
-                    break;
-                }
-            }
-            widths.append(width);
-            heights.append(height);
+            const QSize target = dockSizeWithTabs(active, QSize(size[0].toInt(), size[1].toInt()));
+            widths.append(target.width());
+            heights.append(target.height());
         }
         if (!docks.isEmpty()) {
             resizeDocks(docks, widths, Qt::Horizontal);
@@ -951,7 +931,7 @@ void QC_ApplicationWindow::fitDockLayout()
             if (required != size()) resize(required);
             break;
         }
-        const QByteArray state = saveState();
+        const auto state = captureDockLayout();
         const QRect rect = geometry();
         const int firstCollapsed = collapsedDockGroups.size();
         const auto pressure = before.height() > 0 ? Qt::Vertical : Qt::Horizontal;
@@ -4301,27 +4281,24 @@ void QC_ApplicationWindow::reloadStyleSheet()
 
 bool QC_ApplicationWindow::eventFilter(QObject *obj, QEvent *event)
 {
-    if (event->type() == QEvent::MouseButtonPress
-        || event->type() == QEvent::MouseMove
-        || event->type() == QEvent::MouseButtonRelease) {
-        const auto* mouse = static_cast<QMouseEvent*>(event);
-        if (event->type() == QEvent::MouseButtonPress
-            && mouse->button() == Qt::LeftButton && dockForObject(obj))
-            beginDockDragGuard();
-        else if (event->type() == QEvent::MouseMove
-                 && (mouse->buttons() & Qt::LeftButton))
-            noteDockDragActivity();
-        else if (event->type() == QEvent::MouseButtonRelease
-                 && mouse->button() == Qt::LeftButton)
-            scheduleDockDragGuardEnd();
-    }
     if (!dockLayoutApplying && !dockFitRunning) {
         if (obj == mdiAreaCAD && event->type() == QEvent::Resize) scheduleDockFit();
         if (obj == statusBar() && (event->type() == QEvent::Show || event->type() == QEvent::Hide))
             scheduleDockFit();
         if (auto* dock = qobject_cast<QDockWidget*>(obj)) {
-            if (dock->isFloating() && (event->type() == QEvent::Move || event->type() == QEvent::Resize))
+            if (event->type() == QEvent::MouseMove
+                && (static_cast<QMouseEvent*>(event)->buttons() & Qt::LeftButton))
+                dockDragIdle.start();
+            if (dock->isFloating() && (event->type() == QEvent::Move || event->type() == QEvent::Resize)) {
+                // Only a moving floating dock can invalidate Qt 5's restoreState().
+                // Clicking or selecting text inside a panel must leave rollback intact.
+                if (event->type() == QEvent::Move && (dockDragIdle.isActive()
+                    || QWidget::mouseGrabber() == dock || (QGuiApplication::mouseButtons() & Qt::LeftButton))) {
+                    dockRestoreUnsafe = true;
+                    dockDragIdle.start();
+                }
                 scheduleDockFit();
+            }
         }
     }
     if (event->type() == QEvent::Close && !dockLayoutApplying) {
