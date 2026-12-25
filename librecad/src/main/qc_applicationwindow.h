@@ -32,6 +32,7 @@
 #include <memory>
 
 #include <QMap>
+#include <QTimer>
 
 #include "rs.h"
 #include "rs_pen.h"
@@ -364,7 +365,16 @@ private:
         Qt::Orientation pressure {Qt::Horizontal};
     };
 
+    struct DockLayoutSnapshot {
+        QByteArray state;
+        QList<QDockWidget*> docks;
+        QList<int> widths, heights;
+    };
+
     void initializeDockLayout();
+    QSize dockSizeWithTabs(QDockWidget* dock, QSize size) const;
+    DockLayoutSnapshot captureDockLayout() const;
+    void restoreDockLayout(const DockLayoutSnapshot& snapshot);
     void scheduleDockFit();
     void fitDockLayout();
     void applyDockVisibility();
@@ -436,6 +446,8 @@ private:
     bool dockFitQueued {false};
     bool dockFitRunning {false};
     bool dockLayoutApplying {false};
+    QTimer dockDragIdle;
+    bool dockRestoreUnsafe {false};
     bool screenWatchInstalled {false};
     QString priorityDockName;
     QByteArray fittedDockState;

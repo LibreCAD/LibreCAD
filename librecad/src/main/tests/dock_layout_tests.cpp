@@ -46,6 +46,38 @@ class LC_DockLayoutTests : public QObject {
         QTest::qWait(300);
     }
 
+    static void sendMouse(QWidget* target, QEvent::Type type, const QPoint& global, Qt::MouseButtons buttons)
+    {
+        QMouseEvent event(type, target->mapFromGlobal(global), global,
+                          type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
+                          buttons, Qt::NoModifier);
+        QApplication::sendEvent(target, &event);
+    }
+
+    void dragCommandDock(QDockWidget* command, bool lateMove = false)
+    {
+        // Start on the vertical title, clear of the close and float buttons.
+        const QPoint start(command->widget()->geometry().left() / 2, command->height() / 2);
+        QVERIFY(!command->childAt(start));
+        const QPoint startGlobal = command->mapToGlobal(start);
+        sendMouse(command, QEvent::MouseButtonPress, startGlobal, Qt::LeftButton);
+        QTest::qWait(50);
+        QWidget* grabber = QWidget::mouseGrabber() ? QWidget::mouseGrabber() : command;
+        for (int step = 1; step <= 20; ++step) {
+            sendMouse(grabber, QEvent::MouseMove,
+                      startGlobal + QPoint(-16 * step, -8 * step), Qt::LeftButton);
+            QTest::qWait(30);
+        }
+        sendMouse(grabber, QEvent::MouseButtonRelease,
+                  startGlobal + QPoint(-320, -160), Qt::NoButton);
+        if (lateMove) {
+            // The failed grab already delivered the only release.
+            sendMouse(command, QEvent::MouseMove, startGlobal + QPoint(-321, -161), Qt::LeftButton);
+            sendMouse(window, QEvent::MouseMove, startGlobal + QPoint(-305, -160), Qt::NoButton);
+        }
+        settle();
+    }
+
 private slots:
     void initTestCase()
     {
@@ -766,6 +798,141 @@ private slots:
         window->prepareWindowForShow();
         settle();
         QVERIFY(qApp->primaryScreen()->availableGeometry().contains(window->frameGeometry()));
+    }
+
+    void draggingCommandDockKeepsLayoutAndSurvivesResize_data()
+    {
+        QTest::addColumn<bool>("lateMove");
+        QTest::newRow("regular drop") << false;
+        QTest::newRow("early release followed by motion") << true;
+    }
+
+    void draggingCommandDockKeepsLayoutAndSurvivesResize()
+    {
+        QFETCH(bool, lateMove);
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        QVERIFY(!command->isHidden());
+
+        const int mdiHeightBefore = window->mdiAreaCAD->height();
+        const int centralTopBefore = window->centralWidget()->geometry().top();
+        QVERIFY(mdiHeightBefore > 80);
+
+        dragCommandDock(command, lateMove);
+        QVERIFY(command->isFloating());
+        QVERIFY(window->dockRestoreUnsafe);
+        QVERIFY(window->isVisible());
+        QVERIFY2(window->mdiAreaCAD->height() >= mdiHeightBefore - 20,
+                 qPrintable(QString("MDI height collapsed after Command drag: %1 -> %2")
+                            .arg(mdiHeightBefore).arg(window->mdiAreaCAD->height())));
+        QVERIFY2(qAbs(window->centralWidget()->geometry().top() - centralTopBefore) <= 8,
+                 "Central widget moved after Command drag");
+
+        window->resize(qMax(320, window->width() - 40), qMax(240, window->height() - 40));
+        settle();
+        QVERIFY(window->isVisible());
+        QVERIFY2(window->mdiAreaCAD->height() > 80, "MDI collapsed after resize following Command drag");
+        QVERIFY(window->centralWidget()->geometry().top() < window->height() / 2);
+        QTRY_VERIFY(!window->dockDragIdle.isActive());
+        QTRY_COMPARE(window->fittedDockCanvas, window->mdiAreaCAD->size());
+        const QByteArray effective = window->saveState();
+        QVERIFY(!window->dockStateForSaving().isEmpty());
+        QCOMPARE(window->saveState(), effective);
+    }
+
+    void dockContentSelectionDoesNotStartDockDrag()
+    {
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        auto* edit = command->findChild<QLineEdit*>();
+        QVERIFY(edit);
+        edit->setText("test selection of command text");
+        const QPoint start = edit->mapToGlobal(QPoint(6, edit->height() / 2));
+        const QPoint end = start + QPoint(51, 0);
+        sendMouse(edit, QEvent::MouseButtonPress, start, Qt::LeftButton);
+        sendMouse(edit, QEvent::MouseMove, end, Qt::LeftButton);
+        sendMouse(edit, QEvent::MouseButtonRelease, end, Qt::NoButton);
+        QVERIFY(edit->hasSelectedText());
+        QVERIFY(!window->dockDragIdle.isActive());
+        QVERIFY(!window->dockRestoreUnsafe);
+    }
+
+    void dockTrackingLeavesOtherWindowsShortcutsAlone()
+    {
+        QWidget other;
+        QKeyEvent key(QEvent::ShortcutOverride, Qt::Key_Return, Qt::NoModifier);
+        key.ignore();
+        QApplication::sendEvent(&other, &key);
+        QVERIFY(!key.isAccepted());
+    }
+
+    void rejectedCollapseAfterDragPreservesSplitTabs_data()
+    {
+        issue3185TabbedToggle_data();
+    }
+
+    void rejectedCollapseAfterDragPreservesSplitTabs()
+    {
+        QFETCH(int, tabPosition);
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        dragCommandDock(command);
+        QVERIFY(command->isFloating());
+
+        // Hiding the right-hand tabs cannot relieve vertical pressure from a
+        // bottom dock. Each rejected trial must restore both split groups.
+        isolatedLayout();
+        window->setTabPosition(Qt::RightDockWidgetArea, QTabWidget::TabPosition(tabPosition));
+        window->requestedDockAreas[Qt::BottomDockWidgetArea] = true;
+        auto* upper = addDock("upper");
+        auto* lower = addDock("lower");
+        window->tabifyDockWidget(upper, addDock("upper_peer"));
+        window->tabifyDockWidget(lower, addDock("lower_peer"));
+        window->resize(796, 500);
+        settle();
+        upper->raise();
+        lower->raise();
+        settle();
+        window->resizeDocks({upper}, {217}, Qt::Horizontal);
+        window->resizeDocks({upper, lower}, {153, 310}, Qt::Vertical);
+        settle();
+        const QRect upperRect = upper->geometry(), lowerRect = lower->geometry();
+        QVERIFY(window->rect().intersects(upperRect));
+        QVERIFY(window->rect().intersects(lowerRect));
+        auto* bottom = addDock("tall_bottom", QSize(160, 300));
+        window->addDockWidget(Qt::BottomDockWidgetArea, bottom);
+        bottom->show();
+        settle();
+        QVERIFY(bottom->isHidden());
+        QCOMPARE(upper->geometry(), upperRect);
+        QCOMPARE(lower->geometry(), lowerRect);
+        const QByteArray effective = window->saveState();
+        QVERIFY(!window->dockStateForSaving().isEmpty());
+        QCOMPARE(window->saveState(), effective);
+    }
+
+    void floatingCommandKeepsCanvasHeight()
+    {
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->requestDockVisible(command);
+        settle();
+        const int before = window->mdiAreaCAD->height();
+        command->setFloating(true);
+        settle();
+        QVERIFY(command->isFloating());
+        QVERIFY(!window->dockRestoreUnsafe);
+        QVERIFY(window->mdiAreaCAD->height() >= before - 20);
+        window->resize(qMax(320, window->width() - 40), qMax(240, window->height() - 40));
+        settle();
+        QVERIFY(window->isVisible());
+        QVERIFY(window->mdiAreaCAD->height() > 80);
     }
 };
 
