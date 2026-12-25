@@ -517,6 +517,16 @@ void collapseTinyReversals(std::vector<LC_OffsetBranch>& branches, double merge,
 std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, double distance);
 
 /**
+ * createLegacyOffset() for the typed, editable-source families (a plain
+ * RS_Spline, an LC_SplinePoints/LC_Parabola, and a bounded LC_Hyperbola): when
+ * the trimmed offset is a single piece it is admitted as an LC_OffsetCurve
+ * carrying the source's own data, so the result stays editable; a multi-piece
+ * or refused result falls back to the ordinary plain entities. An RS_Ellipse
+ * and any non-single-piece source keeps the legacy behaviour.
+ */
+std::vector<RS_Entity*> createTypedOffset(const RS_Entity& source, const RS_Vector& coord, double distance);
+
+/**
  * createLegacyOffset() with the limits a hover preview can afford: an eighth
  * of the samples, intersection pairs and output pieces, as
  * LC_OffsetBatchLimits::preview() gives Modify > Offset. A preview is redrawn

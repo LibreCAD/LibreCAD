@@ -28,11 +28,13 @@
 #include <cmath>
 #include <limits>
 #include <memory>
+#include <optional>
 #include <tuple>
 #include <utility>
 
 #include "lc_curvejet.h"
 #include "lc_hyperbola.h"
+#include "lc_offsetcurve.h"
 #include "lc_offsetresultcheck.h"
 #include "lc_offsetsource.h"
 #include "lc_splinepoints.h"
@@ -1132,6 +1134,64 @@ std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vec
         for (std::unique_ptr<RS_Entity>& entity : result.entities) {
             entities.push_back(entity.release());
         }
+    }
+    return entities;
+}
+
+namespace {
+// A one-leaf LINE expands to a native spline's display children: rebuild it as a
+// degree-1 clamped spline, the form adoptSource() certifies.
+std::optional<RS_SplineData> cacheDataFor(const RS_Entity& entity) {
+    if (const auto* spline = dynamic_cast<const RS_Spline*>(&entity))
+        return spline->getData();
+    if (const auto* line = dynamic_cast<const RS_Line*>(&entity)) {
+        RS_SplineData data;
+        data.degree = 1;
+        data.controlPoints = {line->getStartpoint(), line->getEndpoint()};
+        data.weights = {1.0, 1.0};
+        data.knotslist = {0.0, 0.0, 1.0, 1.0};
+        data.type = RS_SplineData::SplineType::ClampedOpen;
+        return data;
+    }
+    return std::nullopt;
+}
+} // namespace
+
+std::vector<RS_Entity*> createTypedOffset(const RS_Entity& source, const RS_Vector& coord, const double distance) {
+    const double magnitude = std::abs(distance);
+    LC_CurveOffsetMaterializationResult result =
+        createEntities(source, makeDirectionRequest(coord, magnitude), makeOffsetOptions(source, magnitude),
+                       makeDirectSourceBudget());
+    std::vector<RS_Entity*> entities;
+    if (result.status != LC_CurveOffsetStatus::Ok) {
+        return entities;
+    }
+    // Admit a single-piece result as an editable curve only for the typed source
+    // families; anything else (ellipse, multi-piece, or an uncapturable source)
+    // keeps the legacy plain output.
+    if (result.entities.size() == 1) {
+        auto cache = cacheDataFor(*result.entities.front());
+        if (cache) {
+            auto sourceGeometry = LC_OffsetSourceGeometry::captureForGeneration(source);
+            if (sourceGeometry) {
+                LC_OffsetSourceDefinition definition;
+                definition.source = std::move(*sourceGeometry);
+                const LC_CurveOffsetOptions sideOptions = makeOffsetOptions(source, magnitude);
+                const LC_OffsetSideResolution side = resolveSide(source, coord, sideOptions);
+                definition.signedDistance = (side.side == LC_CurveOffsetSide::Left) ? magnitude : -magnitude;
+                definition.relativeTolerance = relativeOffsetTolerance(source);
+                const double tolerance = toleranceFor(source, magnitude, definition.relativeTolerance);
+                if (std::isfinite(tolerance) && tolerance > 0.0) {
+                    if (auto adopted = LC_OffsetCurve::adoptSource(source, *cache, definition, tolerance)) {
+                        entities.push_back(adopted.release());
+                        return entities;
+                    }
+                }
+            }
+        }
+    }
+    for (std::unique_ptr<RS_Entity>& entity : result.entities) {
+        entities.push_back(entity.release());
     }
     return entities;
 }

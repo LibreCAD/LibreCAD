@@ -1336,7 +1336,7 @@ void RS_Spline::revertDirection() {
 }
 
 std::vector<RS_Entity *> RS_Spline::createOffset(const RS_Vector &coord, const double &distance) const {
-  return LC_CurveOffset::createLegacyOffset(*this, coord, distance);
+  return LC_CurveOffset::createTypedOffset(*this, coord, distance);
 }
 
 /** Draw */
