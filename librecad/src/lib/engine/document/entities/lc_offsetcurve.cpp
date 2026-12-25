@@ -329,9 +329,13 @@ LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes
     if (!normalizedDefinition(normalized) || !isValidOffsetBudget(limits.outputBudget) ||
         admission.status() != geo::BudgetStatus::Ok) return result;
     const RS_Ellipse source{nullptr, normalized.basis};
-    const double tolerance = LC_CurveOffset::toleranceFor(source, normalized.distance, normalized.relTolerance);
+    // The fitting tolerance is capped below the offset distance, so it cannot
+    // decide whether that distance is resolvable at the requested scale.
+    double scaleTolerance = 0;
+    const double tolerance = LC_CurveOffset::toleranceFor(source, normalized.distance,
+                                                         normalized.relTolerance, &scaleTolerance);
     if (!std::isfinite(tolerance) || !(tolerance > 0)) return result;
-    if (normalized.distance <= tolerance) { result.refusal = Refusal::TooSmall; return result; }
+    if (normalized.distance <= scaleTolerance) { result.refusal = Refusal::TooSmall; return result; }
     auto options = LC_CurveOffset::makeOffsetOptions(source, normalized.distance, tolerance);
     if (!std::isfinite(options.tolerance.requestedGeometry) || !(options.tolerance.requestedGeometry > 0) ||
         options.maxSamples == 0 || options.maxIntersectionPairs == 0) return result;

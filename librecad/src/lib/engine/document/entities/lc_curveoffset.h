@@ -430,8 +430,10 @@ inline constexpr std::size_t kDefaultMaxIntersectionPairs = std::size_t{1} << 20
 bool isSupportedSource(const RS_Entity& source);
 
 double relativeOffsetTolerance(const RS_Entity& source);
-/** Geometry tolerance including the numeric floor; NaN for invalid source/distance/factor. */
-double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor);
+/** Geometry tolerance, or NaN on invalid input. @p scaleTolerance receives
+ * the scale-relative threshold before the fitting tolerance is capped. */
+double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor,
+                    double* scaleTolerance = nullptr);
 
 /**
  * Direct-mode options with tolerances derived from the source's scale and the

@@ -519,13 +519,15 @@ double relativeOffsetTolerance(const RS_Entity& source) {
                                                              : kDefaultRelativeOffsetTolerance;
 }
 
-double toleranceFor(const RS_Entity& source, const double distanceMagnitude, const double relativeFactor) {
+double toleranceFor(const RS_Entity& source, const double distanceMagnitude, const double relativeFactor,
+                    double* scaleTolerance) {
     const std::unique_ptr<OffsetSource> adapter = makeSource(source);
     SourceScale scale;
     if (adapter == nullptr || !isPositiveFinite(distanceMagnitude) || !isPositiveFinite(relativeFactor) ||
         !computeScale(*adapter, distanceMagnitude, scale) || adapter->breaks().size() < 2) {
         return std::numeric_limits<double>::quiet_NaN();
     }
+    if (scaleTolerance) *scaleTolerance = relativeFactor * scale.feature;
     const double requested = defaultGeometryTolerance(scale, distanceMagnitude, relativeFactor);
     return std::isfinite(requested) && requested > 0.0
                ? requested : std::numeric_limits<double>::quiet_NaN();
