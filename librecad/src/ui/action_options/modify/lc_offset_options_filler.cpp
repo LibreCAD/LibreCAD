@@ -56,7 +56,7 @@ void LC_OffsetOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer* cont
                }, container);
 
     addBoolean({"a_editableOffsetCurve", tr("Editable Offset Curve"),
-                tr("Keep eligible ellipse offsets editable; other results remain plain.")},
+                tr("Keep eligible offsets of ellipses, splines, parabolas and bounded hyperbolas editable.")},
                [action] { return action->isEditableOffsetCurve(); },
                [action](bool enabled) { action->setEditableOffsetCurve(enabled); }, container);
 

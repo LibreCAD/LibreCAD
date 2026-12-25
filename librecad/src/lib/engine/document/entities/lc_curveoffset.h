@@ -430,8 +430,10 @@ inline constexpr std::size_t kDefaultMaxIntersectionPairs = std::size_t{1} << 20
 bool isSupportedSource(const RS_Entity& source);
 
 double relativeOffsetTolerance(const RS_Entity& source);
-/** Geometry tolerance including the numeric floor; NaN for invalid source/distance/factor. */
-double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor);
+/** Geometry tolerance, or NaN on invalid input. @p scaleTolerance receives
+ * the scale-relative threshold before the fitting tolerance is capped. */
+double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor,
+                    double* scaleTolerance = nullptr);
 
 /**
  * Direct-mode options with tolerances derived from the source's scale and the
@@ -496,13 +498,6 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
                                                         const LC_OffsetSourceBudget& budget);
 
 /**
- * RS_Entity::createOffset() for splines: the Trimmed offset (makeOffsetOptions())
- * through @p coord at |@p distance| with default limits. The entities are
- * released only when the whole result is valid; a failure, and an offset
- * trimmed away entirely, give an empty vector. Callers that must tell those
- * apart use createEntities().
- */
-/**
  * Removes the reversed branches of @p branches too small to keep: a
  * swallowtail between two cusps within twice @p merge, whose neighbours then
  * meet at its middle and run on as one branch, or a tail whose only cusp is
@@ -514,7 +509,16 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
 void collapseTinyReversals(std::vector<LC_OffsetBranch>& branches, double merge,
                            std::vector<LC_CurveOffsetTinyReversalCollapse>* diagnostics = nullptr);
 
-std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, double distance);
+/**
+ * RS_Entity::createOffset() for splines: the Trimmed offset (makeOffsetOptions())
+ * through @p coord at |@p distance| with default limits. The entities are
+ * released only when the whole result is valid; a failure, and an offset
+ * trimmed away entirely, give an empty vector. Callers that must tell those
+ * apart use createEntities(). With @p editable, retain the typed source of a
+ * single spline or line. Other results keep their ordinary geometry.
+ */
+std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, double distance,
+                                            bool editable = false);
 
 /**
  * createLegacyOffset() with the limits a hover preview can afford: an eighth

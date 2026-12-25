@@ -519,7 +519,7 @@ std::optional<LC_OffsetSourceDefinition> decodeTypedSource(const XData& input, s
     constrained = tangentFields.at(1).toBool();
     if (!constrained || (kind != 1 && kind != 2)) return std::nullopt;
     const auto definitionFields = envelope.at(1).toArray();
-    if (definitionFields.size() != 4 || !definitionFields.at(0).isArray())
+    if (definitionFields.isEmpty() || !definitionFields.at(0).isArray())
         return std::nullopt;
     const auto sourceFields = definitionFields.at(0).toArray();
     if (sourceFields.size() != 2 || !sourceFields.at(0).isInteger() ||

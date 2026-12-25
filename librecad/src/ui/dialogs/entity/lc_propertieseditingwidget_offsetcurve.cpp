@@ -256,6 +256,7 @@ LC_PropertiesEditingWidgetOffsetCurve::LC_PropertiesEditingWidgetOffsetCurve(QWi
             next.cacheReversed = current.cacheReversed;
         }
         next.source = *geometry;
+        if (!next.source.supportsTrimmedOffset()) next.trimmed = false;
         applySourceDefinition(next, witness);
     });
     connect(ui->cbSourceType, qOverload<int>(&QComboBox::currentIndexChanged), this,

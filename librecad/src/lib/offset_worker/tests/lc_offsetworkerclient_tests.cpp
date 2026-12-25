@@ -1471,6 +1471,96 @@ TEST_CASE("Cached Produce carries action-wide eviction across a fresh helper pro
     CHECK(found.status == LC_CurveOffsetStatus::Ok);
 }
 
+TEST_CASE("Joined editable offsets retain their source through preview reuse and file reload",
+          "[lc-offsetcurve][worker-client][typed-adoption]") {
+    auto& rt = runtime();
+    OwnedClient client{rt};
+    REQUIRE(lc::test::ensureSettings());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    // Beyond the vertex curvature radius Direct has three branches, Trimmed one.
+    const bool hyperbola = GENERATE(false, true);
+    const auto geometry = hyperbola
+        ? LC_OffsetSourceGeometry{LC_HyperbolaData{{0, 0}, {3, 0}, 1., -1.5, 1.5, false}}
+        : LC_OffsetSourceGeometry{LC_ParabolaData{{RS_Vector{-4, 4}, RS_Vector{0, -4}, RS_Vector{4, 4}}}};
+    const double distance = hyperbola ? -4. : 2.5;
+    auto original = geometry.makeEntity(&graphic);
+    REQUIRE(original);
+    auto* source = original.get();
+    source->setLayer(graphic.getActiveLayer());
+    graphic.addEntity(original.release());
+    RS_OffsetData data;
+    data.coord = hyperbola ? RS_Vector{10, 0} : RS_Vector{0, 5};
+    data.distance = std::abs(distance);
+    data.keepOriginals = true;
+    data.asOffsetCurve = true;
+    LC_OffsetPreviewCache cache;
+    RS_SplineData saved;
+    for (const bool preview : {true, false}) {
+        LC_OffsetBatchPreparation staged{data, {source}, preview, {}};
+        LC_DocumentModificationBatch batch;
+        REQUIRE_FALSE(staged.advance(batch, &cache));
+        const int id = preview ? 1 : 2;
+        auto request = staged.request(token(id), &cache);
+        REQUIRE(request);
+        Receipts receipts;
+        REQUIRE(client.get().submit(*request, Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        REQUIRE(staged.accept(completed(receipts.at(0), id, 6)));
+        REQUIRE(staged.advance(batch, &cache));
+        REQUIRE(batch.entitiesToAdd.size() == 1);
+        if (preview) {
+            CHECK(batch.entitiesToAdd.front()->rtti() == RS2::EntitySpline);
+            continue;
+        }
+        const auto& outcome = staged.outcome().sources.front();
+        CHECK(outcome.reusedCacheCopies == 1);
+        CHECK(outcome.cacheEngineRuns == 0);
+        CHECK(outcome.adoptionAttempts == 1);
+        CHECK(outcome.copiesKeptPlain == 0);
+        auto* curve = dynamic_cast<LC_OffsetCurve*>(batch.entitiesToAdd.front());
+        REQUIRE(curve);
+        REQUIRE(curve->hasGeneralizedSourceDefinition());
+        CHECK(curve->sourceDefinition()->source.kind() == geometry.kind());
+        CHECK(curve->sourceDefinition()->signedDistance == distance);
+        CHECK(curve->sourceDefinition()->trimmed);
+        if (hyperbola) curve->revertDirection();
+        REQUIRE(curve->sourceDefinition()->cacheReversed == hyperbola);
+        saved = curve->getData();
+        auto direct = *curve->sourceDefinition();
+        direct.trimmed = false;
+        REQUIRE(client.get().submit({token(3), Req::ValidateSourceCache{saved, direct, {}}},
+                                    Client::Mode::Commit, receipts.into(1)));
+        rt.until([&] { return receipts.calls[1] != 0; });
+        const auto& rejected = completed(receipts.at(1), 3, 8);
+        CHECK_FALSE(rejected.nativeValidatedSource(*source));
+        staged.release();
+        curve->setParent(&graphic);
+        graphic.addEntity(curve);
+    }
+    lc::test::OutputDirectory directory("offset-trimmed-series");
+    for (const auto format : {RS2::FormatDXFRW2018, RS2::FormatDWG2018}) {
+        CAPTURE(format);
+        const auto path = directory.file(format == RS2::FormatDXFRW2018 ? "curve.dxf" : "curve.dwg");
+        REQUIRE(lc::test::exportDrawing(graphic, path, format));
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, format));
+        int found = 0;
+        for (const auto* entity : reopened) {
+            const auto* native = dynamic_cast<const LC_OffsetCurve*>(entity);
+            if (!native) continue;
+            ++found;
+            REQUIRE(native->hasGeneralizedSourceDefinition());
+            exactCache(native->getData(), saved);
+            CHECK(native->sourceDefinition()->trimmed);
+            CHECK(native->sourceDefinition()->cacheReversed == hyperbola);
+            CHECK(native->sourceDefinition()->source.kind() == geometry.kind());
+            CHECK(native->sourceDefinition()->signedDistance == distance);
+        }
+        CHECK(found == 1);
+    }
+}
+
 TEST_CASE("Ordered mixed offset batches retain numeric prefixes and bind exact helper requests",
           "[lc-offsetcurve][worker-client][ordered-preparation]") {
     auto& rt = runtime();

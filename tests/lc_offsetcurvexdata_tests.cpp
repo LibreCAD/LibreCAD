@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include "lc_offsetcurvexdata.h"
 
@@ -1101,6 +1102,7 @@ TEST_CASE("schema accepted encoding boundary tails survive native storage and se
 
 TEST_CASE("schema two typed source definitions round-trip every source family in DXF and EED",
           "[offset-xdata][typed-source][persistence]") {
+    const bool trimmed = GENERATE(false, true);
     namespace values = LC_OffsetWorkerRequest::Values;
     RS_SplineData spline{2, false};
     spline.controlPoints = {{0, 0}, {1, 2}, {3, 0}};
@@ -1123,7 +1125,11 @@ TEST_CASE("schema two typed source definitions round-trip every source family in
     };
     for (std::size_t i = 0; i < sources.size(); ++i) {
         CAPTURE(i);
-        const LC_OffsetSourceDefinition source{sources[i], -.75, .00025, true};
+        const LC_OffsetSourceDefinition source{sources[i], -.75, .00025, true, trimmed};
+        if (trimmed && !sources[i].supportsTrimmedOffset()) {
+            CHECK_FALSE(values::encodeSourceDefinition(source));
+            continue;
+        }
         for (const auto& options : {xd::Options{}, eed()}) {
             auto current = xd::Definition{};
             current.source = source;
@@ -1140,9 +1146,11 @@ TEST_CASE("schema two typed source definitions round-trip every source family in
             CHECK(parsed.definition->reservedFlags == 0x10);
             CHECK(parsed.definition->tail.size() == 2);
             CHECK(parsed.definition->source->source.kind() == sources[i].kind());
+            CHECK(parsed.definition->source->trimmed == trimmed);
             const auto before = values::encodeSourceDefinition(source);
             const auto after = values::encodeSourceDefinition(*parsed.definition->source);
             REQUIRE(before); REQUIRE(after);
+            CHECK(before->size() == (trimmed ? 5 : 4));
             CHECK(QCborValue(*before).toCbor() == QCborValue(*after).toCbor());
             const auto reencoded = xd::forExport(*parsed.remaining, parsed.definition, options);
             REQUIRE(reencoded);
@@ -1153,6 +1161,7 @@ TEST_CASE("schema two typed source definitions round-trip every source family in
 
 TEST_CASE("schema three preserves tangent vectors and keeps older schemas unchanged",
           "[offset-xdata][typed-source][schema3]") {
+    const bool trimmed = GENERATE(false, true);
     RS_SplineData controlNet{2, false};
     controlNet.controlPoints = {{0, 0}, {1, 2}, {3, 0}};
     controlNet.knotslist = {0, 0, 0, 1, 1, 1};
@@ -1175,7 +1184,7 @@ TEST_CASE("schema three preserves tangent vectors and keeps older schemas unchan
              LC_OffsetSourceGeometry{controlNet},
              LC_OffsetSourceGeometry{fitPoints}}) {
         xd::Definition current;
-        current.source = LC_OffsetSourceDefinition{sourceGeometry, .5, 1e-4, false};
+        current.source = LC_OffsetSourceDefinition{sourceGeometry, .5, 1e-4, false, trimmed};
         for (const auto &options : {xd::Options{}, eed()}) {
             const auto encoded = xd::forExport({}, current, options);
             REQUIRE(encoded);
@@ -1190,6 +1199,7 @@ TEST_CASE("schema three preserves tangent vectors and keeps older schemas unchan
             REQUIRE(parsed.status == xd::Status::Schema3);
             REQUIRE(parsed.definition);
             REQUIRE(parsed.definition->source);
+            CHECK(parsed.definition->source->trimmed == trimmed);
             CHECK(parsed.definition->source->source.kind() == sourceGeometry.kind());
             if (const auto *actual = std::get_if<RS_SplineData>(
                     &parsed.definition->source->source.value)) {

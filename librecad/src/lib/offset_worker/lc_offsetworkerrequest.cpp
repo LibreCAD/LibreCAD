@@ -273,23 +273,18 @@ bool readGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source, cons
 bool read(const QCborValue& value, LC_OffsetSourceGeometry& source) {
     return readGeometry(value, source, false);
 }
-bool readGenerationGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source) {
-    return readGeometry(value, source, false, true);
-}
 bool readProducedGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source) {
     return readGeometry(value, source, true);
 }
-bool read(const QCborValue& value, LC_OffsetSourceDefinition& definition) {
+bool read(const QCborValue& value, LC_OffsetSourceDefinition& definition, const bool generation = false) {
+    // Original four-field packets are Direct. Only Trimmed appends a true marker.
     QCborArray a;
-    return array(value, 4, a) && read(a.at(0), definition.source) &&
+    if (!array(value, 4, a) && (!array(value, 5, a) || !a.at(4).isBool() || !a.at(4).toBool()))
+        return false;
+    definition.trimmed = a.size() == 5;
+    return readGeometry(a.at(0), definition.source, false, generation) &&
         number(a.at(1), definition.signedDistance) && number(a.at(2), definition.relativeTolerance) &&
-        boolean(a.at(3), definition.cacheReversed) && valid(definition);
-}
-bool readGenerationDefinition(const QCborValue& value, LC_OffsetSourceDefinition& definition) {
-    QCborArray a;
-    return array(value, 4, a) && readGenerationGeometry(a.at(0), definition.source) &&
-        number(a.at(1), definition.signedDistance) && number(a.at(2), definition.relativeTolerance) &&
-        boolean(a.at(3), definition.cacheReversed) && validGeneration(definition);
+        boolean(a.at(3), definition.cacheReversed) && (generation ? validGeneration(definition) : valid(definition));
 }
 bool valid(const LC_EllipseOffsetDefinition& d) {
     return valid(d.basis) && d.basis.ratio > 0 && std::isfinite(d.distance) && d.distance > 0 &&
@@ -739,8 +734,10 @@ QCborArray fields(const LC_OffsetSourceGeometry& source) {
                 source.value)};
 }
 QCborArray fields(const LC_OffsetSourceDefinition& definition) {
-    return {fields(definition.source), definition.signedDistance, definition.relativeTolerance,
+    QCborArray a{fields(definition.source), definition.signedDistance, definition.relativeTolerance,
         definition.cacheReversed};
+    if (definition.trimmed) a.append(true);
+    return a;
 }
 QCborArray fields(const LC_EllipseOffsetDefinition& d) {
     return {fields(d.basis), d.distance, d.towardCentre, d.cacheReversed, d.relTolerance};
@@ -1009,7 +1006,7 @@ std::optional<Request> decode(const QCborArray& a) {
     }
     case 7: {
         GenerateSource op;
-        if (body.size() == 2 && readGenerationDefinition(body.at(0), op.definition) &&
+        if (body.size() == 2 && read(body.at(0), op.definition, true) &&
             read(body.at(1), op.limits))
             return Request{token, std::move(op)};
         break;

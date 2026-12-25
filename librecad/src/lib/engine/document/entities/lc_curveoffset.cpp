@@ -33,6 +33,7 @@
 
 #include "lc_curvejet.h"
 #include "lc_hyperbola.h"
+#include "lc_offsetcurve.h"
 #include "lc_offsetresultcheck.h"
 #include "lc_offsetsource.h"
 #include "lc_splinepoints.h"
@@ -517,13 +518,15 @@ double relativeOffsetTolerance(const RS_Entity& source) {
                                                              : kDefaultRelativeOffsetTolerance;
 }
 
-double toleranceFor(const RS_Entity& source, const double distanceMagnitude, const double relativeFactor) {
+double toleranceFor(const RS_Entity& source, const double distanceMagnitude, const double relativeFactor,
+                    double* scaleTolerance) {
     const std::unique_ptr<OffsetSource> adapter = makeSource(source);
     SourceScale scale;
     if (adapter == nullptr || !isPositiveFinite(distanceMagnitude) || !isPositiveFinite(relativeFactor) ||
         !computeScale(*adapter, distanceMagnitude, scale) || adapter->breaks().size() < 2) {
         return std::numeric_limits<double>::quiet_NaN();
     }
+    if (scaleTolerance) *scaleTolerance = relativeFactor * scale.feature;
     const double requested = defaultGeometryTolerance(scale, distanceMagnitude, relativeFactor);
     return std::isfinite(requested) && requested > 0.0
                ? requested : std::numeric_limits<double>::quiet_NaN();
@@ -1122,17 +1125,26 @@ void collapseTinyReversals(
     }
 }
 
-std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, const double distance) {
+std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, const double distance,
+                                            const bool editable) {
     const double magnitude = std::abs(distance);
-    LC_CurveOffsetMaterializationResult result =
-        createEntities(source, makeDirectionRequest(coord, magnitude), makeOffsetOptions(source, magnitude),
-                       makeDirectSourceBudget());
-    std::vector<RS_Entity*> entities;
-    if (result.status == LC_CurveOffsetStatus::Ok) {
-        for (std::unique_ptr<RS_Entity>& entity : result.entities) {
-            entities.push_back(entity.release());
+    const auto options = makeOffsetOptions(source, magnitude);
+    const auto budget = makeDirectSourceBudget();
+    const auto geometry = buildDirectBranches(source, makeDirectionRequest(coord, magnitude), options, budget);
+    if (geometry.status != LC_CurveOffsetStatus::Ok) return {};
+    auto result = materializeBranches(source, geometry, options, budget);
+    if (result.status != LC_CurveOffsetStatus::Ok) return {};
+    if (editable && source.rtti() != RS2::EntityOffsetCurve && result.entities.size() == 1) {
+        if (const auto snapshot = LC_OffsetSourceGeometry::capture(source)) {
+            auto& cache = result.entities.front();
+            if (auto native = LC_OffsetCurve::adoptTrimmed(*cache, *snapshot, geometry.signedDistance,
+                                                          options.tolerance.requestedGeometry))
+                cache = std::move(native);
         }
     }
+    std::vector<RS_Entity*> entities;
+    entities.reserve(result.entities.size());
+    for (auto& entity : result.entities) entities.push_back(entity.release());
     return entities;
 }
 
