@@ -134,8 +134,8 @@ LC_CurveOffsetStatus trimBranches(const OffsetSource& source, const SourceScale&
                                   const LC_CurveOffsetOptions& options, std::vector<LC_OffsetBranch>& branches,
                                   LC_CurveOffsetGeometryResult& result);
 
-bool windingNumber(const OffsetSource& source, const RS_Vector& p, int& winding, std::size_t& boxes,
-                   const std::size_t maxBoxes, const double clearance = 0.0);
+LC_CurveOffsetStatus windingNumber(const OffsetSource& source, const RS_Vector& p, int& winding,
+                                   std::size_t& boxes, std::size_t maxBoxes, double clearance = 0.0);
 
 bool included(const int winding, const LC_CurveFillRule rule);
 

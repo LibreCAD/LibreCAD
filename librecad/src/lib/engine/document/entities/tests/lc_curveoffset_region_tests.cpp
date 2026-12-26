@@ -202,6 +202,35 @@ std::vector<RS_Vector> limacon() {
     return points;
 }
 
+// Recheck the actual returned entities. Clamped splines may close geometrically.
+void checkRegionEntities(const RS_Polyline& source, const LC_CurveOffsetGeometryResult& geometry,
+                         const LC_CurveOffsetOptions& options) {
+    const auto result = LC_CurveOffset::materializeBranches(
+        source, geometry, options, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(result.status == geometry.status);
+    REQUIRE(result.entities.size() == geometry.branches.size());
+    if (result.status != LC_CurveOffsetStatus::Ok) return;
+    CHECK(result.validationLevel == LC_OffsetValidationLevel::SampledBidirectional);
+    for (const auto& entity : result.entities) {
+        REQUIRE(entity);
+        CHECK(entity->getStartpoint().distanceTo(entity->getEndpoint()) <= options.tolerance.requestedGeometry);
+    }
+}
+
+void checkRegionPick(const RS_Polyline& source, const LC_CurveOffsetGeometryResult& explicitSide,
+                     const LC_CurveOffsetOptions& options, const RS_Vector& point) {
+    const auto request = LC_CurveOffset::makeDirectionRequest(point, std::abs(explicitSide.signedDistance));
+    const auto pick = LC_CurveOffset::resolveRegionSide(source, request, options);
+    REQUIRE(pick.status == LC_CurveOffsetStatus::Ok);
+    CHECK(pick.side == (explicitSide.signedDistance > 0 ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left));
+    const auto chosen = LC_CurveOffset::buildDirectBranches(
+        source, request, options, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(chosen.status == explicitSide.status);
+    CHECK(chosen.signedDistance == explicitSide.signedDistance);
+    CHECK(chosen.branches.size() == explicitSide.branches.size());
+    checkRegionEntities(source, chosen, options);
+}
+
 } // namespace
 
 TEST_CASE("A simple region grows and shrinks to one cycle each", "[curve-offset][region]") {
@@ -247,6 +276,7 @@ TEST_CASE("Rounded polyline regions grow and shrink along curved boundaries", "[
                 result.intersectionDiagnostics.status, result.intersectionDiagnostics.failureDepth);
         REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
         REQUIRE(result.branches.size() == 1);
+        checkRegionPick(source, result, options, {grow ? 10.0 : 2.0, 2.0});
         const CycleCheck check = checkCycles(result, polygon, LC_CurveFillRule::NonZero, distance, grow);
         CHECK(check.closed);
         CHECK(check.worstDistance < 1e-5);
@@ -254,6 +284,32 @@ TEST_CASE("Rounded polyline regions grow and shrink along curved boundaries", "[
         REQUIRE(check.areas.size() == 1);
         CHECK(check.areas.front() > 0.0);
     }
+}
+
+TEST_CASE("Area picks follow a major arc on either side of its chord",
+          "[curve-offset][region][polyline][side][curved-boundary]") {
+    const double sign = GENERATE(1.0, -1.0);
+    const bool grow = GENERATE(false, true);
+    CAPTURE(sign, grow);
+    RS_Polyline source;
+    source.addVertex({0, 0}, sign * 2);
+    source.addVertex({10, 0});
+    source.addVertex({5, sign});
+    source.setClosed(true);
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeDirectOptions(source, .2);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    const auto side = grow ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+    const auto result = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(side, .2), options, LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.branches.size() == 1);
+    checkRegionPick(source, result, options, {5, sign * (grow ? 4.0 : -5.0)});
+    const auto check = checkCycles(result, polygonOf(source, 256), options.fillRule, .2, grow);
+    CHECK(check.closed);
+    CHECK(check.areas.front() > 0);
+    CHECK(check.worstDistance < .001);
+    CHECK(check.wrongSide == 0);
 }
 
 TEST_CASE("Large-origin rotated rounded polyline regions retain their boundary",
@@ -303,6 +359,7 @@ TEST_CASE("Large-origin rotated rounded polyline regions retain their boundary",
                     result.intersectionDiagnostics.cycleAssemblyNearestStart.y);
             REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
             REQUIRE(result.branches.size() == 1);
+            checkRegionEntities(source, result, options);
             const CycleCheck check = checkCycles(result, polygon, LC_CurveFillRule::NonZero, distance, grow);
             CHECK(check.closed);
             CHECK(check.worstDistance < 1e-5);
@@ -404,6 +461,7 @@ TEST_CASE("Self-crossing polyline regions grow and erode under both fill rules",
                 REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
                 CHECK(result.sourceIntersections == 1);
                 REQUIRE(result.branches.size() == (grow ? 1u : 2u));
+                checkRegionPick(source, result, options, apply({grow ? 30.0 : 15.0, 0}));
                 const CycleCheck check = checkCycles(result, referencePoints, rule, distance, grow);
                 CAPTURE(check.worstDistance, check.worstPoint, check.wrongSide, check.areas);
                 CHECK(check.closed);
@@ -468,6 +526,7 @@ TEST_CASE("Five-crossing straight polyline regions grow and erode under both fil
     };
     for (const Frame& frame : {
              Frame{"unit origin", 1.0, 0.0, {0, 0}, false, 0.0},
+             Frame{"unit reverse", 1.0, 0.0, {0, 0}, true, 0.0},
              Frame{"high-origin reverse", 1.0, 0.0, {1e9, -2e9}, true, 5e-5}}) {
         const double cosine = std::cos(frame.angle);
         const double sine = std::sin(frame.angle);
@@ -529,6 +588,12 @@ TEST_CASE("Five-crossing straight polyline regions grow and erode under both fil
                 const std::size_t expectedCycles = rule == LC_CurveFillRule::NonZero ? 1u : grow ? 2u : 5u;
                 REQUIRE(result.branches.size() == expectedCycles);
 
+                if (frame.requestedTolerance == 0.0) {
+                    // The star winds twice about its centre. Only NonZero fills it.
+                    const bool centre = grow == (rule == LC_CurveFillRule::EvenOdd);
+                    checkRegionPick(source, result, options, centre ? frame.origin : transform({0, grow ? 15.0 : -8.0}));
+                }
+
                 const CycleCheck check = checkCycles(result, reference, rule, distance, grow);
                 CAPTURE(check.worstDistance, check.worstPoint, check.wrongSide, check.areas);
                 CHECK(check.closed);
@@ -581,6 +646,7 @@ TEST_CASE("Mixed line and arc bow-tie regions use exact arc noding",
             CHECK(result.sourceIntersections == 1);
             if (grow) CHECK(result.branches.size() == 1);
             else CHECK(result.branches.size() == 2);
+            checkRegionPick(source, result, options, {grow ? 40.0 : 19.0, 0});
             const CycleCheck check = checkCycles(result, polygon, rule, 0.5, grow, true);
             CHECK(check.closed);
             CHECK(check.worstDistance < 0.04);
@@ -632,6 +698,8 @@ TEST_CASE("Positive-bulge bow-tie mixed-frame successes are independently checke
                       LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite::None);
                 REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
                 REQUIRE(result.branches.size() == (grow ? 1u : 2u));
+                if (frame == 0) checkRegionPick(source, result, options, {grow ? 40.0 : 19.0, 0});
+                else checkRegionEntities(source, result, options);
                 const CycleCheck check = checkCycles(result, polygon, rule, 0.5, grow, true);
                 CHECK(check.closed);
                 CHECK(check.worstDistance < 0.04);
@@ -865,6 +933,7 @@ TEST_CASE("Negative-bulge bow-tie frames return checked cycles or atomic refusal
                     CHECK(result.intersectionDiagnostics.failureSite ==
                           LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite::None);
                     REQUIRE(result.branches.size() == (grow ? 1u : 2u));
+                    checkRegionEntities(source, result, options);
                     const CycleCheck check = checkCycles(result, polygon, rule, 0.5, grow, true);
                     CHECK(check.closed);
                     CHECK(check.worstDistance < 0.04);
@@ -1305,36 +1374,52 @@ TEST_CASE("High-origin concave polyline regions preserve cycles in a local frame
     }
 }
 
-TEST_CASE("A concave polyline erosion separates lobes after its neck collapses",
-          "[curve-offset][region][polyline][concave][components]") {
-    const std::vector<RS_Vector> vertices{{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5},
-                                          {8, 0}, {12, 0}, {12, 4}, {8, 4},
-                                          {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}};
+TEST_CASE("Region picks only retry boundary contact within one allowance",
+          "[curve-offset][region][polyline][side]") {
+    using namespace LC_CurveOffset;
+    using Status = LC_CurveOffsetStatus;
+    using Side = LC_CurveOffsetSide;
     RS_Polyline source;
-    for (const RS_Vector& point : vertices) {
-        source.addVertex(point);
-    }
-    source.setClosed(true);
-    source.endPolyline();
-
-    constexpr double distance = 0.6;
-    LC_CurveOffsetOptions options = LC_CurveOffset::makeDirectOptions(source, distance);
+    source.addVertex({0, 0});
+    source.addVertex({4, 0});
+    source.addVertex({4, 4});
+    source.addVertex({0, 4});
+    auto options = makeDirectOptions(source, .2);
     options.mode = LC_CurveOffsetMode::RegionBoundary;
-    const LC_CurveOffsetGeometryResult result = LC_CurveOffset::buildDirectBranches(
-        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, distance), options,
-        LC_CurveOffset::makeDirectSourceBudget());
-    CAPTURE(static_cast<int>(result.status), result.sourceIntersections,
-            result.intersectionDiagnostics.work.totalBoxPairs,
-            result.intersectionDiagnostics.work.generatedLeaves);
-    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-    REQUIRE(result.branches.size() == 2);
-    const CycleCheck check = checkCycles(result, vertices, LC_CurveFillRule::NonZero, distance, false);
-    CHECK(check.closed);
-    CHECK(check.worstDistance < 1e-7);
-    CHECK(check.wrongSide == 0);
-    REQUIRE(check.areas.size() == 2);
-    CHECK(check.areas[0] > 0.0);
-    CHECK(check.areas[1] > 0.0);
+    const auto edge = makeDirectionRequest({2, 0}, .2);
+    CHECK(resolveRegionSide(source, edge, options, {2, 2}).status == Status::InvalidSource);
+    source.setClosed(true);
+    // Until endPolyline adds the missing closing edge the turn is fractional.
+    // The alternate pick must not hide an unresolved winding.
+    CHECK(resolveRegionSide(source, makeDirectionRequest({1, 2}, .2), options, {20, 20}).status ==
+          Status::AmbiguousTopology);
+    source.endPolyline();
+    const auto outside = makeDirectionRequest({20, 20}, .2);
+    const auto inside = makeDirectionRequest({2, 2}, .2);
+    CHECK(resolveRegionSide(source, edge, options).status == Status::AmbiguousSide);
+    CHECK(resolveRegionSide(source, edge, options, {4, 4}).status == Status::AmbiguousSide);
+    CHECK(resolveRegionSide(source, edge, options, inside.directionPoint).side == Side::Left);
+    CHECK(resolveRegionSide(source, inside, options, outside.directionPoint).side == Side::Left);
+    const double tol = options.tolerance.classification;
+    CHECK(resolveRegionSide(source, makeDirectionRequest({1, tol / 2}, .2), options).status == Status::AmbiguousSide);
+    CHECK(resolveRegionSide(source, makeDirectionRequest({1, 2 * tol}, .2), options).side == Side::Left);
+    CHECK(resolveSide(source, inside.directionPoint, options).status == Status::InvalidRequest);
+    CHECK(resolveRegionSide(source, makeSideRequest(Side::Left, .2), options).status == Status::InvalidRequest);
+    options.maxDistanceMapBoxes = 4;
+    CHECK(resolveRegionSide(source, outside, options).side == Side::Right);
+    CHECK(resolveRegionSide(source, edge, options, outside.directionPoint).status == Status::LimitExceeded);
+    CHECK(resolveRegionSide(source, inside, options, outside.directionPoint).status == Status::LimitExceeded);
+    const auto limited = createEntities(source, inside, options, makeDirectSourceBudget());
+    CHECK(limited.status == Status::LimitExceeded);
+    CHECK(limited.entities.empty());
+    options.maxDistanceMapBoxes = 5;
+    CHECK(resolveRegionSide(source, edge, options, outside.directionPoint).side == Side::Right);
+    CHECK(buildDirectBranches(source, makeSideRequest(static_cast<Side>(-1), .2), options,
+                              makeDirectSourceBudget()).status == Status::InvalidRequest);
+    options.fillRule = static_cast<LC_CurveFillRule>(-1);
+    CHECK(resolveRegionSide(source, outside, options).status == Status::InvalidRequest);
+    CHECK(buildDirectBranches(source, makeSideRequest(Side::Left, .2), options,
+                              makeDirectSourceBudget()).status == Status::InvalidRequest);
 }
 
 TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its singular boundary",
@@ -1342,7 +1427,7 @@ TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its s
     const std::vector<RS_Vector> vertices{{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5},
                                           {8, 0}, {12, 0}, {12, 4}, {8, 4},
                                           {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}};
-    const double distance = GENERATE(0.49, 0.5, 0.51);
+    const double distance = GENERATE(0.49, 0.5, 0.51, 0.6, 2.1);
     CAPTURE(distance);
     RS_Polyline source;
     for (const RS_Vector& point : vertices) source.addVertex(point);
@@ -1357,6 +1442,9 @@ TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its s
     CAPTURE(static_cast<int>(result.status), result.branches.size(),
             result.intersectionDiagnostics.stage, result.intersectionDiagnostics.failureSite);
 
+    CHECK(result.signedDistance == -distance);
+    checkRegionPick(source, result, options, {2, 2});
+
     if (distance == 0.5) {
         CHECK(result.status == LC_CurveOffsetStatus::AmbiguousTopology);
         CHECK(result.branches.empty());
@@ -1364,6 +1452,10 @@ TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its s
     }
 
     REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    if (distance == 2.1) {
+        CHECK(result.branches.empty());
+        return;
+    }
     const std::size_t expectedCycles = distance < 0.5 ? 1 : 2;
     REQUIRE(result.branches.size() == expectedCycles);
     const CycleCheck check = checkCycles(result, vertices, LC_CurveFillRule::NonZero,
@@ -1373,6 +1465,60 @@ TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its s
     CHECK(check.wrongSide == 0);
     REQUIRE(check.areas.size() == expectedCycles);
     for (const double area : check.areas) CHECK(area > 0.0);
+}
+
+TEST_CASE("Region erosion keeps both lobes across local frames and source seams",
+          "[curve-offset][region][polyline][components][side]") {
+    constexpr double distance = .6;
+    const double angle = GENERATE(0.0, .37);
+    const double translation = GENERATE(0.0, 1e9);
+    const bool reverse = GENERATE(false, true);
+    const double relative = GENERATE(0.0, 1e-4);
+    CAPTURE(angle, translation, reverse, relative);
+    const RS_Vector origin{translation, -translation};
+    const RS_Vector x{std::cos(angle), std::sin(angle)};
+    const RS_Vector y{-x.y, x.x};
+    const auto world = [&](const RS_Vector& p) { return origin + x * p.x + y * p.y; };
+    std::vector<RS_Vector> vertices{{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5}, {8, 0}, {12, 0},
+                                    {12, 4}, {8, 4}, {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}};
+    if (reverse) {
+        std::reverse(vertices.begin(), vertices.end());
+        std::rotate(vertices.begin(), vertices.begin() + 3, vertices.end());
+    }
+    RS_Polyline source;
+    for (const auto& point : vertices) source.addVertex(world(point));
+    source.setClosed(true);
+    source.endPolyline();
+    const double requested = relative ? LC_CurveOffset::toleranceFor(source, distance, relative) : 0.0;
+    auto options = LC_CurveOffset::makeDirectOptions(source, distance, requested);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    const auto edge = LC_CurveOffset::makeDirectionRequest(world({2, 0}), distance);
+    const auto pick = LC_CurveOffset::resolveRegionSide(source, edge, options, world({2, 2}));
+    REQUIRE(pick.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(pick.side == LC_CurveOffsetSide::Left);
+    const auto result = LC_CurveOffset::buildDirectBranches(
+        source, LC_CurveOffset::makeSideRequest(pick.side, distance), options,
+        LC_CurveOffset::makeDirectSourceBudget());
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.branches.size() == 2);
+    checkRegionEntities(source, result, options);
+    int left = 0;
+    int right = 0;
+    for (const auto& branch : result.branches) {
+        REQUIRE(branch.closed);
+        std::vector<RS_Vector> polygon;
+        for (const auto& piece : branch.cubicPieces) {
+            for (int i = 0; i < 8; ++i) polygon.push_back(bezierAt(piece.bezier, i / 8.0));
+        }
+        const int a = winding(polygon, world({2, 2}));
+        const int b = winding(polygon, world({10, 2}));
+        CHECK(a + b == 1);
+        CHECK(winding(polygon, world({6, 2})) == 0);
+        left += a;
+        right += b;
+    }
+    CHECK(left == 1);
+    CHECK(right == 1);
 }
 
 TEST_CASE("Alternate straight bow-tie polylines produce correct region cycles",
@@ -1407,6 +1553,7 @@ TEST_CASE("Alternate straight bow-tie polylines produce correct region cycles",
                     result.intersectionDiagnostics.work.generatedLeaves);
             REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
             REQUIRE(result.branches.size() == (grow ? 1u : 2u));
+            checkRegionPick(source, result, options, {0, grow ? 20.0 : 7.0});
             const CycleCheck check = checkCycles(result, polygon, fillRule, distance, grow);
             CAPTURE(check.worstPoint.x, check.worstPoint.y,
                     result.branches.front().cubicPieces.front().bezier[0].x,
@@ -1417,4 +1564,100 @@ TEST_CASE("Alternate straight bow-tie polylines produce correct region cycles",
             for (const double area : check.areas) CHECK(area > 0.0);
         }
     }
+}
+
+TEST_CASE("Region edge and pair limits admit the last permitted item",
+          "[curve-offset][region][polyline][budget]") {
+    using FailureSite = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite;
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({8, 0});
+    source.addVertex({8, 8});
+    source.addVertex({0, 8});
+    source.setClosed(true);
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeDirectOptions(source, 1.0);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    options.maxOutputBranches = 1;
+    const auto build = [&](LC_CurveOffsetSide side) {
+        return LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeSideRequest(side, 1.0),
+                                                    options, LC_CurveOffset::makeDirectSourceBudget());
+    };
+
+    SECTION("Convex erosion checks all four spans before the fast path") {
+        options.maxArrangementEdges = 3;
+        const auto refused = build(LC_CurveOffsetSide::Left);
+        CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(refused.branches.empty());
+        options.maxArrangementEdges = 4;
+        const auto eroded = build(LC_CurveOffsetSide::Left);
+        REQUIRE(eroded.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(eroded.branches.size() == 1);
+        CHECK(eroded.branches.front().cubicPieces.size() == 4);
+    }
+
+    SECTION("Growth needs four lines, four circles and two cuts per tangency") {
+        options.maxArrangementEdges = 7;
+        const auto tooFewCurves = build(LC_CurveOffsetSide::Right);
+        CHECK(tooFewCurves.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(tooFewCurves.intersectionDiagnostics.failureSite == FailureSite::CandidateOffsetGeneration);
+        options.maxArrangementEdges = 15;
+        const auto tooFewCuts = build(LC_CurveOffsetSide::Right);
+        CHECK(tooFewCuts.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(tooFewCuts.intersectionDiagnostics.failureSite == FailureSite::CandidateArrangement);
+        CHECK(tooFewCuts.branches.empty());
+        options.maxArrangementEdges = 16;
+        const auto grown = build(LC_CurveOffsetSide::Right);
+        REQUIRE(grown.status == LC_CurveOffsetStatus::Ok);
+        CHECK(grown.offsetIntersections == 8);
+        CHECK(grown.branches.size() == 1);
+
+        const auto& diagnostics = grown.intersectionDiagnostics;
+        // Each endpoint checks four nodes and the matching circle's two cuts.
+        // Each kept edge checks all earlier duplicates and all eight successors.
+        CHECK(diagnostics.nodeMatchComparisons == 8 * (4 + 2) + 8 * 7 / 2 + 8 * 8);
+        const auto pairs = diagnostics.work.totalBoxPairs + diagnostics.nodeMatchComparisons;
+        REQUIRE(pairs > 1);
+        options.maxIntersectionPairs = pairs - 1;
+        const auto exhausted = build(LC_CurveOffsetSide::Right);
+        CHECK(exhausted.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(exhausted.intersectionDiagnostics.failureSite == FailureSite::CycleAssembly);
+        CHECK(exhausted.branches.empty());
+        options.maxIntersectionPairs = pairs;
+        CHECK(build(LC_CurveOffsetSide::Right).status == LC_CurveOffsetStatus::Ok);
+    }
+}
+
+TEST_CASE("Region crossing and cycle limits refuse partial bow-tie outputs",
+          "[curve-offset][region][polyline][budget]") {
+    using FailureSite = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite;
+    RS_Polyline source;
+    for (const RS_Vector& point : g_bowTie) source.addVertex(point);
+    source.setClosed(true);
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeDirectOptions(source, 1.0);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    const auto erode = [&]() {
+        return LC_CurveOffset::buildDirectBranches(
+            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0),
+            options, LC_CurveOffset::makeDirectSourceBudget());
+    };
+    const auto edgeLimit = options.maxArrangementEdges;
+    options.maxArrangementEdges = 5; // four spans, two additional crossing parameters
+    const auto fragments = erode();
+    CHECK(fragments.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(fragments.intersectionDiagnostics.failureSite == FailureSite::SourceSideClassification);
+    CHECK(fragments.branches.empty());
+
+    options.maxArrangementEdges = edgeLimit;
+    options.maxArrangementFaces = 1; // no faces are enumerated
+    options.maxOutputBranches = 1;
+    const auto refused = erode();
+    CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(refused.intersectionDiagnostics.failureSite == FailureSite::CycleAssembly);
+    CHECK(refused.branches.empty());
+    options.maxOutputBranches = 2;
+    const auto eroded = erode();
+    REQUIRE(eroded.status == LC_CurveOffsetStatus::Ok);
+    CHECK(eroded.branches.size() == 2);
 }
