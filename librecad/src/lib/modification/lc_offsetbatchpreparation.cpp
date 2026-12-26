@@ -336,6 +336,48 @@ bool hasEllipticSegment(const RS_Polyline& polyline) {
                        [](const RS_Entity* child) { return child != nullptr && child->rtti() == RS2::EntityEllipse; });
 }
 
+// Freeze the chain, not its first selected member. A segment run is temporary
+// and can disappear as soon as advance() yields to the worker.
+std::unique_ptr<RS_Entity> areaTarget(const RS_OffsetData& data, const RS_Entity& source,
+                                     std::optional<LC_OffsetSourceGeometry>& geometry,
+                                     LC_OffsetSourceOutcome& result) {
+    result.status = LC_OffsetSourceStatus::OffsetFailed;
+    if (data.mode != LC_OffsetMode::Area ||
+        (data.fillRule != LC_CurveFillRule::NonZero && data.fillRule != LC_CurveFillRule::EvenOdd)) {
+        result.engineStatus = LC_CurveOffsetStatus::InvalidRequest;
+        return {};
+    }
+    const auto* path = dynamic_cast<const RS_Polyline*>(&source);
+    if (path && path->size() > LC_OffsetSourceDetail::MaximumSourceItems) {
+        result.status = LC_OffsetSourceStatus::LimitExceeded;
+        result.engineStatus = LC_CurveOffsetStatus::LimitExceeded;
+        return {};
+    }
+    if (path && hasEllipticSegment(*path)) {
+        result.detail = LC_OffsetFailureDetail::EllipticSegments;
+        return {};
+    }
+    if (!path || !path->isClosed()) {
+        result.detail = LC_OffsetFailureDetail::RequiresClosedPolyline;
+        return {};
+    }
+    geometry = LC_OffsetSourceGeometry::captureArea(*path);
+    auto target = geometry ? geometry->makeGenerationEntity() : nullptr;
+    if (!target) {
+        result.engineStatus = LC_CurveOffsetStatus::InvalidSource;
+        return {};
+    }
+    if (!LC_OffsetWorkerRequest::Values::fitsAreaRequest(*geometry, target->getMin().valid,
+                                                        target->getMax().valid, data.sideFallback.valid)) {
+        result.status = LC_OffsetSourceStatus::LimitExceeded;
+        result.engineStatus = LC_CurveOffsetStatus::LimitExceeded;
+        return {};
+    }
+    target->setPen(source.getPen(false));
+    target->setLayer(source.getLayer(false));
+    return target;
+}
+
 /**
  * The band, relative to the larger of a source's extent and the distance,
  * within which an exact offset has nothing left: the curve-offset engine's
@@ -624,10 +666,19 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSource(const RS_OffsetData& 
     }
 }
 
-LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetData& data, RS_Entity& e,
+LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetData& data, RS_Entity& source,
     const bool forPreviewOnly, const LC_OffsetBatchLimits& limits, const std::size_t requestDeepLeft,
     std::vector<std::unique_ptr<RS_Entity>>& roots, LC_OffsetSourceOutcome& result,
-    LC_OffsetPreviewCache* const cache, const LC_OffsetSourceContext* const sourceContext, const int numberOfCopies) {
+    LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* const sourceContext, const int numberOfCopies) {
+    const bool area = data.mode != LC_OffsetMode::Curve;
+    std::unique_ptr<RS_Entity> owned;
+    if (area) {
+        std::optional<LC_OffsetSourceGeometry> geometry;
+        owned = areaTarget(data, source, geometry, result);
+        if (!owned) return result.status;
+        cache = nullptr; // The Curve cache key has no fill rule.
+    }
+    auto& e = owned ? *owned : source;
     // All copies stay provisional until the caller accepts the source as a whole.
     LC_OffsetOutputUsage& usage = result.usage;
     LC_OffsetSourceBudget budget = limits.perSource;
@@ -654,7 +705,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
                                    const LC_OffsetSourceBudget& left,
                                    const LC_OffsetPlainReason nativeFallback,
                                    const std::optional<LC_OffsetCheckResult::Reason> nativeCheck) {
-        if (!data.asOffsetCurve || forPreviewOnly ||
+        if (area || !data.asOffsetCurve || forPreviewOnly ||
             (e.rtti() != RS2::EntityEllipse && e.rtti() != RS2::EntityOffsetCurve &&
                 !(sourceContext && sourceContext->nativeSource))) return;
         const auto kept = [&](const LC_OffsetPlainReason reason,
@@ -726,20 +777,31 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
         return LC_OffsetSourceStatus::OffsetFailed;
     }
 
-    if (LC_CurveOffset::isSupportedSource(e)) {
-        // The side is resolved once, so no copy can land on another side.
-        const LC_CurveOffsetOptions sideOptions = LC_CurveOffset::makeOffsetOptions(e, std::abs(data.distance));
-        LC_OffsetSideResolution side = LC_CurveOffset::resolveSide(e, data.coord, sideOptions);
-        // a point on the curve, or on the segments it is drawn with, gives no
-        // side the user chose: the fallback point decides, when it can
-        const bool onCurve =
-            side.status == LC_CurveOffsetStatus::AmbiguousSide ||
-            (side.status == LC_CurveOffsetStatus::Ok && side.distance <= drawnCurveTolerance(e, data.coord));
-        if (onCurve && data.sideFallback.valid) {
-            const LC_OffsetSideResolution fallback = LC_CurveOffset::resolveSide(e, data.sideFallback, sideOptions);
-            if (fallback.status == LC_CurveOffsetStatus::Ok) {
-                side = fallback;
+    if (area || LC_CurveOffset::isSupportedSource(e)) {
+        const auto optionsFor = [&](double magnitude) {
+            auto options = area ? LC_CurveOffset::makeDirectOptions(e, magnitude)
+                                : LC_CurveOffset::makeOffsetOptions(e, magnitude);
+            if (area) {
+                options.mode = LC_CurveOffsetMode::RegionBoundary;
+                options.fillRule = data.fillRule;
             }
+            if (limits.maxSamples) options.maxSamples = std::min(options.maxSamples, limits.maxSamples);
+            if (limits.maxIntersectionPairs)
+                options.maxIntersectionPairs = std::min(options.maxIntersectionPairs, limits.maxIntersectionPairs);
+            return options;
+        };
+        // Winding and nearest-normal picks can disagree. Resolve at the first
+        // distance and keep the same grow/shrink decision across all copies.
+        const double first = std::abs(data.distance);
+        const auto sideOptions = area ? optionsFor(first) : LC_CurveOffset::makeOffsetOptions(e, first);
+        auto side = area ? LC_CurveOffset::resolveRegionSide(e, LC_CurveOffset::makeDirectionRequest(data.coord, first),
+                                                             sideOptions, data.sideFallback)
+                         : LC_CurveOffset::resolveSide(e, data.coord, sideOptions);
+        if (!area && data.sideFallback.valid &&
+            (side.status == LC_CurveOffsetStatus::AmbiguousSide ||
+             (side.status == LC_CurveOffsetStatus::Ok && side.distance <= drawnCurveTolerance(e, data.coord)))) {
+            const auto fallback = LC_CurveOffset::resolveSide(e, data.sideFallback, sideOptions);
+            if (fallback.status == LC_CurveOffsetStatus::Ok) side = fallback;
         }
         if (side.status != LC_CurveOffsetStatus::Ok) {
             result.engineStatus = side.status;
@@ -753,13 +815,10 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
             }
             const double magnitude = std::abs(num * data.distance);
             LC_CurveOffsetMaterializationResult copy;
-            auto options = LC_CurveOffset::makeOffsetOptions(e, magnitude);
-            if (limits.maxSamples) options.maxSamples = std::min(options.maxSamples, limits.maxSamples);
-            if (limits.maxIntersectionPairs)
-                options.maxIntersectionPairs = std::min(options.maxIntersectionPairs, limits.maxIntersectionPairs);
+            auto options = optionsFor(magnitude);
             std::size_t samplesLeft = options.maxSamples, pairsLeft = options.maxIntersectionPairs;
             const auto* nativeSource = sourceContext ? nullptr : dynamic_cast<const LC_OffsetCurve*>(&e);
-            const bool nativeRequested = data.asOffsetCurve && !forPreviewOnly &&
+            const bool nativeRequested = !area && data.asOffsetCurve && !forPreviewOnly &&
                 (sourceContext ? sourceContext->nativeSource : nativeSource != nullptr);
             bool rebased = false;
             auto plainReason = LC_OffsetPlainReason::NotCacheRepresentable;
@@ -966,7 +1025,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
         return LC_OffsetSourceStatus::LimitExceeded;
     }
     usage.deepEntities = all.deepEntities;
-    if (!sourceContext && data.asOffsetCurve && !forPreviewOnly && result.resolvedSide &&
+    if (!area && !sourceContext && data.asOffsetCurve && !forPreviewOnly && result.resolvedSide &&
         e.rtti() != RS2::EntityEllipse && e.rtti() != RS2::EntityOffsetCurve) {
         const auto snapshot = LC_OffsetSourceGeometry::capture(e);
         adoptTypedCopies(e, snapshot ? &*snapshot : nullptr, data.distance, budget.maxDeepEntities, roots, result);
@@ -985,7 +1044,9 @@ struct LC_OffsetBatchPreparation::Data {
     bool preview = false, ready = false, released = false;
     LC_OffsetBatchLimits limits;
     std::map<const RS_Entity*, Row> rows;
-    RS_Entity* pending = nullptr;
+    RS_Entity* pending = nullptr; // outcome key, possibly just the first selected child
+    std::unique_ptr<RS_Entity> pendingArea;
+    bool areaTopLevel = false;
     std::optional<LC_OffsetSourceGeometry> pendingTypedSource;
     std::size_t remaining = 0;
     LC_OffsetPreviewCache* pendingCache = nullptr;
@@ -1010,6 +1071,7 @@ bool LC_OffsetBatchPreparation::advance(LC_DocumentModificationBatch& batch, LC_
     if (d.released)
         throw std::logic_error("Offset staging already published");
     d.pending = nullptr;
+    d.pendingArea.reset();
     d.pendingTypedSource.reset();
     d.pendingCache = nullptr;
     d.expected.reset();
@@ -1040,7 +1102,7 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
     auto& d = *m_data;
     if (!d.pending || d.released)
         return {};
-    auto& source = *d.pending;
+    const auto& source = d.pendingArea ? *d.pendingArea : *d.pending;
     req::Produce op;
     if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&source))
         op.source = ellipse->getData();
@@ -1069,7 +1131,7 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
     else {
         return {};
     }
-    op.context.topLevel = isListedInDocument(source);
+    op.context.topLevel = d.pendingArea ? d.areaTopLevel : isListedInDocument(source);
     if (source.getMin().valid)
         op.minimum = source.getMin();
     if (source.getMax().valid)
@@ -1079,7 +1141,12 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
         op.fallback = d.data.sideFallback;
     op.distance = d.data.distance;
     op.copies = d.data.obtainNumberOfCopies();
-    op.asOffsetCurve = d.data.asOffsetCurve;
+    op.mode = d.data.mode;
+    if (d.pendingArea) {
+        op.fillRule = d.data.fillRule;
+        cache = nullptr;
+    }
+    else op.asOffsetCurve = d.data.asOffsetCurve;
     op.preview = d.preview;
     op.limits = d.limits;
     op.limits.maxDeepEntitiesPerRequest = d.remaining;
@@ -1107,14 +1174,14 @@ bool LC_OffsetBatchPreparation::accept(const LC_OffsetWorkerCompletion& completi
         return false;
     if (req::encode(*d.expected) != req::encode(completion.request()))
         return false;
-    auto prepared = completion.produced(*d.pending);
+    auto prepared = completion.produced(d.pendingArea ? *d.pendingArea : *d.pending);
     if (!prepared)
         return false;
     Data::Row row;
     row.outcome = std::move(prepared->outcome);
     row.roots = std::move(prepared->entities);
     row.outcome.source = d.pending;
-    if (d.pendingTypedSource && d.data.asOffsetCurve && !d.preview && row.outcome.succeeded())
+    if (!d.pendingArea && d.pendingTypedSource && d.data.asOffsetCurve && !d.preview && row.outcome.succeeded())
         adoptTypedCopies(*d.pending, &*d.pendingTypedSource, d.data.distance,
             std::min(d.remaining, d.limits.perSource.maxDeepEntities), row.roots, row.outcome);
     row.remaining = d.remaining;
@@ -1271,6 +1338,14 @@ LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData
                     throw std::logic_error("Offset source allowance changed");
                 result = stored->second.outcome;
                 ownedRoots = &stored->second.roots;
+            } else if (staged && data.mode != LC_OffsetMode::Curve) {
+                staged->pendingArea = areaTarget(data, *target, staged->pendingTypedSource, result);
+                if (staged->pendingArea) {
+                    staged->pending = e;
+                    staged->areaTopLevel = isListedInDocument(*target);
+                    staged->remaining = requestDeepLeft;
+                    return outcome;
+                }
             } else if (staged && (dynamic_cast<const RS_Ellipse *>(target) ||
                                    dynamic_cast<const LC_OffsetCurve *>(target))) {
                 staged->pending = e;

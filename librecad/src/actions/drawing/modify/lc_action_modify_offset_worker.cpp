@@ -32,6 +32,7 @@ namespace {
         return a.number == b.number && a.useCurrentAttributes == b.useCurrentAttributes &&
             a.useCurrentLayer == b.useCurrentLayer && a.keepOriginals == b.keepOriginals &&
             a.multipleCopies == b.multipleCopies && a.asOffsetCurve == b.asOffsetCurve &&
+            a.mode == b.mode && a.fillRule == b.fillRule &&
             sameValue(a.distance, b.distance) && sameValue(a.coord, b.coord) && sameValue(a.sideFallback, b.sideFallback);
     }
     bool sameActivePen(const RS_Pen& a, const RS_Pen& b) {
@@ -151,9 +152,10 @@ void LC_ActionModifyOffset::advance(const std::shared_ptr<Work>& work) {
     try {
         if (work->expired()) { cancelPreparation(tr("Offset preparation timed out; the drawing was not changed.")); return; }
         if (!currentWork(work)) { cancelPreparation(tr("Offset inputs changed; the drawing was not changed.")); return; }
-        if (work->preparation->advance(work->batch, m_previewCache.get())) { completePreparation(work); return; }
+        auto* cache = work->options.mode == LC_OffsetMode::Curve ? m_previewCache.get() : nullptr;
+        if (work->preparation->advance(work->batch, cache)) { completePreparation(work); return; }
         if (m_requestId == std::numeric_limits<qint64>::max()) throw std::length_error("Offset request identity exhausted");
-        auto request = work->preparation->request({++m_requestId, work->serial, work->serial, qint64(work->undoEpoch)}, m_previewCache.get());
+        auto request = work->preparation->request({++m_requestId, work->serial, work->serial, qint64(work->undoEpoch)}, cache);
         if (!request) throw std::runtime_error("Offset source transport admission refused");
         const bool submitted = m_worker->submit(*request, work->preview ? LC_OffsetWorkerClient::Mode::Preview : LC_OffsetWorkerClient::Mode::Commit,
             [alive, work](LC_OffsetWorkerClient::Outcome outcome) {

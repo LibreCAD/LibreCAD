@@ -39,6 +39,7 @@
 #include <QList>
 
 #include "lc_copyutils.h"
+#include "lc_curveoffset.h"
 #include "lc_ellipseoffsetgeometry.h"
 #include "lc_offsetoutputbudget.h"
 #include "lc_offsetcurveagain.h"
@@ -68,9 +69,6 @@ namespace LC_OffsetWorkerRequest { struct Request; struct Token; }
 class LC_SelectedSet;
 class LC_UndoSection;
 struct LC_DocumentModificationBatch;
-struct LC_CurveOffsetMaterializationResult;
-enum class LC_CurveOffsetSide;
-enum class LC_CurveOffsetStatus;
 namespace LC_OffsetCurveTransform { class Steps; }
 
 struct LC_ModifyOperationFlags {
@@ -121,9 +119,9 @@ struct RS_BoundData {
     }
 };
 
-/**
- * Holds the data needed for offset modifications.
- */
+enum class LC_OffsetMode { Curve, Area };
+
+/** Holds the data needed for offset modifications. */
 struct RS_OffsetData : LC_ModifyOperationFlags {
     /**
      * An execution bound, not only a widget limit: saved settings and the
@@ -151,6 +149,9 @@ struct RS_OffsetData : LC_ModifyOperationFlags {
     double distance = 0.;
     /** Programmatic requests opt in; Modify Offset loads its saved interactive default separately. */
     bool asOffsetCurve = false;
+    /** Area offsets the filled set of a closed outline and always returns ordinary entities. */
+    LC_OffsetMode mode{LC_OffsetMode::Curve};
+    LC_CurveFillRule fillRule{LC_CurveFillRule::NonZero};
 };
 
 /**
@@ -218,7 +219,8 @@ enum class LC_OffsetFailureDetail {
     /** A distance of RS_TOLERANCE or less. */
     InvalidDistance,
     /** The reference point is on the entity, and no second click shows the side. */
-    AmbiguousSide
+    AmbiguousSide,
+    RequiresClosedPolyline
 };
 
 enum class LC_OffsetPlainReason {
