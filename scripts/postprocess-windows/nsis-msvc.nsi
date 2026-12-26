@@ -153,8 +153,8 @@ Section "Main Section" SecMain
   !endif
 
   SetOutPath "$INSTDIR"
-  ; Copy all built files (windeployqt already placed everything needed)
-  File /r /x "*.pdb" "..\..\windows\*.*"
+  ; The MSVC runtime DLLs are already beside LibreCAD.exe.
+  File /r /x "*.pdb" /x "vc_redist.*.exe" "..\..\windows\*.*"
 
   ; Fallback explicit plugin copies (non-fatal)
   SetOutPath "$INSTDIR\platforms"

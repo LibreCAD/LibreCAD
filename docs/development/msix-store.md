@@ -30,14 +30,11 @@ let Windows install both products side by side.
 
 ## What CI builds
 
-`build-all.yml` packages an MSIX in its x64 Windows job (`BuildWindows64`)
-after the NSIS installer has been built and uploaded:
-
-1. It copies the Visual C++ runtime DLLs into `windows\`, the folder the
-   installer was built from (`scripts/copy-vc-runtime.ps1`). The installer has
-   been made by then, so it stays as it was built.
-2. `scripts/build-msix.ps1` packages that folder and uploads the package as
-   the `win64Msix` artifact (2 days).
+Both Windows builds run `scripts/copy-vc-runtime.ps1` before creating the
+NSIS installer. CI extracts the application and runtime DLLs from each
+installer and checks their architecture before upload. The x64 job then
+packages the same directory with `scripts/build-msix.ps1` and uploads the
+`win64Msix` artifact (2 days).
 
 The `PackageWindowsMsix` job then:
 
@@ -241,7 +238,8 @@ changes:
 - **Every pull request into `2.2.1` starts `build-all.yml`**, so the required
   `PackageWindowsMsix` status is present even when its job is skipped. For
   changes to `build-all.yml`, `scripts/build-msix*.ps1`, `scripts/msix/`,
-  `scripts/copy-vc-runtime.ps1`, `scripts/build-windows.bat`,
+  `scripts/copy-vc-runtime.ps1`, `scripts/build-windows.bat`, `scripts/exe-arch.ps1`,
+  `scripts/tests/windows-installer-runtime.ps1`,
   `scripts/postprocess-windows/nsis-msvc.nsi`, `licenses/` or `LICENSE`, it
   builds the Windows jobs and `PackageWindowsMsix` bundle/smoke test. A
   packaging failure fails the pull request.
@@ -296,10 +294,8 @@ As on master:
 
 On a Windows machine with the Windows SDK:
 1. Build LibreCAD as `build-all.yml` does, with `scripts\build-windows.bat`,
-   which also runs `lrelease` and `windeployqt`.
-2. Copy the Visual C++ runtime into the output folder with
-   `scripts\copy-vc-runtime.ps1 -Architecture AMD64 -Destination windows`.
-3. Run `scripts\build-msix.ps1` from a Git checkout:
+   which runs `lrelease`, `windeployqt` and stages the MSVC runtime.
+2. Run `scripts\build-msix.ps1` from a Git checkout:
    - `-InputDirectory windows`;
    - `-BoostDirectory` the Boost folder the build used;
    - an output folder, a version such as `2.2.1000.0`, an identity, a

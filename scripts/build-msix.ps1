@@ -422,7 +422,7 @@ if (-not (Test-Path -LiteralPath $libreCadExecutable -PathType Leaf)) {
 
 # windeployqt --compiler-runtime brings only vc_redist.<arch>.exe, which is left
 # out below; scripts\copy-vc-runtime.ps1 stages the runtime DLLs themselves.
-foreach ($runtimeDll in @('vcruntime140.dll', 'msvcp140.dll')) {
+foreach ($runtimeDll in @('vcruntime140.dll', 'vcruntime140_1.dll', 'msvcp140.dll', 'msvcp140_1.dll')) {
     if (-not (Test-Path -LiteralPath (Join-Path $inputDirectory $runtimeDll) -PathType Leaf)) {
         throw "Input directory is missing $runtimeDll; run scripts\copy-vc-runtime.ps1 on it first."
     }

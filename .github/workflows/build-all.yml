@@ -47,7 +47,7 @@ jobs:
             echo '::warning::Could not inspect the PR diff; running the MSIX check.'
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           elif grep -Eq \
-              -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
+              -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/exe-arch\.ps1|scripts/tests/windows-installer-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
               -e '^librecad/src/(src\.pro|main/lc_releasechecker\.(cpp|h))$' \
               -e '^(plugins/.*\.(cpp|h|json|pro)|librecad/src/plugins/(document_interface|qc_plugininterface)\.h)$' <<< "$files"; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -326,6 +326,10 @@ jobs:
           call build-windows.bat
           exit /b %errorlevel%
 
+      - name: Verify installer runtime (x86)
+        shell: pwsh
+        run: ./scripts/tests/windows-installer-runtime.ps1 -Architecture x86
+
       - name: Rename installer
         shell: bash
         run: |
@@ -432,6 +436,10 @@ jobs:
           call build-windows.bat
           exit /b %errorlevel%
 
+      - name: Verify installer runtime (AMD64)
+        shell: pwsh
+        run: ./scripts/tests/windows-installer-runtime.ps1 -Architecture AMD64
+
       - name: Rename installer
         shell: bash
         run: |
@@ -446,19 +454,8 @@ jobs:
 
       # The MSIX for the stable LibreCAD product of the Microsoft Store, made from
       # the folder the installer was built from: docs/development/msix-store.md.
-      - name: Stage the Visual C++ runtime for the MSIX
-        id: stage-msix
-        # After the installer, which stays as it was built.  A failure here must
-        # not hold back the installers of a push: PackageWindowsMsix then fails
-        # for want of the package instead.
-        continue-on-error: ${{ github.event_name == 'push' }}
-        shell: pwsh
-        run: |
-          & scripts\copy-vc-runtime.ps1 -Architecture AMD64 -Destination windows
-
       - name: Package MSIX
         id: package-msix
-        if: ${{ !cancelled() && steps.stage-msix.outcome == 'success' }}
         # It takes under a minute; the limit turns a hang into a failure, which
         # continue-on-error absorbs on a push, not a cancellation.
         continue-on-error: ${{ github.event_name == 'push' }}
