@@ -26,6 +26,8 @@
 
 #include "lc_action_draw_spline.h"
 
+#include <memory>
+
 #include "lc_spline_options_filler.h"
 #include "lc_spline_options_widget.h"
 #include "rs_document.h"
@@ -117,18 +119,20 @@ void LC_ActionDrawSpline::onMouseMoveEvent(const int status, const LC_MouseEvent
         }
         case SetNextPoint: {
             if (m_actionData->spline != nullptr /*&& point.valid*/) {
-                auto* tmpSplineClone = dynamic_cast<RS_Spline*>(m_actionData->spline->clone());
+                auto tmpSplineClone = std::make_unique<RS_Spline>(*m_actionData->spline);
                 tmpSplineClone->addControlPoint(mouse);
                 tmpSplineClone->update();
-                previewEntity(tmpSplineClone);
-
                 if (m_showRefEntitiesOnPreview) {
                     const auto cpts = tmpSplineClone->getControlPoints();
-                    for (size_t i = 0; i < cpts.size() - 1; i++) {
+                    previewEntity(tmpSplineClone.release());
+                    for (size_t i = 0; i + 1 < cpts.size(); ++i) {
                         const RS_Vector& vp = cpts[i];
                         previewRefPoint(vp);
                     }
                     previewRefSelectablePoint(mouse);
+                }
+                else {
+                    previewEntity(tmpSplineClone.release());
                 }
             }
             break;
