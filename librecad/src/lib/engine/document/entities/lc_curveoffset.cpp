@@ -853,7 +853,6 @@ static LC_CurveOffsetGeometryResult buildBranches(
             toSourceParameters(*regular, result.branches, result.intersections);
         }
         result.validationLevel = LC_OffsetValidationLevel::None;
-        result.status = LC_CurveOffsetStatus::Ok;
         return result;
     }
 

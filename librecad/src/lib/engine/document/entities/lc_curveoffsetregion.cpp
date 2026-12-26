@@ -402,7 +402,7 @@ LC_CurveOffsetStatus windingNumber(const OffsetSource& source, const RS_Vector& 
 
 /**
  * A part of a source as a source of its own, with the same parameter. For a
- * part across a closed source's seam (t0 > t1) the parameter runs on past the
+ * part across a closed source's seam (t0 >= t1) the parameter runs on past the
  * domain end by the domain's length, so the part is one continuous stretch;
  * sourceParameter() maps it back. The whole domain of a closed source stays
  * closed.
@@ -411,9 +411,9 @@ class RestrictedSource final : public OffsetSource {
 public:
     RestrictedSource(const OffsetSource& base, const double t0, const double t1)
         : m_base{base}, m_start{base.breaks().front()}, m_end{base.breaks().back()},
-          m_partEnd{t1}, m_closed{base.closed() && t0 == m_start && t1 == m_end}, m_wraps{t1 < t0} {
+          m_partEnd{t1}, m_closed{base.closed() && t0 == m_start && t1 == m_end}, m_wraps{t1 <= t0} {
         // Every interior source break is already a cut. Only a smooth seam
-        // can lie inside a fragment, so avoid rescanning all breaks per part.
+        // can lie inside a fragment. A single cut wraps back to itself.
         if (m_wraps) m_breaks = {t0, m_end, t1 + (m_end - m_start)};
         else m_breaks = {t0, t1};
     }
@@ -621,6 +621,7 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                                     LC_CurveOffsetGeometryResult& result, const bool normalized,
                                     const double frameError) {
     using FailureSite = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite;
+    using CycleFailure = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::CycleAssemblyFailure;
     LC_CurveOffsetOptions options = requestedOptions;
     // Keep adaptive cubic fitting within the same precision envelope across frames.
     const double regionFitCap = options.tolerance.requestedGeometry / 8.0;
@@ -643,9 +644,8 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     const size_t edgeLimit = options.maxArrangementEdges;
     const size_t spans = breaks.size() - 1;
     if (spans > edgeLimit) return limitExceeded(FailureSite::SourceSideClassification);
-    const auto* polylineSource = asPolylineSource(source);
-    if (!normalized && polylineSource != nullptr &&
-        (polylineSource->hasCircularSegment() || scale.coordinate > 16.0 * scale.feature)) {
+    const auto* polyline = dynamic_cast<const PolylineOffsetSource*>(&source);
+    if (!normalized && polyline && scale.coordinate > 16.0 * scale.feature) {
         LC_CurveJet startJet;
         if (!source.jet(breaks.front(), LC_CurveEvaluationSide::Interior, startJet)) {
             return LC_CurveOffsetStatus::InvalidSource;
@@ -668,52 +668,41 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
         if (!std::isfinite(angle) || !isFinite(startJet.point)) {
             return LC_CurveOffsetStatus::InvalidSource;
         }
-        const bool translateToLocal = scale.coordinate > 16.0 * scale.feature;
-        const RS_Vector origin = translateToLocal ? startJet.point : RS_Vector{0.0, 0.0};
-        if (translateToLocal) {
-            LocalFrameOffsetSource localSource{source, origin, angle};
-            SourceScale localScale;
-            if (!computeScale(localSource, magnitude, localScale)) return LC_CurveOffsetStatus::InvalidSource;
-            LC_CurveOffsetOptions localOptions = options;
-            if (translateToLocal) {
-                LC_CurveOffsetTolerances& tolerance = localOptions.tolerance;
-                tolerance.evaluation = std::max(8.0 * g_eps * localScale.coordinate,
-                    std::min(tolerance.requestedGeometry / 8.0, tolerance.requestedGeometry * 0.05));
-                tolerance.nodeMerge = std::min(tolerance.requestedGeometry * 0.10,
-                                               tolerance.requestedGeometry - tolerance.evaluation);
-                tolerance.fit = std::min(options.tolerance.fit,
-                    tolerance.requestedGeometry - tolerance.evaluation - tolerance.nodeMerge);
-                tolerance.classification = std::max(tolerance.evaluation + tolerance.nodeMerge,
-                                                    tolerance.requestedGeometry * 0.25);
-                tolerance.rootResidual = tolerance.evaluation;
-            }
-            const LC_CurveOffsetStatus status = regionBoundary(localSource, localScale, magnitude, dilate,
-                                                               localOptions, budget, cycles, result, true,
-                                                               8.0 * g_eps * scale.coordinate);
-            for (LC_OffsetBranch& branch : cycles) {
-                for (LC_OffsetCubicPiece& piece : branch.cubicPieces) {
-                    for (RS_Vector& point : piece.bezier) point = localSource.toWorldPoint(point);
-                    if (piece.provenance.arcCentre.valid) {
-                        piece.provenance.arcCentre = localSource.toWorldPoint(piece.provenance.arcCentre);
-                        piece.provenance.sourceT0 += angle;
-                        piece.provenance.sourceT1 += angle;
-                    }
+        LocalFrameOffsetSource localSource{source, startJet.point, angle};
+        SourceScale localScale;
+        if (!computeScale(localSource, magnitude, localScale)) return LC_CurveOffsetStatus::InvalidSource;
+        auto& tolerance = options.tolerance;
+        tolerance.evaluation = std::max(8.0 * g_eps * localScale.coordinate, tolerance.requestedGeometry * 0.05);
+        tolerance.nodeMerge = std::min(tolerance.requestedGeometry * 0.10,
+                                       tolerance.requestedGeometry - tolerance.evaluation);
+        tolerance.fit = std::min(tolerance.fit,
+            tolerance.requestedGeometry - tolerance.evaluation - tolerance.nodeMerge);
+        tolerance.classification = std::max(tolerance.evaluation + tolerance.nodeMerge,
+                                            tolerance.requestedGeometry * 0.25);
+        tolerance.rootResidual = tolerance.evaluation;
+        const LC_CurveOffsetStatus status = regionBoundary(localSource, localScale, magnitude, dilate,
+                                                           options, budget, cycles, result, true,
+                                                           8.0 * g_eps * scale.coordinate);
+        for (LC_OffsetBranch& branch : cycles) {
+            for (LC_OffsetCubicPiece& piece : branch.cubicPieces) {
+                for (RS_Vector& point : piece.bezier) point = localSource.toWorldPoint(point);
+                if (piece.provenance.arcCentre.valid) {
+                    piece.provenance.arcCentre = localSource.toWorldPoint(piece.provenance.arcCentre);
+                    piece.provenance.sourceT0 += angle;
+                    piece.provenance.sourceT1 += angle;
                 }
             }
-            for (LC_ParametricIntersection& intersection : result.intersections) {
-                intersection.point = localSource.toWorldPoint(intersection.point);
-            }
-            if (result.intersectionDiagnostics.failureSite ==
-                    LC_CurveOffsetGeometryResult::IntersectionDiagnostics::FailureSite::CycleAssembly &&
-                result.intersectionDiagnostics.cycleAssemblyFailure ==
-                    LC_CurveOffsetGeometryResult::IntersectionDiagnostics::CycleAssemblyFailure::OpenBoundary) {
-                result.intersectionDiagnostics.cycleAssemblyOpenEnd =
-                    localSource.toWorldPoint(result.intersectionDiagnostics.cycleAssemblyOpenEnd);
-                result.intersectionDiagnostics.cycleAssemblyNearestStart =
-                    localSource.toWorldPoint(result.intersectionDiagnostics.cycleAssemblyNearestStart);
-            }
-            return status;
         }
+        for (LC_ParametricIntersection& intersection : result.intersections) {
+            intersection.point = localSource.toWorldPoint(intersection.point);
+        }
+        auto& diagnostics = result.intersectionDiagnostics;
+        if (diagnostics.failureSite == FailureSite::CycleAssembly &&
+            diagnostics.cycleAssemblyFailure == CycleFailure::OpenBoundary) {
+            diagnostics.cycleAssemblyOpenEnd = localSource.toWorldPoint(diagnostics.cycleAssemblyOpenEnd);
+            diagnostics.cycleAssemblyNearestStart = localSource.toWorldPoint(diagnostics.cycleAssemblyNearestStart);
+        }
+        return status;
     }
     const double t0 = breaks.front();
     const double t1 = breaks.back();
@@ -722,25 +711,23 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     // The exact polygon erosion path is independently guarded by a bounded
     // non-adjacent segment test; do not make its eligibility depend on the
     // general curve intersection solver's endpoint noding behavior.
-    if (!dilate) {
-        if (const auto* polyline = dynamic_cast<const PolylineOffsetSource*>(&source)) {
-            std::vector<RS_Vector> vertices;
-            if (polyline->straightVertices(vertices)) {
-                LC_OffsetPolylineData polygon;
-                polygon.startpoint = vertices.front();
-                polygon.endpoint = vertices.front();
-                polygon.closed = true;
-                polygon.segments.reserve(vertices.size());
-                for (std::size_t i = 0; i < vertices.size(); ++i) {
-                    polygon.segments.emplace_back(
-                        RS_LineData{vertices[i], vertices[(i + 1) % vertices.size()]});
-                }
-                if (LC_OffsetSourceDetail::hasNoNonAdjacentSegmentIntersections(polygon)) {
-                    const std::optional<LC_CurveOffsetStatus> eroded =
-                        erodeStrictlyConvexPolyline(vertices, breaks, magnitude, options, budget, cycles);
-                    if (eroded == LC_CurveOffsetStatus::LimitExceeded) return limitExceeded(FailureSite::CycleAssembly);
-                    if (eroded) return *eroded;
-                }
+    if (!dilate && polyline) {
+        std::vector<RS_Vector> vertices;
+        if (polyline->straightVertices(vertices)) {
+            LC_OffsetPolylineData polygon;
+            polygon.startpoint = vertices.front();
+            polygon.endpoint = vertices.front();
+            polygon.closed = true;
+            polygon.segments.reserve(vertices.size());
+            for (std::size_t i = 0; i < vertices.size(); ++i) {
+                polygon.segments.emplace_back(
+                    RS_LineData{vertices[i], vertices[(i + 1) % vertices.size()]});
+            }
+            if (LC_OffsetSourceDetail::hasNoNonAdjacentSegmentIntersections(polygon)) {
+                const std::optional<LC_CurveOffsetStatus> eroded =
+                    erodeStrictlyConvexPolyline(vertices, breaks, magnitude, options, budget, cycles);
+                if (eroded == LC_CurveOffsetStatus::LimitExceeded) return limitExceeded(FailureSite::CycleAssembly);
+                if (eroded) return *eroded;
             }
         }
     }
@@ -759,14 +746,10 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
         whole.cubicPieces.push_back(piece);
     }
     LC_IntersectionResult crossings = findIntersections(OffsetCurves{source, 0.0, speedFloor, {whole}}, query);
-    if (crossings.status == LC_IntersectionStatus::LimitExceeded) {
-        if (const auto* polyline = dynamic_cast<const PolylineOffsetSource*>(&source)) {
-            LC_IntersectionResult exact;
-            if (exactPolylineSelfNoding(source, *polyline, query, options.tolerance.evaluation,
-                                        crossings.work, exact)) {
-                crossings = std::move(exact);
-            }
-        }
+    if (crossings.status == LC_IntersectionStatus::LimitExceeded && polyline) {
+        LC_IntersectionResult exact;
+        if (exactPolylineSelfNoding(source, *polyline, query, options.tolerance.evaluation, crossings.work, exact))
+            crossings = std::move(exact);
     }
     recordIntersectionDiagnostics(result.intersectionDiagnostics, crossings,
                                   LC_CurveOffsetGeometryResult::IntersectionDiagnostics::Stage::RegionBoundary);
@@ -978,7 +961,7 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     LC_IntersectionResult found;
     bool usedExactArrangement = false;
     bool nearUnresolvedPrimitivePair = false;
-    if (dynamic_cast<const PolylineOffsetSource*>(&source) != nullptr) {
+    if (polyline) {
         struct Primitive {
             LC_OffsetSegment segment;
             std::size_t branch;
@@ -988,11 +971,9 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
         };
         std::vector<Primitive> primitives;
         bool eligible = !normalized || frameError <= options.tolerance.nodeMerge;
-        const auto* polyline = dynamic_cast<const PolylineOffsetSource*>(&source);
-        const std::vector<double>& sourceBreaks = source.breaks();
         for (std::size_t c = 0; c < candidates.size() && eligible; ++c) {
             if (candidates[c].branches.size() != 1 || candidates[c].branches.front().closed ||
-                candidates[c].branches.front().cubicPieces.empty() || polyline == nullptr) {
+                candidates[c].branches.front().cubicPieces.empty()) {
                 eligible = false;
                 break;
             }
@@ -1021,14 +1002,14 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                 continue;
             }
             bool knownStraightSourceSpan = false;
-            if (candidateBreaks.size() == 2 && sourceBreaks.size() >= 2) {
+            if (candidateBreaks.size() == 2) {
                 const double middle = candidateBreaks.front() +
                                       (candidateBreaks.back() - candidateBreaks.front()) * 0.5;
-                const auto upper = std::upper_bound(sourceBreaks.begin(), sourceBreaks.end(), middle);
-                if (upper != sourceBreaks.begin() && upper != sourceBreaks.end()) {
-                    const std::size_t span = static_cast<std::size_t>(upper - sourceBreaks.begin() - 1);
-                    knownStraightSourceSpan = candidateBreaks.front() >= sourceBreaks[span] &&
-                        candidateBreaks.back() <= sourceBreaks[span + 1] && polyline->straightSpan(span);
+                const auto upper = std::upper_bound(breaks.begin(), breaks.end(), middle);
+                if (upper != breaks.begin() && upper != breaks.end()) {
+                    const std::size_t span = static_cast<std::size_t>(upper - breaks.begin() - 1);
+                    knownStraightSourceSpan = candidateBreaks.front() >= breaks[span] &&
+                        candidateBreaks.back() <= breaks[span + 1] && polyline->straightSpan(span);
                 }
             }
             const RS_Vector a = branch.cubicPieces.front().bezier[0];
@@ -1349,45 +1330,36 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     };
 
     // 6. candidate fragments, each with the result on its left if kept
+    static constexpr std::array<double, 3> probes{0.5, 0.25, 0.75};
     struct Piece {
         std::vector<LC_OffsetCubicPiece> pieces;
-        RS_Vector sample;
-        RS_Vector alternative[2];
+        std::array<RS_Vector, probes.size()> samples;
     };
     std::vector<Piece> pieces;
     for (const Candidate& candidate : candidates) {
         for (const LC_OffsetBranch& branch : candidate.branches) {
-            if (pieces.size() >= edgeLimit) return limitExceeded(FailureSite::CandidateSplit);
-            std::vector<std::vector<LC_OffsetCubicPiece>> runs(1);
-            for (size_t k = 0; k < branch.cubicPieces.size(); ++k) {
-                runs.back().push_back(branch.cubicPieces[k]);
-                if (k + 1 == branch.cubicPieces.size()) continue;
-                bool split = false;
-                if (!boundaryStatus(branch.cubicPieces[k].bezier[3], split))
+            auto first = branch.cubicPieces.begin();
+            for (auto end = first; end != branch.cubicPieces.end();) {
+                const auto& last = *end++;
+                bool split = end == branch.cubicPieces.end();
+                if (!split && !boundaryStatus(last.bezier[3], split))
                     return limitExceeded(FailureSite::CandidateSplit);
-                if (split) {
-                    if (runs.size() >= edgeLimit - pieces.size()) return limitExceeded(FailureSite::CandidateSplit);
-                    runs.emplace_back();
-                }
-            }
-            for (std::vector<LC_OffsetCubicPiece>& run : runs) {
-                Piece piece;
-                const double where[3] = {0.5, 0.25, 0.75};
-                RS_Vector samples[3];
-                for (int k = 0; k < 3; ++k) {
-                    const LC_OffsetCubicPiece& at =
-                        run[std::min(run.size() - 1, static_cast<size_t>(where[k] * static_cast<double>(run.size())))];
+                if (!split) continue;
+                if (pieces.size() >= edgeLimit) return limitExceeded(FailureSite::CandidateSplit);
+                auto& piece = pieces.emplace_back();
+                auto& run = piece.pieces;
+                run.assign(first, end);
+                first = end;
+                for (size_t k = 0; k < probes.size(); ++k) {
+                    const auto& at = run[static_cast<size_t>(probes[k] * static_cast<double>(run.size()))];
                     OffsetJet q;
                     if (computeOffsetJet(*candidate.part, candidate.signedDistance, speedFloor,
                                          0.5 * (at.provenance.sourceT0 + at.provenance.sourceT1),
                                          LC_CurveEvaluationSide::Interior, q) != LC_CurveOffsetStatus::Ok) {
                         return LC_CurveOffsetStatus::FitFailed;
                     }
-                    samples[k] = q.point;
+                    piece.samples[k] = q.point;
                 }
-                piece.sample = samples[0];
-                piece.alternative[0] = samples[1];
-                piece.alternative[1] = samples[2];
                 // back to the source's own parameters and spans
                 for (LC_OffsetCubicPiece& p : run) {
                     LC_OffsetBranchProvenance& v = p.provenance;
@@ -1404,8 +1376,6 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                         p.provenance.forward = false;
                     }
                 }
-                piece.pieces = std::move(run);
-                pieces.push_back(std::move(piece));
             }
         }
     }
@@ -1429,7 +1399,8 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
             const double from = ccw ? a0 : a1;
             const double to = ccw ? a1 : a0;
             const int count = std::max(1, static_cast<int>(std::ceil(std::abs(to - from) / (M_PI / 8.0))));
-            Piece piece;
+            auto& piece = pieces.emplace_back();
+            piece.pieces.reserve(count);
             for (int j = 0; j < count; ++j) {
                 LC_OffsetCubicPiece arc;
                 const double s0 = from + (to - from) * j / count;
@@ -1447,13 +1418,10 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
             for (size_t j = 1; j < piece.pieces.size(); ++j) {
                 piece.pieces[j].bezier[0] = piece.pieces[j - 1].bezier[3];
             }
-            const double mid = 0.5 * (a0 + a1);
-            piece.sample = nodes[n] + RS_Vector{std::cos(mid), std::sin(mid)} * magnitude;
-            const double q1 = a0 + 0.25 * (a1 - a0);
-            const double q3 = a0 + 0.75 * (a1 - a0);
-            piece.alternative[0] = nodes[n] + RS_Vector{std::cos(q1), std::sin(q1)} * magnitude;
-            piece.alternative[1] = nodes[n] + RS_Vector{std::cos(q3), std::sin(q3)} * magnitude;
-            pieces.push_back(std::move(piece));
+            for (size_t j = 0; j < probes.size(); ++j) {
+                const double angle = a0 + probes[j] * (a1 - a0);
+                piece.samples[j] = nodes[n] + RS_Vector{std::cos(angle), std::sin(angle)} * magnitude;
+            }
         }
     }
 
@@ -1463,7 +1431,6 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     if (crossings.intersections.empty() && boundaryIntervals.size() == spans) boundaryIntervals.clear();
     const double rho = magnitude - (options.tolerance.requestedGeometry + options.tolerance.classification);
     std::vector<size_t> kept;
-    size_t removed = 0;
     for (size_t i = 0; i < pieces.size(); ++i) {
         const Piece& piece = pieces[i];
         double size = 0.0;
@@ -1472,12 +1439,9 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                 size = std::max(size, v.distanceTo(piece.pieces.front().bezier[0]));
             }
         }
-        if (size <= options.tolerance.nodeMerge) {
-            ++removed;
-            continue;
-        }
-        int decision = -1;
-        for (const RS_Vector& sample : {piece.sample, piece.alternative[0], piece.alternative[1]}) {
+        if (size <= options.tolerance.nodeMerge) continue;
+        auto decision = Visibility::Undecided;
+        for (const RS_Vector& sample : piece.samples) {
             int winding = 0;
             const auto status = windingNumber(source, sample, winding, boxes, options.maxDistanceMapBoxes);
             if (status == LC_CurveOffsetStatus::LimitExceeded)
@@ -1485,22 +1449,18 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
             if (status != LC_CurveOffsetStatus::Ok) continue;
             const bool inside = included(winding, options.fillRule);
             if (inside == dilate) {
-                decision = 0; // inside a grown region, or outside a shrunk one
+                decision = Visibility::Hidden; // inside a grown region, or outside a shrunk one
                 break;
             }
-            const Visibility seen =
-                visibility(source, boundaryIntervals, sample, rho, boxes, options.maxDistanceMapBoxes);
-            if (seen != Visibility::Undecided) {
-                decision = seen == Visibility::Visible ? 1 : 0;
-                break;
-            }
+            decision = visibility(source, boundaryIntervals, sample, rho, boxes, options.maxDistanceMapBoxes);
+            if (decision != Visibility::Undecided) break;
         }
-        if (decision < 0) {
+        if (decision == Visibility::Undecided) {
             result.intersectionDiagnostics.failureSite = FailureSite::CandidateClassification;
             return boxes > options.maxDistanceMapBoxes ? limitExceeded(FailureSite::CandidateClassification)
                                                        : LC_CurveOffsetStatus::AmbiguousTopology;
         }
-        if (decision == 1) {
+        if (decision == Visibility::Visible) {
             const auto sameGeometry = [&](const size_t prior) {
                 const std::vector<LC_OffsetCubicPiece>& priorPieces = pieces[prior].pieces;
                 if (priorPieces.size() != piece.pieces.size()) {
@@ -1524,18 +1484,16 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                     break;
                 }
             }
-            if (duplicate) {
-                ++removed;
-            } else {
-                kept.push_back(i);
-            }
-        }
-        else {
-            ++removed;
+            if (!duplicate) kept.push_back(i);
         }
     }
 
     // 8. chain into cycles
+    const auto cycleFailure = [&](CycleFailure reason) {
+        result.intersectionDiagnostics.failureSite = FailureSite::CycleAssembly;
+        result.intersectionDiagnostics.cycleAssemblyFailure = reason;
+        return LC_CurveOffsetStatus::AmbiguousTopology;
+    };
     size_t remainingPieces = budget.maxCubicPieces;
     std::vector<bool> used(pieces.size(), false);
     for (const size_t first : kept) {
@@ -1553,50 +1511,29 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
             cycle.cubicPieces.insert(cycle.cubicPieces.end(), run.begin(), run.end());
             const RS_Vector end = cycle.cubicPieces.back().bezier[3];
             size_t next = pieces.size();
+            double nearestStart = std::numeric_limits<double>::infinity();
+            size_t nearestStartIndex = pieces.size();
             for (const size_t k : kept) {
                 if (!chargeComparison()) return limitExceeded(FailureSite::CycleAssembly);
-                if (used[k]) continue;
                 const double gap = end.distanceTo(pieces[k].pieces.front().bezier[0]);
-                if (gap <= options.tolerance.nodeMerge) {
-                    if (next != pieces.size()) {
-                        result.intersectionDiagnostics.failureSite = FailureSite::CycleAssembly;
-                        result.intersectionDiagnostics.cycleAssemblyFailure =
-                            LC_CurveOffsetGeometryResult::IntersectionDiagnostics::CycleAssemblyFailure::
-                                MultipleContinuations;
-                        return LC_CurveOffsetStatus::AmbiguousTopology; // cycles touching at a point
-                    }
+                if (gap < nearestStart) {
+                    nearestStart = gap;
+                    nearestStartIndex = k;
+                }
+                if (!used[k] && gap <= options.tolerance.nodeMerge) {
+                    if (next != pieces.size()) return cycleFailure(CycleFailure::MultipleContinuations);
                     next = k;
                 }
             }
             const double closureGap = end.distanceTo(cycle.cubicPieces.front().bezier[0]);
             const bool closes = closureGap <= options.tolerance.nodeMerge;
-            if (closes && next != pieces.size()) {
-                result.intersectionDiagnostics.failureSite = FailureSite::CycleAssembly;
-                result.intersectionDiagnostics.cycleAssemblyFailure =
-                    LC_CurveOffsetGeometryResult::IntersectionDiagnostics::CycleAssemblyFailure::TouchingCycles;
-                return LC_CurveOffsetStatus::AmbiguousTopology; // another cycle touches it at its start
-            }
             if (closes) {
+                if (next != pieces.size()) return cycleFailure(CycleFailure::TouchingCycles);
                 cycle.cubicPieces.back().bezier[3] = cycle.cubicPieces.front().bezier[0];
                 break;
             }
             if (next == pieces.size()) {
-                result.intersectionDiagnostics.failureSite = FailureSite::CycleAssembly;
-                result.intersectionDiagnostics.cycleAssemblyFailure =
-                    LC_CurveOffsetGeometryResult::IntersectionDiagnostics::CycleAssemblyFailure::OpenBoundary;
-                double nearestStart = std::numeric_limits<double>::infinity();
-                size_t nearestStartIndex = pieces.size();
-                for (const size_t k : kept) {
-                    if (!chargeComparison()) return limitExceeded(FailureSite::CycleAssembly);
-                    const double gap = end.distanceTo(pieces[k].pieces.front().bezier[0]);
-                    if (gap < nearestStart) {
-                        nearestStart = gap;
-                        nearestStartIndex = k;
-                    }
-                }
-                if (nearestStartIndex == pieces.size()) {
-                    return LC_CurveOffsetStatus::AmbiguousTopology;
-                }
+                if (nearestStartIndex == pieces.size()) return cycleFailure(CycleFailure::OpenBoundary);
                 result.intersectionDiagnostics.cycleAssemblyEndpointGap = nearestStart;
                 result.intersectionDiagnostics.cycleAssemblyOpenEnd = end;
                 result.intersectionDiagnostics.cycleAssemblyNearestStart =
@@ -1605,7 +1542,7 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
                     cycle.cubicPieces.back().provenance.sourceSpan;
                 result.intersectionDiagnostics.cycleAssemblyNearestSourceSpan =
                     pieces[nearestStartIndex].pieces.front().provenance.sourceSpan;
-                return LC_CurveOffsetStatus::AmbiguousTopology; // a boundary that does not close
+                return cycleFailure(CycleFailure::OpenBoundary);
             }
             // Candidate endpoints at a shared region node can differ by
             // floating-point construction error. Snap only a unique match
@@ -1618,7 +1555,7 @@ LC_CurveOffsetStatus regionBoundary(const OffsetSource& source, const SourceScal
     }
     result.intersections.clear();
     result.offsetIntersections = found.intersections.size();
-    result.removedIntervals = removed;
+    result.removedIntervals = pieces.size() - kept.size();
     result.maxObservedError = maxObservedFitError;
     return LC_CurveOffsetStatus::Ok;
 }

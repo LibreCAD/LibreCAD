@@ -1198,6 +1198,27 @@ TEST_CASE("A boundary fragment across the seam is one stretch of the source", "[
     }
 }
 
+TEST_CASE("A single interior cut wraps through the smooth seam", "[curve-offset][region][seam]") {
+    RS_SplineData data(3, true);
+    data.type = RS_SplineData::SplineType::WrappedClosed;
+    data.controlPoints = {{6, 4}, {0, 4}, {0, 0}, {0, -4}, {6, -4}, {6, 0}, {6, 4}, {0, 4}, {0, 0}};
+    data.weights.assign(data.controlPoints.size(), 1.);
+    data.knotslist = {-3, -2, -1, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3};
+    const RS_Spline source(nullptr, data);
+    REQUIRE(source.validate());
+    REQUIRE(source.getBreakParameters().size() == 3);
+    const auto polygon = polygonOf(source);
+    for (bool grow : {false, true}) {
+        const auto result = region(source, .1, grow);
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.branches.size() == 1);
+        const auto check = checkCycles(result, polygon, LC_CurveFillRule::NonZero, .1, grow);
+        CHECK(check.closed);
+        CHECK(check.wrongSide == 0);
+        CHECK(check.worstDistance < .002);
+    }
+}
+
 TEST_CASE("A high-segment convex polyline has an exact inward region boundary", "[curve-offset][region][high-segment]") {
     constexpr unsigned segmentCount = 256;
     constexpr double radius = 10.0;
