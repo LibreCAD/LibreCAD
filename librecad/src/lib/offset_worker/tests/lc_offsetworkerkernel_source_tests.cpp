@@ -122,15 +122,17 @@ void checkHighDegreeCache(const RS_SplineData& data, const RS_Spline& source,
 
 TEST_CASE("Area circles preserve exact picks and stop at the first collapsed radius",
           "[lc-offsetcurve][worker-kernel][produce][area][closed]") {
-    RS_Circle source{nullptr, RS_CircleData{{0, 0}, 2}};
+    const auto center = GENERATE(RS_Vector{0, 0}, RS_Vector{1e9, -1e9});
+    CAPTURE(center);
+    RS_Circle source{nullptr, RS_CircleData{center, 2}};
     req::Produce op;
     op.mode = LC_OffsetMode::Area;
     op.source = LC_OffsetSourceGeometry{source.getData()};
     op.distance = 1.;
-    op.coordinate = {2, 0};
+    op.coordinate = center + RS_Vector{2, 0};
     const auto ambiguous = seriesParity(source, op);
     CHECK(ambiguous.source.engineStatus == LC_CurveOffsetStatus::AmbiguousSide);
-    op.fallback = RS_Vector{0, 0};
+    op.fallback = center + RS_Vector{1.75, 0};
     op.copies = 3;
     const auto inset = seriesParity(source, op);
     REQUIRE(inset.source.status == LC_OffsetSourceStatus::Succeeded);
@@ -143,7 +145,8 @@ TEST_CASE("Area circles preserve exact picks and stop at the first collapsed rad
     op.distance = 3.;
     CHECK(seriesParity(source, op).source.status == LC_OffsetSourceStatus::Vanished);
     op.distance = 1.;
-    op.fallback = RS_Vector{4, 0};
+    // An unambiguous outside pick takes precedence over the inside fallback.
+    op.coordinate = center + RS_Vector{2.25, 0};
     const auto growth = seriesParity(source, op);
     REQUIRE(growth.outputs.size() == 3);
     for (std::size_t i = 0; i < growth.outputs.size(); ++i) {

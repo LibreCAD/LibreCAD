@@ -90,13 +90,19 @@ bool LC_OffsetBatchOutcome::anySourceSucceeded() const {
                        [](const LC_OffsetSourceOutcome& source) { return source.succeeded(); });
 }
 
+double LC_OffsetBatchPreparation::pickTolerance(double extent, const RS_Vector& point) {
+    // Translation affects floating-point precision, not the size of the entity.
+    const double roundoff = 64.0 * std::numeric_limits<double>::epsilon() * point.magnitude();
+    return std::max(1e-9 * std::max(1.0, extent), roundoff);
+}
+
 namespace {
 /** How near @p p may be to @p e and lie on it, to rounding: no drawing tolerance. */
 double onEntityTolerance(const RS_Entity& e, const RS_Vector& p) {
     const RS_Vector lo = e.getMin();
     const RS_Vector hi = e.getMax();
     const double extent = lo.valid && hi.valid ? lo.distanceTo(hi) : 0.0;
-    return 1e-9 * std::max({1.0, p.magnitude(), extent});
+    return LC_OffsetBatchPreparation::pickTolerance(extent, p);
 }
 
 /**

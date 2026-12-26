@@ -5,6 +5,7 @@
  */
 #include "lc_offsetworkerresult.h"
 #include "lc_offsetworkerwire.h"
+#include "lc_offsetbatchpreparation.h"
 
 #include <QCborValue>
 #include <algorithm>
@@ -532,7 +533,7 @@ std::optional<double> areaRadius(const Req::Produce& op, int copy) {
     const double extent = (circle.center - r).distanceTo(circle.center + r);
     const auto onCircle = [&](const RS_Vector& p) {
         return std::abs(p.distanceTo(circle.center) - circle.radius) <=
-            1e-9 * std::max({1.0, p.magnitude(), extent});
+            LC_OffsetBatchPreparation::pickTolerance(extent, p);
     };
     const auto* pick = &op.coordinate;
     if (onCircle(*pick)) {
@@ -564,6 +565,12 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
     if (op.areaCircle()) {
         if (s.cacheEngineRuns || s.sampleUnits || s.resolvedSide ||
             s.usage.outputEntities != std::size_t(s.copiesMade) || s.usage.deepEntities != s.usage.outputEntities)
+            return false;
+        // Exact copies cannot fail partway through a series. A collapsed
+        // radius stops it, and exhausting the budget discards all copies.
+        if (s.stoppedBy != LC_OffsetSourceStatus::Succeeded && s.stoppedBy != LC_OffsetSourceStatus::Vanished)
+            return false;
+        if ((s.copiesMade || s.status == LC_OffsetSourceStatus::Vanished) && s.detail != LC_OffsetFailureDetail::None)
             return false;
         if (s.stoppedBy == LC_OffsetSourceStatus::Vanished && areaRadius(op, s.copiesMade + 1) != 0.0)
             return false;
