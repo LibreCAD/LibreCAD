@@ -301,8 +301,8 @@ QString LC_ActionModifyOffset::offsetFailureReason(const LC_OffsetSourceOutcome&
             return tr("it is unbounded");
         case LC_OffsetFailureDetail::EllipticSegments:
             return tr("it has elliptic segments");
-        case LC_OffsetFailureDetail::RequiresClosedPolyline:
-            return tr("Area requires a closed polyline of lines and circular arcs");
+        case LC_OffsetFailureDetail::RequiresClosedOutline:
+            return tr("Area requires a closed polyline of lines and circular arcs, a circle, a full ellipse or a closed spline");
         case LC_OffsetFailureDetail::SourceRetraces:
             return tr("it runs over itself");
         case LC_OffsetFailureDetail::InvalidDistance:

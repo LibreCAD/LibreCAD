@@ -1503,6 +1503,40 @@ TEST_CASE("Produced Curve polylines account exact children independently of fitt
     CHECK_FALSE(Reply::encode(producedReply(r, bad), r)); // No legacy primitive can supply a chain.
 }
 
+TEST_CASE("Area circle receipts bind exact radii, centre, pick and collapse to the request",
+          "[lc-offsetcurve][worker-protocol][reply][area][closed]") {
+    auto r = producedRequest(false, 3);
+    auto& op = std::get<Req::Produce>(r.operation);
+    op.source = LC_OffsetSourceGeometry{RS_CircleData{{3, 4}, 2}};
+    op.mode = LC_OffsetMode::Area;
+    op.coordinate = {5, 4};
+    op.fallback = RS_Vector{3, 4};
+    op.distance = 1.;
+    Reply::Produced d;
+    auto& s = d.source;
+    s.status = LC_OffsetSourceStatus::Succeeded;
+    s.stoppedBy = LC_OffsetSourceStatus::Vanished;
+    s.copiesRequested = 3;
+    s.copiesMade = 1;
+    s.usage = {0, 1, 1};
+    d.copyOutputCounts = {1};
+    d.outputStatus = Reply::OrdinaryStatus::Complete;
+    d.outputs = {LC_OffsetSourceGeometry{RS_CircleData{{3, 4}, 1}}};
+    const auto wire = producedRoundtrip(r, d);
+    CHECK_FALSE(Reply::decode(patched(wire, {4, 5, 0, 1, 1, 0, 0}, 2.0), r));
+    CHECK_FALSE(Reply::decode(patched(wire, {4, 5, 0, 1, 1, 1}, 3.0), r));
+    CHECK_FALSE(Reply::decode(patched(wire, {4, 0, 4, 2}, 2), r));
+    for (auto fallback : {RS_Vector{5, 4}, RS_Vector{8, 4}}) {
+        op.fallback = fallback;
+        CHECK_FALSE(Reply::encode(producedReply(r, d), r));
+        CHECK_FALSE(Reply::decode(wire, r));
+    }
+    op.fallback = RS_Vector{3, 4};
+    op.distance = .5;
+    d.outputs = {LC_OffsetSourceGeometry{RS_CircleData{{3, 4}, 1.5}}};
+    CHECK_FALSE(Reply::encode(producedReply(r, d), r)); // Copy two still exists.
+}
+
 TEST_CASE("Area Produce binds two closed ordinary contours to one uncached engine run",
           "[lc-offsetcurve][worker-protocol][reply][area]") {
     auto r = producedRequest();

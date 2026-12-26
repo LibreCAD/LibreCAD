@@ -835,7 +835,13 @@ static LC_CurveOffsetGeometryResult buildBranches(
     const OffsetSource& curve = (regular != nullptr) ? static_cast<const OffsetSource&>(*regular) : *adapter;
 
     if (options.mode == LC_CurveOffsetMode::RegionBoundary) {
-        if (!curve.closed()) {
+        // Polyline admission already checks every stored joint. For parametric
+        // curves verify the actual seam as well as the explicit closed flag.
+        LC_CurveJet first, last;
+        if (!curve.closed() || (!polyline &&
+            (!curve.jet(curve.breaks().front(), LC_CurveEvaluationSide::Right, first) ||
+             !curve.jet(curve.breaks().back(), LC_CurveEvaluationSide::Left, last) ||
+             !(first.point.distanceTo(last.point) <= scale.numericFloor)))) {
             result.status = LC_CurveOffsetStatus::InvalidSource;
             return result;
         }

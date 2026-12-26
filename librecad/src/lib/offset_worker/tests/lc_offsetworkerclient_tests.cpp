@@ -945,6 +945,84 @@ TEST_CASE("Worker ordinary completions materialize exact plain output with fresh
     }
 }
 
+TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots through the real helper",
+          "[lc-offsetcurve][worker-client][produce][area][closed]") {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    using Kind = LC_OffsetSourceGeometry::Kind;
+    const auto kind = GENERATE(Kind::Circle, Kind::Ellipse, Kind::Spline, Kind::SplinePoints);
+    CAPTURE(kind);
+    std::unique_ptr<RS_Entity> source;
+    if (kind == Kind::Circle) source = std::make_unique<RS_Circle>(nullptr, RS_CircleData{{0, 0}, 2});
+    else if (kind == Kind::Ellipse)
+        source = std::make_unique<RS_Ellipse>(nullptr, RS_EllipseData{{0, 0}, {8, 0}, .5, 0, 0, true});
+    else {
+        std::vector<RS_Vector> ring;
+        for (int i = 0; i < 8; ++i) ring.emplace_back(10. * std::cos(M_PI_4 * i), 10. * std::sin(M_PI_4 * i));
+        if (kind == Kind::Spline) {
+            RS_Spline spline{nullptr, RS_SplineData{3, false}};
+            for (const auto& p : ring) spline.addControlPoint(p);
+            spline.setClosed(true);
+            auto data = spline.getData();
+            data.weights.at(4) = .875;
+            source = std::make_unique<RS_Spline>(nullptr, data);
+        } else {
+            LC_SplinePointsData data{true, false};
+            data.splinePoints = ring;
+            data.fitTolerance = 1e-5;
+            source = std::make_unique<LC_SplinePoints>(nullptr, data);
+        }
+    }
+    const auto before = LC_OffsetSourceGeometry::captureForGeneration(*source);
+    REQUIRE(before);
+    for (int id : {1, 2}) {
+        CAPTURE(id);
+        RS_OffsetData data;
+        data.mode = LC_OffsetMode::Area;
+        data.asOffsetCurve = true;
+        data.distance = kind == Kind::Circle ? 1. : .25;
+        data.coord = id == 1 ? RS_Vector{0, 0} : RS_Vector{20, 0};
+        LC_DocumentModificationBatch direct;
+        const auto expected = RS_Modification::offsetWithOutcome(data, {source.get()}, false, {}, direct);
+        REQUIRE(direct.entitiesToAdd.size() == 1);
+        std::unique_ptr<RS_Entity> reference{direct.entitiesToAdd.front()};
+        LC_OffsetBatchPreparation staged{data, {source.get()}, false, {}};
+        LC_DocumentModificationBatch batch;
+        LC_OffsetPreviewCache cache;
+        REQUIRE_FALSE(staged.advance(batch, &cache));
+        const auto input = staged.request(token(id), &cache);
+        REQUIRE(input);
+        const auto* op = std::get_if<Req::Produce>(&input->operation);
+        REQUIRE(op);
+        CHECK_FALSE(op->asOffsetCurve);
+        REQUIRE(op->mode == LC_OffsetMode::Area);
+        const auto& typed = std::get<LC_OffsetSourceGeometry>(op->source);
+        CHECK(typed.kind() == kind);
+        CHECK(Req::Values::encodeSourceGeometry(typed) == Req::Values::encodeSourceGeometry(*before));
+        Receipts receipts;
+        REQUIRE(owned.get().submit(*input, Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        REQUIRE(staged.accept(completed(receipts.at(0), id, 5)));
+        REQUIRE(staged.advance(batch, &cache));
+        REQUIRE(batch.entitiesToAdd.size() == 1);
+        auto* output = batch.entitiesToAdd.front(); // Owned by staged until publication.
+        const auto& row = staged.outcome().sources.front();
+        CHECK(row.adoptionAttempts == 0);
+        CHECK(row.usage.deepEntities == expected.sources.front().usage.deepEntities);
+        if (kind == Kind::Circle) {
+            REQUIRE(output->rtti() == RS2::EntityCircle);
+            CHECK(output->getRadius() == (id == 1 ? 1. : 3.));
+            CHECK(output->getRadius() == reference->getRadius());
+        } else {
+            CHECK(row.resolvedSide == (id == 1 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right));
+            REQUIRE(output->rtti() == RS2::EntitySpline);
+            REQUIRE(reference->rtti() == RS2::EntitySpline);
+            CHECK(RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*output).getData()) ==
+                  RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*reference).getData()));
+        }
+    }
+}
+
 TEST_CASE("Worker Produce completions materialize ordered native copies without publication authority", Tags) {
     auto& rt = runtime(); OwnedClient owned{rt}; Receipts receipts;
     RS_EntityContainer owner; RS_Layer layer{QStringLiteral("produce local")};

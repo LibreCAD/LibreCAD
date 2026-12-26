@@ -359,18 +359,26 @@ std::unique_ptr<RS_Entity> ordinaryTarget(const RS_OffsetData& data, const RS_En
         result.detail = LC_OffsetFailureDetail::EllipticSegments;
         return {};
     }
-    if (!path || (area && !path->isClosed())) {
-        result.detail = LC_OffsetFailureDetail::RequiresClosedPolyline;
+    // An editable offset's display spline isn't a source outline.
+    if (dynamic_cast<const LC_OffsetCurve*>(&source)) {
+        result.detail = LC_OffsetFailureDetail::RequiresClosedOutline;
         return {};
     }
-    geometry = LC_OffsetSourceGeometry::captureOrdered(*path);
+    geometry = path ? LC_OffsetSourceGeometry::captureOrdered(*path)
+                    : LC_OffsetSourceGeometry::captureForGeneration(source);
+    if (area && geometry && !geometry->supportsArea()) {
+        result.detail = LC_OffsetFailureDetail::RequiresClosedOutline;
+        return {};
+    }
     auto target = geometry ? (area ? geometry->makeGenerationEntity() : geometry->makeEntity()) : nullptr;
     if (!target) {
         result.engineStatus = LC_CurveOffsetStatus::InvalidSource;
         return {};
     }
-    if (!LC_OffsetWorkerRequest::Values::fitsPolylineRequest(*geometry, target->getMin().valid,
-                                                            target->getMax().valid, data.sideFallback.valid)) {
+    namespace Values = LC_OffsetWorkerRequest::Values;
+    if (path ? !Values::fitsPolylineRequest(*geometry, target->getMin().valid, target->getMax().valid,
+                                            data.sideFallback.valid)
+             : !Values::isSourceGeometryEncodable(*geometry)) {
         result.status = LC_OffsetSourceStatus::LimitExceeded;
         result.engineStatus = LC_CurveOffsetStatus::LimitExceeded;
         return {};
@@ -379,13 +387,6 @@ std::unique_ptr<RS_Entity> ordinaryTarget(const RS_OffsetData& data, const RS_En
     target->setLayer(source.getLayer(false));
     return target;
 }
-
-/**
- * The band, relative to the larger of a source's extent and the distance,
- * within which an exact offset has nothing left: the curve-offset engine's
- * tolerance and classification margin (lc_curveoffset.cpp, trimBranches()).
- */
-constexpr double kOffsetVanishBand = 1.25e-6;
 
 /**
  * Whether @p p lies on @p e, to rounding: on a line's infinite line, on a
@@ -771,7 +772,9 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
         return LC_OffsetSourceStatus::OffsetFailed;
     }
 
-    if (owned || LC_CurveOffset::isSupportedSource(e)) {
+    // A disk offset is an exact concentric circle. Use the primitive's
+    // boundary-pick and disappearance rules, without fitting a spline.
+    if ((owned && e.rtti() != RS2::EntityCircle) || LC_CurveOffset::isSupportedSource(e)) {
         const auto optionsFor = [&](double magnitude) {
             auto options = area ? LC_CurveOffset::makeDirectOptions(e, magnitude)
                                 : LC_CurveOffset::makeOffsetOptions(e, magnitude);
@@ -1076,7 +1079,9 @@ std::unique_ptr<LC_OffsetWorkerRequest::Request> LC_OffsetBatchPreparation::requ
         return {};
     const auto& source = d.pendingOrdinary ? *d.pendingOrdinary : *d.pending;
     req::Produce op;
-    if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&source))
+    if (d.pendingOrdinary)
+        op.source = *d.pendingTypedSource;
+    else if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&source))
         op.source = ellipse->getData();
     else if (const auto* native = dynamic_cast<const LC_OffsetCurve*>(&source)) {
         const auto& raw = native->getData();

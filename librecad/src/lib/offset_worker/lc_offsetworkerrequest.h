@@ -78,6 +78,7 @@ struct Produce {
     LC_OffsetJoin join{LC_OffsetJoin::Miter};
 
     const LC_OffsetPolylineData* polyline() const;
+    const RS_CircleData* areaCircle() const;
     bool producesPolylines() const { return mode == LC_OffsetMode::Curve && polyline(); }
     bool hasValidPolicy(bool cached = false) const;
 };
@@ -141,7 +142,8 @@ bool scanPreview(const QCborArray&);
  * copies,asOffsetCurve,preview,batchLimits,mode,fillRule,join]. Curve uses NonZero.
  * Curve polylines accept Miter or Round without caching or native adoption.
  * All other requests use the default Miter field.
- * Area accepts closed typed polylines with NonZero or EvenOdd, without native adoption.
+ * Area accepts explicitly closed typed sources (circle, ellipse, polyline,
+ * spline or spline points) with NonZero or EvenOdd, without adoption or reuse.
  * CachedProduce (op 6): [Curve Produce-body,preview-snapshot]. Snapshot
  * [revision,otherEntries,cleared,entries], entry [side,magnitude,budget,status,
  * usage,validation,error-or-null,ordinary-Cutter-values]. Only LINE and raw

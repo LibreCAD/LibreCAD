@@ -58,7 +58,7 @@ void LC_OffsetOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer* cont
 
     static const LC_EnumDescriptor modes{"offsetMode", {{0, tr("Curve")}, {1, tr("Area")}}};
     addEnum({"a_offsetMode", tr("Offset mode"),
-             tr("Area offsets a closed polyline of lines and circular arcs. Pick inside to shrink or outside to grow. The result is one or more ordinary contours.")},
+             tr("Area offsets closed line/arc polylines, circles, full ellipses and closed splines. Pick inside to shrink or outside to grow. The result is one or more ordinary contours.")},
             &modes, [action] { return action->offsetMode() == LC_OffsetMode::Area ? 1 : 0; },
             [action](int value) { action->setOffsetMode(value == 1 ? LC_OffsetMode::Area : LC_OffsetMode::Curve); },
             container);

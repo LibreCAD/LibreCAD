@@ -1337,6 +1337,60 @@ TEST_CASE("Area Produce transports a closed crossing polyline without admitting 
     refused(bad);
 }
 
+TEST_CASE("Area admits only closed typed families without discarding fit or rational data",
+          "[lc-offsetcurve][worker-protocol][request][produce][area][closed]") {
+    request::Produce op;
+    op.mode = LC_OffsetMode::Area;
+    op.fillRule = LC_CurveFillRule::EvenOdd;
+    op.coordinate = {0, 0};
+    op.distance = .25;
+    const auto accepted = [&](LC_OffsetSourceGeometry source) {
+        op.source = std::move(source);
+        roundTrip({token(), op});
+        CHECK_FALSE(request::admitted({token(), request::CachedProduce{op, {}}}));
+    };
+    const auto refused = [&](LC_OffsetSourceGeometry source) {
+        op.source = std::move(source);
+        CHECK_FALSE(request::encode({token(), op}));
+    };
+    accepted({circle()});
+    refused({arc()});
+    RS_EllipseData full{{0, 0}, {6, 0}, .5, 0, 0, true};
+    accepted({full});
+    full.angle2 = 1e-12; // A forged whole-ellipse flag cannot close a gap.
+    refused({full});
+    full.angle2 = 0.;
+    full.isArc = true;
+    refused({full});
+
+    RS_SplineData wrapped{2, true};
+    wrapped.controlPoints = {{0, 0}, {5, 0}, {5, 5}, {0, 5}, {0, 0}, {5, 0}};
+    wrapped.knotslist = {-2, -1, 0, 1, 2, 3, 4, 5, 6};
+    wrapped.weights = {1., 1.25, 1., .75, 1., 1.25};
+    wrapped.fitPoints = {{2, 0}, {5, 3}};
+    wrapped.fitTolerance = 1e-6;
+    accepted({wrapped});
+    auto wire = encoded({token(), op});
+    CHECK_FALSE(request::decode(changed(wire, {3, 0, 1, 1, 2, 5}, 1.5)));
+    wrapped.weights.back() = 1.;
+    refused({wrapped});
+    wrapped.weights.clear();
+    accepted({wrapped});
+    wrapped.controlPoints.back().x = 6.;
+    refused({wrapped});
+    wrapped.setClosed(false);
+    wrapped.m_closedFlag = true; // A DXF flag is not the adapter's closure test.
+    refused({wrapped});
+
+    LC_SplinePointsData points{true, false};
+    points.splinePoints = {{0, 0}, {5, 0}, {5, 5}, {0, 5}};
+    points.fitTolerance = 1e-5;
+    accepted({points});
+    points.closed = false;
+    points.splinePoints.push_back(points.splinePoints.front());
+    refused({points});
+}
+
 TEST_CASE("Area production checks the exact wire item budget before staging",
           "[lc-offsetcurve][worker-protocol][request][produce][area]") {
     // 20,160 lines plus both bounds leave two items. One arc fits in place

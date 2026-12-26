@@ -27,6 +27,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <functional>
 #include <memory>
@@ -398,6 +399,42 @@ void checkSplit(const Run& run, RS2::EntityType type, bool kept = false) {
     CHECK(right->getMax().x > 10);
 }
 
+// Each ordinary root must reopen exactly once, independent of the file's entity order.
+void checkAreaDrawing(RS_Graphic& drawing, const Run& run) {
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    for (const auto& lane : lc::test::drawingLanes) {
+        CAPTURE(lane.extension);
+        const auto path = std::filesystem::path(dir.filePath(QString::fromLatin1(lane.extension)).toStdString());
+        REQUIRE(lc::test::exportDrawing(drawing, path, lane.format));
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
+        auto unmatched = run.made;
+        for (const auto* entity : reopened) {
+            if (entity->isDeleted()) continue;
+            const auto match = std::find_if(unmatched.begin(), unmatched.end(), [&](const auto* original) {
+                if (entity->rtti() != original->rtti()) return false;
+                if (entity->rtti() == RS2::EntityCircle)
+                    return entity->getCenter().distanceTo(original->getCenter()) < 1e-8 &&
+                           std::abs(entity->getRadius() - original->getRadius()) < 1e-8;
+                // Display tessellation can change on reload. Compare the defining cubic instead.
+                if (entity->rtti() != RS2::EntitySpline) return false;
+                const auto& a = static_cast<const RS_Spline*>(entity)->getData();
+                const auto& b = static_cast<const RS_Spline*>(original)->getData();
+                return a.degree == b.degree && a.knotslist == b.knotslist && a.weights == b.weights &&
+                       std::equal(a.controlPoints.begin(), a.controlPoints.end(),
+                                  b.controlPoints.begin(), b.controlPoints.end(),
+                                  [](const auto& u, const auto& v) { return u.distanceTo(v) < 1e-8; });
+            });
+            REQUIRE(match != unmatched.end());
+            if (entity->rtti() == RS2::EntitySpline)
+                CHECK(entity->getStartpoint().distanceTo(entity->getEndpoint()) < 1e-7);
+            unmatched.erase(match);
+        }
+        CHECK(unmatched.empty());
+    }
+}
+
 // exact values of the matrix's rounded ones
 const double kRoot5 = std::sqrt(5.0);
 
@@ -566,25 +603,7 @@ TEST_CASE("Area publishes each dumbbell contour once", "[offset][matrix][area][l
         const auto run = f.run({1, 2}, .6, 1, false, LC_OffsetMode::Area);
         checkSplit(run, RS2::EntitySpline);
         CHECK(run.messages == QStringList{"Area created 2 contours"});
-        QTemporaryDir dir;
-        REQUIRE(dir.isValid());
-        for (const auto& lane : lc::test::drawingLanes) {
-            CAPTURE(lane.extension);
-            const auto path = std::filesystem::path(dir.filePath(QString::fromLatin1(lane.extension)).toStdString());
-            REQUIRE(lc::test::exportDrawing(f.m_graphic, path, lane.format));
-            RS_Graphic reopened;
-            REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
-            int left = 0, right = 0;
-            for (auto* entity : reopened) {
-                if (entity->isDeleted()) continue;
-                REQUIRE(entity->rtti() == RS2::EntitySpline);
-                CHECK(entity->getStartpoint().distanceTo(entity->getEndpoint()) < 1e-7);
-                left += entity->getMin().x < 2 && entity->getMax().x > 2 && entity->getMax().x < 6;
-                right += entity->getMin().x > 6 && entity->getMin().x < 10 && entity->getMax().x > 10;
-            }
-            CHECK(left == 1);
-            CHECK(right == 1);
-        }
+        checkAreaDrawing(f.m_graphic, run);
     }
     SECTION("two distances, three contours") {
         const auto run = f.run({1, 2}, .3, 2, true, LC_OffsetMode::Area, LC_CurveFillRule::EvenOdd);
@@ -601,6 +620,72 @@ TEST_CASE("Area publishes each dumbbell contour once", "[offset][matrix][area][l
         CHECK(run.made.size() == 1);
         REQUIRE(run.messages.size() == 1);
         CHECK(run.messages.front().startsWith("Only 1 of 2"));
+    }
+}
+
+TEST_CASE("Area on each closed family publishes ordinary geometry in one undo cycle",
+          "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    SourceMaker make;
+    bool circle = false;
+    SECTION("disk") {
+        circle = true;
+        make = [](auto* parent) { return new RS_Circle(parent, RS_CircleData{{0, 0}, 2}); };
+    }
+    SECTION("full ellipse") { make = ellipse(0, 0); }
+    SECTION("closed cubic") {
+        make = [](auto* parent) {
+            auto* spline = new RS_Spline(parent, RS_SplineData(3, false));
+            for (int i = 0; i < 8; ++i) spline->addControlPoint(RS_Vector{10, 0}.rotated(i * M_PI_4));
+            spline->setClosed(true);
+            return spline;
+        };
+    }
+    SECTION("closed fit points") {
+        make = [](auto* parent) {
+            LC_SplinePointsData fit{true, false};
+            fit.splinePoints = {{-4, 0}, {0, 3}, {4, 0}, {0, -3}};
+            return new LC_SplinePoints(parent, fit);
+        };
+    }
+    for (bool grow : {false, true}) {
+        CAPTURE(grow);
+        MatrixFixture f(make);
+        const auto run = f.run(grow ? RS_Vector{20, 0} : RS_Vector{0, 0}, .25, 1, false, LC_OffsetMode::Area);
+        const auto& entity = checkMade(run);
+        CHECK(entity.rtti() == (circle ? RS2::EntityCircle : RS2::EntitySpline));
+        if (circle) CHECK(entity.getRadius() == (grow ? 2.25 : 1.75));
+        else CHECK(entity.getStartpoint().distanceTo(entity.getEndpoint()) < 1e-7);
+        CHECK((entity.getMax().x > f.m_source->getMax().x) == grow);
+        REQUIRE(f.m_graphic.undo());
+        CHECK_FALSE(f.m_source->isDeleted());
+        CHECK(entity.isDeleted());
+        REQUIRE(f.m_graphic.redo());
+        CHECK(f.m_source->isDeleted());
+        CHECK_FALSE(entity.isDeleted());
+        checkAreaDrawing(f.m_graphic, run);
+    }
+}
+
+TEST_CASE("Area fill reaches a twice-wound spline through Modify", "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    const SourceMaker limacon = [](auto* parent) {
+        auto* spline = new RS_Spline(parent, RS_SplineData(3, false));
+        for (int k = 0; k < 16; ++k) {
+            const double angle = k * M_PI / 8;
+            const double r = 10 + 22 * std::cos(angle);
+            spline->addControlPoint({r * std::cos(angle), r * std::sin(angle)});
+        }
+        spline->setClosed(true);
+        return spline;
+    };
+    for (const auto rule : {LC_CurveFillRule::NonZero, LC_CurveFillRule::EvenOdd}) {
+        MatrixFixture f(limacon);
+        const auto run = f.run({50, 0}, 1, 1, false, LC_OffsetMode::Area, rule);
+        const std::size_t contours = rule == LC_CurveFillRule::EvenOdd ? 2 : 1;
+        REQUIRE(run.outcome.complete());
+        CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{contours});
+        CHECK(sameShapes(run.preview, run.madeShapes));
+        REQUIRE(run.made.size() == contours);
+        checkAreaDrawing(f.m_graphic, run);
     }
 }
 
