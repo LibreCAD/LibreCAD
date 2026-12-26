@@ -24,6 +24,7 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
@@ -36,7 +37,9 @@
 #include <vector>
 
 #include "lc_curveoffset.h"
+#include "lc_curveoffsetengine.h"
 #include "lc_hyperbola.h"
+#include "lc_offsetresultcheck.h"
 #include "lc_offsetsource.h"
 #include "lc_parabola.h"
 #include "lc_splinepoints.h"
@@ -1217,7 +1220,323 @@ double domainEnd(const RS_Spline& spline) {
     return t1;
 }
 
+LC_CurveOffsetMaterializationResult trimPolyline(
+    const RS_Polyline& source, LC_CurveOffsetSide side, double d,
+    LC_OffsetSourceBudget budget = LC_CurveOffset::makeDirectSourceBudget()) {
+    return LC_CurveOffsetInternal::createTrimmedPolylines(
+        source, LC_CurveOffset::makeSideRequest(side, d), LC_CurveOffset::makeOffsetOptions(source, d), budget);
+}
+
 } // namespace
+
+TEST_CASE("Exact trimming orients reversed corner children read-only in either drawing frame",
+          "[curve-offset][trim][polyline][exact]") {
+    const auto origin = GENERATE(RS_Vector{0, 0}, RS_Vector{1e9, 1e9});
+    const bool reverseFirst = GENERATE(false, true);
+    CAPTURE(origin, reverseFirst);
+    const auto point = [&](double x, double y) { return origin + RS_Vector{x, y}; };
+    RS_Polyline source;
+    source.addVertex(point(0, 0));
+    source.addVertex(point(10, 0));
+    source.addVertex(point(10, 10));
+    source.endPolyline();
+    REQUIRE(source.count() == 2);
+    if (reverseFirst) source.entityAt(0)->revertDirection();
+    source.entityAt(1)->revertDirection();
+    for (const bool outer : {false, true}) {
+        CAPTURE(outer);
+        const auto side = outer ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+        const auto result = trimPolyline(source, side, 1.0);
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.entities.size() == 1);
+        const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+        REQUIRE(offset);
+        CHECK_FALSE(offset->isClosed());
+        const auto segments = storedSegments(*offset);
+        REQUIRE(segments.size() == (outer ? 3 : 2));
+        CHECK_FALSE(segments.front().arc);
+        CHECK_FALSE(segments.back().arc);
+        CHECK(offset->getStartpoint() == point(0, outer ? -1 : 1));
+        CHECK(offset->getEndpoint() == point(outer ? 11 : 9, 10));
+        CHECK(segments.front().a.distanceTo(offset->getStartpoint()) < 1e-8);
+        CHECK(segments.back().b.distanceTo(offset->getEndpoint()) < 1e-8);
+        CHECK(segments.front().b.distanceTo(segments[1].a) < 1e-8);
+        if (outer) {
+            const auto& join = segments[1];
+            REQUIRE(join.arc);
+            CHECK(join.a.distanceTo(point(10, -1)) < 1e-8);
+            CHECK(join.b.distanceTo(point(11, 0)) < 1e-8);
+            CHECK(join.b.distanceTo(segments.back().a) < 1e-8);
+            CHECK(join.centre.distanceTo(point(10, 0)) < 1e-8);
+            CHECK(join.radius == Approx(1.0));
+            CHECK(join.sweep == Approx(M_PI_2));
+        } else {
+            CHECK(segments[1].a.distanceTo(point(9, 1)) < 1e-8);
+        }
+        CHECK(source.entityAt(0)->getStartpoint() == point(reverseFirst ? 10 : 0, 0));
+        CHECK(source.entityAt(1)->getStartpoint().distanceTo(point(10, 10)) == 0.0);
+        CHECK(source.entityAt(1)->getEndpoint().distanceTo(point(10, 0)) == 0.0);
+    }
+    const auto invalid = trimPolyline(source, static_cast<LC_CurveOffsetSide>(-1), 1.0);
+    CHECK(invalid.status == LC_CurveOffsetStatus::InvalidRequest);
+    CHECK(invalid.entities.empty());
+}
+
+TEST_CASE("Exact trimming rejects broken polyline paths without publishing a partial chain",
+          "[curve-offset][trim][polyline][exact]") {
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    source.addVertex({10, 10});
+    source.endPolyline();
+    auto* line = dynamic_cast<RS_Line*>(source.entityAt(1));
+    REQUIRE(line);
+    SECTION("gap") { line->moveStartpoint({10, 1}); }
+    SECTION("repeated vertex") { line->moveStartpoint(line->getEndpoint()); }
+    SECTION("missing closing segment") { source.setClosed(true); }
+    SECTION("overlapping path") { line->moveEndpoint({5, 0}); }
+    const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 1.0);
+    CHECK(result.status != LC_CurveOffsetStatus::Ok);
+    CHECK(result.entities.empty());
+}
+
+TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
+          "[curve-offset][trim][polyline][exact][bulge]") {
+    RS_Polyline source;
+    SECTION("M-P11 circle") {
+        const double sign = GENERATE(-1., 1.);
+        const auto inward = sign > 0 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+        const auto outward = sign > 0 ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+        source.addVertex({0, 0}, sign);
+        source.addVertex({4, 0}, sign);
+        source.setClosed(true);
+        source.endPolyline();
+        const double inset = GENERATE(1., 1.9999);
+        const auto result = trimPolyline(source, inward, inset);
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.entities.size() == 1);
+        const auto* circle = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+        REQUIRE(circle);
+        CHECK(circle->isClosed());
+        const auto arcs = storedSegments(*circle);
+        REQUIRE(arcs.size() == 2);
+        CHECK(arcs[0].b.distanceTo(arcs[1].a) < 1e-8);
+        CHECK(arcs[1].b.distanceTo(arcs[0].a) < 1e-8);
+        for (const auto& arc : arcs) {
+            REQUIRE(arc.arc);
+            CHECK(arc.centre.distanceTo({2, 0}) < 1e-8);
+            CHECK(arc.radius == Approx(2.0 - inset));
+            CHECK(arc.sweep == Approx(sign * M_PI));
+        }
+        const auto grown = trimPolyline(source, outward, 2.0);
+        REQUIRE(grown.status == LC_CurveOffsetStatus::Ok);
+        CHECK(grown.entities.size() == 1);
+        for (double distance : {2.0, 3.0}) {
+            const auto vanished = trimPolyline(source, inward, distance);
+            CHECK(vanished.status == LC_CurveOffsetStatus::Ok);
+            CHECK(vanished.entities.empty());
+        }
+    }
+    SECTION("M-P5 semicircle between two parallel lines") {
+        source.addVertex({0, 0});
+        source.addVertex({4, 0}, 1.0);
+        source.addVertex({4, 4});
+        source.addVertex({0, 4});
+        source.endPolyline();
+        const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 2.0);
+        CHECK(result.status != LC_CurveOffsetStatus::Ok);
+        CHECK(result.entities.empty());
+    }
+}
+
+TEST_CASE("Exact arc clearance is independent of a distant drawing origin",
+          "[curve-offset][trim][polyline][exact][bulge]") {
+    const double coordinate = GENERATE(0.0, 1e9);
+    const bool tangents = GENERATE(false, true);
+    CAPTURE(coordinate, tangents);
+    const RS_Vector centre{coordinate, coordinate};
+    constexpr double distance = 0x1p-13;
+    RS_Polyline source;
+    if (tangents) source.addVertex(centre + RS_Vector{-4, 4});
+    source.addVertex(centre + RS_Vector{-4, 0}, 1.0);
+    source.addVertex(centre + RS_Vector{4, 0});
+    if (tangents) source.addVertex(centre + RS_Vector{4, 4});
+    source.endPolyline();
+    const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, distance);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+    REQUIRE(offset);
+    const auto segments = storedSegments(*offset);
+    REQUIRE(segments.size() == (tangents ? 3 : 1));
+    const auto& arc = segments[tangents ? 1 : 0];
+    REQUIRE(arc.arc);
+    CHECK(arc.centre.distanceTo(centre) < 1e-12);
+    CHECK(arc.radius == Approx(4.0 - distance));
+    CHECK(arc.sweep == Approx(M_PI));
+    if (tangents) {
+        CHECK(segments.front().b.distanceTo(arc.a) < 1e-12);
+        CHECK(segments.back().a.distanceTo(arc.b) < 1e-12);
+    }
+}
+
+TEST_CASE("Exact line reconstruction accounts for the last sample and box pair",
+          "[curve-offset][trim][polyline][exact][limits]") {
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeOffsetOptions(source, 1.0);
+    options.maxIntersectionPairs = 1;
+    const auto run = [&] {
+        return LC_CurveOffsetInternal::createTrimmedPolylines(
+            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0), options, {1, 1, 1});
+    };
+    options.maxSamples = 4; // Two for validation and two for reconstruction.
+    const auto full = run();
+    REQUIRE(full.status == LC_CurveOffsetStatus::Ok);
+    CHECK(full.entities.size() == 1);
+    CHECK(full.sampleUnits == options.maxSamples);
+    CHECK(full.intersectionDiagnostics.work.totalBoxPairs == options.maxIntersectionPairs);
+    --options.maxSamples;
+    const auto refused = run();
+    CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(refused.sampleUnits == options.maxSamples + 1);
+    CHECK(refused.entities.empty());
+    CHECK(refused.usage.outputEntities == 0);
+}
+
+TEST_CASE("Exact trimming distinguishes total erosion from overlapping open offsets",
+          "[curve-offset][trim][polyline][exact]") {
+    const bool closed = GENERATE(false, true);
+    const double height = closed ? 4.0 : 1.0;
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    source.addVertex({10, height});
+    source.addVertex({0, height});
+    source.setClosed(closed);
+    source.endPolyline();
+    for (const double distance : (closed ? std::array{1., 2., 3.} : std::array{.4, .5, .6})) {
+        CAPTURE(closed, distance);
+        const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, distance);
+        if (!closed && distance == .5) {
+            CHECK(result.status == LC_CurveOffsetStatus::AmbiguousTopology);
+        } else {
+            CHECK(result.status == LC_CurveOffsetStatus::Ok);
+        }
+        REQUIRE(result.entities.size() == (distance < height * .5 ? 1u : 0u));
+        if (result.entities.empty()) continue;
+        const auto* inset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+        REQUIRE(inset);
+        CHECK(inset->isClosed() == closed);
+        const auto lines = storedSegments(*inset);
+        REQUIRE(lines.size() == (closed ? 4u : 3u));
+        if (closed) CHECK(signedArea(lines) == Approx(16.0));
+        else {
+            CHECK(lines.front().a.distanceTo({0, .4}) < 1e-8);
+            CHECK(lines.back().b.distanceTo({0, .6}) < 1e-8);
+        }
+    }
+}
+
+TEST_CASE("A clockwise rectangle retains positive width just before collapse",
+          "[curve-offset][trim][polyline][exact]") {
+    RS_Polyline ring;
+    for (const auto& p : std::array<RS_Vector, 4>{{{0, 0}, {0, 4}, {10, 4}, {10, 0}}})
+        ring.addVertex(p.rotated(.37));
+    ring.setClosed(true);
+    ring.endPolyline();
+    const auto inset = trimPolyline(ring, LC_CurveOffsetSide::Right, 1.99);
+    REQUIRE(inset.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(inset.entities.size() == 1);
+    const auto* thin = dynamic_cast<const RS_Polyline*>(inset.entities.front().get());
+    REQUIRE(thin);
+    CHECK(signedArea(storedSegments(*thin)) == Approx(-6.02 * .02));
+    const auto collapsed = trimPolyline(ring, LC_CurveOffsetSide::Right, 2.0);
+    CHECK(collapsed.status == LC_CurveOffsetStatus::Ok);
+    CHECK(collapsed.entities.empty());
+    const auto grown = trimPolyline(ring, LC_CurveOffsetSide::Left, 2.0);
+    CHECK(grown.status == LC_CurveOffsetStatus::Ok);
+    CHECK(grown.entities.size() == 1);
+}
+
+TEST_CASE("A trimmed polyline keeps both lobes and both clipped neck arcs across the seam",
+          "[curve-offset][trim][polyline][exact][components]") {
+    // M-P6. A clearance check alone would accept either lobe without the other.
+    std::vector<RS_Vector> vertices{{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5},
+                                    {8, 0}, {12, 0}, {12, 4}, {8, 4},
+                                    {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}};
+    constexpr double d = 0.6;
+    const double tip = 4.0 - std::sqrt(d * d - 0.25);
+    const std::array<RS_Vector, 7> lobe{{{d, d}, {4 - d, d}, {4 - d, 1.5}, {tip, 2},
+                                       {4 - d, 2.5}, {4 - d, 4 - d}, {d, 4 - d}}};
+    const bool reverse = GENERATE(false, true);
+    const int seam = GENERATE(0, 2);
+    const double angle = GENERATE(0.0, 0.37);
+    const double coordinate = GENERATE(0.0, 1e9);
+    CAPTURE(reverse, seam, angle, coordinate);
+    const RS_Vector origin{coordinate, -coordinate};
+    const double tolerance = coordinate == 0.0 ? 1e-7 : 2e-6;
+    RS_Polyline source;
+    std::rotate(vertices.begin(), vertices.begin() + seam, vertices.end());
+    if (reverse) std::reverse(vertices.begin() + 1, vertices.end());
+    for (const RS_Vector& p : vertices) source.addVertex(origin + p.rotated(angle));
+    source.setClosed(true);
+    source.endPolyline();
+    const auto side = reverse ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+    const auto result = trimPolyline(source, side, d);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 2);
+    CHECK(result.usage.outputEntities == 2);
+    CHECK(result.usage.deepEntities == 14);
+    int rightCount = 0;
+    for (const auto& entity : result.entities) {
+        const auto* polyline = dynamic_cast<const RS_Polyline*>(entity.get());
+        REQUIRE(polyline);
+        CHECK(polyline->getParent() == nullptr);
+        CHECK(polyline->isClosed());
+        auto chain = storedSegments(*polyline);
+        REQUIRE(chain.size() == lobe.size());
+        CHECK((reverse ? -1.0 : 1.0) * signedArea(chain) > 0.0);
+        const bool right = (chain.front().a - origin).rotated(-angle).x > 6.0;
+        rightCount += right;
+        // Reflect the expected vertices, accounting for the resulting change in winding.
+        const auto expected = [&](RS_Vector p) {
+            if (right) p.x = 12.0 - p.x;
+            return origin + p.rotated(angle);
+        };
+        if (right != reverse) {
+            std::reverse(chain.begin(), chain.end());
+            for (auto& segment : chain) segment = segment.reversed();
+        }
+        const auto first = std::find_if(chain.begin(), chain.end(), [&](const auto& segment) {
+            return segment.a.distanceTo(expected(lobe.front())) < tolerance;
+        });
+        REQUIRE(first != chain.end());
+        std::rotate(chain.begin(), first, chain.end());
+        for (std::size_t i = 0; i < chain.size(); ++i) {
+            CAPTURE(right, i);
+            const auto& segment = chain[i];
+            CHECK(segment.a.distanceTo(expected(lobe[i])) < tolerance);
+            CHECK(segment.b.distanceTo(expected(lobe[(i + 1) % lobe.size()])) < tolerance);
+            REQUIRE(segment.arc == (i == 2 || i == 3));
+            if (segment.arc) {
+                CHECK(segment.centre.distanceTo(expected({4, i == 2 ? 1.5 : 2.5})) < tolerance);
+                CHECK(segment.radius == Approx(d).margin(tolerance));
+                CHECK(segment.sweep == Approx((right ? 1.0 : -1.0) * std::asin(0.5 / d)).margin(tolerance));
+            }
+        }
+    }
+    CHECK(rightCount == 1);
+    if (!reverse && seam == 0 && coordinate == 0.0 && angle == 0.0) {
+        auto budget = LC_CurveOffset::makeDirectSourceBudget();
+        budget.maxDeepEntities = 13;
+        const auto limited = trimPolyline(source, side, d, budget);
+        CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(limited.entities.empty());
+    }
+}
 
 TEST_CASE("A polyline spline offsets like a polyline: trimmed where it turns in, rounded where it turns out",
           "[curve-offset][trim][kink]") {

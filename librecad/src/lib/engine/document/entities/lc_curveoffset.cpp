@@ -99,6 +99,7 @@ bool validDirectOptions(const LC_CurveOffsetOptions& o) {
            isPositiveFinite(t.evaluation) && isPositiveFinite(t.fit) && isPositiveFinite(t.nodeMerge) &&
            isPositiveFinite(t.parameter) && isPositiveFinite(t.rootResidual) &&
            isPositiveFinite(t.classification) && isPositiveFinite(o.angleTolerance) && o.angleTolerance < M_PI &&
+           o.sourceRoundoff >= 0.0 && o.sourceRoundoff <= t.evaluation &&
            o.maxSubdivisionDepth > 0 && o.maxSamples > 0 && o.maxOutputBranches > 0 && o.maxIntersectionPairs > 0 &&
            o.maxDistanceMapBoxes > 0 && o.maxArrangementEdges > 0 && o.maxArrangementFaces > 0;
 }
@@ -556,7 +557,12 @@ LC_CurveOffsetOptions makeDirectOptions(const RS_Entity& source, const double di
             auto* localPolyline = dynamic_cast<RS_Polyline*>(localEntity.get());
             if (localPolyline == nullptr || !isFinite(polyline->getStartpoint())) return {};
             localPolyline->move({-polyline->getStartpoint().x, -polyline->getStartpoint().y});
-            return makeDirectOptions(*localPolyline, distanceMagnitude, requestedTolerance);
+            auto local = makeDirectOptions(*localPolyline, distanceMagnitude, requestedTolerance);
+            // Two rounded endpoints can shift the measured width by one
+            // coordinate step per axis, even after translation to the origin.
+            const double step = scale.coordinate - std::nextafter(scale.coordinate, 0.0);
+            local.sourceRoundoff = std::min(local.tolerance.evaluation, std::hypot(step, step));
+            return local;
         }
     }
     const double relative = dynamic_cast<const RS_Ellipse*>(&source) != nullptr ? kEllipseRelativeOffsetTolerance
@@ -632,6 +638,12 @@ LC_CurveOffsetOptions makeDirectOptions(const RS_Entity& source, const double di
 LC_CurveOffsetOptions makeOffsetOptions(const RS_Entity& source, const double distanceMagnitude,
                                         const double requestedTolerance) {
     LC_CurveOffsetOptions options = makeDirectOptions(source, distanceMagnitude, requestedTolerance);
+    // A reversed child can prevent capture in the local frame of a distant
+    // drawing. Retry with the same ordered source used by exact trimming.
+    if (const auto* path = dynamic_cast<const RS_Polyline*>(&source); path && !validDirectOptions(options)) {
+        if (const auto ordered = normalizedPolyline(*path))
+            options = makeDirectOptions(*ordered, distanceMagnitude, requestedTolerance);
+    }
     options.mode = LC_CurveOffsetMode::Trimmed;
     return options;
 }
@@ -873,8 +885,11 @@ static LC_CurveOffsetGeometryResult buildBranches(
     // the band trimming decides in, as it does. Asked of the curve itself: a
     // near-circle shrunk by about its radius barely moves anywhere, and the
     // offset could not be proved regular in any number of boxes.
-    if (trimmed &&
-        adapter->shrinksAway(d, options.tolerance.requestedGeometry + options.tolerance.classification)) {
+    // A thin but long inset must not vanish just because the fit is loose.
+    const double collapseBand = polylineAdapter
+        ? std::min(options.tolerance.evaluation, std::max(scale.numericFloor, options.sourceRoundoff))
+        : options.tolerance.requestedGeometry + options.tolerance.classification;
+    if (trimmed && adapter->shrinksAway(d, collapseBand)) {
         result.status = LC_CurveOffsetStatus::Ok;
         return result;
     }

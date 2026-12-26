@@ -181,6 +181,8 @@ struct LC_CurveOffsetOptions {
      * incident to it. The geometry is the same; only the pieces differ.
      */
     bool nodeIntersections{false};
+    /** Rounding already present in polyline vertices before moving to a local frame. */
+    double sourceRoundoff{0.0};
 };
 
 /** Where a piece came from: an interval of one source span, and the distance. */

@@ -78,6 +78,15 @@ bool computeScale(const OffsetSource& source, const double distanceMagnitude, So
 
 bool validDirectOptions(const LC_CurveOffsetOptions& o);
 
+/** Owned, head-to-tail polyline for trimmed setup and exact materialization. */
+std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source);
+
+/** Trimmed offsets as exact line/arc chains. Internal to Modify, with no change to spline output. */
+LC_CurveOffsetMaterializationResult createTrimmedPolylines(const RS_Polyline& source,
+                                                         const LC_CurveOffsetRequest& request,
+                                                         const LC_CurveOffsetOptions& options,
+                                                         const LC_OffsetSourceBudget& budget);
+
 LC_OffsetSideResolution resolveSideImpl(const OffsetSource& source, const RS_Vector& p,
                                         const LC_CurveOffsetTolerances& tolerance);
 
@@ -178,6 +187,7 @@ public:
           m_speedFloor{speedFloor},
           m_next{branchSuccessors(branches)} {
         const double period = source.breaks().back() - source.breaks().front();
+        const auto* polyline = d != 0.0 ? asPolylineSource(source) : nullptr;
         for (size_t b = 0; b < branches.size(); ++b) {
             double shift = 0.0;
             double reached = 0.0;
@@ -226,6 +236,9 @@ public:
                     part.span = p.sourceSpan;
                     part.t0 = p.sourceT0;
                     part.t1 = p.sourceT1;
+                    LC_OffsetSegment arc;
+                    part.shrinkingArc = polyline && polyline->circularOffsetSpan(part.t0, part.t1, 0.0, arc)
+                                        && arc.sweep * d > 0.0;
                     m_parts.push_back(part);
                 }
                 reached = p.sourceT1 + shift;
@@ -323,9 +336,10 @@ public:
         const double a = sourceAt(segment, sa);
         const double b = sourceAt(segment, sb);
         LC_CurveJetBounds c;
-        if (!m_source.boundJet(a, b, c)) {
+        // Only a shrinking arc needs the tighter product bounds near collapse.
+        // Keep ordinary bounds for source intersections and other spans.
+        if (!(part.shrinkingArc ? m_source.boundJetWithProducts(a, b, c) : m_source.boundJet(a, b, c)))
             return false;
-        }
         const LC_Interval speed2 = c.speedSquared();
         if (!speed2.isPositive()) {
             return false;
@@ -358,6 +372,7 @@ private:
     /** What a segment follows: the offset over source parameters t0 to t1, or an arc. */
     struct Part {
         bool arc{false};
+        bool shrinkingArc{false};
         size_t span{0};
         double t0{0.0};
         double t1{0.0};

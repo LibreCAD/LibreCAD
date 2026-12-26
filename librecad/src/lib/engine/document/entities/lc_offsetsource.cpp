@@ -458,46 +458,26 @@ bool segmentsIntersectOnlyAtJoin(const LC_OffsetPolylineData& data,
     RS_Vector otherEnd;
     if (!LC_OffsetSourceDetail::endpoints(data.segments[first], firstStart, firstEnd) ||
         !LC_OffsetSourceDetail::endpoints(data.segments[second], otherStart, otherEnd)) return false;
-    const RS_Vector& shared = sequential ? firstEnd : firstStart;
-    const double geometryScale = std::max({1.0, std::abs(shared.x), std::abs(shared.y),
-        LC_OffsetSourceDetail::segmentScale(data.segments[first]),
-        LC_OffsetSourceDetail::segmentScale(data.segments[second])});
-    const double joinTolerance = 8192.0 * std::numeric_limits<double>::epsilon() * geometryScale;
-    return std::isfinite(joinTolerance) &&
-        std::all_of(intersections.begin(), intersections.end(), [&](const RS_Vector& point) {
-            return std::hypot(point.x - shared.x, point.y - shared.y) <= joinTolerance;
-        });
+    const auto atJoin = [&](const RS_Vector& point, const RS_Vector& shared) {
+        const double geometryScale = std::max({1.0, std::abs(shared.x), std::abs(shared.y),
+            LC_OffsetSourceDetail::segmentScale(data.segments[first]),
+            LC_OffsetSourceDetail::segmentScale(data.segments[second])});
+        const double joinTolerance = 8192.0 * std::numeric_limits<double>::epsilon() * geometryScale;
+        return std::isfinite(joinTolerance) &&
+               std::hypot(point.x - shared.x, point.y - shared.y) <= joinTolerance;
+    };
+    // Two children of a closed polyline are neighbours at both ends. The
+    // overlap checks above still exclude retracing either lines or arcs.
+    return std::all_of(intersections.begin(), intersections.end(), [&](const RS_Vector& point) {
+        return (sequential && atJoin(point, firstEnd)) || (closedSeam && atJoin(point, firstStart));
+    });
 }
 }
 
 namespace LC_OffsetSourceDetail {
-bool hasUnsupportedPolylineProjectionProvenance(
-    const RS_Polyline& polyline) noexcept {
-    static constexpr std::array<std::string_view, 6> unsupportedMarkers{
-        "LibreCAD_POLYLINE_MESH", "LibreCAD_POLYLINE_PFACE",
-        "LibreCAD_MLINE", "LibreCAD_UNDERLAY", "LibreCAD_POLYLINE_3D",
-        "LibreCAD_POLYLINE_OCS"};
-    for (const auto& value : polyline.getDrwExtData()) {
-        if (!value) return true;
-        if (value->code() != 1001) continue;
-        if (value->type() != DRW_Variant::STRING) return true;
-        const std::string_view marker{value->c_str()};
-        for (const std::string_view unsupported : unsupportedMarkers) {
-            if (marker.size() != unsupported.size()) continue;
-            const bool equalIgnoringCase = std::equal(
-                marker.begin(), marker.end(), unsupported.begin(),
-                [](unsigned char lhs, unsigned char rhs) {
-                    return std::tolower(lhs) == std::tolower(rhs);
-                });
-            if (equalIgnoringCase) return true;
-        }
-    }
-    return false;
-}
-
-bool hasUnsupportedProjectionProvenance(const RS_Entity& entity) noexcept {
-    static constexpr std::array<std::string_view, 2> markers{
-        "LibreCAD_CONIC_OCS", "LibreCAD_POLYLINE_OCS"};
+template<std::size_t N>
+static bool hasProjectionMarker(const RS_Entity& entity,
+                                const std::array<std::string_view, N>& markers) noexcept {
     for (const auto& value : entity.getDrwExtData()) {
         if (!value) return true;
         if (value->code() != 1001) continue;
@@ -512,6 +492,25 @@ bool hasUnsupportedProjectionProvenance(const RS_Entity& entity) noexcept {
                            }))
                 return true;
         }
+    }
+    return false;
+}
+
+bool hasUnsupportedProjectionProvenance(const RS_Entity& entity) noexcept {
+    static constexpr std::array<std::string_view, 2> markers{
+        "LibreCAD_CONIC_OCS", "LibreCAD_POLYLINE_OCS"};
+    return hasProjectionMarker(entity, markers);
+}
+
+bool hasUnsupportedPolylineProjectionProvenance(const RS_Polyline& polyline) noexcept {
+    static constexpr std::array<std::string_view, 6> markers{
+        "LibreCAD_POLYLINE_MESH", "LibreCAD_POLYLINE_PFACE",
+        "LibreCAD_MLINE", "LibreCAD_UNDERLAY", "LibreCAD_POLYLINE_3D",
+        "LibreCAD_POLYLINE_OCS"};
+    if (hasProjectionMarker(polyline, markers)) return true;
+    // Capturing or reorienting a child copies only its geometry, losing its XData.
+    for (const auto* child : polyline) {
+        if (!child || hasUnsupportedProjectionProvenance(*child)) return true;
     }
     return false;
 }
