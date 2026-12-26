@@ -1512,6 +1512,9 @@ TEST_CASE("Area Produce binds two closed ordinary contours to one uncached engin
         CHECK_FALSE(Reply::encode(producedReply(r, bad), r));
         CHECK_FALSE(Reply::decode(changed, r));
     };
+    op.distance = 0;
+    reject(d, wire);
+    op.distance = .25;
     --op.limits.maxDeepEntitiesPerRequest;
     reject(d, wire);
     ++op.limits.maxDeepEntitiesPerRequest;
@@ -1532,6 +1535,13 @@ TEST_CASE("Area Produce binds two closed ordinary contours to one uncached engin
     std::get<RS_SplineData>(bad.outputs[0]).controlPoints.back().x = 2;
     reject(bad, patched(wire, {4, 5, 0, 1, 0, 4, 0}, 2.0));
     bad = d;
+    for (const auto& retraced : {cache({{1, 0}, {3, 0}, {1, 0}}),
+                                 cache({{1, 0}, {2, 1}, {3, 2}, {2, 1}, {1, 0}})}) {
+        bad.outputs[0] = retraced;
+        const auto line = Req::Values::encodeCache(retraced);
+        REQUIRE(line);
+        reject(bad, patched(wire, {4, 5, 0, 1}, *line));
+    }
     bad.outputs[0] = Req::Segment{{0, 0}, {1, 0}};
     reject(bad, patched(wire, {4, 5, 0}, QCborArray{0,
         QCborArray{QCborArray{0.0, 0.0, 0.0, true}, QCborArray{1.0, 0.0, 0.0, true}}}));
@@ -1541,7 +1551,13 @@ TEST_CASE("Area Produce binds two closed ordinary contours to one uncached engin
     s.usage = s.attemptedOutputUsage = {};
     d.copyOutputCounts.clear(); s.copiesMade = 0;
     s.status = s.stoppedBy = LC_OffsetSourceStatus::Vanished;
-    producedRoundtrip(r, d);
+    const auto vanished = producedRoundtrip(r, d);
+    op.distance = RS_TOLERANCE;
+    reject(d, vanished);
+    op.distance = .25;
+    op.limits.maxDeepEntitiesPerRequest = 0;
+    reject(d, vanished);
+    op.limits.maxDeepEntitiesPerRequest = 64;
     s.cacheEngineRuns = s.intersectionPairAllowance = s.sampleUnits = 0;
     CHECK_FALSE(Reply::encode(producedReply(r, d), r));
     s.resolvedSide.reset(); s.stoppedBy = LC_OffsetSourceStatus::Succeeded;
@@ -1560,6 +1576,10 @@ TEST_CASE("Produced receipts retain pointer-free diagnostics grouping and succes
     d.source.stoppedBy = LC_OffsetSourceStatus::Vanished; d.source.engineStatus = Status::Ok;
     producedRoundtrip(r, d);
     const auto wire = producedRoundtrip(r, d);
+    auto overflow = r;
+    std::get<Req::Produce>(overflow.operation).distance = std::numeric_limits<double>::max();
+    CHECK_FALSE(Reply::encode(producedReply(overflow, d), overflow));
+    CHECK_FALSE(Reply::decode(wire, overflow));
     CHECK(wire.at(0).toInteger() == 11); CHECK(wire.at(2).toInteger() == 5);
     REQUIRE(wire.at(4).toArray().size() == 6);
     REQUIRE(wire.at(4).toArray().at(0).toArray().size() == 19);

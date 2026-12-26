@@ -555,6 +555,10 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
     if (!usage(s.attemptedOutputUsage, attempted) ||
         (!s.attemptedDeepCountComplete && !s.attemptedOutputUsage.outputEntities)) return false;
     const bool success = s.status == LC_OffsetSourceStatus::Succeeded;
+    // The kernel rejects the whole series before attempting the first copy.
+    if ((success || s.status == LC_OffsetSourceStatus::Vanished) &&
+        (!isValidOffsetBudget(cap) || std::abs(op.distance) <= RS_TOLERANCE ||
+         !std::isfinite(op.copies * op.distance))) return false;
     if (success) {
         const auto completedOrStopped = std::size_t(s.copiesMade) + (s.copiesMade < op.copies ? 1 : 0);
         if (legacy) {
@@ -761,8 +765,17 @@ bool closedAreaCache(const RS_SplineData& data) {
     // chainEntity splits one Bezier at its midpoint and uses that same point
     // at both ends of the clamped spline. A periodic flag cannot seal a gap.
     const auto& p = data.controlPoints;
-    return !data.m_periodicFlag && !data.m_closedFlag && !data.fitTangentsConstrained && !p.empty() &&
-        p.front().x == p.back().x && p.front().y == p.back().y;
+    if (data.m_periodicFlag || data.m_closedFlag || data.fitTangentsConstrained || p.size() < 4) return false;
+    const auto atStart = [&](const RS_Vector& q) { return q.x == p.front().x && q.y == p.front().y; };
+    if (!atStart(p.back())) return false;
+    // A point or a line traced in both directions cannot bound a filled region.
+    const auto next = std::find_if_not(p.begin() + 1, p.end(), atStart);
+    if (next == p.end()) return false;
+    const auto axis = *next - p.front();
+    return std::any_of(next + 1, p.end(), [&](const RS_Vector& q) {
+        const double cross = axis.crossP(q - p.front()).z;
+        return std::isfinite(cross) && cross != 0;
+    });
 }
 bool produced(const Produced& d, const Req::Produce& op, const ReuseAdmission* reused = nullptr) {
     if (!productionHeader(d, op, d.copyOutputCounts.size(), d.keptPlain.size(), d.rebases.size(), d.outputs.size(), reused)) return false;
