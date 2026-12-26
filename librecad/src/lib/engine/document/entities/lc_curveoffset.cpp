@@ -98,6 +98,7 @@ bool validDirectOptions(const LC_CurveOffsetOptions& o) {
            isPositiveFinite(t.evaluation) && isPositiveFinite(t.fit) && isPositiveFinite(t.nodeMerge) &&
            isPositiveFinite(t.parameter) && isPositiveFinite(t.rootResidual) &&
            isPositiveFinite(t.classification) && isPositiveFinite(o.angleTolerance) && o.angleTolerance < M_PI &&
+           o.sourceRoundoff >= 0.0 && o.sourceRoundoff <= t.evaluation &&
            o.maxSubdivisionDepth > 0 && o.maxSamples > 0 && o.maxOutputBranches > 0 && o.maxIntersectionPairs > 0 &&
            o.maxDistanceMapBoxes > 0 && o.maxArrangementEdges > 0 && o.maxArrangementFaces > 0;
 }
@@ -556,7 +557,10 @@ LC_CurveOffsetOptions makeDirectOptions(const RS_Entity& source, const double di
             if (localPolyline == nullptr || !isFinite(polyline->getStartpoint())) return {};
             localPolyline->move({-polyline->getStartpoint().x, -polyline->getStartpoint().y});
             auto local = makeDirectOptions(*localPolyline, distanceMagnitude, requestedTolerance);
-            local.sourceRoundoff = 2.0 * g_eps * scale.coordinate;
+            // Two rounded endpoints can shift the measured width by one
+            // coordinate step per axis, even after translation to the origin.
+            const double step = scale.coordinate - std::nextafter(scale.coordinate, 0.0);
+            local.sourceRoundoff = std::min(local.tolerance.evaluation, std::hypot(step, step));
             return local;
         }
     }

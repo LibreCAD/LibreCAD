@@ -52,7 +52,7 @@ TEST_CASE("Polyline parameters cannot lose a child or an interior arc break", "[
 TEST_CASE("A convex inset collapses consistently across drawing frames and subdivisions",
           "[curve-offset][trim][polyline][exact]") {
     const auto origin = GENERATE(RS_Vector{0, 0}, RS_Vector{1e9, 1e9});
-    const double angle = GENERATE(0.0, .37);
+    const double angle = GENERATE(0.0, .37, 1.1066);
     CAPTURE(origin, angle);
     RS_Polyline ring;
     const auto add = [&](RS_Vector p, double bulge = 0) { ring.addVertex(origin + p.rotated(angle), bulge); };
@@ -81,8 +81,8 @@ TEST_CASE("A convex inset collapses consistently across drawing frames and subdi
 
 TEST_CASE("A tiny edge or a loose fit must not erase a long inset", "[curve-offset][trim][polyline][exact]") {
     RS_Polyline ring;
-    ring.addVertex({0, 0});
     const double d = GENERATE(1.0, 1.9999999);
+    ring.addVertex({0, 0});
     if (d == 1.0) ring.addVertex({5e-11, 0});
     ring.addVertex({10, 0});
     ring.addVertex({10, 4});
@@ -90,6 +90,7 @@ TEST_CASE("A tiny edge or a loose fit must not erase a long inset", "[curve-offs
     ring.setClosed(true);
     ring.endPolyline();
     REQUIRE(ring.count() == (d == 1.0 ? 5 : 4));
+    if (d > 1.0 && GENERATE(false, true)) ring.move({1e9, 1e9});
     const auto source = LC_CurveOffsetInternal::makeSource(ring);
     REQUIRE(source);
     LC_CurveJet jet;

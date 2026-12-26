@@ -108,6 +108,12 @@ private:
     std::vector<RS_Vector> m_hull;
 };
 
+// RS_Vector division leaves very short vectors unchanged. These segments
+// already have a finite, positive length and need a unit tangent at any scale.
+RS_Vector unitDirection(const RS_Vector& delta, double length) {
+    return {delta.x / length, delta.y / length, delta.z / length};
+}
+
 class LineSource final : public OffsetSource {
 public:
     static std::unique_ptr<OffsetSource> make(const RS_Line& line) {
@@ -120,7 +126,7 @@ public:
 
     explicit LineSource(const RS_LineData& data)
         : m_start{data.startpoint}, m_end{data.endpoint},
-          m_length{m_start.distanceTo(m_end)}, m_direction{(m_end - m_start) * (1.0 / m_length)},
+          m_length{m_start.distanceTo(m_end)}, m_direction{unitDirection(m_end - m_start, m_length)},
           m_breaks{0.0, m_length}, m_hull{m_start, m_end} {}
 
     bool closed() const override { return false; }
@@ -627,46 +633,14 @@ public:
         if (!local) { out = LC_CurveJet{}; return false; }
         return piece.source->jet(*local, side, out);
     }
-    bool boundJet(const double a, const double b, LC_CurveJetBounds& out) const override {
-        const auto index = pieceAt(a + (b - a) * .5, LC_CurveEvaluationSide::Interior);
-        if (!index) { out = LC_CurveJetBounds{}; return false; }
-        const auto& piece = m_pieces[*index];
-        const auto start = localParameter(piece, a);
-        const auto end = localParameter(piece, b);
-        if (!start || !end || *start > *end) {
-            out = LC_CurveJetBounds{};
-            return false;
-        }
-        // On a shrinking circle the normal motion almost cancels the source
-        // motion. Bound speed and curvature together even during noding.
-        if (piece.hasPrimitive && piece.primitive.arc)
-            return piece.source->boundJetWithProducts(*start, *end, out);
-        return piece.source->boundJet(*start, *end, out);
+    bool boundJet(double a, double b, LC_CurveJetBounds& out) const override {
+        return boundPiece(a, b, out, &OffsetSource::boundJet);
     }
-    bool boundJetWithProducts(const double a, const double b, LC_CurveJetBounds& out) const override {
-        const auto index = pieceAt(a + (b - a) * .5, LC_CurveEvaluationSide::Interior);
-        if (!index) { out = LC_CurveJetBounds{}; return false; }
-        const auto& piece = m_pieces[*index];
-        const auto start = localParameter(piece, a);
-        const auto end = localParameter(piece, b);
-        if (!start || !end || *start > *end) {
-            out = LC_CurveJetBounds{};
-            return false;
-        }
-        return piece.source->boundJetWithProducts(*start, *end, out);
+    bool boundJetWithProducts(double a, double b, LC_CurveJetBounds& out) const override {
+        return boundPiece(a, b, out, &OffsetSource::boundJetWithProducts);
     }
-    bool boundJetForCusp(const double a, const double b, const double signedDistance,
-                         LC_CurveJetBounds& out) const override {
-        const auto index = pieceAt(a + (b - a) * .5, LC_CurveEvaluationSide::Interior);
-        if (!index) { out = LC_CurveJetBounds{}; return false; }
-        const auto& piece = m_pieces[*index];
-        const auto start = localParameter(piece, a);
-        const auto end = localParameter(piece, b);
-        if (!start || !end || *start > *end) {
-            out = LC_CurveJetBounds{};
-            return false;
-        }
-        return piece.source->boundJetForCusp(*start, *end, signedDistance, out);
+    bool boundJetForCusp(double a, double b, double distance, LC_CurveJetBounds& out) const override {
+        return boundPiece(a, b, out, &OffsetSource::boundJetForCusp, distance);
     }
     const std::vector<RS_Vector>& hull() const override { return m_hull; }
     bool straightSegment(RS_Vector& start, RS_Vector& end) const override {
@@ -775,12 +749,15 @@ public:
         }
 
         // A convex inset cannot enclose any area once a containing strip
-        // is at most two radii wide. Work in the first edge's frame so a
-        // rotated rectangle has the same limit. Reject multiply wound paths.
+        // is at most two radii wide. Use the longest edge to limit the
+        // angular error of short subdivisions in a distant drawing.
         std::vector<RS_Vector> vertices;
         if (!straightVertices(vertices)) return false;
-        const RS_Vector edge = vertices[1] - vertices[0];
-        const RS_Vector axis = edge * (1.0 / edge.magnitude());
+        const auto longest = std::max_element(m_pieces.begin(), m_pieces.end(),
+            [](const auto& a, const auto& b) { return a.span < b.span; });
+        RS_Vector start, end;
+        if (!longest->source->straightSegment(start, end)) return false;
+        const RS_Vector axis = unitDirection(end - start, longest->span);
         const double limit = 2.0 * std::abs(d) + band;
         RS_Vector lo{0, 0}, hi{0, 0};
         for (const auto& p : vertices) {
@@ -817,6 +794,17 @@ private:
         bool hasPrimitive;
     };
     explicit PolylineSource(const bool closed) : m_closed{closed} {}
+
+    template<typename Query, typename... Args>
+    bool boundPiece(double a, double b, LC_CurveJetBounds& out, Query query, Args... args) const {
+        out = {};
+        const auto index = pieceAt(a + (b - a) * .5, LC_CurveEvaluationSide::Interior);
+        if (!index) return false;
+        const auto& piece = m_pieces[*index];
+        const auto lo = localParameter(piece, a);
+        const auto hi = localParameter(piece, b);
+        return lo && hi && *lo <= *hi && ((*piece.source).*query)(*lo, *hi, args..., out);
+    }
 
     static std::optional<double> localParameter(const Piece& piece, const double parameter) {
         const auto& breaks = piece.source->breaks();

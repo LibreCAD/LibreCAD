@@ -1229,14 +1229,19 @@ LC_CurveOffsetMaterializationResult trimPolyline(
 
 } // namespace
 
-TEST_CASE("A reversed child is oriented read-only for both exact offsets of an open corner",
+TEST_CASE("Exact trimming orients reversed corner children read-only in either drawing frame",
           "[curve-offset][trim][polyline][exact]") {
+    const auto origin = GENERATE(RS_Vector{0, 0}, RS_Vector{1e9, 1e9});
+    const bool reverseFirst = GENERATE(false, true);
+    CAPTURE(origin, reverseFirst);
+    const auto point = [&](double x, double y) { return origin + RS_Vector{x, y}; };
     RS_Polyline source;
-    source.addVertex({0, 0});
-    source.addVertex({10, 0});
-    source.addVertex({10, 10});
+    source.addVertex(point(0, 0));
+    source.addVertex(point(10, 0));
+    source.addVertex(point(10, 10));
     source.endPolyline();
     REQUIRE(source.count() == 2);
+    if (reverseFirst) source.entityAt(0)->revertDirection();
     source.entityAt(1)->revertDirection();
     for (const bool outer : {false, true}) {
         CAPTURE(outer);
@@ -1251,41 +1256,27 @@ TEST_CASE("A reversed child is oriented read-only for both exact offsets of an o
         REQUIRE(segments.size() == (outer ? 3 : 2));
         CHECK_FALSE(segments.front().arc);
         CHECK_FALSE(segments.back().arc);
-        CHECK(segments.front().a.distanceTo({0, outer ? -1.0 : 1.0}) < 1e-8);
-        CHECK(segments.back().b.distanceTo({outer ? 11.0 : 9.0, 10}) < 1e-8);
+        CHECK(offset->getStartpoint() == point(0, outer ? -1 : 1));
+        CHECK(offset->getEndpoint() == point(outer ? 11 : 9, 10));
+        CHECK(segments.front().a.distanceTo(offset->getStartpoint()) < 1e-8);
+        CHECK(segments.back().b.distanceTo(offset->getEndpoint()) < 1e-8);
         CHECK(segments.front().b.distanceTo(segments[1].a) < 1e-8);
         if (outer) {
             const auto& join = segments[1];
             REQUIRE(join.arc);
-            CHECK(join.a.distanceTo({10, -1}) < 1e-8);
-            CHECK(join.b.distanceTo({11, 0}) < 1e-8);
+            CHECK(join.a.distanceTo(point(10, -1)) < 1e-8);
+            CHECK(join.b.distanceTo(point(11, 0)) < 1e-8);
             CHECK(join.b.distanceTo(segments.back().a) < 1e-8);
-            CHECK(join.centre.distanceTo({10, 0}) < 1e-8);
+            CHECK(join.centre.distanceTo(point(10, 0)) < 1e-8);
             CHECK(join.radius == Approx(1.0));
             CHECK(join.sweep == Approx(M_PI_2));
         } else {
-            CHECK(segments[1].a.distanceTo({9, 1}) < 1e-8);
+            CHECK(segments[1].a.distanceTo(point(9, 1)) < 1e-8);
         }
-        CHECK(source.entityAt(1)->getStartpoint().distanceTo({10, 10}) == 0.0);
-        CHECK(source.entityAt(1)->getEndpoint().distanceTo({10, 0}) == 0.0);
+        CHECK(source.entityAt(0)->getStartpoint() == point(reverseFirst ? 10 : 0, 0));
+        CHECK(source.entityAt(1)->getStartpoint().distanceTo(point(10, 10)) == 0.0);
+        CHECK(source.entityAt(1)->getEndpoint().distanceTo(point(10, 0)) == 0.0);
     }
-}
-
-TEST_CASE("A reversed child at a distant origin uses local tolerances",
-          "[curve-offset][trim][polyline][exact]") {
-    RS_Polyline source;
-    const RS_Vector origin{1e9, 1e9};
-    for (auto p : std::array<RS_Vector, 3>{{{0, 0}, {10, 0}, {10, 10}}}) source.addVertex(origin + p);
-    source.endPolyline();
-    source.entityAt(1)->revertDirection();
-    const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 1.0);
-    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
-    REQUIRE(result.entities.size() == 1);
-    const auto* inset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
-    REQUIRE(inset);
-    CHECK(inset->getStartpoint() == origin + RS_Vector{0, 1});
-    CHECK(inset->getEndpoint() == origin + RS_Vector{9, 10});
-    CHECK(source.entityAt(1)->getStartpoint() == origin + RS_Vector{10, 10});
     const auto invalid = trimPolyline(source, static_cast<LC_CurveOffsetSide>(-1), 1.0);
     CHECK(invalid.status == LC_CurveOffsetStatus::InvalidRequest);
     CHECK(invalid.entities.empty());
