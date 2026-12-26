@@ -36,7 +36,6 @@
 #include <QKeyEvent>
 #include <QTimer>
 
-#include "lc_actioninfomessagebuilder.h"
 #include "lc_curveoffset.h"
 #include "lc_offset_options_filler.h"
 #include "lc_offset_options_widget.h"
@@ -184,13 +183,18 @@ void LC_ActionModifyOffset::setOffsetMode(LC_OffsetMode mode) {
 
     // Replay only an existing hover, never a pending click or initial panel population.
     const bool refresh = m_selectionComplete && !isCommitting() &&
+        (getStatus() != SetPosition || m_offsetData->sideFallback.valid) &&
         (isPreparing() || (m_hasPreview && m_offsetData->coord.valid));
     cancelPreparation();
     clearPreviewSources();
     m_workerReport.reset();
     if (refresh && currentContext()) {
         const QPointer<LC_ActionModifyOffset> alive(this);
+        const auto serial = m_serial;
         deletePreview();
+        // Refresh the snap text too. Otherwise the old refusal stays beside the new contour.
+        if (isInfoCursorForModificationEnabled()) drawInfoCursor();
+        if (!alive || serial != m_serial || !currentContext()) return;
         previewOffset();
         if (alive && currentContext()) drawPreview();
     }
@@ -573,36 +577,23 @@ void LC_ActionModifyOffset::finish() {
     else { m_finished = true; setFinished(); }
 }
 
+void LC_ActionModifyOffset::updateSecondPoint(const RS_Vector& point) {
+    m_offsetData->coord = m_referencePoint;
+    m_offsetData->sideFallback = point;
+    if (!m_distanceIsFixed) m_offsetData->distance = (point - m_referencePoint).magnitude();
+}
+
 void LC_ActionModifyOffset::onMouseMoveEventSelected(const int status, const LC_MouseEvent* e) {
     if (!currentContext() || isCommitting()) return;
-    const RS_Vector mouse = e->snapPoint;
-    switch (status){
-        case SetReferencePoint:{
-            m_offsetData->coord = getRelZeroAwarePoint(e, mouse);
-            m_offsetData->sideFallback = RS_Vector(false);
-            previewOffset();
-            break;
-        }
-        case SetPosition:{
-            m_offsetData->coord = m_referencePoint;
-            m_offsetData->sideFallback = mouse; // for a reference point on the curve
-            const RS_Vector offset = mouse - m_referencePoint;
-            if (!m_distanceIsFixed){
-                m_offsetData->distance = offset.magnitude();
-            }
-            const QPointer<LC_ActionModifyOffset> alive(this);
-            previewOffset();
-            if (!alive || !currentContext()) return;
-            if (isInfoCursorForModificationEnabled()){
-                msg(tr("Offset"))
-                    .linear(tr("Distance:"), m_offsetData->distance)
-                    .toInfoCursorZone2(false);
-            }
-            break;
-        }
-        default:
-            break;
+    if (status == SetReferencePoint) {
+        m_offsetData->coord = getRelZeroAwarePoint(e, e->snapPoint);
+        m_offsetData->sideFallback = RS_Vector(false);
+    } else if (status == SetPosition) {
+        updateSecondPoint(e->snapPoint);
+    } else {
+        return;
     }
+    previewOffset();
 }
 
 bool LC_ActionModifyOffset::doUpdateDistanceByInteractiveInput(const QString& tag, const double distance) {
@@ -647,22 +638,23 @@ void LC_ActionModifyOffset::onMouseLeftButtonReleaseSelected(const int status, c
             m_referencePoint = getRelZeroAwarePoint(e, e->snapPoint);
             m_offsetData->coord = m_referencePoint;
             m_offsetData->sideFallback = RS_Vector(false);
-            if (!m_distanceIsFixed){
+            if (m_distanceIsFixed) {
+                trigger();
+            } else {
+                // Retire the first hover before a policy change can replay it as a second point.
+                cancelPreparation();
+                deletePreview();
                 addSnappedPointToVisualSnap(m_referencePoint);
                 moveRelativeZero(m_referencePoint);
-            }
-            if (m_distanceIsFixed){
-                trigger();
-            }
-            else{
-              setStatus(SetPosition);
+                setStatus(SetPosition);
             }
             break;
         }
         case SetPosition:{
-           m_offsetData->sideFallback = e->snapPoint; // where the last move put it, unless there was none
-           trigger();
-           break;
+            // The release can snap somewhere different from the last hover, or arrive without one.
+            updateSecondPoint(e->snapPoint);
+            trigger();
+            break;
         }
         default:
             break;

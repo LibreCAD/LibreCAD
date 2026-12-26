@@ -134,6 +134,7 @@ private:
     bool isCommitting() const;
     bool currentContext() const;
     bool selectionNeedsWorker() const;
+    void updateSecondPoint(const RS_Vector& point);
     bool refreshPreviewSources();
     void clearPreviewSources();
     void previewOffset();

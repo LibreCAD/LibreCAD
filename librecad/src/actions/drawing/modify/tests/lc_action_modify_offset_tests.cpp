@@ -1488,6 +1488,23 @@ TEST_CASE("Area sends the dumbbell to the worker for both preview and commit wit
     CHECK(f.liveCount(RS2::EntitySpline) == 2);
 }
 
+TEST_CASE("A new offset mode replaces the previous refusal beside the preview",
+          "[lc-offsetcurve][creation-worker][area][gui]") {
+    OffsetFixture f;
+    auto* prefs = f.m_view.getInfoCursorOverlayPreferences();
+    prefs->enabled = prefs->showEntityInfoOnModification = true;
+    auto* line = f.add(new RS_Line(&f.m_graphic, RS_LineData{{0, 0}, {4, 0}}));
+    f.select({line});
+    f.start(.5, true);
+    f.m_action->setOffsetMode(LC_OffsetMode::Area);
+    f.hoverAt(1, 1);
+    const auto& info = f.m_action->m_infoCursorOverlayData->getZone2();
+    REQUIRE(info.contains("Area requires"));
+    f.m_action->setOffsetMode(LC_OffsetMode::Curve);
+    CHECK(f.previewCount(RS2::EntityLine) == 1);
+    CHECK_FALSE(info.contains("Area requires"));
+}
+
 TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-offsetcurve][creation-worker][area][gui]") {
     OffsetFixture f;
     auto* source = addPolyline(f, {{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5}, {8, 0}, {12, 0},
@@ -1521,13 +1538,24 @@ TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-off
     }
     SECTION("second click picks the inside from a boundary reference") {
         f.m_action->setDistanceFixed(false);
+        f.m_action->setDistance(.2); // A stale distance leaves the neck intact.
+        f.hoverAt(1, 2);
+        REQUIRE(f.previewCount(RS2::EntitySpline) == 1);
         f.submit(false, {0, 2});
         REQUIRE(f.m_action->getStatus() == OffsetProbe::SetPosition);
+        CHECK(f.previewCount(RS2::EntitySpline) == 0);
+        f.m_action->setFillRule(LC_CurveFillRule::EvenOdd);
+        CHECK_FALSE(f.m_action->isPreparing());
         current = false;
         f.m_action->setUseCurrentLayer(false);
         f.m_action->setUseCurrentAttributes(false);
         double x = .6;
-        SECTION("computed distance") {}
+        SECTION("no intervening mouse move") {}
+        SECTION("release differs from pending hover") {
+            const auto hover = eventAt(.3, 2);
+            f.m_action->onMouseMoveEventSelected(OffsetProbe::SetPosition, &hover);
+            REQUIRE(f.m_action->isPreparing());
+        }
         SECTION("typed override") {
             REQUIRE(f.m_action->doProcessCommand(OffsetProbe::SetPosition, QStringLiteral("0.6")));
             x = 1.2;
