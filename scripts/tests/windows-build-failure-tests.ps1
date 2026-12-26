@@ -30,7 +30,7 @@ class BuildTool {
                 Rename-Item ..\mingw32-make.exe nmake.exe
             }
             $expected = @()
-            foreach ($stage in 'librecad.pro', 'clean', 'release') {
+            foreach ($stage in 'librecad.pro', 'clean', 'release', '--release') {
                 $expected += $stage
                 Remove-Item ..\calls.txt -ErrorAction SilentlyContinue
                 # Use a batch caller like the Actions cmd shell and check its exit code.

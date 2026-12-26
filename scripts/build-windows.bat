@@ -7,8 +7,10 @@ pushd ..
 
 rem Plugins build after LibreCAD.exe. Stop on failure even if the executable exists.
 rem Detect if MSVC environment is active (cl.exe available)
+set "LC_MSVC="
 where cl >nul 2>nul
 if %errorlevel% equ 0 (
+    set "LC_MSVC=1"
     echo Building with MSVC
     qmake.exe librecad.pro -r CONFIG+=release || (popd & exit /b 1)
     if not _%1==_NoClean (
@@ -39,7 +41,7 @@ for %%f in (librecad\ts\*.ts plugins\ts\*.ts) do (
 )
 rem lrelease.exe librecad\ts\*.ts -qm windows\ts\
 echo windepolyqt: Current directory is: %CD%
-windeployqt.exe --release windows\LibreCAD.exe librecad\ts --verbose 2 --force
+windeployqt.exe --release windows\LibreCAD.exe librecad\ts --verbose 2 --force || (popd & exit /b 1)
 dir windows\translations
 copy windows\translations\* librecad\ts\
 dir librecad\ts\
@@ -139,9 +141,15 @@ if /I "%LC_EXE_ARCH%"=="AMD64" (
     exit /b 1
 )
 
+rem The Qt deployment can include only the VC installer. Stage the actual
+rem runtime for the target executable before NSIS snapshots the directory.
+if defined LC_MSVC (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "..\copy-vc-runtime.ps1" -Architecture "%LC_EXE_ARCH%" -Destination "..\..\windows" || (popd & exit /b 1)
+)
+
 rem Pass the extracted SCMREVISION to NSIS
         echo "SCMREVISION=%SCMREVISION%"
 set NSIS_FLAGS=%NSIS_FLAGS% /DSCMREVISION="!SCMREVISION!" /DVIProductVersion="!VIProductVersion!"
 
-makensis.exe %NSIS_FLAGS% %LC_NSIS_FILE%
+makensis.exe %NSIS_FLAGS% %LC_NSIS_FILE% || (popd & exit /b 1)
 popd

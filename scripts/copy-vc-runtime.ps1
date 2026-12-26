@@ -4,9 +4,8 @@
 # installer is self-contained on machines without the VC++ redistributable.
 #
 # Why this exists:
-#   windeployqt6.exe --compiler-runtime on Qt 6.x for MSVC only copies the
-#   vc_redist.<arch>.exe installer (when present beside Qt's binaries), not the
-#   individual DLLs. VCRUNTIME140_1.dll (VS 2019 16.5+, __CxxFrameHandler4) is
+#   windeployqt for MSVC can copy vc_redist.<arch>.exe without the DLLs.
+#   VCRUNTIME140_1.dll (VS 2019 16.5+, __CxxFrameHandler4) is
 #   not part of stock Windows 10 / Server 2019, so without this step LibreCAD
 #   fails to start on fresh systems.
 #
@@ -85,9 +84,11 @@ if (-not (Test-Path $Destination)) {
 }
 
 $dlls = Get-ChildItem -Path $crtDir -Filter *.dll -File
-if ($dlls.Count -eq 0) {
-    Write-Error "[copy-vc-runtime] No DLLs found in $crtDir"
-    exit 1
+# Check the selected redist itself so stale deployment files cannot mask a missing DLL.
+$required = @('vcruntime140.dll', 'msvcp140.dll', 'msvcp140_1.dll')
+if ($Architecture -eq 'AMD64') { $required += 'vcruntime140_1.dll' }
+foreach ($name in $required) {
+    if ($dlls.Name -notcontains $name) { throw "Missing $name in $crtDir" }
 }
 
 foreach ($dll in $dlls) {
