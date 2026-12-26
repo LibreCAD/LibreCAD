@@ -23,14 +23,14 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-12-15 · [Issue #2961][issue] · [PR #3193][pr] → `master`
+Updated 2026-12-21 · [Issue #2961][issue] · [PR #3193][pr] merged into `master` as [`947d61617`][merged]
 
 An ellipse offset should be editable by changing its distance or source without
 selecting a dense array of spline control points. Verify this from the Offset
 action through one undo/redo and a DXF **and** DWG save/reopen. Check the
 ordinary geometry separately whenever native editing is unavailable.
 
-[Next work](#execution-order) · [Open milestones](#milestone-checklist-and-commit-boundaries) ·
+[DXF and DWG](#dxf-and-dwg-support) · [Next work](#execution-order) · [Open milestones](#milestone-checklist-and-commit-boundaries) ·
 [Preview and import](#preview-publication-and-import-follow-up) ·
 [File sizes and duplication](#file-sizes-and-duplication) ·
 [Reproduction](#focused-verification) · [Prior evidence](#54-historical-candidate-evidence)
@@ -38,30 +38,37 @@ ordinary geometry separately whenever native editing is unavailable.
 ## Candidate status
 
 **26/63 milestones (41.3%) and 7/21 gates (33.3%) have recorded evidence.**
-37 milestones in 14 gates remain open. The PR is out of draft. Approval,
-final build evidence and product acceptance remain outstanding. Mergeability,
-automated checks and human review are separate checks on the live PR.
+37 milestones in 14 gates remain open. The editable Offset action and native
+worker landed in [#3193][pr]. [#2961][issue] remains open. For the ellipse
+walkthrough, resolve the D0 grip and snap policy and record the [packaged
+interaction][interactive] under U2.
 
-| Revision | Evidence | Limits |
-| --- | --- | --- |
-| [`0e10923d9`][published] through #3370 | 25 successful checks and five skips, including results from [DWG/DXF](https://github.com/LibreCAD/LibreCAD/actions/runs/49423661473) and [continuous build](https://github.com/LibreCAD/LibreCAD/actions/runs/49423661475). Local Release passed 30 worker-client CTests and four filter CTests. | Previous head only. Preserve each skip reason when selecting final lanes. |
-| [`5459d9fc5`][source] through [#3371](https://github.com/LibreCAD/LibreCAD/pull/3371) | Merged `master` `99aac5b08`. Both CSV plugin files match upstream. The plugin built and [focused verification](#focused-verification) passed on macOS arm64. | The stricter Catch2 probe below still reports empty sections. Recheck hosted jobs on the published tip. |
+Use [`947d61617`][merged] as the baseline for follow-up work. All eight PR
+workflows and both push workflows passed on the [final branch head][published].
+The [merge record][receipt] separates those results from the squash on
+`master`. Final build qualification, independent CAD checks and human
+review of the release candidate still need their own evidence.
 
 Keep the [machine-readable inventory][inventory] separate from this plan.
 The local runner reads the fixture by default. For qualification, pin the
 fixture and its digest with `LC_OFFSET_ROADMAP_SNAPSHOT` and the run manifest.
 
-## Feature coverage at the PR head
+## Feature coverage on master
 
 ### Source families and expected outputs
 
-`LC_OffsetSourceGeometry::SupportedKinds` lists nine typed sources. The standard
-Offset action promotes eligible top-level ellipse results and can repeat an
-existing native offset. New offsets from the other ordinary source families
-remain ordinary geometry. Typed source replacement, native regeneration and
-file admission can use eligible definitions from all nine kinds. Generation
-can return ordinary branches, an empty result, or a refusal, depending on the
-geometry. Native editability requires an admitted, representable cache.
+The standard Offset action can make an eligible top-level ellipse or
+elliptic arc editable. A parallel curve to an ellipse generally needs a
+spline to draw it. With **Editable offset curve** enabled, the user edits
+the offset distance or embedded source instead of the spline controls.
+The option defaults on in the action and remembers the last choice.
+
+Keep two creation paths separate. Direct offsets of other ordinary entities
+produce ordinary geometry. **Update from Source** can replace an existing
+offset's source with any of the nine kinds in `LC_OffsetSourceGeometry::SupportedKinds`.
+The embedded source is a copy. Editing or deleting the picked entity later
+does not change the offset. Geometry, work limits and validation determine
+whether a result stays editable, becomes ordinary geometry or is refused.
 
 | Source kind | Geometry and existing coverage to retain | Rows to check when affected |
 | --- | --- | --- |
@@ -89,61 +96,107 @@ scaled witnesses where the operation or changed code makes them meaningful.
 
 | Workflow | Implemented behavior and code/test entry | Remaining evidence or decision |
 | --- | --- | --- |
-| Create and repeat | `LC_ActionModifyOffset`, `RS_Modification::prepareOffsetSourceImpl` and `lc_offsetcurveagain.cpp`. Fixed or mouse distance, side, copy series, keep/remove original, layer policy and eligible native adoption. `librecad_offset_creation_action_tests` covers the option and commit path. | §4 runs the option in standard and compact controls, shows the ellipse-specific native outcome, and records preview/commit parity, one-step undo/redo, ordinary fallback and a representative mixed batch. |
-| Distance, grips, snaps and transforms | `lc_offsetcurvegrips.cpp`, `lc_offsetcurvesnaps.cpp`, `lc_offsetcurvetransform.cpp` and `librecad_offset_grip_tests`. Native grips follow displayed geometry, including reversed caches and visible corners. `LC_OffsetCurve::prepareThrough` covers the through-point edit path. | §4 resolves D0 placement and checks no-op, refusal and a successful edit on a real viewport. §§2–3 address spline-source geometry where transforms and knot edits can change the underlying locus. |
-| Properties and source choice | `librecad_offset_properties_dialog_tests` and `librecad_offset_properties_sheet_tests`. Source family selection/highlight, staged single and batch edits, and acceptance or refusal with undo behavior. | §4 checks placeholders, keyboard/compact layout, drawing selection, representative family changes and rollback in the packaged app. |
-| Restore Original | `lc_action_offsetcurve_restoreoriginal.cpp` and its registered tests. Restores a fresh entity from the embedded source with an independent undoable insertion. | §4 records restored type, location, attributes and undo/redo followed by Save As and reopen. |
-| Trim and Trim Two | `librecad_offset_trim_tests` for actions and `librecad_offset_source_persistence_tests` for typed sources and saved fragments. Both-operand profiles 19 and 44 are already implemented. | §4 dispositions the old intermittent results and checks plain fragments and atomic undo in the packaged app. §5 reruns invalidated or required candidate rows. |
-| Render and derived operations | `lc_offsetcurve_cached_dispatch_tests.cpp` exercises painter paths, pattern and hatch use of displayed geometry. Output can remain usable as ordinary geometry without an editable definition. | S1–S3 cover their recorded spline cases. Close-knot, hatch topology and tiny closed-polyline reopen remain open. §§4–5 compare actual viewport and exported geometry after shared-path changes. |
-| File and worker interoperability | The app saves supported native carriers when admitted, and ordinary geometry otherwise. The focused source persistence test target, worker request/result/client targets, and independent fixture corpus cover different layers. | §1 covers cross-platform cache selection. §2 covers mixed fit data and persistence. §§4–5 check independent readers, relocation and installed runtime. |
+| Create and repeat | `librecad_offset_creation_action_tests '[gui][offsetcurve][enable]'` covers both controls, saved settings, native and plain output. Repeat can reuse an eligible ellipse definition. A generalized source uses the displayed spline for repeat. | Check fixed and mouse distance, side, copies, keep/remove original, layer, mixed batches and zero distance after repeat. Check preview against commit and one undo/redo. Distinguish a valid generalized source from a stale definition in the fallback message. |
+| Distance, grips and snaps | [Ellipse grips](../librecad/src/lib/engine/document/entities/lc_offsetcurvesnaps.cpp) support distance edits and Through. Generalized sources use spline reference points. The Properties dialog supports their signed distance. | Resolve D0. Compare drag, no-op, refusal, transform, undo and reopen. Check whether a control-point edit invalidates the stored definition. |
+| Properties and source choice | `librecad_offset_properties_dialog_tests`, `librecad_offset_properties_sheet_tests` and `librecad_offset_update_source_tests '[i-update][action]'` exercise source selection and edits. The sheet restricts geometry edits to ellipse definitions. | Compare dialog, sheet, Quick Info and selection filters for valid, stale and undefined sources. Repick an unchanged line and check identity, selection and history. Reverse it as a control. Check single and batch rollback. |
+| Restore Original | [Restore](../librecad/src/actions/drawing/modify/lc_action_offsetcurve_restoreoriginal.cpp) constructs an ordinary ellipse. `librecad_tests '[i-restore][action]'` covers attributes, duplicate suppression and undo. | Verify type, attributes, duplicate handling, undo/redo and the [source change regression](#reproduced-correctness-gaps). |
+| Trim and Trim Two | `librecad_offset_trim_tests` covers actions. `librecad_offset_source_persistence_tests` covers source and fragment persistence. | Verify that trimmed fragments stay ordinary through a second save and conversion. Undo before saving must restore the editable curve. Keep the original Trim observations open until individually resolved. |
+| Render and derived operations | `lc_offsetcurve_cached_dispatch_tests.cpp` covers painter, pattern and hatch use of displayed geometry. | Compare viewport and export after changes to close knots, hatch topology or tiny closed polylines. |
 
-Do not infer feature coverage from worker capability alone. For a changed row,
-record the source kind and variant, user entry point, mode, expected native or
-ordinary output, geometry checks, attribute and undo outcomes, and reopen
-result. Record refusal as an expected outcome only when the documented contract
-calls for it.
+### Reproduced correctness gaps
+
+Local probes on [the merge][merged] exposed two cases outside the tracked
+tests. Keep each regression with its fix.
+
+1. Use **Update from Source** to replace an ellipse with a line. Before
+   saving, **Restore Original** can insert the previous ellipse. Try it both
+   before and after reopen. Refuse unsupported restoration explicitly.
+   Keep the entity count and undo history unchanged. Before saving, Undo
+   must still reverse the source change. Keep successful ellipse restoration
+   as a control.
+2. **Through** accepts a control point outside a disconnected cubic in the
+   worker's raw `CheckThrough` request. Use two unit-weight cubics with
+   knots 0, 1 and 2 each repeated four times. Put the first on the x-axis
+   from 0 to 3 and use (10,5), (11,5), (12,8), (13,5) for the second.
+   Its maximum y is 6⅓. Reject (12,8) at tolerance 0.01 and accept both
+   ends of each span. Check the [endpoint shortcuts](../librecad/src/lib/engine/document/entities/lc_offsetcurve.cpp)
+   against the knot spans. A disconnected join has two independent ends.
+
+### DXF and DWG support
+
+An editable Offset is saved as a standard `SPLINE` plus a LibreCAD definition.
+[The writer](../librecad/src/lib/filters/lc_filterdxfrwentitywriters.cpp)
+stores the curve that other readers can display. The [definition](../librecad/src/lib/filters/lc_offsetcurvexdata.h)
+uses the `LibreCad` application ID and `LC_OFFSET_CURVE` marker in DXF
+extended data (XDATA) or DWG extended entity data (EED). It carries the
+source geometry, distance, side and orientation. Schema 1 describes the
+ellipse basis, schema 2 stores a typed source and schema 3 preserves
+constrained tangents.
+
+| File path | Expected behavior and scope |
+| --- | --- |
+| ASCII DXF R14, R2000, R2004, R2007, R2010, R2013, R2018 | Save and reopen eligible editable offsets. The [format tests](../librecad/src/lib/filters/tests/lc_offsetcurve_matrix_tests.cpp) exercise degree-one and cubic splines, edits and a second save. Binary DXF R14 and R2018 have import fixtures. The application writes ASCII DXF. |
+| DWG R2000, R2004, R2007, R2010, R2013, R2018 | DWG-enabled builds read and write these versions. The same tests cover edited saves and conversion between DXF and DWG. DWG R13 and R14 are input fixtures only. |
+| DXF R12 | Export a plain polyline within tolerance and vertex limits. Reopen as geometry only. An unrepresentable approximation must fail the save. |
+
+[On import](../librecad/src/lib/filters/lc_filterdxfrwoffsetcurves.cpp),
+LibreCAD checks the definition and saved spline together. Missing, ambiguous
+or inconsistent data can leave a readable spline as ordinary geometry.
+Trim fragments are ordinary geometry by design. If a definition cannot
+be encoded safely, export can fail. Check that the destination survives.
+
+**Third-party conversion.** A reader can display the spline without
+understanding LibreCAD's definition. Saving with that reader can strip the
+definition or change the spline enough to prevent native editing. In a
+[local ODA conversion check](offset_curve_2961_completed_gates.md#offset-feature-review),
+a full ellipse, an elliptic arc and 12 short arcs all allowed a distance
+edit after conversion. In six separate drawings with nine schema 2 sources
+each, all nine definitions survived but only four per drawing reopened as
+native offsets. Changes in spline flags and control coordinates explained
+the fallbacks in these files.
+
+For #2961, save separate R2018 DXF and DWG copies, close and reopen each,
+change Distance in Properties, undo and redo. Save again and verify the
+edited distance after reopening. Repeat after a third-party Save As.
+Record the entity type and successful edit separately from shape, direction,
+layer and pen. Keep an editable master copy before converting to R12 or
+passing through another CAD application.
 
 ## Execution order
 
-Start by reducing the failing input on the current head. Land a fix with its
-regression only if the control fails there. If it already passes, identify
+Start from the latest `master`. Minimize the failing input and land a fix
+with its regression only if the control fails there. If it already passes, identify
 the covering test and missing boundary before adding code. Record decisions
 in parallel with characterization. Keep a cleanup separate from a behavior
 change and run the same selectors before and after it.
 
 | Order | First reviewable change or decision | Exit before moving on |
 | --- | --- | --- |
-| 1. Spline correctness | Pair a close but representable knot span with an unrepresentable interior. Trace import, clamping and evaluation on both. | Preserve one-sided geometry and derivatives or refuse without changing the drawing. Follow the [consumer checks](#spline-and-topology-regressions) before broadening admission. |
-| 2. Preview and import | Inject a failure after one valid result in a mixed batch. Exercise both the direct and worker paths. | Check all roots, guides and owners together, then replay mutation, document switching and bounded import. |
-| 3. Retained drawing state | Reproduce a transformed stale dimension with visible and hidden glyphs in a destination with conflicting resources. | Verify the staged tree, dependencies and rollback. Qualify hatch boundaries independently. |
-| 4. Fit intent | Maintainers decide A1.b/c and E1 semantics. Meanwhile reproduce equal-valued stale/current worker requests and characterize unsupported edits. | Prove verifier refusal and binding through callbacks before exposing edits. Use E3 edit results for 6.2 and 6.6, then qualify the selected representation under P1/P2. |
-| 5. Acceptance | Triage each original Trim observation independently. Obtain D0 grip/snap policy before interactive sign-off. | Keep receipts for packaged interaction, independent CAD and installed worker runs under §4. |
-| 6. Final candidate | Fetch both refs, compare the integration diff and freeze the source, tests, helper and workflow inputs. | Run the final matrix, explain every skip and obtain review on the head submitted for merge. |
+| 1. Offset correctness | Reproduce [Restore and Through](#reproduced-correctness-gaps) separately. | Test the failure and positive controls, including history for Restore and the work limits for Through. |
+| 2. Spline correctness | Pair a close but representable knot span with an unrepresentable interior. Trace import, clamping and evaluation on both. | Preserve one-sided geometry and derivatives or refuse without changing the drawing. Follow the [consumer checks](#spline-and-topology-regressions) before broadening admission. |
+| 3. Preview and import | Inject a failure after one valid result in a mixed batch. Exercise both the direct and worker paths. | Check all roots, guides and owners together, then replay mutation, document switching and bounded import. |
+| 4. Retained drawing state | Reproduce a transformed stale dimension with visible and hidden glyphs in a destination with conflicting resources. | Verify the staged tree, dependencies and rollback. Qualify hatch boundaries independently. |
+| 5. Fit intent | Maintainers decide A1.b/c and E1 semantics. Meanwhile reproduce equal-valued stale/current worker requests and characterize unsupported edits. | Prove verifier refusal and binding through callbacks before exposing edits. Use E3 edit results for 6.2 and 6.6, then qualify the selected representation under P1/P2. |
+| 6. Acceptance | Triage each original Trim observation independently. Obtain D0 grip/snap policy before interactive sign-off. | Keep receipts for packaged interaction, independent CAD and installed worker runs under §4. |
+| 7. Release candidate | Pin the source, tests, worker, package and workflow inputs. | Run the final matrix, explain skips and obtain human review of the same revision. |
 
 ### File sizes and duplication
 
-The last test split (`611455b4e`) removed a net 1,227 lines across 14 files.
-It retained the 44 affected test registrations and tags. The conic suite
-went from 2,996 lines to 1,332 plus 1,425 for parabolas. Typed Trim went
-from 2,544 to 1,983. DWG storage went from 2,261 to 1,691 plus 580 for
-receipts. Keep CMake and qmake in sync for any further split.
-
-At `5459d9fc5`, compare `99aac5b08...5459d9fc5` with renames disabled.
-Count tracked, surviving C/C++ sources and headers (`.c .cc .cpp .cxx .h .hpp .ipp`),
-Python and shell files outside `docs/`. Classify paths containing `test` or
-`fixture` case-insensitively as tests. Use 2,000 lines as a review signal.
+The planned splits and fixture consolidation landed in [#3193][pr]. The
+[merge inventory][receipt] covers the changes from `b8a60e1c3` to `947d61617`.
+No new file in that inventory exceeds 2,000 lines.
 
 | Area | Changed files | Over 2,000 lines | New files | New over 2,000 |
 | --- | ---: | ---: | ---: | ---: |
-| Production and scripts | 332 | 22 | 129 | 5 |
-| Tests and fixtures | 178 | 25 | 127 | 15 |
+| Production and scripts | 336 | 16 | 132 | 0 |
+| Tests and fixtures | 193 | 6 | 143 | 0 |
 
-| Candidate | Smallest useful follow-up | Preserve |
-| --- | --- | --- |
-| Filter tests | Compare `metadataState` and drawing snapshots in `lc_offsetcachetrim_file_tests.cpp` and `lc_offsetcurve_persistence_tests.cpp` field by field. Move only identical operations into [the existing file support header](../librecad/src/test/lc_offsetfiletestsupport.h). | Independent expected metadata, per-format failures and the typed-cache R2007 exception. Keep DWG admission and object-commit checks separate where source rows or capabilities differ. |
-| Worker and geometry tests | `lc_offsetworkerclient_typedsource_tests.cpp` (2,868 lines) contains a single case spanning about 2,580 lines. Extract repeated row setup first. In `lc_offsetcurve_geometry_cache_tests.cpp` (2,895), layout and bounds form a candidate group separate from topology. | Case names, tags, section paths, independent oracles, failure diagnostics, seed and execution order. Moving the large case intact leaves the main problem. |
-| Trim | Compare repeated action setup in `lc_offsetcachetrim_action_tests.cpp` before splitting `lc_offsetcachetrim_tests.cpp` (2,787). Keep transaction and rollback checks at each call site. | Separate single/dual actions, undo and refusal. Keep `lc_offsetcachetrim.cpp` (2,482) and `lc_ellipseoffsetcachecheck.cpp` (2,394) budget accounting intact across any helper boundary. |
-| Writers | The other large additions are `lc_filterdxfrwannotationwriters.cpp` (2,165), `lc_filterdxfrwexport.cpp` (2,024) and `lc_filterdxfrwexportclasses.cpp` (2,015). Extract only when an affected writer has a self-contained responsibility. | Handle and class order, schema-specific output, file counts and native/ordinary reopen. |
+Review size when touching these files. Only `lc_looputils_tests.cpp` and
+`lc_docklayout_tests.cpp` crossed the threshold. Keep DXF and JWW dispatch
+separate where text handling and offset export differ. Reuse the
+[shared persistence snapshots](../librecad/src/lib/filters/tests/lc_offsetcurve_persistence_snapshot.h)
+without merging the format-specific expectations. Keep CMake and qmake
+registrations in sync.
 
 Before moving a test, compare the runner's case/tag listing and affected
 CTest registrations on both builds. Re-run the changed selections with
@@ -176,7 +229,7 @@ A2.b, A3.a and U1.a. Reopen any outcome whose qualifying inputs have been
 invalidated. Neither a green workflow nor reorganizing tests earns credit by
 itself. D and H below have separate counters.
 
-For each PR commit, include changed or reopened IDs, the full section, gate,
+For each follow-up commit, include changed or reopened IDs, the full section, gate,
 packet, subplan, D and H vector and evidence in the commit body. Use the
 [ledger format](offset_curve_2961_completed_gates.md#recent-published-commit-snapshots).
 Record prerequisites, files, tested SHA, configuration, selector, nonzero
@@ -400,11 +453,12 @@ undo/redo transaction restores each complete state.
   `LC_SplinePointsData.splinePoints`, and the separate 65,536-sample bound.
   Conversion must not silently narrow accepted inputs.
   Before exposing new grips, cover add, move and remove for each advertised
-  edit mode. If the chosen representation changes newly authored fit
-  sources, exercise `LC_ActionDrawSplinePoints` in an action-level case for
-  open and closed authoring, point undo/redo, commit, document undo/redo,
-  source capture and unchanged reopen. Existing control-spline command tests
-  do not qualify that authoring path.
+  edit mode. For newly authored fit sources, extend the
+  [spline command tests](../librecad/src/lib/creation/tests/lc_action_draw_spline_tests.cpp)
+  in `librecad_spline_command_tests`. They already exercise open and closed
+  `LC_ActionDrawSplinePoints` commands and point undo/redo. If the chosen
+  representation changes authoring, verify document undo/redo after commit,
+  source capture and unchanged reopen.
 
 ### 2.3 Persistence and cross-platform qualification — 0.0% (0/6 milestones, 0/2 gates)
 
@@ -433,6 +487,16 @@ S1–S3 are complete for their recorded candidates. Their contracts, test matric
 
 ### Spline and topology regressions
 
+**First regression to check.** [Clamping](../librecad/src/lib/engine/document/entities/lc_splinehelper.cpp)
+snaps a knot to an endpoint at a distance `<= RS_TOLERANCE`.
+[Validation](../librecad/src/lib/engine/document/entities/rs_spline.cpp)
+counts multiplicity with `< RS_TOLERANCE`. In the
+[clamping tests](../librecad/src/lib/engine/document/entities/tests/lc_splinehelper_tests.cpp),
+start at zero and compare an exact repeat with a knot just below, exactly
+at and just above the tolerance using `std::nextafter`. Run `librecad_tests`
+with `'[LC_SplineHelper],[RS_Spline]'`. Check acceptance, multiplicity,
+one-sided limits and derivatives before changing either comparison.
+
 | Reproduce first | Required pair and exit evidence |
 | --- | --- |
 | Close knots in `LC_SplineHelper::clampPreservingShape` and `RS_Spline::validate` | Distinguish equal knots from distinct representable values. Check left/right limits at the join, ordinary repeated knots and a tiny span such as `[0, 4 × denorm_min]` where some interior samples cannot be represented in the original parameter. Compare a normalized span and chain-rule derivatives against an independent evaluator, or demonstrate explicit atomic refusal. |
@@ -457,7 +521,7 @@ detaching during destruction (`2c76ea6f2`).
 | Source identity | `478126f5f` tracks list changes. `d12ab6507` and [mouse-event tests](../librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp) invalidate an old success after same-side edits. | Undo at equal count, replace at the same address, reverse at equal bounds and change pen. Preserve first-match lookup, reject obsolete results and check a retry against commit. The controlled in-place edit still needs a user gesture reproducer. |
 | Publication | `e845ba8cf` stages replacement. Keep failure on root two, a second hover during routing, and destruction while a guide is displayed. | Inject failure at each root, guide and overlay insertion. On mixed direct/worker input, check ownership, previous frame, cancellation and retry. No partial publication or surviving borrowed overlay. |
 | Update from Source | `36230c2a2` shares frame and ordered selection checks. `c785da4a2` exercises action deletion and mutation. | Reset, switch kind or delete during picking and preparation. Exercise the 4,096 boundary, require no stale pick, pending work or undo and retry on a surviving action. |
-| Import | `86396007e` covers typed downgrade, verified open-file identity and caller deadline. | Keep all 18 cases and format variants across both targets. Test expiry between batches and during decode, path replacement, malformed carriers and ordinary fallback. Verify resulting document and file status. |
+| Import | `86396007e` covers typed downgrade, verified open-file identity and caller deadline. | Preserve the typed-source cases and format variants in `LIBRECAD_OFFSET_IMPORT_TEST_SOURCES` across both targets. Test expiry between batches and during decode, path replacement, malformed carriers and ordinary fallback. Verify resulting document and file status. |
 | Latency and lifetime | The drawing may contain more than 262,144 unrelated points. | Measure cold and warm hovers near both ends with linear fixture setup. Switch packaged views and destroy a view during work. Preserve the production two-second preview timeout. Run all nine macOS fault-helper cases together under sanitizers with the 24-second watchdog. |
 
 **NAT-6 stays open.** Capture the failing allocation index, ownership before
@@ -528,11 +592,11 @@ these checks to the relevant spline, fit and transform changes.
 - **Trim.** U1.a's durable inventory is
   [docs/offset_curve_trim_observation_inventory.md](offset_curve_trim_observation_inventory.md),
   with copied, hash-checked receipts under
-  [`docs/testdata/offset_curve_trim_triage_20261129/`](https://github.com/LibreCAD/LibreCAD/tree/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/testdata/offset_curve_trim_triage_20261129) (kept at the PR's commit, not in the tree). Maintainers still
-  disposition each original intermittent miss using that inventory and the
-  [historical ledger][prior-roadmap]. The typed-source Trim Two modes and their
-  existing profile receipts cover the rational degree-6 spline and hyperbola
-  variants. The older intermittent observations require their own disposition.
+  [`docs/testdata/offset_curve_trim_triage_20261129/`](https://github.com/LibreCAD/LibreCAD/tree/95583cd348824a6fa36b4bdd1a3c8e3ca07be857/docs/testdata/offset_curve_trim_triage_20261129) at the original revision.
+  Use the [historical ledger][prior-roadmap] to resolve M-01–M-13 individually.
+  The [merged fixes][receipt] cover disconnected knot intervals, successful
+  Trim diagnostics and counter propagation. Retain those regressions and
+  the degree-6 spline and hyperbola Trim Two controls during replay.
   On recurrence use the existing `[trim-worker-two-stage-diagnostics]`
   selection in `librecad_offset_trim_tests` and replay the corresponding
   original case order with an untraced timing control. Preserve
@@ -555,8 +619,9 @@ these checks to the relevant spline, fit and transform changes.
   default and saved option values, visible output and source attributes,
   compact controls and dialog layout at the recorded DPR. Cover distance and
   snap grips, Escape, stale peers, Properties family changes, Update from Source
-  with family change and locked-source refusal, Restore Original
-  for shared definitions, Trim/Trim Two and native DXF/DWG plus R12
+  with a family change, a visible locked source read without modification,
+  hidden-source and locked-target refusal, Restore Original for shared
+  definitions, Trim/Trim Two and native DXF/DWG plus R12
   geometry-only output. For each accepted sequence record native or ordinary
   entity type, one-step undo/redo where applicable and save/reopen. For
   cancellation and unchanged repeat compare drawing and undo state.
@@ -582,13 +647,13 @@ these checks to the relevant spline, fit and transform changes.
 
 ### Focused verification
 
-Use a DWG-enabled CMake Release build with Qt and the repository's normal
-dependencies configured. Set `B` to the build directory. These commands
-assume a single-configuration generator. Start from the repository root.
+Use a DWG-enabled CMake Release build with Qt, Catch2 v3 and a
+single-configuration generator. Start from the repository root.
 
 ```sh
+B="${B:-build-offset-release}"
 export QT_QPA_PLATFORM=offscreen
-cmake -S . -B "$B" -DCMAKE_BUILD_TYPE=Release \
+cmake -S . -B "$B" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON \
   -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON \
   -DLIBRECAD_REGISTER_OFFSET_WORKER_TESTS=ON
 cmake --build "$B" --parallel 6 --target \
@@ -597,25 +662,26 @@ cmake --build "$B" --parallel 6 --target \
   librecad_offset_worker_client_tests librecad_offset_native_tests \
   librecad_offset_hostilefile_tests
 ctest --test-dir "$B" -V --no-tests=error \
-  -R '^librecad_(fit_source_characterization|offset_fit_binding_(snapshot|worker)|offset_preview_source|offset_transform_staging|quadratic_fit_tangent_(budget|worker|document|view))_tests$'
+  -R '^librecad_(fit_source_characterization|offset_fit_binding_(snapshot|worker)|offset_preview_source|offset_transform_staging|offset_import_identity|quadratic_fit_tangent_(budget|worker|document|view))_tests$'
 "$B/librecad_offset_creation_action_tests" '[lc-offsetcurve][creation-worker]' --rng-seed 3193
+export LC_OFFSET_ROADMAP_SNAPSHOT="$PWD/docs/offset_curve_2961_validation_inventory.txt"
 node --test scripts/offset-curve-validation/test-roadmap-inventory-parser.js \
   scripts/offset-curve-validation/test-refusal-inventory.js
 ```
 
-On `5459d9fc5`, macOS arm64, Qt 6.12.1 Release, the nine named CTests
-passed and the creation-worker selection passed 14 cases / 404 assertions.
-Require all nine registrations and a nonzero count for each. The inventory
-and parser suites passed 99 tests with the unchanged fixture.
+Check for ten CTest registrations and nonzero case and assertion counts.
+The import identity test covers only the snapshot identity path. Run the
+other affected import cases separately. Record the creation-worker and
+inventory totals alongside the tested SHA.
 
 **Additional probe.** Append `--warn NoAssertions` to the creation-worker
-command. Two cases fail with ten section warnings. In
+command. On `5459d9fc5` two cases reported ten section warnings. In
 [the action tests](../librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_tests.cpp)
 each branch mutates state and the common assertions follow its `SECTION`.
 Cover geometry, option, selection, layer, UCS, pan, relative zero, Escape,
 suspend and right-click. Move the shared outcome checks into a helper called
 inside each section if touching these cases. Retain the names and actual
-state checks, then rerun both selectors. The normal CI selector passes.
+state checks, then rerun both selectors.
 
 ### Final-candidate validation matrix
 
@@ -628,39 +694,35 @@ document coverage after the source or configuration changes.
 | Lane | Required checks and evidence |
 | --- | --- |
 | Focused spline behavior | Explicitly build `librecad_tests` for `[RS_Spline]`, closed SPLINE round trips and `[dxf][fit-points]`. Run `[LC_SplinePoints]` in `librecad_hatch_tests`. The bounded DXF targets alone omit `rs_spline_tests.cpp` and `dxf_closed_spline_tests.cpp`. Record named cases, nonzero assertions and Release/ASan/UBSan configurations for affected cases. |
-| File versions | ASCII DXF R14 and R2000/04/07/10/13/18, native DWG R2000/04/07/10/13/18, and DWG R13/R14 fixture inputs. Check R2007 explicitly. Binary DXF R14/R2018 has import coverage. Application DXF export is ASCII. Verify R12 geometry-only and schema-1/2/3 compatibility where supported, refused writes and unrelated metadata. |
-| Source-persistence profiles | Use `scripts/run_offset_trim_profile_matrix.py` with `librecad_offset_source_persistence_tests`. Linux and Windows ARM64 use hyperbola 19 Trim Two, rational spline 44 Trim Two and periodic spline 1079. Windows x64 also runs one-sided controls for 19 and 44. Retain mode variables, assertions, exits and run artifacts. The per-profile worker override is test-only. |
+| [File versions](#dxf-and-dwg-support) | Run `librecad_offset_matrix_tests '[g-matrix]'` for versions and `librecad_offset_persistence_tests '[g-fixtures]'` for invalid definitions, write refusal and foreign data. `librecad_tests '[trim-files]'` covers second saves, conversions and history. |
+| Update from Source | `librecad_offset_source_persistence_tests '[i-ui][persistence][typed][matrix]'` covers nine families across DXF R14/R2000/R2018 and DWG R2000/R2018. Add the [eight locally tested formats](offset_curve_2961_completed_gates.md#offset-feature-review) to the same test when extending coverage. Check schema, geometry, editability, attributes and the result of another edit after reopen. |
+| Independent readers | Repeat the [ODA checks](offset_curve_2961_completed_gates.md#offset-feature-review) with fresh files. Extend the all-family test through staged import and a distance edit. Record which definitions are admitted and the reason for each fallback. Preserve refusal of deliberately mismatched curves. |
+| Source-persistence profiles | Run `scripts/run_offset_trim_profile_matrix.py` with `librecad_offset_source_persistence_tests`. Match the [CI settings](../.github/workflows/dwg-dxf-verify.yml) for Trim Two. Hyperbola 19 needs `LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1` and `LC_OFFSET_HYPERBOLA_TRIM_TWO=1`. High-degree spline 44 needs `LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1`. Clear those variables for periodic spline 1079. Windows x64 also runs one-sided controls for 19 and 44. Record assertions, exits, mode and artifacts. Worker timeout overrides are test-only. |
 | CI triggers and packaging | Inspect Pixi and DWG/DXF verification on the pushed candidate, including Linux and Windows x64/ARM64 helper relocation. The current push path filter omits `rs_spline.*` while pull-request and manual triggers are available. For source-only spline changes, verify that a PR or manual run covers the accepted SHA, or correct the push filter and verify it. Refresh affected CMake/qmake, relocation and installed-worker checks for protocol or packaging changes. |
 
 ### Integration and approval
 
-1. **F1.** The [historical integration record][integration] retains the
-   rebase map. The latest merge has parents `0e10923d9` and `99aac5b08`.
-   Keep the upstream CSV dispatch and check both the macOS workflow changes
-   and upstream MSIX staging. No PR history was rewritten. Before submission
-   fetch `master` and `refs/pull/3193/head`, record the two full SHAs,
-   confirm ancestry with `git merge-base --is-ancestor` and inspect the
-   three-dot diff, conflict resolutions and clean working tree. Record a new
-   mapping for any future rebase. Requalify affected lanes if either ref moves.
-2. **F2.** On the final published SHA, list required jobs and triggers, count
-   executed cases, capture worker relocation and sanitizer settings, and
-   link artifacts, hashes and logs. Distinguish passes from skipped,
-   cancelled, missing and failed jobs. Explain exclusions and obtain the
-   required disposition. Prior runs apply only where source-equivalent
-   evidence is explicitly allowed.
-3. **F3.** Publish final behavior, unsupported cases and acceptance results.
-   Check unresolved threads, review decision and branch protection separately
-   from conflicts. Obtain human approval and resolve blocking findings.
-   Maintainers decide merge and release.
+1. **F1 is complete.** See the [rebase history][integration] and
+   [squash record][receipt]. For each follow-up, record the base and
+   candidate SHAs, inspect the diff and recheck affected cases if either
+   changes. Use the merged commit for comparisons with `master`.
+2. **F2.** For the selected release candidate, record each job, trigger,
+   executed case count, worker relocation result and sanitizer setting.
+   Link artifacts, hashes and logs. Explain skipped, cancelled, missing
+   and failed jobs. Identify which earlier results remain applicable.
+3. **F3.** Publish the supported behavior, limitations, acceptance results
+   and remaining decisions in the candidate PR. Record who reviewed that
+   revision and how each blocking finding was resolved. The merge of
+   #3193 establishes integration only.
 
 ### 5.4 Historical candidate evidence
 
 The [validation index][validation] and [interactive script][interactive]
 refer here. The [completed-work archive](offset_curve_2961_completed_gates.md)
-keeps gate receipts and the [commit ledger](offset_curve_2961_completed_gates.md#integration-and-refactoring-through-3371).
+keeps gate receipts and the [commit ledger][receipt].
 For previous build identities and GUI results use the [candidate snapshots][historical-candidate].
-The table links to the complete investigation before this edit. Each link
-preserves the original revision, including negative controls, old hypotheses,
+The table links to the investigation at `0e10923d9`. Each link preserves
+the original revision, including negative controls, old hypotheses,
 limits and local run notes. Promote useful scratch inputs to tracked fixtures
 or deterministic recipes before relying on them for a new outcome.
 
@@ -684,8 +746,9 @@ or deterministic recipes before relying on them for a new outcome.
 [issue]: https://github.com/LibreCAD/LibreCAD/issues/2961
 [pr]: https://github.com/LibreCAD/LibreCAD/pull/3193
 [inventory]: offset_curve_2961_validation_inventory.txt
-[published]: https://github.com/LibreCAD/LibreCAD/commit/0e10923d9d71fb63f5c08da485448f15bbbe35ed
-[source]: https://github.com/LibreCAD/LibreCAD/commit/5459d9fc5e5c1769ecec284020db5f253cf0d436
+[published]: https://github.com/LibreCAD/LibreCAD/commit/27d08a364b38290dcd7fa4ec6b851b27aa1a0e33
+[merged]: https://github.com/LibreCAD/LibreCAD/commit/947d616173b6f0d674a72ba9c51b9f079083fdfa
+[receipt]: offset_curve_2961_completed_gates.md#merge-of-3193
 [integration]: https://github.com/LibreCAD/LibreCAD/blob/0e10923d9d71fb63f5c08da485448f15bbbe35ed/docs/plan_offset_curve_2961.md#L3055-L3165
 [corpus]: ../librecad/src/lib/filters/tests/testdata/offsetcurve_independent/README.md
 [history]: https://github.com/LibreCAD/LibreCAD/blob/6a5e702ec643173a715b6f39a4d33169b1b5b90e/docs/plan_offset_curve_2961.md
