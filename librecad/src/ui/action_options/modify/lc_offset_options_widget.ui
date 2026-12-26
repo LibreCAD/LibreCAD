@@ -44,7 +44,7 @@
    <property name="bottomMargin">
     <number>1</number>
    </property>
-   <item row="0" column="12">
+   <item row="0" column="14">
     <spacer name="horizontalSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
@@ -58,6 +58,46 @@
     </spacer>
    </item>
    <item row="0" column="11">
+    <widget class="QComboBox" name="cbOffsetMode">
+     <property name="accessibleName">
+      <string>Offset mode</string>
+     </property>
+     <property name="toolTip">
+      <string>Area offsets a closed polyline of lines and circular arcs. Pick inside to shrink or outside to grow. The result is one or more ordinary contours.</string>
+     </property>
+     <item>
+      <property name="text">
+       <string>Curve</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Area</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="0" column="12">
+    <widget class="QComboBox" name="cbFillRule">
+     <property name="accessibleName">
+      <string>Fill rule</string>
+     </property>
+     <property name="toolTip">
+      <string>Nonzero counts winding direction. Even-odd toggles inside and outside at each crossing.</string>
+     </property>
+     <item>
+      <property name="text">
+       <string>Nonzero</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Even-odd</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="0" column="13">
     <widget class="QCheckBox" name="cbEditableOffsetCurve">
      <property name="toolTip">
       <string>Keep eligible offsets of ellipses, splines, parabolas and bounded hyperbolas editable.</string>
@@ -202,6 +242,8 @@
   <tabstop>sbNumberOfCopies</tabstop>
   <tabstop>cbCurrentAttr</tabstop>
   <tabstop>cbCurrentLayer</tabstop>
+  <tabstop>cbOffsetMode</tabstop>
+  <tabstop>cbFillRule</tabstop>
   <tabstop>cbEditableOffsetCurve</tabstop>
  </tabstops>
  <resources>

@@ -160,8 +160,40 @@ bool LC_ActionModifyOffset::isEditableOffsetCurve() const {
     return m_offsetData->asOffsetCurve;
 }
 
-void LC_ActionModifyOffset::setEditableOffsetCurve(bool enabled) const {
-    m_offsetData->asOffsetCurve = enabled;
+void LC_ActionModifyOffset::setEditableOffsetCurve(bool enabled) {
+    m_editablePreference = enabled;
+    m_offsetData->asOffsetCurve = enabled && offsetMode() == LC_OffsetMode::Curve;
+}
+
+LC_OffsetMode LC_ActionModifyOffset::offsetMode() const {
+    return m_offsetData->mode;
+}
+
+void LC_ActionModifyOffset::setFillRule(LC_CurveFillRule rule) {
+    m_areaFillRule = rule;
+    setOffsetMode(offsetMode());
+}
+
+void LC_ActionModifyOffset::setOffsetMode(LC_OffsetMode mode) {
+    const bool area = mode == LC_OffsetMode::Area;
+    const auto fill = area ? m_areaFillRule : LC_CurveFillRule::NonZero;
+    if (mode == offsetMode() && fill == m_offsetData->fillRule) return;
+    m_offsetData->mode = mode;
+    m_offsetData->fillRule = fill;
+    m_offsetData->asOffsetCurve = !area && m_editablePreference;
+
+    // Replay only an existing hover, never a pending click or initial panel population.
+    const bool refresh = m_selectionComplete && !isCommitting() &&
+        (isPreparing() || (m_hasPreview && m_offsetData->coord.valid));
+    cancelPreparation();
+    clearPreviewSources();
+    m_workerReport.reset();
+    if (refresh && currentContext()) {
+        const QPointer<LC_ActionModifyOffset> alive(this);
+        deletePreview();
+        previewOffset();
+        if (alive && currentContext()) drawPreview();
+    }
 }
 
 void LC_ActionModifyOffset::doSaveOptions() {
@@ -173,7 +205,9 @@ void LC_ActionModifyOffset::doSaveOptions() {
     save("KeepOriginals", isKeepOriginals());
     save("MultipleCopies", isUseMultipleCopies());
     save("Copies", getCopiesNumber());
-    save("EditableOffsetCurve", isEditableOffsetCurve());
+    save("EditableOffsetCurve", m_editablePreference);
+    save("OffsetMode", offsetMode() == LC_OffsetMode::Area ? QStringLiteral("Area") : QStringLiteral("Curve"));
+    save("FillRule", fillRule() == LC_CurveFillRule::EvenOdd ? QStringLiteral("EvenOdd") : QStringLiteral("NonZero"));
 }
 
 void LC_ActionModifyOffset::doLoadOptions() {
@@ -199,6 +233,8 @@ void LC_ActionModifyOffset::doLoadOptions() {
     setCopiesNumber(copies);
     // The interactive default belongs to the saved-options lifecycle, not construction.
     setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
+    m_areaFillRule = load("FillRule", "NonZero") == "EvenOdd" ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero;
+    setOffsetMode(load("OffsetMode", "Curve") == "Area" ? LC_OffsetMode::Area : LC_OffsetMode::Curve);
 }
 
 bool LC_ActionModifyOffset::isInVisualSnapStatus(const int status) {
@@ -438,10 +474,19 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
     int stoppedMade = 0;
     int stoppedRequested = 0;
     QStringList stopReasons;
+    QStringList areaNotices;
     QString plainNotice;
     if (m_pendingOutcome != nullptr) {
         for (const LC_OffsetSourceOutcome& source : std::as_const(m_pendingOutcome->sources)) {
             ++total;
+            // Only the owner row has roots. A run's other selected segments
+            // share its copy counts, and one copy can contain several contours.
+            if (success && m_offsetData->mode == LC_OffsetMode::Area && source.succeeded() &&
+                !source.createdEntities.isEmpty() &&
+                std::any_of(source.copyOutputCounts.begin(), source.copyOutputCounts.end(),
+                            [](std::size_t count) { return count > 1; })) {
+                areaNotices.append(tr("Area created %1 contours").arg(source.createdEntities.size()));
+            }
             if (!source.succeeded()) {
                 ++failed;
                 const QString reason = failureReason(source, false);
@@ -501,6 +546,10 @@ void LC_ActionModifyOffset::doTriggerCompletion(const bool success) {
                            .arg(stoppedByFailure)
                            .arg(stoppedRequested)
                            .arg(stopReasons.join(QStringLiteral("; "))));
+        if (!alive || !currentContext()) return;
+    }
+    for (const auto& notice : std::as_const(areaNotices)) {
+        commandMessage(notice);
         if (!alive || !currentContext()) return;
     }
     if (!plainNotice.isEmpty()) commandMessage(plainNotice);

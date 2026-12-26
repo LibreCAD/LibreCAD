@@ -56,6 +56,8 @@
 #include "rs_spline.h"
 #include "lc_offsetcurve.h"
 #include "lc_graphicviewport.h"
+#include "lc_undosection.h"
+#include <catch2/generators/catch_generators.hpp>
 #include <QTimer>
 #include <QKeyEvent>
 
@@ -384,9 +386,21 @@ TEST_CASE("Offset creation worker context and action destruction cannot publish 
     auto graphic = std::make_unique<Graphic>(); graphic->initForNewDocument();
     auto view = std::make_unique<lc::test::TestGraphicView>(); view->setDocument(graphic.get());
     CapturingContext context; context.setDocumentAndView(graphic.get(), view.get());
-    auto* source = new RS_Ellipse(graphic.get(), RS_EllipseData{{0, 0}, {1, 0}, 1, 0, .1, false});
+    auto action = std::make_unique<OffsetProbe>(&context);
+    RS_Entity* source = nullptr;
+    if (GENERATE(false, true)) {
+        auto* square = new RS_Polyline(graphic.get());
+        for (const auto& p : std::array<RS_Vector, 4>{{{0, 0}, {2, 0}, {2, 2}, {0, 2}}}) square->addVertex(p);
+        square->setClosed(true);
+        square->endPolyline();
+        source = square;
+        action->setOffsetMode(LC_OffsetMode::Area);
+    }
+    else {
+        source = new RS_Ellipse(graphic.get(), RS_EllipseData{{0, 0}, {1, 0}, 1, 0, .1, false});
+    }
     source->setLayer(graphic->getActiveLayer()); graphic->addEntity(source); graphic->select(QList<RS_Entity*>{source});
-    auto action = std::make_unique<OffsetProbe>(&context); action->setDistanceFixed(true); action->setDistance(.125);
+    action->setDistanceFixed(true); action->setDistance(.125);
     action->setKeepOriginals(true); action->init(OffsetProbe::SetReferencePoint);
     const auto event = eventAt(3, 0); action->onMouseLeftButtonReleaseSelected(OffsetProbe::SetReferencePoint, &event);
     REQUIRE(action->isPreparing()); observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
@@ -1434,7 +1448,7 @@ TEST_CASE("Area sends the dumbbell to the worker for both preview and commit wit
     f.select({source});
     f.start(.6, false);
     f.m_action->setEditableOffsetCurve(false);
-    f.m_action->options().mode = LC_OffsetMode::Area;
+    f.m_action->setOffsetMode(LC_OffsetMode::Area);
     for (bool preview : {true, false}) {
         f.submit(preview, {1, 2});
         REQUIRE(f.m_action->isPreparing());
@@ -1474,6 +1488,68 @@ TEST_CASE("Area sends the dumbbell to the worker for both preview and commit wit
     CHECK(f.liveCount(RS2::EntitySpline) == 2);
 }
 
+TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-offsetcurve][creation-worker][area][gui]") {
+    OffsetFixture f;
+    auto* source = addPolyline(f, {{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5}, {8, 0}, {12, 0},
+                                  {12, 4}, {8, 4}, {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}}, true);
+    auto* originalLayer = new RS_Layer("Area source");
+    f.m_graphic.addLayer(originalLayer);
+    source->setLayer(originalLayer);
+    source->setSourceHandle(77);
+    const auto before = source->getPen(false);
+    auto active = f.m_graphic.getActivePen();
+    active.setWidth(RS2::Width09);
+    f.m_graphic.setActivePen(active);
+    f.select({source});
+    f.start(.6, true);
+    f.m_action->setOffsetMode(LC_OffsetMode::Area);
+    bool current = true;
+    SECTION("bounds combine both contours and do not transfer ownership") {
+        LC_SET_ONE("Appearance", "MaxPreview", 1);
+        f.hoverAt(1, 2);
+        CHECK(f.previewCount(RS2::EntitySpline) == 0);
+        RS_EntityContainer guides(nullptr, false);
+        f.m_action->m_preview->addReferenceEntitiesToContainer(&guides);
+        REQUIRE(guides.count() == 4);
+        guides.calculateBorders();
+        CHECK(guides.getMin().distanceTo({.6, .6}) < 1e-6);
+        CHECK(guides.getMax().distanceTo({11.4, 3.4}) < 1e-6);
+        CHECK(f.m_graphic.count() == 1);
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+        CHECK(f.m_context.messages.isEmpty());
+        f.clickAt(1, 2);
+    }
+    SECTION("second click picks the inside from a boundary reference") {
+        f.m_action->setDistanceFixed(false);
+        f.submit(false, {0, 2});
+        REQUIRE(f.m_action->getStatus() == OffsetProbe::SetPosition);
+        current = false;
+        f.m_action->setUseCurrentLayer(false);
+        f.m_action->setUseCurrentAttributes(false);
+        double x = .6;
+        SECTION("computed distance") {}
+        SECTION("typed override") {
+            REQUIRE(f.m_action->doProcessCommand(OffsetProbe::SetPosition, QStringLiteral("0.6")));
+            x = 1.2;
+        }
+        const auto event = eventAt(x, 2);
+        f.m_action->onMouseLeftButtonReleaseSelected(OffsetProbe::SetPosition, &event);
+        lc::test::awaitCreation(*f.m_action);
+    }
+    CHECK(f.m_context.messages == QStringList{"Area created 2 contours"});
+    CHECK_FALSE(source->isSelected());
+    CHECK_FALSE(source->isDeleted());
+    CHECK(source->sourceHandle() == 77);
+    REQUIRE(f.liveCount(RS2::EntitySpline) == 2);
+    for (const auto* entity : f.m_graphic) {
+        if (entity == source) continue;
+        CHECK(entity->sourceHandle() == 0);
+        CHECK(entity->getLayer(false) == (current ? f.m_graphic.getActiveLayer() : originalLayer));
+        CHECK(entity->getPen(false) == (current ? active : before));
+        CHECK(std::abs(entity->getMin().y - .6) < 1e-6);
+    }
+}
+
 TEST_CASE("Area stages only complete closed segment runs and keeps their parent",
           "[lc-offsetcurve][creation-worker][area][gui]") {
     OffsetFixture f;
@@ -1482,7 +1558,7 @@ TEST_CASE("Area stages only complete closed segment runs and keeps their parent"
         f.select({square->entityAt(0), square->entityAt(1), square->entityAt(2), square->entityAt(3)});
         f.start(1., false);
         f.m_action->setEditableOffsetCurve(true);
-        f.m_action->options().mode = LC_OffsetMode::Area;
+        f.m_action->setOffsetMode(LC_OffsetMode::Area);
         f.clickAt(2., 2.);
         CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 1);
         REQUIRE(f.m_action->workerReport().sources.size() == 4);
@@ -1498,7 +1574,7 @@ TEST_CASE("Area stages only complete closed segment runs and keeps their parent"
     SECTION("An open run across the seam is rejected before submitting") {
         f.select({square->entityAt(3), square->entityAt(0)});
         f.start(1., false);
-        f.m_action->options().mode = LC_OffsetMode::Area;
+        f.m_action->setOffsetMode(LC_OffsetMode::Area);
         f.clickAt(2., 2.);
         CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 0);
         REQUIRE(f.m_action->workerReport().sources.size() == 2);
@@ -1513,22 +1589,44 @@ TEST_CASE("Area stages only complete closed segment runs and keeps their parent"
     checkIntact(*square, 4);
 }
 
-TEST_CASE("Pending Area production cannot publish after a policy change",
+TEST_CASE("Pending Area production cannot publish after its context changes",
           "[lc-offsetcurve][creation-worker][area][stale][gui]") {
     OffsetFixture f;
     auto* square = addPolyline(f, {{0, 0}, {10, 0}, {10, 10}, {0, 10}}, true);
     f.select({square});
     f.start(1., false);
     auto& options = f.m_action->options();
-    options.mode = LC_OffsetMode::Area;
-    f.submit(false, {2, 2});
-    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*f.m_action); });
-    SECTION("mode") { options.mode = LC_OffsetMode::Curve; }
-    SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; }
-    lc::test::awaitCreation(*f.m_action);
+    f.m_action->setOffsetMode(LC_OffsetMode::Area);
+    bool selected = true;
+    SECTION("timeout") {
+        LC_OffsetCreationActionTestAccess::timeout(*f.m_action, true);
+        f.clickAt(2, 2);
+        CHECK(f.m_graphic.count() == 1);
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+        CHECK(square->isSelected());
+        return;
+    }
+    SECTION("input changes") {
+        f.submit(false, {2, 2});
+        observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*f.m_action); });
+        SECTION("mode") { options.mode = LC_OffsetMode::Curve; }
+        SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; }
+        SECTION("source") { square->move({1., 1.}); }
+        SECTION("layer") { square->getLayer(false)->lock(true); }
+        SECTION("UCS") { f.m_view.getViewPort()->createUCS({1, 2}, .1); }
+        SECTION("undo epoch") { LC_UndoSection cycle(&f.m_graphic, f.m_view.getViewPort()); }
+        SECTION("selection") {
+            const RS_Selection s(&f.m_graphic, f.m_view.getViewPort());
+            s.deselectAll();
+            selected = false;
+        }
+        SECTION("cancel") { f.m_action->suspend(); }
+        lc::test::awaitCreation(*f.m_action);
+    }
+    CHECK(square->isSelected() == selected);
+    CHECK_FALSE(f.m_context.messages.join(' ').contains("Area created"));
     CHECK(f.m_graphic.count() == 1);
     CHECK(f.m_graphic.countUndoCycles() == 0);
-    CHECK(square->isSelected());
     CHECK_FALSE(square->isDeleted());
 }
 
