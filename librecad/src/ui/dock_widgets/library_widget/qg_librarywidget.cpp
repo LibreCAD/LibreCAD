@@ -88,15 +88,13 @@ QG_LibraryWidget::QG_LibraryWidget(const QG_ActionHandler* actionHandler, QWidge
     vboxLayout->setContentsMargins(2, 2, 2, 2);
     auto* splitter = new QSplitter(Qt::Vertical, this);
     splitter->setChildrenCollapsible(false);
-    m_dirView = new QTreeView(splitter);
+    m_dirView = new QTreeView;
     m_dirView->setRootIsDecorated(true);
     m_dirView->setEditTriggers(QAbstractItemView::NoEditTriggers);
     splitter->addWidget(m_dirView);
-    m_ivPreview = new QListView(splitter);
+    m_ivPreview = new QListView;
     m_ivPreview->setViewMode(QListView::IconMode);
     splitter->addWidget(m_ivPreview);
-    splitter->setStretchFactor(0, 1);
-    splitter->setStretchFactor(1, 1);
     vboxLayout->addWidget(splitter);
     m_bInsert = new QPushButton(tr("Insert"), this);
     vboxLayout->addWidget(m_bInsert);
