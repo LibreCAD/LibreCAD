@@ -4690,6 +4690,11 @@ if (BUILD_TESTS)
         set_tests_properties(librecad_offset_import_identity_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_offset_area_preparation_tests
+            COMMAND $<TARGET_FILE:librecad_offset_source_preparation_tests>
+                "[modification][offset][area]" --reporter compact)
+        set_tests_properties(librecad_offset_area_preparation_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_translation_fallback_tests
             COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)
         set_tests_properties(librecad_translation_fallback_tests PROPERTIES

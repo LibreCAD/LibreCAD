@@ -126,6 +126,8 @@ void LC_ActionModifyOffset::keyPressEvent(QKeyEvent* event) {
 }
 
 bool LC_ActionModifyOffset::selectionNeedsWorker() const {
+    // Only batch preparation knows whether selected children form a closed run.
+    if (m_offsetData->mode == LC_OffsetMode::Area) return true;
     if (m_sourceInputs && m_previewSources == m_selectedEntities && m_sourceInputs->needsWorker()) return true;
     std::unordered_set<const RS_Entity*> missing(m_selectedEntities.begin(), m_selectedEntities.end());
     for (auto* entity : *m_document) {
@@ -249,6 +251,8 @@ QString LC_ActionModifyOffset::offsetFailureReason(const LC_OffsetSourceOutcome&
             return tr("it is unbounded");
         case LC_OffsetFailureDetail::EllipticSegments:
             return tr("it has elliptic segments");
+        case LC_OffsetFailureDetail::RequiresClosedPolyline:
+            return tr("Area requires a closed polyline of lines and circular arcs");
         case LC_OffsetFailureDetail::PolylineNotTrimmed:
             return tr("its offset would cross itself, which polylines do not support yet");
         case LC_OffsetFailureDetail::SourceRetraces:

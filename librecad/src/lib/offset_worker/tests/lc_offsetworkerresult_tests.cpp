@@ -319,7 +319,7 @@ TEST_CASE("Worker ordinary fallback retains exact raw values outside lowered C a
         }
         const auto decoded = roundtrip(r, reply(r, n));
         const auto wire = Reply::encode(decoded, r); REQUIRE(wire);
-        CHECK(wire->at(0).toInteger() == 10);
+        CHECK(wire->at(0).toInteger() == 11);
         const auto body = wire->at(4).toArray(); REQUIRE(body.size() == 15);
         CHECK(body.at(12).toInteger() == qint64(Reply::OrdinaryStatus::Complete));
         REQUIRE(body.at(13).toArray().size() == 3);
@@ -575,7 +575,7 @@ TEST_CASE("Worker CheckThrough receipts contain only bounded membership work and
     roundtrip(r, reply(r, n));
     n.refusal = Refusal::ThroughNotOnCache; roundtrip(r, reply(r, n));
     const auto encoded = Reply::encode(reply(r, n), r); REQUIRE(encoded);
-    CHECK(encoded->at(0).toInteger() == 10); CHECK(encoded->at(2).toInteger() == 4);
+    CHECK(encoded->at(0).toInteger() == 11); CHECK(encoded->at(2).toInteger() == 4);
     REQUIRE(encoded->at(4).toArray().size() == 15);
     CHECK_FALSE(Reply::decode(patched(*encoded, {0}, 1), r));
     CHECK_FALSE(Reply::decode(patched(*encoded, {2}, 5), r));
@@ -1490,6 +1490,67 @@ TEST_CASE("Produced typed polylines account bounded leaf entities", tags) {
     CHECK_FALSE(Reply::encode(producedReply(r, overCap), r));
 }
 
+TEST_CASE("Area Produce binds two closed ordinary contours to one uncached engine run",
+          "[lc-offsetcurve][worker-protocol][reply][area]") {
+    auto r = producedRequest();
+    auto& op = std::get<Req::Produce>(r.operation);
+    op.mode = LC_OffsetMode::Area;
+    op.source = LC_OffsetSourceGeometry{LC_OffsetPolylineData{{0, 0}, {0, 0}, true,
+        {RS_LineData{{0, 0}, {4, 4}}, RS_LineData{{4, 4}, {0, 4}},
+         RS_LineData{{0, 4}, {4, 0}}, RS_LineData{{4, 0}, {0, 0}}}}};
+    op.coordinate = {2, .5};
+    op.limits.maxDeepEntitiesPerRequest = 64;
+    auto d = producedValue(r);
+    d.source.resolvedSide = LC_CurveOffsetSide::Left;
+    d.source.usage = d.source.attemptedOutputUsage = {8, 2, 64};
+    d.copyOutputCounts = {2};
+    d.outputs = {cache({{1, 0}, {3, 0}, {3, 1}, {1, 1}, {1, 0}}),
+                 cache({{1, 3}, {3, 3}, {3, 4}, {1, 4}, {1, 3}})};
+    const auto wire = producedRoundtrip(r, d);
+    const auto outputs = wire.at(4).toArray().at(5).toArray();
+    const auto reject = [&](const Reply::Produced& bad, const QCborArray& changed) {
+        CHECK_FALSE(Reply::encode(producedReply(r, bad), r));
+        CHECK_FALSE(Reply::decode(changed, r));
+    };
+    --op.limits.maxDeepEntitiesPerRequest;
+    reject(d, wire);
+    ++op.limits.maxDeepEntitiesPerRequest;
+    auto bad = d;
+    bad.outputs.pop_back();
+    reject(bad, patched(wire, {4, 5}, QCborArray{outputs.at(0)}));
+    bad = d;
+    bad.source.resolvedSide.reset();
+    reject(bad, patched(wire, {4, 0, 18}, QCborValue(nullptr)));
+    bad = d;
+    --bad.source.attemptedOutputUsage.deepEntities;
+    reject(bad, patched(wire, {4, 0, 14, 2}, 63));
+    bad = d;
+    // Two storage seams cannot expand five producer pieces to eight spans.
+    bad.source.attemptedOutputUsage.cubicPieces = bad.source.usage.cubicPieces = 5;
+    reject(bad, patched(patched(wire, {4, 0, 14, 0}, 5), {4, 0, 4, 0}, 5));
+    bad = d;
+    std::get<RS_SplineData>(bad.outputs[0]).controlPoints.back().x = 2;
+    reject(bad, patched(wire, {4, 5, 0, 1, 0, 4, 0}, 2.0));
+    bad = d;
+    bad.outputs[0] = Req::Segment{{0, 0}, {1, 0}};
+    reject(bad, patched(wire, {4, 5, 0}, QCborArray{0,
+        QCborArray{QCborArray{0.0, 0.0, 0.0, true}, QCborArray{1.0, 0.0, 0.0, true}}}));
+
+    d.outputs.clear(); d.outputStatus = Reply::OrdinaryStatus::None;
+    auto& s = d.source;
+    s.usage = s.attemptedOutputUsage = {};
+    d.copyOutputCounts.clear(); s.copiesMade = 0;
+    s.status = s.stoppedBy = LC_OffsetSourceStatus::Vanished;
+    producedRoundtrip(r, d);
+    s.cacheEngineRuns = s.intersectionPairAllowance = s.sampleUnits = 0;
+    CHECK_FALSE(Reply::encode(producedReply(r, d), r));
+    s.resolvedSide.reset(); s.stoppedBy = LC_OffsetSourceStatus::Succeeded;
+    s.status = LC_OffsetSourceStatus::OffsetFailed; s.engineStatus = Status::AmbiguousSide;
+    const auto ambiguous = producedRoundtrip(r, d);
+    s.engineStatus = Status::Ok;
+    reject(d, patched(ambiguous, {4, 0, 1}, int(Status::Ok)));
+}
+
 TEST_CASE("Produced receipts retain pointer-free diagnostics grouping and successful stopped prefixes", tags) {
     auto r = producedRequest(false, 2); auto d = producedValue(r);
     producedRoundtrip(r, d);
@@ -1499,7 +1560,7 @@ TEST_CASE("Produced receipts retain pointer-free diagnostics grouping and succes
     d.source.stoppedBy = LC_OffsetSourceStatus::Vanished; d.source.engineStatus = Status::Ok;
     producedRoundtrip(r, d);
     const auto wire = producedRoundtrip(r, d);
-    CHECK(wire.at(0).toInteger() == 10); CHECK(wire.at(2).toInteger() == 5);
+    CHECK(wire.at(0).toInteger() == 11); CHECK(wire.at(2).toInteger() == 5);
     REQUIRE(wire.at(4).toArray().size() == 6);
     REQUIRE(wire.at(4).toArray().at(0).toArray().size() == 19);
     for (const auto& bad : {

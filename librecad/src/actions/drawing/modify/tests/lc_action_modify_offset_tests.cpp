@@ -1426,6 +1426,112 @@ void checkIntact(const RS_Polyline& polyline, const int segments) {
 }
 } // namespace
 
+TEST_CASE("Area sends the dumbbell to the worker for both preview and commit with Editable off",
+          "[lc-offsetcurve][creation-worker][area][gui]") {
+    OffsetFixture f;
+    auto* source = addPolyline(f, {{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5}, {8, 0}, {12, 0},
+                                  {12, 4}, {8, 4}, {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}}, true);
+    f.select({source});
+    f.start(.6, false);
+    f.m_action->setEditableOffsetCurve(false);
+    f.m_action->options().mode = LC_OffsetMode::Area;
+    for (bool preview : {true, false}) {
+        f.submit(preview, {1, 2});
+        REQUIRE(f.m_action->isPreparing());
+        lc::test::awaitCreation(*f.m_action);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == (preview ? 1 : 2));
+        REQUIRE(f.m_action->workerReport().sources.size() == 1);
+        const auto& row = f.m_action->workerReport().sources.front();
+        REQUIRE(row.source == source);
+        REQUIRE(row.complete());
+        CHECK(row.copiesMade == 1);
+        CHECK(row.copyOutputCounts == std::vector<std::size_t>{2});
+        CHECK(row.cacheEngineRuns == 1);
+        CHECK(row.reusedCacheCopies == 0);
+        REQUIRE(row.createdEntities.size() == 2);
+        int left = 0, right = 0;
+        for (const auto* root : row.createdEntities) {
+            REQUIRE(root->rtti() == RS2::EntitySpline);
+            CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-8);
+            left += root->getMin().x < 2 && root->getMax().x > 2 && root->getMax().x < 6;
+            right += root->getMin().x > 6 && root->getMin().x < 10 && root->getMax().x > 10;
+        }
+        CHECK(left == 1);
+        CHECK(right == 1);
+        CHECK(source->isDeleted() == !preview);
+        CHECK(f.m_graphic.countUndoCycles() == (preview ? 0 : 1));
+        if (preview) {
+            CHECK(f.previewCount(RS2::EntitySpline) == 2);
+            CHECK(f.m_graphic.count() == 1);
+        }
+    }
+    REQUIRE(f.liveCount(RS2::EntitySpline) == 2);
+    REQUIRE(f.m_graphic.undo());
+    CHECK_FALSE(source->isDeleted());
+    CHECK(f.liveCount(RS2::EntitySpline) == 0);
+    REQUIRE(f.m_graphic.redo());
+    CHECK(source->isDeleted());
+    CHECK(f.liveCount(RS2::EntitySpline) == 2);
+}
+
+TEST_CASE("Area stages only complete closed segment runs and keeps their parent",
+          "[lc-offsetcurve][creation-worker][area][gui]") {
+    OffsetFixture f;
+    auto* square = addPolyline(f, {{0, 0}, {10, 0}, {10, 10}, {0, 10}}, true);
+    SECTION("All four children produce one ordinary contour even with Editable enabled") {
+        f.select({square->entityAt(0), square->entityAt(1), square->entityAt(2), square->entityAt(3)});
+        f.start(1., false);
+        f.m_action->setEditableOffsetCurve(true);
+        f.m_action->options().mode = LC_OffsetMode::Area;
+        f.clickAt(2., 2.);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 1);
+        REQUIRE(f.m_action->workerReport().sources.size() == 4);
+        for (const auto& row : f.m_action->workerReport().sources) {
+            CHECK(row.complete());
+            CHECK(row.adoptionAttempts == 0);
+            CHECK_FALSE(row.source->isSelected());
+        }
+        REQUIRE(f.liveCount(RS2::EntitySpline) == 1);
+        CHECK(f.liveCount(RS2::EntityOffsetCurve) == 0);
+        CHECK(f.m_graphic.countUndoCycles() == 1);
+    }
+    SECTION("An open run across the seam is rejected before submitting") {
+        f.select({square->entityAt(3), square->entityAt(0)});
+        f.start(1., false);
+        f.m_action->options().mode = LC_OffsetMode::Area;
+        f.clickAt(2., 2.);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 0);
+        REQUIRE(f.m_action->workerReport().sources.size() == 2);
+        for (const auto& row : f.m_action->workerReport().sources) {
+            CHECK(row.detail == LC_OffsetFailureDetail::RequiresClosedPolyline);
+            CHECK(row.source->isSelected());
+        }
+        CHECK(f.m_context.messages.join(' ').contains("closed polyline"));
+        CHECK(f.m_graphic.count() == 1);
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+    }
+    checkIntact(*square, 4);
+}
+
+TEST_CASE("Pending Area production cannot publish after a policy change",
+          "[lc-offsetcurve][creation-worker][area][stale][gui]") {
+    OffsetFixture f;
+    auto* square = addPolyline(f, {{0, 0}, {10, 0}, {10, 10}, {0, 10}}, true);
+    f.select({square});
+    f.start(1., false);
+    auto& options = f.m_action->options();
+    options.mode = LC_OffsetMode::Area;
+    f.submit(false, {2, 2});
+    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*f.m_action); });
+    SECTION("mode") { options.mode = LC_OffsetMode::Curve; }
+    SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; }
+    lc::test::awaitCreation(*f.m_action);
+    CHECK(f.m_graphic.count() == 1);
+    CHECK(f.m_graphic.countUndoCycles() == 0);
+    CHECK(square->isSelected());
+    CHECK_FALSE(square->isDeleted());
+}
+
 TEST_CASE("Selected segments of a polyline are offset as one chain, and the polyline is kept",
           "[offset][action][polyline]") {
     // Two segments meeting at (10, 10) came out as two separate lines that

@@ -65,6 +65,12 @@ struct Produced {
     /** Operation6 only. Ordinary entries, not native certificates. */
     std::optional<LC_OffsetPreviewSnapshot> previewCache;
     std::vector<LC_OffsetCacheReuse> reusedCopies;
+
+    /** After checking usage, allow one storage seam split per closed Area contour. */
+    std::size_t storedSpanLimit(const LC_OffsetWorkerRequest::Produce& op) const {
+        return op.mode == LC_OffsetMode::Area ? source.usage.cubicPieces + source.usage.outputEntities
+                                             : clampedOffsetSourceBudget(op.limits.perSource).maxCubicPieces;
+    }
 };
 /** Bounded value admission only, never native materialization authority. */
 bool admittedProduced(const Produced&, const LC_OffsetWorkerRequest::Produce&);
@@ -82,7 +88,7 @@ struct Reply {
     std::variant<std::monostate, Native, LC_OffsetCacheTrim::Result, Produced> result;
 };
 
-/** Matched envelope [4,token,operation,failure,payload-or-null].
+/** Matched envelope [ProtocolVersion,token,operation,failure,payload-or-null].
  * Native payload [refusal,engineStatus-or-null,checkReason-or-null,checkWork,
  * throughWork,engineRuns,changed,curve-or-null,attemptedOutputUsage,
  * attemptedDeepCountComplete,outputUsage,sampleUnits,ordinaryStatus,ordinary,ordinaryUsage].
@@ -98,8 +104,8 @@ struct Reply {
  * Diagnostics retain SourceDiagnostics member order (19 fields); plain records
  * [copy,reason,checkReason]; rebase records retain LC_OffsetRebaseOutcome order.
  * Each output is [0 Segment / 1 raw Spline / 2 native Curve / 3 typed ordinary
- * legacy geometry,record]. Copy counts
- * partition outputs exactly; native records bind to that ordinal and actual side.
+ * legacy geometry,record]. Area produces only geometrically closed raw splines.
+ * Copy counts partition outputs exactly; native records bind to that ordinal and actual side.
  * CachedProduce (op 6) payload [Produce-payload,preview-snapshot,reusedCopies],
  * reuse [copy,remainingOutputBudget]. Native creation still performs its normal
  * adoption/rebase checks; cached ordinary geometry cannot bypass them.
