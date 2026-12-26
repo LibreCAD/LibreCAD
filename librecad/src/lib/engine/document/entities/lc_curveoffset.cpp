@@ -93,7 +93,8 @@ bool isPositiveFinite(const double v) {
 bool validDirectOptions(const LC_CurveOffsetOptions& o) {
     const LC_CurveOffsetTolerances& t = o.tolerance;
     return (o.mode == LC_CurveOffsetMode::Direct || o.mode == LC_CurveOffsetMode::Trimmed ||
-            o.mode == LC_CurveOffsetMode::RegionBoundary) &&
+            (o.mode == LC_CurveOffsetMode::RegionBoundary &&
+             (o.fillRule == LC_CurveFillRule::NonZero || o.fillRule == LC_CurveFillRule::EvenOdd))) &&
            isPositiveFinite(t.requestedGeometry) &&
            isPositiveFinite(t.evaluation) && isPositiveFinite(t.fit) && isPositiveFinite(t.nodeMerge) &&
            isPositiveFinite(t.parameter) && isPositiveFinite(t.rootResidual) &&
@@ -653,7 +654,7 @@ LC_CurveOffsetRequest makeSideRequest(const LC_CurveOffsetSide side, const doubl
 LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& directionPoint,
                                     const LC_CurveOffsetOptions& options) {
     LC_OffsetSideResolution result;
-    if (!validDirectOptions(options)) {
+    if (!validDirectOptions(options) || options.mode == LC_CurveOffsetMode::RegionBoundary) {
         result.status = LC_CurveOffsetStatus::InvalidRequest;
         return result;
     }
@@ -678,10 +679,11 @@ LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& di
     return result;
 }
 
-LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const LC_CurveOffsetRequest& request,
-                                                 const LC_CurveOffsetOptions& options,
-                                                 const LC_OffsetSourceBudget& budget,
-                                                 LC_CurveOffsetCuspIsolationDiagnostics* cuspDiagnostics) {
+// A non-null fallback requests classification only, even when the fallback point is invalid.
+static LC_CurveOffsetGeometryResult buildBranches(
+    const RS_Entity& source, const LC_CurveOffsetRequest& request, const LC_CurveOffsetOptions& options,
+    const LC_OffsetSourceBudget& budget, LC_CurveOffsetCuspIsolationDiagnostics* cuspDiagnostics,
+    const RS_Vector* regionFallback) {
     if (cuspDiagnostics != nullptr) {
         *cuspDiagnostics = {};
     }
@@ -694,7 +696,8 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         result.status = LC_CurveOffsetStatus::InvalidDistance;
         return result;
     }
-    if (request.side == LC_CurveOffsetSide::FromDirectionPoint && !isFinite(request.directionPoint)) {
+    if (request.side != LC_CurveOffsetSide::Left && request.side != LC_CurveOffsetSide::Right &&
+        (request.side != LC_CurveOffsetSide::FromDirectionPoint || !isFinite(request.directionPoint))) {
         result.status = LC_CurveOffsetStatus::InvalidRequest;
         return result;
     }
@@ -740,6 +743,26 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         if (diagnostics.cycleAssemblyOpenEnd.valid) diagnostics.cycleAssemblyOpenEnd += origin;
         if (diagnostics.cycleAssemblyNearestStart.valid) diagnostics.cycleAssemblyNearestStart += origin;
     };
+    const auto buildLocal = [&](const RS_Entity& local, const RS_Vector& origin) {
+        LC_CurveOffsetOptions localOptions = options;
+        const auto recalibrated = makeDirectOptions(local, request.distanceMagnitude,
+                                                     options.tolerance.requestedGeometry);
+        if (!validDirectOptions(recalibrated)) {
+            LC_CurveOffsetGeometryResult invalid;
+            invalid.status = LC_CurveOffsetStatus::InvalidRequest;
+            return invalid;
+        }
+        localOptions.tolerance = recalibrated.tolerance;
+        LC_CurveOffsetRequest localRequest = request;
+        if (localRequest.side == LC_CurveOffsetSide::FromDirectionPoint)
+            localRequest.directionPoint -= origin;
+        const RS_Vector fallback = regionFallback && isFinite(*regionFallback)
+                                       ? *regionFallback - origin : RS_Vector{false};
+        auto geometry = buildBranches(local, localRequest, localOptions, budget, cuspDiagnostics,
+                                      regionFallback ? &fallback : nullptr);
+        restoreWorldFrame(geometry, origin);
+        return geometry;
+    };
     const auto* polyline = dynamic_cast<const RS_Polyline*>(&source);
     const auto* polylineAdapter = dynamic_cast<const PolylineOffsetSource*>(adapter.get());
     bool localizeSimplePolyline = false;
@@ -768,23 +791,7 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         }
         localPolyline->move({-origin.x, -origin.y});
 
-        LC_CurveOffsetOptions localOptions = options;
-        const LC_CurveOffsetOptions recalibrated = makeDirectOptions(
-            *localPolyline, request.distanceMagnitude,
-            options.tolerance.requestedGeometry);
-        if (!validDirectOptions(recalibrated)) {
-            result.status = LC_CurveOffsetStatus::InvalidRequest;
-            return result;
-        }
-        localOptions.tolerance = recalibrated.tolerance;
-        LC_CurveOffsetRequest localRequest = request;
-        if (localRequest.side == LC_CurveOffsetSide::FromDirectionPoint) {
-            localRequest.directionPoint -= origin;
-        }
-        result = buildDirectBranches(*localPolyline, localRequest, localOptions,
-                                     budget, cuspDiagnostics);
-        restoreWorldFrame(result, origin);
-        return result;
+        return buildLocal(*localPolyline, origin);
     }
     if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&source)) {
         const RS_Vector origin = ellipse->getCenter();
@@ -798,21 +805,7 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
                 return result;
             }
             localEllipse->move({-origin.x, -origin.y});
-            LC_CurveOffsetOptions localOptions = options;
-            const LC_CurveOffsetOptions recalibrated = makeDirectOptions(
-                *localEllipse, request.distanceMagnitude, options.tolerance.requestedGeometry);
-            if (!validDirectOptions(recalibrated)) {
-                result.status = LC_CurveOffsetStatus::InvalidRequest;
-                return result;
-            }
-            localOptions.tolerance = recalibrated.tolerance;
-            LC_CurveOffsetRequest localRequest = request;
-            if (localRequest.side == LC_CurveOffsetSide::FromDirectionPoint)
-                localRequest.directionPoint -= origin;
-            result = buildDirectBranches(*localEllipse, localRequest, localOptions,
-                                         budget, cuspDiagnostics);
-            restoreWorldFrame(result, origin);
-            return result;
+            return buildLocal(*localEllipse, origin);
         }
     }
     if (!isPlanar(*adapter, scale.numericFloor)) {
@@ -839,33 +832,27 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         if (request.side == LC_CurveOffsetSide::FromDirectionPoint) {
             int winding = 0;
             std::size_t boxes = 0;
-            // as for the other modes, a point on the curve, to the tolerance, has no side
-            if (!windingNumber(curve, request.directionPoint, winding, boxes, options.maxDistanceMapBoxes,
-                               options.tolerance.classification)) {
-                result.status = LC_CurveOffsetStatus::AmbiguousSide;
-                return result;
-            }
+            const auto classify = [&](const RS_Vector& point) {
+                return windingNumber(curve, point, winding, boxes, options.maxDistanceMapBoxes,
+                                     options.tolerance.classification);
+            };
+            result.status = classify(request.directionPoint);
+            if (result.status == LC_CurveOffsetStatus::AmbiguousSide && regionFallback && isFinite(*regionFallback))
+                result.status = classify(*regionFallback);
+            if (result.status != LC_CurveOffsetStatus::Ok) return result;
             dilate = !included(winding, options.fillRule);
         }
         result.signedDistance = dilate ? request.distanceMagnitude : -request.distanceMagnitude;
+        if (regionFallback) return result;
         std::vector<LC_OffsetBranch> cycles;
-        const LC_CurveOffsetStatus status = regionBoundary(curve, scale, request.distanceMagnitude, dilate,
-                                                           options, budget, cycles, result);
-        size_t pieces = 0;
-        for (const LC_OffsetBranch& cycle : cycles) {
-            pieces += cycle.cubicPieces.size();
-        }
-        if (status != LC_CurveOffsetStatus::Ok || pieces > budget.maxCubicPieces ||
-            cycles.size() > options.maxOutputBranches) {
-            result.status = (status != LC_CurveOffsetStatus::Ok) ? status : LC_CurveOffsetStatus::LimitExceeded;
-            return result;
-        }
+        result.status = regionBoundary(curve, scale, request.distanceMagnitude, dilate,
+                                       options, budget, cycles, result);
+        if (result.status != LC_CurveOffsetStatus::Ok) return result;
         result.branches = std::move(cycles);
         if (regular != nullptr) {
             toSourceParameters(*regular, result.branches, result.intersections);
         }
         result.validationLevel = LC_OffsetValidationLevel::None;
-        result.status = LC_CurveOffsetStatus::Ok;
         return result;
     }
 
@@ -1001,6 +988,27 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
     result.validationLevel = LC_OffsetValidationLevel::None;
     result.status = LC_CurveOffsetStatus::Ok;
     return result;
+}
+
+LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const LC_CurveOffsetRequest& request,
+                                                 const LC_CurveOffsetOptions& options,
+                                                 const LC_OffsetSourceBudget& budget,
+                                                 LC_CurveOffsetCuspIsolationDiagnostics* cuspDiagnostics) {
+    return buildBranches(source, request, options, budget, cuspDiagnostics, nullptr);
+}
+
+LC_OffsetSideResolution resolveRegionSide(const RS_Entity& source, const LC_CurveOffsetRequest& request,
+                                          const LC_CurveOffsetOptions& options, const RS_Vector& fallback) {
+    LC_OffsetSideResolution resolution;
+    if (options.mode != LC_CurveOffsetMode::RegionBoundary || request.side != LC_CurveOffsetSide::FromDirectionPoint) {
+        resolution.status = LC_CurveOffsetStatus::InvalidRequest;
+        return resolution;
+    }
+    const auto result = buildBranches(source, request, options, makeDirectSourceBudget(), nullptr, &fallback);
+    resolution.status = result.status;
+    if (result.status == LC_CurveOffsetStatus::Ok)
+        resolution.side = result.signedDistance < 0.0 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+    return resolution;
 }
 
 LC_CurveOffsetMaterializationResult createEntities(const RS_Entity& source, const LC_CurveOffsetRequest& request,

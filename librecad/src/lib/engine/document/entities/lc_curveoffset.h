@@ -168,10 +168,12 @@ struct LC_CurveOffsetOptions {
     /** Exact offset evaluations per source. */
     std::size_t maxSamples{0};
     std::size_t maxOutputBranches{0};
-    /** Box pairs an intersection query may examine. */
+    /** Box pairs per intersection query, including its node matching and region assembly comparisons. */
     std::size_t maxIntersectionPairs{0};
     std::size_t maxDistanceMapBoxes{0};
+    /** Per-stage region limit on source fragments, candidate curves, cut occurrences and split edges. */
     std::size_t maxArrangementEdges{0};
+    /** Reserved positive limit. RegionBoundary traces cycles without enumerating faces. */
     std::size_t maxArrangementFaces{0};
     /**
      * Topology mode for Direct: find where the offset meets itself and split
@@ -296,7 +298,7 @@ struct LC_CurveOffsetGeometryResult {
         bool hasFailureDomain{false};
         LC_IntersectionDomain failureDomain{};
         unsigned failureDepth{0};
-        /** Noding endpoint/crossing-to-node comparisons, sharing maxIntersectionPairs with work.totalBoxPairs. */
+        /** Node matching and region duplicate/successor scans share maxIntersectionPairs with work.totalBoxPairs. */
         std::size_t nodeMatchComparisons{0};
     } intersectionDiagnostics;
     /**
@@ -398,9 +400,9 @@ struct LC_OffsetSideResolution {
     LC_CurveOffsetStatus status{LC_CurveOffsetStatus::InvalidSource};
     /** Left or Right when status is Ok. */
     LC_CurveOffsetSide side{LC_CurveOffsetSide::FromDirectionPoint};
-    /** The source parameters nearest to the direction point. */
+    /** Nearest parameters for curve picks. Empty for region picks. */
     std::vector<double> occurrences;
-    /** How far the direction point is from the source, when status is Ok. */
+    /** Nearest distance for successful curve picks. NaN for region picks. */
     double distance{std::numeric_limits<double>::quiet_NaN()};
 };
 
@@ -463,10 +465,19 @@ inline LC_OffsetSourceBudget makeDirectSourceBudget() {
 /**
  * The side of @p source that @p directionPoint lies on, from the source
  * parameters nearest to it. AmbiguousSide if the point is on the curve or
- * equally near occurrences disagree.
+ * equally near occurrences disagree. For RegionBoundary use resolveRegionSide.
  */
 LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& directionPoint,
                                     const LC_CurveOffsetOptions& options);
+
+/**
+ * Classify a RegionBoundary direction request at the first copy's magnitude.
+ * Reuse Left (filled, shrink) or Right (unfilled, grow) for every copy.
+ * Only a pick within boundary tolerance retries with a valid fallback.
+ */
+LC_OffsetSideResolution resolveRegionSide(const RS_Entity& source, const LC_CurveOffsetRequest& request,
+                                          const LC_CurveOffsetOptions& options,
+                                          const RS_Vector& fallback = RS_Vector{false});
 
 /**
  * The Direct offset of @p source as cubic Bezier branches; no entity is made.
