@@ -46,7 +46,7 @@ void LC_ShortcutsTreeModel::rebuildModel(LC_ActionGroupManager *pManager){
     for (const LC_ActionGroup* group: groupsList){
         if (group->isActionMappingsMayBeConfigured()) {
             auto *groupChild = new LC_ShortcutTreeItem(root, group->getIcon(), group->getDescription(),
-                                                       group->getDescription());
+                                                       group->getDescription(), group->getName());
 
             for (const QAction *action: group->actions()) {
 
