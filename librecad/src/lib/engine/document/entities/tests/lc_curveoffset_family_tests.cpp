@@ -1123,6 +1123,34 @@ TEST_CASE("Orienting polyline children preserves the input header checks",
     CHECK(result.entities.empty());
 }
 
+TEST_CASE("Exact offsets validate projection metadata before copying children",
+          "[curve-offset][trim][polyline][exact][provenance]") {
+    RS_Polyline source;
+    source.addVertex({0, 0}, 1.0);
+    source.addVertex({4, 0});
+    source.endPolyline();
+    auto* arc = source.entityAt(0);
+    REQUIRE(arc);
+    bool supported = false;
+    SECTION("projected conic") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_CONIC_OCS")});
+    }
+    SECTION("malformed application name") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, 42)});
+    }
+    SECTION("unrelated application data") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, "CUSTOM_APP"),
+                            std::make_shared<DRW_Variant>(1000, "LibreCAD_CONIC_OCS")});
+        supported = true;
+    }
+    CHECK(LC_OffsetSourceGeometry::capture(source).has_value() == supported);
+    const auto result = LC_CurveOffsetInternal::createTrimmedPolylines(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1),
+        LC_CurveOffset::makeOffsetOptions(source, 1), LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(result.status == (supported ? LC_CurveOffsetStatus::Ok : LC_CurveOffsetStatus::InvalidSource));
+    CHECK(result.entities.size() == (supported ? 1u : 0u));
+}
+
 TEST_CASE("Two-child rings admit both joints but reject retracing arcs",
           "[curve-offset][trim][polyline][exact][bulge]") {
     RS_Polyline source;

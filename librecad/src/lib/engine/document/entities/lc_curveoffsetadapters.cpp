@@ -120,7 +120,7 @@ public:
 
     explicit LineSource(const RS_LineData& data)
         : m_start{data.startpoint}, m_end{data.endpoint},
-          m_length{m_start.distanceTo(m_end)}, m_direction{(m_end - m_start) / m_length},
+          m_length{m_start.distanceTo(m_end)}, m_direction{(m_end - m_start) * (1.0 / m_length)},
           m_breaks{0.0, m_length}, m_hull{m_start, m_end} {}
 
     bool closed() const override { return false; }
@@ -637,6 +637,10 @@ public:
             out = LC_CurveJetBounds{};
             return false;
         }
+        // On a shrinking circle the normal motion almost cancels the source
+        // motion. Bound speed and curvature together even during noding.
+        if (piece.hasPrimitive && piece.primitive.arc)
+            return piece.source->boundJetWithProducts(*start, *end, out);
         return piece.source->boundJet(*start, *end, out);
     }
     bool boundJetWithProducts(const double a, const double b, LC_CurveJetBounds& out) const override {
@@ -754,7 +758,9 @@ public:
         // regular offset spans exist. Require one continuous turn of one circle.
         if (m_pieces.front().hasPrimitive && m_pieces.front().primitive.arc) {
             const auto& first = m_pieces.front().primitive;
-            const double slack = std::min(band, 64.0 * g_eps * first.radius);
+            // Rounding in the original frame survives localization. Keep the
+            // residual radius and centre error within one evaluation budget.
+            const double slack = 0.5 * band;
             RS_Vector end = first.a;
             double turn = 0.0;
             for (const auto& piece : m_pieces) {
@@ -774,28 +780,28 @@ public:
         std::vector<RS_Vector> vertices;
         if (!straightVertices(vertices)) return false;
         const RS_Vector edge = vertices[1] - vertices[0];
-        const RS_Vector axis = edge / edge.magnitude();
-        const double diameter = 2.0 * std::abs(d);
-        const double limit = diameter + std::min(band, 64.0 * g_eps * diameter);
-        double lo = 0.0, hi = 0.0, height = 0.0;
+        const RS_Vector axis = edge * (1.0 / edge.magnitude());
+        const double limit = 2.0 * std::abs(d) + band;
+        RS_Vector lo{0, 0}, hi{0, 0};
         for (const auto& p : vertices) {
             const auto delta = p - vertices.front();
-            const double x = dot(delta, axis);
-            lo = std::min(lo, x);
-            hi = std::max(hi, x);
-            height = std::max(height, std::abs(cross(axis, delta)));
-            if (hi - lo > limit && height > limit) return false;
+            const RS_Vector local{dot(delta, axis), cross(axis, delta)};
+            lo = RS_Vector::minimum(lo, local);
+            hi = RS_Vector::maximum(hi, local);
+            if (hi.x - lo.x > limit && hi.y - lo.y > limit) return false;
         }
         double turn = 0.0;
         for (size_t i = 0; i < vertices.size(); ++i) {
             const auto& a = vertices[i];
             const auto& b = vertices[(i + 1) % vertices.size()];
             const auto& c = vertices[(i + 2) % vertices.size()];
-            const double angle = std::atan2(cross(b - a, c - b), dot(b - a, c - b));
-            if (!(angle * d > 0.0) || std::abs(angle) >= M_PI) return false;
-            turn += angle;
+            const double area = cross(b - a, c - b);
+            const double along = dot(b - a, c - b);
+            // Accept forward collinear subdivisions within evaluation error.
+            if (area * d <= 0.0 && (along <= 0.0 || std::abs(area) > band * a.distanceTo(c))) return false;
+            turn += std::atan2(area, along);
         }
-        return std::abs(std::abs(turn) - 2 * M_PI) <= 64 * g_eps * vertices.size();
+        return std::abs(turn - std::copysign(2 * M_PI, d)) <= 64 * g_eps * vertices.size();
     }
     bool cubicSpans() const override {
         return std::all_of(m_pieces.begin(), m_pieces.end(),

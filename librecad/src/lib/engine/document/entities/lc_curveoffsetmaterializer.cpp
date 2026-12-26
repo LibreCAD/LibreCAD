@@ -1218,6 +1218,8 @@ LC_OffsetSourceGeometry polylineGeometry(const SegmentChain& chain, const bool c
     return LC_OffsetSourceGeometry{std::move(data)};
 }
 
+} // namespace
+
 std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
     if (source.size() > LC_OffsetSourceDetail::MaximumSourceItems ||
         LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(source) ||
@@ -1243,6 +1245,8 @@ std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
     data.endpoint = source.getEndpoint();
     return geometry.makeEntity();
 }
+
+namespace {
 
 struct TrimmedPath {
     PiecePath pieces;
@@ -1455,7 +1459,7 @@ bool matchesPath(const SegmentChain& expected, const SegmentChain& actual, const
 
 // Sweep the boxes of the re-read children and source together. Charge even
 // discarded candidates, bounding work on dense or nearly vertical inputs.
-LC_IntersectionStatus checkTrimmedPaths(const SegmentChain& source, const std::vector<SegmentChain>& output,
+LC_IntersectionStatus checkTrimmedPaths(SegmentChain source, std::vector<SegmentChain>& output,
                                         const std::vector<TrimmedPath>& paths, const double distance,
                                         const LC_CurveOffsetOptions& options, LC_IntersectionWorkStats& work) {
     struct Item {
@@ -1466,12 +1470,19 @@ LC_IntersectionStatus checkTrimmedPaths(const SegmentChain& source, const std::v
     const double tolerance = options.tolerance.requestedGeometry;
     std::vector<Item> boxes;
     const size_t input = output.size();
-    RS_Vector minimum = source.front().a;
+    // Check the stored world geometry in a common local frame. Otherwise the
+    // intersection predicates' coordinate slack can exceed a small offset.
+    const RS_Vector origin = source.front().a;
+    RS_Vector minimum{0, 0};
     RS_Vector maximum = minimum;
-    const auto add = [&](const SegmentChain& chain, const size_t path, const double margin) {
+    const auto add = [&](SegmentChain& chain, const size_t path, const double margin) {
         for (size_t i = 0; i < chain.size(); ++i) {
+            auto& segment = chain[i];
+            segment.a -= origin;
+            segment.b -= origin;
+            if (segment.arc) segment.centre -= origin;
             RS_Vector lo, hi;
-            chain[i].box(lo, hi);
+            segment.box(lo, hi);
             minimum = RS_Vector::minimum(minimum, lo);
             maximum = RS_Vector::maximum(maximum, hi);
             const RS_Vector pad{margin, margin};

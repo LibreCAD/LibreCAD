@@ -1271,6 +1271,26 @@ TEST_CASE("A reversed child is oriented read-only for both exact offsets of an o
     }
 }
 
+TEST_CASE("A reversed child at a distant origin uses local tolerances",
+          "[curve-offset][trim][polyline][exact]") {
+    RS_Polyline source;
+    const RS_Vector origin{1e9, 1e9};
+    for (auto p : std::array<RS_Vector, 3>{{{0, 0}, {10, 0}, {10, 10}}}) source.addVertex(origin + p);
+    source.endPolyline();
+    source.entityAt(1)->revertDirection();
+    const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 1.0);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    const auto* inset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+    REQUIRE(inset);
+    CHECK(inset->getStartpoint() == origin + RS_Vector{0, 1});
+    CHECK(inset->getEndpoint() == origin + RS_Vector{9, 10});
+    CHECK(source.entityAt(1)->getStartpoint() == origin + RS_Vector{10, 10});
+    const auto invalid = trimPolyline(source, static_cast<LC_CurveOffsetSide>(-1), 1.0);
+    CHECK(invalid.status == LC_CurveOffsetStatus::InvalidRequest);
+    CHECK(invalid.entities.empty());
+}
+
 TEST_CASE("Exact trimming rejects broken polyline paths without publishing a partial chain",
           "[curve-offset][trim][polyline][exact]") {
     RS_Polyline source;
@@ -1293,11 +1313,15 @@ TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
           "[curve-offset][trim][polyline][exact][bulge]") {
     RS_Polyline source;
     SECTION("M-P11 circle") {
-        source.addVertex({0, 0}, 1.0);
-        source.addVertex({4, 0}, 1.0);
+        const double sign = GENERATE(-1., 1.);
+        const auto inward = sign > 0 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+        const auto outward = sign > 0 ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+        source.addVertex({0, 0}, sign);
+        source.addVertex({4, 0}, sign);
         source.setClosed(true);
         source.endPolyline();
-        const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 1.0);
+        const double inset = GENERATE(1., 1.9999);
+        const auto result = trimPolyline(source, inward, inset);
         REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
         REQUIRE(result.entities.size() == 1);
         const auto* circle = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
@@ -1310,14 +1334,14 @@ TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
         for (const auto& arc : arcs) {
             REQUIRE(arc.arc);
             CHECK(arc.centre.distanceTo({2, 0}) < 1e-8);
-            CHECK(arc.radius == Approx(1.0));
-            CHECK(arc.sweep == Approx(M_PI));
+            CHECK(arc.radius == Approx(2.0 - inset));
+            CHECK(arc.sweep == Approx(sign * M_PI));
         }
-        const auto grown = trimPolyline(source, LC_CurveOffsetSide::Right, 2.0);
+        const auto grown = trimPolyline(source, outward, 2.0);
         REQUIRE(grown.status == LC_CurveOffsetStatus::Ok);
         CHECK(grown.entities.size() == 1);
         for (double distance : {2.0, 3.0}) {
-            const auto vanished = trimPolyline(source, LC_CurveOffsetSide::Left, distance);
+            const auto vanished = trimPolyline(source, inward, distance);
             CHECK(vanished.status == LC_CurveOffsetStatus::Ok);
             CHECK(vanished.entities.empty());
         }
@@ -1332,6 +1356,63 @@ TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
         CHECK(result.status != LC_CurveOffsetStatus::Ok);
         CHECK(result.entities.empty());
     }
+}
+
+TEST_CASE("Exact arc clearance is independent of a distant drawing origin",
+          "[curve-offset][trim][polyline][exact][bulge]") {
+    const double coordinate = GENERATE(0.0, 1e9);
+    const bool tangents = GENERATE(false, true);
+    CAPTURE(coordinate, tangents);
+    const RS_Vector centre{coordinate, coordinate};
+    constexpr double distance = 0x1p-13;
+    RS_Polyline source;
+    if (tangents) source.addVertex(centre + RS_Vector{-4, 4});
+    source.addVertex(centre + RS_Vector{-4, 0}, 1.0);
+    source.addVertex(centre + RS_Vector{4, 0});
+    if (tangents) source.addVertex(centre + RS_Vector{4, 4});
+    source.endPolyline();
+    const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, distance);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+    REQUIRE(offset);
+    const auto segments = storedSegments(*offset);
+    REQUIRE(segments.size() == (tangents ? 3 : 1));
+    const auto& arc = segments[tangents ? 1 : 0];
+    REQUIRE(arc.arc);
+    CHECK(arc.centre.distanceTo(centre) < 1e-12);
+    CHECK(arc.radius == Approx(4.0 - distance));
+    CHECK(arc.sweep == Approx(M_PI));
+    if (tangents) {
+        CHECK(segments.front().b.distanceTo(arc.a) < 1e-12);
+        CHECK(segments.back().a.distanceTo(arc.b) < 1e-12);
+    }
+}
+
+TEST_CASE("Exact line reconstruction accounts for the last sample and box pair",
+          "[curve-offset][trim][polyline][exact][limits]") {
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeOffsetOptions(source, 1.0);
+    options.maxIntersectionPairs = 1;
+    const auto run = [&] {
+        return LC_CurveOffsetInternal::createTrimmedPolylines(
+            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0), options, {1, 1, 1});
+    };
+    options.maxSamples = 4; // Two for validation and two for reconstruction.
+    const auto full = run();
+    REQUIRE(full.status == LC_CurveOffsetStatus::Ok);
+    CHECK(full.entities.size() == 1);
+    CHECK(full.sampleUnits == options.maxSamples);
+    CHECK(full.intersectionDiagnostics.work.totalBoxPairs == options.maxIntersectionPairs);
+    --options.maxSamples;
+    const auto refused = run();
+    CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(refused.sampleUnits == options.maxSamples + 1);
+    CHECK(refused.entities.empty());
+    CHECK(refused.usage.outputEntities == 0);
 }
 
 TEST_CASE("Exact trimming distinguishes total erosion from overlapping open offsets",

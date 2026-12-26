@@ -78,6 +78,9 @@ bool computeScale(const OffsetSource& source, const double distanceMagnitude, So
 
 bool validDirectOptions(const LC_CurveOffsetOptions& o);
 
+/** Owned, head-to-tail polyline for trimmed setup and exact materialization. */
+std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source);
+
 /** Trimmed offsets as exact line/arc chains. Internal to Modify, with no change to spline output. */
 LC_CurveOffsetMaterializationResult createTrimmedPolylines(const RS_Polyline& source,
                                                          const LC_CurveOffsetRequest& request,

@@ -555,7 +555,9 @@ LC_CurveOffsetOptions makeDirectOptions(const RS_Entity& source, const double di
             auto* localPolyline = dynamic_cast<RS_Polyline*>(localEntity.get());
             if (localPolyline == nullptr || !isFinite(polyline->getStartpoint())) return {};
             localPolyline->move({-polyline->getStartpoint().x, -polyline->getStartpoint().y});
-            return makeDirectOptions(*localPolyline, distanceMagnitude, requestedTolerance);
+            auto local = makeDirectOptions(*localPolyline, distanceMagnitude, requestedTolerance);
+            local.sourceRoundoff = 2.0 * g_eps * scale.coordinate;
+            return local;
         }
     }
     const double relative = dynamic_cast<const RS_Ellipse*>(&source) != nullptr ? kEllipseRelativeOffsetTolerance
@@ -631,6 +633,12 @@ LC_CurveOffsetOptions makeDirectOptions(const RS_Entity& source, const double di
 LC_CurveOffsetOptions makeOffsetOptions(const RS_Entity& source, const double distanceMagnitude,
                                         const double requestedTolerance) {
     LC_CurveOffsetOptions options = makeDirectOptions(source, distanceMagnitude, requestedTolerance);
+    // A reversed child can prevent capture in the local frame of a distant
+    // drawing. Retry with the same ordered source used by exact trimming.
+    if (const auto* path = dynamic_cast<const RS_Polyline*>(&source); path && !validDirectOptions(options)) {
+        if (const auto ordered = normalizedPolyline(*path))
+            options = makeDirectOptions(*ordered, distanceMagnitude, requestedTolerance);
+    }
     options.mode = LC_CurveOffsetMode::Trimmed;
     return options;
 }
@@ -694,7 +702,8 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         result.status = LC_CurveOffsetStatus::InvalidDistance;
         return result;
     }
-    if (request.side == LC_CurveOffsetSide::FromDirectionPoint && !isFinite(request.directionPoint)) {
+    if (request.side != LC_CurveOffsetSide::Left && request.side != LC_CurveOffsetSide::Right &&
+        (request.side != LC_CurveOffsetSide::FromDirectionPoint || !isFinite(request.directionPoint))) {
         result.status = LC_CurveOffsetStatus::InvalidRequest;
         return result;
     }
@@ -886,8 +895,11 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
     // the band trimming decides in, as it does. Asked of the curve itself: a
     // near-circle shrunk by about its radius barely moves anywhere, and the
     // offset could not be proved regular in any number of boxes.
-    if (trimmed &&
-        adapter->shrinksAway(d, options.tolerance.requestedGeometry + options.tolerance.classification)) {
+    // A thin but long inset must not vanish just because the fit is loose.
+    const double collapseBand = polylineAdapter
+        ? std::min(options.tolerance.evaluation, std::max(scale.numericFloor, options.sourceRoundoff))
+        : options.tolerance.requestedGeometry + options.tolerance.classification;
+    if (trimmed && adapter->shrinksAway(d, collapseBand)) {
         result.status = LC_CurveOffsetStatus::Ok;
         return result;
     }

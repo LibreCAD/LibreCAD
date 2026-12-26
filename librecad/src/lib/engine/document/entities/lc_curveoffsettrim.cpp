@@ -354,6 +354,7 @@ Visibility visibility(const OffsetSource& source, const std::vector<std::pair<do
     };
     std::vector<Box> heap;
     const std::vector<double>& breaks = source.breaks();
+    const auto* polyline = asPolylineSource(source);
     for (size_t span = 0; span + 1 < breaks.size(); ++span) {
         // the parts of the span the intervals cover; all of it without intervals
         std::vector<std::pair<double, double>> parts;
@@ -368,6 +369,16 @@ Visibility visibility(const OffsetSource& source, const std::vector<std::pair<do
             }
         }
         for (const auto& [a, b] : parts) {
+            // Near circular collapse a box around an arc can reach much
+            // closer than the arc. Its entire supporting circle gives a
+            // lower bound independent of the remaining angular interval.
+            LC_OffsetSegment arc;
+            if (polyline && polyline->circularOffsetSpan(a, b, 0.0, arc)) {
+                const auto x = LC_Interval::point(p.x) - LC_Interval::point(arc.centre.x);
+                const auto y = LC_Interval::point(p.y) - LC_Interval::point(arc.centre.y);
+                const auto gap = sqrt(sqr(x) + sqr(y)) - LC_Interval::point(arc.radius);
+                if (gap.isValid() && (gap.lo() >= rho || gap.hi() <= -rho)) continue;
+            }
             LC_CurveJetBounds c;
             if (!source.boundJet(a, b, c)) {
                 return Visibility::Undecided;
