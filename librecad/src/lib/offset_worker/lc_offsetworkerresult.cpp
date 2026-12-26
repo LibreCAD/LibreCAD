@@ -631,9 +631,9 @@ bool producedGeometryCounts(const LC_OffsetSourceGeometry& geometry, const Req::
         !geometry.isWellFormedOutput()) return false;
     if (const auto* path = std::get_if<LC_OffsetPolylineData>(&geometry.value)) {
         // Closed sources yield only cycles. Open ones may split into chains and cycles.
-        // Check each stored joint and both declared endpoints before reconstructing.
+        // Only Area inputs may cross. A trimmed result must also be simple at the seam.
         if (path->segments.size() > cap || (op.polyline()->closed && !path->closed) ||
-            !geometry.isWellFormedForGeneration()) return false;
+            !geometry.isWellFormed()) return false;
         counts.spans = path->segments.size();
         for (const auto& segment : path->segments)
             if (std::holds_alternative<RS_LineData>(segment)) counts.controls += 2;

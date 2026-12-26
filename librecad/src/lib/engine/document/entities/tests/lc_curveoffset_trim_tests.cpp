@@ -1280,18 +1280,21 @@ TEST_CASE("Miter extends one or both ends of each shifted line, including at the
 
 TEST_CASE("Miter limit uses vertex distance and falls back to an exact round corner",
           "[curve-offset][trim][polyline][exact][miter]") {
-    const double ratio = GENERATE(1.000001, 3.99, 4.01, 100.);
-    CAPTURE(ratio);
+    const double ratio = GENERATE(1.000001, 3.99, 4., 4.000005, 4.01, 100.);
+    const double coordinate = GENERATE(0., 1e9);
+    const double rotation = GENERATE(0., .37, 2.87);
+    CAPTURE(ratio, coordinate, rotation);
+    const RS_Vector corner{coordinate, -coordinate};
     const auto angle = 2.0 * std::acos(1.0 / ratio);
     RS_Polyline source;
-    source.addVertex({-10, 0});
-    source.addVertex({0, 0});
-    source.addVertex(RS_Vector{10, 0}.rotated(angle));
+    source.addVertex(corner + RS_Vector{-10, 0}.rotated(rotation));
+    source.addVertex(corner);
+    source.addVertex(corner + RS_Vector{10, 0}.rotated(rotation + angle));
     source.endPolyline();
     const auto chain = mitered(source);
     if (ratio <= 4.) {
         REQUIRE(chain.size() == 2);
-        CHECK(chain.front().b.magnitude() == Approx(ratio));
+        CHECK(chain.front().b.distanceTo(corner) == Approx(ratio).margin(1e-6));
     } else {
         REQUIRE(chain.size() == 3);
         CHECK(chain[1].arc);

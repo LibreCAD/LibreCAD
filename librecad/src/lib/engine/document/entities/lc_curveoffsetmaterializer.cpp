@@ -1501,8 +1501,12 @@ bool miterTip(const SegmentChain& chain, Miter& proposal, const double tolerance
     const auto outgoing = extend(after.reversed());
     double shortest = std::numeric_limits<double>::infinity();
     bool unique = false;
+    // At the inclusive limit, account only for roundoff in the world-space
+    // shoulders. Using the full geometry tolerance could admit longer tips.
+    const double limit = 4.0 * join.radius;
+    const double slack = std::min(tolerance, 8.0 * g_eps * std::max(limit, join.centre.magnitude()));
     for (const auto& tip : segmentIntersections(incoming, outgoing, 0.0)) {
-        if (!(tip.magnitude() <= 4.0 * join.radius)) continue;
+        if (!(tip.magnitude() <= limit + slack)) continue;
         auto legs = std::array{incoming, outgoing};
         const auto reaches = [&](LC_OffsetSegment& leg, const double sweep) {
             moveEndpoint(leg, false, tip);

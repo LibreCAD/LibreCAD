@@ -768,8 +768,7 @@ TEST_CASE("Ordered offset staging observes request exhaustion before dispatching
 }
 
 // ---------------------------------------------------------------------------
-// Polylines: RS_Polyline::offset() joins neighbouring offsets and never trims,
-// so what it makes is checked before it is used.
+// Exact, trimmed polyline chains in Modify > Offset.
 // ---------------------------------------------------------------------------
 namespace {
 /** A polyline through @p vertices, owned by the caller. */

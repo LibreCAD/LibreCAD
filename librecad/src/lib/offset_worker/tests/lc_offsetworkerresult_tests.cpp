@@ -1486,6 +1486,14 @@ TEST_CASE("Produced Curve polylines account exact children independently of fitt
     op.source = LC_OffsetSourceGeometry{LC_OffsetPolylineData{{0, 0}, {0, 0}, true,
         {RS_LineData{{0, 0}, {1, 0}}, RS_LineData{{1, 0}, {1, 1}}, RS_LineData{{1, 1}, {0, 0}}}}};
     reject(d, wire); // Closed input cannot yield an open chain.
+    // A closed walk with the right counts and endpoints can still double back on itself.
+    const LC_OffsetSourceGeometry retraced{LC_OffsetPolylineData{{0, 0}, {1, 0}, true,
+        {RS_LineData{{0, 0}, {1, 0}}, RS_LineData{{1, 0}, {0, 0}}}}};
+    const auto fields = Req::Values::encodeProducedGeometry(retraced);
+    REQUIRE(fields);
+    bad = d;
+    bad.outputs[0] = retraced;
+    reject(bad, patched(wire, {4, 5, 0, 1}, *fields));
     op.source = LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {2, 0}}};
     bad = d;
     bad.source.usage.cubicPieces = 0;
