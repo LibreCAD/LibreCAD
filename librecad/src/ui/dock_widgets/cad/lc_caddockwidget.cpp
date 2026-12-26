@@ -104,7 +104,7 @@ void LC_CADDockWidget::doUpdateWidgetSettings(int leftToolbarColumnsCount, const
   newGridLayout->setSpacing(0);
   newGridLayout->setContentsMargins(0, 0, 0, 0);
 
-  if (leftToolbarColumnsCount == 0) {
+  if (leftToolbarColumnsCount <= 0) {
     leftToolbarColumnsCount = 5;
   }
 
