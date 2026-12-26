@@ -586,6 +586,7 @@ public:
     static std::unique_ptr<OffsetSource> make(const RS_Polyline& polyline) {
         auto result = std::unique_ptr<PolylineSource>{new PolylineSource{polyline.isClosed()}};
         double cursor = 0.0;
+        result->m_breaks.push_back(cursor);
         for (const RS_Entity* child : polyline) {
             if (!child) return nullptr;
             auto source = makeSource(*child);
@@ -596,9 +597,15 @@ public:
             const double span = local.back() - local.front();
             if (!std::isfinite(span) || !(span > 0.0) || !std::isfinite(cursor + span)) return nullptr;
             result->m_pieces.push_back({std::move(source), cursor, span, primitive, hasPrimitive});
-            for (std::size_t i = 0; i < local.size(); ++i) {
+            // Only the first break is shared. Rounding away a later break
+            // would hide a child or merge two of its smooth spans.
+            for (std::size_t i = 1; i < local.size(); ++i) {
                 const double global = cursor + (local[i] - local.front());
-                if (result->m_breaks.empty() || global > result->m_breaks.back()) result->m_breaks.push_back(global);
+                const double previous = result->m_breaks.back();
+                // Bounds and one-sided jets also need a representable interior.
+                if (!std::isfinite(global) || !(previous < global) ||
+                    std::nextafter(previous, global) == global) return nullptr;
+                result->m_breaks.push_back(global);
             }
             const auto& hull = result->m_pieces.back().source->hull();
             result->m_hull.insert(result->m_hull.end(), hull.begin(), hull.end());
@@ -741,6 +748,55 @@ public:
         return std::any_of(m_pieces.begin(), m_pieces.end(),
             [](const Piece& piece) { return piece.hasPrimitive && piece.primitive.arc; });
     }
+    bool shrinksAway(const double d, const double band) const override {
+        if (!m_closed) return false;
+        // A ring of circular children can collapse at the radius before any
+        // regular offset spans exist. Require one continuous turn of one circle.
+        if (m_pieces.front().hasPrimitive && m_pieces.front().primitive.arc) {
+            const auto& first = m_pieces.front().primitive;
+            const double slack = std::min(band, 64.0 * g_eps * first.radius);
+            RS_Vector end = first.a;
+            double turn = 0.0;
+            for (const auto& piece : m_pieces) {
+                const auto& arc = piece.primitive;
+                if (!piece.hasPrimitive || !arc.arc || arc.sweep * d <= 0.0 ||
+                    end.distanceTo(arc.a) > slack || arc.centre.distanceTo(first.centre) > slack ||
+                    std::abs(arc.radius - first.radius) > slack || std::abs(d) + slack < arc.radius) return false;
+                end = arc.b;
+                turn += arc.sweep;
+            }
+            return end.distanceTo(first.a) <= slack && std::abs(std::abs(turn) - 2 * M_PI) <= 128 * g_eps;
+        }
+
+        // A convex inset cannot enclose any area once a containing strip
+        // is at most two radii wide. Work in the first edge's frame so a
+        // rotated rectangle has the same limit. Reject multiply wound paths.
+        std::vector<RS_Vector> vertices;
+        if (!straightVertices(vertices)) return false;
+        const RS_Vector edge = vertices[1] - vertices[0];
+        const RS_Vector axis = edge / edge.magnitude();
+        const double diameter = 2.0 * std::abs(d);
+        const double limit = diameter + std::min(band, 64.0 * g_eps * diameter);
+        double lo = 0.0, hi = 0.0, height = 0.0;
+        for (const auto& p : vertices) {
+            const auto delta = p - vertices.front();
+            const double x = dot(delta, axis);
+            lo = std::min(lo, x);
+            hi = std::max(hi, x);
+            height = std::max(height, std::abs(cross(axis, delta)));
+            if (hi - lo > limit && height > limit) return false;
+        }
+        double turn = 0.0;
+        for (size_t i = 0; i < vertices.size(); ++i) {
+            const auto& a = vertices[i];
+            const auto& b = vertices[(i + 1) % vertices.size()];
+            const auto& c = vertices[(i + 2) % vertices.size()];
+            const double angle = std::atan2(cross(b - a, c - b), dot(b - a, c - b));
+            if (!(angle * d > 0.0) || std::abs(angle) >= M_PI) return false;
+            turn += angle;
+        }
+        return std::abs(std::abs(turn) - 2 * M_PI) <= 64 * g_eps * vertices.size();
+    }
     bool cubicSpans() const override {
         return std::all_of(m_pieces.begin(), m_pieces.end(),
             [](const Piece& piece) { return piece.source->cubicSpans(); });
@@ -760,6 +816,7 @@ private:
         const auto& breaks = piece.source->breaks();
         const double first = breaks.front();
         const double last = breaks.back();
+        if (parameter == piece.offset + piece.span) return last;
         const double mapped = first + (parameter - piece.offset);
         // The concatenated parameter can be much larger than this child's
         // parameter when polyline spans mix lengths and angles.
@@ -774,12 +831,14 @@ private:
 
     std::optional<std::size_t> pieceAt(const double t, const LC_CurveEvaluationSide side) const {
         if (!std::isfinite(t) || m_pieces.empty() || t < 0.0 || t > m_breaks.back()) return std::nullopt;
-        for (std::size_t i = 0; i < m_pieces.size(); ++i) {
-            const double end = m_pieces[i].offset + m_pieces[i].span;
-            if (t < end || (t == end && (side == LC_CurveEvaluationSide::Left || i + 1 == m_pieces.size())))
-                return i;
-        }
-        return m_pieces.size() - 1;
+        // At a join only the left limit belongs to the preceding child.
+        // The final child owns the upper endpoint unless jet wrapped the seam.
+        const auto found = std::partition_point(m_pieces.begin(), m_pieces.end() - 1,
+            [t, side](const Piece& piece) {
+                const double end = piece.offset + piece.span;
+                return end < t || (end == t && side != LC_CurveEvaluationSide::Left);
+            });
+        return static_cast<std::size_t>(found - m_pieces.begin());
     }
 
     bool m_closed;

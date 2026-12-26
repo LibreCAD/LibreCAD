@@ -78,6 +78,12 @@ bool computeScale(const OffsetSource& source, const double distanceMagnitude, So
 
 bool validDirectOptions(const LC_CurveOffsetOptions& o);
 
+/** Trimmed offsets as exact line/arc chains. Internal to Modify, with no change to spline output. */
+LC_CurveOffsetMaterializationResult createTrimmedPolylines(const RS_Polyline& source,
+                                                         const LC_CurveOffsetRequest& request,
+                                                         const LC_CurveOffsetOptions& options,
+                                                         const LC_OffsetSourceBudget& budget);
+
 LC_OffsetSideResolution resolveSideImpl(const OffsetSource& source, const RS_Vector& p,
                                         const LC_CurveOffsetTolerances& tolerance);
 

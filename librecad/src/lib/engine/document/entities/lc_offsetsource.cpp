@@ -458,15 +458,19 @@ bool segmentsIntersectOnlyAtJoin(const LC_OffsetPolylineData& data,
     RS_Vector otherEnd;
     if (!LC_OffsetSourceDetail::endpoints(data.segments[first], firstStart, firstEnd) ||
         !LC_OffsetSourceDetail::endpoints(data.segments[second], otherStart, otherEnd)) return false;
-    const RS_Vector& shared = sequential ? firstEnd : firstStart;
-    const double geometryScale = std::max({1.0, std::abs(shared.x), std::abs(shared.y),
-        LC_OffsetSourceDetail::segmentScale(data.segments[first]),
-        LC_OffsetSourceDetail::segmentScale(data.segments[second])});
-    const double joinTolerance = 8192.0 * std::numeric_limits<double>::epsilon() * geometryScale;
-    return std::isfinite(joinTolerance) &&
-        std::all_of(intersections.begin(), intersections.end(), [&](const RS_Vector& point) {
-            return std::hypot(point.x - shared.x, point.y - shared.y) <= joinTolerance;
-        });
+    const auto atJoin = [&](const RS_Vector& point, const RS_Vector& shared) {
+        const double geometryScale = std::max({1.0, std::abs(shared.x), std::abs(shared.y),
+            LC_OffsetSourceDetail::segmentScale(data.segments[first]),
+            LC_OffsetSourceDetail::segmentScale(data.segments[second])});
+        const double joinTolerance = 8192.0 * std::numeric_limits<double>::epsilon() * geometryScale;
+        return std::isfinite(joinTolerance) &&
+               std::hypot(point.x - shared.x, point.y - shared.y) <= joinTolerance;
+    };
+    // Two children of a closed polyline are neighbours at both ends. The
+    // overlap checks above still exclude retracing either lines or arcs.
+    return std::all_of(intersections.begin(), intersections.end(), [&](const RS_Vector& point) {
+        return (sequential && atJoin(point, firstEnd)) || (closedSeam && atJoin(point, firstStart));
+    });
 }
 }
 

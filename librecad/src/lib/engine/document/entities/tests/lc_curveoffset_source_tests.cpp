@@ -2,6 +2,76 @@
 // Offset source capture: snapshots, eligibility, provenance and polyline topology.
 
 #include "lc_curveoffset_fixture.h"
+#include "lc_curveoffsetadapters.h"
+
+TEST_CASE("Polyline lookup preserves one-sided jets at joins and the seam", "[curve-offset][polyline]") {
+    RS_Polyline path;
+    path.addVertex({0, 0});
+    path.addVertex({3, 0});
+    path.addVertex({3, 4});
+    path.setClosed(true);
+    path.endPolyline();
+    const auto source = LC_CurveOffsetInternal::makeSource(path);
+    REQUIRE(source);
+    REQUIRE(source->breaks() == std::vector<double>{0, 3, 7, 12});
+    using Side = LC_CurveEvaluationSide;
+    LC_CurveJet jet;
+    REQUIRE(source->jet(3, Side::Left, jet));
+    CHECK(jet.first == RS_Vector{1, 0});
+    for (auto side : {Side::Right, Side::Interior}) {
+        REQUIRE(source->jet(3, side, jet));
+        CHECK(jet.first == RS_Vector{0, 1});
+        REQUIRE(source->jet(12, side, jet));
+        CHECK(jet.first == RS_Vector{1, 0});
+    }
+    REQUIRE(source->jet(12, Side::Left, jet));
+    CHECK(jet.first.distanceTo({-.6, -.8}) < 1e-14);
+}
+
+TEST_CASE("Polyline parameters cannot lose a child or an interior arc break", "[curve-offset][polyline]") {
+    RS_Polyline path;
+    path.addVertex({-0x1p54, 0});
+    SECTION("unit line") {
+        path.addVertex({0, 0});
+        path.addVertex({0, 1});
+    }
+    SECTION("endpoints one representable step apart") {
+        path.addVertex({0, 0});
+        path.addVertex({0, 4});
+    }
+    SECTION("major arc whose end advances but first subdivision rounds away") {
+        path.addVertex({0, 0}, std::tan(3 * M_PI / 8));
+        path.addVertex({-1, 1});
+    }
+    REQUIRE(path.count() == 2);
+    REQUIRE(LC_CurveOffsetInternal::makeSource(*path.lastEntity()));
+    CHECK_FALSE(LC_CurveOffsetInternal::makeSource(path));
+}
+
+TEST_CASE("Polyline picks use all nearest occurrences", "[curve-offset][polyline][side]") {
+    RS_Polyline path;
+    SECTION("two equally near valleys of a zigzag") {
+        for (int i = 0; i <= 6; ++i) path.addVertex({double(i), i % 2 ? 2.0 : 0.0});
+        const auto pick = LC_CurveOffset::resolveSide(path, {3, -.5}, LC_CurveOffset::makeDirectOptions(path, .1));
+        REQUIRE(pick.status == LC_CurveOffsetStatus::Ok);
+        CHECK(pick.side == LC_CurveOffsetSide::Right);
+        CHECK(pick.distance == Approx(std::sqrt(1.25)));
+        REQUIRE(pick.occurrences.size() == 2);
+        CHECK(pick.occurrences[0] == Approx(2 * std::sqrt(5.0)));
+        CHECK(pick.occurrences[1] == Approx(4 * std::sqrt(5.0)));
+    }
+    SECTION("radial projection inside a semicircle span") {
+        path.addVertex({-2, 0});
+        path.addVertex({0, 0}, 1.0);
+        path.addVertex({2, 0});
+        const auto pick = LC_CurveOffset::resolveSide(path, {1, -2}, LC_CurveOffset::makeDirectOptions(path, .1));
+        REQUIRE(pick.status == LC_CurveOffsetStatus::Ok);
+        CHECK(pick.side == LC_CurveOffsetSide::Right);
+        CHECK(pick.distance == Approx(1.0));
+        REQUIRE(pick.occurrences.size() == 1);
+        CHECK(pick.occurrences.front() == Approx(2 + M_PI_2));
+    }
+}
 
 TEST_CASE("Offset source snapshots own every supported source type") {
     RS_EllipseData ellipseData;

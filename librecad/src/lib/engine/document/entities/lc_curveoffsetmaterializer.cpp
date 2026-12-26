@@ -7,7 +7,9 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <map>
 #include <memory>
+#include <set>
 #include <tuple>
 #include <utility>
 #include "lc_curvejet.h"
@@ -1197,16 +1199,367 @@ std::unique_ptr<LC_ParametricCurves> makePieceCurves(const BezierBranches& branc
     return std::make_unique<PieceCurves>(branches, std::move(next));
 }
 
+namespace {
+
+using SegmentChain = std::vector<LC_OffsetSegment>;
+using PiecePath = std::vector<const LC_OffsetCubicPiece*>;
+
+LC_OffsetSourceGeometry polylineGeometry(const SegmentChain& chain, const bool closed) {
+    LC_OffsetPolylineData data{chain.front().a, chain.back().b, closed, {}};
+    data.segments.reserve(chain.size());
+    for (const auto& s : chain) {
+        if (s.arc) {
+            data.segments.emplace_back(RS_ArcData{s.centre, s.radius, s.startAngle, s.startAngle + s.sweep,
+                                                  s.sweep < 0.0});
+        } else {
+            data.segments.emplace_back(RS_LineData{s.a, s.b});
+        }
+    }
+    return LC_OffsetSourceGeometry{std::move(data)};
+}
+
+std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
+    if (source.size() > LC_OffsetSourceDetail::MaximumSourceItems ||
+        LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(source) ||
+        LC_OffsetSourceDetail::hasUnsupportedPolylineProjectionProvenance(source)) return nullptr;
+    auto chain = orientedSegments(source);
+    if (chain.empty()) return nullptr;
+    // With one child or a two-child ring the neighbours alone do not determine direction.
+    if (chain.size() == 1 || (chain.size() == 2 && source.isClosed())) {
+        const RS_Vector start = source.getStartpoint();
+        if (start.valid && start.distanceTo(chain[0].b) < start.distanceTo(chain[0].a))
+            chain[0] = chain[0].reversed();
+        if (chain.size() == 2 && chain[0].b.distanceTo(chain[1].b) < chain[0].b.distanceTo(chain[1].a))
+            chain[1] = chain[1].reversed();
+    }
+    for (const auto& s : chain) {
+        if (!std::isfinite(s.length()) || !(s.length() > 0.0)) return nullptr;
+    }
+    // Orient the children, but keep the original header for the strict source
+    // check. Replacing it with the chain's ends would hide inconsistent input.
+    auto geometry = polylineGeometry(chain, source.isClosed());
+    auto& data = std::get<LC_OffsetPolylineData>(geometry.value);
+    data.startpoint = source.getStartpoint();
+    data.endpoint = source.getEndpoint();
+    return geometry.makeEntity();
+}
+
+struct TrimmedPath {
+    PiecePath pieces;
+    bool closed{};
+};
+
+// Trimming joins consecutive fragments in source order. Other retained fragments can be
+// separated by an entire lobe. Only join identical pins, never merely nearby endpoints.
+bool trimmedPaths(const std::vector<std::vector<LC_OffsetCubicPiece>>& branches,
+                  const LC_CurveOffsetGeometryResult& geometry, const bool closedSource,
+                  std::vector<TrimmedPath>& paths) {
+    using Key = std::pair<double, double>;
+    std::map<Key, size_t> starts;
+    const size_t n = branches.size();
+    std::vector<size_t> next(n, n);
+    std::vector<bool> hasPrevious(n);
+    for (size_t i = 0; i < n; ++i) {
+        const auto& p = branches[i].front().bezier.front();
+        if (!isFinite(p) || !starts.emplace(Key{p.x, p.y}, i).second) return false;
+    }
+    // Equal coordinates alone are not a node, particularly after restoring a large origin.
+    std::set<std::tuple<Key, size_t, size_t>> pins;
+    for (const auto& node : geometry.intersections) {
+        const Key key{node.point.x, node.point.y};
+        if (starts.count(key))
+            pins.emplace(key, std::min(node.branchA, node.branchB), std::max(node.branchA, node.branchB));
+    }
+    for (size_t i = 0; i < n; ++i) {
+        const auto& p = branches[i].back().bezier.back();
+        if (!isFinite(p)) return false;
+        const auto successor = starts.find({p.x, p.y});
+        if (successor == starts.end()) {
+            if (closedSource) return false;
+            continue;
+        }
+        const size_t j = successor->second;
+        if (hasPrevious[j]) return false;
+        if (i != j || !geometry.branches[i].closed) {
+            const size_t a = branches[i].back().provenance.nodingBranch;
+            const size_t b = branches[j].front().provenance.nodingBranch;
+            if (!pins.count({successor->first, std::min(a, b), std::max(a, b)})) return false;
+        }
+        next[i] = j;
+        hasPrevious[j] = true;
+    }
+    std::vector<bool> visited(n);
+    // Open paths first, then the remaining cycles, each fragment exactly once.
+    for (const bool cycle : {false, true}) {
+        for (size_t first = 0; first < n; ++first) {
+            if (visited[first] || hasPrevious[first] != cycle) continue;
+            TrimmedPath& path = paths.emplace_back();
+            size_t i = first;
+            for (; i != n && !visited[i]; i = next[i]) {
+                visited[i] = true;
+                for (const auto& piece : branches[i]) path.pieces.push_back(&piece);
+            }
+            if (i != n && i != first) return false;
+            path.closed = i == first;
+        }
+    }
+    return true;
+}
+
+bool continuesPrimitive(const PolylineOffsetSource& polyline, const LC_OffsetBranchProvenance& a,
+                        const LC_OffsetBranchProvenance& b) {
+    if (a.sourceT1 != b.sourceT0 || a.signedDistance != b.signedDistance ||
+        (a.sourceT1 > a.sourceT0) != (b.sourceT1 > b.sourceT0)) return false;
+    if (a.arcCentre.valid || b.arcCentre.valid)
+        return a.arcCentre == b.arcCentre && a.sourceCornerParameter == b.sourceCornerParameter;
+    if (a.sourceSpan == b.sourceSpan) return true;
+    // A circular child may span several adapter breaks. A combined query succeeds
+    // only when both intervals lie on that same child, even for concentric arcs.
+    LC_OffsetSegment combined;
+    return polyline.circularOffsetSpan(std::min(a.sourceT0, b.sourceT1), std::max(a.sourceT0, b.sourceT1),
+                                       a.signedDistance, combined);
+}
+
+bool offsetPrimitive(const OffsetSource& source, const PolylineOffsetSource& polyline,
+                     const LC_OffsetBranchProvenance& p, LC_OffsetSegment& s) {
+    const auto [lo, hi] = std::minmax(p.sourceT0, p.sourceT1);
+    if (!(hi > lo)) return false;
+    if (p.arcCentre.valid) {
+        s.arc = true;
+        s.centre = p.arcCentre;
+        s.radius = std::abs(p.signedDistance);
+        s.startAngle = lo;
+        s.sweep = hi - lo;
+        s.a = s.centre + RS_Vector{std::cos(lo), std::sin(lo)} * s.radius;
+        s.b = s.centre + RS_Vector{std::cos(hi), std::sin(hi)} * s.radius;
+    } else if (polyline.straightSpan(p.sourceSpan)) {
+        const auto& breaks = source.breaks();
+        if (lo < breaks[p.sourceSpan] || hi > breaks[p.sourceSpan + 1]) return false;
+        OffsetJet start, end;
+        if (computeOffsetJet(source, p.signedDistance, 0.0, lo, LC_CurveEvaluationSide::Right, start) != LC_CurveOffsetStatus::Ok ||
+            computeOffsetJet(source, p.signedDistance, 0.0, hi, LC_CurveEvaluationSide::Left, end) != LC_CurveOffsetStatus::Ok)
+            return false;
+        s.a = start.point;
+        s.b = end.point;
+    } else if (!polyline.circularOffsetSpan(lo, hi, p.signedDistance, s)) {
+        return false; // includes a nonpositive offset radius
+    }
+    if (p.sourceT1 < p.sourceT0) s = s.reversed();
+    return isFinite(s.a) && isFinite(s.b) && s.length() > 0.0;
+}
+
+// Move an end along its circle, preserving the chosen major/minor sweep.
+void moveEndpoint(LC_OffsetSegment& s, const bool start, const RS_Vector& point) {
+    RS_Vector& end = start ? s.a : s.b;
+    end = point;
+    if (!s.arc) return;
+    const double angle = std::atan2(point.y - s.centre.y, point.x - s.centre.x);
+    const double previous = start ? s.startAngle : s.startAngle + s.sweep;
+    const double delta = std::remainder(angle - previous, 2.0 * M_PI);
+    if (start) s.startAngle += delta;
+    s.sweep += start ? -delta : delta;
+}
+
+bool recoverJoint(LC_OffsetSegment& a, LC_OffsetSegment& b, const double tolerance) {
+    // Prefer the exact arc endpoint at a tangent. Solving again for a double
+    // root can turn roundoff into a sizeable displacement along the supports.
+    if (a.b.distanceTo(b.a) <= tolerance &&
+        LC_OffsetSourceDetail::sameEndpoint(a.b, b.a, std::max(a.length(), b.length()))) {
+        if (!a.arc) a.b = b.a;
+        else if (!b.arc) b.a = a.b;
+        return true;
+    }
+    RS_Vector shared{false};
+    for (const auto& point : segmentIntersections(a, b, tolerance)) {
+        if (point.distanceTo(a.b) > tolerance || point.distanceTo(b.a) > tolerance) continue;
+        if (shared.valid && !LC_OffsetSourceDetail::sameEndpoint(shared, point)) return false;
+        shared = point;
+    }
+    if (!shared.valid) return false;
+    moveEndpoint(a, false, shared);
+    moveEndpoint(b, true, shared);
+    return true;
+}
+
+bool reconstructPath(const OffsetSource& source, const PolylineOffsetSource& polyline, TrimmedPath& path,
+                     const LC_CurveOffsetOptions& options, size_t& samples, SegmentChain& chain) {
+    const double tolerance = options.tolerance.evaluation + options.tolerance.nodeMerge;
+    auto& pieces = path.pieces;
+    // A closed walk may have begun in the middle of a child.
+    if (path.closed) {
+        const auto split = std::adjacent_find(pieces.begin(), pieces.end(), [&](const auto* a, const auto* b) {
+            return !continuesPrimitive(polyline, a->provenance, b->provenance);
+        });
+        if (split != pieces.end() && continuesPrimitive(polyline, pieces.back()->provenance,
+                                                       pieces.front()->provenance))
+            std::rotate(pieces.begin(), split + 1, pieces.end());
+    }
+    for (size_t i = 0; i < pieces.size();) {
+        const auto& first = *pieces[i];
+        auto p = first.provenance;
+        while (++i < pieces.size() && continuesPrimitive(polyline, p, pieces[i]->provenance))
+            p.sourceT1 = pieces[i]->provenance.sourceT1;
+        // Two exact offset evaluations per retained source interval. Corner
+        // circles have no source parameter and are recovered directly.
+        if (!p.arcCentre.valid) {
+            if (options.maxSamples - samples < 2) {
+                samples = options.maxSamples + 1;
+                return false;
+            }
+            samples += 2;
+        }
+        LC_OffsetSegment s;
+        if (!offsetPrimitive(source, polyline, p, s) ||
+            s.a.distanceTo(first.bezier.front()) > tolerance ||
+            s.b.distanceTo(pieces[i - 1]->bezier.back()) > tolerance) return false;
+        if (s.arc && std::abs(s.sweep) >= 2.0 * M_PI) {
+            if (std::abs(s.sweep) > 2.0 * M_PI + 32.0 * std::numeric_limits<double>::epsilon()) return false;
+            const RS_Vector middle = s.pointAt(0.5);
+            s.sweep *= 0.5;
+            chain.push_back(s);
+            chain.back().b = middle;
+            s.startAngle += s.sweep;
+            s.a = middle;
+        }
+        chain.push_back(s);
+    }
+    return true;
+}
+
+// Compare the stored children, in order, to the unsnapped intervals. In addition
+// to endpoint agreement, check the direction and sweep so a wrapped arc fails.
+bool matchesPath(const SegmentChain& expected, const SegmentChain& actual, const bool closed,
+                 const double tolerance, double& maxError) {
+    if (expected.size() != actual.size()) return false;
+    for (size_t i = 0; i < actual.size(); ++i) {
+        const auto& s = expected[i];
+        const auto& t = actual[i];
+        const double error = std::max(s.a.distanceTo(t.a), s.b.distanceTo(t.b));
+        if (s.arc != t.arc || !(t.length() > tolerance) || !(error <= tolerance)) return false;
+        maxError = std::max(maxError, error);
+        if (s.arc) {
+            if (s.sweep * t.sweep <= 0.0 || s.centre != t.centre || s.radius != t.radius ||
+                std::abs(s.sweep - t.sweep) * s.radius > 2.0 * tolerance) return false;
+        } else if (!(dot(s.b - s.a, t.b - t.a) > 0.0)) return false;
+        if (i + 1 < actual.size() || closed) {
+            const auto& next = actual[(i + 1) % actual.size()];
+            if (t.b.distanceTo(next.a) > tolerance ||
+                !LC_OffsetSourceDetail::sameEndpoint(t.b, next.a, std::max(t.length(), next.length())))
+                return false;
+        }
+    }
+    if (!closed) return true;
+    const double area = signedArea(actual);
+    return std::abs(area) > tolerance * tolerance && (area > 0.0) == (signedArea(expected) > 0.0);
+}
+
+// Sweep the boxes of the re-read children and source together. Charge even
+// discarded candidates, bounding work on dense or nearly vertical inputs.
+LC_IntersectionStatus checkTrimmedPaths(const SegmentChain& source, const std::vector<SegmentChain>& output,
+                                        const std::vector<TrimmedPath>& paths, const double distance,
+                                        const LC_CurveOffsetOptions& options, LC_IntersectionWorkStats& work) {
+    struct Item {
+        size_t path;
+        size_t index;
+        RS_Vector lo, hi;
+    };
+    const double tolerance = options.tolerance.requestedGeometry;
+    std::vector<Item> boxes;
+    const size_t input = output.size();
+    RS_Vector minimum = source.front().a;
+    RS_Vector maximum = minimum;
+    const auto add = [&](const SegmentChain& chain, const size_t path, const double margin) {
+        for (size_t i = 0; i < chain.size(); ++i) {
+            RS_Vector lo, hi;
+            chain[i].box(lo, hi);
+            minimum = RS_Vector::minimum(minimum, lo);
+            maximum = RS_Vector::maximum(maximum, hi);
+            const RS_Vector pad{margin, margin};
+            boxes.push_back({path, i, lo - pad, hi + pad});
+        }
+    };
+    add(source, input, distance);
+    for (size_t i = 0; i < output.size(); ++i) add(output[i], i, tolerance);
+    if (maximum.y - minimum.y > maximum.x - minimum.x) {
+        for (auto& box : boxes) {
+            std::swap(box.lo.x, box.lo.y);
+            std::swap(box.hi.x, box.hi.y);
+        }
+    }
+    std::sort(boxes.begin(), boxes.end(), [](const Item& a, const Item& b) { return a.lo.x < b.lo.x; });
+    const auto follows = [&](const Item& before, const Item& after) {
+        return before.path == after.path &&
+               (before.index + 1 == after.index ||
+                (paths[before.path].closed && after.index == 0 && before.index + 1 == output[before.path].size()));
+    };
+    for (size_t i = 0; i < boxes.size(); ++i) {
+        const auto& a = boxes[i];
+        for (size_t j = i + 1; j < boxes.size() && boxes[j].lo.x <= a.hi.x; ++j) {
+            if (work.totalBoxPairs >= options.maxIntersectionPairs) return LC_IntersectionStatus::LimitExceeded;
+            ++work.totalBoxPairs;
+            ++work.candidateBoxPairs;
+            const auto& b = boxes[j];
+            if (b.lo.y > a.hi.y || b.hi.y < a.lo.y || (a.path == input && b.path == input)) continue;
+            if (a.path == input || b.path == input) {
+                const auto& src = a.path == input ? a : b;
+                const auto& dst = a.path == input ? b : a;
+                const double separation = segmentDistance(source[src.index], output[dst.path][dst.index]);
+                if (!(separation >= distance - tolerance)) return LC_IntersectionStatus::AmbiguousTopology;
+                continue;
+            }
+            const auto& s = output[a.path][a.index];
+            const auto& t = output[b.path][b.index];
+            // A shared interval contributes both its ends. Permit one hit per
+            // joint, including both joints of a two-child ring. In that ring
+            // opposite sweeps on the same circle would retrace the whole arc.
+            bool atS = follows(a, b);
+            bool atT = follows(b, a);
+            if (atS && atT && s.arc && t.arc && s.sweep * t.sweep < 0.0 &&
+                s.centre.distanceTo(t.centre) <= tolerance && std::abs(s.radius - t.radius) <= tolerance)
+                return LC_IntersectionStatus::AmbiguousTopology;
+            for (const auto& point : segmentIntersections(s, t, 0.0)) {
+                if (atS && point.distanceTo(s.b) <= tolerance) atS = false;
+                else if (atT && point.distanceTo(t.b) <= tolerance) atT = false;
+                else return LC_IntersectionStatus::AmbiguousTopology;
+            }
+        }
+    }
+    return LC_IntersectionStatus::Ok;
+}
+
+LC_CurveOffsetStatus exactPolylineEntity(const OffsetSource& adapter, const PolylineOffsetSource& polyline,
+                                         TrimmedPath& path, const LC_CurveOffsetOptions& options,
+                                         size_t& samples, double& maxError, SegmentChain& stored,
+                                         std::unique_ptr<RS_Entity>& entity) {
+    const double tolerance = options.tolerance.evaluation + options.tolerance.nodeMerge;
+    SegmentChain expected;
+    if (!reconstructPath(adapter, polyline, path, options, samples, expected))
+        return samples > options.maxSamples ? LC_CurveOffsetStatus::LimitExceeded : LC_CurveOffsetStatus::FitFailed;
+    auto chain = expected;
+    for (size_t i = path.closed ? 0 : 1; i < chain.size(); ++i) {
+        if (!recoverJoint(chain[i == 0 ? chain.size() - 1 : i - 1], chain[i], tolerance))
+            return LC_CurveOffsetStatus::AmbiguousTopology;
+    }
+    entity = polylineGeometry(chain, path.closed).makeOutputEntity();
+    if (!entity) return LC_CurveOffsetStatus::FitFailed;
+    stored = storedSegments(static_cast<const RS_Polyline&>(*entity));
+    if (!matchesPath(expected, stored, path.closed, tolerance, maxError)) return LC_CurveOffsetStatus::FitFailed;
+    return LC_CurveOffsetStatus::Ok;
+}
+
+} // namespace
+
 } // namespace LC_CurveOffsetInternal
 
 using namespace LC_CurveOffsetInternal;
 
 namespace LC_CurveOffset {
 
-LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
-                                                        const LC_CurveOffsetGeometryResult& geometry,
-                                                        const LC_CurveOffsetOptions& options,
-                                                        const LC_OffsetSourceBudget& budget) {
+static LC_CurveOffsetMaterializationResult materialize(const RS_Entity& source,
+                                                       const LC_CurveOffsetGeometryResult& geometry,
+                                                       const LC_CurveOffsetOptions& options,
+                                                       const LC_OffsetSourceBudget& budget,
+                                                       const bool exactPolyline) {
     LC_CurveOffsetMaterializationResult result;
     result.sampleUnits = geometry.exactSamples;
     result.intersectionDiagnostics = geometry.intersectionDiagnostics;
@@ -1264,7 +1617,14 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
         validated.push_back(std::move(pieces));
     }
 
-    if (options.nodeIntersections || options.mode != LC_CurveOffsetMode::Direct) {
+    std::vector<TrimmedPath> paths;
+    const auto* polyline = exactPolyline ? asPolylineSource(*adapter) : nullptr;
+    if (exactPolyline) {
+        if (!polyline || !trimmedPaths(validated, geometry, adapter->closed(), paths)) {
+            result.status = LC_CurveOffsetStatus::AmbiguousTopology;
+            return result;
+        }
+    } else if (options.nodeIntersections || options.mode != LC_CurveOffsetMode::Direct) {
         // The fitted pieces, not only the exact offset, may cross only at its
         // nodes: a fit within tolerance can still add a crossing.
         std::vector<std::vector<std::array<RS_Vector, 4>>> nets(validated.size());
@@ -1571,17 +1931,25 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
         }
     }
 
-    // one entity for each branch
+    // Publish only after charging every output tree, including any joined chains.
     std::vector<std::unique_ptr<RS_Entity>> entities;
     LC_OffsetOutputUsage usage;
     usage.cubicPieces = pieceCount;
-    for (size_t b = 0; b < validated.size(); ++b) {
+    std::vector<SegmentChain> stored(paths.size());
+    const size_t count = polyline ? paths.size() : validated.size();
+    for (size_t b = 0; b < count; ++b) {
         if (usage.outputEntities >= budget.maxOutputEntities) {
             result.status = LC_CurveOffsetStatus::LimitExceeded;
             return result;
         }
-        std::unique_ptr<RS_Entity> entity =
-            chainEntity(validated[b], geometry.branches[b].closed, options, scale.numericFloor);
+        std::unique_ptr<RS_Entity> entity;
+        if (polyline) {
+            result.status = exactPolylineEntity(*adapter, *polyline, paths[b], options, result.sampleUnits,
+                                                maxError, stored[b], entity);
+            if (result.status != LC_CurveOffsetStatus::Ok) return result;
+        } else {
+            entity = chainEntity(validated[b], geometry.branches[b].closed, options, scale.numericFloor);
+        }
         if (entity == nullptr) {
             result.status = LC_CurveOffsetStatus::FitFailed;
             return result;
@@ -1602,6 +1970,17 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
         entities.push_back(std::move(entity));
     }
 
+    if (polyline) {
+        auto& diagnostics = result.intersectionDiagnostics;
+        diagnostics = {};
+        diagnostics.stage = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::Stage::MaterializedOutput;
+        diagnostics.status = checkTrimmedPaths(storedSegments(static_cast<const RS_Polyline&>(source)),
+                                               stored, paths, std::abs(geometry.signedDistance), options,
+                                               diagnostics.work);
+        result.status = fromIntersectionStatus(diagnostics.status);
+        if (result.status != LC_CurveOffsetStatus::Ok) return result;
+    }
+
     // a new entity, not a clone: only the drawing attributes come from the source
     for (const std::unique_ptr<RS_Entity>& entity : entities) {
         entity->setPen(source.getPen(false));
@@ -1615,4 +1994,27 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
     return result;
 }
 
+LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
+                                                        const LC_CurveOffsetGeometryResult& geometry,
+                                                        const LC_CurveOffsetOptions& options,
+                                                        const LC_OffsetSourceBudget& budget) {
+    return materialize(source, geometry, options, budget, false);
+}
+
 } // namespace LC_CurveOffset
+
+LC_CurveOffsetMaterializationResult LC_CurveOffsetInternal::createTrimmedPolylines(
+    const RS_Polyline& source, const LC_CurveOffsetRequest& request, const LC_CurveOffsetOptions& options,
+    const LC_OffsetSourceBudget& budget) {
+    if (options.mode != LC_CurveOffsetMode::Trimmed) {
+        LC_CurveOffsetMaterializationResult result;
+        result.status = LC_CurveOffsetStatus::InvalidRequest;
+        return result;
+    }
+    auto owned = normalizedPolyline(source);
+    if (!owned) return {};
+    owned->setPen(source.getPen(false));
+    owned->setLayer(source.getLayer());
+    const auto geometry = LC_CurveOffset::buildDirectBranches(*owned, request, options, budget);
+    return LC_CurveOffset::materialize(*owned, geometry, options, budget, true);
+}
