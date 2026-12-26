@@ -2971,6 +2971,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
+        librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_layout_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_offsetcurve_source_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_offsetcurve_restoreoriginal_tests.cpp
@@ -3892,6 +3893,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
+        librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_layout_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_offset_creation_action_tests PROPERTIES AUTORCC ON)
     add_dependencies(librecad_offset_creation_action_tests librecad_offset_test_helper)
@@ -4689,6 +4691,11 @@ if (BUILD_TESTS)
                 "[lc-offsetcurve][import-session][snapshot][identity]" --reporter compact)
         set_tests_properties(librecad_offset_import_identity_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_library_browser_layout_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[library-browser]" --reporter compact)
+        set_tests_properties(librecad_library_browser_layout_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_translation_fallback_tests
             COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)

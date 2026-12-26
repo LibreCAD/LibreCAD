@@ -34,6 +34,7 @@
 #include <QKeyEvent>
 #include <QListView>
 #include <QPushButton>
+#include <QSplitter>
 #include <QStandardItemModel>
 #include <QStandardPaths>
 #include <QTimer>
@@ -85,13 +86,16 @@ QG_LibraryWidget::QG_LibraryWidget(const QG_ActionHandler* actionHandler, QWidge
     const auto vboxLayout = new QVBoxLayout(this);
     vboxLayout->setSpacing(2);
     vboxLayout->setContentsMargins(2, 2, 2, 2);
-    m_dirView = new QTreeView(this);
+    auto* splitter = new QSplitter(Qt::Vertical, this);
+    splitter->setChildrenCollapsible(false);
+    m_dirView = new QTreeView;
     m_dirView->setRootIsDecorated(true);
     m_dirView->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    vboxLayout->addWidget(m_dirView);
-    m_ivPreview = new QListView(this);
+    splitter->addWidget(m_dirView);
+    m_ivPreview = new QListView;
     m_ivPreview->setViewMode(QListView::IconMode);
-    vboxLayout->addWidget(m_ivPreview);
+    splitter->addWidget(m_ivPreview);
+    vboxLayout->addWidget(splitter);
     m_bInsert = new QPushButton(tr("Insert"), this);
     vboxLayout->addWidget(m_bInsert);
 
