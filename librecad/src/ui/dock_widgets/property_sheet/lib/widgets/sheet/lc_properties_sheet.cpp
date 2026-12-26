@@ -28,6 +28,7 @@
 #include <QRubberBand>
 #include <QScrollBar>
 #include <QToolTip>
+#include <limits>
 #include <memory>
 
 #include "lc_guardedconnectionslist.h"
@@ -910,7 +911,10 @@ void LC_PropertiesSheet::updateVerticalScrollbar() const {
 void LC_PropertiesSheet::updateStylingVars() {
     const QFontMetrics fm(font());
     const int fontHeight = fm.height();
-    m_itemHeight = fontHeight + m_itemHeightSpacing;
+    const auto maxSpacing = static_cast<quint32>(std::numeric_limits<int>::max() - fontHeight);
+    m_itemHeight = m_itemHeightSpacing <= maxSpacing
+        ? qMax(1, fontHeight + static_cast<int>(m_itemHeightSpacing))
+        : qMax(1, fontHeight);
     m_linesColor = palette().color(QPalette::Button);
     m_propertySetBackgroundColor = m_linesColor;
     m_valueLeftMargin = style()->pixelMetric(QStyle::PM_ButtonMargin);
