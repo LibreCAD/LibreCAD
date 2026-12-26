@@ -70,6 +70,12 @@ void LC_OffsetOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer* cont
                 [action](int value) { action->setFillRule(value == 1 ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero); },
                 container);
     }
+    static const LC_EnumDescriptor joins{"offsetJoin", {{0, tr("Miter")}, {1, tr("Round")}}};
+    addEnum({"a_offsetJoin", tr("Polyline corners"),
+             tr("Choose Miter or Round for outer polyline corners. Unsafe miters and tips farther than four times the offset distance stay round.")},
+            &joins, [action] { return action->offsetJoin() == LC_OffsetJoin::Round ? 1 : 0; },
+            [action](int value) { action->setOffsetJoin(value == 1 ? LC_OffsetJoin::Round : LC_OffsetJoin::Miter); },
+            container, [action](LC_PropertyViewDescriptor&) { return action->offsetMode() == LC_OffsetMode::Area; });
 
     addBoolean({"a_editableOffsetCurve", tr("Editable Offset Curve"),
                 tr("Keep eligible offsets of ellipses, splines, parabolas and bounded hyperbolas editable.")},

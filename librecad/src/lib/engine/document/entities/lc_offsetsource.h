@@ -78,8 +78,8 @@ struct LC_OffsetSourceGeometry {
 
     static std::optional<LC_OffsetSourceGeometry> capture(const RS_Entity& entity);
     static std::optional<LC_OffsetSourceGeometry> captureForGeneration(const RS_Entity& entity);
-    /** Closed generation source with reversed children oriented from the stored start. */
-    static std::optional<LC_OffsetSourceGeometry> captureArea(const RS_Polyline& source);
+    /** Generation source with reversed children oriented from the stored start. */
+    static std::optional<LC_OffsetSourceGeometry> captureOrdered(const RS_Polyline& source);
     std::unique_ptr<RS_Entity> makeEntity(RS_EntityContainer* parent = nullptr) const;
     std::unique_ptr<RS_Entity> makeGenerationEntity(RS_EntityContainer* parent = nullptr) const;
     bool isWellFormed() const noexcept;

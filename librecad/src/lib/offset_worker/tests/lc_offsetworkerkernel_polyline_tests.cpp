@@ -479,6 +479,53 @@ TEST_CASE("convex polyline orientation survives rotated large-origin reconstruct
     }
 }
 
+TEST_CASE("Curve production retains sharp or circular corners and charges the actual polyline leaves",
+          "[lc-offsetcurve][worker-kernel][produce][polyline][join]") {
+    RS_Polyline square;
+    for (const auto& p : std::vector<RS_Vector>{{0, 0}, {10, 0}, {10, 10}, {0, 10}}) square.addVertex(p);
+    square.setClosed(true);
+    square.endPolyline();
+    const auto geometry = LC_OffsetSourceGeometry::capture(square);
+    REQUIRE(geometry);
+    req::Produce op;
+    op.source = *geometry;
+    op.coordinate = {4, -2};
+    op.distance = 1.;
+    op.join = GENERATE(LC_OffsetJoin::Miter, LC_OffsetJoin::Round);
+    const bool round = op.join == LC_OffsetJoin::Round;
+    op.limits.maxDeepEntitiesPerRequest = round ? 8 : 4;
+    const auto value = seriesParity(square, op);
+    REQUIRE(value.source.status == LC_OffsetSourceStatus::Succeeded);
+    CHECK(value.source.resolvedSide == LC_CurveOffsetSide::Right);
+    REQUIRE(value.outputStatus == result::OrdinaryStatus::Complete);
+    REQUIRE(value.outputs.size() == 1);
+    const auto& result = std::get<LC_OffsetSourceGeometry>(value.outputs.front());
+    const auto& path = std::get<LC_OffsetPolylineData>(result.value);
+    REQUIRE(path.closed);
+    CHECK(path.segments.size() == op.limits.maxDeepEntitiesPerRequest);
+    CHECK(value.source.usage.deepEntities == path.segments.size());
+    const auto polyline = result.makeOutputEntity();
+    REQUIRE(polyline);
+    int arcs = 0;
+    bool lowerLeft = false;
+    for (const auto* child : static_cast<const RS_Polyline&>(*polyline)) {
+        if (const auto* arc = dynamic_cast<const RS_Arc*>(child)) {
+            ++arcs;
+            CHECK(std::abs(arc->getRadius() - 1.) < 1e-12);
+            lowerLeft |= arc->getCenter().distanceTo({0, 0}) < 1e-12;
+        } else if (!round) lowerLeft |= child->getStartpoint().distanceTo({-1, -1}) < 1e-12;
+    }
+    CHECK(arcs == (round ? 4 : 0));
+    CHECK(lowerLeft);
+    --op.limits.maxDeepEntitiesPerRequest;
+    CHECK(seriesParity(square, op).source.status == LC_OffsetSourceStatus::LimitExceeded);
+    op.limits = {};
+    op.coordinate = {5, 0};
+    op.fallback = RS_Vector{5, 2};
+    op.distance = 5.;
+    CHECK(seriesParity(square, op).source.status == LC_OffsetSourceStatus::Vanished);
+}
+
 TEST_CASE("Area production resolves a star's centre by fill rule and emits ordinary contours",
           "[lc-offsetcurve][worker-kernel][produce][polyline][area]") {
     RS_Polyline star;

@@ -32,7 +32,7 @@ namespace {
         return a.number == b.number && a.useCurrentAttributes == b.useCurrentAttributes &&
             a.useCurrentLayer == b.useCurrentLayer && a.keepOriginals == b.keepOriginals &&
             a.multipleCopies == b.multipleCopies && a.asOffsetCurve == b.asOffsetCurve &&
-            a.mode == b.mode && a.fillRule == b.fillRule &&
+            a.mode == b.mode && a.fillRule == b.fillRule && a.join == b.join &&
             sameValue(a.distance, b.distance) && sameValue(a.coord, b.coord) && sameValue(a.sideFallback, b.sideFallback);
     }
     bool sameActivePen(const RS_Pen& a, const RS_Pen& b) {

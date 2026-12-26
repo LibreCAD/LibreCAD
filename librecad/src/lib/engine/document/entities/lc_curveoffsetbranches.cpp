@@ -1740,7 +1740,8 @@ private:
                 continue;
             }
 
-            if (m_pieces >= m_budget.maxCubicPieces || m_pieces >= m_budget.maxOutputEntities) {
+            // Charge fitted pieces here. Only materialized chains consume the root budget.
+            if (m_pieces >= m_budget.maxCubicPieces) {
                 return LC_CurveOffsetStatus::LimitExceeded;
             }
             LC_OffsetCubicPiece cubic;

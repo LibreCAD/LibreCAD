@@ -120,6 +120,7 @@ struct RS_BoundData {
 };
 
 enum class LC_OffsetMode { Curve, Area };
+enum class LC_OffsetJoin { Miter, Round };
 
 /** Holds the data needed for offset modifications. */
 struct RS_OffsetData : LC_ModifyOperationFlags {
@@ -152,6 +153,8 @@ struct RS_OffsetData : LC_ModifyOperationFlags {
     /** Area offsets the filled set of a closed outline and always returns ordinary entities. */
     LC_OffsetMode mode{LC_OffsetMode::Curve};
     LC_CurveFillRule fillRule{LC_CurveFillRule::NonZero};
+    /** Corner policy for Curve polyline offsets only. */
+    LC_OffsetJoin join{LC_OffsetJoin::Miter};
 };
 
 /**
@@ -212,8 +215,6 @@ enum class LC_OffsetFailureDetail {
     Unbounded,
     /** A polyline with elliptic segments, which only lines and arcs may be. */
     EllipticSegments,
-    /** A polyline whose offset would cross itself, come too near, run backwards or break apart. */
-    PolylineNotTrimmed,
     /** A source two of whose pieces run over each other. */
     SourceRetraces,
     /** A distance of RS_TOLERANCE or less. */

@@ -13,13 +13,19 @@
 #include <utility>
 
 namespace LC_OffsetWorkerRequest {
-bool Produce::hasValidPolicy(bool cached) const {
-    if (mode == LC_OffsetMode::Curve) return fillRule == LC_CurveFillRule::NonZero;
-    if (mode != LC_OffsetMode::Area || cached || asOffsetCurve || context.nativeSource || context.nativeDefinition ||
-        (fillRule != LC_CurveFillRule::NonZero && fillRule != LC_CurveFillRule::EvenOdd)) return false;
+const LC_OffsetPolylineData* Produce::polyline() const {
     const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
-    const auto* polyline = geometry ? std::get_if<LC_OffsetPolylineData>(&geometry->value) : nullptr;
-    return polyline && polyline->closed;
+    return geometry ? std::get_if<LC_OffsetPolylineData>(&geometry->value) : nullptr;
+}
+
+bool Produce::hasValidPolicy(bool cached) const {
+    const auto* path = polyline();
+    if (path && (cached || asOffsetCurve || context.nativeSource || context.nativeDefinition)) return false;
+    if (mode == LC_OffsetMode::Curve)
+        return fillRule == LC_CurveFillRule::NonZero &&
+            (join == LC_OffsetJoin::Miter || (path && join == LC_OffsetJoin::Round));
+    return mode == LC_OffsetMode::Area && path && path->closed && join == LC_OffsetJoin::Miter &&
+        (fillRule == LC_CurveFillRule::NonZero || fillRule == LC_CurveFillRule::EvenOdd);
 }
 
 namespace {
@@ -457,10 +463,10 @@ bool valid(const Produce& op, bool cached = false) {
         (op.minimum && !valid(*op.minimum)) || (op.maximum && !valid(*op.maximum)) || (op.fallback && !valid(*op.fallback)) ||
         !std::isfinite(op.distance) || op.copies < 1 || op.copies > RS_OffsetData::kMaximumOffsetCopies || !valid(op.limits))
         return false;
-    if (op.mode == LC_OffsetMode::Area) {
+    if (op.polyline()) {
         const auto& geometry = std::get<LC_OffsetSourceGeometry>(op.source);
-        return Values::fitsAreaRequest(geometry, op.minimum.has_value(), op.maximum.has_value(), op.fallback.has_value()) &&
-            validSourceGeometry(geometry, true);
+        return Values::fitsPolylineRequest(geometry, op.minimum.has_value(), op.maximum.has_value(), op.fallback.has_value()) &&
+            validSourceGeometry(geometry, op.mode == LC_OffsetMode::Area);
     }
     if (!std::visit([](const auto& d) { return valid(d); }, op.source) ||
         (op.source.index() != 1 && (op.context.nativeSource || op.context.nativeDefinition)))
@@ -504,9 +510,9 @@ bool scanProduceSpline(const QCborValue& value) {
 }
 bool readProduce(const QCborArray& a, Produce& op, bool cached = false) {
     QCborArray source, context, bounds, limits, output;
-    std::size_t tag, copies, mode, fill;
+    std::size_t tag, copies, mode, fill, join;
     const auto hard = makeDefaultOffsetSourceBudget();
-    if (a.size() != 12 || !array(a.at(0), 2, source) || !count(source.at(0), 2, tag) || !array(a.at(1), 3, context) ||
+    if (a.size() != 13 || !array(a.at(0), 2, source) || !count(source.at(0), 2, tag) || !array(a.at(1), 3, context) ||
         !boolean(context.at(0), op.context.topLevel) || !boolean(context.at(1), op.context.nativeSource) || !array(a.at(2), 2, bounds) ||
         !optionalPoint(bounds.at(0), op.minimum) || !optionalPoint(bounds.at(1), op.maximum) || !read(a.at(3), op.coordinate) ||
         !optionalPoint(a.at(4), op.fallback) || !number(a.at(5), op.distance) ||
@@ -519,11 +525,13 @@ bool readProduce(const QCborArray& a, Produce& op, bool cached = false) {
         !count(limits.at(2), LC_CurveOffset::kDefaultMaxIntersectionPairs, op.limits.maxIntersectionPairs) ||
         !count(limits.at(3), kDefaultOffsetDeepEntitiesPerRequest, op.limits.maxDeepEntitiesPerRequest) ||
         !count(a.at(10), std::size_t(LC_OffsetMode::Area), mode) ||
-        !count(a.at(11), std::size_t(LC_CurveFillRule::EvenOdd), fill))
+        !count(a.at(11), std::size_t(LC_CurveFillRule::EvenOdd), fill) ||
+        !count(a.at(12), std::size_t(LC_OffsetJoin::Round), join))
         return false;
     op.copies = int(copies);
     op.mode = static_cast<LC_OffsetMode>(mode);
     op.fillRule = static_cast<LC_CurveFillRule>(fill);
+    op.join = static_cast<LC_OffsetJoin>(join);
     if (!context.at(2).isNull()) {
         LC_EllipseOffsetDefinition definition;
         if (!read(context.at(2), definition))
@@ -829,7 +837,7 @@ QCborArray fields(const Produce &op) {
                                 qint64(b.maxDeepEntities)},
                      qint64(l.maxSamples), qint64(l.maxIntersectionPairs),
                      qint64(l.maxDeepEntitiesPerRequest)},
-          qint64(op.mode), qint64(op.fillRule)};
+          qint64(op.mode), qint64(op.fillRule), qint64(op.join)};
 }
 QCborArray fields(const LC_OffsetPreviewSnapshot &snapshot) {
   QCborArray entries;
@@ -903,12 +911,12 @@ std::optional<QCborArray> encodeSourceGeometry(const LC_OffsetSourceGeometry& so
 bool isSourceGeometryEncodable(const LC_OffsetSourceGeometry& source) {
     return valid(source);
 }
-bool fitsAreaRequest(const LC_OffsetSourceGeometry& source, bool hasMinimum, bool hasMaximum, bool hasFallback) {
+bool fitsPolylineRequest(const LC_OffsetSourceGeometry& source, bool hasMinimum, bool hasMaximum, bool hasFallback) {
     const auto* polyline = std::get_if<LC_OffsetPolylineData>(&source.value);
     if (!polyline) return false;
     // Envelope and body array (9), tagged polyline up to the segment array (17),
-    // remaining Produce fields (27). A point replacing a null adds four scalars.
-    std::size_t left = LC_OffsetWorkerWire::Limits{}.items - 53 - 4u * (hasMinimum + hasMaximum + hasFallback);
+    // remaining Produce fields (28). A point replacing a null adds four scalars.
+    std::size_t left = LC_OffsetWorkerWire::Limits{}.items - 54 - 4u * (hasMinimum + hasMaximum + hasFallback);
     for (const auto& segment : polyline->segments) {
         const std::size_t items = std::holds_alternative<RS_LineData>(segment) ? 13 : 15;
         if (items > left) return false;

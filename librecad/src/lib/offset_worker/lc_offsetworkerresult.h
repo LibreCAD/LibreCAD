@@ -104,7 +104,8 @@ struct Reply {
  * Diagnostics retain SourceDiagnostics member order (19 fields); plain records
  * [copy,reason,checkReason]; rebase records retain LC_OffsetRebaseOutcome order.
  * Each output is [0 Segment / 1 raw Spline / 2 native Curve / 3 typed ordinary
- * legacy geometry,record]. Area produces only geometrically closed raw splines.
+ * geometry,record]. Curve polylines produce ordinary typed chains. Area
+ * produces only geometrically closed raw splines.
  * Copy counts partition outputs exactly; native records bind to that ordinal and actual side.
  * CachedProduce (op 6) payload [Produce-payload,preview-snapshot,reusedCopies],
  * reuse [copy,remainingOutputBudget]. Native creation still performs its normal

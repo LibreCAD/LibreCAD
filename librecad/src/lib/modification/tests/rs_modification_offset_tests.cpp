@@ -808,45 +808,39 @@ TEST_CASE("Ordered offset staging preserves polyline run aliases and whole-sourc
         const auto outcome = RS_Modification::offsetWithOutcome(data, selected, false, {}, expected.ctx);
         LC_OffsetBatchPreparation prepared{data, selected, false, {}};
         LC_DocumentModificationBatch batch;
-        REQUIRE(prepared.advance(batch)); REQUIRE(batch.success);
-        REQUIRE(prepared.outcome().sources.size() == outcome.sources.size());
-        REQUIRE(batch.entitiesToAdd.size() == expected.ctx.entitiesToAdd.size());
-        for (qsizetype i = 0; i < outcome.sources.size(); ++i) {
-            const auto& a = prepared.outcome().sources[i]; const auto& b = outcome.sources[i];
-            CHECK(a.source == b.source); CHECK(a.status == b.status); CHECK(a.complete() == b.complete());
-            CHECK(a.createdEntities.size() == b.createdEntities.size()); CHECK(a.sourceRemoved == b.sourceRemoved);
+        REQUIRE_FALSE(prepared.advance(batch));
+        CHECK(prepared.pendingSource() == (whole ? source.get() : selected.front()));
+        CHECK(batch.entitiesToAdd.empty());
+        CHECK(batch.entitiesToDelete.empty());
+        REQUIRE(outcome.sources.size() == selected.size());
+        REQUIRE(expected.ctx.entitiesToAdd.size() == 1);
+        for (const auto& row : outcome.sources) {
+            const bool owner = row.source == prepared.pendingSource();
+            CHECK(row.complete());
+            CHECK(row.createdEntities.size() == int(owner));
+            CHECK(row.sourceRemoved == whole);
         }
-        for (qsizetype i = 0; i < batch.entitiesToAdd.size(); ++i) {
-            const auto* a = dynamic_cast<const RS_Polyline*>(batch.entitiesToAdd[i]); REQUIRE(a);
-            const auto* b = dynamic_cast<const RS_Polyline*>(expected.ctx.entitiesToAdd[i]); REQUIRE(b);
-            REQUIRE(a->count() == b->count());
-            for (std::size_t j = 0; j < a->count(); ++j) {
-                CHECK(a->entityAt(int(j))->getStartpoint() == b->entityAt(int(j))->getStartpoint());
-                CHECK(a->entityAt(int(j))->getEndpoint() == b->entityAt(int(j))->getEndpoint());
-            }
-        }
-        const auto outputs = batch.entitiesToAdd;
-        REQUIRE(prepared.advance(batch)); CHECK(batch.entitiesToAdd == outputs);
-        CHECK(batch.entitiesToDelete == expected.ctx.entitiesToDelete);
     }
 }
 
-// NOLINTNEXTLINE(readability-identifier-naming)
-TEST_CASE("A polyline whose offset would cross itself is kept, and nothing is made", "[modification][offset]") {
-    // the dumbbell shrunk by 0.6: the legacy offset is one loop that crosses
-    // itself four times at the neck
+TEST_CASE("Curve erosion splits the dumbbell into two closed chains in a single copy", "[modification][offset][join]") {
     const auto source = dumbbell();
     BatchGuard guard;
-    const LC_OffsetBatchOutcome outcome = RS_Modification::offsetWithOutcome(
-        towards(RS_Vector{1.0, 2.0}, 0.6), {source.get()}, false, LC_OffsetBatchLimits{}, guard.ctx);
+    const auto outcome = RS_Modification::offsetWithOutcome(towards({1, 2}, .6), {source.get()}, false, {}, guard.ctx);
     REQUIRE(outcome.sources.size() == 1);
-    CHECK(outcome.sources.front().status == LC_OffsetSourceStatus::OffsetFailed);
-    CHECK(outcome.sources.front().detail == LC_OffsetFailureDetail::PolylineNotTrimmed);
-    CHECK(guard.ctx.entitiesToAdd.isEmpty());
-    CHECK(guard.ctx.entitiesToDelete.isEmpty());
-    CHECK_FALSE(outcome.sources.front().sourceRemoved);
+    const auto& row = outcome.sources.front();
+    REQUIRE(row.complete());
+    CHECK(row.copiesMade == 1);
+    CHECK(row.copyOutputCounts == std::vector<std::size_t>{2});
+    REQUIRE(guard.ctx.entitiesToAdd.size() == 2);
+    for (auto* entity : guard.ctx.entitiesToAdd) {
+        const auto* path = dynamic_cast<const RS_Polyline*>(entity);
+        REQUIRE(path);
+        CHECK(path->isClosed());
+    }
+    CHECK(row.sourceRemoved);
 
-    // at 0.4 the legacy offset is a proper ring, and is used
+    // At 0.4 the neck survives, including all four sharp joins.
     BatchGuard ring;
     const LC_OffsetBatchOutcome kept = RS_Modification::offsetWithOutcome(
         towards(RS_Vector{1.0, 2.0}, 0.4), {source.get()}, false, LC_OffsetBatchLimits{}, ring.ctx);
@@ -1100,6 +1094,25 @@ TEST_CASE("A point on the entity takes its side from the second click", "[modifi
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("A polyline pick between equally near, same-direction segments needs a second point",
+          "[modification][offset][join]") {
+    const auto spiral = polylineThrough({{0, 0}, {10, 0}, {10, 10}, {0, 10}, {0, 2}, {8, 2}}, false);
+    auto data = towards({5, 1}, .25);
+    BatchGuard refused;
+    const auto ambiguous = RS_Modification::offsetWithOutcome(data, {spiral.get()}, false, {}, refused.ctx);
+    REQUIRE(ambiguous.sources.size() == 1);
+    CHECK(ambiguous.sources.front().engineStatus == LC_CurveOffsetStatus::AmbiguousSide);
+    CHECK(refused.ctx.entitiesToAdd.empty());
+    CHECK(refused.ctx.entitiesToDelete.empty());
+
+    data.sideFallback = {5, -1};
+    BatchGuard recovered;
+    const auto chosen = RS_Modification::offsetWithOutcome(data, {spiral.get()}, false, {}, recovered.ctx);
+    REQUIRE(chosen.sources.front().complete());
+    CHECK(chosen.sources.front().resolvedSide == LC_CurveOffsetSide::Right);
+    CHECK(onlyAdded(recovered).getStartpoint().distanceTo({0, -.25}) < 1e-7);
+}
+
 TEST_CASE("A point on a line with no second click gives no side", "[modification][offset]") {
     RS_Line line{nullptr, RS_LineData{{0.0, 0.0}, {10.0, 0.0}}};
     for (const RS_Vector& onIt : {RS_Vector{5.0, 0.0}, RS_Vector{15.0, 0.0}}) { // its line, beyond its end too

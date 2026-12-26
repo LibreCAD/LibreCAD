@@ -1222,12 +1222,180 @@ double domainEnd(const RS_Spline& spline) {
 
 LC_CurveOffsetMaterializationResult trimPolyline(
     const RS_Polyline& source, LC_CurveOffsetSide side, double d,
-    LC_OffsetSourceBudget budget = LC_CurveOffset::makeDirectSourceBudget()) {
+    LC_OffsetSourceBudget budget = LC_CurveOffset::makeDirectSourceBudget(), bool miter = false) {
     return LC_CurveOffsetInternal::createTrimmedPolylines(
-        source, LC_CurveOffset::makeSideRequest(side, d), LC_CurveOffset::makeOffsetOptions(source, d), budget);
+        source, LC_CurveOffset::makeSideRequest(side, d), LC_CurveOffset::makeOffsetOptions(source, d), budget, miter);
+}
+
+std::vector<LC_OffsetSegment> mitered(const RS_Polyline& source, LC_CurveOffsetSide side = LC_CurveOffsetSide::Right) {
+    const auto result = trimPolyline(source, side, 1., LC_CurveOffset::makeDirectSourceBudget(), true);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+    REQUIRE(offset);
+    CHECK(offset->isClosed() == source.isClosed());
+    CHECK(result.usage.deepEntities == offset->size());
+    const auto chain = storedSegments(*offset);
+    REQUIRE_FALSE(chain.empty());
+    CHECK(offset->getEndpoint().distanceTo(offset->isClosed() ? chain.back().a : chain.back().b) < 1e-6);
+    const auto input = storedSegments(source);
+    for (const auto& s : chain)
+        for (const auto& t : input) CHECK(segmentDistance(s, t) >= 1. - 1e-6);
+    return chain;
 }
 
 } // namespace
+
+TEST_CASE("Miter extends one or both ends of each shifted line, including at the seam",
+          "[curve-offset][trim][polyline][exact][miter]") {
+    const bool closed = GENERATE(false, true);
+    const bool reverse = GENERATE(false, true);
+    const double coordinate = GENERATE(0., 1e9);
+    CAPTURE(closed, reverse, coordinate);
+    const RS_Vector origin{coordinate, -coordinate};
+    std::vector<RS_Vector> points{{0, 10}, {0, 0}, {10, 0}};
+    if (closed) points.emplace_back(10, 10);
+    if (reverse) std::reverse(points.begin(), points.end());
+    RS_Polyline source;
+    for (const auto& p : points) source.addVertex(origin + p.rotated(.37));
+    source.setClosed(closed);
+    source.endPolyline();
+    const auto outside = reverse ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+    const auto sharp = mitered(source, outside);
+    REQUIRE(sharp.size() == (closed ? 4 : 2));
+    CHECK(std::all_of(sharp.begin(), sharp.end(), [](const auto& s) { return !s.arc; }));
+    CHECK(std::any_of(sharp.begin(), sharp.end(), [&](const auto& s) {
+        return s.b.distanceTo(origin + RS_Vector{-1, -1}.rotated(.37)) < 1e-6;
+    }));
+    if (closed) {
+        CHECK(std::abs(signedArea(sharp)) == Approx(144.0));
+        const auto rounded = trimPolyline(source, outside, 1.0);
+        REQUIRE(rounded.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(rounded.entities.size() == 1);
+        const auto* ring = dynamic_cast<const RS_Polyline*>(rounded.entities.front().get());
+        REQUIRE(ring);
+        CHECK(std::abs(signedArea(storedSegments(*ring))) == Approx(140.0 + M_PI));
+    }
+}
+
+TEST_CASE("Miter limit uses vertex distance and falls back to an exact round corner",
+          "[curve-offset][trim][polyline][exact][miter]") {
+    const double ratio = GENERATE(1.000001, 3.99, 4.01, 100.);
+    CAPTURE(ratio);
+    const auto angle = 2.0 * std::acos(1.0 / ratio);
+    RS_Polyline source;
+    source.addVertex({-10, 0});
+    source.addVertex({0, 0});
+    source.addVertex(RS_Vector{10, 0}.rotated(angle));
+    source.endPolyline();
+    const auto chain = mitered(source);
+    if (ratio <= 4.) {
+        REQUIRE(chain.size() == 2);
+        CHECK(chain.front().b.magnitude() == Approx(ratio));
+    } else {
+        REQUIRE(chain.size() == 3);
+        CHECK(chain[1].arc);
+        CHECK(chain[1].radius == Approx(1.));
+        CHECK(chain[1].sweep == Approx(angle));
+    }
+}
+
+TEST_CASE("Miter extends circular supports to the nearer directed intersection",
+          "[curve-offset][trim][polyline][exact][miter][bulge]") {
+    const bool lens = GENERATE(false, true);
+    const double coordinate = GENERATE(0., 1e9);
+    const RS_Vector origin{coordinate, -coordinate};
+    const double angle = GENERATE(0., .37);
+    const auto point = [&](const RS_Vector& p) { return origin + p.rotated(angle); };
+    CAPTURE(lens, coordinate, angle);
+    const double quarter = std::tan(M_PI / 8.0);
+    RS_Polyline source;
+    source.addVertex(point({0, lens ? 4.0 : 0.0}), lens ? quarter : 0.0);
+    source.addVertex(point({4, 0}), quarter);
+    if (!lens) source.addVertex(point({0, 4}));
+    source.setClosed(lens);
+    source.endPolyline();
+    const auto chain = mitered(source);
+    REQUIRE(chain.size() == 2);
+    const RS_Vector tip = lens ? RS_Vector{2 + std::sqrt(8.5), 2 - std::sqrt(8.5)} :
+                                 RS_Vector{std::sqrt(24.), -1};
+    CHECK(std::any_of(chain.begin(), chain.end(), [&](const auto& s) { return s.b.distanceTo(point(tip)) < 1e-6; }));
+    CHECK(std::count_if(chain.begin(), chain.end(), [](const auto& s) { return s.arc; }) == (lens ? 2 : 1));
+    for (const auto& s : chain) {
+        if (!s.arc) continue;
+        CHECK(s.radius == Approx(5.));
+        CHECK(s.sweep > M_PI_2);
+        CHECK(s.sweep < M_PI);
+    }
+}
+
+TEST_CASE("Unsafe extensions preserve just the affected round joins", "[curve-offset][trim][polyline][exact][miter]") {
+    RS_Polyline source;
+    SECTION("no sharp substitute for an ambiguous reversal") {
+        source.addVertex({0, 0});
+        source.addVertex({4, 0}, -std::tan(M_PI / 8.));
+        source.addVertex({0, 4});
+        source.endPolyline();
+        for (bool miter : {false, true}) {
+            const auto result = trimPolyline(source, LC_CurveOffsetSide::Right, 1.0,
+                                             LC_CurveOffset::makeDirectSourceBudget(), miter);
+            CHECK(result.status == LC_CurveOffsetStatus::AmbiguousTopology);
+            CHECK(result.entities.empty());
+        }
+    }
+    SECTION("tip too close to the opposite end of the source") {
+        for (const auto& p : std::array<RS_Vector, 6>{{{-1.55, -1.55}, {-5, -5}, {-5, 10}, {0, 10}, {0, 0}, {10, 0}}})
+            source.addVertex(p);
+        source.endPolyline();
+        const auto chain = mitered(source);
+        REQUIRE(chain.size() == 6);
+        CHECK(chain[4].arc);
+        CHECK(chain[4].centre.distanceTo({0, 0}) < 1e-8);
+    }
+    SECTION("two mutually crossing tips and an independent corner") {
+        std::vector<RS_Vector> points{{-1.8, -12}, {-1.8, -1.8}, {-12, -1.8}, {-12, 10}, {-4, 10},
+                                      {-4, 7}, {0, 7}, {0, 0}, {10, 0}, {10, -12}};
+        const int seam = GENERATE(0, 1, 7);
+        const bool reverse = GENERATE(false, true);
+        CAPTURE(seam, reverse);
+        std::rotate(points.begin(), points.begin() + seam, points.end());
+        if (reverse) std::reverse(points.begin() + 1, points.end());
+        for (const auto& p : points) source.addVertex(p);
+        source.setClosed(true);
+        source.endPolyline();
+        const auto chain = mitered(source, reverse ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right);
+        REQUIRE(chain.size() == 12);
+        for (const auto& p : {RS_Vector{0, 0}, RS_Vector{-1.8, -1.8}})
+            CHECK(std::any_of(chain.begin(), chain.end(), [&](const auto& s) {
+                return s.arc && s.centre.distanceTo(p) < 1e-8;
+            }));
+        CHECK(std::any_of(chain.begin(), chain.end(), [](const auto& s) { return s.b.distanceTo({-5, 6}) < 1e-8; }));
+    }
+}
+
+TEST_CASE("Two short-span miters charge both checks and just the stored leaves",
+          "[curve-offset][trim][polyline][exact][miter][limits]") {
+    RS_Polyline source;
+    for (const auto& p : std::array<RS_Vector, 4>{{{0, 8}, {0, 0}, {.01, 0}, {.01, 8}}}) source.addVertex(p);
+    source.endPolyline();
+    auto options = LC_CurveOffset::makeOffsetOptions(source, 1.);
+    const auto run = [&] {
+        return LC_CurveOffsetInternal::createTrimmedPolylines(
+            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Right, 1.), options, {1024, 1, 3}, true);
+    };
+    const auto full = run();
+    REQUIRE(full.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(full.usage.deepEntities == 3);
+    const auto& work = full.intersectionDiagnostics.work;
+    REQUIRE(work.refinementBoxPairs == 2);
+    CHECK(work.totalBoxPairs == work.candidateBoxPairs + work.refinementBoxPairs);
+    options.maxIntersectionPairs = work.totalBoxPairs - 1;
+    const auto limited = run();
+    CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(limited.intersectionDiagnostics.work.totalBoxPairs == options.maxIntersectionPairs);
+    CHECK(limited.usage.deepEntities == 0);
+    CHECK(limited.entities.empty());
+}
 
 TEST_CASE("Exact trimming orients reversed corner children read-only in either drawing frame",
           "[curve-offset][trim][polyline][exact]") {
@@ -1320,6 +1488,7 @@ TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
         CHECK(circle->isClosed());
         const auto arcs = storedSegments(*circle);
         REQUIRE(arcs.size() == 2);
+        CHECK(circle->getEndpoint().distanceTo(arcs.back().a) < 1e-8);
         CHECK(arcs[0].b.distanceTo(arcs[1].a) < 1e-8);
         CHECK(arcs[1].b.distanceTo(arcs[0].a) < 1e-8);
         for (const auto& arc : arcs) {
@@ -1338,14 +1507,30 @@ TEST_CASE("Exact trimming retains two semicircles but refuses an arc wrap",
         }
     }
     SECTION("M-P5 semicircle between two parallel lines") {
-        source.addVertex({0, 0});
-        source.addVertex({4, 0}, 1.0);
-        source.addVertex({4, 4});
-        source.addVertex({0, 4});
+        const bool reverse = GENERATE(false, true);
+        const double y = reverse ? 4.0 : 0.0;
+        const auto inward = reverse ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+        const auto outward = reverse ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+        source.addVertex({0, y});
+        source.addVertex({4, y}, reverse ? -1.0 : 1.0);
+        source.addVertex({4, 4 - y});
+        source.addVertex({0, 4 - y});
         source.endPolyline();
-        const auto result = trimPolyline(source, LC_CurveOffsetSide::Left, 2.0);
-        CHECK(result.status != LC_CurveOffsetStatus::Ok);
-        CHECK(result.entities.empty());
+        for (double d : {2., 2.0000001}) {
+            const auto result = trimPolyline(source, inward, d);
+            CHECK(result.status == LC_CurveOffsetStatus::AmbiguousTopology);
+            CHECK(result.entities.empty());
+        }
+        const auto picked = LC_CurveOffsetInternal::createTrimmedPolylines(
+            source, LC_CurveOffset::makeDirectionRequest({4.5, 2}, 2.), LC_CurveOffset::makeOffsetOptions(source, 2.),
+            LC_CurveOffset::makeDirectSourceBudget(), true);
+        CHECK(picked.status == LC_CurveOffsetStatus::AmbiguousTopology);
+        CHECK(picked.entities.empty());
+        CHECK(trimPolyline(source, inward, 1.999999).entities.size() == 1);
+        CHECK(trimPolyline(source, outward, 2.).entities.size() == 1);
+        const auto gone = trimPolyline(source, inward, 3.);
+        CHECK(gone.status == LC_CurveOffsetStatus::Ok);
+        CHECK(gone.entities.empty());
     }
 }
 
@@ -1485,7 +1670,9 @@ TEST_CASE("A trimmed polyline keeps both lobes and both clipped neck arcs across
     source.setClosed(true);
     source.endPolyline();
     const auto side = reverse ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
-    const auto result = trimPolyline(source, side, d);
+    const bool miter = GENERATE(false, true);
+    CAPTURE(miter);
+    const auto result = trimPolyline(source, side, d, LC_CurveOffset::makeDirectSourceBudget(), miter);
     REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
     REQUIRE(result.entities.size() == 2);
     CHECK(result.usage.outputEntities == 2);
@@ -1531,8 +1718,12 @@ TEST_CASE("A trimmed polyline keeps both lobes and both clipped neck arcs across
     CHECK(rightCount == 1);
     if (!reverse && seam == 0 && coordinate == 0.0 && angle == 0.0) {
         auto budget = LC_CurveOffset::makeDirectSourceBudget();
+        budget.maxOutputEntities = 2;
+        const auto pair = trimPolyline(source, side, d, budget, miter);
+        CHECK(pair.status == LC_CurveOffsetStatus::Ok);
+        CHECK(pair.entities.size() == 2);
         budget.maxDeepEntities = 13;
-        const auto limited = trimPolyline(source, side, d, budget);
+        const auto limited = trimPolyline(source, side, d, budget, miter);
         CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
         CHECK(limited.entities.empty());
     }
