@@ -679,15 +679,11 @@ LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& di
     return result;
 }
 
-// Supplying a region pick stops after classification, before constructing cycles.
-struct RegionPick {
-    RS_Vector fallback;
-};
-
+// A non-null fallback requests classification only, even when the fallback point is invalid.
 static LC_CurveOffsetGeometryResult buildBranches(
     const RS_Entity& source, const LC_CurveOffsetRequest& request, const LC_CurveOffsetOptions& options,
     const LC_OffsetSourceBudget& budget, LC_CurveOffsetCuspIsolationDiagnostics* cuspDiagnostics,
-    const RegionPick* pick) {
+    const RS_Vector* regionFallback) {
     if (cuspDiagnostics != nullptr) {
         *cuspDiagnostics = {};
     }
@@ -760,10 +756,10 @@ static LC_CurveOffsetGeometryResult buildBranches(
         LC_CurveOffsetRequest localRequest = request;
         if (localRequest.side == LC_CurveOffsetSide::FromDirectionPoint)
             localRequest.directionPoint -= origin;
-        RegionPick localPick{RS_Vector{false}};
-        if (pick && isFinite(pick->fallback)) localPick.fallback = pick->fallback - origin;
+        const RS_Vector fallback = regionFallback && isFinite(*regionFallback)
+                                       ? *regionFallback - origin : RS_Vector{false};
         auto geometry = buildBranches(local, localRequest, localOptions, budget, cuspDiagnostics,
-                                      pick ? &localPick : nullptr);
+                                      regionFallback ? &fallback : nullptr);
         restoreWorldFrame(geometry, origin);
         return geometry;
     };
@@ -841,25 +837,17 @@ static LC_CurveOffsetGeometryResult buildBranches(
                                      options.tolerance.classification);
             };
             result.status = classify(request.directionPoint);
-            if (result.status == LC_CurveOffsetStatus::AmbiguousSide && pick && isFinite(pick->fallback))
-                result.status = classify(pick->fallback);
+            if (result.status == LC_CurveOffsetStatus::AmbiguousSide && regionFallback && isFinite(*regionFallback))
+                result.status = classify(*regionFallback);
             if (result.status != LC_CurveOffsetStatus::Ok) return result;
             dilate = !included(winding, options.fillRule);
         }
         result.signedDistance = dilate ? request.distanceMagnitude : -request.distanceMagnitude;
-        if (pick) return result;
+        if (regionFallback) return result;
         std::vector<LC_OffsetBranch> cycles;
-        const LC_CurveOffsetStatus status = regionBoundary(curve, scale, request.distanceMagnitude, dilate,
-                                                           options, budget, cycles, result);
-        size_t pieces = 0;
-        for (const LC_OffsetBranch& cycle : cycles) {
-            pieces += cycle.cubicPieces.size();
-        }
-        if (status != LC_CurveOffsetStatus::Ok || pieces > budget.maxCubicPieces ||
-            cycles.size() > options.maxOutputBranches) {
-            result.status = (status != LC_CurveOffsetStatus::Ok) ? status : LC_CurveOffsetStatus::LimitExceeded;
-            return result;
-        }
+        result.status = regionBoundary(curve, scale, request.distanceMagnitude, dilate,
+                                       options, budget, cycles, result);
+        if (result.status != LC_CurveOffsetStatus::Ok) return result;
         result.branches = std::move(cycles);
         if (regular != nullptr) {
             toSourceParameters(*regular, result.branches, result.intersections);
@@ -1017,8 +1005,7 @@ LC_OffsetSideResolution resolveRegionSide(const RS_Entity& source, const LC_Curv
         resolution.status = LC_CurveOffsetStatus::InvalidRequest;
         return resolution;
     }
-    const RegionPick pick{fallback};
-    const auto result = buildBranches(source, request, options, makeDirectSourceBudget(), nullptr, &pick);
+    const auto result = buildBranches(source, request, options, makeDirectSourceBudget(), nullptr, &fallback);
     resolution.status = result.status;
     if (result.status == LC_CurveOffsetStatus::Ok)
         resolution.side = result.signedDistance < 0.0 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;

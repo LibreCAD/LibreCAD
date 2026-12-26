@@ -1405,21 +1405,52 @@ TEST_CASE("Region picks only retry boundary contact within one allowance",
     CHECK(resolveRegionSide(source, makeDirectionRequest({1, 2 * tol}, .2), options).side == Side::Left);
     CHECK(resolveSide(source, inside.directionPoint, options).status == Status::InvalidRequest);
     CHECK(resolveRegionSide(source, makeSideRequest(Side::Left, .2), options).status == Status::InvalidRequest);
-    options.maxDistanceMapBoxes = 4;
-    CHECK(resolveRegionSide(source, outside, options).side == Side::Right);
-    CHECK(resolveRegionSide(source, edge, options, outside.directionPoint).status == Status::LimitExceeded);
+    // One exact line span is enough to witness contact, including either end.
+    options.maxDistanceMapBoxes = 1;
+    for (const double x : {0., .31, 4.}) {
+        const auto onEdge = makeDirectionRequest({x, tol / 2}, .2);
+        CHECK(resolveRegionSide(source, onEdge, options).status == Status::AmbiguousSide);
+    }
+    options.maxDistanceMapBoxes = 3;
     CHECK(resolveRegionSide(source, inside, options, outside.directionPoint).status == Status::LimitExceeded);
     const auto limited = createEntities(source, inside, options, makeDirectSourceBudget());
     CHECK(limited.status == Status::LimitExceeded);
     CHECK(limited.entities.empty());
+    options.maxDistanceMapBoxes = 4;
+    CHECK(resolveRegionSide(source, outside, options).side == Side::Right);
+    CHECK(resolveRegionSide(source, inside, options).side == Side::Left);
+    CHECK(resolveRegionSide(source, makeDirectionRequest({1e200, 1e200}, .2), options).side == Side::Right);
+    CHECK(resolveRegionSide(source, edge, options, outside.directionPoint).status == Status::LimitExceeded);
     options.maxDistanceMapBoxes = 5;
     CHECK(resolveRegionSide(source, edge, options, outside.directionPoint).side == Side::Right);
+    CHECK(resolveRegionSide(source, makeDirectionRequest({0, 0}, .2), options,
+                            inside.directionPoint).side == Side::Left);
     CHECK(buildDirectBranches(source, makeSideRequest(static_cast<Side>(-1), .2), options,
                               makeDirectSourceBudget()).status == Status::InvalidRequest);
     options.fillRule = static_cast<LC_CurveFillRule>(-1);
     CHECK(resolveRegionSide(source, outside, options).status == Status::InvalidRequest);
     CHECK(buildDirectBranches(source, makeSideRequest(Side::Left, .2), options,
                               makeDirectSourceBudget()).status == Status::InvalidRequest);
+}
+
+TEST_CASE("A pick on a circular child needs only the containing span",
+          "[curve-offset][region][polyline][side]") {
+    RS_Polyline ring;
+    ring.addVertex({0, 0}, 1);
+    ring.addVertex({4, 0}, 1);
+    ring.setClosed(true);
+    ring.endPolyline();
+    auto options = LC_CurveOffset::makeDirectOptions(ring, .2);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    options.maxDistanceMapBoxes = 1;
+    for (double angle : {0., .23, M_PI_2}) {
+        const RS_Vector point{2 - 2 * std::cos(angle), -2 * std::sin(angle)};
+        const auto request = LC_CurveOffset::makeDirectionRequest(point, .2);
+        CHECK(LC_CurveOffset::resolveRegionSide(ring, request, options).status ==
+              LC_CurveOffsetStatus::AmbiguousSide);
+        CHECK(LC_CurveOffset::resolveRegionSide(ring, request, options, {2, 0}).status ==
+              LC_CurveOffsetStatus::LimitExceeded);
+    }
 }
 
 TEST_CASE("A dumbbell neck transition is bounded on both sides and refuses its singular boundary",
@@ -1579,9 +1610,10 @@ TEST_CASE("Region edge and pair limits admit the last permitted item",
     auto options = LC_CurveOffset::makeDirectOptions(source, 1.0);
     options.mode = LC_CurveOffsetMode::RegionBoundary;
     options.maxOutputBranches = 1;
+    auto budget = LC_CurveOffset::makeDirectSourceBudget();
     const auto build = [&](LC_CurveOffsetSide side) {
         return LC_CurveOffset::buildDirectBranches(source, LC_CurveOffset::makeSideRequest(side, 1.0),
-                                                    options, LC_CurveOffset::makeDirectSourceBudget());
+                                                    options, budget);
     };
 
     SECTION("Convex erosion checks all four spans before the fast path") {
@@ -1590,10 +1622,30 @@ TEST_CASE("Region edge and pair limits admit the last permitted item",
         CHECK(refused.status == LC_CurveOffsetStatus::LimitExceeded);
         CHECK(refused.branches.empty());
         options.maxArrangementEdges = 4;
+        budget.maxCubicPieces = 3;
+        const auto tooFewPieces = build(LC_CurveOffsetSide::Left);
+        CHECK(tooFewPieces.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(tooFewPieces.intersectionDiagnostics.failureSite == FailureSite::CycleAssembly);
+        CHECK(tooFewPieces.branches.empty());
+        budget.maxCubicPieces = 4;
         const auto eroded = build(LC_CurveOffsetSide::Left);
         REQUIRE(eroded.status == LC_CurveOffsetStatus::Ok);
         REQUIRE(eroded.branches.size() == 1);
         CHECK(eroded.branches.front().cubicPieces.size() == 4);
+    }
+
+    SECTION("The sample allowance is shared across the four identical line fits") {
+        const auto grown = build(LC_CurveOffsetSide::Right);
+        REQUIRE(grown.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(grown.exactSamples >= 4);
+        options.maxSamples = grown.exactSamples / 4;
+        const auto exhausted = build(LC_CurveOffsetSide::Right);
+        CHECK(exhausted.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(exhausted.intersectionDiagnostics.failureSite == FailureSite::CandidateOffsetGeneration);
+        CHECK(exhausted.exactSamples == options.maxSamples);
+        CHECK(exhausted.branches.empty());
+        options.maxSamples = grown.exactSamples;
+        CHECK(build(LC_CurveOffsetSide::Right).status == LC_CurveOffsetStatus::Ok);
     }
 
     SECTION("Growth needs four lines, four circles and two cuts per tangency") {
@@ -1637,10 +1689,10 @@ TEST_CASE("Region crossing and cycle limits refuse partial bow-tie outputs",
     source.endPolyline();
     auto options = LC_CurveOffset::makeDirectOptions(source, 1.0);
     options.mode = LC_CurveOffsetMode::RegionBoundary;
+    auto budget = LC_CurveOffset::makeDirectSourceBudget();
     const auto erode = [&]() {
         return LC_CurveOffset::buildDirectBranches(
-            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0),
-            options, LC_CurveOffset::makeDirectSourceBudget());
+            source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0), options, budget);
     };
     const auto edgeLimit = options.maxArrangementEdges;
     options.maxArrangementEdges = 5; // four spans, two additional crossing parameters
@@ -1659,5 +1711,14 @@ TEST_CASE("Region crossing and cycle limits refuse partial bow-tie outputs",
     options.maxOutputBranches = 2;
     const auto eroded = erode();
     REQUIRE(eroded.status == LC_CurveOffsetStatus::Ok);
-    CHECK(eroded.branches.size() == 2);
+    REQUIRE(eroded.branches.size() == 2);
+
+    const auto pieces = eroded.branches[0].cubicPieces.size() + eroded.branches[1].cubicPieces.size();
+    budget.maxCubicPieces = pieces - 1;
+    const auto shortByOne = erode();
+    CHECK(shortByOne.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(shortByOne.intersectionDiagnostics.failureSite == FailureSite::CycleAssembly);
+    CHECK(shortByOne.branches.empty());
+    budget.maxCubicPieces = pieces;
+    CHECK(erode().status == LC_CurveOffsetStatus::Ok);
 }
