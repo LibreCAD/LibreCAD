@@ -31,8 +31,8 @@ LC_ShortcutTreeItem::LC_ShortcutTreeItem(LC_ShortcutTreeItem *parent, const QAct
     m_group = false;
 }
 
-LC_ShortcutTreeItem::LC_ShortcutTreeItem(LC_ShortcutTreeItem *parent, const QIcon  &ic, const QString &name, const QString &desc) :
-   m_parentItem{parent}, m_shortcutInfo{nullptr}, m_icon{ic}, m_text{name}, m_description{desc}, m_group{true}{
+LC_ShortcutTreeItem::LC_ShortcutTreeItem(LC_ShortcutTreeItem *parent, const QIcon  &ic, const QString &name, const QString &desc, const QString &groupId) :
+   m_parentItem{parent}, m_shortcutInfo{nullptr}, m_icon{ic}, m_text{name}, m_description{desc}, m_groupId{groupId}, m_group{true}{
 }
 
 LC_ShortcutTreeItem::~LC_ShortcutTreeItem() {
