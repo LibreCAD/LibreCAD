@@ -1700,6 +1700,29 @@ constexpr const char *kConicOcsProjectionMarker = "LibreCAD_CONIC_OCS";
 // accompanying elevation/normal so the writer does not relabel them as WCS.
 constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
 
+/** True if the X axis of the OCS points to the left, that is, the normal is -Z. */
+inline bool isMirroredHatch(const DRW_Hatch &hatch) {
+  constexpr double limit = 1.0 / 64.0;
+  return std::abs(hatch.extPoint.x) < limit &&
+         std::abs(hatch.extPoint.y) < limit && hatch.extPoint.z < 0.0;
+}
+
+/**
+ * The angle of a pattern hatch after mirroring it at the Y axis. A pattern
+ * itself is not mirrored, so choose the angle which mirrors the direction of
+ * its first line family.
+ */
+inline double mirroredHatchAngle(const DRW_Hatch &hatch, double angle,
+                                 bool legacyRadians = false) {
+  if (hatch.solid != 0)
+    return angle;
+  // The line angles of files with legacy angles are not reliable.
+  if (legacyRadians || hatch.patternLines.empty())
+    return RS_Math::correctAngle(M_PI - angle);
+  const double lineAngle = hatch.patternLines.front().angle;
+  return RS_Math::correctAngle(M_PI - 2.0 * lineAngle + angle);
+}
+
 // IMAGE has no extrusion normal. Its insertion and pixel U/V vectors are WCS,
 // while RS_Image exposes a 2D-editable frame, so retain their source Z values
 // separately for native output.

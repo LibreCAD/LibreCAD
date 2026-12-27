@@ -928,8 +928,21 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch *h) {
                                                definition.approximate);
   }
 
+  // The hatch keeps its normal, so mirror it back from WCS to OCS.
+  const bool mirrored = isMirroredHatch(ha);
+  if (mirrored) {
+    ha.angle = mirroredHatchAngle(ha, ha.angle);
+    for (auto& line : ha.patternLines) {
+      line.angle = RS_Math::correctAngle(M_PI - line.angle);
+      line.baseX = -line.baseX;
+      line.offsetX = -line.offsetX;
+    }
+  }
+
   for (const auto& loop : loops) {
     if (!loop.edges) continue;
+    if (mirrored)
+      loop.edges->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
     auto lData = std::make_shared<DRW_HatchLoop>(
         LC_HatchDefinitionLines::boundaryPathFlags(loop.depth));
     appendHatchLoopEdges(*lData, *loop.edges);

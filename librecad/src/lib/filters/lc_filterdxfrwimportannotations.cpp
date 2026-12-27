@@ -1367,8 +1367,12 @@ void RS_FilterDXFRW::snapSplineEdgeEndpoints(RS_EntityContainer *hatchLoop) {
  */
 void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
   RS_DEBUG->print("RS_FilterDXF::addHatch()");
-  const double hatchAngle =
+  double hatchAngle =
       importedHatchAngle(data->angle, m_legacyHatchRadians, data->solid != 0);
+  // The boundary is stored in OCS, so mirror the hatch to WCS.
+  const bool mirrored = isMirroredHatch(*data);
+  if (mirrored)
+    hatchAngle = mirroredHatchAngle(*data, hatchAngle, m_legacyHatchRadians);
   const auto hatch = new RS_Hatch(
       m_currentContainer, RS_HatchData(data->solid, data->scale, hatchAngle,
                                        QString::fromUtf8(data->name.c_str())));
@@ -1426,6 +1430,8 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         RS_Entity *tmp = e->clone();
         tmp->reparent(hatchLoop);
         tmp->setLayer(nullptr);
+        if (mirrored)
+          tmp->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
         hatchLoop->addEntity(tmp);
       }
     } else {
@@ -1517,6 +1523,8 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         }
         if (e != nullptr) {
           e->setLayer(nullptr);
+          if (mirrored)
+            e->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
           hatchLoop->addEntity(e);
         }
       }

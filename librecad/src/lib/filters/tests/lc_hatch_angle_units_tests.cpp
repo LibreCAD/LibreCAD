@@ -192,6 +192,58 @@ TEST_CASE("DXF hatch angle 52 = 45 without a LibreCAD header reads as pi/4",
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("A hatch with a -Z normal is mirrored to world coordinates",
+          "[lc-hatchfix][dxf-hatch]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+
+    // The lines of ANSI31 run at 45 degrees, or at 75 degrees after a rotation
+    // by 30 degrees. Mirrored, they run at 135 or 105 degrees.
+    const double angle = GENERATE(0.0, 30.0);
+    std::string text = hatchDxf(angle, 1, 45.0 + angle);
+    const std::string normal = "\n230\n1.0\n";
+    const auto position = text.find(normal);
+    REQUIRE(position != std::string::npos);
+    text.replace(position, normal.size(), "\n230\n-1.0\n");
+
+    const lc::test::OutputDirectory directory("lc_hatch_mirrored");
+    const auto file = directory.file("mirrored.dxf");
+    {
+        std::ofstream out(file);
+        out << text;
+    }
+
+    const auto checkHatch = [angle](const std::filesystem::path& path) {
+        RS_Graphic graphic;
+        REQUIRE(lc::test::importDrawing(graphic, path, RS2::FormatDXFRW));
+        int count = 0;
+        for (RS_Entity* e : graphic) {
+            if (e == nullptr || e->rtti() != RS2::EntityHatch) {
+                continue;
+            }
+            ++count;
+            e->calculateBorders();
+            CHECK(e->getMin().x == Catch::Approx(-100.0).margin(1e-6));
+            CHECK(e->getMin().y == Catch::Approx(0.0).margin(1e-6));
+            CHECK(e->getMax().x == Catch::Approx(0.0).margin(1e-6));
+            CHECK(e->getMax().y == Catch::Approx(60.0).margin(1e-6));
+            const double lines = std::fmod(
+                static_cast<RS_Hatch*>(e)->getAngle() * 180.0 / kPi + 45.0, 180.0);
+            CHECK(lines == Catch::Approx(135.0 - angle).margin(1e-6));
+        }
+        CHECK(count == 1);
+    };
+    checkHatch(file);
+
+    // The hatch stays where it is after saving.
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, file, RS2::FormatDXFRW));
+    const auto saved = directory.file("saved.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, saved, RS2::FormatDXFRW2018));
+    checkHatch(saved);
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("libdxfrw reads and writes DXF 52 and 53 in degrees",
           "[lc-hatchfix][dxf-hatch]") {
     const auto tempDir = std::filesystem::temp_directory_path();
