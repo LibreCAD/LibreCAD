@@ -34,10 +34,12 @@
 #include <vector>
 
 #include <QStringList>
+#include <QTemporaryDir>
 
 #include "lc_action_modify_offset.h"
 #include "lc_offsetcurveactiontestsupport.h"
 #include "lc_actiontestsupport.h"
+#include "lc_offsetfiletestsupport.h"
 #include "lc_cursoroverlayinfo.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
@@ -82,6 +84,7 @@ public:
 struct Shape {
     RS2::EntityType type;
     std::vector<RS_Vector> points;
+    std::uint64_t spline = 0;
 };
 
 Shape shapeOf(const RS_Entity& e) {
@@ -97,6 +100,8 @@ Shape shapeOf(const RS_Entity& e) {
     }
     else {
         shape.points = {e.getStartpoint(), e.getEndpoint(), e.getMin(), e.getMax()};
+        if (e.rtti() == RS2::EntitySpline)
+            shape.spline = RS_Spline::geometryFingerprint(static_cast<const RS_Spline&>(e).getData());
     }
     return shape;
 }
@@ -106,7 +111,7 @@ bool sameShapes(const std::vector<Shape>& a, const std::vector<Shape>& b) {
         return false;
     }
     for (std::size_t i = 0; i < a.size(); ++i) {
-        if (a[i].type != b[i].type || a[i].points.size() != b[i].points.size()) {
+        if (a[i].type != b[i].type || a[i].spline != b[i].spline || a[i].points.size() != b[i].points.size()) {
             return false;
         }
         for (std::size_t k = 0; k < a[i].points.size(); ++k) {
@@ -260,15 +265,19 @@ struct MatrixFixture {
 
     ~MatrixFixture() {
         m_action.reset();
+        LC_SET_ONE("Appearance", "MaxPreview", 100);
     }
 
     MatrixFixture(const MatrixFixture&) = delete;
     MatrixFixture& operator=(const MatrixFixture&) = delete;
 
-    Run run(const RS_Vector& pick, const double distance, const int copies = 1, const bool keepOriginals = false) {
+    Run run(const RS_Vector& pick, const double distance, const int copies = 1, const bool keepOriginals = false,
+            LC_OffsetMode mode = LC_OffsetMode::Curve, LC_CurveFillRule fill = LC_CurveFillRule::NonZero) {
         Run result;
         // the outcome, from a request the tool would make, not applied
         RS_OffsetData data;
+        data.mode = mode;
+        data.fillRule = fill;
         data.coord = pick;
         data.distance = distance;
         data.keepOriginals = keepOriginals;
@@ -286,6 +295,8 @@ struct MatrixFixture {
         }
 
         m_action = std::make_unique<MatrixProbe>(&m_context);
+        m_action->setOffsetMode(mode);
+        m_action->setFillRule(fill);
         m_action->setDistanceFixed(true);
         m_action->setDistance(distance);
         m_action->setKeepOriginals(keepOriginals);
@@ -305,6 +316,9 @@ struct MatrixFixture {
             result.preview.push_back(shapeOf(*e));
         }
         result.previewInfo = m_action->m_infoCursorOverlayData->getZone2();
+        CHECK(m_graphic.count() == 1);
+        CHECK_FALSE(m_source->isDeleted());
+        CHECK(m_context.messages.isEmpty());
 
         // the click, which triggers at a fixed distance
         const LC_MouseEvent click = eventAt(pick.x, pick.y);
@@ -349,6 +363,28 @@ const RS_Polyline& madePolyline(const Run& run, const bool keepOriginals = false
     const RS_Entity& made = checkMade(run, keepOriginals);
     REQUIRE(made.rtti() == RS2::EntityPolyline);
     return static_cast<const RS_Polyline&>(made);
+}
+
+void checkSplit(const Run& run, RS2::EntityType type, bool kept = false) {
+    REQUIRE(run.outcome.complete());
+    CHECK(run.outcome.copiesMade == 1);
+    CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{2});
+    CHECK(run.sourceKept == kept);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.made.size() == 2);
+    for (const auto* root : run.made) {
+        REQUIRE(root->rtti() == type);
+        CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-7);
+    }
+    auto* left = run.made.front();
+    auto* right = run.made.back();
+    if (left->getMin().x > right->getMin().x) std::swap(left, right);
+    CHECK(left->getMin().x < 2);
+    CHECK(left->getMax().x > 2);
+    CHECK(left->getMax().x < 6);
+    CHECK(right->getMin().x > 6);
+    CHECK(right->getMin().x < 10);
+    CHECK(right->getMax().x > 10);
 }
 
 // exact values of the matrix's rounded ones
@@ -505,6 +541,50 @@ TEST_CASE("Matrix M-P5: the semicircle U", "[offset][matrix]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Area publishes each dumbbell contour once", "[offset][matrix][area][lc-offsetcurve][creation-worker]") {
+    MatrixFixture f(dumbbell());
+    SECTION("one distance, two independent drawing entities") {
+        const auto run = f.run({1, 2}, .6, 1, false, LC_OffsetMode::Area);
+        checkSplit(run, RS2::EntitySpline);
+        CHECK(run.messages == QStringList{"Area created 2 contours"});
+        QTemporaryDir dir;
+        REQUIRE(dir.isValid());
+        for (const auto& lane : lc::test::drawingLanes) {
+            CAPTURE(lane.extension);
+            const auto path = std::filesystem::path(dir.filePath(QString::fromLatin1(lane.extension)).toStdString());
+            REQUIRE(lc::test::exportDrawing(f.m_graphic, path, lane.format));
+            RS_Graphic reopened;
+            REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
+            int left = 0, right = 0;
+            for (auto* entity : reopened) {
+                if (entity->isDeleted()) continue;
+                REQUIRE(entity->rtti() == RS2::EntitySpline);
+                CHECK(entity->getStartpoint().distanceTo(entity->getEndpoint()) < 1e-7);
+                left += entity->getMin().x < 2 && entity->getMax().x > 2 && entity->getMax().x < 6;
+                right += entity->getMin().x > 6 && entity->getMin().x < 10 && entity->getMax().x > 10;
+            }
+            CHECK(left == 1);
+            CHECK(right == 1);
+        }
+    }
+    SECTION("two distances, three contours") {
+        const auto run = f.run({1, 2}, .3, 2, true, LC_OffsetMode::Area, LC_CurveFillRule::EvenOdd);
+        CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{1, 2});
+        CHECK(run.messages == QStringList{"Area created 3 contours"});
+        CHECK(run.sourceKept);
+        CHECK(run.made.size() == 3);
+        CHECK(sameShapes(run.preview, run.madeShapes));
+    }
+    SECTION("singular second distance keeps both the source and the first contour") {
+        const auto run = f.run({1, 2}, .25, 2, false, LC_OffsetMode::Area);
+        CHECK(run.outcome.stoppedBy == LC_OffsetSourceStatus::OffsetFailed);
+        CHECK(run.sourceKept);
+        CHECK(run.made.size() == 1);
+        REQUIRE(run.messages.size() == 1);
+        CHECK(run.messages.front().startsWith("Only 1 of 2"));
+    }
+}
+
 TEST_CASE("Matrix M-P6: the dumbbell", "[offset][matrix]") {
     const std::vector<RS_Vector> ring{{0.4, 0.4},  {3.6, 0.4},  {3.6, 1.9}, {8.4, 1.9}, {8.4, 0.4}, {11.6, 0.4},
                                       {11.6, 3.6}, {8.4, 3.6}, {8.4, 2.1}, {3.6, 2.1}, {3.6, 3.6}, {0.4, 3.6}};

@@ -15,6 +15,7 @@
 #include <optional>
 #include <vector>
 #include "lc_action_modify_offset.h"
+#include "lc_action_options_editor.h"
 #include "lc_actiontestsupport.h"
 #include "lc_offsetcurveactiontestsupport.h"
 #include "lc_offset_options_filler.h"
@@ -23,12 +24,14 @@
 #include "lc_properties_sheet.h"
 #include "lc_property_bool.h"
 #include "lc_property_container.h"
+#include "lc_property_enum.h"
 #include "lc_testsettingsisolation.h"
 #include "qc_applicationwindow.h"
 #include "rs_debug.h"
 #include "rs_ellipse.h"
 #include "rs_line.h"
 #include "rs_modification.h"
+#include "rs_polyline.h"
 #include "rs_preview.h"
 #include "rs_selection.h"
 #include "rs_settings.h"
@@ -48,11 +51,14 @@ public:
                 saved.emplace(key.mid(QStringLiteral("ActionModifyOffset/").size()),
                     RS_SETTINGS->getSettings()->value(fullKey));
         }
+        const auto group = RS_SETTINGS->beginGroupGuard("ActionModifyOffset");
+        RS_SETTINGS->remove("OffsetMode");
+        RS_SETTINGS->remove("FillRule");
     }
     ~Settings() {
         const auto group = RS_SETTINGS->beginGroupGuard("ActionModifyOffset");
         QStringList keys{"Distance", "DistanceFixed", "UseCurrentLayer", "UseCurrentAttributes",
-                         "KeepOriginals", "MultipleCopies", "Copies", "EditableOffsetCurve"};
+                         "KeepOriginals", "MultipleCopies", "Copies", "EditableOffsetCurve", "OffsetMode", "FillRule"};
         for (const auto& fullKey : RS_SETTINGS->getAllKeys()) {
             QString key = fullKey;
             if (key.startsWith('/')) key.remove(0, 1);
@@ -102,6 +108,8 @@ public:
 class Context final : public LC_ActionContext {
 public:
     QStringList messages;
+    LC_ActionOptionsWidget* toolbar = nullptr;
+    void addOptionsWidget(LC_ActionOptionsWidget* widget) override { toolbar = widget; }
     void commandMessage(const QString& value) override { messages.append(value); }
 };
 class Probe final : public LC_ActionModifyOffset {
@@ -118,6 +126,12 @@ public:
     using RS_PreviewActionInterface::drawPreviewAndHighlights;
     using RS_PreviewActionInterface::m_preview;
     std::optional<LC_OffsetBatchOutcome> committed;
+    void showToolbar() {
+        createOptionsEditor();
+        m_optionsEditor->setup(true, false);
+        showOptions();
+    }
+    const RS_OffsetData& request() const { return *m_offsetData; }
     bool hasPending() const { return m_pendingOutcome != nullptr; }
     void deliver(LC_OffsetBatchOutcome outcome, bool success) {
         m_pendingOutcome = std::make_unique<LC_OffsetBatchOutcome>(std::move(outcome));
@@ -247,6 +261,101 @@ TEST_CASE("Editable offset explicit saved off and on survive the normal options 
     }
 }
 
+TEST_CASE("Area reload keeps the independent Curve preference and ignores unknown policy names",
+          "[gui][offsetcurve][enable][options][area]") {
+    for (bool enabled : {false, true}) {
+        Fixture f; f.settings.native(enabled); f.action->loadOptions();
+        CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
+        CHECK(f.action->fillRule() == LC_CurveFillRule::NonZero);
+        f.action->setOffsetMode(LC_OffsetMode::Area);
+        f.action->setFillRule(LC_CurveFillRule::EvenOdd);
+        f.action->saveOptions();
+        CHECK(LC_GET_ONE_BOOL("ActionModifyOffset", "EditableOffsetCurve", !enabled) == enabled);
+        Probe next(&f.context); next.loadOptions();
+        CHECK(next.offsetMode() == LC_OffsetMode::Area);
+        CHECK(next.request().fillRule == LC_CurveFillRule::EvenOdd);
+        CHECK_FALSE(next.request().asOffsetCurve);
+        next.setOffsetMode(LC_OffsetMode::Curve);
+        CHECK(next.isEditableOffsetCurve() == enabled);
+        CHECK(next.request().fillRule == LC_CurveFillRule::NonZero);
+        next.saveOptions(); f.action->loadOptions();
+        CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
+        CHECK(f.action->fillRule() == LC_CurveFillRule::EvenOdd);
+        LC_SET_ONE("ActionModifyOffset", "OffsetMode", QStringLiteral("unknown"));
+        LC_SET_ONE("ActionModifyOffset", "FillRule", QStringLiteral("unknown"));
+        f.action->loadOptions();
+        CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
+        CHECK(f.action->fillRule() == LC_CurveFillRule::NonZero);
+        CHECK_FALSE(f.action->isPreparing());
+    }
+}
+
+TEST_CASE("Offset toolbar replaces pending hovers when changing mode or fill and preserves idle previews",
+          "[gui][offsetcurve][enable][options][widget][area]") {
+    Fixture f; f.settings.native(true);
+    auto* star = new RS_Polyline(&f.graphic);
+    for (int i : {0, 2, 4, 1, 3}) {
+        const double a = -M_PI_2 + 2 * M_PI * i / 5;
+        star->addVertex({10 * std::cos(a), 10 * std::sin(a)});
+    }
+    star->setClosed(true); star->endPolyline(); star->setLayer(f.graphic.getActiveLayer());
+    f.graphic.addEntity(star);
+    f.start({star}, .2); f.action->showToolbar();
+    auto* toolbar = f.context.toolbar; REQUIRE(toolbar);
+    auto* mode = toolbar->findChild<QComboBox*>("cbOffsetMode"); REQUIRE(mode);
+    auto* rule = toolbar->findChild<QComboBox*>("cbFillRule"); REQUIRE(rule);
+    auto* editable = toolbar->findChild<QCheckBox*>("cbEditableOffsetCurve"); REQUIRE(editable);
+    CHECK(rule->isHidden()); CHECK(editable->isEnabled()); CHECK(editable->isChecked());
+    mode->setCurrentIndex(1);
+    CHECK_FALSE(rule->isHidden()); CHECK_FALSE(editable->isEnabled()); CHECK_FALSE(editable->isChecked());
+    CHECK_FALSE(f.action->isPreparing());
+    const auto event = lc::test::eventAt(0., 0.);
+    f.action->onMouseMoveEventSelected(Probe::SetReferencePoint, &event);
+    REQUIRE(f.action->isPreparing());
+    mode->setCurrentIndex(0);
+    CHECK(rule->isHidden()); CHECK(editable->isEnabled()); CHECK(editable->isChecked());
+    mode->setCurrentIndex(1);
+    REQUIRE(f.action->isPreparing());
+    rule->setCurrentIndex(1);
+    REQUIRE(f.action->isPreparing()); lc::test::awaitCreation(*f.action);
+    const auto lobes = f.previewFingerprints(); REQUIRE(lobes.size() == 2);
+    f.action->setOffsetMode(LC_OffsetMode::Area);
+    f.action->setFillRule(LC_CurveFillRule::EvenOdd);
+    f.action->updateOptions(); f.action->updateOptions();
+    CHECK_FALSE(f.action->isPreparing()); CHECK(f.previewFingerprints() == lobes);
+    rule->setCurrentIndex(0);
+    REQUIRE(f.action->isPreparing()); lc::test::awaitCreation(*f.action);
+    CHECK(f.previewFingerprints().size() == 1);
+    CHECK_FALSE(f.action->committed); CHECK(f.context.messages.isEmpty());
+    CHECK(f.graphic.countUndoCycles() == 0); CHECK_FALSE(star->isDeleted());
+}
+
+TEST_CASE("Compact mode and fill rows edit the same policy and disable Editable only in Area",
+          "[gui][offsetcurve][enable][options][compact][area]") {
+    prepareCompactFactory();
+    Fixture f; f.settings.native(true); f.action->loadOptions();
+    std::unique_ptr<LC_ActionOptionsPropertiesFiller> filler(f.action->createOptionsFiller());
+    filler->setAction(f.action.get());
+    for (bool area : {false, true, false}) {
+        LC_PropertyContainer root;
+        filler->fillToolOptionsContainer(&root);
+        auto* mode = dynamic_cast<LC_PropertyEnum*>(root.findChildProperties("$a_offsetMode").value(0)); REQUIRE(mode);
+        auto* rule = dynamic_cast<LC_PropertyEnum*>(root.findChildProperties("$a_fillRule").value(0));
+        auto* editable = dynamic_cast<LC_PropertyBool*>(root.findChildProperties("$a_editableOffsetCurve").value(0));
+        REQUIRE(editable); CHECK(editable->isEditableByUser() == !area); CHECK(editable->value() == !area);
+        CHECK(mode->value() == int(area));
+        if (area) {
+            REQUIRE(rule); REQUIRE(rule->setValue(1, PropertyChangeReasonEdit));
+            CHECK(f.action->request().fillRule == LC_CurveFillRule::EvenOdd);
+        } else CHECK_FALSE(rule);
+        REQUIRE(mode->setValue(int(!area), PropertyChangeReasonEdit));
+        settle();
+    }
+    CHECK(f.action->offsetMode() == LC_OffsetMode::Area);
+    CHECK(f.action->request().fillRule == LC_CurveFillRule::EvenOdd);
+    CHECK_FALSE(f.action->isPreparing()); CHECK(f.context.messages.isEmpty());
+}
+
 TEST_CASE("Actual offset option widget factory registers the persisted native checkbox and clicked path",
           "[gui][offsetcurve][enable][options][widget]") {
     Fixture f; f.settings.removeNative(); f.action->loadOptions();
@@ -274,6 +383,8 @@ TEST_CASE("Offset widget population blocks all dependent signals for the full up
         QObject::connect(box, &QCheckBox::toggled, widget.get(), [&](bool) { ++changed; });
     for (auto* spin : widget->findChildren<QSpinBox*>())
         QObject::connect(spin, &QSpinBox::valueChanged, widget.get(), [&](int) { ++changed; });
+    for (auto* combo : widget->findChildren<QComboBox*>())
+        QObject::connect(combo, &QComboBox::currentIndexChanged, widget.get(), [&](int) { ++changed; });
     for (auto* edit : widget->findChildren<QLineEdit*>())
         QObject::connect(edit, &QLineEdit::textChanged, widget.get(), [&](const QString&) { ++changed; });
     f.action->setEditableOffsetCurve(true); f.action->setCopiesNumber(7);
@@ -283,6 +394,8 @@ TEST_CASE("Offset widget population blocks all dependent signals for the full up
     auto* box = widget->findChild<QCheckBox*>("cbEditableOffsetCurve"); REQUIRE(box);
     {
         const QSignalBlocker prior(box);
+        f.action->setOffsetMode(LC_OffsetMode::Area);
+        f.action->setFillRule(LC_CurveFillRule::EvenOdd);
         f.action->setEditableOffsetCurve(false); f.action->setCopiesNumber(3);
         widget->setAction(f.action.get(), true);
         CHECK(box->signalsBlocked()); CHECK_FALSE(box->isChecked()); CHECK(changed == 0);
