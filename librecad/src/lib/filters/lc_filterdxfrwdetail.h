@@ -1700,27 +1700,22 @@ constexpr const char *kConicOcsProjectionMarker = "LibreCAD_CONIC_OCS";
 // accompanying elevation/normal so the writer does not relabel them as WCS.
 constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
 
-/** True if the X axis of the OCS points to the left, that is, the normal is -Z. */
+// Only a normalized -Z axis is a pure X reflection. Near-axial tilted
+// planes would also need a projection and an elevation-dependent shift.
 inline bool isMirroredHatch(const DRW_Hatch &hatch) {
-  constexpr double limit = 1.0 / 64.0;
-  return std::abs(hatch.extPoint.x) < limit &&
-         std::abs(hatch.extPoint.y) < limit && hatch.extPoint.z < 0.0;
+  return hasNormalizedAxialExtrusion(hatch) && hatch.extPoint.z < 0.0;
 }
 
-/**
- * The angle of a pattern hatch after mirroring it at the Y axis. A pattern
- * itself is not mirrored, so choose the angle which mirrors the direction of
- * its first line family.
- */
-inline double mirroredHatchAngle(const DRW_Hatch &hatch, double angle,
-                                 bool legacyRadians = false) {
-  if (hatch.solid != 0)
-    return angle;
-  // The line angles of files with legacy angles are not reliable.
-  if (legacyRadians || hatch.patternLines.empty())
-    return RS_Math::correctAngle(M_PI - angle);
-  const double lineAngle = hatch.patternLines.front().angle;
-  return RS_Math::correctAngle(M_PI - 2.0 * lineAngle + angle);
+// Legacy and incomplete definitions may lack a usable line direction.
+// ANSI31 is diagonal. For unknown patterns reflect the rotation alone.
+inline double fallbackHatchFamilyAngle(const QString &pattern) {
+  return pattern.compare("ANSI31", Qt::CaseInsensitive) == 0 ? M_PI / 4.0 : 0.0;
+}
+
+// Reflect the direction of the first family (rotation + local angle), then
+// subtract its local angle again. This is its own inverse on export.
+inline double mirroredHatchAngle(double rotation, double localAngle) {
+  return RS_Math::correctAngle(M_PI - rotation - 2.0 * localAngle);
 }
 
 // IMAGE has no extrusion normal. Its insertion and pixel U/V vectors are WCS,

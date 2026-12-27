@@ -1555,11 +1555,23 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
             "75\n0\n76\n1\n98\n0\n"
             "0\nENDSEC\n0\nEOF\n");
 
+  const auto checkWorldBoundary = [](RS_Graphic &drawing) {
+    auto *hatch = dynamic_cast<RS_Hatch *>(drawing.first());
+    REQUIRE(hatch);
+    REQUIRE(hatch->isSolid());
+    hatch->calculateBorders();
+    CHECK(hatch->getMin().x == Catch::Approx(-3.0));
+    CHECK(hatch->getMax().x == Catch::Approx(-1.0));
+    CHECK(hatch->getMin().y == Catch::Approx(2.0));
+    CHECK(hatch->getMax().y == Catch::Approx(4.0));
+  };
+
   RS_Graphic graphic;
   {
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic, QString::fromStdString(src),
                               RS2::FormatDXFRW));
+    checkWorldBoundary(graphic);
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
                               RS2::FormatDXFRW));
   }
@@ -1600,6 +1612,7 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic2, QString::fromStdString(out),
                               RS2::FormatDXFRW));
+    checkWorldBoundary(graphic2);
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
@@ -1621,6 +1634,7 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(fromDwg, QString::fromStdString(dwg),
                               RS2::FormatDWG));
+    checkWorldBoundary(fromDwg);
     REQUIRE(filter.fileExport(fromDwg, QString::fromStdString(dwgOut),
                               RS2::FormatDXFRW));
   }
