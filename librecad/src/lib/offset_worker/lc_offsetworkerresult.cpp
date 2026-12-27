@@ -572,8 +572,12 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
             return false;
         if ((s.copiesMade || s.status == LC_OffsetSourceStatus::Vanished) && s.detail != LC_OffsetFailureDetail::None)
             return false;
-        if (s.stoppedBy == LC_OffsetSourceStatus::Vanished && areaRadius(op, s.copiesMade + 1) != 0.0)
-            return false;
+        if (s.stoppedBy == LC_OffsetSourceStatus::Vanished) {
+            // Preparation checks the remaining budget before testing the next radius.
+            if ((s.status != LC_OffsetSourceStatus::Succeeded && s.status != LC_OffsetSourceStatus::Vanished) ||
+                s.usage.outputEntities >= cap.maxOutputEntities || s.usage.deepEntities >= cap.maxDeepEntities ||
+                areaRadius(op, s.copiesMade + 1) != 0.0) return false;
+        }
     } else if ((op.mode == LC_OffsetMode::Area || op.producesPolylines()) && !uncachedDiagnostics(s, op)) return false;
     if (s.resolvedSide && *s.resolvedSide != LC_CurveOffsetSide::Left &&
         *s.resolvedSide != LC_CurveOffsetSide::Right) return false;

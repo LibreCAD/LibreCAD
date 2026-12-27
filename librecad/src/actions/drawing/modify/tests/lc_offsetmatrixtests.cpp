@@ -409,7 +409,8 @@ void checkAreaDrawing(RS_Graphic& drawing, const Run& run) {
         REQUIRE(lc::test::exportDrawing(drawing, path, lane.format));
         RS_Graphic reopened;
         REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
-        auto unmatched = run.made;
+        std::vector<const RS_Entity*> unmatched(run.made.begin(), run.made.end());
+        if (run.sourceKept) unmatched.push_back(run.outcome.source);
         for (const auto* entity : reopened) {
             if (entity->isDeleted()) continue;
             const auto match = std::find_if(unmatched.begin(), unmatched.end(), [&](const auto* original) {
@@ -664,6 +665,31 @@ TEST_CASE("Area on each closed family publishes ordinary geometry in one undo cy
         CHECK_FALSE(entity.isDeleted());
         checkAreaDrawing(f.m_graphic, run);
     }
+}
+
+TEST_CASE("Area keeps the source circle when a later copy collapses",
+          "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    MatrixFixture f([](auto* parent) { return new RS_Circle(parent, RS_CircleData{{3, 4}, 2}); });
+    const auto run = f.run({3, 4}, 1., 3, false, LC_OffsetMode::Area);
+    REQUIRE(run.outcome.succeeded());
+    CHECK(run.outcome.stoppedBy == LC_OffsetSourceStatus::Vanished);
+    CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{1});
+    CHECK(run.sourceKept);
+    REQUIRE(run.made.size() == 1);
+    auto* circle = run.made.front();
+    REQUIRE(circle->rtti() == RS2::EntityCircle);
+    CHECK(circle->getCenter() == f.m_source->getCenter());
+    CHECK(circle->getRadius() == 1.);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.messages.size() == 1);
+    CHECK(run.messages.front().contains("Only 1 of 3 copies fit"));
+    REQUIRE(f.m_graphic.undo());
+    CHECK(circle->isDeleted());
+    CHECK_FALSE(f.m_source->isDeleted());
+    REQUIRE(f.m_graphic.redo());
+    CHECK_FALSE(circle->isDeleted());
+    CHECK_FALSE(f.m_source->isDeleted());
+    checkAreaDrawing(f.m_graphic, run);
 }
 
 TEST_CASE("Area fill reaches a twice-wound spline through Modify", "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {

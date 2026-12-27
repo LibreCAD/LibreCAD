@@ -142,6 +142,13 @@ TEST_CASE("Area circles preserve exact picks and stop at the first collapsed rad
     CHECK(inset.source.cacheEngineRuns == 0);
     REQUIRE(inset.outputs.size() == 1);
     CHECK(std::get<RS_CircleData>(std::get<LC_OffsetSourceGeometry>(inset.outputs[0]).value).radius == 1.);
+    auto limited = op;
+    limited.limits.maxDeepEntitiesPerRequest = 1;
+    const auto exhausted = seriesParity(source, limited);
+    CHECK(exhausted.source.status == LC_OffsetSourceStatus::LimitExceeded);
+    CHECK(exhausted.outputs.empty());
+    limited.copies = 1;
+    CHECK(seriesParity(source, limited).source.status == LC_OffsetSourceStatus::Succeeded);
     op.distance = 3.;
     CHECK(seriesParity(source, op).source.status == LC_OffsetSourceStatus::Vanished);
     op.distance = 1.;

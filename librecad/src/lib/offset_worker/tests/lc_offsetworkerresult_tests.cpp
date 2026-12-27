@@ -1523,6 +1523,14 @@ TEST_CASE("Area circle receipts bind exact radii, centre, pick and collapse to t
     d.outputStatus = Reply::OrdinaryStatus::Complete;
     d.outputs = {LC_OffsetSourceGeometry{RS_CircleData{{3, 4}, 1}}};
     const auto wire = producedRoundtrip(r, d);
+    // The next copy must fit the budget before its radius can be tested.
+    for (auto* limit : {&op.limits.perSource.maxOutputEntities, &op.limits.maxDeepEntitiesPerRequest}) {
+        const auto saved = *limit;
+        *limit = 1;
+        CHECK_FALSE(Reply::encode(producedReply(r, d), r));
+        CHECK_FALSE(Reply::decode(wire, r));
+        *limit = saved;
+    }
     CHECK_FALSE(Reply::decode(patched(wire, {4, 5, 0, 1, 1, 0, 0}, 2.0), r));
     CHECK_FALSE(Reply::decode(patched(wire, {4, 5, 0, 1, 1, 1}, 3.0), r));
     CHECK_FALSE(Reply::decode(patched(wire, {4, 0, 4, 2}, 2), r));
@@ -1537,6 +1545,14 @@ TEST_CASE("Area circle receipts bind exact radii, centre, pick and collapse to t
         CHECK_FALSE(Reply::decode(wire, r));
     }
     op.fallback = RS_Vector{3, 4};
+    op.distance = 2.;
+    Reply::Produced gone;
+    gone.source.copiesRequested = op.copies;
+    gone.source.status = gone.source.stoppedBy = LC_OffsetSourceStatus::Vanished;
+    const auto vanished = producedRoundtrip(r, gone);
+    gone.source.status = LC_OffsetSourceStatus::LimitExceeded;
+    CHECK_FALSE(Reply::encode(producedReply(r, gone), r));
+    CHECK_FALSE(Reply::decode(patched(vanished, {4, 0, 0}, int(gone.source.status)), r));
     op.distance = .5;
     d.outputs = {LC_OffsetSourceGeometry{RS_CircleData{{3, 4}, 1.5}}};
     CHECK_FALSE(Reply::encode(producedReply(r, d), r)); // Copy two still exists.
