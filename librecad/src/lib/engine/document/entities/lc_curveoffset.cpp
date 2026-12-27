@@ -691,6 +691,26 @@ LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& di
     return result;
 }
 
+// Test the original outline. Removing stationary stretches can move both ends of a valid seam.
+static bool closedAreaOutline(const RS_Entity& source, const OffsetSource& curve, double numericFloor) {
+    if (!curve.closed()) return false;
+    if (dynamic_cast<const RS_Polyline*>(&source)) return true; // Every stored joint was checked.
+    if (const auto* spline = dynamic_cast<const RS_Spline*>(&source)) {
+        const auto& data = spline->getData();
+        // At a full interior knot the two limits are adjacent controls, even for rational splines.
+        for (std::size_t i = data.degree + 1; i + data.degree < data.controlPoints.size(); ++i) {
+            if (data.knotslist[i] != data.knotslist[i + data.degree]) continue;
+            const auto& a = data.controlPoints[i - 1];
+            const auto& b = data.controlPoints[i];
+            if (a.x != b.x || a.y != b.y || a.z != b.z) return false;
+        }
+    }
+    LC_CurveJet first, last;
+    return curve.jet(curve.breaks().front(), LC_CurveEvaluationSide::Right, first) &&
+           curve.jet(curve.breaks().back(), LC_CurveEvaluationSide::Left, last) &&
+           first.point.distanceTo(last.point) <= numericFloor;
+}
+
 // A non-null fallback requests classification only, even when the fallback point is invalid.
 static LC_CurveOffsetGeometryResult buildBranches(
     const RS_Entity& source, const LC_CurveOffsetRequest& request, const LC_CurveOffsetOptions& options,
@@ -824,6 +844,10 @@ static LC_CurveOffsetGeometryResult buildBranches(
         result.status = LC_CurveOffsetStatus::UnsupportedNonPlanar;
         return result;
     }
+    if (options.mode == LC_CurveOffsetMode::RegionBoundary && !closedAreaOutline(source, *adapter, scale.numericFloor)) {
+        result.status = LC_CurveOffsetStatus::InvalidSource;
+        return result;
+    }
     // the engine offsets the source without its stationary stretches, if it has any
     std::unique_ptr<RegularSource> regular;
     const LC_CurveOffsetStatus cut =
@@ -835,16 +859,6 @@ static LC_CurveOffsetGeometryResult buildBranches(
     const OffsetSource& curve = (regular != nullptr) ? static_cast<const OffsetSource&>(*regular) : *adapter;
 
     if (options.mode == LC_CurveOffsetMode::RegionBoundary) {
-        // Polyline admission already checks every stored joint. For parametric
-        // curves verify the actual seam as well as the explicit closed flag.
-        LC_CurveJet first, last;
-        if (!curve.closed() || (!polyline &&
-            (!curve.jet(curve.breaks().front(), LC_CurveEvaluationSide::Right, first) ||
-             !curve.jet(curve.breaks().back(), LC_CurveEvaluationSide::Left, last) ||
-             !(first.point.distanceTo(last.point) <= scale.numericFloor)))) {
-            result.status = LC_CurveOffsetStatus::InvalidSource;
-            return result;
-        }
         // grow from a point outside the region, shrink from one inside
         bool dilate = request.side == LC_CurveOffsetSide::Right;
         if (request.side == LC_CurveOffsetSide::FromDirectionPoint) {

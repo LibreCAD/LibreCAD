@@ -1573,6 +1573,57 @@ TEST_CASE("Area refuses a wrapped spline whose knot intervals leave a gap at the
     CHECK(batch.ctx.entitiesToDelete.empty());
 }
 
+TEST_CASE("Area requires a continuous outline across an interior full knot",
+          "[modification][offset][area][closed]") {
+    const double gap = GENERATE(0., 1e-12, 1.);
+    CAPTURE(gap);
+    RS_SplineData net{1, true};
+    net.controlPoints = {{0, 0}, {4, 0}, {4, 4}, {4 - gap, 4}, {0, 4}, {0, 0}};
+    net.weights.assign(net.controlPoints.size(), 1.);
+    net.knotslist = {-1, 0, 1, 2, 2, 3, 4, 5};
+    RS_Spline spline{nullptr, net};
+    REQUIRE(spline.validate());
+    auto options = LC_CurveOffset::makeDirectOptions(spline, .25);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    const auto request = LC_CurveOffset::makeDirectionRequest({2, 2}, .25);
+    const auto pick = LC_CurveOffset::resolveRegionSide(spline, request, options);
+    CHECK(pick.status == (gap ? LC_CurveOffsetStatus::InvalidSource : LC_CurveOffsetStatus::Ok));
+    BatchGuard batch;
+    const auto result = RS_Modification::offsetWithOutcome(areaTowards({2, 2}, .25), {&spline}, false, {}, batch.ctx);
+    const auto& row = outcomeFor(result, &spline);
+    if (gap) {
+        CHECK(row.engineStatus == LC_CurveOffsetStatus::InvalidSource);
+        CHECK(batch.ctx.entitiesToAdd.empty());
+        CHECK(batch.ctx.entitiesToDelete.empty());
+    } else {
+        CHECK(row.complete());
+    }
+}
+
+TEST_CASE("Area picks are independent of a stationary spline seam", "[modification][offset][area][closed]") {
+    const bool atSeam = GENERATE(false, true);
+    RS_SplineData net{2, true};
+    net.controlPoints = {{0, 0}, {0, 0}, {4, 0}, {4, 4}, {0, 4}};
+    auto& p = net.controlPoints;
+    if (!atSeam) std::rotate(p.begin(), p.begin() + 2, p.end());
+    p.push_back(p[0]);
+    p.push_back(p[1]);
+    net.weights.assign(p.size(), 1.);
+    net.knotslist = {-2, -1, 0, 1, 2, 3, 4, 5, 6, 7};
+    RS_Spline spline{nullptr, net};
+    REQUIRE(spline.validate());
+    auto options = LC_CurveOffset::makeDirectOptions(spline, .25);
+    options.mode = LC_CurveOffsetMode::RegionBoundary;
+    const auto request = LC_CurveOffset::makeDirectionRequest({2, 2}, .25);
+    const auto pick = LC_CurveOffset::resolveRegionSide(spline, request, options);
+    CAPTURE(atSeam);
+    CHECK(pick.status == LC_CurveOffsetStatus::Ok);
+    CHECK(pick.side == LC_CurveOffsetSide::Left);
+    BatchGuard batch;
+    const auto result = RS_Modification::offsetWithOutcome(areaTowards({2, 2}, .25), {&spline}, false, {}, batch.ctx);
+    CHECK(outcomeFor(result, &spline).complete());
+}
+
 TEST_CASE("Area follows the filled side of closed curves in either orientation",
           "[modification][offset][area][closed]") {
     const bool reversed = GENERATE(false, true);
