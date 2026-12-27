@@ -140,7 +140,8 @@ realize(const LC_HatchLineFamily& f, const RS_HatchPatternFrame& frame) {
     return line;
 }
 
-DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame) {
+DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame,
+                                       double localAngleDeg) {
     double s = frame.scale;
     if (!std::isfinite(s) || s <= 0.0)
         s = 1.0;
@@ -155,7 +156,7 @@ DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame) {
     const double perp = std::sqrt(w * h) / 4.0;
 
     LC_HatchLineFamily family;
-    family.angleDeg = 45.0;
+    family.angleDeg = localAngleDeg;
     family.base = frame.tileValid ? frame.tileMin : RS_Vector{0.0, 0.0};
     family.offset = RS_Vector{0.0, perp};
     family.dashes.clear();
@@ -168,10 +169,10 @@ DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame) {
     return realized.value();
 }
 
-ExportLines forExport(const RS_Hatch& hatch) {
+ExportLines forExport(const RS_Hatch& hatch, double localAngleDeg) {
     ExportLines result;
     const RS_HatchPatternFrame frame = hatch.patternFrame();
-    result.lines.push_back(placeholderLine(frame));
+    result.lines.push_back(placeholderLine(frame, localAngleDeg));
     result.approximate = true;
     return result;
 }

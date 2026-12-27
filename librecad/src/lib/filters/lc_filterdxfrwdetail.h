@@ -1700,6 +1700,24 @@ constexpr const char *kConicOcsProjectionMarker = "LibreCAD_CONIC_OCS";
 // accompanying elevation/normal so the writer does not relabel them as WCS.
 constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
 
+// Only a normalized -Z axis is a pure X reflection. Near-axial tilted
+// planes would also need a projection and an elevation-dependent shift.
+inline bool isMirroredHatch(const DRW_Hatch &hatch) {
+  return hasNormalizedAxialExtrusion(hatch) && hatch.extPoint.z < 0.0;
+}
+
+// Legacy and incomplete definitions may lack a usable line direction.
+// ANSI31 is diagonal. For unknown patterns reflect the rotation alone.
+inline double fallbackHatchFamilyAngle(const QString &pattern) {
+  return pattern.compare("ANSI31", Qt::CaseInsensitive) == 0 ? M_PI / 4.0 : 0.0;
+}
+
+// Reflect the direction of the first family (rotation + local angle), then
+// subtract its local angle again. This is its own inverse on export.
+inline double mirroredHatchAngle(double rotation, double localAngle) {
+  return RS_Math::correctAngle(M_PI - rotation - 2.0 * localAngle);
+}
+
 // IMAGE has no extrusion normal. Its insertion and pixel U/V vectors are WCS,
 // while RS_Image exposes a 2D-editable frame, so retain their source Z values
 // separately for native output.

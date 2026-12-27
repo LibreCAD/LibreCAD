@@ -100,16 +100,17 @@ bool readDxfString(const std::string& dxf, HatchCapture& cap, const char* name) 
     return ok;
 }
 
-// A minimal valid ENTITIES-only DXF with one ANSI31 HATCH and a 100x60
+// A minimal valid ENTITIES-only DXF with one pattern HATCH and a 100x60
 // polyline loop. The HEADER section is omitted on purpose: without one the
 // filter's addHeader() never runs, so m_legacyHatchRadians stays false and
 // the file reads as a degree writer.
-std::string hatchDxf(double group52, int def78 = 1, double group53 = 45.0) {
+std::string hatchDxf(double group52, int def78 = 1, double group53 = 45.0,
+                     const char* pattern = "ANSI31", DRW_Coord normal = {0., 0., 1.}) {
     std::ostringstream out;
     out << "0\nSECTION\n2\nENTITIES\n"
            "0\nHATCH\n5\n30\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
-           "10\n0.0\n20\n0.0\n30\n0.0\n210\n0.0\n220\n0.0\n230\n1.0\n"
-           "2\nANSI31\n70\n0\n71\n0\n91\n1\n"
+           "10\n0.0\n20\n0.0\n30\n0.0\n210\n" << normal.x << "\n220\n" << normal.y
+        << "\n230\n" << normal.z << "\n2\n" << pattern << "\n70\n0\n71\n0\n91\n1\n"
            "92\n2\n72\n0\n73\n1\n93\n4\n"
            "10\n0.0\n20\n0.0\n"
            "10\n100.0\n20\n0.0\n"
@@ -189,6 +190,135 @@ TEST_CASE("DXF hatch angle 52 = 45 without a LibreCAD header reads as pi/4",
         out << hatchDxf(45.0);
     }
     CHECK(hatchAngleFromFile(file) == Catch::Approx(kPi / 4).margin(1e-12));
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("A hatch with a -Z normal is mirrored to world coordinates",
+          "[lc-hatchfix][dxf-hatch]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+
+    // Keep expected world angles independent of the import/export calculation.
+    struct Example {
+        const char* pattern;
+        double rotation;
+        double line;
+        double worldRotation;
+        int definitions;
+    };
+    const auto row = GENERATE(Example{"ANSI31", 0., 45., 90., 1},
+                              Example{"ANSI31", 30., 75., 60., 1},
+                              Example{"BRICK", 30., 30., 150., 1},
+                              Example{"ANSI31", 30., 75., 60., 0});
+    CAPTURE(row.pattern, row.rotation, row.definitions);
+    const auto text = hatchDxf(row.rotation, row.definitions, row.line, row.pattern, {0., 0., -1.});
+
+    const lc::test::OutputDirectory directory("lc_hatch_mirrored");
+    const auto file = directory.file("mirrored.dxf");
+    {
+        std::ofstream out(file);
+        out << text;
+    }
+
+    const auto checkHatch = [&row](const std::filesystem::path& path, RS2::FormatType format) {
+        RS_Graphic graphic;
+        REQUIRE(lc::test::importDrawing(graphic, path, format));
+        int count = 0;
+        for (RS_Entity* e : graphic) {
+            if (e == nullptr || e->rtti() != RS2::EntityHatch) {
+                continue;
+            }
+            ++count;
+            e->calculateBorders();
+            CHECK(e->getMin().x == Catch::Approx(-100.0).margin(1e-6));
+            CHECK(e->getMin().y == Catch::Approx(0.0).margin(1e-6));
+            CHECK(e->getMax().x == Catch::Approx(0.0).margin(1e-6));
+            CHECK(e->getMax().y == Catch::Approx(60.0).margin(1e-6));
+            CHECK(static_cast<RS_Hatch*>(e)->getAngle() ==
+                  Catch::Approx(row.worldRotation * kPi / 180.).margin(1e-9));
+        }
+        CHECK(count == 1);
+    };
+    checkHatch(file, RS2::FormatDXFRW);
+
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, file, RS2::FormatDXFRW));
+    for (const bool dwg : {false, true}) {
+        CAPTURE(dwg);
+        const auto saved = directory.file(dwg ? "saved.dwg" : "saved.dxf");
+        REQUIRE(lc::test::exportDrawing(graphic, saved, dwg ? RS2::FormatDWG2018 : RS2::FormatDXFRW2018));
+
+        // Read the native OCS values directly. Matching errors on import and
+        // export would be invisible in a LibreCAD-only round trip.
+        HatchCapture cap;
+        if (dwg) {
+            dwgR reader(saved.string().c_str());
+            REQUIRE(reader.read(&cap, true));
+        } else {
+            dxfRW reader(saved.string().c_str());
+            REQUIRE(reader.read(&cap, true));
+        }
+        REQUIRE(cap.m_hatchCount == 1);
+        const auto& raw = cap.m_hatch;
+        CHECK(raw.extPoint.z == -1.);
+        CHECK(raw.angle == Catch::Approx(row.rotation * kPi / 180.).margin(1e-9));
+        REQUIRE(raw.patternLines.size() == 1u);
+        const auto& line = raw.patternLines.front();
+        CHECK(line.angle == Catch::Approx(row.line * kPi / 180.).margin(1e-9));
+        CHECK(std::hypot(line.offsetX, line.offsetY) > 0.);
+        CHECK(std::abs(line.offsetX * std::cos(line.angle) + line.offsetY * std::sin(line.angle)) < 1e-9);
+        checkHatch(saved, dwg ? RS2::FormatDWG : RS2::FormatDXFRW);
+    }
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("A tilted negative hatch normal is not an axial reflection", "[lc-hatchfix][dxf-hatch]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+    const lc::test::OutputDirectory directory("lc_hatch_tilted");
+    const auto file = directory.file("tilted.dxf");
+    {
+        std::ofstream out(file);
+        out << hatchDxf(30., 1, 75., "ANSI31", {0.01, 0., -0.99995});
+    }
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, file, RS2::FormatDXFRW));
+    auto* hatch = dynamic_cast<RS_Hatch*>(graphic.first());
+    REQUIRE(hatch);
+    hatch->calculateBorders();
+    CHECK(hatch->getMax().x == Catch::Approx(100.).margin(1e-6));
+    CHECK(hatch->getAngle() == Catch::Approx(kPi / 6.).margin(1e-9));
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Changing a mirrored hatch keeps only the current pattern direction",
+          "[lc-hatchfix][dxf-hatch]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+    const bool changePattern = GENERATE(false, true);
+    const lc::test::OutputDirectory directory("lc_hatch_edited");
+    const auto file = directory.file("input.dxf");
+    {
+        std::ofstream out(file);
+        out << hatchDxf(30., 1, 30., "BRICK", {0., 0., -1.});
+    }
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, file, RS2::FormatDXFRW));
+    auto* hatch = dynamic_cast<RS_Hatch*>(graphic.first());
+    REQUIRE(hatch);
+    if (changePattern) {
+        hatch->setPattern(QStringLiteral("ANSI31"));
+    }
+    hatch->setAngle(kPi / 3.);
+    hatch->update();
+    const auto saved = directory.file("edited.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, saved, RS2::FormatDXFRW2018));
+    HatchCapture cap;
+    dxfRW reader(saved.string().c_str());
+    REQUIRE(reader.read(&cap, true));
+    REQUIRE(cap.m_hatchCount == 1);
+    CHECK(cap.m_hatch.angle == Catch::Approx(changePattern ? kPi / 6. : 2. * kPi / 3.).margin(1e-9));
+    CHECK(hatchAngleFromFile(saved) == Catch::Approx(kPi / 3.).margin(1e-9));
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)

@@ -57,15 +57,16 @@ std::optional<DRW_Hatch::PatternLine> realize(const LC_HatchLineFamily& f,
                                               const RS_HatchPatternFrame& frame);
 
 /// Build the placeholder definition line used when no exact family is known:
-/// a single line at 45 degrees relative to the hatch angle, with offset
+/// a single line at the supplied local angle (default 45 degrees), with offset
 /// magnitude a quarter of the geometric mean of the pattern tile size (or
 /// of the hatch scale when the tile is unavailable). Never empty.
-DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame);
+DRW_Hatch::PatternLine placeholderLine(const RS_HatchPatternFrame& frame,
+                                       double localAngleDeg = 45.0);
 
 /// What the DXF/DWG hatch writer should emit as definition lines for the
 /// given hatch. Today this is always the placeholder; a later step will add
 /// exact families when the pattern permits one.
-ExportLines forExport(const RS_Hatch& hatch);
+ExportLines forExport(const RS_Hatch& hatch, double localAngleDeg = 45.0);
 
 /// Make sure the kApproximateTag is present (on=true) or absent (on=false)
 /// in extData, inside a group whose 1001 equals kApplication (case-

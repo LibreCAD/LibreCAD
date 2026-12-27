@@ -1367,11 +1367,23 @@ void RS_FilterDXFRW::snapSplineEdgeEndpoints(RS_EntityContainer *hatchLoop) {
  */
 void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
   RS_DEBUG->print("RS_FilterDXF::addHatch()");
-  const double hatchAngle =
+  double hatchAngle =
       importedHatchAngle(data->angle, m_legacyHatchRadians, data->solid != 0);
+  // The boundary is stored in OCS, so mirror the hatch to WCS.
+  const bool mirrored = isMirroredHatch(*data);
+  const QString pattern = QString::fromUtf8(data->name.c_str());
+  std::optional<double> localAngle;
+  if (mirrored && !data->solid) {
+    if (!m_legacyHatchRadians && !data->patternLines.empty()) {
+      localAngle = RS_Math::correctAngle(data->patternLines.front().angle -
+                                         hatchAngle);
+    } else {
+      localAngle = fallbackHatchFamilyAngle(pattern);
+    }
+    hatchAngle = mirroredHatchAngle(hatchAngle, *localAngle);
+  }
   const auto hatch = new RS_Hatch(
-      m_currentContainer, RS_HatchData(data->solid, data->scale, hatchAngle,
-                                       QString::fromUtf8(data->name.c_str())));
+      m_currentContainer, RS_HatchData(data->solid, data->scale, hatchAngle, pattern));
   setEntityAttributes(hatch, data);
   // Strip the approximate definition-line tag the writer may have added so
   // a round-trip through LibreCAD never duplicates it: the re-export rebuilds
@@ -1394,6 +1406,12 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         1010, DRW_Coord(0.0, 0.0, data->basePoint.z)));
     payload.push_back(std::make_shared<DRW_Variant>(
         1011, DRW_Coord(data->extPoint.x, data->extPoint.y, data->extPoint.z)));
+    if (localAngle) {
+      // Match the original name on export so changing the pattern does not
+      // reuse a definition from a different pattern.
+      payload.push_back(std::make_shared<DRW_Variant>(1000, data->name));
+      payload.push_back(std::make_shared<DRW_Variant>(1040, *localAngle));
+    }
     appendTypeSidecar(hatch, kHatchExtrusionMarker, std::move(payload));
   }
   m_currentContainer->appendEntity(hatch);
@@ -1526,6 +1544,8 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
       // chain. See plan §C.1.
       snapSplineEdgeEndpoints(hatchLoop);
     }
+    if (mirrored)
+      hatchLoop->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
   }
 
   RS_DEBUG->print("hatch->update()");
