@@ -342,6 +342,8 @@ void dividedlg::onInOutSlot( bool state )
 {
     QObject *object = QObject::sender();
     QRadioButton *btn = qobject_cast<QRadioButton *>( object );
+    if ( !btn )
+        return;
 
     inOut = ( state && btn->objectName() == "o" ) ? true : false;
 }
@@ -374,6 +376,8 @@ void dividedlg::onWhichButtonSlot( bool state )
 {
     QObject *object = QObject::sender();
     QRadioButton *btn = qobject_cast<QRadioButton *>(object);
+    if ( !btn )
+        return;
 
     const QString plainText = btn->property( "plainText" ).toString();
     if ( state )
