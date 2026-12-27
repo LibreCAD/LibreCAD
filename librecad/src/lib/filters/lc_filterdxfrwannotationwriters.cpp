@@ -339,15 +339,21 @@ void appendHatchLoopEdges(DRW_HatchLoop& loop,
       ell->secPoint.x = el->getMajorP().x;
       ell->secPoint.y = el->getMajorP().y;
       ell->ratio = el->getRatio();
-      double rot = el->getMajorP().angle();
-      double startAng =
-          el->getCenter().angleTo(el->getStartpoint()) - rot;
-      double endAng = el->getCenter().angleTo(el->getEndpoint()) - rot;
-      if (startAng < 0) startAng = M_PI * 2 + startAng;
-      if (endAng < 0) endAng = M_PI * 2 + endAng;
-      ell->staparam = startAng;
-      ell->endparam = endAng;
-      ell->isccw = !el->isReversed();
+      if (el->isEllipticArc()) {
+        const double rot = el->getMajorP().angle();
+        const double startAng = RS_Math::correctAngle(
+            el->getCenter().angleTo(el->getStartpoint()) - rot);
+        const double endAng = RS_Math::correctAngle(
+            el->getCenter().angleTo(el->getEndpoint()) - rot);
+        // The angles of a clockwise edge are stored negated, as for arcs.
+        ell->isccw = !el->isReversed();
+        ell->staparam = ell->isccw ? startAng : 2 * M_PI - startAng;
+        ell->endparam = ell->isccw ? endAng : 2 * M_PI - endAng;
+      } else {
+        ell->staparam = 0.0;
+        ell->endparam = 2 * M_PI;
+        ell->isccw = true;
+      }
       loop.objlist.push_back(ell);
     } else if (ed->rtti() == RS2::EntitySplinePoints) {
       loop.objlist.push_back(makeDrwSplineFromSplinePoints(

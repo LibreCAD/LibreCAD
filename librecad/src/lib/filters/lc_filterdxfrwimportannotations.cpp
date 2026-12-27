@@ -1362,6 +1362,71 @@ void RS_FilterDXFRW::snapSplineEdgeEndpoints(RS_EntityContainer *hatchLoop) {
   }
 }
 
+namespace {
+/**
+ * Converts the angle of a point on an ellipse, measured from the major axis,
+ * to the ellipse parameter of that point.
+ */
+double ellipseAngleToParameter(double angle, double ratio) {
+  return RS_Math::correctAngle(
+      std::atan2(std::sin(angle), ratio * std::cos(angle)));
+}
+
+/**
+ * Earlier LibreCAD versions wrote the angles of clockwise elliptic edges
+ * without negating them. Restore such edges, which only meet the other edges
+ * of the loop when they are read that way.
+ */
+void restoreLegacyClockwiseEllipses(const RS_EntityContainer *loop) {
+  std::vector<RS_Ellipse *> clockwise;
+  for (RS_Entity *edge : *loop) {
+    if (edge->rtti() != RS2::EntityEllipse)
+      continue;
+    auto *ellipse = static_cast<RS_Ellipse *>(edge);
+    if (ellipse->isEllipticArc() && ellipse->isReversed())
+      clockwise.push_back(ellipse);
+  }
+  if (clockwise.empty() || loop->count() < 2)
+    return;
+
+  // The largest distance from an end of a clockwise edge to the nearest end
+  // of another edge
+  const auto largestGap = [&]() {
+    double gap = 0.0;
+    for (const RS_Ellipse *ellipse : clockwise) {
+      for (const RS_Vector &end :
+           {ellipse->getStartpoint(), ellipse->getEndpoint()}) {
+        double nearest = RS_MAXDOUBLE;
+        for (const RS_Entity *other : *loop) {
+          if (other == ellipse)
+            continue;
+          for (const RS_Vector &point :
+               {other->getStartpoint(), other->getEndpoint()}) {
+            if (point.valid)
+              nearest = std::min(nearest, end.distanceTo(point));
+          }
+        }
+        gap = std::max(gap, nearest);
+      }
+    }
+    return gap;
+  };
+  const auto negateAngles = [&]() {
+    for (RS_Ellipse *ellipse : clockwise) {
+      ellipse->setAngle1(RS_Math::correctAngle(-ellipse->getAngle1()));
+      ellipse->setAngle2(RS_Math::correctAngle(-ellipse->getAngle2()));
+    }
+  };
+
+  const double gap = largestGap();
+  if (gap < 1.0e-4)
+    return;
+  negateAngles();
+  if (largestGap() >= 1.0e-4)
+    negateAngles();
+}
+} // namespace
+
 /**
  * Implementation of the method which handles hatch entities.
  */
@@ -1485,36 +1550,14 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         }
         case DRW::ELLIPSE: {
           const auto e2 = static_cast<DRW_Ellipse *>(ent.get());
-          double ang1 = e2->staparam;
-          double ang2 = e2->endparam;
-          if (fabs(ang2 - 2. * M_PI) < 1.0e-10 && fabs(ang1) < 1.0e-10) {
-            ang2 = 0.0;
-          } else {
-            // convert angle to parameter
-            ang1 = atan(tan(ang1) / e2->ratio);
-            ang2 = atan(tan(ang2) / e2->ratio);
-            if (ang1 < 0) {
-              // quadrant 2 & 4
-              ang1 += M_PI;
-              if (e2->staparam > M_PI) {
-                // quadrant 4
-                ang1 += M_PI;
-              }
-            } else if (e2->staparam > M_PI) {
-              // 3 quadrant
-              ang1 += M_PI;
-            }
-            if (ang2 < 0) {
-              // quadrant 2 & 4
-              ang2 += M_PI;
-              if (e2->endparam > M_PI) {
-                // quadrant 4
-                ang2 += M_PI;
-              }
-            } else if (e2->endparam > M_PI) {
-              // 3 quadrant
-              ang2 += M_PI;
-            }
+          double ang1 = 0.0;
+          double ang2 = 0.0;
+          const double sweep = std::abs(e2->endparam - e2->staparam);
+          if (sweep > 1.0e-10 && sweep < 2. * M_PI - 1.0e-10) {
+            // The angles of a clockwise edge are stored negated, as for arcs.
+            const double sign = e2->isccw ? 1.0 : -1.0;
+            ang1 = ellipseAngleToParameter(sign * e2->staparam, e2->ratio);
+            ang2 = ellipseAngleToParameter(sign * e2->endparam, e2->ratio);
           }
           e = new RS_Ellipse{hatchLoop,
                              {{e2->basePoint.x, e2->basePoint.y},
@@ -1538,6 +1581,7 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
           hatchLoop->addEntity(e);
         }
       }
+      restoreLegacyClockwiseEllipses(hatchLoop);
       // After all explicit-segment edges are attached, snap spline
       // endpoints to neighboring line endpoints if a tiny float gap
       // is the only thing standing between LoopExtractor and a closed
