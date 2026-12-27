@@ -204,7 +204,7 @@ private:
     LC_InplacePropertyEditingController m_inplaceController;
 
     LC_PropertiesSheetWidgetStyle m_style;
-    int m_itemHeight;
+    mutable int m_itemHeight;
     quint32 m_itemHeightSpacing;
     int m_valueLeftMargin;
     int m_minSplitMargin{20};

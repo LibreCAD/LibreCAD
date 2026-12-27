@@ -13,9 +13,14 @@
 #include <QElapsedTimer>
 #include <QProcess>
 #include <QThread>
+#include <limits>
 #include <memory>
 
 #include "lc_actiontestsupport.h"
+#include "lc_caddockwidget.h"
+#include "lc_properties_sheet.h"
+#include "lc_property_container.h"
+#include "lc_property_view_registrator.h"
 #include "lc_graphicviewport.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetimportsession.h"
@@ -541,6 +546,72 @@ struct SignalReceivers : QObject {
         return (sender->*&SignalReceivers::receivers)(signature.constData());
     }
 };
+
+TEST_CASE("CAD docks use five columns for invalid settings on creation and updates", "[gui][dock-layout][3445]") {
+    REQUIRE(lc::test::application());
+    QAction action;
+    LC_CADDockWidget dock(nullptr);
+    const QList<QAction*> actions(6, &action);
+    dock.addActions(actions, -2, 24, true);
+    auto columns = [&] {
+        auto* layout = qobject_cast<QGridLayout*>(dock.widget()->layout());
+        return layout ? layout->columnCount() : 0;
+    };
+    CHECK(columns() == 5);
+    dock.doUpdateWidgetSettings(3, 24, true);
+    CHECK(columns() == 3);
+    dock.doUpdateWidgetSettings(-1, 24, true);
+    CHECK(columns() == 5);
+    LC_CADDockWidget empty(nullptr);
+    empty.addActions({}, 0, 24, true);
+    CHECK(empty.widget()->layout()->count() == 1);
+
+    LC_CADDockWidget allTools(nullptr, true);
+    const int oversized = std::numeric_limits<int>::max();
+    allTools.addActions(actions, oversized, oversized, true);
+    auto* area = qobject_cast<QScrollArea*>(allTools.widget());
+    REQUIRE(area);
+    auto* button = area->widget()->findChild<QToolButton*>();
+    REQUIRE(button);
+    CHECK(button->iconSize() == QSize(24, 24));
+    allTools.doUpdateWidgetSettings(60, 150, true);
+    CHECK(area->widget()->minimumWidth() == 60 * (150 + 8) + 4);
+    allTools.doUpdateWidgetSettings(oversized, oversized, true);
+    CHECK(area->widget()->minimumWidth() == 5 * (24 + 8) + 4);
+}
+
+TEST_CASE("Property row spacing keeps scrolling and hit testing in sync", "[gui][dock-layout][3445]") {
+    REQUIRE(lc::test::application());
+    LC_PropertyViewRegistrator(*LC_PropertyViewFactory::staticInstance()).registerViews();
+    LC_PropertyContainer root;
+    for (int i = 0; i < 16; ++i) {
+        auto* row = new LC_PropertyContainer;
+        row->setName(QString::number(i));
+        REQUIRE(root.addChildProperty(row));
+    }
+    LC_PropertiesSheet sheet(nullptr, &root);
+    sheet.resize(320, 100);
+    sheet.show();
+    QApplication::processEvents();
+    const int fontHeight = sheet.fontMetrics().height();
+    sheet.setItemHeightSpacing(9);
+    REQUIRE(sheet.getItemHeight() == fontHeight + 9);
+    CHECK(sheet.verticalScrollBar()->singleStep() == sheet.getItemHeight());
+    CHECK(sheet.getPropertyAt({5, sheet.getItemHeight() + 1}) == root.childProperties().at(1));
+
+    sheet.setItemHeightSpacing(std::numeric_limits<quint32>::max());
+    CHECK(sheet.getItemHeight() == fontHeight);
+    sheet.setItemHeightSpacing(std::numeric_limits<int>::max() - fontHeight);
+    REQUIRE(sheet.getItemHeight() == fontHeight);
+    CHECK(sheet.verticalScrollBar()->singleStep() == fontHeight);
+    REQUIRE(sheet.setActiveProperty(0, true));
+    QKeyEvent pageDown(QEvent::KeyPress, Qt::Key_PageDown, Qt::NoModifier);
+    QApplication::sendEvent(&sheet, &pageDown);
+    CHECK(sheet.activeProperty() != root.childProperties().first());
+    REQUIRE(sheet.setActiveProperty(15, true));
+    CHECK(sheet.verticalScrollBar()->value() > 0);
+    CHECK(sheet.getPropertyAt({5, sheet.viewport()->height() - 1}) == root.childProperties().last());
+}
 
 TEST_CASE("A replaced main window leaves no listeners on the settings", "[gui][settings-listeners]") {
     testWindow();

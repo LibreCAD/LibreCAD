@@ -899,6 +899,16 @@ bool LC_PropertiesSheet::isItemPropertyVisible(const LC_PropertiesSheetModel::Pr
 }
 
 void LC_PropertiesSheet::updateVerticalScrollbar() const {
+    // The scrollbar and row rectangles use int coordinates. Leave space for
+    // the extra row painted below the viewport and the bottom margin.
+    const int fontHeight = qMax(1, fontMetrics().height());
+    const qint64 requestedHeight = qint64(fontHeight) + m_itemHeightSpacing;
+    const int maxHeight = static_cast<int>(qMin<qint64>(QWIDGETSIZE_MAX,
+        std::numeric_limits<int>::max() / (qint64(m_itemViews.size()) + 2)));
+    m_itemHeight = requestedHeight <= maxHeight
+        ? static_cast<int>(requestedHeight)
+        : qMax(1, qMin(fontHeight, maxHeight));
+
     const int viewportHeight = viewport()->height();
     const int virtualHeight = m_itemHeight * m_itemViews.size();
 
@@ -909,12 +919,11 @@ void LC_PropertiesSheet::updateVerticalScrollbar() const {
 }
 
 void LC_PropertiesSheet::updateStylingVars() {
-    const QFontMetrics fm(font());
-    const int fontHeight = fm.height();
-    const auto maxSpacing = static_cast<quint32>(std::numeric_limits<int>::max() - fontHeight);
-    m_itemHeight = m_itemHeightSpacing <= maxSpacing
-        ? qMax(1, fontHeight + static_cast<int>(m_itemHeightSpacing))
-        : qMax(1, fontHeight);
+    if (m_itemViewsValid) {
+        invalidateViewParts();
+        viewport()->update();
+    }
+    updateVerticalScrollbar();
     m_linesColor = palette().color(QPalette::Button);
     m_propertySetBackgroundColor = m_linesColor;
     m_valueLeftMargin = style()->pixelMetric(QStyle::PM_ButtonMargin);
