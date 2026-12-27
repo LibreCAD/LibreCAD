@@ -2386,6 +2386,9 @@ public:
                                        bool caretCodes = true);
   static QString toNativeSingleLineString(const QString &data);
 
+  /** Populate the boundary loops in world coordinates, before validation. */
+  static void addHatchBoundaryLoops(RS_Hatch &hatch, const DRW_Hatch &data);
+
   /** Build an LC_SplinePoints from a DRW_Spline boundary edge of a hatch
    *  loop. Degrees 1, 2, and 3 all converge to a quadratic spline-points
    *  representation; cubic input is approximated by 64-point sampling.

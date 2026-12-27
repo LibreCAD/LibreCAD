@@ -339,15 +339,22 @@ void appendHatchLoopEdges(DRW_HatchLoop& loop,
       ell->secPoint.x = el->getMajorP().x;
       ell->secPoint.y = el->getMajorP().y;
       ell->ratio = el->getRatio();
-      double rot = el->getMajorP().angle();
-      double startAng =
-          el->getCenter().angleTo(el->getStartpoint()) - rot;
-      double endAng = el->getCenter().angleTo(el->getEndpoint()) - rot;
-      if (startAng < 0) startAng = M_PI * 2 + startAng;
-      if (endAng < 0) endAng = M_PI * 2 + endAng;
-      ell->staparam = startAng;
-      ell->endparam = endAng;
-      ell->isccw = !el->isReversed();
+      if (el->isEllipticArc()) {
+        // HATCH stores polar angles about the major axis. Work in the local
+        // frame so a far-away center does not cost endpoint precision.
+        ell->isccw = !el->isReversed();
+        const auto polarAngle = [&](double parameter) {
+          const double y = ell->ratio * std::sin(parameter);
+          return RS_Math::correctAngle(
+              std::atan2(ell->isccw ? y : -y, std::cos(parameter)));
+        };
+        ell->staparam = polarAngle(el->getAngle1());
+        ell->endparam = polarAngle(el->getAngle2());
+      } else {
+        ell->staparam = 0.0;
+        ell->endparam = 2 * M_PI;
+        ell->isccw = true;
+      }
       loop.objlist.push_back(ell);
     } else if (ed->rtti() == RS2::EntitySplinePoints) {
       loop.objlist.push_back(makeDrwSplineFromSplinePoints(
