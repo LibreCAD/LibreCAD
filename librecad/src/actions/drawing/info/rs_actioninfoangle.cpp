@@ -53,6 +53,10 @@ RS_ActionInfoAngle::RS_ActionInfoAngle(LC_ActionContext* actionContext)
 RS_ActionInfoAngle::~RS_ActionInfoAngle() = default;
 
 void RS_ActionInfoAngle::init(const int status) {
+    if (status == SetEntity1) {
+        m_actionData->entity1 = nullptr;
+        m_actionData->entity2 = nullptr;
+    }
     RS_PreviewActionInterface::init(status);
 }
 
@@ -79,8 +83,7 @@ void RS_ActionInfoAngle::doTrigger() {
     int status = getStatus();
     switch (status) {
         case SetEntity1: {
-            if (m_actionData->entity1 != nullptr) {
-                auto line = dynamic_cast<RS_Line*>(m_actionData->entity1);
+            if (auto* line = dynamic_cast<RS_Line*>(m_actionData->entity1)) {
                 double wcsLineAngle = line->getAngle1();
                 double angleComplementary, angleSupplementary, alt;
 
@@ -215,9 +218,10 @@ void RS_ActionInfoAngle::onMouseMoveEvent(const int status, const LC_MouseEvent*
 void RS_ActionInfoAngle::onMouseLeftButtonRelease(const int status, const LC_MouseEvent* e) {
     const RS_Vector mouse = e->graphPoint;
     switch (status) {
-        case SetEntity1:
-            m_actionData->entity1 = catchEntityByEvent(e, RS2::ResolveAll);
-            if (isLine(m_actionData->entity1)) {
+        case SetEntity1: {
+            auto* entity = catchEntityByEvent(e, RS2::ResolveAll);
+            m_actionData->entity1 = isLine(entity) ? entity : nullptr;
+            if (m_actionData->entity1) {
                 m_actionData->point1 = m_actionData->entity1->getNearestPointOnEntity(mouse);
                 if (e->isControl) {
                     trigger();
@@ -227,15 +231,19 @@ void RS_ActionInfoAngle::onMouseLeftButtonRelease(const int status, const LC_Mou
                 }
             }
             break;
-
-        case SetEntity2:
-            m_actionData->entity2 = catchEntityByEvent(e, RS2::ResolveAll);
-            if (isLine(m_actionData->entity2)) {
+        }
+        case SetEntity2: {
+            auto* entity = catchEntityByEvent(e, RS2::ResolveAll);
+            m_actionData->entity2 = isLine(entity) ? entity : nullptr;
+            if (m_actionData->entity2) {
                 m_actionData->point2 = m_actionData->entity2->getNearestPointOnEntity(mouse);
                 trigger();
+                m_actionData->entity1 = nullptr;
+                m_actionData->entity2 = nullptr;
                 setStatus(SetEntity1);
             }
             break;
+        }
 
         default:
             break;

@@ -52,6 +52,7 @@
 #include "lc_settingguard.h"
 #include "rs_arc.h"
 #include "rs_actiondefault.h"
+#include "rs_actioninfoangle.h"
 #include "rs_block.h"
 #include "rs_circle.h"
 #include "rs_constructionline.h"
@@ -149,6 +150,21 @@ protected:
 
 private:
     std::shared_ptr<GeometryCalls> m_calls;
+};
+
+class AngleProbe final : public RS_ActionInfoAngle {
+public:
+    using RS_ActionInfoAngle::RS_ActionInfoAngle;
+    using RS_ActionInfoAngle::SetEntity1;
+    using RS_ActionInfoAngle::SetEntity2;
+
+    void back() { onMouseRightButtonRelease(getStatus(), nullptr); }
+
+    void pick(double x, double y, bool control = false) {
+        auto event = eventAt(x, y);
+        event.isControl = control;
+        onMouseLeftButtonRelease(getStatus(), &event);
+    }
 };
 
 class RoundProbe final : public LC_ActionModifyRound {
@@ -1544,6 +1560,54 @@ TEST_CASE("only geometry of the drawing itself is editable", "[information][modi
     CHECK_FALSE(RS_Information::isTrimmable(insertLine));
     CHECK_FALSE(RS_Information::isTrimmable(insertSegment));
     CHECK_FALSE(RS_Information::isTrimmable(boundary));
+}
+
+TEST_CASE("Angle measurement ignores invalid picks and forgets completed pairs", "[actions][snap][angle]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    lc::test::TestGraphicView view;
+    view.setDocument(&drawing);
+    struct Context final : LC_ActionContext {
+        QStringList messages;
+        void commandMessage(const QString& message) override { messages << message; }
+    } context;
+    context.setDocumentAndView(&drawing, &view);
+    drawing.addEntity(new RS_Line(&drawing, {0., 0.}, {120., 0.}));
+    drawing.addEntity(new RS_Line(&drawing, {0., 0.}, {0., 120.}));
+    drawing.addEntity(new RS_Circle(&drawing, {{60., 60.}, 10.}));
+    AngleProbe angle(&context);
+
+    angle.pick(70., 60.); // circle
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity1);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    angle.pick(40., 0., true); // Ctrl measures a single line
+    CHECK(angle.getStatus() == AngleProbe::SetEntity1);
+    REQUIRE_FALSE(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.pick(40., 0.);
+    angle.pick(70., 60.); // invalid second pick
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity2);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    context.messages.clear();
+    angle.pick(0., 40.);
+    CHECK(angle.getStatus() == AngleProbe::SetEntity1);
+    REQUIRE_FALSE(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.pick(40., 0.);
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity2);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.back();
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity1);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
 }
 
 TEST_CASE("Fillet trims two lines of the drawing, but never a line inside a block reference",
