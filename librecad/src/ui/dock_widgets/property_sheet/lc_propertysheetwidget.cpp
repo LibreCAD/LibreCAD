@@ -794,6 +794,9 @@ void LC_PropertySheetWidget::checkSectionCollapsed(LC_PropertyContainer* result)
 void LC_PropertySheetWidget::onSectionPropertyChanged(const LC_PropertyChangeReason reason) {
     if (reason.testFlag(PropertyChangeReasonStateLocal)) {
         const auto property = qobject_cast<LC_Property*>(sender());
+        if (!property) {
+            return;
+        }
         const QString name = property->getName();
         const bool collapsed = property->isCollapsed();
         markContainerCollapsed(name, collapsed);
