@@ -73,6 +73,10 @@ struct Produce {
     int copies = 1;
     bool asOffsetCurve = false, preview = false;
     LC_OffsetBatchLimits limits;
+    LC_OffsetMode mode{LC_OffsetMode::Curve};
+    LC_CurveFillRule fillRule{LC_CurveFillRule::NonZero};
+
+    bool hasValidPolicy(bool cached = false) const;
 };
 struct CachedProduce {
     Produce produce;
@@ -113,6 +117,8 @@ std::optional<LC_OffsetSourceGeometry> decodeSourceGeometry(const QCborArray&);
 std::optional<QCborArray> encodeProducedGeometry(const LC_OffsetSourceGeometry&);
 std::optional<LC_OffsetSourceGeometry> decodeProducedGeometry(const QCborArray&);
 bool isSourceGeometryEncodable(const LC_OffsetSourceGeometry&);
+/** Check the wire item budget before staging a closed polyline for Area. */
+bool fitsAreaRequest(const LC_OffsetSourceGeometry&, bool hasMinimum, bool hasMaximum, bool hasFallback);
 std::optional<QCborArray> encodeSourceDefinition(const LC_OffsetSourceDefinition&);
 std::optional<LC_OffsetSourceDefinition> decodeSourceDefinition(const QCborArray&);
 std::optional<QCborArray> encodePick(const LC_OffsetCacheTrim::Pick&);
@@ -124,17 +130,18 @@ std::optional<LC_OffsetPreviewSnapshot> decodePreview(const QCborArray&);
 bool scanPreview(const QCborArray&);
 }
 
-/** Envelope [4, [requestId,generation,sourceRevision,undoEpoch], op, body].
+/** Envelope [ProtocolVersion, [requestId,generation,sourceRevision,undoEpoch], op, body].
  * Bodies: [definition,run,throughPoint-or-null], [cache,definition,worldTolerance,check],
  * [cache,cutter,pick,trim], [cache,conic,conicPick,cachePick-or-null,trim].
  * CheckThrough (op 4): [cache,definition,worldTolerance,point,check].
  * Produce (op 5): [source,context,bounds,coordinate,fallback-or-null,distance,
- * copies,asOffsetCurve,preview,batchLimits].
- * CachedProduce (op 6): [Produce-body,preview-snapshot]. Snapshot
+ * copies,asOffsetCurve,preview,batchLimits,mode,fillRule]. Curve uses NonZero.
+ * Area accepts closed typed polylines with NonZero or EvenOdd, without native adoption.
+ * CachedProduce (op 6): [Curve Produce-body,preview-snapshot]. Snapshot
  * [revision,otherEntries,cleared,entries], entry [side,magnitude,budget,status,
  * usage,validation,error-or-null,ordinary-Cutter-values]. Only LINE and raw
  * normalized nonrational spline geometry is admitted; it is not a C certificate.
- * Source [0 ellipse / 1 raw spline,record]; context [topLevel,nativeSource,definition-or-null];
+ * Source [0 ellipse / 1 raw spline / 2 typed geometry,record]; context [topLevel,nativeSource,definition-or-null];
  * bounds [minimum-or-null,maximum-or-null]; batchLimits [outputBudget,samples,pairs,requestDeep].
  * Copies are 1..100. Signed distances are finite; zero/overflow are typed kernel refusals.
  * GenerateSource (op 7): [tagged-source-definition,run-limits]. Its reply is

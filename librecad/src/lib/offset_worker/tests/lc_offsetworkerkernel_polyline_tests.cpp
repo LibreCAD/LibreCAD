@@ -479,6 +479,39 @@ TEST_CASE("convex polyline orientation survives rotated large-origin reconstruct
     }
 }
 
+TEST_CASE("Area production resolves a star's centre by fill rule and emits ordinary contours",
+          "[lc-offsetcurve][worker-kernel][produce][polyline][area]") {
+    RS_Polyline star;
+    for (int vertex : {0, 2, 4, 1, 3}) {
+        const double angle = -M_PI / 2.0 + 2.0 * M_PI * vertex / 5.0;
+        star.addVertex({10.0 * std::cos(angle), 10.0 * std::sin(angle)});
+    }
+    star.setClosed(true);
+    star.endPolyline();
+    const auto geometry = LC_OffsetSourceGeometry::captureForGeneration(star);
+    REQUIRE(geometry);
+    REQUIRE_FALSE(geometry->isWellFormed());
+    req::Produce op;
+    op.source = *geometry;
+    op.coordinate = {0, 0};
+    op.distance = 0.2;
+    op.mode = LC_OffsetMode::Area;
+    for (auto rule : {LC_CurveFillRule::NonZero, LC_CurveFillRule::EvenOdd}) {
+        CAPTURE(rule);
+        op.fillRule = rule;
+        const auto value = seriesParity(star, op);
+        const bool inward = rule == LC_CurveFillRule::NonZero;
+        REQUIRE(value.source.status == LC_OffsetSourceStatus::Succeeded);
+        CHECK(value.source.resolvedSide == (inward ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right));
+        CHECK(value.source.adoptionAttempts == 0);
+        REQUIRE(value.outputStatus == result::OrdinaryStatus::Complete);
+        REQUIRE(value.copyOutputCounts.size() == 1);
+        CHECK(value.copyOutputCounts.front() == (inward ? 1u : 2u));
+        REQUIRE(value.outputs.size() == value.copyOutputCounts.front());
+        for (const auto& output : value.outputs) CHECK(std::holds_alternative<RS_SplineData>(output));
+    }
+}
+
 TEST_CASE("worker generates and transports self-crossing linear polyline regions",
           "[lc-offsetcurve][worker-kernel][source-generation][polyline][region-boundary]") {
     const RS_Vector origin{100000, -250000};

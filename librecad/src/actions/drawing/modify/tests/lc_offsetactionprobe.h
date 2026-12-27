@@ -14,6 +14,7 @@
 class LC_OffsetCreationActionTestAccess final {
 public:
     static bool busy(const LC_ActionModifyOffset& action) { return action.m_worker->busy(); }
+    static qint64 requests(const LC_ActionModifyOffset& action) { return action.m_requestId; }
     static void timeout(LC_ActionModifyOffset& action, bool enabled) {
         action.m_worker->m_commitLimit = enabled ? 1 : LC_OffsetWorkerClient::Deadlines::commit;
     }
@@ -58,6 +59,7 @@ public:
     using RS_PreviewActionInterface::drawPreviewAndHighlights;
     using RS_PreviewActionInterface::m_preview;
     using RS_Snapper::m_infoCursorOverlayData;
+    RS_OffsetData& options() { return *m_offsetData; }
     auto previewCache(const RS_Entity* source) const { return m_previewCache->snapshot(source); }
     const LC_OffsetBatchOutcome& workerReport() const { REQUIRE(m_workerReport); return *m_workerReport; }
 };

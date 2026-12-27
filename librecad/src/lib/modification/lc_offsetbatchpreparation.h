@@ -6,8 +6,8 @@
 namespace LC_OffsetWorkerRequest { struct Token; }
 
 /** Ordered numeric staging, never document/publication authority. The caller
- * owns live source/context seals across every asynchronous turn. Ordinary work
- * runs once; eligible ellipse/native work waits for a joined helper completion.
+ * owns live source/context seals across every asynchronous turn. Eligible
+ * sources, including closed Area runs, wait for a joined helper completion.
  */
 class LC_OffsetBatchPreparation final {
 public:

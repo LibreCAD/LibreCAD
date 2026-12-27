@@ -26,6 +26,7 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -35,6 +36,7 @@
 
 #include <QCoreApplication>
 
+#include "drw_base.h"
 #include "lc_curveoffset.h"
 #include "lc_hyperbola.h"
 #include "lc_offsetresultcheck.h"
@@ -1284,12 +1286,218 @@ TEST_CASE("A polyline with an elliptic segment is refused", "[modification][offs
     polyline->setEndpoint(RS_Vector{20, 0});
     polyline->addVertex(RS_Vector{30, 0});
     REQUIRE(polyline->count() == 3);
+    auto data = towards({15.0, -6.0}, 1.);
+    data.mode = GENERATE(LC_OffsetMode::Curve, LC_OffsetMode::Area);
     BatchGuard guard;
-    const LC_OffsetBatchOutcome outcome = RS_Modification::offsetWithOutcome(
-        towards(RS_Vector{15.0, -6.0}, 1.0), {polyline.get()}, false, LC_OffsetBatchLimits{}, guard.ctx);
+    const auto outcome = RS_Modification::offsetWithOutcome(data, {polyline.get()}, false, {}, guard.ctx);
     REQUIRE(outcome.sources.size() == 1);
     CHECK(outcome.sources.front().status == LC_OffsetSourceStatus::OffsetFailed);
     CHECK(outcome.sources.front().detail == LC_OffsetFailureDetail::EllipticSegments);
     CHECK(guard.ctx.entitiesToAdd.isEmpty());
     CHECK(guard.ctx.entitiesToDelete.isEmpty());
+}
+
+namespace {
+RS_OffsetData areaTowards(const RS_Vector& point, double distance) {
+    auto data = towards(point, distance);
+    data.mode = LC_OffsetMode::Area;
+    return data;
+}
+
+int windingAt(const std::vector<RS_Vector>& polygon, const RS_Vector& p) {
+    double turn = 0.;
+    for (std::size_t i = 0; i < polygon.size(); ++i) {
+        const auto u = polygon[i] - p;
+        const auto v = polygon[(i + 1) % polygon.size()] - p;
+        turn += std::atan2(u.x * v.y - u.y * v.x, RS_Vector::dotP(u, v));
+    }
+    return static_cast<int>(std::lround(turn / (2 * M_PI)));
+}
+} // namespace
+
+TEST_CASE("Area uses a boundary fallback and removes only the source of the two lobes",
+          "[modification][offset][area]") {
+    const auto source = dumbbell();
+    const auto open = polylineThrough({{0, 0}, {2, 0}, {2, 2}}, false);
+    RS_Ellipse ellipse{nullptr, RS_EllipseData{{0, 0}, {5, 0}, .4, 0, 0, false}};
+    auto data = areaTowards({2, 0}, .6);
+    data.sideFallback = {1, 2};
+    BatchGuard guard;
+    const auto outcome = RS_Modification::offsetWithOutcome(
+        data, {open.get(), source.get(), &ellipse}, false, {}, guard.ctx);
+    REQUIRE(outcome.sources.size() == 3);
+    for (const auto index : {0, 2}) {
+        CHECK(outcome.sources[index].detail == LC_OffsetFailureDetail::RequiresClosedPolyline);
+        CHECK_FALSE(outcome.sources[index].sourceRemoved);
+    }
+    const auto& row = outcomeFor(outcome, source.get());
+    REQUIRE(row.complete());
+    CHECK(row.resolvedSide == LC_CurveOffsetSide::Left);
+    CHECK(row.copyOutputCounts == std::vector<std::size_t>{2});
+    CHECK(row.sourceRemoved);
+    CHECK(guard.ctx.entitiesToDelete == QList<RS_Entity*>{source.get()});
+    REQUIRE(guard.ctx.entitiesToAdd.size() == 2);
+    for (const auto* root : guard.ctx.entitiesToAdd) {
+        REQUIRE(root->rtti() == RS2::EntitySpline);
+        CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-8);
+    }
+    const auto lobes = polygonsOf(guard, 96);
+    CHECK_FALSE(polygonsCross(lobes[0], lobes[1]));
+    int left = 0, right = 0;
+    for (const auto& lobe : lobes) {
+        const int a = windingAt(lobe, {2, 2}), b = windingAt(lobe, {10, 2});
+        CHECK(a + b == 1);
+        CHECK(windingAt(lobe, {6, 2}) == 0);
+        left += a;
+        right += b;
+    }
+    CHECK(left == 1);
+    CHECK(right == 1);
+}
+
+TEST_CASE("Area counts whole copies and rolls back the source on output exhaustion",
+          "[modification][offset][area][limits]") {
+    const auto source = dumbbell();
+    BatchGuard guard;
+    const auto series = [&](double step, LC_OffsetBatchLimits limits = {}) {
+        auto data = areaTowards({1, 2}, step);
+        data.multipleCopies = true;
+        data.number = 2;
+        const auto outcome = RS_Modification::offsetWithOutcome(data, {source.get()}, false, limits, guard.ctx);
+        const auto& row = outcomeFor(outcome, source.get());
+        CHECK(row.copiesRequested == 2);
+        CHECK(row.cacheEngineRuns == 2);
+        return row;
+    };
+    SECTION("the second copy cannot fit in one remaining root") {
+        LC_OffsetBatchLimits limits;
+        limits.perSource.maxOutputEntities = 2;
+        const auto row = series(.3, limits);
+        CHECK(row.status == LC_OffsetSourceStatus::LimitExceeded);
+        CHECK(row.copiesMade == 0);
+        CHECK(row.copyOutputCounts.empty());
+        CHECK(row.usage.outputEntities == 0);
+        CHECK(row.attemptedOutputUsage.outputEntities >= 1);
+        CHECK(guard.ctx.entitiesToAdd.isEmpty());
+        CHECK(guard.ctx.entitiesToDelete.isEmpty());
+    }
+    SECTION("a singular second copy leaves the first and its source") {
+        const auto row = series(.25);
+        CHECK(row.succeeded());
+        CHECK(row.stoppedBy == LC_OffsetSourceStatus::OffsetFailed);
+        CHECK(row.engineStatus == LC_CurveOffsetStatus::AmbiguousTopology);
+        CHECK(row.copyOutputCounts == std::vector<std::size_t>{1});
+        CHECK(guard.ctx.entitiesToAdd.size() == 1);
+        CHECK(guard.ctx.entitiesToDelete.isEmpty());
+    }
+    SECTION("one cycle followed by two") {
+        const auto row = series(.3);
+        CHECK(row.complete());
+        CHECK(row.copiesMade == 2);
+        CHECK(row.copyOutputCounts == std::vector<std::size_t>{1, 2});
+        CHECK(guard.ctx.entitiesToAdd.size() == 3);
+        CHECK(guard.ctx.entitiesToDelete == QList<RS_Entity*>{source.get()});
+    }
+}
+
+TEST_CASE("Area keeps sources that disappear or fail admission, picking or topology checks",
+          "[modification][offset][area]") {
+    auto source = rectangle();
+    auto data = areaTowards({1, 2}, .6);
+    auto status = LC_OffsetSourceStatus::OffsetFailed;
+    auto engine = LC_CurveOffsetStatus::InvalidSource;
+    SECTION("deleted child") { source->entityAt(1)->setFlag(RS2::FlagDeleted); }
+    SECTION("invalid arc data before orienting a reversed child") {
+        source = std::make_unique<RS_Polyline>();
+        source->addVertex({0, 0}, .5);
+        source->addVertex({4, 0});
+        source->addVertex({4, 4});
+        source->addVertex({0, 4});
+        source->setClosed(true);
+        source->endPolyline();
+        auto* arc = dynamic_cast<RS_Arc*>(source->firstEntity());
+        REQUIRE(arc);
+        arc->revertDirection();
+        arc->getData().angularLength = std::numeric_limits<double>::infinity();
+    }
+    SECTION("repeated vertex") { source = polylineThrough({{0, 0}, {5, 0}, {5, 3}, {5, 0}, {0, 3}}, true); }
+    SECTION("gap") { static_cast<RS_Line*>(source->entityAt(1))->setStartpoint({9, 0}); }
+    SECTION("nonplanar") { static_cast<RS_Line*>(source->entityAt(1))->setStartpoint({10, 0, 1}); }
+    SECTION("projected child") {
+        source->entityAt(1)->revertDirection();
+        source->entityAt(1)->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_POLYLINE_OCS")});
+    }
+    SECTION("invalid fill rule") {
+        data.fillRule = static_cast<LC_CurveFillRule>(99);
+        engine = LC_CurveOffsetStatus::InvalidRequest;
+    }
+    SECTION("boundary pick without a fallback") { data.coord = {2, 0}; engine = LC_CurveOffsetStatus::AmbiguousSide; }
+    SECTION("the eroding disk cannot fit") {
+        source = dumbbell();
+        data.distance = 2.1;
+        status = LC_OffsetSourceStatus::Vanished;
+        engine = LC_CurveOffsetStatus::Ok;
+    }
+    SECTION("the neck pinches exactly") {
+        source = dumbbell();
+        data.distance = .5;
+        engine = LC_CurveOffsetStatus::AmbiguousTopology;
+    }
+    SECTION("the convex offset is singular") {
+        std::vector<RS_Vector> vertices;
+        for (int i = 0; i < 256; ++i) {
+            const double a = 2 * M_PI * i / 256;
+            vertices.emplace_back(10 * std::cos(a), 10 * std::sin(a));
+        }
+        source = polylineThrough(vertices, true);
+        data = areaTowards({0, 0}, 10.1);
+        engine = LC_CurveOffsetStatus::SingularOffset;
+    }
+    BatchGuard guard;
+    const auto outcome = RS_Modification::offsetWithOutcome(data, {source.get()}, false, {}, guard.ctx);
+    const auto& row = outcomeFor(outcome, source.get());
+    CHECK(row.status == status);
+    CHECK(row.engineStatus == engine);
+    if (engine == LC_CurveOffsetStatus::InvalidSource) CHECK(row.cacheEngineRuns == 0);
+    CHECK(guard.ctx.entitiesToAdd.isEmpty());
+    CHECK(guard.ctx.entitiesToDelete.isEmpty());
+}
+
+TEST_CASE("Area resolves the star by winding without adopting or caching the result",
+          "[modification][offset][area]") {
+    std::vector<RS_Vector> vertices;
+    for (int i : {0, 2, 4, 1, 3}) {
+        const double a = -M_PI_2 + 2 * M_PI * i / 5;
+        vertices.emplace_back(10 * std::cos(a), 10 * std::sin(a));
+    }
+    const auto star = polylineThrough(vertices, true);
+    if (GENERATE(false, true)) star->entityAt(1)->revertDirection();
+    const auto original = star->entityAt(1)->getStartpoint();
+    LC_OffsetPreviewCache cache;
+    for (const auto rule : {LC_CurveFillRule::NonZero, LC_CurveFillRule::EvenOdd}) {
+        auto data = areaTowards({0, 0}, .2);
+        data.fillRule = rule;
+        data.asOffsetCurve = true;
+        BatchGuard guard;
+        const auto outcome = RS_Modification::offsetWithOutcome(data, {star.get()}, false, {}, guard.ctx, &cache);
+        const auto& row = outcomeFor(outcome, star.get());
+        const bool hole = rule == LC_CurveFillRule::EvenOdd;
+        REQUIRE(row.complete());
+        CHECK(row.resolvedSide == (hole ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left));
+        CHECK(row.adoptionAttempts == 0);
+        CHECK(row.copiesKeptPlain == 0);
+        const auto snapshot = cache.snapshot(star.get());
+        REQUIRE(snapshot);
+        CHECK(snapshot->revision == 0);
+        CHECK(star->entityAt(1)->getStartpoint() == original);
+        REQUIRE(guard.ctx.entitiesToAdd.size() == (hole ? 2 : 1));
+        int positive = 0, negative = 0;
+        for (const auto& polygon : polygonsOf(guard, 96)) {
+            const int turn = windingAt(polygon, {0, 0});
+            positive += turn == 1;
+            negative += turn == -1;
+        }
+        CHECK(positive == 1);
+        CHECK(negative == int(hole));
+    }
 }

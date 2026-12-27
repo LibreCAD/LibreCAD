@@ -4,6 +4,143 @@
 #include "lc_offsetworkerclient_fixture.h"
 #include "lc_offsetfiletestsupport.h"
 
+TEST_CASE("Modify Area produces the same ordinary contours directly and through the joined worker",
+          "[lc-offsetcurve][worker-client][polyline][area]") {
+    auto& rt = runtime();
+    OwnedClient client{rt};
+    RS_Layer layer{QStringLiteral("area boundary")};
+    RS_Polyline path;
+    RS_OffsetData data;
+    data.mode = LC_OffsetMode::Area;
+    data.asOffsetCurve = true; // a Curve preference cannot turn Area into a native definition
+    data.distance = .6;
+    data.coord = {1, 2};
+    enum class Shape { Neck, Star, Square, Ring };
+    const Shape shape = GENERATE(Shape::Neck, Shape::Star, Shape::Square, Shape::Ring);
+    if (shape == Shape::Ring) {
+        path.addVertex({0, 0}, 1.);
+        path.addVertex({4, 0}, 1.);
+        data.coord = {0, 0};
+        data.sideFallback = {2, 0};
+    } else if (shape == Shape::Square) {
+        for (const auto& p : std::vector<RS_Vector>{{0, 0}, {4, 0}, {4, 4}, {0, 4}}) path.addVertex(p);
+    } else if (shape == Shape::Star) {
+        for (int index : {0, 2, 4, 1, 3}) {
+            const double angle = -.5 * M_PI + 2. * M_PI * index / 5.;
+            path.addVertex({10. * std::cos(angle), 10. * std::sin(angle)});
+        }
+        data.distance = .2;
+        data.coord = {0, 0};
+    } else {
+        for (const auto& p : std::vector<RS_Vector>{{0,0}, {4,0}, {4,1.5}, {8,1.5}, {8,0}, {12,0},
+                                                   {12,4}, {8,4}, {8,2.5}, {4,2.5}, {4,4}, {0,4}})
+            path.addVertex(p);
+    }
+    path.setClosed(true);
+    path.endPolyline();
+    path.setLayer(&layer);
+    path.firstEntity()->revertDirection();
+    const auto firstStart = path.firstEntity()->getStartpoint();
+    LC_OffsetPreviewCache cache;
+    qint64 id = 0;
+    const auto compare = [&](const QList<RS_Entity*>& sources, const LC_OffsetBatchLimits& limits,
+                             LC_OffsetSourceStatus status, const std::vector<std::size_t>& counts) {
+        CAPTURE(shape, data.fillRule, data.distance, limits.perSource.maxOutputEntities,
+                limits.maxDeepEntitiesPerRequest);
+        LC_DocumentModificationBatch direct;
+        const auto expected = RS_Modification::offsetWithOutcome(data, sources, false, limits, direct, &cache);
+        std::vector<std::unique_ptr<RS_Entity>> roots;
+        for (auto* root : direct.entitiesToAdd) roots.emplace_back(root);
+        REQUIRE(expected.sources.size() == sources.size());
+        const auto& ref = expected.sources.front();
+        REQUIRE(ref.status == status);
+        REQUIRE(ref.copyOutputCounts == counts);
+
+        LC_OffsetBatchPreparation staged{data, sources, false, limits};
+        LC_DocumentModificationBatch batch;
+        REQUIRE_FALSE(staged.advance(batch, &cache));
+        CHECK(batch.entitiesToAdd.empty());
+        CHECK(staged.pendingSource() == sources.front());
+        auto request = staged.request(token(++id), &cache);
+        REQUIRE(request);
+        const auto* op = std::get_if<Req::Produce>(&request->operation);
+        REQUIRE(op);
+        CHECK(op->mode == LC_OffsetMode::Area);
+        CHECK(op->fillRule == data.fillRule);
+        CHECK_FALSE(op->asOffsetCurve);
+        CHECK(op->minimum == path.getMin());
+        CHECK(op->maximum == path.getMax());
+        Receipts receipts;
+        REQUIRE(client.get().submit(*request, Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        REQUIRE(staged.accept(completed(receipts.at(0), id, 5)));
+        REQUIRE(staged.advance(batch, &cache));
+        REQUIRE(staged.outcome().sources.size() == sources.size());
+        const auto& row = staged.outcome().sources.front();
+        CHECK(row.source == sources.front());
+        CHECK(row.status == status);
+        CHECK(row.stoppedBy == ref.stoppedBy);
+        CHECK(row.engineStatus == ref.engineStatus);
+        CHECK(row.resolvedSide == ref.resolvedSide);
+        CHECK(row.copyOutputCounts == counts);
+        CHECK(row.cacheEngineRuns == ref.cacheEngineRuns);
+        CHECK(row.reusedCacheCopies == 0);
+        CHECK(row.adoptionAttempts == 0);
+        CHECK(row.usage.deepEntities == ref.usage.deepEntities);
+        CHECK(row.attemptedOutputUsage.outputEntities == ref.attemptedOutputUsage.outputEntities);
+        CHECK(batch.entitiesToDelete == direct.entitiesToDelete);
+        REQUIRE(std::size_t(batch.entitiesToAdd.size()) == roots.size());
+        for (qsizetype i = 0; i < batch.entitiesToAdd.size(); ++i) {
+            const auto* output = batch.entitiesToAdd.at(i);
+            REQUIRE(output->rtti() == RS2::EntitySpline);
+            REQUIRE(roots[i]->rtti() == RS2::EntitySpline);
+            CHECK(output->getLayer(false) == &layer);
+            CHECK(RS_Spline::geometryFingerprint(static_cast<const RS_Spline*>(output)->getData()) ==
+                  RS_Spline::geometryFingerprint(static_cast<const RS_Spline*>(roots[i].get())->getData()));
+        }
+        for (qsizetype i = 1; i < sources.size(); ++i)
+            CHECK(staged.outcome().sources.at(i).createdEntities.empty());
+        CHECK(path.firstEntity()->getStartpoint() == firstStart);
+        return row.usage.deepEntities;
+    };
+    using Status = LC_OffsetSourceStatus;
+    if (shape == Shape::Ring) {
+        compare({&path}, {}, Status::Succeeded, {1});
+    } else if (shape == Shape::Square) {
+        // Four geometry pieces become five stored spans after the closed seam split.
+        LC_OffsetBatchLimits limits;
+        limits.perSource.maxCubicPieces = 4;
+        compare({&path}, limits, Status::Succeeded, {1});
+        limits.perSource.maxCubicPieces = 3;
+        compare({&path}, limits, Status::LimitExceeded, {});
+    } else if (shape == Shape::Star) {
+        compare({&path}, {}, Status::Succeeded, {1});
+        data.fillRule = LC_CurveFillRule::EvenOdd;
+        compare({&path}, {}, Status::Succeeded, {2});
+    } else {
+        QList<RS_Entity*> members;
+        for (auto* piece : path) members.prepend(piece);
+        const auto cost = compare(members, {}, Status::Succeeded, {2});
+        REQUIRE(cost > 1);
+        LC_OffsetBatchLimits limits;
+        limits.maxDeepEntitiesPerRequest = cost;
+        compare({&path}, limits, Status::Succeeded, {2});
+        --limits.maxDeepEntitiesPerRequest;
+        compare({&path}, limits, Status::LimitExceeded, {});
+        data.distance = 2.1;
+        compare({&path}, {}, Status::Vanished, {});
+        data.multipleCopies = true;
+        data.number = 2;
+        data.distance = .25;
+        compare({&path}, {}, Status::Succeeded, {1});
+        data.distance = .3;
+        compare({&path}, {}, Status::Succeeded, {1, 2});
+        limits = {};
+        limits.perSource.maxOutputEntities = 2;
+        compare({&path}, limits, Status::LimitExceeded, {});
+    }
+}
+
 TEST_CASE("Worker client materializes self-crossing polyline regions as ordinary output only",
           "[lc-offsetcurve][worker-client][polyline][region-boundary]") {
     auto& rt = runtime();

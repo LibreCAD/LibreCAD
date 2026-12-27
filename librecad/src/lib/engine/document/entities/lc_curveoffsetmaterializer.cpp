@@ -1206,10 +1206,10 @@ static void appendSegment(LC_OffsetPolylineData& data, const LC_OffsetSegment& s
         data.segments.emplace_back(RS_LineData{s.a, s.b});
 }
 
-std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
+static std::optional<LC_OffsetSourceGeometry> orderedPolyline(const RS_Polyline& source) {
     if (source.size() > LC_OffsetSourceDetail::MaximumSourceItems ||
         LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(source) ||
-        LC_OffsetSourceDetail::hasUnsupportedPolylineProjectionProvenance(source)) return nullptr;
+        LC_OffsetSourceDetail::hasUnsupportedPolylineProjectionProvenance(source)) return std::nullopt;
     // The header determines the first direction even on a two-child ring.
     // Keep both header points for makeEntity's strict continuity checks.
     LC_OffsetPolylineData data{source.getStartpoint(), source.getEndpoint(), source.isClosed(), {}};
@@ -1217,14 +1217,19 @@ std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
     RS_Vector end = data.startpoint;
     for (const auto* child : source) {
         LC_OffsetSegment s;
-        if (!child || !makeOffsetSegment(*child, s)) return nullptr;
+        if (!child || !makeOffsetSegment(*child, s)) return std::nullopt;
         const double length = s.length();
-        if (!std::isfinite(length) || length <= 0.0) return nullptr;
+        if (!std::isfinite(length) || length <= 0.0) return std::nullopt;
         if (end.distanceTo(s.b) < end.distanceTo(s.a)) s = s.reversed();
         appendSegment(data, s);
         end = s.b;
     }
-    return LC_OffsetSourceGeometry{std::move(data)}.makeEntity();
+    return LC_OffsetSourceGeometry{std::move(data)};
+}
+
+std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source) {
+    const auto ordered = orderedPolyline(source);
+    return ordered ? ordered->makeEntity() : nullptr;
 }
 
 namespace {
@@ -1543,6 +1548,25 @@ LC_CurveOffsetStatus exactPolylineEntity(const OffsetSource& adapter, const Poly
 } // namespace LC_CurveOffsetInternal
 
 using namespace LC_CurveOffsetInternal;
+
+std::optional<LC_OffsetSourceGeometry> LC_OffsetSourceGeometry::captureArea(const RS_Polyline& source) {
+    if (!source.isClosed() || source.size() > LC_OffsetSourceDetail::MaximumSourceItems) return std::nullopt;
+    for (const auto* child : source) {
+        if (!child || child->isDeleted()) return std::nullopt;
+        // Reorienting an arc rebuilds its rendering fields. Refuse malformed
+        // input before it can be repaired here or rejected later by the wire.
+        if (const auto* arc = dynamic_cast<const RS_Arc*>(child)) {
+            const auto& d = arc->getData();
+            if (!std::isfinite(d.startAngleDegrees) || !std::isfinite(d.otherAngleDegrees) ||
+                !std::isfinite(d.angularLength)) return std::nullopt;
+        }
+    }
+    // Preserve the exact stored arc parameters when the children are already in order.
+    if (auto captured = captureForGeneration(source)) return captured;
+    auto ordered = orderedPolyline(source);
+    if (!ordered || !ordered->isWellFormedForGeneration()) return std::nullopt;
+    return ordered;
+}
 
 namespace LC_CurveOffset {
 

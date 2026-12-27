@@ -163,7 +163,7 @@ jobs:
               librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests \
               librecad_offset_worker_process_tests librecad_offset_worker_client_tests \
               librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests \
-              librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests \
+              librecad_offset_source_preparation_tests librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests \
               librecad_offsetcurve_batch_failure_tests \
               librecad_offset_cache_check_failure_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests \
               librecad_dxf_closed_spline_tests \
@@ -328,7 +328,7 @@ jobs:
             librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests ^
             librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests librecad_offset_worker_process_tests ^
             librecad_offset_worker_client_tests librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests ^
-            librecad_offset_creation_action_tests librecad_offset_creation_publication_tests ^
+            librecad_offset_source_preparation_tests librecad_offset_creation_action_tests librecad_offset_creation_publication_tests ^
             librecad_offset_cache_trim_failure_tests librecad_offset_cache_check_failure_tests librecad_offsetcurve_batch_failure_tests || exit /b 1
           cmake --build generated-tests --parallel 4 --target librecad_offset_source_persistence_tests || exit /b 1
         shell: cmd

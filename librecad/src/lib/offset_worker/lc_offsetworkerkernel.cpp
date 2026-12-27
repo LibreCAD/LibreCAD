@@ -101,7 +101,7 @@ result::Curve value(const LC_OffsetCurve& curve) {
     return {curve.getData(), curve.definition(), curve.checkedWorldTolerance(),
         curve.cacheFormsClosedChain(), curve.cachedDefinitionGrips(), curve.getMiddlePoint()};
 }
-bool ordinarySpline(const RS_SplineData& data) {
+bool ordinarySpline(const RS_SplineData& data, std::size_t spanLimit = kDefaultOffsetCubicPiecesPerSource) {
     const auto degree = data.degree;
     const auto controls = data.controlPoints.size();
     if (data.fitTangentsConstrained || (degree != 1 && degree != 3) || controls < degree + 1 || controls > 16384 ||
@@ -111,7 +111,7 @@ bool ordinarySpline(const RS_SplineData& data) {
     for (const auto& point : data.controlPoints) if (!geo::isFinite2D(point)) return false;
     for (double weight : data.weights) if (weight != 1) return false;
     const auto spans = (controls - 1) / degree;
-    if (spans > makeDefaultOffsetSourceBudget().maxCubicPieces) return false;
+    if (spans > spanLimit) return false;
     std::size_t index = 0;
     double previous = 0;
     for (std::size_t k = 0; k <= spans; ++k) {
@@ -508,8 +508,10 @@ result::Produced LC_OffsetWorkerKernel::produce(const req::Produce& input, Trace
         source = std::make_unique<ProduceEllipse>(input);
     else if (input.source.index() == 1)
         source = std::make_unique<ProduceSpline>(input);
-    else
-        source = std::get<LC_OffsetSourceGeometry>(input.source).makeEntity();
+    else {
+        const auto& geometry = std::get<LC_OffsetSourceGeometry>(input.source);
+        source = input.mode == LC_OffsetMode::Area ? geometry.makeGenerationEntity() : geometry.makeEntity();
+    }
     if (!source)
         throw std::logic_error("Invalid typed offset source");
     LC_OffsetPreviewCache cache;
@@ -522,6 +524,8 @@ result::Produced LC_OffsetWorkerKernel::produce(const req::Produce& input, Trace
     data.number = input.copies;
     data.multipleCopies = true;
     data.asOffsetCurve = input.asOffsetCurve;
+    data.mode = input.mode;
+    data.fillRule = input.fillRule;
     data.keepOriginals = true;
     LC_OffsetSourceOutcome observed;
     observed.copiesRequested = input.copies;
@@ -574,8 +578,7 @@ result::Produced LC_OffsetWorkerKernel::produce(const req::Produce& input, Trace
     if (!admitted()) throw std::logic_error("Invalid source preparation receipt");
     if (s.status != LC_OffsetSourceStatus::Succeeded) return output;
     if (roots.size() != s.usage.outputEntities) throw std::logic_error("Invalid source output grouping");
-    const auto hard = makeDefaultOffsetSourceBudget();
-    const auto spanCap = std::min(input.limits.perSource.maxCubicPieces, hard.maxCubicPieces);
+    const auto spanCap = output.storedSpanLimit(input);
     std::size_t spans = 0, controls = 0, knots = 0;
     const auto take = [](std::size_t& total, std::size_t n, std::size_t cap) {
         if (total > cap || n > cap - total) return false;
@@ -589,7 +592,7 @@ result::Produced LC_OffsetWorkerKernel::produce(const req::Produce& input, Trace
         const auto* line = dynamic_cast<const RS_Line*>(entity.get());
         std::optional<LC_OffsetSourceGeometry> typed;
         bool supported = false;
-        if (spline && ordinarySpline(spline->getData())) {
+        if (spline && ordinarySpline(spline->getData(), spanCap)) {
             const auto& raw = spline->getData();
             n = (raw.controlPoints.size() - 1) / raw.degree; c = raw.controlPoints.size(); k = raw.knotslist.size();
             supported = !native || (native->hasEditableDefinition() &&

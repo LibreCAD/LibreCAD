@@ -159,6 +159,7 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
     out.rebases = result->rebases;
     if (s.status != LC_OffsetSourceStatus::Succeeded) return prepared;
 
+    const bool area = input->mode == LC_OffsetMode::Area;
     const bool copyMetadata = input->asOffsetCurve && !input->preview &&
         (input->source.index() == 0 || input->context.nativeSource);
     LC_OffsetCurveXData::ParseResult foreign;
@@ -185,7 +186,10 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
             const auto* native = std::get_if<LC_OffsetWorkerResult::Curve>(&value);
             const auto& cache = native ? native->cache : std::get<RS_SplineData>(value);
             const auto display = RS_Spline::displayEntityUpperBound(cache);
-            if (!display || *display > deepCap - deep) return std::nullopt;
+            // The display bound is the global spline ceiling, not the number
+            // of leaves in an Area contour. Charge each bounded scratch spline
+            // by its actual display before constructing the next one.
+            if (!display || (!area && *display > deepCap - deep)) return std::nullopt;
             if (native) {
                 // Only this joined, request-bound completion can use ReceivedCache.
                 entity.reset(new LC_OffsetCurve(attributes, cache, native->definition,
@@ -195,6 +199,7 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
             const auto& spline = static_cast<const RS_Spline&>(*entity);
             if (!spline.validate() || RS_Spline::geometryFingerprint(spline.getData()) !=
                 RS_Spline::geometryFingerprint(cache)) return std::nullopt;
+            if (area && (!spline.count() || spline.count() > *display)) return std::nullopt;
             if (native && !static_cast<const LC_OffsetCurve&>(*entity).hasEditableDefinition()) return std::nullopt;
         }
         if (copyMetadata) {
@@ -211,6 +216,14 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
         if (cost.status != LC_OffsetTreeStatus::Ok) return std::nullopt;
         deep += cost.deepEntities;
         prepared.entities.push_back(std::move(entity));
+    }
+    if (area) {
+        // A shared child between two contours escapes per-root accounting.
+        std::vector<const RS_Entity*> roots;
+        roots.reserve(prepared.entities.size());
+        for (const auto& root : prepared.entities) roots.push_back(root.get());
+        const auto all = measureOffsetOutput(roots, deepCap);
+        if (all.status != LC_OffsetTreeStatus::Ok || all.deepEntities != s.usage.deepEntities) return std::nullopt;
     }
     out.usage.deepEntities = deep;
     return prepared;
