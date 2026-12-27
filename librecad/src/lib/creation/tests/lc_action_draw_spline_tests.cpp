@@ -177,6 +177,32 @@ TEST_CASE("spline close command creates a valid closed spline", "[spline][comman
     CHECK(action.getStatus() == RS_ActionInterface::InitialActionStatus);
 }
 
+TEST_CASE("Spline point preview ignores a pending move after reset", "[spline][preview][3441]") {
+    struct Probe : LC_ActionDrawSplinePoints {
+        using LC_ActionDrawSplinePoints::LC_ActionDrawSplinePoints;
+        using LC_ActionDrawSplinePoints::onMouseMoveEvent;
+        using LC_ActionDrawSplinePoints::m_preview;
+    };
+    SplineActionFixture fixture;
+    Probe action(&fixture.m_context);
+    RS_CoordinateEvent first(RS_Vector{1., 2.});
+    action.coordinateEvent(&first);
+    const int pending = action.getStatus();
+    LC_MouseEvent move;
+    move.snapPoint = RS_Vector{3., 4.};
+    action.onMouseMoveEvent(pending, &move);
+    REQUIRE(action.m_preview->count() == 1);
+    const auto* curve = dynamic_cast<const LC_SplinePoints*>(action.m_preview->first());
+    REQUIRE(curve);
+    CHECK(curve->getPoints() == std::vector<RS_Vector>{{1., 2.}, {3., 4.}});
+
+    action.m_preview->clear();
+    action.reset();
+    action.onMouseMoveEvent(pending, &move);
+    CHECK(action.m_preview->empty());
+    CHECK(fixture.m_graphic.empty());
+}
+
 TEST_CASE("Spline through points keeps the curve and ends the action on k, ki or kill",
           "[spline][command][issue2154]") {
     const auto command = GENERATE("k", "ki", "kill", " KI ", "Kill");

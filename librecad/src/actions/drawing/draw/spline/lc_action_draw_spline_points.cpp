@@ -27,6 +27,8 @@
 
 #include "lc_action_draw_spline_points.h"
 
+#include <memory>
+
 #include "lc_action_edit_undo_redo.h"
 #include "lc_splinepoints.h"
 #include "rs_commandevent.h"
@@ -91,7 +93,10 @@ void LC_ActionDrawSplinePoints::onMouseMoveEvent(const int status, const LC_Mous
             trySnapToRelZeroCoordinateEvent(e);
             break;
         case SetNextPoint: {
-            auto* clone = dynamic_cast<LC_SplinePoints*>(m_actionData->spline->clone());
+            if (!m_actionData->spline) {
+                break;
+            }
+            auto clone = std::make_unique<LC_SplinePoints>(*m_actionData->spline);
 
             if (m_showRefEntitiesOnPreview) {
                 for (const auto& v : clone->getPoints()) {
@@ -102,7 +107,7 @@ void LC_ActionDrawSplinePoints::onMouseMoveEvent(const int status, const LC_Mous
 
             clone->addPoint(mouse);
             clone->update();
-            previewEntity(clone);
+            previewEntity(clone.release());
             break;
         }
         default:
