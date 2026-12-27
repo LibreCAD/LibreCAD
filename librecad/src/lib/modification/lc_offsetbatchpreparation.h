@@ -12,6 +12,8 @@ namespace LC_OffsetWorkerRequest { struct Token; }
 class LC_OffsetBatchPreparation final {
 public:
     static constexpr qsizetype maximumSources = 4096;
+    /** Shared by exact side selection and validation of a worker's circle output. */
+    static double pickTolerance(double extent, const RS_Vector& point);
     LC_OffsetBatchPreparation(const RS_OffsetData&, const QList<RS_Entity*>&,
         bool preview, const LC_OffsetBatchLimits&);
     ~LC_OffsetBatchPreparation();

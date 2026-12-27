@@ -23,6 +23,7 @@
 #include "lc_offsetcurve.h"
 #include "lc_properties_sheet.h"
 #include "lc_property_bool.h"
+#include "lc_property_int.h"
 #include "lc_property_container.h"
 #include "lc_property_enum.h"
 #include "lc_testsettingsisolation.h"
@@ -413,6 +414,41 @@ TEST_CASE("Compact mode and fill rows edit the same policy and disable Editable 
     CHECK(f.action->offsetJoin() == LC_OffsetJoin::Round);
     CHECK(f.action->request().fillRule == LC_CurveFillRule::EvenOdd);
     CHECK_FALSE(f.action->isPreparing()); CHECK(f.context.messages.isEmpty());
+}
+
+TEST_CASE("Area copy limits agree in both offset panels", "[gui][offsetcurve][enable][options][compact][area]") {
+    prepareCompactFactory();
+    Fixture f;
+    LC_SET_ONE("ActionModifyOffset", "Copies", RS_OffsetData::kMaximumOffsetCopies + 1);
+    f.action->loadOptions();
+    f.action->setOffsetMode(LC_OffsetMode::Area);
+    f.action->setUseMultipleCopies(true);
+    std::unique_ptr<LC_ActionOptionsWidget> widget(f.action->createOptionsWidget());
+    widget->setAction(f.action.get());
+    auto* count = widget->findChild<QSpinBox*>("sbNumberOfCopies");
+    REQUIRE(count);
+    CHECK(count->minimum() == 1);
+    CHECK(count->maximum() == RS_OffsetData::kMaximumOffsetCopies);
+    CHECK(f.action->getCopiesNumber() == count->maximum());
+    std::unique_ptr<LC_ActionOptionsPropertiesFiller> filler(f.action->createOptionsFiller());
+    filler->setAction(f.action.get());
+    LC_PropertyContainer root;
+    filler->fillToolOptionsContainer(&root);
+    auto* mode = widget->findChild<QComboBox*>("cbOffsetMode");
+    auto* compactMode = root.findChildProperties("$a_offsetMode").value(0);
+    REQUIRE(mode);
+    REQUIRE(compactMode);
+    CHECK(mode->toolTip() == compactMode->getDescription());
+    auto* copies = dynamic_cast<LC_PropertyInt*>(root.findChildProperties("$a_number").value(0));
+    REQUIRE(copies);
+    CHECK(copies->minValue() == count->minimum());
+    CHECK(copies->maxValue() == count->maximum());
+    CHECK_FALSE(copies->setValue(0, PropertyChangeReasonEdit));
+    CHECK_FALSE(copies->setValue(count->maximum() + 1, PropertyChangeReasonEdit));
+    REQUIRE(copies->setValue(1, PropertyChangeReasonEdit));
+    CHECK(f.action->getCopiesNumber() == 1);
+    REQUIRE(copies->setValue(count->maximum(), PropertyChangeReasonEdit));
+    CHECK(f.action->getCopiesNumber() == count->maximum());
 }
 
 TEST_CASE("Actual offset option widget factory registers the persisted native checkbox and clicked path",

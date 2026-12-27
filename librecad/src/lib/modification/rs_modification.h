@@ -119,6 +119,13 @@ struct RS_BoundData {
     }
 };
 
+/**
+ * The band, relative to the larger of a source's extent and the distance,
+ * within which an exact offset has nothing left: the curve-offset engine's
+ * tolerance and classification margin (lc_curveoffset.cpp, trimBranches()).
+ */
+inline constexpr double kOffsetVanishBand = 1.25e-6;
+
 enum class LC_OffsetMode { Curve, Area };
 enum class LC_OffsetJoin { Miter, Round };
 
@@ -221,7 +228,7 @@ enum class LC_OffsetFailureDetail {
     InvalidDistance,
     /** The reference point is on the entity, and no second click shows the side. */
     AmbiguousSide,
-    RequiresClosedPolyline
+    RequiresClosedOutline
 };
 
 enum class LC_OffsetPlainReason {

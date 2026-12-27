@@ -242,8 +242,7 @@ void LC_ActionModifyOffset::doLoadOptions() {
     const bool multiCopy  = loadBool("MultipleCopies", false);
     setUseMultipleCopies(multiCopy);
 
-    const int copies = loadInt("Copies", 1);
-    setCopiesNumber(copies);
+    setCopiesNumber(std::clamp(loadInt("Copies", 1), 1, RS_OffsetData::kMaximumOffsetCopies));
     // The interactive default belongs to the saved-options lifecycle, not construction.
     setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
     m_areaFillRule = load("FillRule", "NonZero") == "EvenOdd" ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero;
@@ -301,8 +300,8 @@ QString LC_ActionModifyOffset::offsetFailureReason(const LC_OffsetSourceOutcome&
             return tr("it is unbounded");
         case LC_OffsetFailureDetail::EllipticSegments:
             return tr("it has elliptic segments");
-        case LC_OffsetFailureDetail::RequiresClosedPolyline:
-            return tr("Area requires a closed polyline of lines and circular arcs");
+        case LC_OffsetFailureDetail::RequiresClosedOutline:
+            return tr("Area requires a closed polyline of lines and circular arcs, a circle, a full ellipse or a closed spline");
         case LC_OffsetFailureDetail::SourceRetraces:
             return tr("it runs over itself");
         case LC_OffsetFailureDetail::InvalidDistance:

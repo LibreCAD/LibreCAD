@@ -71,6 +71,28 @@ struct LC_OffsetSourceGeometry {
         }, value);
     }
 
+    /** Explicitly closed production sources. Do not let the spline constructor
+     * repair an open control net merely tagged WrappedClosed. */
+    bool supportsArea() const noexcept {
+        if (const auto* path = std::get_if<LC_OffsetPolylineData>(&value)) return path->closed;
+        if (const auto* ellipse = std::get_if<RS_EllipseData>(&value))
+            return !ellipse->isArc && ellipse->angle1 == 0 && ellipse->angle2 == 0;
+        if (const auto* spline = std::get_if<RS_SplineData>(&value)) {
+            const auto degree = spline->degree;
+            const auto count = spline->controlPoints.size();
+            if (!spline->isClosed() || !degree || degree > RS_Spline::MaxSupportedDegree ||
+                count <= 2 * degree || (!spline->weights.empty() && spline->weights.size() != count)) return false;
+            for (std::size_t i = 0; i < degree; ++i) {
+                const auto j = count - degree + i;
+                if (spline->controlPoints[i] != spline->controlPoints[j] ||
+                    (!spline->weights.empty() && spline->weights[i] != spline->weights[j])) return false;
+            }
+            return true;
+        }
+        if (const auto* points = std::get_if<LC_SplinePointsData>(&value)) return points->closed;
+        return std::holds_alternative<RS_CircleData>(value);
+    }
+
     bool supportsTrimmedOffset() const noexcept {
         const auto k = kind();
         return k == Kind::Spline || k == Kind::SplinePoints || k == Kind::Parabola || k == Kind::BoundedHyperbola;

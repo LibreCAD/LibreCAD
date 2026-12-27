@@ -63,7 +63,7 @@
       <string>Offset mode</string>
      </property>
      <property name="toolTip">
-      <string>Area offsets a closed polyline of lines and circular arcs. Pick inside to shrink or outside to grow. The result is one or more ordinary contours.</string>
+      <string>Area offsets closed line/arc polylines, circles, full ellipses and closed splines. Pick inside to shrink or outside to grow. The result is one or more ordinary contours.</string>
      </property>
      <item>
       <property name="text">

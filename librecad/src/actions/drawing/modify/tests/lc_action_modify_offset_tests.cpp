@@ -1578,6 +1578,27 @@ TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-off
     }
 }
 
+TEST_CASE("Area reports a split once for a selected run and retains a refused sibling",
+          "[lc-offsetcurve][creation-worker][area][gui]") {
+    OffsetFixture f;
+    auto* path = addPolyline(f, {{0, 0}, {4, 0}, {4, 1.5}, {8, 1.5}, {8, 0}, {12, 0},
+                                {12, 4}, {8, 4}, {8, 2.5}, {4, 2.5}, {4, 4}, {0, 4}}, true);
+    auto* arc = f.ellipse(); // open elliptic arc
+    f.select({arc});
+    for (auto* child : *path) f.select({child});
+    f.start(.6, false);
+    f.m_action->setOffsetMode(LC_OffsetMode::Area);
+    f.clickAt(1, 2);
+    CHECK(f.m_context.messages.count("Area created 2 contours") == 1);
+    CHECK(arc->isSelected());
+    CHECK_FALSE(arc->isDeleted());
+    checkIntact(*path, 12);
+    CHECK(f.liveCount(RS2::EntitySpline) == 2);
+    CHECK(f.m_graphic.countUndoCycles() == 1);
+    REQUIRE(f.m_graphic.undo());
+    CHECK(f.liveCount(RS2::EntitySpline) == 0);
+}
+
 TEST_CASE("Area stages only complete closed segment runs and keeps their parent",
           "[lc-offsetcurve][creation-worker][area][gui]") {
     OffsetFixture f;
@@ -1607,7 +1628,7 @@ TEST_CASE("Area stages only complete closed segment runs and keeps their parent"
         CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 0);
         REQUIRE(f.m_action->workerReport().sources.size() == 2);
         for (const auto& row : f.m_action->workerReport().sources) {
-            CHECK(row.detail == LC_OffsetFailureDetail::RequiresClosedPolyline);
+            CHECK(row.detail == LC_OffsetFailureDetail::RequiresClosedOutline);
             CHECK(row.source->isSelected());
         }
         CHECK(f.m_context.messages.join(' ').contains("closed polyline"));

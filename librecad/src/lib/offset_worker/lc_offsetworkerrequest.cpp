@@ -18,13 +18,20 @@ const LC_OffsetPolylineData* Produce::polyline() const {
     return geometry ? std::get_if<LC_OffsetPolylineData>(&geometry->value) : nullptr;
 }
 
+const RS_CircleData* Produce::areaCircle() const {
+    const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
+    return mode == LC_OffsetMode::Area && geometry ? std::get_if<RS_CircleData>(&geometry->value) : nullptr;
+}
+
 bool Produce::hasValidPolicy(bool cached) const {
     const auto* path = polyline();
-    if (path && (cached || asOffsetCurve || context.nativeSource || context.nativeDefinition)) return false;
+    if ((mode == LC_OffsetMode::Area || path) &&
+        (cached || asOffsetCurve || context.nativeSource || context.nativeDefinition)) return false;
     if (mode == LC_OffsetMode::Curve)
         return fillRule == LC_CurveFillRule::NonZero &&
             (join == LC_OffsetJoin::Miter || (path && join == LC_OffsetJoin::Round));
-    return mode == LC_OffsetMode::Area && path && path->closed && join == LC_OffsetJoin::Miter &&
+    const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
+    return mode == LC_OffsetMode::Area && geometry && geometry->supportsArea() && join == LC_OffsetJoin::Miter &&
         (fillRule == LC_CurveFillRule::NonZero || fillRule == LC_CurveFillRule::EvenOdd);
 }
 
@@ -214,6 +221,7 @@ bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGe
     if (!(forGeneration ? source.isWellFormedForGeneration() : source.isWellFormed())) return false;
     return std::visit([](const auto& data) {
         using T = std::decay_t<decltype(data)>;
+        if constexpr (std::is_same_v<T, RS_EllipseData>) return valid(data);
         if constexpr (std::is_same_v<T, RS_SplineData>) {
             return data.controlPoints.size() <= ControlCap &&
                 data.knotslist.size() <= KnotCap && data.weights.size() <= ControlCap &&
@@ -463,9 +471,10 @@ bool valid(const Produce& op, bool cached = false) {
         (op.minimum && !valid(*op.minimum)) || (op.maximum && !valid(*op.maximum)) || (op.fallback && !valid(*op.fallback)) ||
         !std::isfinite(op.distance) || op.copies < 1 || op.copies > RS_OffsetData::kMaximumOffsetCopies || !valid(op.limits))
         return false;
-    if (op.polyline()) {
+    if (op.mode == LC_OffsetMode::Area || op.polyline()) {
         const auto& geometry = std::get<LC_OffsetSourceGeometry>(op.source);
-        return Values::fitsPolylineRequest(geometry, op.minimum.has_value(), op.maximum.has_value(), op.fallback.has_value()) &&
+        return (!op.polyline() || Values::fitsPolylineRequest(geometry, op.minimum.has_value(),
+                                                              op.maximum.has_value(), op.fallback.has_value())) &&
             validSourceGeometry(geometry, op.mode == LC_OffsetMode::Area);
     }
     if (!std::visit([](const auto& d) { return valid(d); }, op.source) ||
