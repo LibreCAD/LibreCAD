@@ -4,15 +4,15 @@
 #include "lc_offsetworkerclient_fixture.h"
 #include "lc_offsetfiletestsupport.h"
 
-TEST_CASE("Modify Area produces the same ordinary contours directly and through the joined worker",
-          "[lc-offsetcurve][worker-client][polyline][area]") {
+TEST_CASE("Modify produces the same ordinary polyline offsets directly and through the joined worker",
+          "[lc-offsetcurve][worker-client][polyline][area][join]") {
     auto& rt = runtime();
     OwnedClient client{rt};
     RS_Layer layer{QStringLiteral("area boundary")};
     RS_Polyline path;
     RS_OffsetData data;
     data.mode = LC_OffsetMode::Area;
-    data.asOffsetCurve = true; // a Curve preference cannot turn Area into a native definition
+    data.asOffsetCurve = true; // Neither polyline mode turns the result into a native definition.
     data.distance = .6;
     data.coord = {1, 2};
     enum class Shape { Neck, Star, Square, Ring };
@@ -45,7 +45,7 @@ TEST_CASE("Modify Area produces the same ordinary contours directly and through 
     qint64 id = 0;
     const auto compare = [&](const QList<RS_Entity*>& sources, const LC_OffsetBatchLimits& limits,
                              LC_OffsetSourceStatus status, const std::vector<std::size_t>& counts) {
-        CAPTURE(shape, data.fillRule, data.distance, limits.perSource.maxOutputEntities,
+        CAPTURE(shape, data.mode, data.join, data.fillRule, data.distance, limits.perSource.maxOutputEntities,
                 limits.maxDeepEntitiesPerRequest);
         LC_DocumentModificationBatch direct;
         const auto expected = RS_Modification::offsetWithOutcome(data, sources, false, limits, direct, &cache);
@@ -65,7 +65,8 @@ TEST_CASE("Modify Area produces the same ordinary contours directly and through 
         REQUIRE(request);
         const auto* op = std::get_if<Req::Produce>(&request->operation);
         REQUIRE(op);
-        CHECK(op->mode == LC_OffsetMode::Area);
+        CHECK(op->mode == data.mode);
+        CHECK(op->join == (data.mode == LC_OffsetMode::Curve ? data.join : LC_OffsetJoin::Miter));
         CHECK(op->fillRule == data.fillRule);
         CHECK_FALSE(op->asOffsetCurve);
         CHECK(op->minimum == path.getMin());
@@ -92,16 +93,37 @@ TEST_CASE("Modify Area produces the same ordinary contours directly and through 
         REQUIRE(std::size_t(batch.entitiesToAdd.size()) == roots.size());
         for (qsizetype i = 0; i < batch.entitiesToAdd.size(); ++i) {
             const auto* output = batch.entitiesToAdd.at(i);
+            CHECK(output->getLayer(false) == roots[i]->getLayer(false));
+            if (data.mode == LC_OffsetMode::Curve) {
+                REQUIRE(output->rtti() == RS2::EntityPolyline);
+                const auto actual = LC_OffsetSourceGeometry::captureForGeneration(*output);
+                const auto wanted = LC_OffsetSourceGeometry::captureForGeneration(*roots[i]);
+                REQUIRE(actual);
+                REQUIRE(wanted);
+                CHECK(Req::Values::encodeProducedGeometry(*actual) == Req::Values::encodeProducedGeometry(*wanted));
+                CHECK(std::get<LC_OffsetPolylineData>(actual->value).closed == op->polyline()->closed);
+                continue;
+            }
             REQUIRE(output->rtti() == RS2::EntitySpline);
             REQUIRE(roots[i]->rtti() == RS2::EntitySpline);
             CHECK(output->getLayer(false) == &layer);
             CHECK(RS_Spline::geometryFingerprint(static_cast<const RS_Spline*>(output)->getData()) ==
                   RS_Spline::geometryFingerprint(static_cast<const RS_Spline*>(roots[i].get())->getData()));
         }
-        for (qsizetype i = 1; i < sources.size(); ++i)
-            CHECK(staged.outcome().sources.at(i).createdEntities.empty());
+        const auto published = batch.entitiesToAdd;
+        REQUIRE(staged.advance(batch, &cache));
+        CHECK(batch.entitiesToAdd == published);
+        for (qsizetype i = 0; i < sources.size(); ++i) {
+            const auto& actual = staged.outcome().sources.at(i);
+            const auto& wanted = expected.sources.at(i);
+            CHECK(actual.source == wanted.source);
+            CHECK(actual.status == wanted.status);
+            CHECK(actual.sourceRemoved == wanted.sourceRemoved);
+            CHECK(actual.createdEntities.size() == wanted.createdEntities.size());
+            if (i) CHECK(actual.createdEntities.empty());
+        }
         CHECK(path.firstEntity()->getStartpoint() == firstStart);
-        return row.usage.deepEntities;
+        return staged.outcome().sources.front().usage.deepEntities;
     };
     using Status = LC_OffsetSourceStatus;
     if (shape == Shape::Ring) {
@@ -113,6 +135,17 @@ TEST_CASE("Modify Area produces the same ordinary contours directly and through 
         compare({&path}, limits, Status::Succeeded, {1});
         limits.perSource.maxCubicPieces = 3;
         compare({&path}, limits, Status::LimitExceeded, {});
+
+        data.mode = LC_OffsetMode::Curve;
+        data.coord = {5, 3};
+        data.distance = 1;
+        for (auto join : {LC_OffsetJoin::Miter, LC_OffsetJoin::Round}) {
+            data.join = join;
+            const bool round = join == LC_OffsetJoin::Round;
+            CHECK(compare({&path}, {}, Status::Succeeded, {1}) == (round ? 8u : 4u));
+            compare({&path, path.entityAt(1), path.entityAt(2)}, {}, Status::Succeeded, {1});
+            CHECK(compare({path.entityAt(1), path.entityAt(2)}, {}, Status::Succeeded, {1}) == (round ? 3u : 2u));
+        }
     } else if (shape == Shape::Star) {
         compare({&path}, {}, Status::Succeeded, {1});
         data.fillRule = LC_CurveFillRule::EvenOdd;
@@ -120,6 +153,12 @@ TEST_CASE("Modify Area produces the same ordinary contours directly and through 
     } else {
         QList<RS_Entity*> members;
         for (auto* piece : path) members.prepend(piece);
+        data.mode = LC_OffsetMode::Curve;
+        for (auto join : {LC_OffsetJoin::Miter, LC_OffsetJoin::Round}) {
+            data.join = join;
+            compare({&path}, {}, Status::Succeeded, {2});
+        }
+        data.mode = LC_OffsetMode::Area;
         const auto cost = compare(members, {}, Status::Succeeded, {2});
         REQUIRE(cost > 1);
         LC_OffsetBatchLimits limits;

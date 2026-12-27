@@ -54,11 +54,13 @@ public:
         const auto group = RS_SETTINGS->beginGroupGuard("ActionModifyOffset");
         RS_SETTINGS->remove("OffsetMode");
         RS_SETTINGS->remove("FillRule");
+        RS_SETTINGS->remove("OffsetJoin");
     }
     ~Settings() {
         const auto group = RS_SETTINGS->beginGroupGuard("ActionModifyOffset");
         QStringList keys{"Distance", "DistanceFixed", "UseCurrentLayer", "UseCurrentAttributes",
-                         "KeepOriginals", "MultipleCopies", "Copies", "EditableOffsetCurve", "OffsetMode", "FillRule"};
+                         "KeepOriginals", "MultipleCopies", "Copies", "EditableOffsetCurve",
+                         "OffsetMode", "FillRule", "OffsetJoin"};
         for (const auto& fullKey : RS_SETTINGS->getAllKeys()) {
             QString key = fullKey;
             if (key.startsWith('/')) key.remove(0, 1);
@@ -267,6 +269,8 @@ TEST_CASE("Area reload keeps the independent Curve preference and ignores unknow
         Fixture f; f.settings.native(enabled); f.action->loadOptions();
         CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
         CHECK(f.action->fillRule() == LC_CurveFillRule::NonZero);
+        CHECK(f.action->offsetJoin() == LC_OffsetJoin::Miter);
+        f.action->setOffsetJoin(LC_OffsetJoin::Round);
         f.action->setOffsetMode(LC_OffsetMode::Area);
         f.action->setFillRule(LC_CurveFillRule::EvenOdd);
         f.action->saveOptions();
@@ -274,18 +278,23 @@ TEST_CASE("Area reload keeps the independent Curve preference and ignores unknow
         Probe next(&f.context); next.loadOptions();
         CHECK(next.offsetMode() == LC_OffsetMode::Area);
         CHECK(next.request().fillRule == LC_CurveFillRule::EvenOdd);
+        CHECK(next.request().join == LC_OffsetJoin::Miter);
+        CHECK(next.offsetJoin() == LC_OffsetJoin::Round);
         CHECK_FALSE(next.request().asOffsetCurve);
         next.setOffsetMode(LC_OffsetMode::Curve);
         CHECK(next.isEditableOffsetCurve() == enabled);
+        CHECK(next.request().join == LC_OffsetJoin::Round);
         CHECK(next.request().fillRule == LC_CurveFillRule::NonZero);
         next.saveOptions(); f.action->loadOptions();
         CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
         CHECK(f.action->fillRule() == LC_CurveFillRule::EvenOdd);
         LC_SET_ONE("ActionModifyOffset", "OffsetMode", QStringLiteral("unknown"));
         LC_SET_ONE("ActionModifyOffset", "FillRule", QStringLiteral("unknown"));
+        LC_SET_ONE("ActionModifyOffset", "OffsetJoin", QStringLiteral("unknown"));
         f.action->loadOptions();
         CHECK(f.action->offsetMode() == LC_OffsetMode::Curve);
         CHECK(f.action->fillRule() == LC_CurveFillRule::NonZero);
+        CHECK(f.action->offsetJoin() == LC_OffsetJoin::Miter);
         CHECK_FALSE(f.action->isPreparing());
     }
 }
@@ -330,6 +339,48 @@ TEST_CASE("Offset toolbar replaces pending hovers when changing mode or fill and
     CHECK(f.graphic.countUndoCycles() == 0); CHECK_FALSE(star->isDeleted());
 }
 
+TEST_CASE("Changing polyline corners replaces the pending preview and commits the chosen exact joins",
+          "[gui][offsetcurve][enable][options][widget][join]") {
+    Fixture f;
+    auto* square = new RS_Polyline(&f.graphic);
+    for (const auto& p : std::vector<RS_Vector>{{0, 0}, {10, 0}, {10, 10}, {0, 10}}) square->addVertex(p);
+    square->setClosed(true); square->endPolyline(); square->setLayer(f.graphic.getActiveLayer());
+    f.graphic.addEntity(square);
+    f.start({square}, 1.); f.action->showToolbar();
+    auto* toolbar = f.context.toolbar; REQUIRE(toolbar);
+    auto* mode = toolbar->findChild<QComboBox*>("cbOffsetMode"); REQUIRE(mode);
+    auto* join = toolbar->findChild<QComboBox*>("cbOffsetJoin"); REQUIRE(join);
+    CHECK(join->currentText() == "Miter");
+    mode->setCurrentIndex(1); CHECK_FALSE(join->isEnabled());
+    mode->setCurrentIndex(0); REQUIRE(join->isEnabled());
+    const auto event = lc::test::eventAt(-.5, 5.);
+    f.action->onMouseMoveEventSelected(Probe::SetReferencePoint, &event);
+    REQUIRE(f.action->isPreparing());
+    const auto check = [](const RS_Entity* root, bool round) {
+        const auto* loop = dynamic_cast<const RS_Polyline*>(root); REQUIRE(loop); CHECK(loop->isClosed());
+        int lines = 0, arcs = 0;
+        for (const auto* edge : *loop) {
+            lines += edge->rtti() == RS2::EntityLine;
+            arcs += edge->rtti() == RS2::EntityArc;
+        }
+        CHECK(lines == 4); CHECK(arcs == (round ? 4 : 0));
+    };
+    for (bool round : {true, false, true}) {
+        join->setCurrentIndex(int(round));
+        REQUIRE(f.action->isPreparing()); lc::test::awaitCreation(*f.action);
+        REQUIRE(f.action->m_preview->count() == 1);
+        check(f.action->m_preview->firstEntity(), round);
+        f.action->updateOptions(); CHECK_FALSE(f.action->isPreparing());
+        CHECK(f.graphic.countUndoCycles() == 0);
+    }
+    f.commit({-.5, 5.});
+    REQUIRE(f.action->committed); REQUIRE(f.action->committed->sources.size() == 1);
+    const auto& output = f.action->committed->sources.front().createdEntities;
+    REQUIRE(output.size() == 1); check(output.front(), true);
+    CHECK(f.graphic.countUndoCycles() == 1);
+    REQUIRE(f.graphic.undo()); CHECK_FALSE(square->isDeleted());
+}
+
 TEST_CASE("Compact mode and fill rows edit the same policy and disable Editable only in Area",
           "[gui][offsetcurve][enable][options][compact][area]") {
     prepareCompactFactory();
@@ -341,17 +392,25 @@ TEST_CASE("Compact mode and fill rows edit the same policy and disable Editable 
         filler->fillToolOptionsContainer(&root);
         auto* mode = dynamic_cast<LC_PropertyEnum*>(root.findChildProperties("$a_offsetMode").value(0)); REQUIRE(mode);
         auto* rule = dynamic_cast<LC_PropertyEnum*>(root.findChildProperties("$a_fillRule").value(0));
+        auto* join = dynamic_cast<LC_PropertyEnum*>(root.findChildProperties("$a_offsetJoin").value(0));
+        REQUIRE(join); CHECK(join->isEditableByUser() == !area);
         auto* editable = dynamic_cast<LC_PropertyBool*>(root.findChildProperties("$a_editableOffsetCurve").value(0));
         REQUIRE(editable); CHECK(editable->isEditableByUser() == !area); CHECK(editable->value() == !area);
         CHECK(mode->value() == int(area));
         if (area) {
             REQUIRE(rule); REQUIRE(rule->setValue(1, PropertyChangeReasonEdit));
             CHECK(f.action->request().fillRule == LC_CurveFillRule::EvenOdd);
-        } else CHECK_FALSE(rule);
+        } else {
+            CHECK_FALSE(rule);
+            REQUIRE(join->setValue(1, PropertyChangeReasonEdit));
+            CHECK(f.action->request().join == LC_OffsetJoin::Round);
+        }
         REQUIRE(mode->setValue(int(!area), PropertyChangeReasonEdit));
         settle();
     }
     CHECK(f.action->offsetMode() == LC_OffsetMode::Area);
+    CHECK(f.action->request().join == LC_OffsetJoin::Miter);
+    CHECK(f.action->offsetJoin() == LC_OffsetJoin::Round);
     CHECK(f.action->request().fillRule == LC_CurveFillRule::EvenOdd);
     CHECK_FALSE(f.action->isPreparing()); CHECK(f.context.messages.isEmpty());
 }
@@ -396,6 +455,7 @@ TEST_CASE("Offset widget population blocks all dependent signals for the full up
         const QSignalBlocker prior(box);
         f.action->setOffsetMode(LC_OffsetMode::Area);
         f.action->setFillRule(LC_CurveFillRule::EvenOdd);
+        f.action->setOffsetJoin(LC_OffsetJoin::Round);
         f.action->setEditableOffsetCurve(false); f.action->setCopiesNumber(3);
         widget->setAction(f.action.get(), true);
         CHECK(box->signalsBlocked()); CHECK_FALSE(box->isChecked()); CHECK(changed == 0);

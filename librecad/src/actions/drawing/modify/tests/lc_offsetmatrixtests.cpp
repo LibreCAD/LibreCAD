@@ -23,8 +23,7 @@
 // action: the source pre-selected, a fixed distance, one click at the pick,
 // Keep Originals off as the matrix was measured. Each row checks the outcome,
 // what was committed, the command line, and that the hover preview showed the
-// same (or said why nothing is shown). Rows that refuse a polyline pin the
-// interim safety net and change when polylines are offset by the engine.
+// same (or said why nothing is shown).
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -222,7 +221,8 @@ SourceMaker ellipse(const double from, const double to) {
 }
 
 const QString kNothingLeft = QStringLiteral("nothing is left at this distance");
-const QString kNotTrimmed = QStringLiteral("its offset would cross itself, which polylines do not support yet");
+const QString kTopology = QStringLiteral("the offset touches itself where it cannot be trimmed reliably");
+const QString kInvalid = QStringLiteral("it cannot be offset");
 
 QString refusal(const QString& reason) {
     return QStringLiteral("1 of 1 selected entities could not be offset: ") + reason;
@@ -272,12 +272,14 @@ struct MatrixFixture {
     MatrixFixture& operator=(const MatrixFixture&) = delete;
 
     Run run(const RS_Vector& pick, const double distance, const int copies = 1, const bool keepOriginals = false,
-            LC_OffsetMode mode = LC_OffsetMode::Curve, LC_CurveFillRule fill = LC_CurveFillRule::NonZero) {
+            LC_OffsetMode mode = LC_OffsetMode::Curve, LC_CurveFillRule fill = LC_CurveFillRule::NonZero,
+            LC_OffsetJoin join = LC_OffsetJoin::Miter) {
         Run result;
         // the outcome, from a request the tool would make, not applied
         RS_OffsetData data;
         data.mode = mode;
         data.fillRule = fill;
+        data.join = join;
         data.coord = pick;
         data.distance = distance;
         data.keepOriginals = keepOriginals;
@@ -297,6 +299,7 @@ struct MatrixFixture {
         m_action = std::make_unique<MatrixProbe>(&m_context);
         m_action->setOffsetMode(mode);
         m_action->setFillRule(fill);
+        m_action->setOffsetJoin(join);
         m_action->setDistanceFixed(true);
         m_action->setDistance(distance);
         m_action->setKeepOriginals(keepOriginals);
@@ -374,7 +377,15 @@ void checkSplit(const Run& run, RS2::EntityType type, bool kept = false) {
     REQUIRE(run.made.size() == 2);
     for (const auto* root : run.made) {
         REQUIRE(root->rtti() == type);
-        CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-7);
+        if (type == RS2::EntityPolyline) {
+            const auto* ring = static_cast<const RS_Polyline*>(root);
+            REQUIRE(ring->isClosed());
+            REQUIRE(ring->last());
+            CHECK(ring->last()->getStartpoint().distanceTo(ring->getEndpoint()) < 1e-7);
+            CHECK(ring->last()->getEndpoint().distanceTo(ring->getStartpoint()) < 1e-7);
+        } else {
+            CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-7);
+        }
     }
     auto* left = run.made.front();
     auto* right = run.made.back();
@@ -409,14 +420,12 @@ TEST_CASE("Matrix: refused and vanished polylines keep their source", "[offset][
     const std::vector<Row> rows{
         {"M-P1 at 2", rectangle(), {5, 1.5}, 2.0, vanished, kNothingLeft},
         {"M-P1 at 3", rectangle(), {5, 1.5}, 3.0, vanished, kNothingLeft},
-        {"M-P2 at 0.5", openU(), {0.5, 2.5}, 0.5, refused, kNotTrimmed},
+        {"M-P2 at 0.5", openU(), {0.5, 2.5}, 0.5, refused, kTopology},
         {"M-P2 at 0.6", openU(), {0.5, 2.5}, 0.6, vanished, kNothingLeft},
-        {"M-P5 at 2", semicircleU(), {4.5, 2}, 2.0, refused, kNotTrimmed},
+        {"M-P5 at 2", semicircleU(), {4.5, 2}, 2.0, refused, kTopology},
         {"M-P5 at 3", semicircleU(), {4.5, 2}, 3.0, vanished, kNothingLeft},
-        {"M-P6 at 0.6", dumbbell(), {1, 2}, 0.6, refused, kNotTrimmed},
-        {"M-P7", polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true), {9, 5}, 1.0, refused, kNotTrimmed},
-        {"M-P8", polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false), {4, 1}, 1.0, refused, kNotTrimmed},
-        {"M-P9c", zigzag(), {3, 1}, 1.2, refused, kNotTrimmed},
+        {"M-P7", polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true), {9, 5}, 1.0, refused, kInvalid},
+        {"M-P8", polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false), {4, 1}, 1.0, refused, kInvalid},
         {"M-P11 at 2", twoArcCircle(), {2, 0.5}, 2.0, vanished, kNothingLeft},
     };
     for (const Row& row : rows) {
@@ -440,10 +449,10 @@ TEST_CASE("Matrix M-P1: the 10 x 4 rectangle", "[offset][matrix]") {
         CHECK(runsThrough(madePolyline(f.run({5, 1.5}, 1.0, 1, true), true), {{1, 1}, {9, 1}, {9, 3}, {1, 3}}));
     }
     SECTION("shrunk to a sliver or past its size") {
-        // 1.9999999 made a legitimate sliver 2e-7 wide: it is within the band
-        // every exact offset vanishes in, a deliberate change; 2 a zero-area
-        // loop, 2.0000001 an inverted sliver, 3 an inverted 4 x 2 rectangle
-        for (const double d : {1.9999999, 2.0, 2.0000001, 3.0}) {
+        // The long, positive-width sliver is unresolved, not empty.
+        MatrixFixture thin(rectangle());
+        checkNothingMade(thin.run({5, 1.5}, 1.9999999), LC_OffsetSourceStatus::OffsetFailed, kTopology);
+        for (const double d : {2.0, 2.0000001, 3.0}) {
             INFO("d = " << d);
             MatrixFixture f(rectangle());
             checkNothingMade(f.run({5, 1.5}, d), LC_OffsetSourceStatus::Vanished, kNothingLeft);
@@ -472,8 +481,8 @@ TEST_CASE("Matrix M-P2: the open U", "[offset][matrix]") {
     SECTION("at 0.5 its bottom has no length") {
         MatrixFixture f(openU());
         const Run run = f.run({0.5, 2.5}, 0.5);
-        checkNothingMade(run, LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
-        CHECK(run.outcome.detail == LC_OffsetFailureDetail::PolylineNotTrimmed);
+        checkNothingMade(run, LC_OffsetSourceStatus::OffsetFailed, kTopology);
+        CHECK(run.outcome.engineStatus == LC_CurveOffsetStatus::AmbiguousTopology);
     }
     SECTION("at 0.6 its arms swap") {
         MatrixFixture f(openU());
@@ -503,6 +512,16 @@ TEST_CASE("Matrix M-P3, M-P4, M-P10: corners that need no trimming", "[offset][m
         CHECK(runsThrough(madePolyline(three.run({5, 5}, 3.0)),
                           {{6 / kRoot5, -3 / kRoot5}, {5, 10 - 3 * kRoot5}, {10 - 6 / kRoot5, -3 / kRoot5}}));
     }
+    SECTION("Round keeps the exposed quarter circle at the origin") {
+        MatrixFixture f(l);
+        const auto& path = madePolyline(f.run({-1, -1}, 1, 1, false, LC_OffsetMode::Curve,
+                                              LC_CurveFillRule::NonZero, LC_OffsetJoin::Round));
+        REQUIRE(path.count() == 3);
+        const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(1));
+        REQUIRE(arc);
+        CHECK(arc->getCenter().distanceTo({0, 0}) < 1e-8);
+        CHECK(std::abs(arc->getRadius() - 1) < 1e-8);
+    }
     SECTION("M-P10: a square grown by 1") {
         MatrixFixture f(polyline({{0, 0}, {10, 0}, {10, 10}, {0, 10}}, true));
         const RS_Polyline& offset = madePolyline(f.run({-0.5, 5}, 1.0));
@@ -528,11 +547,11 @@ TEST_CASE("Matrix M-P5: the semicircle U", "[offset][matrix]") {
     }
     SECTION("at 2 its arc would wrap to the whole circle") {
         MatrixFixture f(semicircleU());
-        checkNothingMade(f.run({4.5, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        checkNothingMade(f.run({4.5, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kTopology);
     }
     SECTION("M-P5c: picked at the arc's centre") {
         MatrixFixture f(semicircleU());
-        checkNothingMade(f.run({4, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        checkNothingMade(f.run({4, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kTopology);
     }
     SECTION("at 3 nothing is left") {
         MatrixFixture f(semicircleU());
@@ -600,34 +619,32 @@ TEST_CASE("Matrix M-P6: the dumbbell", "[offset][matrix]") {
     }
     SECTION("shrunk by 0.6: the neck's offsets cross") {
         MatrixFixture f(dumbbell());
-        checkNothingMade(f.run({1, 2}, 0.6), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        const auto split = f.run({1, 2}, .6);
+        checkSplit(split, RS2::EntityPolyline);
+        CHECK(split.messages.isEmpty());
     }
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P7: the bow tie", "[offset][matrix]") {
-    // its offset crosses the source: refused until polylines are trimmed
     MatrixFixture f(polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true));
-    checkNothingMade(f.run({9, 5}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+    checkNothingMade(f.run({9, 5}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kInvalid);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P8: a repeated vertex", "[offset][matrix]") {
-    // two gaps and a segment of no length: refused until polylines are trimmed
     MatrixFixture f(polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false));
-    checkNothingMade(f.run({4, 1}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+    checkNothingMade(f.run({4, 1}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kInvalid);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P9: the zigzag", "[offset][matrix]") {
     const double s = 0.8 / kRoot5;
     const double m = 0.8 * kRoot5;
-    SECTION("M-P9a: picked below between two teeth, offset above: not fixed yet") {
-        // a tie between two segments; the engine's wedge rule settles it once
-        // polylines are offset by it
+    SECTION("M-P9a: both nearest teeth agree on the lower side") {
         MatrixFixture f(zigzag());
         CHECK(runsThrough(madePolyline(f.run({3, -0.5}, 0.8)),
-                          {{-2 * s, s}, {1, 2 + m}, {2, m}, {3, 2 + m}, {4, m}, {5, 2 + m}, {6 + 2 * s, s}}));
+                          {{2 * s, -s}, {1, 2 - m}, {2, -m}, {3, 2 - m}, {4, -m}, {5, 2 - m}, {6 - 2 * s, -s}}));
     }
     SECTION("M-P9b: picked under a peak") {
         MatrixFixture f(zigzag());
@@ -638,9 +655,18 @@ TEST_CASE("Matrix M-P9: the zigzag", "[offset][matrix]") {
         MatrixFixture f(zigzag());
         CHECK(madePolyline(f.run({3, 1}, 0.8, 1, true), true).count() == 6);
     }
-    SECTION("M-P9c: its end stubs run backwards") {
+    SECTION("M-P9c: the inverted stubs are trimmed back to two clipped arcs") {
         MatrixFixture f(zigzag());
-        checkNothingMade(f.run({3, 1}, 1.2), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        const auto& path = madePolyline(f.run({3, 1}, 1.2));
+        const double y = -std::sqrt(1.2 * 1.2 - 1);
+        CHECK(runsThrough(path, {{1, y}, {3, y}, {5, y}}));
+        REQUIRE(path.count() == 2);
+        for (int i = 0; i < 2; ++i) {
+            const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(i));
+            REQUIRE(arc);
+            CHECK(arc->getCenter().distanceTo({2. + 2. * i, 0}) < 1e-7);
+            CHECK(std::abs(arc->getRadius() - 1.2) < 1e-7);
+        }
     }
 }
 

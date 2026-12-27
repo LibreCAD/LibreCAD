@@ -85,7 +85,7 @@ std::unique_ptr<RS_Entity> normalizedPolyline(const RS_Polyline& source);
 LC_CurveOffsetMaterializationResult createTrimmedPolylines(const RS_Polyline& source,
                                                          const LC_CurveOffsetRequest& request,
                                                          const LC_CurveOffsetOptions& options,
-                                                         const LC_OffsetSourceBudget& budget);
+                                                         const LC_OffsetSourceBudget& budget, bool miter = false);
 
 LC_OffsetSideResolution resolveSideImpl(const OffsetSource& source, const RS_Vector& p,
                                         const LC_CurveOffsetTolerances& tolerance);

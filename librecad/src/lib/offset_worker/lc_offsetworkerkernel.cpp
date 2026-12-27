@@ -526,6 +526,7 @@ result::Produced LC_OffsetWorkerKernel::produce(const req::Produce& input, Trace
     data.asOffsetCurve = input.asOffsetCurve;
     data.mode = input.mode;
     data.fillRule = input.fillRule;
+    data.join = input.join;
     data.keepOriginals = true;
     LC_OffsetSourceOutcome observed;
     observed.copiesRequested = input.copies;

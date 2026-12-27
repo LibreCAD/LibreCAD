@@ -55,6 +55,11 @@ LC_OffsetOptionsWidget::LC_OffsetOptionsWidget(): ui(new Ui::LC_OffsetOptionsWid
         action->setFillRule(index == 1 ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero);
         if (action) action->updateOptions();
     });
+    connect(ui->cbOffsetJoin, &QComboBox::currentIndexChanged, this, [this](int index) {
+        const QPointer<LC_ActionModifyOffset> action(m_action);
+        action->setOffsetJoin(index == 1 ? LC_OffsetJoin::Round : LC_OffsetJoin::Miter);
+        if (action) action->updateOptions();
+    });
     connect(ui->cbEditableOffsetCurve, &QCheckBox::clicked, this,
         &LC_OffsetOptionsWidget::onEditableOffsetCurveClicked);
     pickDistanceSetup("distance", ui->tbPickDistance, ui->leDist);
@@ -88,7 +93,7 @@ void LC_OffsetOptionsWidget::doUpdateByAction(RS_ActionInterface* a) {
         multipleSignals(ui->cbMultipleCopies), numberSignals(ui->sbNumberOfCopies),
         layerSignals(ui->cbCurrentLayer), attributeSignals(ui->cbCurrentAttr),
         originalSignals(ui->cbKeepOriginals), nativeSignals(ui->cbEditableOffsetCurve),
-        modeSignals(ui->cbOffsetMode), fillSignals(ui->cbFillRule);
+        modeSignals(ui->cbOffsetMode), fillSignals(ui->cbFillRule), joinSignals(ui->cbOffsetJoin);
     ui->leDist->setText(dist);
     ui->leDist->setEnabled(distanceFixed);
     ui->tbPickDistance->setEnabled(distanceFixed);
@@ -104,6 +109,9 @@ void LC_OffsetOptionsWidget::doUpdateByAction(RS_ActionInterface* a) {
     ui->cbOffsetMode->setCurrentIndex(area ? 1 : 0);
     ui->cbFillRule->setVisible(area);
     ui->cbFillRule->setCurrentIndex(m_action->fillRule() == LC_CurveFillRule::EvenOdd ? 1 : 0);
+    ui->cbOffsetJoin->setVisible(!area);
+    ui->cbOffsetJoin->setEnabled(!area);
+    ui->cbOffsetJoin->setCurrentIndex(m_action->offsetJoin() == LC_OffsetJoin::Round ? 1 : 0);
     ui->cbEditableOffsetCurve->setEnabled(!area);
     ui->cbEditableOffsetCurve->setChecked(m_action->isEditableOffsetCurve());
 }

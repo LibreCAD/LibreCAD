@@ -39,6 +39,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 struct RS_OffsetData;
 enum class LC_OffsetMode;
+enum class LC_OffsetJoin;
 enum class LC_CurveFillRule;
 struct LC_OffsetBatchOutcome;
 struct LC_OffsetSourceOutcome;
@@ -74,6 +75,8 @@ public:
     void setOffsetMode(LC_OffsetMode mode);
     LC_CurveFillRule fillRule() const { return m_areaFillRule; }
     void setFillRule(LC_CurveFillRule rule);
+    LC_OffsetJoin offsetJoin() const { return m_polylineJoin; }
+    void setOffsetJoin(LC_OffsetJoin join);
 protected:
     /**
      * Action States.
@@ -129,6 +132,7 @@ private:
     // Keep inactive preferences out of the effective request and its stale-work checks.
     bool m_editablePreference = false;
     LC_CurveFillRule m_areaFillRule{};
+    LC_OffsetJoin m_polylineJoin{};
     struct Work;
     void initWorker();
     bool isCommitting() const;

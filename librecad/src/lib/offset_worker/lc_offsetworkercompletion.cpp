@@ -217,7 +217,7 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
         deep += cost.deepEntities;
         prepared.entities.push_back(std::move(entity));
     }
-    if (area) {
+    if (area || input->producesPolylines()) {
         // A shared child between two contours escapes per-root accounting.
         std::vector<const RS_Entity*> roots;
         roots.reserve(prepared.entities.size());

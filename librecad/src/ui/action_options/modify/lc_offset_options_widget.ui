@@ -44,7 +44,7 @@
    <property name="bottomMargin">
     <number>1</number>
    </property>
-   <item row="0" column="14">
+   <item row="0" column="15">
     <spacer name="horizontalSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
@@ -98,6 +98,26 @@
     </widget>
    </item>
    <item row="0" column="13">
+    <widget class="QComboBox" name="cbOffsetJoin">
+     <property name="accessibleName">
+      <string>Polyline corners</string>
+     </property>
+     <property name="toolTip">
+      <string>Choose Miter or Round for outer polyline corners. Unsafe miters and tips farther than four times the offset distance stay round.</string>
+     </property>
+     <item>
+      <property name="text">
+       <string>Miter</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Round</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="0" column="14">
     <widget class="QCheckBox" name="cbEditableOffsetCurve">
      <property name="toolTip">
       <string>Keep eligible offsets of ellipses, splines, parabolas and bounded hyperbolas editable.</string>
@@ -244,6 +264,7 @@
   <tabstop>cbCurrentLayer</tabstop>
   <tabstop>cbOffsetMode</tabstop>
   <tabstop>cbFillRule</tabstop>
+  <tabstop>cbOffsetJoin</tabstop>
   <tabstop>cbEditableOffsetCurve</tabstop>
  </tabstops>
  <resources>

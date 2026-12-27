@@ -75,7 +75,10 @@ struct Produce {
     LC_OffsetBatchLimits limits;
     LC_OffsetMode mode{LC_OffsetMode::Curve};
     LC_CurveFillRule fillRule{LC_CurveFillRule::NonZero};
+    LC_OffsetJoin join{LC_OffsetJoin::Miter};
 
+    const LC_OffsetPolylineData* polyline() const;
+    bool producesPolylines() const { return mode == LC_OffsetMode::Curve && polyline(); }
     bool hasValidPolicy(bool cached = false) const;
 };
 struct CachedProduce {
@@ -117,8 +120,8 @@ std::optional<LC_OffsetSourceGeometry> decodeSourceGeometry(const QCborArray&);
 std::optional<QCborArray> encodeProducedGeometry(const LC_OffsetSourceGeometry&);
 std::optional<LC_OffsetSourceGeometry> decodeProducedGeometry(const QCborArray&);
 bool isSourceGeometryEncodable(const LC_OffsetSourceGeometry&);
-/** Check the wire item budget before staging a closed polyline for Area. */
-bool fitsAreaRequest(const LC_OffsetSourceGeometry&, bool hasMinimum, bool hasMaximum, bool hasFallback);
+/** Check the wire item budget before staging a polyline in either mode. */
+bool fitsPolylineRequest(const LC_OffsetSourceGeometry&, bool hasMinimum, bool hasMaximum, bool hasFallback);
 std::optional<QCborArray> encodeSourceDefinition(const LC_OffsetSourceDefinition&);
 std::optional<LC_OffsetSourceDefinition> decodeSourceDefinition(const QCborArray&);
 std::optional<QCborArray> encodePick(const LC_OffsetCacheTrim::Pick&);
@@ -135,7 +138,9 @@ bool scanPreview(const QCborArray&);
  * [cache,cutter,pick,trim], [cache,conic,conicPick,cachePick-or-null,trim].
  * CheckThrough (op 4): [cache,definition,worldTolerance,point,check].
  * Produce (op 5): [source,context,bounds,coordinate,fallback-or-null,distance,
- * copies,asOffsetCurve,preview,batchLimits,mode,fillRule]. Curve uses NonZero.
+ * copies,asOffsetCurve,preview,batchLimits,mode,fillRule,join]. Curve uses NonZero.
+ * Curve polylines accept Miter or Round without caching or native adoption.
+ * All other requests use the default Miter field.
  * Area accepts closed typed polylines with NonZero or EvenOdd, without native adoption.
  * CachedProduce (op 6): [Curve Produce-body,preview-snapshot]. Snapshot
  * [revision,otherEntries,cleared,entries], entry [side,magnitude,budget,status,

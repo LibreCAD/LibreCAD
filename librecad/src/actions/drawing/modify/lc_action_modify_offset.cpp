@@ -125,12 +125,13 @@ void LC_ActionModifyOffset::keyPressEvent(QKeyEvent* event) {
 }
 
 bool LC_ActionModifyOffset::selectionNeedsWorker() const {
-    // Only batch preparation knows whether selected children form a closed run.
+    // Batch preparation determines which selected children form a run.
     if (m_offsetData->mode == LC_OffsetMode::Area) return true;
     if (m_sourceInputs && m_previewSources == m_selectedEntities && m_sourceInputs->needsWorker()) return true;
     std::unordered_set<const RS_Entity*> missing(m_selectedEntities.begin(), m_selectedEntities.end());
     for (auto* entity : *m_document) {
-        if (missing.erase(entity) && (dynamic_cast<const RS_Ellipse*>(entity) || dynamic_cast<const LC_OffsetCurve*>(entity) ||
+        if (missing.erase(entity) && (dynamic_cast<const RS_Polyline*>(entity) ||
+            dynamic_cast<const RS_Ellipse*>(entity) || dynamic_cast<const LC_OffsetCurve*>(entity) ||
             (m_offsetData->asOffsetCurve && LC_CurveOffset::isSupportedSource(*entity))))
             return true;
         if (missing.empty()) return false;
@@ -138,7 +139,7 @@ bool LC_ActionModifyOffset::selectionNeedsWorker() const {
     for (auto* entity : *m_document) {
         const auto* container = dynamic_cast<const RS_EntityContainer*>(entity);
         if (!container || (!dynamic_cast<const RS_Polyline*>(entity) && !dynamic_cast<const LC_OffsetCurve*>(entity))) continue;
-        for (const auto* child : *container) if (missing.erase(child) && dynamic_cast<const LC_OffsetCurve*>(entity)) return true;
+        for (const auto* child : *container) if (missing.erase(child)) return true;
         if (missing.empty()) return false;
     }
     return true; // Unknown/stale retained addresses must refuse owned admission, never reach synchronous dereferences.
@@ -173,12 +174,19 @@ void LC_ActionModifyOffset::setFillRule(LC_CurveFillRule rule) {
     setOffsetMode(offsetMode());
 }
 
+void LC_ActionModifyOffset::setOffsetJoin(LC_OffsetJoin join) {
+    m_polylineJoin = join;
+    setOffsetMode(offsetMode());
+}
+
 void LC_ActionModifyOffset::setOffsetMode(LC_OffsetMode mode) {
     const bool area = mode == LC_OffsetMode::Area;
     const auto fill = area ? m_areaFillRule : LC_CurveFillRule::NonZero;
-    if (mode == offsetMode() && fill == m_offsetData->fillRule) return;
+    const auto join = area ? LC_OffsetJoin::Miter : m_polylineJoin;
+    if (mode == offsetMode() && fill == m_offsetData->fillRule && join == m_offsetData->join) return;
     m_offsetData->mode = mode;
     m_offsetData->fillRule = fill;
+    m_offsetData->join = join;
     m_offsetData->asOffsetCurve = !area && m_editablePreference;
 
     // Replay only an existing hover, never a pending click or initial panel population.
@@ -212,6 +220,7 @@ void LC_ActionModifyOffset::doSaveOptions() {
     save("EditableOffsetCurve", m_editablePreference);
     save("OffsetMode", offsetMode() == LC_OffsetMode::Area ? QStringLiteral("Area") : QStringLiteral("Curve"));
     save("FillRule", fillRule() == LC_CurveFillRule::EvenOdd ? QStringLiteral("EvenOdd") : QStringLiteral("NonZero"));
+    save("OffsetJoin", offsetJoin() == LC_OffsetJoin::Round ? QStringLiteral("Round") : QStringLiteral("Miter"));
 }
 
 void LC_ActionModifyOffset::doLoadOptions() {
@@ -238,6 +247,7 @@ void LC_ActionModifyOffset::doLoadOptions() {
     // The interactive default belongs to the saved-options lifecycle, not construction.
     setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
     m_areaFillRule = load("FillRule", "NonZero") == "EvenOdd" ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero;
+    m_polylineJoin = load("OffsetJoin", "Miter") == "Round" ? LC_OffsetJoin::Round : LC_OffsetJoin::Miter;
     setOffsetMode(load("OffsetMode", "Curve") == "Area" ? LC_OffsetMode::Area : LC_OffsetMode::Curve);
 }
 
@@ -293,8 +303,6 @@ QString LC_ActionModifyOffset::offsetFailureReason(const LC_OffsetSourceOutcome&
             return tr("it has elliptic segments");
         case LC_OffsetFailureDetail::RequiresClosedPolyline:
             return tr("Area requires a closed polyline of lines and circular arcs");
-        case LC_OffsetFailureDetail::PolylineNotTrimmed:
-            return tr("its offset would cross itself, which polylines do not support yet");
         case LC_OffsetFailureDetail::SourceRetraces:
             return tr("it runs over itself");
         case LC_OffsetFailureDetail::InvalidDistance:

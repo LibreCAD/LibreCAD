@@ -38,11 +38,9 @@ class RS_Polyline;
  * rests on sampling. Candidate pairs come from a uniform grid over segment
  * boxes, so checking n segments costs O(n) for ordinary shapes.
  *
- * checkLegacyPolylineOffset() is the gate Modify > Offset applies to what
- * RS_Polyline::offset() makes, until polylines are offset by the curve-offset
- * engine: that code joins neighbouring offsets pairwise and never trims a loop,
- * so its result may run backwards, leave gaps, cross itself or come nearer to
- * the source than the distance, and it always reports success.
+ * checkLegacyPolylineOffset() characterizes RS_Polyline::offset() and
+ * its pairwise joins. Modify > Offset uses these segment primitives to
+ * check trimmed chains in createTrimmedPolylines().
  */
 
 /** One child of a polyline as it is travelled: a line from a to b, or an arc. */
