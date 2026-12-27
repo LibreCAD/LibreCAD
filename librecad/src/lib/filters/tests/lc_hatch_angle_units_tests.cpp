@@ -626,7 +626,8 @@ namespace {
 // A solid HATCH bounded by the arc of an ellipse (center 50,30, major axis
 // 40,0, ratio 0.5) and by the lines from its end to the center and from the
 // center to its start.
-std::string ellipseSectorHatchDxf(double angle1, double angle2, bool ccw) {
+std::string ellipseSectorHatchDxf(double angle1, double angle2, bool ccw,
+                                  double normalZ = 1., bool legacy = false) {
     const auto pointAt = [&](double degrees) {
         const double angle = (ccw ? degrees : -degrees) * kPi / 180.0;
         const double radius =
@@ -636,11 +637,15 @@ std::string ellipseSectorHatchDxf(double angle1, double angle2, bool ccw) {
     };
     const RS_Vector start = pointAt(angle1);
     const RS_Vector end = pointAt(angle2);
+    if (legacy) {
+        angle1 = 360. - angle1;
+        angle2 = 360. - angle2;
+    }
     std::ostringstream out;
     out.precision(17);
     out << "0\nSECTION\n2\nENTITIES\n"
            "0\nHATCH\n5\n30\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
-           "10\n0.0\n20\n0.0\n30\n0.0\n210\n0.0\n220\n0.0\n230\n1.0\n"
+           "10\n0.0\n20\n0.0\n30\n0.0\n210\n0.0\n220\n0.0\n230\n" << normalZ << "\n"
            "2\nSOLID\n70\n1\n71\n0\n91\n1\n92\n1\n93\n3\n"
            "72\n3\n10\n50.0\n20\n30.0\n11\n40.0\n21\n0.0\n40\n0.5\n"
            "50\n" << angle1 << "\n51\n" << angle2 << "\n73\n" << ccw << "\n"
@@ -684,7 +689,7 @@ TEST_CASE("Elliptic arcs of a hatch boundary follow the DXF angles",
 
     const std::vector<std::array<double, 2>> angles{
         {20.0, 130.0}, {100.0, 290.0}, {200.0, 340.0},
-        {90.0, 270.0}, {300.0, 400.0}, {250.0, 560.0}};
+        {90.0, 270.0}, {300.0, 400.0}, {250.0, 560.0}, {20.0, 490.0}, {-60.0, 40.0}};
     for (const auto& [angle1, angle2] : angles) {
         for (const bool ccw : {true, false}) {
             CAPTURE(angle1, angle2, ccw);
@@ -732,20 +737,102 @@ TEST_CASE("Clockwise elliptic arcs of earlier LibreCAD versions are kept",
     const lc::test::OutputDirectory directory("lc_hatch_ellipse_legacy");
     const auto file = directory.file("legacy.dxf");
 
-    // The angles of the edge were not negated: -20 and -130 degrees
-    std::string dxf = ellipseSectorHatchDxf(20.0, 130.0, false);
-    const std::string stored = "50\n20\n51\n130\n";
-    const auto position = dxf.find(stored);
-    REQUIRE(position != std::string::npos);
-    dxf.replace(position, stored.size(), "50\n340\n51\n230\n");
+    // The last case leaves a gap much smaller than a fixed 0.0001 cutoff.
+    const auto start = GENERATE(20., 90., 0.00001);
+    CAPTURE(start);
+    const double end = start == 20. ? 130. : start + 180.;
     {
         std::ofstream out(file);
-        out << dxf;
+        out << ellipseSectorHatchDxf(start, end, false, 1., true);
     }
 
     RS_Graphic graphic;
-    CHECK(soleHatchArea(file, graphic) ==
-          Catch::Approx(sectorArea(20.0, 130.0)).epsilon(1e-3));
+    REQUIRE(soleHatchArea(file, graphic) ==
+            Catch::Approx(sectorArea(start, end)).epsilon(1e-3));
+    if (start == 90.) {
+        // Swapping these endpoints gives the other half with exactly the same area.
+        auto* hatch = graphic.first();
+        hatch->calculateBorders();
+        CHECK(hatch->getMin().x == Catch::Approx(10.));
+        CHECK(hatch->getMax().x == Catch::Approx(50.));
+    }
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Hatch ellipse from 4 to 364 degrees covers a full turn", "[lc-hatchfix][dxf-hatch][issue1114]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+    const lc::test::OutputDirectory directory("lc_hatch_ellipse_full_turn");
+    const auto file = directory.file("turn.dxf");
+    {
+        std::ofstream out(file);
+        out << "0\nSECTION\n2\nENTITIES\n0\nHATCH\n8\n0\n100\nAcDbHatch\n"
+               "10\n0\n20\n0\n30\n0\n2\nSOLID\n70\n1\n71\n0\n91\n1\n"
+               "92\n1\n93\n1\n72\n3\n10\n50\n20\n30\n11\n30\n21\n40\n"
+               "40\n0.5\n50\n4\n51\n364\n73\n1\n97\n0\n75\n0\n76\n1\n"
+               "98\n0\n0\nENDSEC\n0\nEOF\n";
+    }
+    RS_Graphic graphic;
+    CHECK(soleHatchArea(file, graphic) == Catch::Approx(kPi * 50. * 25.).epsilon(1e-3));
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("DWG hatch sectors retain the ellipse and its world quadrant", "[lc-hatchfix][dxf-hatch][dwg]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+    const bool ccw = GENERATE(false, true);
+    const double normalZ = GENERATE(-1., 1.);
+    const auto format = GENERATE(RS2::FormatDWG2004, RS2::FormatDWG2018);
+    CAPTURE(ccw, normalZ, format);
+    const lc::test::OutputDirectory directory("lc_hatch_ellipse_dwg");
+    const auto source = directory.file("sector.dxf");
+    const auto saved = directory.file("sector.dwg");
+    {
+        std::ofstream out(source);
+        out << ellipseSectorHatchDxf(0., 45., ccw, normalZ);
+    }
+    const auto checkSector = [ccw, normalZ](RS_Graphic& drawing) {
+        REQUIRE(!drawing.empty());
+        auto* hatch = dynamic_cast<RS_Hatch*>(drawing.first());
+        REQUIRE(hatch);
+        hatch->calculateBorders();
+        // At a polar angle of 45 degrees, x = |y| in the ellipse frame.
+        // The parameter is atan(2), which differs from the stored angle.
+        const double rise = 40. / std::sqrt(5.);
+        CHECK(hatch->getTotalArea() == Catch::Approx(400. * std::atan(2.)).epsilon(1e-3));
+        CHECK(hatch->getMin().x == Catch::Approx(normalZ < 0 ? -90. : 50.));
+        CHECK(hatch->getMax().x == Catch::Approx(normalZ < 0 ? -50. : 90.));
+        CHECK(hatch->getMin().y == Catch::Approx(ccw ? 30. : 30. - rise));
+        CHECK(hatch->getMax().y == Catch::Approx(ccw ? 30. + rise : 30.));
+    };
+
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, source, RS2::FormatDXFRW));
+    checkSector(graphic);
+    REQUIRE(lc::test::exportDrawing(graphic, saved, format));
+
+    HatchCapture cap;
+    dwgR reader(saved.string().c_str());
+    REQUIRE(reader.read(&cap, true));
+    REQUIRE(cap.m_hatchCount == 1);
+    CHECK(cap.m_hatch.extPoint.z == normalZ);
+    REQUIRE(cap.m_hatch.looplist.size() == 1);
+    const auto& edges = cap.m_hatch.looplist.front()->objlist;
+    REQUIRE(edges.size() == 3);
+    const auto found = std::find_if(edges.begin(), edges.end(), [](const auto& edge) {
+        return edge->eType == DRW::ELLIPSE;
+    });
+    REQUIRE(found != edges.end());
+    const auto* ellipse = dynamic_cast<const DRW_Ellipse*>(found->get());
+    REQUIRE(ellipse);
+    CHECK(ellipse->ratio == Catch::Approx(0.5));
+    const bool same = (ellipse->isccw != 0) == ccw;
+    CHECK(std::cos(ellipse->staparam - (same ? 0. : -kPi / 4.)) == Catch::Approx(1.));
+    CHECK(std::cos(ellipse->endparam - (same ? kPi / 4. : 0.)) == Catch::Approx(1.));
+
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, saved, RS2::FormatDWG));
+    checkSector(reopened);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)

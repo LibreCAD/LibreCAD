@@ -340,15 +340,16 @@ void appendHatchLoopEdges(DRW_HatchLoop& loop,
       ell->secPoint.y = el->getMajorP().y;
       ell->ratio = el->getRatio();
       if (el->isEllipticArc()) {
-        const double rot = el->getMajorP().angle();
-        const double startAng = RS_Math::correctAngle(
-            el->getCenter().angleTo(el->getStartpoint()) - rot);
-        const double endAng = RS_Math::correctAngle(
-            el->getCenter().angleTo(el->getEndpoint()) - rot);
-        // The angles of a clockwise edge are stored negated, as for arcs.
+        // HATCH stores polar angles about the major axis. Work in the local
+        // frame so a far-away center does not cost endpoint precision.
         ell->isccw = !el->isReversed();
-        ell->staparam = ell->isccw ? startAng : 2 * M_PI - startAng;
-        ell->endparam = ell->isccw ? endAng : 2 * M_PI - endAng;
+        const auto polarAngle = [&](double parameter) {
+          const double y = ell->ratio * std::sin(parameter);
+          return RS_Math::correctAngle(
+              std::atan2(ell->isccw ? y : -y, std::cos(parameter)));
+        };
+        ell->staparam = polarAngle(el->getAngle1());
+        ell->endparam = polarAngle(el->getAngle2());
       } else {
         ell->staparam = 0.0;
         ell->endparam = 2 * M_PI;
