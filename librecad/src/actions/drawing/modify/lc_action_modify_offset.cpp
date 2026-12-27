@@ -242,8 +242,7 @@ void LC_ActionModifyOffset::doLoadOptions() {
     const bool multiCopy  = loadBool("MultipleCopies", false);
     setUseMultipleCopies(multiCopy);
 
-    const int copies = loadInt("Copies", 1);
-    setCopiesNumber(copies);
+    setCopiesNumber(std::clamp(loadInt("Copies", 1), 1, RS_OffsetData::kMaximumOffsetCopies));
     // The interactive default belongs to the saved-options lifecycle, not construction.
     setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
     m_areaFillRule = load("FillRule", "NonZero") == "EvenOdd" ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero;
