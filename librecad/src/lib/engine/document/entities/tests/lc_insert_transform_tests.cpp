@@ -1326,3 +1326,42 @@ TEST_CASE("Clipboard spline moves refuse overflow while accepting an independent
     CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
     CHECK(spline->hasCurrentFitDefinition());
 }
+
+TEST_CASE("A shear is split into two rotations and scale factors for the expansion",
+          "[insert-transform]") {
+    for (const RS_Vector& scale : {RS_Vector{2, 1}, RS_Vector{0.01, 30}, RS_Vector{-2, 3},
+                                   RS_Vector{4, -1}, RS_Vector{-1, -5}}) {
+        for (const double outerDegrees : {0.0, 40.0, 210.0}) {
+            for (const double innerDegrees : {1.0, 30.0, 45.0, 137.0, 300.0}) {
+                INFO("scale " << scale.x << "," << scale.y << " outer " << outerDegrees
+                              << " inner " << innerDegrees);
+                LC_InsertTransform composed;
+                REQUIRE(LC_InsertTransform::compose(
+                    frameOf(insertData({0, 0}, scale, outerDegrees * kDegree)),
+                    frameOf(insertData({0, 0}, {1, 1}, innerDegrees * kDegree)), composed));
+
+                LC_InsertTransformParts parts;
+                REQUIRE(composed.decompose(parts) == LC_InsertTransformDecompositionStatus::Shear);
+                REQUIRE(composed.decomposeForExpansion(parts)
+                        == LC_InsertTransformDecompositionStatus::Ok);
+                CHECK(parts.reversesOrientation == (scale.x * scale.y < 0.0));
+                for (const RS_Vector& point : {RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{-3, 7}}) {
+                    RS_Vector stepped = point;
+                    stepped.rotate(parts.preAngle);
+                    stepped = RS_Vector{stepped.x * parts.scaleX, stepped.y * parts.scaleY};
+                    stepped.rotate(parts.angle);
+                    CHECK(stepped.distanceTo(composed.mapVector(point)) < 1e-9);
+                }
+            }
+        }
+    }
+
+    // a block flattened to a line is still refused
+    LC_InsertTransform flat;
+    flat.a = 1.0;
+    flat.b = 2.0;
+    flat.c = 2.0;
+    flat.d = 4.0;
+    LC_InsertTransformParts parts;
+    CHECK(flat.decomposeForExpansion(parts) == LC_InsertTransformDecompositionStatus::Degenerate);
+}

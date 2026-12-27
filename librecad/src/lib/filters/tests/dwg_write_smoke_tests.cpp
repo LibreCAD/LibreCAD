@@ -30563,9 +30563,9 @@ TEST_CASE("RS_FilterDXFRW preserves reflected MINSERT source fields across DWG "
     const RS_InsertData data = insert->getData();
     CHECK(data.name == QStringLiteral("GRID_SYMBOL"));
     // A reflected non-uniform MINSERT of a rotated nested INSERT composes
-    // to shear.  The source INSERT must survive, while the derived cache
-    // remains empty rather than containing an incorrect partial expansion.
-    REQUIRE(insert->count() == 0);
+    // to shear.  The source INSERT must survive, and its 3 x 2 array is
+    // expanded with the line of the nested block.
+    REQUIRE(insert->count() == 6);
     CHECK(data.insertionPoint.x == Catch::Approx(10.0));
     CHECK(data.insertionPoint.y == Catch::Approx(20.0));
     CHECK(data.insertionPoint.z == Catch::Approx(30.0));

@@ -52,7 +52,12 @@ enum class LC_InsertSourceEditStatus {
     Unrepresentable
 };
 
+/**
+ * The steps which apply a transform to an entity: rotate by preAngle, scale, reflect,
+ * rotate by angle.
+ */
 struct LC_InsertTransformParts {
+    double preAngle = 0.0; // only used by decomposeForExpansion()
     double scaleX = 1.0;
     double scaleY = 1.0;
     double angle = 0.0;
@@ -112,6 +117,13 @@ struct LC_InsertTransform {
 
     [[nodiscard]] LC_InsertTransformDecompositionStatus
     decompose(LC_InsertTransformParts& result) const;
+
+    /**
+     * As decompose(), but splits a shear, too: into a rotation, scale factors, and a second
+     * rotation. An INSERT cannot store that, but the entities of a block can be drawn with it.
+     */
+    [[nodiscard]] LC_InsertTransformDecompositionStatus
+    decomposeForExpansion(LC_InsertTransformParts& result) const;
 
 private:
     static RS_Vector mapArrayOffset(const RS_Vector& spacing, int column, int row,

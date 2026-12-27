@@ -71,6 +71,10 @@ bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     };
     const auto transformPoint = [&](RS_Vector point) {
         if (!finite(point)) return false;
+        if (parts.preAngle != 0.0) {
+            point.rotate(lcInsertTransformOrigin(), parts.preAngle);
+            if (!finite(point)) return false;
+        }
         point.scale(lcInsertTransformOrigin(), {parts.scaleX, std::abs(parts.scaleY)});
         if (!finite(point)) return false;
         if (parts.reversesOrientation) {
@@ -322,6 +326,9 @@ bool finiteOffsetClone(const RS_Entity& root, const LC_InsertTransform* transfor
                     // Check the actual decomposed operation sequence as well as
                     // the complete matrix; neither may publish infinities.
                     auto mapped = point;
+                    if (parts->preAngle != 0.0)
+                        mapped.rotate(lcInsertTransformOrigin(), parts->preAngle);
+                    if (!finite(mapped)) return false;
                     mapped.scale(lcInsertTransformOrigin(), {parts->scaleX, std::abs(parts->scaleY)});
                     if (!finite(mapped)) return false;
                     if (parts->reversesOrientation)
@@ -469,6 +476,9 @@ bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
     // angles, text alignment, image frames, and similar metadata) for a
     // negative component scale.
     std::size_t visits = 0;
+    if (parts.preAngle != 0.0 && !rotateExpansionLeaf(entity, parts.preAngle, visits))
+        return false;
+    visits = 0;
     if (!scaleExpansionLeaf(entity, RS_Vector(parts.scaleX, std::abs(parts.scaleY)), visits))
         return false;
     if (parts.reversesOrientation)
@@ -541,6 +551,9 @@ bool transformedSplineFinite(const RS_Spline& source, const LC_InsertTransform& 
     if (!finiteStage()) return false;
     ScopedEntityUpdateState updateState(spline);
     std::size_t visits = 0;
+    if (parts.preAngle != 0.0 &&
+        (!rotateExpansionLeaf(spline, parts.preAngle, visits) || !finiteStage())) return false;
+    visits = 0;
     if (!scaleExpansionLeaf(spline, {parts.scaleX, std::abs(parts.scaleY)}, visits) || !finiteStage()) return false;
     if (parts.reversesOrientation) {
         spline.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
@@ -623,6 +636,9 @@ bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& t
     if (!finiteStage()) return false;
     ScopedEntityUpdateState updateState(*clone);
     std::size_t visits = 0;
+    if (parts.preAngle != 0.0 &&
+        (!rotateExpansionLeaf(*clone, parts.preAngle, visits) || !finiteStage())) return false;
+    visits = 0;
     if (!scaleExpansionLeaf(*clone, {parts.scaleX, std::abs(parts.scaleY)}, visits) ||
         !finiteStage()) return false;
     if (parts.reversesOrientation) {
@@ -895,7 +911,7 @@ bool RS_Insert::prepareExpansion(const RS_InsertData& data, RS_Block& block,
         if (expanded.size() >= budget.maxDerivedEntities)
             return false;
         LC_InsertTransformParts parts;
-        const auto decompositionStatus = transform.decompose(parts);
+        const auto decompositionStatus = transform.decomposeForExpansion(parts);
         if (decompositionStatus != LC_InsertTransformDecompositionStatus::Ok) {
             RS_DEBUG->print(RS_Debug::D_ERROR,
                             "RS_Insert::update: derived transform rejected: %s",
