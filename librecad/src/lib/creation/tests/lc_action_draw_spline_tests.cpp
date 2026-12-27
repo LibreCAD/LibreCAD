@@ -145,6 +145,59 @@ private:
 
 } // namespace
 
+TEST_CASE("Spline reference markers survive immediate disposal of the curve", "[spline][preview][3442]") {
+    struct DiscardCurve : RS_Preview {
+        using RS_Preview::RS_Preview;
+        void addEntity(const RS_Entity* entity) override {
+            if (entity->rtti() == RS2::EntitySpline) {
+                delete entity;
+                return;
+            }
+            RS_Preview::addEntity(entity);
+        }
+    };
+    struct Probe : LC_ActionDrawSpline {
+        using LC_ActionDrawSpline::LC_ActionDrawSpline;
+        using LC_ActionDrawSpline::onMouseRightButtonRelease;
+        void move(const LC_MouseEvent& event, bool markers, RS_EntityContainer& refs) {
+            m_preview = std::make_unique<DiscardCurve>(m_document, m_viewport);
+            m_showRefEntitiesOnPreview = markers;
+            onMouseMoveEvent(getStatus(), &event);
+            m_preview->addReferenceEntitiesToContainer(&refs);
+        }
+    };
+    const bool markers = GENERATE(false, true);
+    SplineActionFixture fixture;
+    Probe action(&fixture.m_context);
+    action.setDegree(3);
+    const auto addPoint = [&action](const RS_Vector& point) {
+        RS_CoordinateEvent event(point);
+        action.coordinateEvent(&event);
+    };
+    addPoint({0., 0.});
+    addPoint({10., 0.});
+    addPoint({10., 10.});
+    LC_MouseEvent move;
+    move.snapPoint = RS_Vector{3., 4.};
+    RS_EntityContainer refs(nullptr, false);
+    action.move(move, markers, refs);
+    REQUIRE(refs.count() == (markers ? 4 : 0));
+    if (markers) {
+        for (int i = 0; i < 3; ++i) {
+            CHECK_FALSE(refs.entityAt(i)->isHighlighted());
+        }
+        CHECK(refs.entityAt(3)->isHighlighted());
+        CHECK(refs.entityAt(3)->getStartpoint() == move.snapPoint);
+    }
+
+    addPoint({0., 10.});
+    action.onMouseRightButtonRelease(action.getStatus(), nullptr);
+    REQUIRE(fixture.m_graphic.count() == 1);
+    const auto* spline = dynamic_cast<const RS_Spline*>(fixture.m_graphic.first());
+    REQUIRE(spline);
+    CHECK(spline->getControlPoints() == std::vector<RS_Vector>{{0., 0.}, {10., 0.}, {10., 10.}, {0., 10.}});
+}
+
 TEST_CASE("spline close command creates a valid closed spline", "[spline][command]") {
     SplineActionFixture fixture;
     SplineActionProbe action(&fixture.m_context);
