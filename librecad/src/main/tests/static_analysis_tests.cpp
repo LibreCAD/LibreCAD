@@ -49,7 +49,6 @@
 #include "rs_actionmodifystretch.h"
 #include "rs_block.h"
 #include "rs_circle.h"
-#include "rs_commandevent.h"
 #include "rs_coordinateevent.h"
 #include "rs_commands.h"
 #include "rs_creation.h"
@@ -2509,6 +2508,28 @@ private slots:
         QCOMPARE(zero->isFrozen(), listed);
     }
 
+    void cancelDimensionOption()
+    {
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        for (auto tool : {RS2::ActionDimAligned, RS2::ActionDimAngular, RS2::ActionDimRadial,
+                          RS2::ActionDimDiametric, RS2::ActionDimLinear}) {
+            auto* dim = cad.handler->setCurrentAction(tool);
+            QVERIFY(dim);
+            const int initial = dim->getStatus();
+            QVERIFY(cad.handler->command(tool == RS2::ActionDimLinear ? "angle" : "text"));
+            QVERIFY(dim->getStatus() != initial);
+            QTest::keyClick(cad.commands->leCommand, Qt::Key_Escape);
+            QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), dim);
+            QCOMPARE(dim->getStatus(), initial);
+            if (tool == RS2::ActionDimLinear) {
+                QVERIFY(cad.handler->command("angle"));
+                QVERIFY(cad.handler->command("45"));
+                QCOMPARE(dim->getStatus(), initial);
+            }
+        }
+    }
+
     void dimensionTextConsumesCoordinateAsLabel()
     {
         CommandLineDrawing cad;
@@ -2517,9 +2538,7 @@ private slots:
         QVERIFY(dim);
         const int initial = dim->getStatus();
         for (const char* label : {"@10,10", "Bay A,1", "Line"}) {
-            RS_CommandEvent text("text");
-            cad.drawing->getGraphicView()->commandEvent(&text);
-            QVERIFY(text.isAccepted());
+            cad.type("text");
             QVERIFY(dim->getStatus() != initial);
             cad.type(label);
             QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), static_cast<RS_ActionInterface*>(dim));
@@ -2530,6 +2549,18 @@ private slots:
         QVERIFY(dim->getStatus() != initial);
         QCOMPARE(cad.relativeZero().x, 3.);
         QCOMPARE(cad.relativeZero().y, 7.);
+
+        const int nextPoint = dim->getStatus();
+        cad.type("text");
+        QVERIFY(dim->getStatus() != nextPoint);
+        QTest::keyClick(cad.commands->leCommand, Qt::Key_Escape);
+        QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), static_cast<RS_ActionInterface*>(dim));
+        QCOMPARE(dim->getStatus(), nextPoint);
+        QCOMPARE(dim->getText(), QString("Line"));
+        cad.type("@10,10");
+        QCOMPARE(cad.graphic()->count(), 0);
+        QCOMPARE(cad.relativeZero().x, 13.);
+        QCOMPARE(cad.relativeZero().y, 17.);
     }
 
     // Issue #3452: leaving a text prompt must not disable points for the next tool.
@@ -2568,8 +2599,7 @@ private slots:
             auto* dim = cad.handler->setCurrentAction(RS2::ActionDimAligned);
             QVERIFY(dim);
             const int status = dim->getStatus();
-            RS_CommandEvent text("text");
-            cad.drawing->getGraphicView()->commandEvent(&text);
+            cad.type("text");
             QVERIFY(dim->getStatus() != status);
         }
 
@@ -2581,6 +2611,7 @@ private slots:
         QApplication::processEvents();
         QVERIFY(dock->isFloating());
         QVERIFY(cad.commands->leCommand->isVisible());
+        QVERIFY(cad.commands->leCommand->hasFocus());
         cad.type(point.constData());
         QCOMPARE(cad.graphic()->count(), 1);
         auto* entity = cad.graphic()->lastEntity();

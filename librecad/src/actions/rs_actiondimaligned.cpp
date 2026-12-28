@@ -158,7 +158,7 @@ void RS_ActionDimAligned::mouseReleaseEvent(QMouseEvent* e) {
         coordinateEvent(&ce);
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText ? lastStatus : getStatus() - 1);
     }
 }
 

@@ -159,7 +159,7 @@ void RS_ActionDimLinear::mouseReleaseEvent(QMouseEvent* e) {
         coordinateEvent(&ce);
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText || getStatus() == SetAngle ? lastStatus : getStatus() - 1);
     }
 }
 
@@ -231,6 +231,7 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
             double a = RS_Math::eval(c, &ok);
 			if (ok) {
                 setAngle(RS_Math::deg2rad(a));
+                e->accept();
             } else {
 				RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
             }
@@ -247,6 +248,7 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
             setStatus(SetText);
             return;
         } else if (!fixedAngle && (checkCommand("angle", c))) {
+            e->accept();
             setStatus(SetAngle);
         }
         break;

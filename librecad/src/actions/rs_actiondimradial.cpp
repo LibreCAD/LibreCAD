@@ -188,7 +188,7 @@ void RS_ActionDimRadial::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText ? lastStatus : getStatus() - 1);
     }
 }
 
