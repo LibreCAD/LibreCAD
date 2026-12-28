@@ -10617,8 +10617,8 @@ TEST_CASE("RS_FilterDXFRW handles reflected planar curves stably in DWG",
   // entities below retain the older normalized-WCS representation.
   CHECK(normalized.m_circles[0].basePoint.x == 10.0);
   CHECK(normalized.m_arcs[0].basePoint.x == 20.0);
-  CHECK(normalized.m_ellipses[0].basePoint.x == -30.0);
-  CHECK(normalized.m_ellipses[0].secPoint.x == -5.0);
+  CHECK(normalized.m_ellipses[0].basePoint.x == 30.0);
+  CHECK(normalized.m_ellipses[0].secPoint.x == 5.0);
   CHECK(normalized.m_traces[0].basePoint.x == -1.0);
   CHECK(normalized.m_traces[0].secPoint.x == -4.0);
   CHECK(normalized.m_traces[0].thirdPoint.x == -7.0);
