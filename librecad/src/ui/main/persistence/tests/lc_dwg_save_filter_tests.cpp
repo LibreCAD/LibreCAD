@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -56,6 +57,7 @@ void open(LC_DocumentsStorage& storage, RS_Graphic& graphic, const QString& path
 #endif
 
 struct SaveFilterObservation {
+    QString initialName;
     bool opened = false;
     bool timedOut = false;
     bool missingFilter = false;
@@ -75,6 +77,7 @@ auto answerSaveFilterDialog(SaveFilterObservation& seen, const QString& path,
         if (seen.opened) return;
         auto* dialog = qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
         if (!dialog || dialog->acceptMode() != QFileDialog::AcceptSave) return;
+        seen.initialName = QFileInfo(dialog->selectedFiles().value(0)).fileName();
         seen.opened = true;
         seen.filters = dialog->nameFilters();
         seen.initialFilter = dialog->selectedNameFilter();
@@ -288,11 +291,15 @@ TEST_CASE("Actual Save As retains the DXF default and cancelling changes no save
         auto group = RS_SETTINGS->beginGroupGuard("Paths");
         RS_SETTINGS->remove("SaveDrawingFilter");
     }
+    QString currentFile;
+    SECTION("New drawing") {}
+    SECTION("Existing drawing") { currentFile = dir.filePath("motor.bracket_v01.dxf"); }
     SaveFilterObservation seen;
     const auto result = answerSaveFilterDialog(seen, {}, {}, true, [&] {
-        return LC_FileDialogService::getFileDetails(LC_FileDialogService::SaveDrawing);
+        return LC_FileDialogService::getFileDetails(LC_FileDialogService::SaveDrawing, currentFile);
     });
     requireSaveFilterAnswered(seen);
+    CHECK(seen.initialName == (currentFile.isEmpty() ? QG_FileDialog::tr("Untitled") : QStringLiteral("motor.bracket_v01")));
     CHECK(seen.initialFilter == "Drawing Exchange DXF 2007 (*.dxf)");
     CHECK(result.filePath.isEmpty()); CHECK(result.fileType == RS2::FormatUnknown);
     CHECK(RS_SETTINGS->readStrSingle("Paths", "Save", {}) == dir.path());
