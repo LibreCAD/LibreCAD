@@ -1144,12 +1144,19 @@ TEST_CASE("DXF filter preserves reflected planar curve conventions once",
   REQUIRE(countRecords(out, "ARC") == 1);
   REQUIRE(countRecords(out, "ELLIPSE") == 1);
   // CIRCLE and ARC retain their source OCS plane metadata so editable
-  // geometry can be exported back to the original source fields. ELLIPSE
-  // remains on the normalized WCS path used by its existing implementation.
+  // geometry can be exported back to the original source fields. The center
+  // and the major axis of an ELLIPSE are in WCS already; its normal is
+  // normalized by reversing the parameter range.
   CHECK(firstGroupValueAsDouble(out, "CIRCLE", "10") == 10.0);
   CHECK(firstGroupValueAsDouble(out, "ARC", "10") == 20.0);
-  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == -30.0);
-  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == -5.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == 30.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "20") == 40.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == 5.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "21") == 1.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "41") ==
+        Catch::Approx(2.0 * M_PI - 1.75).margin(1e-9));
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "42") ==
+        Catch::Approx(2.0 * M_PI - 0.25).margin(1e-9));
   for (const char *record : {"CIRCLE", "ARC"}) {
     CHECK(recordGroupValues(out, record, "210") ==
           std::vector<std::string>{"0"});

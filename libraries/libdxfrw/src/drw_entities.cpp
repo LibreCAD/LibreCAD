@@ -6049,15 +6049,12 @@ bool DRW_Ellipse::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
 }
 
 void DRW_Ellipse::applyExtrusion(){
-    if (haveExtrusion) {
-        calculateAxis(extPoint);
-        extrudePoint(extPoint, &basePoint);
-        extrudePoint(extPoint, &secPoint);
-        double intialparam = staparam;
-        if (extPoint.z < 0.){
-            staparam = M_PIx2 - endparam;
-            endparam = M_PIx2 - intialparam;
-        }
+    // The center and the major axis are in WCS, unlike the center of a circle
+    // or an arc. Seen from +Z, only the parameter runs the other way.
+    if (haveExtrusion && extPoint.z < 0.) {
+        const double initialparam = staparam;
+        staparam = M_PIx2 - endparam;
+        endparam = M_PIx2 - initialparam;
     }
 }
 
