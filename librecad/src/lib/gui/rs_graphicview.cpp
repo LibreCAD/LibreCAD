@@ -349,28 +349,6 @@ void RS_GraphicView::commandEvent(RS_CommandEvent* e) {
 }
 
 /**
- * Enables coordinate input in the command line.
- */
-void RS_GraphicView::enableCoordinateInput() {
-	if (eventHandler) {
-		eventHandler->enableCoordinateInput();
-	}
-}
-
-
-
-/**
- * Disables coordinate input in the command line.
- */
-void RS_GraphicView::disableCoordinateInput() {
-	if (eventHandler) {
-		eventHandler->disableCoordinateInput();
-	}
-}
-
-
-
-/**
  * zooms in by factor f
  */
 void RS_GraphicView::zoomIn(double f, const RS_Vector& center) {

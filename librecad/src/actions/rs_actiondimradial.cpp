@@ -223,9 +223,9 @@ void RS_ActionDimRadial::commandEvent(RS_CommandEvent* e) {
 
     // setting new text label:
     if (getStatus()==SetText) {
-        setText(c);
+        setText(e->getCommand());
         RS_DIALOGFACTORY->requestOptions(this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus(lastStatus);
         return;
     }
@@ -233,7 +233,7 @@ void RS_ActionDimRadial::commandEvent(RS_CommandEvent* e) {
     // command: text
     if (checkCommand("text", c)) {
         lastStatus = (Status)getStatus();
-        graphicView->disableCoordinateInput();
+        e->accept();
         setStatus(SetText);
     }
 

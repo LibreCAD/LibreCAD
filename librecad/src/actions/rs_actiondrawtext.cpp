@@ -229,7 +229,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     case SetPos:
         if (checkCommand("text", c)) {
             deletePreview();
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
         }
         break;
@@ -237,7 +237,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     case SetText: {
             setText(e->getCommand());
 			RS_DIALOGFACTORY->requestOptions(this, true, true);
-            graphicView->enableCoordinateInput();
+            e->accept();
             setStatus(SetPos);
         }
         break;

@@ -311,16 +311,13 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
     const auto actionGuards = currentActions;
     Q_UNUSED(actionGuards)
 
-    if (coordinateInputEnabled) {
-        if (!e->isAccepted()) {
-
-                // send command event directly to current action:
-                if (hasAction()) {
-                    LC_LOG<<"RS_EventHandler::commandEvent(RS_CommandEvent* e): sending cmd("<<qPrintable(e->getCommand()) <<") to action: "<<currentActions.last()->rtti();
-                    currentActions.last()->commandEvent(e);
-                }
-
-            if(hasAction() && !e->isAccepted()){
+    if (!e->isAccepted()) {
+        if (hasAction()) {
+            // A text prompt can consume even a coordinate as its label.
+            LC_LOG << "RS_EventHandler::commandEvent: sending " << qPrintable(cmd)
+                   << " to action " << currentActions.last()->rtti();
+            currentActions.last()->commandEvent(e);
+            if (hasAction() && !e->isAccepted()) {
                 // handle quick shortcuts for absolute/current origins:
                 if (cmd.length() == 1) {
                     RS_Vector at = relative_zero;
@@ -420,13 +417,9 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                         e->accept();
                     }
                 }
-
-            }else{
-            //send the command to default action
-                if (defaultAction) {
-                    defaultAction->commandEvent(e);
-                }
             }
+        } else if (defaultAction) {
+            defaultAction->commandEvent(e);
         }
     }
 
@@ -434,26 +427,6 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
 
     RS_DEBUG->print("RS_EventHandler::commandEvent: OK");
 }
-
-
-
-/**
- * Enables coordinate input in the command line.
- */
-void RS_EventHandler::enableCoordinateInput() {
-    coordinateInputEnabled = true;
-}
-
-
-
-/**
- * Enables coordinate input in the command line.
- */
-void RS_EventHandler::disableCoordinateInput() {
-    coordinateInputEnabled = false;
-}
-
-
 
 /**
  * @return Current action.

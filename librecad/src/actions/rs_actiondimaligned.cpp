@@ -207,17 +207,17 @@ void RS_ActionDimAligned::commandEvent(RS_CommandEvent* e) {
 
     switch (getStatus()) {
     case SetText: {
-            setText(c);
+            setText(e->getCommand());
 			RS_DIALOGFACTORY->requestOptions(this, true, true);
             setStatus(lastStatus);
-            graphicView->enableCoordinateInput();
+            e->accept();
         }
         break;
 
     default:
         if (checkCommand("text", c)) {
             lastStatus = (Status)getStatus();
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
         }
         break;

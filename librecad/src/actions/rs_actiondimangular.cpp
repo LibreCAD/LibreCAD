@@ -185,9 +185,9 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
 
     // setting new text label:
     if (SetText == getStatus()) {
-        setText( c);
+        setText(e->getCommand());
         RS_DIALOGFACTORY->requestOptions( this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus( lastStatus);
         return;
     }
@@ -195,7 +195,7 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
     // command: text
     if (checkCommand( QStringLiteral( "text"), c)) {
         lastStatus = static_cast<Status>(getStatus());
-        graphicView->disableCoordinateInput();
+        e->accept();
         setStatus( SetText);
     }
 }

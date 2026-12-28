@@ -220,9 +220,9 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
 
     switch (getStatus()) {
     case SetText:
-        setText(c);
+        setText(e->getCommand());
 		RS_DIALOGFACTORY->requestOptions(this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus(lastStatus);
         break;
 
@@ -243,7 +243,7 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
         lastStatus = (Status)getStatus();
         deletePreview();
         if (checkCommand("text", c)) {
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
             return;
         } else if (!fixedAngle && (checkCommand("angle", c))) {
