@@ -189,11 +189,19 @@ private slots:
         QVERIFY(toolbar);
         toolbar->clear();
         auto* content = new QWidget(toolbar);
-        content->setFixedSize(150, 100);
+        content->setFixedSize(110, 100);
         toolbar->addWidget(content);
         window->addToolBar(Qt::LeftToolBarArea, toolbar);
         toolbar->show();
         window->resize(796, 500);
+        window->resizeDocks({first}, {320}, Qt::Horizontal);
+        settle();
+        QVERIFY(first->isVisible());
+        QVERIFY(second->isVisible());
+        QCOMPARE(window->mdiAreaCAD->width(), 480);
+
+        // The wider toolbar leaves too little room even at minimum dock width.
+        content->setFixedWidth(200);
         settle();
         QVERIFY(first->isHidden());
         QVERIFY(second->isHidden());
@@ -704,6 +712,110 @@ private slots:
         window->resizeDocks({command}, {600}, Qt::Horizontal);
         window->layout()->activate();
         QCOMPARE(command->width(), savedWidth);
+    }
+
+    void dockShrinksBeforeHiding_data()
+    {
+        QTest::addColumn<QString>("name");
+        QTest::addColumn<int>("area");
+        QTest::addColumn<bool>("tabbed");
+        const QString command = QStringLiteral("command_dockwidget");
+        const QString line = QStringLiteral("dock_line");
+        QTest::newRow("bottom") << command << int(Qt::BottomDockWidgetArea) << false;
+        QTest::newRow("top") << command << int(Qt::TopDockWidgetArea) << false;
+        QTest::newRow("bottom tabs") << command << int(Qt::BottomDockWidgetArea) << true;
+        QTest::newRow("line below") << line << int(Qt::BottomDockWidgetArea) << false;
+        QTest::newRow("line above") << line << int(Qt::TopDockWidgetArea) << false;
+        QTest::newRow("line right") << line << int(Qt::RightDockWidgetArea) << false;
+        QTest::newRow("blocks left") << QStringLiteral("block_dockwidget") << int(Qt::LeftDockWidgetArea) << false;
+    }
+
+    void dockShrinksBeforeHiding()
+    {
+        QFETCH(QString, name);
+        QFETCH(int, area);
+        QFETCH(bool, tabbed);
+        isolatedLayout();
+        auto* dock = window->findChild<QDockWidget*>(name);
+        QVERIFY(dock);
+        window->resize(796, 540);
+        window->requestedDockAreas[window->dockWidgetArea(dock)] = true;
+        window->requestedDockVisibility[name] = true;
+        window->applyDockVisibility();
+        settle();
+
+        const QSize originalSize = window->size();
+        window->addDockWidget(Qt::DockWidgetArea(area), dock);
+        QDockWidget* peer = nullptr;
+        if (tabbed) {
+            peer = addDock("command_peer");
+            window->tabifyDockWidget(dock, peer);
+            peer->show();
+            dock->raise();
+        }
+        const bool side = area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea;
+        window->resizeDocks({dock}, {side ? 400 : 250}, side ? Qt::Horizontal : Qt::Vertical);
+        window->layout()->activate();
+        QVERIFY(dock->isVisible());
+        QVERIFY(side ? window->mdiAreaCAD->width() < 480 : window->mdiAreaCAD->height() < 320);
+        settle();
+
+        QCOMPARE(window->dockWidgetArea(dock), Qt::DockWidgetArea(area));
+        QVERIFY(dock->isVisible());
+        QVERIFY(window->rect().intersects(dock->geometry()));
+        QVERIFY(window->mdiAreaCAD->width() >= 480);
+        QVERIFY(window->mdiAreaCAD->height() >= 320);
+        QVERIFY(dock->height() >= dock->widget()->minimumSizeHint().height());
+        QVERIFY(dock->width() >= dock->widget()->minimumSizeHint().width());
+        if (peer) QVERIFY(window->tabifiedDockWidgets(dock).contains(peer));
+        QCOMPARE(window->size(), originalSize);
+    }
+
+    void droppedDockHasPriority()
+    {
+        isolatedLayout();
+        auto* dock = window->findChild<QDockWidget*>("block_dockwidget");
+        QVERIFY(dock);
+        window->resize(796, 500);
+        window->requestedDockVisibility[dock->objectName()] = true;
+        window->applyDockVisibility();
+        auto* other = addDock("other", QSize(250, 60));
+        settle();
+        QVERIFY(dock->isVisible());
+        QVERIFY(other->isVisible());
+
+        // The two side panels cannot both fit alongside a 480-pixel canvas.
+        window->addDockWidget(Qt::LeftDockWidgetArea, dock);
+        settle();
+        QVERIFY(dock->isVisible());
+        QVERIFY(other->isHidden());
+        QVERIFY(window->requestedDockVisibility.value(other->objectName()));
+        dock->close();
+        settle();
+        QVERIFY(other->isVisible());
+        QVERIFY(dock->isHidden());
+        QVERIFY(!window->requestedDockVisibility.value(dock->objectName()));
+    }
+
+    void automaticCollapseNotifiesOnce()
+    {
+        isolatedLayout();
+        window->resize(796, 550);
+        window->statusBar()->show();
+        settle();
+        window->statusBar()->clearMessage();
+        auto* dock = addDock("wide_panel", QSize(240, 60));
+        window->resize(550, 550);
+        settle();
+        QVERIFY(dock->isHidden());
+        QVERIFY(!window->statusBar()->currentMessage().isEmpty());
+        window->statusBar()->clearMessage();
+        window->fitDockLayout();
+        QVERIFY(window->statusBar()->currentMessage().isEmpty());
+        window->resize(796, 550);
+        settle();
+        QVERIFY(dock->isVisible());
+        QVERIFY(window->statusBar()->currentMessage().isEmpty());
     }
 
     void commandHistoryShrinksBeforeHidingDock()

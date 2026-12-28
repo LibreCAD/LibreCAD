@@ -439,8 +439,11 @@ void QC_ApplicationWindow::initializeDockLayout()
         connect(dock, &QDockWidget::dockLocationChanged, this,
                 [this, dock](Qt::DockWidgetArea area) {
                     if (!dockLayoutApplying && !dockFitRunning && !dock->isHidden()
-                        && area != Qt::NoDockWidgetArea)
+                        && area != Qt::NoDockWidgetArea) {
                         requestedDockAreas[area] = true;
+                        // Give a drop the same priority as an explicit show request.
+                        priorityDockName = dock->objectName();
+                    }
                     scheduleDockFit();
                 });
         connect(dock, &QDockWidget::topLevelChanged, this,
@@ -823,22 +826,6 @@ void QC_ApplicationWindow::fitDockLayout()
     const auto needsFit = [&violations] {
         return violations() != QSize(0, 0);
     };
-    int leftWidth = 0;
-    QDockWidget* right = nullptr;
-    for (QDockWidget* dock : findChildren<QDockWidget*>()) {
-        if (dock->isFloating() || !dock->isVisible()) continue;
-        if (dockWidgetArea(dock) == Qt::LeftDockWidgetArea)
-            leftWidth = qMax(leftWidth, dock->width());
-        if (!right && dockWidgetArea(dock) == Qt::RightDockWidgetArea) right = dock;
-    }
-    if (right && violations().width() > 0) {
-        const int budget = qMax(150, qMin(390, width() - floor.width() - leftWidth - 24));
-        if (right->width() > budget) {
-            resizeDocks({right}, {budget}, Qt::Horizontal);
-            activateLayout();
-        }
-    }
-
     const bool capacityChanged = saveState() != fittedDockState
         || mdiAreaCAD->size() != fittedDockCanvas || available != fittedDockScreen;
     for (int i = collapsedDockGroups.size() - 1; capacityChanged && i >= 0; --i) {
@@ -899,6 +886,24 @@ void QC_ApplicationWindow::fitDockLayout()
         eligibleAreas.append(it.key());
     }
 
+    // Reclaim just the missing canvas space before hiding any group. Resize
+    // only the active tab and let Qt enforce the group's minimum size.
+    for (auto* dock : findChildren<QDockWidget*>()) {
+        const QSize missing = floor - mdiAreaCAD->size();
+        if (missing.width() <= 0 && missing.height() <= 0) break;
+        if (dock->isFloating() || !dock->isVisible() || !rect().intersects(dock->geometry())) continue;
+        const auto area = dockWidgetArea(dock);
+        if (area == Qt::NoDockWidgetArea) continue;
+        const bool side = area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea;
+        const int shortage = side ? missing.width() : missing.height();
+        if (shortage <= 0) continue;
+        const QSize size = dockSizeWithTabs(dock, dock->size());
+        const int target = (side ? size.width() : size.height()) - shortage;
+        resizeDocks({dock}, {qMax(1, target)}, side ? Qt::Horizontal : Qt::Vertical);
+        activateLayout();
+    }
+
+    const int previousCollapsedCount = collapsedDockGroups.size();
     QSet<QString> tried;
     bool protectRequestedDock = true;
     while (needsFit()) {
@@ -1009,6 +1014,8 @@ void QC_ApplicationWindow::fitDockLayout()
             dockAreaSizes.remove("window:" + areaKey);
         }
     }
+    if (collapsedDockGroups.size() > previousCollapsedCount && statusBar()->isVisible())
+        statusBar()->showMessage(tr("Reopen hidden panels via Widgets > Dock Widgets."), 5000);
     updateDockAreaActions();
     setDockOptions(options);
     fittedDockState = saveState();
