@@ -29,12 +29,9 @@ apps:
     desktop: usr/share/applications/org.librecad.librecad.desktop
     common-id: org.librecad.librecad.desktop
     environment:
-      SNAP_DESKTOP_RUNTIME: $SNAP
       QTCHOOSER_NO_GLOBAL_DIR: 1
       QT_SELECT: snappy-qt6
       HOME: $SNAP_USER_DATA
-      QTDIR: /snap/kde-qt6-core24-sdk/current/qt6
-      QT_PLUGIN_PATH: /snap/kde-qt6-core24-sdk/current/qt6/plugins
 
     extensions:
       - kde-neon-6
