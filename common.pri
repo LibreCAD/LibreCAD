@@ -80,9 +80,9 @@ QT += svg
 
 greaterThan( QT_MAJOR_VERSION, 5) {
     CONFIG += c++17
-    macx:equals(QT_ARCH, arm64) {
-        # Qt6 on Apple Silicon: qyieldcpu.h uses __yield() which requires arm_acle.h
-        QMAKE_CXXFLAGS += -include arm_acle.h
+    macx {
+        # Select ACLE per compiler slice, also for universal builds on Apple Silicon.
+        QMAKE_CXXFLAGS += -include $$shell_quote($$PWD/librecad/src/mac_arm_acle_prefix.h)
     }
 }else{
     unix|macx|win32-g++ {
