@@ -1500,10 +1500,12 @@ TEST_CASE("R03 native drag rechecks same document view context after a successfu
     }
 }
 
-
 namespace {
 template<typename Entity>
 void verifyCenterDragCopy(Entity* original, const RS_Vector& center) {
+    REQUIRE(lc::test::application() != nullptr);
+    const bool copy = GENERATE(false, true);
+    CAPTURE(copy);
     Graphic graphic;
     graphic.initForNewDocument();
     lc::test::TestGraphicView view;
@@ -1542,15 +1544,15 @@ void verifyCenterDragCopy(Entity* original, const RS_Vector& center) {
     mouse(QEvent::MouseButtonPress, center, Qt::NoModifier);
     mouse(QEvent::MouseMove, target, Qt::NoModifier);
     REQUIRE(action->getStatus() == DragAction::MovingRef);
-    // Complete the drag with Ctrl held: the original should remain and a translated
-    // copy should be added, just as it is for an ordinary entity drag.
-    mouse(QEvent::MouseButtonPress, target, Qt::ControlModifier);
-    mouse(QEvent::MouseButtonRelease, target, Qt::ControlModifier);
+    const auto modifiers = copy ? Qt::ControlModifier : Qt::NoModifier;
+    mouse(QEvent::MouseButtonPress, target, modifiers);
+    mouse(QEvent::MouseButtonRelease, target, modifiers);
 
     CHECK(action->getStatus() == DragAction::Neutral);
     CHECK(graphic.count() == 2);
     CHECK(graphic.countUndoCycles() == undoCycles + 1);
-    CHECK_FALSE(original->isDeleted());
+    CHECK(original->isDeleted() == !copy);
+    if (copy) CHECK_FALSE(original->isSelected());
     CHECK(original->getCenter() == center);
 
     Entity* copied = nullptr;
@@ -1564,13 +1566,12 @@ void verifyCenterDragCopy(Entity* original, const RS_Vector& center) {
     CHECK(copied->isSelected());
 
     REQUIRE(graphic.undo());
-    CHECK(graphic.count() == 1);
     CHECK_FALSE(original->isDeleted());
     CHECK(copied->isDeleted());
     CHECK(original->getCenter() == center);
 
     REQUIRE(graphic.redo());
-    CHECK(graphic.count() == 2);
+    CHECK(original->isDeleted() == !copy);
     CHECK_FALSE(copied->isDeleted());
     CHECK(copied->getCenter() == target);
 }

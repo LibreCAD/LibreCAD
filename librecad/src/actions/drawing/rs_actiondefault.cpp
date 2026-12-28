@@ -59,7 +59,6 @@
 #include "rs_document.h"
 #include "rs_entity.h"
 #include "rs_entitycontainer.h"
-#include "rs_ellipse.h"
 #include "rs_graphicview.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
@@ -1354,16 +1353,11 @@ void RS_ActionDefault::onMouseMovingRefCompleted(const LC_MouseEvent* e) {
         clone->moveRef(m_actionData->v1, m_actionData->v2 - m_actionData->v1);
     }
 
-    // A centre reference on a circle or ellipse translates the whole entity.
-    // In that specific case Ctrl means copy, matching the ordinary drag-move path.
     const bool copyFromCenter = ctrlPressed &&
-        ((type == RS2::EntityCircle &&
-          m_actionData->v1 == static_cast<RS_Circle*>(refMovingEntity)->getCenter()) ||
-         (type == RS2::EntityEllipse &&
-          m_actionData->v1 == static_cast<RS_Ellipse*>(refMovingEntity)->getCenter()));
+        (type == RS2::EntityCircle || type == RS2::EntityEllipse) &&
+        m_actionData->v1 == refMovingEntity->getCenter();
 
     if (m_document != nullptr) {
-        QList<RS_Entity*> originalEntities{refMovingEntity};
         m_document->undoableModify(m_viewport,
             [refMovingEntity, clone, copyFromCenter](LC_DocumentModificationBatch& ctx)-> bool {
                 ctx.dontSetActiveLayerAndPen();
@@ -1375,9 +1369,9 @@ void RS_ActionDefault::onMouseMovingRefCompleted(const LC_MouseEvent* e) {
                 }
                 return true;
             },
-            [copyFromCenter, originalEntities](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
+            [copyFromCenter, refMovingEntity](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
                 if (copyFromCenter) {
-                    doc->select(originalEntities, false);
+                    doc->unselect(refMovingEntity);
                 }
                 doc->select(ctx.entitiesToAdd);
             });
