@@ -60,6 +60,8 @@ jobs:
           if grep -Eq '^(\.github/workflows/build-all\.yml|scripts/[^/]*osx[^/]*|scripts/[^/]*macos[^/]*)' <<< "$files"; then
             echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
+          elif grep -Eq '^((libraries|librecad|plugins|tools)/.*|[^/]+)\.(pro|pri)$' <<< "$files"; then
+            echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'macos_changed=false' >> "$GITHUB_OUTPUT"
           fi
