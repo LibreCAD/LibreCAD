@@ -125,8 +125,9 @@ chmod +x appimagetool-*.AppImage
 wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-aarch64.AppImage
 chmod +x *.AppImage
 # Bundle EVERYTHING
-VERSION=`git describe --always` ARCH=aarch64 ./appimagetool-*.AppImage -s deploy appdir/usr/share/applications/*.desktop
+VERSION=`git describe --always` ARCH=aarch64 ./appimagetool-*.AppImage -s deploy appdir/usr/share/applications/*.desktop || exit 1
+./CI/prepare-appimage-worker.sh || exit 1
 [ -n "$(find appdir -name libqpdf.so -print -quit)" ] || { echo "libqpdf.so missing from the AppImage" >&2; exit 1; }
 [ -n "$(find appdir -name 'libQt6Pdf.so*' -print -quit)" ] || { echo "libQt6Pdf missing from the AppImage" >&2; exit 1; }
-VERSION=`git describe --always` ./appimagetool-*.AppImage ./appdir
+VERSION=`git describe --always` ./appimagetool-*.AppImage ./appdir || exit 1
 chmod +x *.AppImage

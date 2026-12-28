@@ -136,8 +136,9 @@ convert -resize 256x256 CI/librecad.svg appdir/usr/share/icons/hicolor/256x256/a
 wget -c https://github.com/$(wget -q https://github.com/probonopd/go-appimage/releases/expanded_assets/continuous -O - | grep "appimagetool-.*-x86_64.AppImage" | head -n 1 | cut -d '"' -f 2)
 chmod +x appimagetool-*.AppImage
 # Bundle EVERYTHING
-VERSION=`git describe --always` ARCH=x86_64 ./appimagetool-*.AppImage -s deploy appdir/usr/share/applications/*.desktop
+VERSION=`git describe --always` ARCH=x86_64 ./appimagetool-*.AppImage -s deploy appdir/usr/share/applications/*.desktop || exit 1
+./CI/prepare-appimage-worker.sh || exit 1
 [ -n "$(find appdir -name libqpdf.so -print -quit)" ] || { echo "libqpdf.so missing from the AppImage" >&2; exit 1; }
 [ -n "$(find appdir -name 'libQt6Pdf.so*' -print -quit)" ] || { echo "libQt6Pdf missing from the AppImage" >&2; exit 1; }
-VERSION=`git describe --always` ./appimagetool-*.AppImage ./appdir
+VERSION=`git describe --always` ./appimagetool-*.AppImage ./appdir || exit 1
 chmod +x *.AppImage
