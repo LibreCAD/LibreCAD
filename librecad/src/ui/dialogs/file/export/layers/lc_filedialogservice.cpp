@@ -177,6 +177,8 @@ LC_FileDialogService::FileDialogResult LC_FileDialogService::getFileDetails (con
             initialDir = fi.absolutePath();
         }
         preselectName = fi.completeBaseName();
+    } else {
+        preselectName = QObject::tr("Untitled");
     }
 
     auto saveFileDialog = std::make_unique<QFileDialog>( nullptr,
