@@ -13564,7 +13564,7 @@ TEST_CASE("DXF typed/raw DBCOLOR rejects malformed owner handles",
   CHECK(cap.dbColors == 0);
 }
 
-TEST_CASE("Ellipse extrusion transforms the OCS center and axis vector",
+TEST_CASE("Ellipse extrusion keeps the WCS center and axis vector",
           "[dxf][entities][extrusion]") {
   DRW_Ellipse ellipse;
   ellipse.basePoint = DRW_Coord(10.0, 20.0, 0.0);
@@ -13576,18 +13576,18 @@ TEST_CASE("Ellipse extrusion transforms the OCS center and axis vector",
 
   ellipse.applyExtrusion();
 
-  // An OCS normal of (0, 0, -1) reverses OCS X while preserving Y.
-  CHECK(ellipse.basePoint.x == -10.0);
+  // The normal (0, 0, -1) only reverses the parameter.
+  CHECK(ellipse.basePoint.x == 10.0);
   CHECK(ellipse.basePoint.y == 20.0);
   CHECK(ellipse.basePoint.z == 0.0);
-  CHECK(ellipse.secPoint.x == -3.0);
+  CHECK(ellipse.secPoint.x == 3.0);
   CHECK(ellipse.secPoint.y == 0.0);
   CHECK(ellipse.secPoint.z == 0.0);
   CHECK(ellipse.staparam == Catch::Approx(2.0 * 3.14159265358979323846 - 1.3));
   CHECK(ellipse.endparam == Catch::Approx(2.0 * 3.14159265358979323846 - 0.2));
 }
 
-TEST_CASE("DXF ellipse callbacks distinguish raw OCS from converted geometry",
+TEST_CASE("DXF ellipse callbacks distinguish raw from converted parameters",
           "[dxf][entities][extrusion]") {
   const char *dxf =
       "0\nSECTION\n2\nENTITIES\n"
@@ -13608,8 +13608,8 @@ TEST_CASE("DXF ellipse callbacks distinguish raw OCS from converted geometry",
   readDxf(dxf, converted, "lc_ellipse_converted_wcs.dxf",
           /*applyExtrusion=*/true);
   REQUIRE(converted.m_callCount == 1);
-  CHECK(converted.m_captured.basePoint.x == -10.0);
-  CHECK(converted.m_captured.secPoint.x == -3.0);
+  CHECK(converted.m_captured.basePoint.x == 10.0);
+  CHECK(converted.m_captured.secPoint.x == 3.0);
   CHECK(converted.m_captured.extPoint.z == -1.0);
   CHECK(converted.m_captured.staparam ==
         Catch::Approx(2.0 * 3.14159265358979323846 - 1.3));

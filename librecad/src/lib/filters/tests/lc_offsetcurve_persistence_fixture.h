@@ -5,6 +5,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <fstream>
@@ -359,7 +360,22 @@ template <typename Writer> struct EmitConic final : NullDrwInterface {
         circle.radious = arc.radious = 5.0;
         arc.staangle = 0.0;
         arc.endangle = M_PI / 2.0;
-        ellipse.secPoint = {5.0, 0.0, 0.0};
+        // The center and the major axis of an ellipse are in WCS. Use the
+        // plane and the center of the circle.
+        const double length = std::hypot(normal.x, normal.y);
+        const DRW_Coord axisX = length == 0.0
+            ? DRW_Coord{normal.z, 0.0, 0.0}
+            : DRW_Coord{-normal.y / length, normal.x / length, 0.0};
+        const DRW_Coord axisY{normal.y * axisX.z - normal.z * axisX.y,
+                              normal.z * axisX.x - normal.x * axisX.z,
+                              normal.x * axisX.y - normal.y * axisX.x};
+        const auto toWcs = [&](double x, double y, double z) {
+            return DRW_Coord{axisX.x * x + axisY.x * y + normal.x * z,
+                             axisX.y * x + axisY.y * y + normal.y * z,
+                             axisX.z * x + axisY.z * y + normal.z * z};
+        };
+        ellipse.basePoint = toWcs(1.0, 2.0, 3.0);
+        ellipse.secPoint = toWcs(5.0, 0.0, 0.0);
         ellipse.ratio = 0.5;
         ellipse.staparam = 0.0;
         ellipse.endparam = M_PI / 2.0;
