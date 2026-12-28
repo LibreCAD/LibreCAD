@@ -4,6 +4,14 @@ TEMPLATE = lib
 CONFIG += staticlib
 TARGET = librecad_lib
 include(lc_build.pri)
+
+# Xcode 16 ranlib uses 32-bit sizes and offsets for universal archives.
+# Keep source lines for crash reports without several GiB of debug types per slice.
+macx:CONFIG(release, debug|release):contains(QMAKE_COMPILER, clang):count(QMAKE_APPLE_DEVICE_ARCHS, 2) {
+    QMAKE_CXXFLAGS -= -g
+    QMAKE_CXXFLAGS += -gline-tables-only
+}
+
 DESTDIR = $$LC_SHARED_DIR
 # Removing a source must also remove its old object from the archive.
 PRE_TARGETDEPS += $$relative_path($$_PRO_FILE_, $$OUT_PWD)
