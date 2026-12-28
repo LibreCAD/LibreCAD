@@ -706,6 +706,52 @@ private slots:
         QCOMPARE(command->width(), savedWidth);
     }
 
+    void horizontalCommandDockKeepsCanvasHeight_data()
+    {
+        QTest::addColumn<int>("area");
+        QTest::addColumn<bool>("tabbed");
+        QTest::newRow("bottom") << int(Qt::BottomDockWidgetArea) << false;
+        QTest::newRow("top") << int(Qt::TopDockWidgetArea) << false;
+        QTest::newRow("bottom tab group") << int(Qt::BottomDockWidgetArea) << true;
+    }
+
+    void horizontalCommandDockKeepsCanvasHeight()
+    {
+        QFETCH(int, area);
+        QFETCH(bool, tabbed);
+        isolatedLayout();
+        auto* command = window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(command);
+        window->resize(796, 540);
+        window->requestedDockVisibility[command->objectName()] = true;
+        window->applyDockVisibility();
+        settle();
+
+        const QSize originalSize = window->size();
+        // A drop can initially give the history more height than the canvas can spare.
+        window->addDockWidget(Qt::DockWidgetArea(area), command);
+        QDockWidget* peer = nullptr;
+        if (tabbed) {
+            peer = addDock("command_peer");
+            window->tabifyDockWidget(command, peer);
+            peer->show();
+            command->raise();
+        }
+        window->resizeDocks({command}, {250}, Qt::Vertical);
+        window->layout()->activate();
+        QVERIFY(command->isVisible());
+        QVERIFY(window->mdiAreaCAD->height() < 320);
+        settle();
+
+        QCOMPARE(window->dockWidgetArea(command), Qt::DockWidgetArea(area));
+        QVERIFY(command->isVisible());
+        QVERIFY(window->rect().intersects(command->geometry()));
+        QVERIFY(window->mdiAreaCAD->height() >= 320);
+        QVERIFY(command->height() >= command->widget()->minimumSizeHint().height());
+        if (peer) QVERIFY(window->tabifiedDockWidgets(command).contains(peer));
+        QCOMPARE(window->size(), originalSize);
+    }
+
     void commandHistoryShrinksBeforeHidingDock()
     {
         isolatedLayout();

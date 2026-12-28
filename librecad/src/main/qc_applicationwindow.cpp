@@ -899,6 +899,22 @@ void QC_ApplicationWindow::fitDockLayout()
         eligibleAreas.append(it.key());
     }
 
+    // A top or bottom drop can give the command history its full size hint.
+    // Reclaim just the missing canvas height before collapsing any dock.
+    const int shortage = floor.height() - mdiAreaCAD->height();
+    if (shortage > 0) {
+        auto* command = findChild<QDockWidget*>("command_dockwidget");
+        if (command && !command->isFloating() && command->isVisible()
+            && rect().intersects(command->geometry())
+            && (dockWidgetArea(command) == Qt::BottomDockWidgetArea
+                || dockWidgetArea(command) == Qt::TopDockWidgetArea)) {
+            // Qt clamps the requested group height to the docks' minimum sizes.
+            const int target = dockSizeWithTabs(command, command->size()).height() - shortage;
+            resizeDocks({command}, {qMax(1, target)}, Qt::Vertical);
+            activateLayout();
+        }
+    }
+
     QSet<QString> tried;
     bool protectRequestedDock = true;
     while (needsFit()) {
