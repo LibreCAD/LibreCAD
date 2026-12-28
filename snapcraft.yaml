@@ -143,7 +143,7 @@ parts:
       mkdir -p $CRAFT_STAGE/usr/share/applications
       mkdir -p usr/bin
       mkdir -p usr/share/librecad
-      cp -a $SRC_DIR/librecad $CRAFT_STAGE/usr/bin/
+      install -m 0755 "$SRC_DIR/librecad" "$SRC_DIR/LibreCADOffsetWorker" "$CRAFT_STAGE/usr/bin/"
       #cp -a $SRC_DIR/ttf2lff $CRAFT_STAGE/usr/bin/
       cp -a $SRC_DIR/*.qm $CRAFT_STAGE/usr/share/librecad/resources/qm
       rsync -vaut ../librecad/support/* $CRAFT_STAGE/usr/share/librecad/resources/
