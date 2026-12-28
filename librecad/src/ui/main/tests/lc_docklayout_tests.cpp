@@ -30,6 +30,7 @@
 #include "lc_testsettingsisolation.h"
 #include "lc_workspacesmanager.h"
 #include "lc_menufactory.h"
+#include "lc_optionswidgetsholder.h"
 #include "qc_applicationwindow.h"
 #include "qc_mdiwindow.h"
 #include "qg_activelayername.h"
@@ -2455,4 +2456,43 @@ TEST_CASE("Dimension popup restores temporary highlighting", "[gui][clipboard][p
     dimension->setExtensionPoint2(RS_Vector(11, 0));
     dimension->update();
     CHECK(dimension->getMeasuredValueText() == "11");
+}
+
+TEST_CASE("Tool Options toolbar keeps its height when options are added and removed", "[gui][toolbar]") {
+    REQUIRE(lc::test::application() != nullptr);
+    std::unique_ptr<QStyle> style(QStyleFactory::create("Fusion"));
+    REQUIRE(style != nullptr);
+    QMainWindow window;
+    window.resize(800, 500);
+    window.setCentralWidget(new QWidget(&window));
+    auto* toolbar = new QToolBar(&window);
+    toolbar->setStyle(style.get());
+    toolbar->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    window.addToolBar(Qt::BottomToolBarArea, toolbar);
+    auto* holder = new LC_OptionsWidgetsHolder(toolbar);
+    holder->getSnapOptionsHolder()->hide();
+    holder->clearActionIcon();
+    toolbar->addWidget(holder);
+    window.show();
+    settle();
+
+    for (const int iconSize : {16, 24, 32}) {
+        toolbar->setIconSize(QSize(iconSize, iconSize));
+        settle();
+        const int idleHeight = toolbar->height();
+
+        auto button = std::make_unique<QToolButton>();
+        button->setStyle(style.get());
+        button->setIcon(toolbar->style()->standardIcon(QStyle::SP_FileIcon));
+        button->setIconSize(toolbar->iconSize());
+        holder->addOptionsWidget(button.get());
+        button->show();
+        settle();
+        CHECK(toolbar->height() == idleHeight);
+
+        holder->removeOptionsWidget(button.get());
+        button.reset();
+        settle();
+        CHECK(toolbar->height() == idleHeight);
+    }
 }
