@@ -188,13 +188,11 @@ bool RS_ActionDimAngular::doProcessCommand(int status, const QString &command) {
     if (SetText == status) {
         setText( command);
         updateOptions();
-        enableCoordinateInput();
         setStatus( m_lastStatus);
         accept = true;
     }
     else if (checkCommand( "text", command)) { // command: text
         m_lastStatus = static_cast<Status>(status);
-        disableCoordinateInput();
         setStatus( SetText);
         accept = true;
     }

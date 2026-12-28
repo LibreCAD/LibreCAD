@@ -193,44 +193,39 @@ void LC_EventHandler::keyReleaseEvent(QKeyEvent* e) {
  * Handles command line events.
  */
 void LC_EventHandler::commandEvent(RS_CommandEvent* e) {
-    if (m_coordinateInputEnabled) {
-        if (!e->isAccepted()) {
-            if (hasAction()) {
-                // keep the action alive across the dispatch: a command (e.g.
-                // "polyline") may switchToAction and reset m_currentAction.
-                auto current = m_currentAction;
-                bool commandContainsCoordinate = false;
-                const QString command = e->getCommand();
-                auto coordinateEvent = m_coordinatesParser->parseCoordinate(command, commandContainsCoordinate);
-                if (commandContainsCoordinate) {
-                    if (coordinateEvent.isValid()) {
-                        current->coordinateEvent(&coordinateEvent);
-                        current.reset(); // release before the finished-check to preserve teardown order
-                        checkLastActionFinishedAndUncheckQAction();
-                    }
-                    else {
-                        RS_DIALOGFACTORY->commandMessage(tr("Expression Syntax Error")); // fixme - sand - remove static
-                    }
-                    e->accept();
-                }
-                else {
-                    // send command event directly to current action:
-                    current->commandEvent(e);
-                    current.reset(); // release before the finished-check to preserve teardown order
-                    if (e->isAccepted()) {
-                        checkLastActionFinishedAndUncheckQAction();
-                    }
-                }
+    if (e->isAccepted()) {
+        return;
+    }
+    if (!hasAction()) {
+        if (m_defaultAction) {
+            m_defaultAction->commandEvent(e);
+        }
+        return;
+    }
+
+    // Keep the action alive across dispatch. A command may switch actions.
+    auto current = m_currentAction;
+    if (!current->isExpectingText()) {
+        bool containsCoordinate = false;
+        auto point = m_coordinatesParser->parseCoordinate(e->getCommand(), containsCoordinate);
+        if (containsCoordinate) {
+            if (point.isValid()) {
+                current->coordinateEvent(&point);
+                current.reset(); // release before checking for completion
+                checkLastActionFinishedAndUncheckQAction();
             }
             else {
-                //send the command to default action
-                if (m_defaultAction) {
-                    m_defaultAction->commandEvent(e);
-                }
+                RS_DIALOGFACTORY->commandMessage(tr("Expression Syntax Error"));
             }
-            // do not accept command here. Actions themselves should be responsible to accept commands
-            // e->accept();
+            e->accept();
+            return;
         }
+    }
+
+    current->commandEvent(e);
+    current.reset();
+    if (e->isAccepted()) {
+        checkLastActionFinishedAndUncheckQAction();
     }
 }
 
@@ -369,20 +364,6 @@ void LC_EventHandler::notifyLastActionFinished() {
     if (lastActionStatus < 0 || m_currentAction->isFinished()) {
         uncheckQAction();
     }
-}
-
-/**
- * Enables coordinate input in the command line.
- */
-void LC_EventHandler::enableCoordinateInput() {
-    m_coordinateInputEnabled = true;
-}
-
-/**
- * Enables coordinate input in the command line.
- */
-void LC_EventHandler::disableCoordinateInput() {
-    m_coordinateInputEnabled = false;
 }
 
 /**

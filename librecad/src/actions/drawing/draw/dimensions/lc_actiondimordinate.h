@@ -46,6 +46,7 @@ protected:
     State m_lastStatus = SetFeaturePoint;
 
     void doInitWithContextEntity(RS_Entity* contextEntity, const RS_Vector& clickPos) override;
+    bool isExpectingText() const override { return getStatus() == SetText; }
     bool doProcessCommand(int status, const QString& command) override;
     void onCoordinateEvent(int status, bool isZero, const RS_Vector& pos) override;
     LC_DimOrdinate* createDim(const RS_Vector& leaderEndPoint, bool alternateOrdinate, RS_EntityContainer * container) const;

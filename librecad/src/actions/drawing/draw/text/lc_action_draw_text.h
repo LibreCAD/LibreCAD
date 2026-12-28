@@ -72,6 +72,7 @@ protected:
     void onMouseLeftButtonRelease(int status, const LC_MouseEvent* e) override;
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
     void onMouseMoveEvent(int status, const LC_MouseEvent* e) override;
+    bool isExpectingText() const override { return getStatus() == SetText; }
     bool doProcessCommand(int status, const QString &command) override;
     void updateActionPrompt() override;
     void onCoordinateEvent(int status, bool isZero, const RS_Vector &coord) override;

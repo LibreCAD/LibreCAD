@@ -82,6 +82,8 @@ public:
     virtual void keyPressEvent(QKeyEvent* e);
     virtual void keyReleaseEvent(QKeyEvent* e);
     virtual void coordinateEvent(RS_CoordinateEvent*);
+    // A text prompt must receive even coordinate-shaped input as a label.
+    virtual bool isExpectingText() const { return false; }
     virtual void commandEvent(RS_CommandEvent*);
     virtual QStringList getAvailableCommands();
     virtual void setStatus(int status);

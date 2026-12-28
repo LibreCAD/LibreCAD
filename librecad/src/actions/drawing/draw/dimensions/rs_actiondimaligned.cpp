@@ -65,14 +65,12 @@ bool RS_ActionDimAligned::doProcessCommand(const int status, const QString &comm
             setText(command);
             updateOptions();
             setStatus(m_lastStatus);
-            enableCoordinateInput();
             break;
         }
         default: {
             if (checkCommand("text", command)){
                 accept = true;
                 m_lastStatus = static_cast<Status>(getStatus());
-                disableCoordinateInput();
                 setStatus(SetText);
             }
             break;

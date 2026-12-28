@@ -173,13 +173,11 @@ bool LC_ActionCircleDimBase::doProcessCommand(int status, const QString &c) {
     if (status == SetText) {
         setText(c);
         updateOptions();
-        enableCoordinateInput();
         setStatus(m_lastStatus);
         accept = true;
     }
     else if (checkCommand("text", c)) { // command: text
         m_lastStatus = static_cast<Status>(status);
-        disableCoordinateInput();
         setStatus(SetText);
         accept = true;
     }

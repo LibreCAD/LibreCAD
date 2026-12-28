@@ -291,7 +291,7 @@ void RS_ActionInterface::onCoordinateEvent([[maybe_unused]] int status, [[maybe_
 void RS_ActionInterface::commandEvent(RS_CommandEvent* e) {
     m_graphicView->hideRelativeInputWidget();
     m_restoreRelativeInput = false;
-    const QString c = prepareCommand(e);
+    const QString c = isExpectingText() ? e->getCommand() : prepareCommand(e);
     if (!c.isEmpty()) {
         if (checkCommand("help", c)) {
             const QStringList& list = getAvailableCommands();

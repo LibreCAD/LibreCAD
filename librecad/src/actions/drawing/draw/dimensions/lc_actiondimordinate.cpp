@@ -149,7 +149,6 @@ bool LC_ActionDimOrdinate::doProcessCommand(const int status, const QString& com
         case SetText: {
             setText(command);
             updateOptions();
-            enableCoordinateInput();
             setStatus(m_lastStatus);
             accept = true;
             break;
@@ -158,7 +157,6 @@ bool LC_ActionDimOrdinate::doProcessCommand(const int status, const QString& com
             m_lastStatus = static_cast<State>(getStatus());
             deletePreview();
             if (checkCommand("text", command)) {
-                disableCoordinateInput();
                 setStatus(SetText);
                 accept = true;
             }

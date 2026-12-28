@@ -238,24 +238,6 @@ void RS_GraphicView::commandEvent(RS_CommandEvent *e) const {
     }
 }
 
-/**
- * Enables coordinate input in the command line.
- */
-void RS_GraphicView::enableCoordinateInput() const {
-    if (m_eventHandler) {
-        m_eventHandler->enableCoordinateInput();
-    }
-}
-
-/**
- * Disables coordinate input in the command line.
- */
-void RS_GraphicView::disableCoordinateInput() const {
-    if (m_eventHandler) {
-        m_eventHandler->disableCoordinateInput();
-    }
-}
-
 void RS_GraphicView::zoomAuto(const bool axis) const {
     m_viewport->zoomAuto(axis);
 }
