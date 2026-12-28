@@ -245,7 +245,11 @@ void QC_ApplicationWindow::initializeDockLayout() {
         connect(dock, &QDockWidget::dockLocationChanged, this,
                 [this, dock](Qt::DockWidgetArea area) {
                     if (!m_dockLayoutApplying && !m_dockFitRunning && !dock->isHidden()
-                        && area != Qt::NoDockWidgetArea) m_requestedDockAreas[int(area)] = true;
+                        && area != Qt::NoDockWidgetArea) {
+                        m_requestedDockAreas[int(area)] = true;
+                        // Give a drop the same priority as an explicit show request.
+                        m_priorityDockName = dock->objectName();
+                    }
                     scheduleDockFit();
                 });
         connect(dock, &QDockWidget::topLevelChanged, this, [this, dock](bool floating) {
@@ -632,6 +636,8 @@ void QC_ApplicationWindow::scheduleDockFit() {
 
 void QC_ApplicationWindow::fitDocksToWindow() {
     if (m_dockFitRunning || !isVisible() || isMinimized() || !m_mdiAreaCAD) return;
+    // Qt reserves a temporary gap while dragging. Fit the final layout on drop.
+    if (qobject_cast<QDockWidget*>(QWidget::mouseGrabber())) return;
     QScopedValueRollback<bool> running(m_dockFitRunning, true);
     QScreen* screen = windowHandle() ? windowHandle()->screen() : nullptr;
     if (!screen) screen = QGuiApplication::primaryScreen();
@@ -719,24 +725,6 @@ void QC_ApplicationWindow::fitDocksToWindow() {
         return a.priority == b.priority ? a.key < b.key : a.priority < b.priority;
     });
 
-    if (violation().width() > 0) {
-        for (const Group& group : std::as_const(groups)) {
-            if (group.docks.isEmpty() || dockWidgetArea(group.docks.first()) != Qt::RightDockWidgetArea
-                || m_autoCollapsedGroups.contains(group.key)) continue;
-            QDockWidget* representative = nullptr;
-            for (QDockWidget* dock : group.docks) {
-                // not a parked tab: it keeps the width it had when it was last shown
-                if (!dock->isHidden()) { representative = currentTab(dock); break; }
-            }
-            if (!representative) continue;
-            const int target = qMax(representative->minimumSizeHint().width(),
-                                    representative->width() - violation().width());
-            resizeDocks({representative}, {target}, Qt::Horizontal);
-            activateLayout();
-            if (!violation().width()) break;
-        }
-    }
-
     const bool capacityChanged = saveState() != m_fittedDockState
         || m_mdiAreaCAD->size() != m_fittedDockCanvas || available != m_fittedDockScreen;
     const QStringList collapsed = m_autoCollapsedGroups;
@@ -766,6 +754,30 @@ void QC_ApplicationWindow::fitDocksToWindow() {
         }
     }
 
+    // resizeDocks sizes the whole group, while the active dock excludes the tab bar.
+    const auto sizeWithTabs = [this](QDockWidget* active, QSize size) {
+        const QRect dockRect(active->mapTo(this, QPoint()), active->size());
+        for (QTabBar* bar : findChildren<QTabBar*>(QString(), Qt::FindDirectChildrenOnly)) {
+            if (!bar->isVisible() || bar->count() < 2) continue;
+            const QRect barRect(bar->mapTo(this, QPoint()), bar->size());
+            const bool horizontalOverlap = barRect.left() <= dockRect.right()
+                && barRect.right() >= dockRect.left();
+            const bool verticalOverlap = barRect.top() <= dockRect.bottom()
+                && barRect.bottom() >= dockRect.top();
+            if (horizontalOverlap && (qAbs(barRect.top() - dockRect.bottom() - 1) <= 1
+                                      || qAbs(dockRect.top() - barRect.bottom() - 1) <= 1)) {
+                size.rheight() += barRect.height();
+                break;
+            }
+            if (verticalOverlap && (qAbs(barRect.left() - dockRect.right() - 1) <= 1
+                                    || qAbs(dockRect.left() - barRect.right() - 1) <= 1)) {
+                size.rwidth() += barRect.width();
+                break;
+            }
+        }
+        return size;
+    };
+
     // Keep the snapshot while a smaller window or a collapsed group prevents restoration.
     QStringList eligibleAreas;
     for (auto it = m_dockAreaSizes.cbegin(); it != m_dockAreaSizes.cend(); ++it) {
@@ -790,32 +802,9 @@ void QC_ApplicationWindow::fitDocksToWindow() {
             if (active->isHidden() || !rect().intersects(active->geometry())) continue;
             groups.insert(group);
             docks.append(active);
-            int width = size[0].toInt();
-            int height = size[1].toInt();
-            // resizeDocks sizes the whole tab group, including its tab bar.
-            // The snapshot contains the active dock's size, so include the
-            // adjacent tab bar when calculating the group's requested size.
-            const QRect dockRect(active->mapTo(this, QPoint()), active->size());
-            for (QTabBar* bar : findChildren<QTabBar*>(QString(), Qt::FindDirectChildrenOnly)) {
-                if (!bar->isVisible() || bar->count() < 2) continue;
-                const QRect barRect(bar->mapTo(this, QPoint()), bar->size());
-                const bool horizontalOverlap = barRect.left() <= dockRect.right()
-                    && barRect.right() >= dockRect.left();
-                const bool verticalOverlap = barRect.top() <= dockRect.bottom()
-                    && barRect.bottom() >= dockRect.top();
-                if (horizontalOverlap && (qAbs(barRect.top() - dockRect.bottom() - 1) <= 1
-                                          || qAbs(dockRect.top() - barRect.bottom() - 1) <= 1)) {
-                    height += barRect.height();
-                    break;
-                }
-                if (verticalOverlap && (qAbs(barRect.left() - dockRect.right() - 1) <= 1
-                                        || qAbs(dockRect.left() - barRect.right() - 1) <= 1)) {
-                    width += barRect.width();
-                    break;
-                }
-            }
-            widths.append(width);
-            heights.append(height);
+            const QSize target = sizeWithTabs(active, QSize(size[0].toInt(), size[1].toInt()));
+            widths.append(target.width());
+            heights.append(target.height());
         }
         if (!docks.isEmpty()) {
             resizeDocks(docks, widths, Qt::Horizontal);
@@ -836,6 +825,26 @@ void QC_ApplicationWindow::fitDocksToWindow() {
         }
         return nullptr;
     };
+
+    // Reclaim just the missing canvas space before hiding a group. Qt enforces
+    // the minimum size of the dock and its tabbed peers.
+    for (const Group& group : std::as_const(groups)) {
+        const QSize missing = floor - m_mdiAreaCAD->size();
+        if (missing.width() <= 0 && missing.height() <= 0) break;
+        auto* dock = shownDock(group);
+        if (!dock || !rect().intersects(dock->geometry())) continue;
+        const auto area = dockWidgetArea(dock);
+        if (area == Qt::NoDockWidgetArea) continue;
+        const bool side = area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea;
+        const int shortage = side ? missing.width() : missing.height();
+        if (shortage <= 0) continue;
+        const QSize size = sizeWithTabs(dock, dock->size());
+        const int target = (side ? size.width() : size.height()) - shortage;
+        resizeDocks({dock}, {qMax(1, target)}, side ? Qt::Horizontal : Qt::Vertical);
+        activateLayout();
+    }
+
+    const auto previousCollapsedCount = m_autoCollapsedGroups.size();
     QSet<QString> tried;
     bool protectRequestedDock = true;
     while (violation() != QSize(0, 0)) {
@@ -927,6 +936,9 @@ void QC_ApplicationWindow::fitDocksToWindow() {
             m_dockAreaSizes.remove("window:" + areaKey);
         }
     }
+    if (m_autoCollapsedGroups.size() > previousCollapsedCount
+        && statusBar()->isVisible() && statusBar()->currentMessage().isEmpty())
+        statusBar()->showMessage(tr("Reopen hidden panels from the Workspace menu."), 5000);
     updateDockAreaActions();
     setDockOptions(options);
     m_fittedDockState = saveState();

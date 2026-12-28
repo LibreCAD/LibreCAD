@@ -1609,6 +1609,99 @@ TEST_CASE("Hiding Tool Options returns its keyboard input to the command line", 
     }
 }
 
+TEST_CASE("Moving the Command Line to the bottom leaves room for the drawing", "[.gui][dock-window][3458]") {
+    requireScreen({1280, 720});
+    FirstStart start;
+    auto& window = start.window;
+    start.show({1274, 686});
+    auto* command = start.dock("command_dockwidget");
+    REQUIRE(start.shown(command));
+    window.addDockWidget(Qt::BottomDockWidgetArea, command);
+    window.resizeDocks({command}, {275}, Qt::Vertical);
+    window.layout()->activate();
+    REQUIRE(window.getMdiArea()->height() < 320);
+    // Simulate Qt reserving the drop gap while the dock owns the mouse.
+    const int previewHeight = window.getMdiArea()->height();
+    command->grabMouse();
+    LC_DockLayoutTestAccess::fit(window);
+    command->releaseMouse();
+    CHECK(window.getMdiArea()->height() == previewHeight);
+    settle();
+
+    CHECK(start.shown(command));
+    CHECK(window.dockWidgetArea(command) == Qt::BottomDockWidgetArea);
+    CHECK(window.getMdiArea()->height() >= 320);
+    CHECK(LC_DockLayoutTestAccess::collapsedGroups(window).isEmpty());
+}
+
+TEST_CASE("Dock fitting shrinks a tab group only along the crowded axis", "[.gui][dock-window][3458]") {
+    const auto area = GENERATE(Qt::TopDockWidgetArea, Qt::BottomDockWidgetArea,
+                               Qt::LeftDockWidgetArea, Qt::RightDockWidgetArea);
+    DockFixture fixture;
+    fixture.isolate();
+    auto& window = fixture.window;
+    window.resize(790, 550);
+    auto* first = fixture.addDock("first");
+    auto* active = fixture.addDock("active");
+    window.addDockWidget(area, first);
+    window.tabifyDockWidget(first, active);
+    settle();
+    active->raise();
+    settle();
+    REQUIRE(window.rect().intersects(active->geometry()));
+
+    CAPTURE(int(area));
+    const bool side = area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea;
+    window.resizeDocks({active}, {side ? 400 : 300}, side ? Qt::Horizontal : Qt::Vertical);
+    window.layout()->activate();
+    auto* canvas = window.getMdiArea();
+    const int missing = side ? 480 - canvas->width() : 320 - canvas->height();
+    REQUIRE(missing > 0);
+    const int initial = side ? active->width() : active->height();
+    settle();
+
+    CHECK(window.tabifiedDockWidgets(active).contains(first));
+    CHECK(active->isVisible());
+    CHECK(window.rect().intersects(active->geometry()));
+    CHECK(canvas->width() >= 480);
+    CHECK(canvas->height() >= 320);
+    CHECK(qAbs((side ? active->width() : active->height()) - (initial - missing)) <= 2);
+}
+
+TEST_CASE("A dropped dock takes priority until the window is resized", "[.gui][dock-window][3458]") {
+    requireScreen({1280, 960});
+    FirstStart start;
+    auto& window = start.window;
+    start.show({1274, 686});
+    auto* command = start.dock("command_dockwidget");
+    window.statusBar()->show();
+    settle();
+    window.statusBar()->clearMessage();
+    // Even at its minimum height the dock will leave less than 320 pixels for the drawing.
+    command->setMinimumHeight(window.getMdiArea()->height() - 280);
+    window.addDockWidget(Qt::BottomDockWidgetArea, command);
+    settle();
+    REQUIRE(start.shown(command));
+    CHECK(window.statusBar()->currentMessage().isEmpty());
+
+    window.resize(1274, 650);
+    settle();
+    CHECK(command->isHidden());
+    CHECK(window.requestedDockVisibility().value(command->objectName()));
+    CHECK_FALSE(window.statusBar()->currentMessage().isEmpty());
+    window.statusBar()->clearMessage();
+    LC_DockLayoutTestAccess::fit(window);
+    CHECK(window.statusBar()->currentMessage().isEmpty());
+
+    window.resize(1274, 900);
+    settle();
+    CHECK(start.shown(command));
+    command->close();
+    window.resize(1274, 950);
+    settle();
+    CHECK(command->isHidden());
+}
+
 TEST_CASE("Command remains visible after moving into a disabled dock area", "[.gui][dock-window]") {
     DockFixture fixture;
     auto& window = fixture.window;
