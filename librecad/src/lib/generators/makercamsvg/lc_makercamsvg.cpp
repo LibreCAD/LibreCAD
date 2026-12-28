@@ -25,6 +25,7 @@
 #include "lc_splinemidpoint.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include "lc_splinepoints.h"
 #include "lc_xmlwriterinterface.h"
@@ -251,7 +252,24 @@ void LC_MakerCamSVG::writeInsert(const RS_Insert* insert) {
         return;
     }
 
-    const RS_Vector insertionpoint = insert->getInsertionPoint();
+    const RS_InsertData data = insert->getData();
+    // the drawing does not show an array above this limit either
+    if (1LL * data.cols * data.rows > static_cast<long long>(RS_InsertExpansionBudget::DefaultMaxArrayInstances)) {
+        RS_DEBUG->print("RS_MakerCamSVG::writeInsert: Insert has too many rows and columns, skipping");
+        return;
+    }
+    for (int column = 0; column < data.cols; ++column) {
+        for (int row = 0; row < data.rows; ++row) {
+            LC_InsertTransform placement;
+            if (LC_InsertTransform::fromInsert(data, block->getBasePoint(), column, row, placement) == LC_InsertTransformStatus::Ok) {
+                writePlacedBlock(block, placement);
+            }
+        }
+    }
+}
+
+void LC_MakerCamSVG::writePlacedBlock(RS_Block* block, const LC_InsertTransform& placement) {
+    const RS_Vector insertionpoint(placement.tx, placement.ty);
     // The conversion from drawing space to the svg space (column major) transform matrix(M):
     // 1  0  0
     // 0 -1  max.y
@@ -262,28 +280,58 @@ void LC_MakerCamSVG::writeInsert(const RS_Insert* insert) {
     // Therefore, insertion point offset means RI in SVG offset
     // (x, y) -> (x, -y)
 
+    // A block which is also turned, scaled or mirrored by L needs the matrix R L R in SVG space.
+    // origin is the drawing point which is at (0, 0) inside the block, and the translation is where it goes.
+    const RS_Vector origin = m_writeBlocksInline ? block->getBasePoint() : RS_Vector(m_min.x, m_max.y);
+    std::string transform;
+    if (placement.a != 1. || placement.b != 0. || placement.c != 0. || placement.d != 1.) {
+        const RS_Vector translation = convertToSvg(placement.mapLeafPoint(origin));
+        transform = "matrix(";
+        for (const double element : {placement.a, -placement.b, -placement.c, placement.d}) {
+            transform += RS_Utility::doubleToString(element, 15).toStdString() + " ";
+        }
+        transform += lengthXml(translation.x) + " " + lengthXml(translation.y) + ")";
+    }
+
     if (m_writeBlocksInline) {
         RS_DEBUG->print("RS_MakerCamSVG::writeInsert: Writing insert inline ...");
 
-        m_offset.set(insertionpoint.x, -insertionpoint.y);
+        const RS_Vector outerOffset = m_offset;
+        const double outerElementWidth = m_defaultElementWidth;
 
         m_xmlWriter->addElement("g", NAMESPACE_URI_SVG);
 
         m_xmlWriter->addAttribute("blockname", qPrintable(block->getName()), NAMESPACE_URI_LC);
 
+        if (transform.empty()) {
+            m_offset += RS_Vector(insertionpoint.x, -insertionpoint.y);
+        }
+        else {
+            m_xmlWriter->addAttribute("transform", transform);
+            m_offset.set(m_min.x - origin.x, origin.y - m_max.y);
+            // the matrix scales the lines, too: keep them as wide as outside the block
+            m_defaultElementWidth /= std::sqrt(std::abs(placement.a * placement.d - placement.b * placement.c));
+        }
+
         writeLayers(block);
 
         m_xmlWriter->closeElement();
 
-        m_offset.set(0, 0);
+        m_offset = outerOffset;
+        m_defaultElementWidth = outerElementWidth;
     }
     else {
         RS_DEBUG->print("RS_MakerCamSVG::writeInsert: Writing insert as reference to block ...");
 
         m_xmlWriter->addElement("use", NAMESPACE_URI_SVG);
 
-        m_xmlWriter->addAttribute("x", lengthXml(insertionpoint.x));
-        m_xmlWriter->addAttribute("y", lengthXml(-insertionpoint.y));
+        if (transform.empty()) {
+            m_xmlWriter->addAttribute("x", lengthXml(insertionpoint.x));
+            m_xmlWriter->addAttribute("y", lengthXml(-insertionpoint.y));
+        }
+        else {
+            m_xmlWriter->addAttribute("transform", transform);
+        }
         m_xmlWriter->addAttribute("href", "#" + std::to_string(block->getId()), NAMESPACE_URI_XLINK);
 
         m_xmlWriter->closeElement();
