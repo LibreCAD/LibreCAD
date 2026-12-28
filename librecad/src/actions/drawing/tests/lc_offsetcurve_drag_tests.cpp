@@ -1545,6 +1545,7 @@ void verifyCenterDragCopy(Entity* original, const RS_Vector& center) {
     // Complete the drag with Ctrl held: the original should remain and a translated
     // copy should be added, just as it is for an ordinary entity drag.
     mouse(QEvent::MouseButtonPress, target, Qt::ControlModifier);
+    mouse(QEvent::MouseButtonRelease, target, Qt::ControlModifier);
 
     CHECK(action->getStatus() == DragAction::Neutral);
     CHECK(graphic.count() == 2);
