@@ -59,6 +59,7 @@
 #include "rs_document.h"
 #include "rs_entity.h"
 #include "rs_entitycontainer.h"
+#include "rs_ellipse.h"
 #include "rs_graphicview.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
@@ -1353,18 +1354,33 @@ void RS_ActionDefault::onMouseMovingRefCompleted(const LC_MouseEvent* e) {
         clone->moveRef(m_actionData->v1, m_actionData->v2 - m_actionData->v1);
     }
 
+    // A centre reference on a circle or ellipse translates the whole entity.
+    // In that specific case Ctrl means copy, matching the ordinary drag-move path.
+    const bool copyFromCenter = ctrlPressed &&
+        ((type == RS2::EntityCircle &&
+          m_actionData->v1 == static_cast<RS_Circle*>(refMovingEntity)->getCenter()) ||
+         (type == RS2::EntityEllipse &&
+          m_actionData->v1 == static_cast<RS_Ellipse*>(refMovingEntity)->getCenter()));
+
     if (m_document != nullptr) {
-        // delete and add this into undo
-        m_document->undoableModify(m_viewport, [refMovingEntity, clone](LC_DocumentModificationBatch& ctx)-> bool {
-                            ctx.dontSetActiveLayerAndPen();
-                            clone->setLayer(refMovingEntity->getLayer());
-                            clone->setPen(refMovingEntity->getPen(false));
-                            ctx += clone;
-                            ctx -= refMovingEntity;
-                            return true;
-                        }, [](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
-                            doc->select(ctx.entitiesToAdd);
-                        });
+        QList<RS_Entity*> originalEntities{refMovingEntity};
+        m_document->undoableModify(m_viewport,
+            [refMovingEntity, clone, copyFromCenter](LC_DocumentModificationBatch& ctx)-> bool {
+                ctx.dontSetActiveLayerAndPen();
+                clone->setLayer(refMovingEntity->getLayer());
+                clone->setPen(refMovingEntity->getPen(false));
+                ctx += clone;
+                if (!copyFromCenter) {
+                    ctx -= refMovingEntity;
+                }
+                return true;
+            },
+            [copyFromCenter, originalEntities](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
+                if (copyFromCenter) {
+                    doc->select(originalEntities, false);
+                }
+                doc->select(ctx.entitiesToAdd);
+            });
     }
     goToNeutralStatus();
     deleteSnapper();
