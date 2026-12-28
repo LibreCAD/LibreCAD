@@ -1165,3 +1165,55 @@ TEST_CASE("WIPEOUT rectangles retain two raw corners and derive four world verti
   CHECK(wipeout.getVertices()[2].x == Catch::Approx(2.5));
   CHECK(wipeout.getVertices()[2].y == Catch::Approx(3.5));
 }
+
+TEST_CASE("A rotated block nested in an unevenly scaled one is drawn slanted",
+          "[block-insert][insert-transform]") {
+  ensureTestApp();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *inner = new RS_Block(&graphic,
+                             RS_BlockData(QStringLiteral("SLANT-INNER"), RS_Vector(0.0, 0.0), false));
+  inner->addEntity(new RS_Line(inner, RS_LineData(RS_Vector(1.0, 2.0), RS_Vector(5.0, 3.0))));
+  inner->addEntity(new RS_Circle(inner, RS_CircleData(RS_Vector(2.0, 1.0), 3.0)));
+  inner->addEntity(new RS_Arc(inner, RS_ArcData(RS_Vector(2.0, 1.0), 3.0, 0.5, 2.5, false)));
+  graphic.addBlock(inner);
+  auto *outer = new RS_Block(&graphic,
+                             RS_BlockData(QStringLiteral("SLANT-OUTER"), RS_Vector(0.0, 0.0), false));
+  const double innerAngle = 0.6;
+  outer->addEntity(new RS_Insert(outer, insertData(QStringLiteral("SLANT-INNER"), RS_Vector(4.0, 5.0),
+                                                   RS_Vector(1.0, 1.0), innerAngle)));
+  graphic.addBlock(outer);
+
+  for (const RS_Vector &scale : {RS_Vector(2.0, 3.0), RS_Vector(-2.0, 0.5)}) {
+    INFO("scale " << scale.x << "," << scale.y);
+    const double outerAngle = 0.3;
+    RS_Insert insert(&graphic, insertData(QStringLiteral("SLANT-OUTER"), RS_Vector(10.0, 20.0),
+                                          scale, outerAngle));
+    const auto mapped = [&](RS_Vector point) {
+      point.rotate(innerAngle);
+      point += RS_Vector(4.0, 5.0);
+      point = RS_Vector(point.x * scale.x, point.y * scale.y);
+      point.rotate(outerAngle);
+      return point + RS_Vector(10.0, 20.0);
+    };
+
+    REQUIRE(insert.count() == 3);
+    const auto *line = dynamic_cast<const RS_Line *>(insert.entityAt(0));
+    REQUIRE(line != nullptr);
+    CHECK(line->getStartpoint().distanceTo(mapped({1.0, 2.0})) < 1e-9);
+    CHECK(line->getEndpoint().distanceTo(mapped({5.0, 3.0})) < 1e-9);
+
+    const auto *circle = dynamic_cast<const RS_Ellipse *>(insert.entityAt(1));
+    REQUIRE(circle != nullptr);
+    for (const double angle : {0.0, 1.0, 2.0, 4.0})
+      CHECK(circle->getDistanceToPoint(
+                mapped(RS_Vector(2.0, 1.0) + RS_Vector(angle) * 3.0)) < 1e-6);
+
+    const auto *arc = dynamic_cast<const RS_Ellipse *>(insert.entityAt(2));
+    REQUIRE(arc != nullptr);
+    CHECK(arc->getStartpoint().distanceTo(mapped(RS_Vector(2.0, 1.0) + RS_Vector(0.5) * 3.0)) < 1e-6);
+    CHECK(arc->getEndpoint().distanceTo(mapped(RS_Vector(2.0, 1.0) + RS_Vector(2.5) * 3.0)) < 1e-6);
+    CHECK(arc->getMiddlePoint().valid);
+    CHECK(arc->getDistanceToPoint(mapped(RS_Vector(2.0, 1.0) + RS_Vector(1.5) * 3.0)) < 1e-6);
+  }
+}

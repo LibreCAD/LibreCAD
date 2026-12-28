@@ -71,6 +71,10 @@ bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     };
     const auto transformPoint = [&](RS_Vector point) {
         if (!finite(point)) return false;
+        if (parts.preAngle != 0.0) {
+            point.rotate(lcInsertTransformOrigin(), parts.preAngle);
+            if (!finite(point)) return false;
+        }
         point.scale(lcInsertTransformOrigin(), {parts.scaleX, std::abs(parts.scaleY)});
         if (!finite(point)) return false;
         if (parts.reversesOrientation) {
@@ -322,6 +326,9 @@ bool finiteOffsetClone(const RS_Entity& root, const LC_InsertTransform* transfor
                     // Check the actual decomposed operation sequence as well as
                     // the complete matrix; neither may publish infinities.
                     auto mapped = point;
+                    if (parts->preAngle != 0.0)
+                        mapped.rotate(lcInsertTransformOrigin(), parts->preAngle);
+                    if (!finite(mapped)) return false;
                     mapped.scale(lcInsertTransformOrigin(), {parts->scaleX, std::abs(parts->scaleY)});
                     if (!finite(mapped)) return false;
                     if (parts->reversesOrientation)
@@ -414,14 +421,15 @@ private:
     bool m_previous;
 };
 
-bool scaleExpansionLeaf(RS_Entity& entity, const RS_Vector& factor,
+bool scaleExpansionLeaf(RS_Entity& entity, const LC_InsertTransformParts& parts,
                         std::size_t& visits, unsigned depth = 0) {
     if (++visits > 1000000U || depth > 256U) return false;
+    const RS_Vector factor(parts.scaleX, std::abs(parts.scaleY));
     // Font glyphs may contain cloned RS_Block nodes. They inherit the generic
     // container scale, so descend explicitly to observe a spline refusal.
     if (entity.rtti() == RS2::EntityHatch) {
         return static_cast<RS_Hatch&>(entity).scaleStaged(factor, [&](RS_Entity& loop) {
-            return scaleExpansionLeaf(loop, factor, visits, depth + 1);
+            return scaleExpansionLeaf(loop, parts, visits, depth + 1);
         });
     }
     if (entity.rtti() == RS2::EntityContainer || entity.rtti() == RS2::EntityBlock ||
@@ -429,9 +437,26 @@ bool scaleExpansionLeaf(RS_Entity& entity, const RS_Vector& factor,
         auto& block = static_cast<RS_EntityContainer&>(entity);
         if (!(std::abs(factor.x) > RS_TOLERANCE && std::abs(factor.y) > RS_TOLERANCE))
             return true;
-        if (!block.isOwner()) return false;
-        for (auto* child : block)
-            if (child && !scaleExpansionLeaf(*child, factor, visits, depth + 1)) return false;
+        if (!block.isOwner() || block.count() > static_cast<unsigned>(std::numeric_limits<int>::max()))
+            return false;
+        const int count = static_cast<int>(block.count());
+        for (int index = 0; index < count; ++index) {
+            auto* child = block.entityAt(index);
+            if (!child) continue;
+            // Hatch loops and embedded blocks are cloned as containers. Apply
+            // the same circle/arc conversion as for a top-level block member.
+            if ((child->rtti() == RS2::EntityCircle || child->rtti() == RS2::EntityArc)
+                && !isUniformScale(parts)) {
+                bool fallback = false;
+                auto ellipse = cloneForTransform(*child, parts, fallback);
+                if (!ellipse) return false;
+                copyExpansionProperties(*child, *ellipse);
+                ellipse->setParent(&block);
+                child = ellipse.get();
+                block.setEntityAt(index, ellipse.release());
+            }
+            if (!scaleExpansionLeaf(*child, parts, visits, depth + 1)) return false;
+        }
         block.calculateBorders();
         return true;
     }
@@ -469,7 +494,10 @@ bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
     // angles, text alignment, image frames, and similar metadata) for a
     // negative component scale.
     std::size_t visits = 0;
-    if (!scaleExpansionLeaf(entity, RS_Vector(parts.scaleX, std::abs(parts.scaleY)), visits))
+    if (parts.preAngle != 0.0 && !rotateExpansionLeaf(entity, parts.preAngle, visits))
+        return false;
+    visits = 0;
+    if (!scaleExpansionLeaf(entity, parts, visits))
         return false;
     if (parts.reversesOrientation)
         entity.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
@@ -541,7 +569,10 @@ bool transformedSplineFinite(const RS_Spline& source, const LC_InsertTransform& 
     if (!finiteStage()) return false;
     ScopedEntityUpdateState updateState(spline);
     std::size_t visits = 0;
-    if (!scaleExpansionLeaf(spline, {parts.scaleX, std::abs(parts.scaleY)}, visits) || !finiteStage()) return false;
+    if (parts.preAngle != 0.0 &&
+        (!rotateExpansionLeaf(spline, parts.preAngle, visits) || !finiteStage())) return false;
+    visits = 0;
+    if (!scaleExpansionLeaf(spline, parts, visits) || !finiteStage()) return false;
     if (parts.reversesOrientation) {
         spline.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
         if (!finiteStage()) return false;
@@ -623,7 +654,10 @@ bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& t
     if (!finiteStage()) return false;
     ScopedEntityUpdateState updateState(*clone);
     std::size_t visits = 0;
-    if (!scaleExpansionLeaf(*clone, {parts.scaleX, std::abs(parts.scaleY)}, visits) ||
+    if (parts.preAngle != 0.0 &&
+        (!rotateExpansionLeaf(*clone, parts.preAngle, visits) || !finiteStage())) return false;
+    visits = 0;
+    if (!scaleExpansionLeaf(*clone, parts, visits) ||
         !finiteStage()) return false;
     if (parts.reversesOrientation) {
         clone->mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
@@ -895,7 +929,7 @@ bool RS_Insert::prepareExpansion(const RS_InsertData& data, RS_Block& block,
         if (expanded.size() >= budget.maxDerivedEntities)
             return false;
         LC_InsertTransformParts parts;
-        const auto decompositionStatus = transform.decompose(parts);
+        const auto decompositionStatus = transform.decomposeForExpansion(parts);
         if (decompositionStatus != LC_InsertTransformDecompositionStatus::Ok) {
             RS_DEBUG->print(RS_Debug::D_ERROR,
                             "RS_Insert::update: derived transform rejected: %s",

@@ -783,7 +783,7 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
                 } else {
                     LC_InsertTransformParts parts;
                     if (leaves++ >= budget.maxDerivedEntities ||
-                        item.transform.decompose(parts) != LC_InsertTransformDecompositionStatus::Ok ||
+                        item.transform.decomposeForExpansion(parts) != LC_InsertTransformDecompositionStatus::Ok ||
                         !lcInsertPrimitiveTransformFinite(*entity, item.transform, parts))
                         return false;
                 }
