@@ -1724,14 +1724,15 @@ TEST_CASE("Line and Polyline take the next point from the floating command line"
         settle(0);
         REQUIRE(dock->isFloating());
         REQUIRE(input->isVisible());
-        REQUIRE(input->isEnabled());
+        REQUIRE(QApplication::focusWindow() == dock->windowHandle());
+        REQUIRE(dock->focusWidget() == input);
         for (const auto ch : text) {
             QKeyEvent press(QEvent::KeyPress, ch.toUpper().unicode(), Qt::NoModifier, QString(ch));
-            QApplication::sendEvent(input, &press);
+            QApplication::sendEvent(QApplication::focusWindow(), &press);
         }
         REQUIRE(input->text() == text);
         QKeyEvent key(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
-        QApplication::sendEvent(input, &key);
+        QApplication::sendEvent(QApplication::focusWindow(), &key);
         CHECK(input->text().isEmpty());
     };
 
@@ -1751,14 +1752,41 @@ TEST_CASE("Line and Polyline take the next point from the floating command line"
         return dim;
     };
 
-    SECTION("A coordinate entered as a dimension label stays text") {
-        const auto label = GENERATE("@10,10", "Bay A,1");
+    SECTION("A dimension label stays text and Escape restores the pending point") {
         auto* dim = promptForText();
+        const auto label = GENERATE("@10,10", "Bay A,1", "Line");
         enter(label);
         REQUIRE(view->getCurrentAction() == dim);
         CHECK(dim->getText() == label);
         enter("3,7");
-        CHECK(view->getViewPort()->getRelativeZero() == RS_Vector(3., 7.));
+        REQUIRE(view->getViewPort()->getRelativeZero() == RS_Vector(3., 7.));
+
+        const int nextPoint = dim->getStatus();
+        enter("text");
+        REQUIRE(dim->getStatus() != nextPoint);
+        QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QApplication::sendEvent(QApplication::focusWindow(), &escape);
+        REQUIRE(view->getCurrentAction() == dim);
+        REQUIRE(dim->getStatus() == nextPoint);
+        CHECK(dim->getText() == label);
+        enter("@10,10");
+        CHECK(mdi->getGraphic()->count() == 0);
+        CHECK(view->getViewPort()->getRelativeZero() == RS_Vector(13., 17.));
+    }
+
+    SECTION("Cancel a dimension option before any points") {
+        const auto name = GENERATE("DimAligned", "DimAngular", "DimRadial", "DimDiametric", "DimOrdinate", "DimLinear", "DimBaseline", "DimContinue");
+        CAPTURE(name);
+        start(name);
+        auto* dim = dynamic_cast<RS_ActionDimension*>(view->getCurrentAction());
+        REQUIRE(dim);
+        const int initial = dim->getStatus();
+        enter(QString(name) == "DimLinear" ? "angle" : "text");
+        REQUIRE(dim->getStatus() != initial);
+        QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QApplication::sendEvent(QApplication::focusWindow(), &escape);
+        REQUIRE(view->getCurrentAction() == dim);
+        CHECK(dim->getStatus() == initial);
     }
 
     SECTION("A clicked first point and a typed next point draw one segment") {
@@ -1776,12 +1804,12 @@ TEST_CASE("Line and Polyline take the next point from the floating command line"
         RS_CoordinateEvent first(RS_Vector(3., 7.));
         action->coordinateEvent(&first);
         enter(point);
-        CHECK(mdi->getGraphic()->count() == 1);
-        if (const auto* entity = mdi->getGraphic()->lastEntity()) {
-            CHECK(entity->rtti() == (polyline ? RS2::EntityPolyline : RS2::EntityLine));
-            CHECK(entity->getStartpoint() == RS_Vector(3., 7.));
-            CHECK(entity->getEndpoint() == RS_Vector(13., 17.));
-        }
+        REQUIRE(mdi->getGraphic()->count() == 1);
+        const auto* entity = mdi->getGraphic()->lastEntity();
+        REQUIRE(entity);
+        CHECK(entity->rtti() == (polyline ? RS2::EntityPolyline : RS2::EntityLine));
+        CHECK(entity->getStartpoint() == RS_Vector(3., 7.));
+        CHECK(entity->getEndpoint() == RS_Vector(13., 17.));
     }
 }
 

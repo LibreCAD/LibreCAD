@@ -46,6 +46,7 @@ protected:
     };
 
     ActionMode m_actionMode = NORMAL;
+    Status m_lastStatus = SetExtPoint1; // Step to resume after entering or canceling text or angle.
 
     bool m_alternateDimDirection = false;
 

@@ -197,7 +197,7 @@ void LC_ActionDimOrdinate::onMouseLeftButtonRelease(const int status, const LC_M
 }
 
 void LC_ActionDimOrdinate::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
-    initPrevious(status);
+    init(status == SetText ? m_lastStatus : status - 1);
 }
 
 QStringList LC_ActionDimOrdinate::doGetAvailableCommands([[maybe_unused]]int status) {

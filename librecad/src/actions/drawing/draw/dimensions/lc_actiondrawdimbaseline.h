@@ -51,7 +51,6 @@ protected:
     double m_baselineDistance = 20;
     bool m_alternateMode = false;
     double m_currentDistance = 0.0;
-    Status m_lastStatus = SetExtPoint1;
     void doInitWithContextEntity(RS_Entity* contextEntity, const RS_Vector& clickPos) override;
     bool isBaseline() const;
     RS_Entity *createDim(RS_EntityContainer* parent) override;

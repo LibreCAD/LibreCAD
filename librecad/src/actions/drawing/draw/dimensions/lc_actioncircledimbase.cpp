@@ -149,7 +149,7 @@ void LC_ActionCircleDimBase::onMouseLeftButtonRelease(const int status, const LC
 
 void LC_ActionCircleDimBase::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
     deletePreview();
-    initPrevious(status);
+    init(status == SetText ? m_lastStatus : status - 1);
 }
 
 void LC_ActionCircleDimBase::onCoordinateEvent(const int status, [[maybe_unused]] bool isZero, const RS_Vector &coord) {
