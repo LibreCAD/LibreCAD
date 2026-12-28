@@ -1623,9 +1623,9 @@ TEST_CASE("Moving the Command Line to the bottom leaves room for the drawing", "
     // Simulate Qt reserving the drop gap while the dock owns the mouse.
     const int previewHeight = window.getMdiArea()->height();
     command->grabMouse();
-    LC_DockLayoutTestAccess::fit(window);
-    command->releaseMouse();
+    settle(); // Let the queued fit run before the drop.
     CHECK(window.getMdiArea()->height() == previewHeight);
+    command->releaseMouse();
     settle();
 
     CHECK(start.shown(command));

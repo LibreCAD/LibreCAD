@@ -628,16 +628,18 @@ void QC_ApplicationWindow::reflowBottomToolbars(int availableWidth) {
 void QC_ApplicationWindow::scheduleDockFit() {
     if (m_dockFitPending || m_dockFitRunning || !isVisible()) return;
     m_dockFitPending = true;
-    QTimer::singleShot(0, this, [this] {
-        m_dockFitPending = false;
-        fitDocksToWindow();
-    });
+    QTimer::singleShot(0, this, &QC_ApplicationWindow::fitDocksToWindow);
 }
 
 void QC_ApplicationWindow::fitDocksToWindow() {
+    // Qt reserves a temporary gap while dragging. Keep one fit pending since
+    // releasing a floating dock need not emit another location change.
+    if (qobject_cast<QDockWidget*>(QWidget::mouseGrabber())) {
+        QTimer::singleShot(100, this, &QC_ApplicationWindow::fitDocksToWindow);
+        return;
+    }
+    m_dockFitPending = false;
     if (m_dockFitRunning || !isVisible() || isMinimized() || !m_mdiAreaCAD) return;
-    // Qt reserves a temporary gap while dragging. Fit the final layout on drop.
-    if (qobject_cast<QDockWidget*>(QWidget::mouseGrabber())) return;
     QScopedValueRollback<bool> running(m_dockFitRunning, true);
     QScreen* screen = windowHandle() ? windowHandle()->screen() : nullptr;
     if (!screen) screen = QGuiApplication::primaryScreen();
