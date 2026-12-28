@@ -32,6 +32,7 @@
 #include <memory>
 
 #include <QMap>
+#include <QPointer>
 #include <QTimer>
 
 #include "rs.h"
@@ -425,7 +426,7 @@ private:
     /** MdiArea for MDI */
     QMdiArea* mdiAreaCAD {nullptr};
     QMdiSubWindow* activedMdiSubWindow {nullptr};
-    QMdiSubWindow* current_subwindow {nullptr};
+    QPointer<QMdiSubWindow> current_subwindow;
 
 
     /** Dialog factory */
