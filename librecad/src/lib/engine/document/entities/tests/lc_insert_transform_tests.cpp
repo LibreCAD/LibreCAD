@@ -16,10 +16,9 @@
 **
 **********************************************************************/
 
-// Issue #2957: the INSERT transform math tells rounding from a real shear. A nested block's
-// expansion is refused as a whole on a shear, and an edit (move, rotate, scale, mirror, the
-// paste's) is refused when the insert's new angle and scale factors would not reproduce it,
-// so a tolerance of one ulp made both happen, at random, to about 6% of rotated inserts.
+// Issue #2957: distinguish rounding in composed rotations from a true shear.
+// An INSERT can draw a sheared expansion, but edits to the stored source fields
+// must still be representable with a single rotation and two scale factors.
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -713,7 +712,7 @@ TEST_CASE("Composed rotations are never mistaken for a shear", "[insert-transfor
     }
 }
 
-TEST_CASE("A real shear is still refused", "[insert-transform][2957]") {
+TEST_CASE("A single INSERT frame still refuses a real shear", "[insert-transform][2957]") {
     LC_InsertTransformParts parts;
 
     // oblique columns
@@ -1356,7 +1355,8 @@ TEST_CASE("A shear is split into two rotations and scale factors for the expansi
         }
     }
 
-    // a block flattened to a line is still refused
+    // A block flattened to a line is still refused, including when dividing
+    // each term by the largest singular value would leave a rounding residue.
     LC_InsertTransform flat;
     flat.a = 1.0;
     flat.b = 2.0;
@@ -1364,4 +1364,51 @@ TEST_CASE("A shear is split into two rotations and scale factors for the expansi
     flat.d = 4.0;
     LC_InsertTransformParts parts;
     CHECK(flat.decomposeForExpansion(parts) == LC_InsertTransformDecompositionStatus::Degenerate);
+    const LC_InsertTransform repeatedColumn{1.0, 7.0, 1.0, 7.0};
+    CHECK(repeatedColumn.decomposeForExpansion(parts)
+          == LC_InsertTransformDecompositionStatus::Degenerate);
+
+    // The determinant can overflow even though both scales are finite.
+    const LC_InsertTransform large{1.2e154, 0.0, 6e153, -1.8e154};
+    REQUIRE(large.decomposeForExpansion(parts) == LC_InsertTransformDecompositionStatus::Ok);
+    CHECK(parts.reversesOrientation);
+    CHECK((parts.scaleX / 1e154) * (parts.scaleY / 1e154) == Catch::Approx(-2.16));
+}
+
+TEST_CASE("A sheared INSERT expands circular hatch boundaries as ellipses",
+          "[insert-transform][hatch]") {
+    REQUIRE(lc::test::application());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* inner = new RS_Block(&graphic, RS_BlockData("Inner", {0, 0}, false));
+    graphic.addBlock(inner);
+    auto* hatch = new RS_Hatch(inner, RS_HatchData{true, 1.0, 0.0, "SOLID"});
+    auto* loop = new RS_EntityContainer(hatch);
+    auto* circle = new RS_Circle(loop, RS_CircleData({0, 0}, 1.0));
+    loop->addEntity(circle);
+    hatch->addEntity(loop);
+    hatch->update();
+    REQUIRE(hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+    inner->addEntity(hatch);
+    auto* outer = new RS_Block(&graphic, RS_BlockData("Outer", {0, 0}, false));
+    graphic.addBlock(outer);
+    outer->addEntity(new RS_Insert(outer, RS_InsertData("Inner", {0, 0}, {1, 1}, 0.6, 1, 1, {0, 0})));
+
+    RS_Insert insert(&graphic, RS_InsertData("Outer", {5, 3}, {2, -1}, 0, 1, 1, {0, 0}));
+    REQUIRE(insert.count() == 1);
+    const auto* result = dynamic_cast<const RS_Hatch*>(insert.entityAt(0));
+    REQUIRE(result);
+    REQUIRE(result->getUpdateError() == RS_Hatch::HATCH_OK);
+    const auto* boundary = dynamic_cast<const RS_EntityContainer*>(result->entityAt(0));
+    REQUIRE(boundary);
+    REQUIRE(boundary->count() == 1);
+    const auto* ellipse = dynamic_cast<const RS_Ellipse*>(boundary->entityAt(0));
+    REQUIRE(ellipse);
+    CHECK(ellipse->getParent() == boundary);
+    CHECK(ellipse->getCenter().distanceTo({5, 3}) < 1e-9);
+    CHECK(ellipse->getDistanceToPoint({7, 3}) < 1e-9);
+    CHECK(ellipse->getDistanceToPoint({5, 4}) < 1e-9);
+    REQUIRE(loop->entityAt(0) == circle);
+    CHECK(circle->getRadius() == 1.0);
+    CHECK(circle->getCenter() == RS_Vector{0, 0});
 }

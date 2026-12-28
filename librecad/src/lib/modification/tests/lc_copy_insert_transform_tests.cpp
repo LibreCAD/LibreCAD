@@ -3,6 +3,8 @@
 
 #include "lc_copy_insert_transform_fixture.h"
 
+#include <catch2/generators/catch_generators.hpp>
+
 TEST_CASE("A pasted insert keeps the angle it was copied with", "[copy][paste][insert][2957]") {
     for (const double degrees : {0.0, 30.0, 90.0, 180.0, 270.0, -45.0, 359.0}) {
         INFO("angle " << degrees << " degrees");
@@ -176,9 +178,12 @@ TEST_CASE("A block inside a block keeps its angle when the outer insert is paste
         auto* inner = new RS_Insert(&block, RS_InsertData("L", RS_Vector{4, 2}, RS_Vector{1, 1}, RS_Math::deg2rad(40.0), 1, 1, RS_Vector{0, 0}));
         block.addEntity(inner);
     });
-    const RS_Insert* original = d.addInsert("Outer", RS_Vector{5, 5}, RS_Math::deg2rad(70.0));
+    // The reflected, non-uniform outer scale shears the nested geometry.
+    const auto scale = GENERATE(RS_Vector(1, 1), RS_Vector(2, -1));
+    CAPTURE(scale.x, scale.y);
+    const RS_Insert* original = d.addInsert("Outer", RS_Vector{5, 5}, RS_Math::deg2rad(70.0), scale);
     const std::vector<Segment> before = linesOf(original);
-    REQUIRE(!before.empty());
+    REQUIRE(before.size() == 3);
 
     d.copy(d.live(RS2::EntityInsert));
     d.paste(LC_CopyUtils::RS_PasteData(RS_Vector{100, 20}));
