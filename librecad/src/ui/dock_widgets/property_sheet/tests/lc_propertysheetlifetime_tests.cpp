@@ -301,7 +301,7 @@ TEST_CASE("Tool options do not outlive their view", "[gui][properties][3017]") {
     CHECK(sheet.isEnabled());
 }
 
-TEST_CASE("Every editor of a property value forgets the view that is destroyed", "[gui][properties][lifetime]") {
+TEST_CASE("A new editor of a property value replaces the closed one", "[gui][properties][lifetime]") {
     (void)lc::test::application();
     LC_PropertyDouble property(nullptr);
     auto view = std::make_unique<TestEditableView>(&property);
@@ -309,17 +309,12 @@ TEST_CASE("Every editor of a property value forgets the view that is destroyed",
     QWidget editor;
     // a closed editor waits for its deletion while the next one is opened
     const auto* closedHandler = new TestEditorHandler(view.get(), *closedEditor);
+    REQUIRE(closedHandler->hasView());
     const auto* handler = new TestEditorHandler(view.get(), editor);
+    CHECK_FALSE(closedHandler->hasView());
 
-    SECTION("the closed editor is still there") {
-        view.reset();
-        CHECK_FALSE(closedHandler->hasView());
-        CHECK_FALSE(handler->hasView());
-    }
-    SECTION("the closed editor was deleted before") {
-        closedEditor.reset();
-        CHECK(handler->hasView());
-        view.reset();
-        CHECK_FALSE(handler->hasView());
-    }
+    closedEditor.reset();
+    CHECK(handler->hasView());
+    view.reset();
+    CHECK_FALSE(handler->hasView());
 }

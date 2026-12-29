@@ -26,7 +26,6 @@
 
 #include <QEvent>
 #include <QLineEdit>
-#include <QList>
 
 #include "lc_property_view_with_value.h"
 
@@ -83,8 +82,7 @@ protected:
     // void showPopupForInplace(EditActivationContext* inplaceInfo, QComboBox* combo); // todo - either create method or remove  { isInplaceEditAllowed(inplaceInfo) ? comboBox->showPopup() :; }
 private:
     friend class LC_PropertyEditorHandlerBase;
-    // Usually one, but a closed editor lives on until its deferred deletion
-    QList<LC_PropertyEditorHandlerBase*> m_editorHandlers;
+    LC_PropertyEditorHandlerBase* m_editorHandler{nullptr};
     LC_InplacePropertyEditingStopper* m_inplaceEditStopper{nullptr};
 };
 

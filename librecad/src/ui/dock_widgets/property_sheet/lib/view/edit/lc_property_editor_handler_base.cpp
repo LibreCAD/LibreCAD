@@ -29,7 +29,11 @@
 LC_PropertyEditorHandlerBase::LC_PropertyEditorHandlerBase(LC_PropertyViewEditable* view, QWidget& editor)
     : QObject(&editor), m_reverted(false), m_returned(false), m_view(view), m_editor(&editor) {
     Q_ASSERT(view != nullptr);
-    view->m_editorHandlers.append(this);
+    if (view->m_editorHandler != nullptr) {
+        // The previous editor is closed, but may still wait for its deferred deletion
+        view->m_editorHandler->cleanup();
+    }
+    view->m_editorHandler = this;
     const auto property = view->getProperty();
     Q_ASSERT(property);
     connect(property, &LC_Property::afterPropertyChange, this, &LC_PropertyEditorHandlerBase::onPropertyDidChange, Qt::QueuedConnection);
@@ -52,7 +56,7 @@ void LC_PropertyEditorHandlerBase::cleanup() {
     }
     // stopInplaceEdit();
     if (m_view != nullptr) {
-        m_view->m_editorHandlers.removeAll(this);
+        m_view->m_editorHandler = nullptr;
         m_view = nullptr;
     }
 }
