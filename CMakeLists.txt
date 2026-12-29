@@ -4299,7 +4299,8 @@ if (BUILD_TESTS)
     # The shortcut test loads the built Chinese catalogs, as in librecad_tests.
     target_compile_definitions(librecad_dock_layout_tests PRIVATE
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
-    add_dependencies(librecad_dock_layout_tests librecad_test_translations)
+    # The staged import tests launch the real worker beside the test binary.
+    add_dependencies(librecad_dock_layout_tests librecad_test_translations librecad_offset_test_helper)
     # lc_docklayout_tests.cpp includes qg_activelayername.h, which includes its uic output.
     target_include_directories(librecad_dock_layout_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
