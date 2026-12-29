@@ -16,10 +16,15 @@ for plugin in unix/plugins/*/*.so; do
     # A Qt 6.4 plugin built without its sources still produces a .so.
     nm -D --defined-only "$APPDIR/lib/librecad/${plugin##*/}" | grep ' qt_plugin_instance$'
 done
-test -s "$APPDIR/share/librecad/qm/librecad_de.qm"
-test -s "$APPDIR/share/librecad/qm/plugins_de.qm"
+for ts in librecad/ts/librecad_*.ts plugins/ts/plugins_*.ts; do
+    catalog=${ts##*/}
+    catalog=${catalog%.ts}.qm
+    test -s "unix/$catalog"
+    cmp "unix/$catalog" "$APPDIR/share/librecad/qm/$catalog"
+done
 timeout 60 "$APPDIR/AppRun" --help
 
+# Exercise both preview and commit with the packaged worker and its normal deadlines.
 # AppRun uses ARGV0 to select an alternate entry point. Give the test the
 # same library search path as the deployed binaries in the disposable copy.
 client=librecad_appimage_worker_tests
