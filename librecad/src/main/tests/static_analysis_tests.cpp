@@ -2517,15 +2517,20 @@ private slots:
             auto* dim = cad.handler->setCurrentAction(tool);
             QVERIFY(dim);
             const int initial = dim->getStatus();
+            QVERIFY(cad.handler->command("help"));
+            QCOMPARE(dim->getStatus(), initial);
             QVERIFY(cad.handler->command(tool == RS2::ActionDimLinear ? "angle" : "text"));
             QVERIFY(dim->getStatus() != initial);
             QTest::keyClick(cad.commands->leCommand, Qt::Key_Escape);
             QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), dim);
             QCOMPARE(dim->getStatus(), initial);
             if (tool == RS2::ActionDimLinear) {
-                QVERIFY(cad.handler->command("angle"));
-                QVERIFY(cad.handler->command("45"));
-                QCOMPARE(dim->getStatus(), initial);
+                // Invalid angle input must not become the next dimension point.
+                for (const char* input : {"45", "@10,10"}) {
+                    QVERIFY(cad.handler->command("angle"));
+                    QVERIFY(cad.handler->command(input));
+                    QCOMPARE(dim->getStatus(), initial);
+                }
             }
         }
     }
@@ -2537,7 +2542,7 @@ private slots:
         auto* dim = dynamic_cast<RS_ActionDimension*>(cad.handler->setCurrentAction(RS2::ActionDimAligned));
         QVERIFY(dim);
         const int initial = dim->getStatus();
-        for (const char* label : {"@10,10", "Bay A,1", "Line"}) {
+        for (const char* label : {"@10,10", "Bay A,1", "Help", "?", "text", "Line"}) {
             cad.type("text");
             QVERIFY(dim->getStatus() != initial);
             cad.type(label);

@@ -177,7 +177,8 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
 {
     QString c( e->getCommand().toLower());
 
-    if (checkCommand( QStringLiteral( "help"), c)) {
+    if (getStatus() != SetText && checkCommand(QStringLiteral("help"), c)) {
+        e->accept();
         RS_DIALOGFACTORY->commandMessage( msgAvailableCommands()
                                           + getAvailableCommands().join(", "));
         return;

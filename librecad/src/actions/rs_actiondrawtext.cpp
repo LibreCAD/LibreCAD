@@ -219,7 +219,8 @@ void RS_ActionDrawText::coordinateEvent(RS_CoordinateEvent* e) {
 void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-	if (checkCommand("help", c)) {
+	if (getStatus() != SetText && checkCommand("help", c)) {
+		e->accept();
 		RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
 										 + getAvailableCommands().join(", "));
 		return;

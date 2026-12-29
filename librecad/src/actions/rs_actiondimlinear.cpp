@@ -212,7 +212,8 @@ bool RS_ActionDimLinear::hasFixedAngle() const{
 void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-	if (checkCommand("help", c)) {
+	if (getStatus() != SetText && checkCommand("help", c)) {
+		e->accept();
 		RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
 										 + getAvailableCommands().join(", "));
 		return;
@@ -227,11 +228,11 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
         break;
 
     case SetAngle: {
+            e->accept();
             bool ok;
             double a = RS_Math::eval(c, &ok);
 			if (ok) {
                 setAngle(RS_Math::deg2rad(a));
-                e->accept();
             } else {
 				RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
             }
