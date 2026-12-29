@@ -1754,7 +1754,8 @@ TEST_CASE("Line and Polyline take the next point from the floating command line"
 
     SECTION("A dimension label stays text and Escape restores the pending point") {
         auto* dim = promptForText();
-        const auto label = GENERATE("@10,10", "Bay A,1", "Line");
+        const auto label = GENERATE("@10,10", "Bay A,1", "Line", "help", "?");
+        CAPTURE(label);
         enter(label);
         REQUIRE(view->getCurrentAction() == dim);
         CHECK(dim->getText() == label);
