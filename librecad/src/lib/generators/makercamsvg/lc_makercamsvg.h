@@ -51,6 +51,7 @@ class LC_SplinePoints;
 class RS_Text;
 
 class LC_XMLWriterInterface;
+struct LC_InsertTransform;
 
 class RS_Document;
 class RS_Graphic;
@@ -83,6 +84,7 @@ private:
     void writeEntity(RS_Entity* entity);
 
     void writeInsert(const RS_Insert* insert);
+    void writePlacedBlock(RS_Block* block, const LC_InsertTransform& placement);
     void writePoint(const RS_Point* point) const;
     void writeLine(const RS_Line* line) const;
     void writePolyline(RS_Polyline* polyline) const;
