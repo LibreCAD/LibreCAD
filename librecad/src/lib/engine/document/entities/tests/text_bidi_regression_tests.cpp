@@ -320,8 +320,8 @@ TEST_CASE("Supplementary controls and marks do not advance LFF geometry",
           "[text][bidi]") {
   SourceFonts fonts;
   const char32_t format = 0xe0001, mark = 0x1e944;
-  const auto controlText = "1" + QString::fromUcs4(&format, 1) + "2";
-  const auto markedText = "1" + QString::fromUcs4(&mark, 1) + "2";
+  const QString controlText = "1" + QString::fromUcs4(&format, 1) + "2";
+  const QString markedText = "1" + QString::fromUcs4(&mark, 1) + "2";
   auto checkGeometry = [](const RS_EntityContainer &baseline,
                           const RS_EntityContainer &controlled,
                           const RS_EntityContainer &marked) {
