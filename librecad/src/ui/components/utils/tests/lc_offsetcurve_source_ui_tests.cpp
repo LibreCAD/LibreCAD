@@ -22,6 +22,7 @@
 #include "lc_entity_property_containerprovider.h"
 #include "lc_menufactory.h"
 #include "lc_offsetcurve.h"
+#include "lc_offsetcurvepropertyqueue.h"
 #include "lc_propertiesprovider_offsetcurve.h"
 #include "lc_property_action.h"
 #include "lc_property_container.h"

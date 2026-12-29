@@ -440,10 +440,6 @@ protected:
     void enableWidgets(bool enable);
     void doRestoreNamedView(int i) const;
 
-#ifdef LC_DEBUGGING
-    LC_SimpleTests* m_pSimpleTest{nullptr};
-#endif
-
     std::unique_ptr<LC_ActionGroupManager> m_actionGroupManager;
     std::unique_ptr<LC_CreatorInvoker> m_creatorInvoker;
     std::unique_ptr<LC_PluginInvoker> m_pluginInvoker;

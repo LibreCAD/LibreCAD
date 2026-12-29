@@ -65,7 +65,7 @@ This ensures the portable build works identically to the installed version.
 
 Automatically extracts version information from:
 1. Git repository (`git describe --always`)
-2. Source code (`librecad/src/src.pro` LC_VERSION)
+2. Source code (`librecad/src/lc_build.pri` LC_VERSION)
 3. Fallback default: `2.2.2-alpha`
 
 ## Usage

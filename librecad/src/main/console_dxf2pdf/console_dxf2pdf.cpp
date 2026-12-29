@@ -31,6 +31,7 @@
 #include <QCoreApplication>
 #include <QtCore>
 
+#include "console_command_utils.h"
 #include "main.h"
 #include "pdf_print_loop.h"
 #include "rs_debug.h"
@@ -38,13 +39,6 @@
 #include "rs_patternlist.h"
 #include "rs_settings.h"
 #include "rs_system.h"
-
-#include "console_command_utils.h"
-#include "main.h"
-
-#include "console_dxf2pdf.h"
-#include "pdf_print_loop.h"
-
 
 static bool parsePageSizeArg(const QString& arg, RS_Vector& pageSize);
 static bool parsePagesNumArg(const QString&, PdfPrintParams&);

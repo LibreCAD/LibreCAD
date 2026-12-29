@@ -1,12 +1,7 @@
-#-------------------------------------------------
-#
-# Project created by QtCreator 2011-03-22T19:33:11
-#
-#-------------------------------------------------
-
 TEMPLATE = subdirs
-
 TARGET = librecad
 
-SUBDIRS = offset_worker src
-src.depends = offset_worker
+# Compile the shared sources once. Stage the worker before the GUI bundle.
+SUBDIRS = src offset_worker app
+offset_worker.depends = src
+app.depends = offset_worker

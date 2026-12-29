@@ -35,8 +35,8 @@ usage() {
     cat <<EOF
 Usage: $PROGRAM_NAME --dmg PATH [--timeout SECONDS]
 
-Mount a LibreCAD DMG read-only and run its bundled application with --help.
-The app receives an isolated temporary home directory. A timeout bounds startup.
+Mount a LibreCAD DMG read-only and start its application and offset worker.
+Both receive an isolated home directory and a startup timeout.
 EOF
 }
 
@@ -110,8 +110,12 @@ then
 fi
 MOUNTED=1
 
-APP_BINARY="$MOUNT_POINT/LibreCAD.app/Contents/MacOS/LibreCAD"
+CONTENTS="$MOUNT_POINT/LibreCAD.app/Contents"
+APP_BINARY="$CONTENTS/MacOS/LibreCAD"
 [[ -x $APP_BINARY ]] || fail "LibreCAD executable is missing from the DMG"
+for catalog in librecad_de.qm plugins_de.qm; do
+    [[ -s "$CONTENTS/Resources/qm/$catalog" ]] || fail "Missing translation catalog on the DMG: $catalog"
+done
 
 python3 - "$APP_BINARY" "$ISOLATED_HOME" "$TIMEOUT_SECONDS" <<'PY'
 import os
@@ -148,6 +152,19 @@ if result.returncode != 0:
 if "Usage: librecad" not in result.stdout:
     print("test-osx-dmg-runtime.sh: expected LibreCAD help output was absent", file=sys.stderr)
     sys.exit(1)
+
+# Empty input reaches the frame reader after the worker loads Qt and initializes settings.
+worker = os.path.join(os.path.dirname(binary), "LibreCADOffsetWorker")
+if os.path.islink(worker) or not os.path.isfile(worker) or not os.access(worker, os.X_OK):
+    sys.exit("test-osx-dmg-runtime.sh: missing or invalid bundled LibreCADOffsetWorker")
+try:
+    result = subprocess.run([worker, "--protocol=8"], input=b"", capture_output=True,
+                            timeout=timeout, env=env)
+except subprocess.TimeoutExpired:
+    print(f"test-osx-dmg-runtime.sh: worker startup exceeded {timeout}s", file=sys.stderr)
+    sys.exit(124)
+if result.returncode != 2 or result.stdout or b"incomplete or invalid input" not in result.stderr:
+    sys.exit(f"test-osx-dmg-runtime.sh: unexpected worker response ({result.returncode}) {result.stderr!r}")
 PY
 
-echo "$PROGRAM_NAME: mounted-DMG application startup passed"
+echo "$PROGRAM_NAME: mounted-DMG application and offset worker startup passed"

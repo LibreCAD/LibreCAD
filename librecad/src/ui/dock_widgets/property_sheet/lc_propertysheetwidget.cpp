@@ -32,6 +32,7 @@
 #include "lc_entity_property_containerprovider.h"
 #include "lc_entitymetauiutils.h"
 #include "lc_graphicviewport.h"
+#include "lc_offsetcurvepropertyqueue.h"
 #include "lc_properties_sheet.h"
 #include "lc_property_container.h"
 #include "lc_property_double.h"

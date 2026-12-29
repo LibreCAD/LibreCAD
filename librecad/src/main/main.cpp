@@ -60,7 +60,7 @@
 #include "main.h"
 #include "rs_debug.h"
 
-#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
+#ifndef BUILD_TESTS
 #include "lc_iconcolorsoptions.h"
 #include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
@@ -646,7 +646,7 @@ QStringList handleArgs(const int argc, char** argv, const QList<int>& argClean){
     return ret;
 }
 
-#if !defined(BUILD_TESTS) && !defined(LC_OFFSET_GEOMETRY_WORKER)
+#ifndef BUILD_TESTS
 namespace {
 
 // Update Splash image to show "ALPHA", "BETA", and "Release Candidate"
