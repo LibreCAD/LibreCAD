@@ -20,6 +20,8 @@
 **
 **********************************************************************/
 
+#pragma once
+
 // Prefix header force-included on macOS builds (see common.pri).
 //
 // Qt6's qyieldcpu.h calls __yield() without including <arm_acle.h>, which

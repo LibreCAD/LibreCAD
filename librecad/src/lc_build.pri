@@ -12,11 +12,11 @@ DEFINES += DWGSUPPORT
 DEFINES -= JWW_WRITE_SUPPORT
 
 LC_VERSION="2.2.2.6-alpha"
-LC_PRERELEASE = "true";
+LC_PRERELEASE = true
 
 include(../../common.pri)
-include(./boost.pri)
-include(./muparser.pri)
+include(boost.pri)
+include(muparser.pri)
 unix:!macx: DEFINES -= QT_NO_SHORTCUT
 
 CONFIG += qt \
@@ -26,7 +26,6 @@ CONFIG += qt \
     depend_includepath
 
 QT += widgets printsupport network
-CONFIG += c++17
 
 # Native OpenType shaping is available only through an explicit, versioned font
 # profile; enabling the backend does not replace any existing LFF font. Pass
@@ -65,8 +64,10 @@ DEFINES += QC_APPDIR=librecad
     DEFINES += "LC_PLUGIN_INSTALL_DIR=\"\\\"$$LIBRECAD_PLUGIN_INSTALL_DIR\\\"\""
 }
 
-unix {
-    LC_VERSION=$$system([ "$(which git)x" != "x" -a -d ../../.git ] && echo "$(git describe --always)" || echo "$${LC_VERSION}")
+unix:exists($$PWD/../../.git) {
+    # qmake runs in the project directory, including for shadow builds.
+    gitVersion = $$system(git describe --always 2>/dev/null)
+    !isEmpty(gitVersion): LC_VERSION = $$gitVersion
 }
 win32 {
     # add MSYSGIT_DIR = PathToGitBinFolder (without quotes) in custom.pro file, for commit hash in about dialog
@@ -81,7 +82,14 @@ win32 {
     }
 }
 
-DEFINES += LC_VERSION=\"$$LC_VERSION\"
+# Make does not notice changed -D flags. Only main.h readers need the
+# revision. write_file preserves the timestamp when the value is unchanged.
+!lupdate_only:!equals(TARGET, LibreCADOffsetWorker) {
+    versionDefine = "$${LITERAL_HASH}define LC_VERSION $$LC_VERSION"
+    !write_file($$OUT_PWD/$$GENERATED_DIR/lc_build_version.h, versionDefine): error("Cannot write LibreCAD version")
+    INCLUDEPATH += $$GENERATED_DIR
+    DEFINES += LC_QMAKE_VERSION
+}
 DEFINES += LC_PRERELEASE=\"$$LC_PRERELEASE\"
 
 # Pass NO_TIMESTAMP=true to qmake to omit the build date (reproducible builds).
@@ -92,7 +100,6 @@ equals(NO_TIMESTAMP, true): DEFINES += NO_TIMESTAMP
 # The include directories below are relative to this file, independent of
 # which executable is being built. Leave user and package paths untouched.
 LC_INCLUDE_DIRS = \
-    ../../libraries/lciconengine \
     ../../libraries/libdxfrw/src \
     ../../libraries/libdxfrw/src/intern \
     ../../libraries/jwwlib/src \
@@ -112,7 +119,6 @@ LC_INCLUDE_DIRS = \
     lib/engine/document/entities \
     lib/engine/document/entities/support \
     lib/engine/document/fonts \
-    lib/engine/document/io \
     lib/engine/document/layers \
     lib/engine/document/linetypes \
     lib/engine/document/patterns \
@@ -174,11 +180,7 @@ LC_INCLUDE_DIRS = \
     actions/drawing/draw/point \
     actions/drawing/draw/rect \
     actions/drawing/draw/polygon \
-    actions/drawing/draw/misc \
-    actions/drawing/draw/line/shapes \
     actions/drawing/draw/line/misc \
-    actions/drawing/draw/line/shapes/rect \
-    actions/drawing/draw/line/shapes/polygon \
     actions/drawing/draw/polyline \
     actions/drawing/draw/text \
     actions/drawing/edit \
@@ -229,9 +231,7 @@ LC_INCLUDE_DIRS = \
     ui/components/utils \
     ui/dialogs \
     ui/dialogs/actions \
-    ui/dialogs/actions/modify \
     ui/dialogs/actions/quick_selection \
-    ui/dialogs/modify \
     ui/dialogs/entity \
     ui/dialogs/creators \
     ui/dialogs/file \
@@ -260,7 +260,6 @@ LC_INCLUDE_DIRS = \
     ui/dock_widgets/pen_wizard \
     ui/dock_widgets/property_sheet \
     ui/dock_widgets/property_sheet/lib \
-    ui/dock_widgets/property_sheet/lib/properties \
     ui/dock_widgets/property_sheet/lib/view \
     ui/dock_widgets/property_sheet/lib/view/edit \
     ui/dock_widgets/property_sheet/lib/widgets \
@@ -295,13 +294,5 @@ LC_INCLUDE_DIRS = \
     ui/view \
     main \
     main/console_dxf2pdf \
-    test \
-    plugins \
-    ../res \
-    ../res/arrows \
-    ../res/controls \
-    ../res/dxf \
-    ../res/gdt \
-    ../res/icons \
-    ../res/images
+    plugins
 for(dir, LC_INCLUDE_DIRS): INCLUDEPATH += $$clean_path($$PWD/$$dir)

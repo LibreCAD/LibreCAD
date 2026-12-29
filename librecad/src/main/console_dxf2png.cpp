@@ -37,9 +37,6 @@
 
 #include "console_dxf2png.h"
 #include "lc_imageexporter.h"
-#include "main.h"
-#include "qc_applicationwindow.h"
-#include "qg_dialogfactory.h"
 #include "rs.h"
 #include "rs_debug.h"
 #include "rs_document.h"

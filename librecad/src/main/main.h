@@ -27,6 +27,9 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#ifdef LC_QMAKE_VERSION
+#include "lc_build_version.h"
+#endif
 
 #define STR(x)   #x
 #define XSTR(x)  STR(x)

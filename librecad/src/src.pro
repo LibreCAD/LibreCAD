@@ -10,6 +10,11 @@ include(lc_build.pri)
 macx:CONFIG(release, debug|release):contains(QMAKE_COMPILER, clang):count(QMAKE_APPLE_DEVICE_ARCHS, 2) {
     QMAKE_CXXFLAGS -= -g
     QMAKE_CXXFLAGS += -gline-tables-only
+
+    # Keep one precompiled header per compiler slice, private to this archive.
+    CONFIG += precompile_header
+    PRECOMPILED_HEADER = lc_shared_pch.h
+    PRECOMPILED_DIR = $$GENERATED_DIR/pch
 }
 
 DESTDIR = $$LC_SHARED_DIR
@@ -164,7 +169,6 @@ HEADERS += \
     lib/actions/options/lc_action_options_editor_typed.h \
     lib/actions/options/lc_action_options_properties_filler.h \
     lib/actions/options/lc_action_options_support.h \
-    lib/actions/options/lc_property_sheet_interface.h \
     lib/actions/options/lc_tool_options_properties_container_provider.h \
     lib/actions/options/lc_action_options_base.h \
     lib/creation/rs_creation.h \
@@ -186,7 +190,6 @@ HEADERS += \
     lib/engine/overlays/references/lc_refconstructionline.h \
     lib/engine/overlays/references/lc_refellipse.h \
     lib/engine/overlays/references/lc_refline.h \
-    lib/engine/overlays/references/lc_refpoint.h \
     lib/engine/overlays/references/lc_refpoint.h \
     lib/engine/overlays/references/lc_ref_snap_arc.h \
     lib/engine/overlays/references/lc_ref_snap_circle.h \
@@ -384,7 +387,6 @@ HEADERS += \
     ui/dialogs/settings/options_widget/lc_dlgiconssetup.h \
     ui/dialogs/settings/dimstyles/lc_dimstyleitem.h \
     ui/dialogs/settings/dimstyles/lc_dimstyleslistmodel.h \
-    ui/dialogs/settings/dimstyles/lc_dimstylestreemodel.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewgraphicview.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.h \
@@ -403,9 +405,6 @@ HEADERS += \
     ui/main/lc_appwindowaware.h \
     ui/main/lc_defaultactioncontext.h \
     ui/main/persistence/lc_documentsstorage.h \
-    lib/gui/render/widget/lc_graphicviewrenderer.cpp \
-    lib/gui/render/widget/lc_printpreviewviewrenderer.cpp \
-    lib/gui/render/widget/lc_widgetviewportrenderer.cpp \
     lib/modification/lc_align.h \
     ui/action_options/lc_action_options_properties_filler_base.h \
     ui/action_options/curve/lc_arc_2points_options_widget.h \
@@ -528,7 +527,6 @@ HEADERS += \
     lib/math/rs_math.h \
     lib/math/lc_interval.h \
     lib/math/lc_quadratic.h \
-    test/lc_simpletests.h \
     lib/generators/makercamsvg/lc_makercamsvg.h \
     lib/generators/makercamsvg/lc_xmlwriterinterface.h \
     lib/generators/makercamsvg/lc_xmlwriterqxmlstreamwriter.h \
@@ -789,7 +787,6 @@ SOURCES += \
     lib/engine/overlays/angles_base/lc_overlayanglesbasemark.cpp \
     lib/engine/overlays/info_cursor/lc_cursoroverlayinfo.cpp \
     lib/engine/overlays/lc_overlayentitiescontainer.cpp \
-    lib/engine/overlays/lc_overlayentity.cpp \
     lib/engine/overlays/lc_overlaysmanager.cpp \
     lib/engine/overlays/references/lc_refconstructionline.cpp \
     lib/engine/overlays/ucs_mark/lc_overlayrelativezero.cpp \
@@ -1158,7 +1155,6 @@ SOURCES += \
     lib/engine/lc_linetypenames.cpp \
     lib/engine/rs_color.cpp \
     lib/engine/rs_pen.cpp \
-    test/lc_simpletests.cpp \
     lib/generators/makercamsvg/lc_xmlwriterqxmlstreamwriter.cpp \
     lib/generators/makercamsvg/lc_makercamsvg.cpp \
     lib/engine/document/entities/rs_atomicentity.cpp \
@@ -1939,7 +1935,6 @@ SOURCES +=  ui/action_options/circle/lc_circle_by_arc_options_widget.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_factory.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_multiple.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_part.cpp \
-    ui/dock_widgets/property_sheet/lib/view/lc_property_view_typed_compound.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_with_values.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_with_value.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_utils.cpp \
@@ -2220,7 +2215,11 @@ contains(DEFINES, EMU_C99) {
 
 
 # Keep lupdate on src.pro aware of the GUI without compiling it in the archive.
-lupdate_only: include(lc_app_sources.pri)
+lupdate_only {
+    include(lc_app_sources.pri)
+    # Keep the historical debugging menu strings out of production objects.
+    SOURCES += test/lc_simpletests.cpp
+}
 
 # ################################################################################
 # Translations
