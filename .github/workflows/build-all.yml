@@ -26,6 +26,7 @@ jobs:
       msix_changed: ${{ steps.msix-changes.outputs.msix_changed }}
       macos_changed: ${{ steps.msix-changes.outputs.macos_changed }}
       arm64_changed: ${{ steps.msix-changes.outputs.arm64_changed }}
+      snap_changed: ${{ steps.msix-changes.outputs.snap_changed }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
@@ -44,7 +45,7 @@ jobs:
             exit 0
           fi
           if ! files=$(git diff --name-only HEAD^1 HEAD); then
-            echo '::warning::Could not inspect the PR diff; running the Windows package checks.'
+            echo '::warning::Could not inspect the PR diff; running the applicable package checks.'
             echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
             echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
@@ -72,6 +73,11 @@ jobs:
             echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'macos_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+          if grep -Eq '^(snapcraft\.yaml|scripts/createSnap\.sh|CI/test-snap-worker\.py)$' <<< "$files"; then
+            echo 'snap_changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'snap_changed=false' >> "$GITHUB_OUTPUT"
           fi
           if ! grep -q '^arm64_changed=' "$GITHUB_OUTPUT"; then
             echo 'arm64_changed=false' >> "$GITHUB_OUTPUT"
@@ -193,7 +199,10 @@ jobs:
           retention-days: 2
 
   BuildSnap:
-    if: github.event_name == 'push'
+    needs: DetectMsixChanges
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository && needs.DetectMsixChanges.outputs.snap_changed != 'false')
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
@@ -225,6 +234,27 @@ jobs:
           name: snapAssets
           path: ${{github.workspace}}/LibreCAD*.snap
           retention-days: 2
+
+  TestSnap:
+    # Check the exact PR or master artifact on a clean runner without the build SDK.
+    needs: BuildSnap
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: snapAssets
+      - name: Test the local package under strict confinement
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-cbor2
+          test "$(snap debug confinement)" = strict
+          sudo snap install --dangerous ./LibreCAD*.snap
+          snap connections librecad
+          QT_QPA_PLATFORM=offscreen timeout 120 snap run librecad --help
+          /usr/bin/python3 CI/test-snap-worker.py
 
   BuildMacOS:
     needs: [DetectMsixChanges]
@@ -860,7 +890,7 @@ jobs:
 
   UpdateAssets:
     if: github.repository_owner == 'LibreCAD' && github.ref == 'refs/heads/master'
-    needs: [BuildLinux, BuildLinuxAarch64, BuildMacOS, BuildWindows64, BuildWindowsARM64, BuildSnap]
+    needs: [BuildLinux, BuildLinuxAarch64, BuildMacOS, BuildWindows64, BuildWindowsARM64, TestSnap]
     runs-on: ubuntu-latest
     permissions:
       contents: write
