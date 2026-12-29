@@ -172,7 +172,6 @@ QScreen* screenForFrame(const QRect& frame)
 QC_ApplicationWindow::QC_ApplicationWindow()
     : ag_manager(new LC_ActionGroupManager(this))
     , actionHandler(new QG_ActionHandler(this))
-    , current_subwindow(nullptr)
     , pen_wiz(new LC_PenWizard(QObject::tr("Pen Wizard"), this))
 {
     RS_DEBUG->print("QC_ApplicationWindow::QC_ApplicationWindow");
@@ -4674,8 +4673,11 @@ void QC_ApplicationWindow::changeEvent(QEvent* event)
         {
             if (isActiveWindow())
             {
-                if (current_subwindow)
+                // A drawing may have closed or changed while a floating dock had focus.
+                if (current_subwindow && !mdiAreaCAD->activeSubWindow()
+                    && mdiAreaCAD->subWindowList().contains(current_subwindow)) {
                     mdiAreaCAD->setActiveSubWindow(current_subwindow);
+                }
             }
             else
             {

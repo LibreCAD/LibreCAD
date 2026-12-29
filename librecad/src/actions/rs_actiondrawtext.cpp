@@ -219,7 +219,8 @@ void RS_ActionDrawText::coordinateEvent(RS_CoordinateEvent* e) {
 void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-	if (checkCommand("help", c)) {
+	if (getStatus() != SetText && checkCommand("help", c)) {
+		e->accept();
 		RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
 										 + getAvailableCommands().join(", "));
 		return;
@@ -229,7 +230,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     case SetPos:
         if (checkCommand("text", c)) {
             deletePreview();
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
         }
         break;
@@ -237,7 +238,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     case SetText: {
             setText(e->getCommand());
 			RS_DIALOGFACTORY->requestOptions(this, true, true);
-            graphicView->enableCoordinateInput();
+            e->accept();
             setStatus(SetPos);
         }
         break;

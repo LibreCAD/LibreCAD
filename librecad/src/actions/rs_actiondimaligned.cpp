@@ -158,7 +158,7 @@ void RS_ActionDimAligned::mouseReleaseEvent(QMouseEvent* e) {
         coordinateEvent(&ce);
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText ? lastStatus : getStatus() - 1);
     }
 }
 
@@ -199,7 +199,8 @@ void RS_ActionDimAligned::coordinateEvent(RS_CoordinateEvent* e) {
 void RS_ActionDimAligned::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-    if (checkCommand("help", c)) {
+    if (getStatus() != SetText && checkCommand("help", c)) {
+		e->accept();
 		RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
 										 + getAvailableCommands().join(", "));
         return;
@@ -207,17 +208,17 @@ void RS_ActionDimAligned::commandEvent(RS_CommandEvent* e) {
 
     switch (getStatus()) {
     case SetText: {
-            setText(c);
+            setText(e->getCommand());
 			RS_DIALOGFACTORY->requestOptions(this, true, true);
             setStatus(lastStatus);
-            graphicView->enableCoordinateInput();
+            e->accept();
         }
         break;
 
     default:
         if (checkCommand("text", c)) {
             lastStatus = (Status)getStatus();
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
         }
         break;

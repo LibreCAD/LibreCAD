@@ -149,7 +149,7 @@ void RS_ActionDimAngular::mouseReleaseEvent(QMouseEvent* e)
     }
     else if (Qt::RightButton == e->button()) {
         deletePreview();
-        init( getStatus() - 1);
+        init(getStatus() == SetText ? lastStatus : getStatus() - 1);
     }
 }
 
@@ -177,7 +177,8 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
 {
     QString c( e->getCommand().toLower());
 
-    if (checkCommand( QStringLiteral( "help"), c)) {
+    if (getStatus() != SetText && checkCommand(QStringLiteral("help"), c)) {
+        e->accept();
         RS_DIALOGFACTORY->commandMessage( msgAvailableCommands()
                                           + getAvailableCommands().join(", "));
         return;
@@ -185,9 +186,9 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
 
     // setting new text label:
     if (SetText == getStatus()) {
-        setText( c);
+        setText(e->getCommand());
         RS_DIALOGFACTORY->requestOptions( this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus( lastStatus);
         return;
     }
@@ -195,7 +196,7 @@ void RS_ActionDimAngular::commandEvent(RS_CommandEvent* e)
     // command: text
     if (checkCommand( QStringLiteral( "text"), c)) {
         lastStatus = static_cast<Status>(getStatus());
-        graphicView->disableCoordinateInput();
+        e->accept();
         setStatus( SetText);
     }
 }

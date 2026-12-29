@@ -88,8 +88,6 @@ public:
     void keyReleaseEvent(QKeyEvent* e);
 
     void commandEvent(RS_CommandEvent* e);
-    void enableCoordinateInput();
-    void disableCoordinateInput();
 
     void setDefaultAction(RS_ActionInterface* action);
 	RS_ActionInterface* getDefaultAction() const;
@@ -129,7 +127,6 @@ private:
     QList<std::shared_ptr<RS_ActionInterface>> currentActions;
     //! actions started by the user from a QAction, and their QAction
     std::map<const RS_ActionInterface*, QAction*> m_toQAction;
-	bool coordinateInputEnabled{true};
     RS_Vector relative_zero;
 
 public slots:

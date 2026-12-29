@@ -237,8 +237,6 @@ public:
 	void enter();
 
 	void commandEvent(RS_CommandEvent* e);
-	void enableCoordinateInput();
-	void disableCoordinateInput();
 
 	virtual void zoomIn(double f=1.5, const RS_Vector& center=RS_Vector(false));
 	virtual void zoomInX(double f=1.5);

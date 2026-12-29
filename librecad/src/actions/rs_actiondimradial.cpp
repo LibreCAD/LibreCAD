@@ -188,7 +188,7 @@ void RS_ActionDimRadial::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText ? lastStatus : getStatus() - 1);
     }
 }
 
@@ -215,7 +215,8 @@ void RS_ActionDimRadial::coordinateEvent(RS_CoordinateEvent* e) {
 void RS_ActionDimRadial::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-    if (checkCommand("help", c)) {
+    if (getStatus() != SetText && checkCommand("help", c)) {
+        e->accept();
         RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                          + getAvailableCommands().join(", "));
         return;
@@ -223,9 +224,9 @@ void RS_ActionDimRadial::commandEvent(RS_CommandEvent* e) {
 
     // setting new text label:
     if (getStatus()==SetText) {
-        setText(c);
+        setText(e->getCommand());
         RS_DIALOGFACTORY->requestOptions(this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus(lastStatus);
         return;
     }
@@ -233,7 +234,7 @@ void RS_ActionDimRadial::commandEvent(RS_CommandEvent* e) {
     // command: text
     if (checkCommand("text", c)) {
         lastStatus = (Status)getStatus();
-        graphicView->disableCoordinateInput();
+        e->accept();
         setStatus(SetText);
     }
 

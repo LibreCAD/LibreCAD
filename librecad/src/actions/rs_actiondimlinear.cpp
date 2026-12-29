@@ -159,7 +159,7 @@ void RS_ActionDimLinear::mouseReleaseEvent(QMouseEvent* e) {
         coordinateEvent(&ce);
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        init(getStatus()-1);
+        init(getStatus() == SetText || getStatus() == SetAngle ? lastStatus : getStatus() - 1);
     }
 }
 
@@ -212,7 +212,8 @@ bool RS_ActionDimLinear::hasFixedAngle() const{
 void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
-	if (checkCommand("help", c)) {
+	if (getStatus() != SetText && checkCommand("help", c)) {
+		e->accept();
 		RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
 										 + getAvailableCommands().join(", "));
 		return;
@@ -220,13 +221,14 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
 
     switch (getStatus()) {
     case SetText:
-        setText(c);
+        setText(e->getCommand());
 		RS_DIALOGFACTORY->requestOptions(this, true, true);
-        graphicView->enableCoordinateInput();
+        e->accept();
         setStatus(lastStatus);
         break;
 
     case SetAngle: {
+            e->accept();
             bool ok;
             double a = RS_Math::eval(c, &ok);
 			if (ok) {
@@ -243,10 +245,11 @@ void RS_ActionDimLinear::commandEvent(RS_CommandEvent* e) {
         lastStatus = (Status)getStatus();
         deletePreview();
         if (checkCommand("text", c)) {
-            graphicView->disableCoordinateInput();
+            e->accept();
             setStatus(SetText);
             return;
         } else if (!fixedAngle && (checkCommand("angle", c))) {
+            e->accept();
             setStatus(SetAngle);
         }
         break;

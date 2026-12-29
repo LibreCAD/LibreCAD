@@ -45,6 +45,7 @@
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
 #include "qg_graphicview.h"
+#include "rs_actiondimension.h"
 #include "rs_actionmodifystretch.h"
 #include "rs_block.h"
 #include "rs_circle.h"
@@ -2505,6 +2506,126 @@ private slots:
         const bool listed = highlight || filter.isEmpty();
         QCOMPARE(doors->isFrozen(), listed);
         QCOMPARE(zero->isFrozen(), listed);
+    }
+
+    void cancelDimensionOption()
+    {
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        for (auto tool : {RS2::ActionDimAligned, RS2::ActionDimAngular, RS2::ActionDimRadial,
+                          RS2::ActionDimDiametric, RS2::ActionDimLinear}) {
+            auto* dim = cad.handler->setCurrentAction(tool);
+            QVERIFY(dim);
+            const int initial = dim->getStatus();
+            QVERIFY(cad.handler->command("help"));
+            QCOMPARE(dim->getStatus(), initial);
+            QVERIFY(cad.handler->command(tool == RS2::ActionDimLinear ? "angle" : "text"));
+            QVERIFY(dim->getStatus() != initial);
+            QTest::keyClick(cad.commands->leCommand, Qt::Key_Escape);
+            QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), dim);
+            QCOMPARE(dim->getStatus(), initial);
+            if (tool == RS2::ActionDimLinear) {
+                // Invalid angle input must not become the next dimension point.
+                for (const char* input : {"45", "@10,10"}) {
+                    QVERIFY(cad.handler->command("angle"));
+                    QVERIFY(cad.handler->command(input));
+                    QCOMPARE(dim->getStatus(), initial);
+                }
+            }
+        }
+    }
+
+    void dimensionTextConsumesCoordinateAsLabel()
+    {
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        auto* dim = dynamic_cast<RS_ActionDimension*>(cad.handler->setCurrentAction(RS2::ActionDimAligned));
+        QVERIFY(dim);
+        const int initial = dim->getStatus();
+        for (const char* label : {"@10,10", "Bay A,1", "Help", "?", "text", "Line"}) {
+            cad.type("text");
+            QVERIFY(dim->getStatus() != initial);
+            cad.type(label);
+            QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), static_cast<RS_ActionInterface*>(dim));
+            QCOMPARE(dim->getText(), QString::fromLatin1(label));
+            QCOMPARE(dim->getStatus(), initial);
+        }
+        cad.type("3,7");
+        QVERIFY(dim->getStatus() != initial);
+        QCOMPARE(cad.relativeZero().x, 3.);
+        QCOMPARE(cad.relativeZero().y, 7.);
+
+        const int nextPoint = dim->getStatus();
+        cad.type("text");
+        QVERIFY(dim->getStatus() != nextPoint);
+        QTest::keyClick(cad.commands->leCommand, Qt::Key_Escape);
+        QCOMPARE(cad.drawing->getGraphicView()->getCurrentAction(), static_cast<RS_ActionInterface*>(dim));
+        QCOMPARE(dim->getStatus(), nextPoint);
+        QCOMPARE(dim->getText(), QString("Line"));
+        cad.type("@10,10");
+        QCOMPARE(cad.graphic()->count(), 0);
+        QCOMPARE(cad.relativeZero().x, 13.);
+        QCOMPARE(cad.relativeZero().y, 17.);
+    }
+
+    // Issue #3452: leaving a text prompt must not disable points for the next tool.
+    void floatingCommandLineTakesNextPoint_data()
+    {
+        QTest::addColumn<int>("tool");
+        QTest::addColumn<bool>("interruptText");
+        QTest::addColumn<QByteArray>("point");
+        for (const auto tool : {RS2::ActionDrawLine, RS2::ActionDrawPolyline}) {
+            const QByteArray name = tool == RS2::ActionDrawLine ? "line" : "polyline";
+            for (const QByteArray& point : {QByteArray("13,17"), QByteArray("@10,10")}) {
+                QTest::newRow(name + " " + point) << int(tool) << false << point;
+                QTest::newRow(name + " after text " + point) << int(tool) << true << point;
+            }
+        }
+    }
+
+    void floatingCommandLineTakesNextPoint()
+    {
+        QFETCH(int, tool);
+        QFETCH(bool, interruptText);
+        QFETCH(QByteArray, point);
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        auto* dock = cad.window->findChild<QDockWidget*>("command_dockwidget");
+        QVERIFY(dock);
+        const bool wasFloating = dock->isFloating();
+        const bool wasVisible = cad.window->isVisible();
+        const auto restore = qScopeGuard([&] {
+            dock->setFloating(wasFloating);
+            cad.window->setVisible(wasVisible);
+        });
+        cad.window->show();
+        dock->setFloating(true);
+        if (interruptText) {
+            auto* dim = cad.handler->setCurrentAction(RS2::ActionDimAligned);
+            QVERIFY(dim);
+            const int status = dim->getStatus();
+            cad.type("text");
+            QVERIFY(dim->getStatus() != status);
+        }
+
+        auto* action = cad.handler->setCurrentAction(static_cast<RS2::ActionType>(tool));
+        QVERIFY(action);
+        RS_CoordinateEvent first(RS_Vector(3., 7.));
+        action->coordinateEvent(&first);
+        cad.window->slotFocusCommandLine();
+        QApplication::processEvents();
+        QVERIFY(dock->isFloating());
+        QVERIFY(cad.commands->leCommand->isVisible());
+        QVERIFY(cad.commands->leCommand->hasFocus());
+        cad.type(point.constData());
+        QCOMPARE(cad.graphic()->count(), 1);
+        auto* entity = cad.graphic()->lastEntity();
+        QVERIFY(entity);
+        QCOMPARE(entity->rtti(), tool == RS2::ActionDrawLine ? RS2::EntityLine : RS2::EntityPolyline);
+        QCOMPARE(entity->getStartpoint().x, 3.);
+        QCOMPARE(entity->getStartpoint().y, 7.);
+        QCOMPARE(entity->getEndpoint().x, 13.);
+        QCOMPARE(entity->getEndpoint().y, 17.);
     }
 
     // Issue #3302: a point typed into the command line answers "Specify first corner" of
