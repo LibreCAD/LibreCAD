@@ -476,6 +476,12 @@ void QC_ApplicationWindow::initializeDockLayout()
         else
             scheduleDockFit();
     });
+    // Wait until an interactive resize stops before clamping or fitting docks.
+    windowResizeIdle.setSingleShot(true);
+    windowResizeIdle.setInterval(150);
+    connect(&windowResizeIdle, &QTimer::timeout, this, [this] {
+        scheduleDockFit();
+    });
 }
 
 void QC_ApplicationWindow::prepareWindowForShow()
@@ -493,6 +499,7 @@ void QC_ApplicationWindow::clampToAvailableScreen()
     QScreen* screen = screenForFrame(frameGeometry());
     if (!screen) return;
     const QRect available = screen->availableGeometry();
+    if (available.contains(frameGeometry())) return;
     const QSize frameExtra = frameGeometry().size() - size();
     resize(qMin(width(), qMax(1, available.width() - frameExtra.width())),
            qMin(height(), qMax(1, available.height() - frameExtra.height())));
@@ -502,11 +509,17 @@ void QC_ApplicationWindow::clampToAvailableScreen()
                 qMax(available.left(), available.right() - frame.width() + 1)) + offset.x(),
          qBound(available.top(), frame.top(),
                 qMax(available.top(), available.bottom() - frame.height() + 1)) + offset.y());
+    if (layout()) {
+        layout()->invalidate();
+        layout()->activate();
+    }
+    update();
 }
 
 void QC_ApplicationWindow::scheduleDockFit()
 {
-    if (dockDragIdle.isActive() || dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
+    if (dockDragIdle.isActive() || windowResizeIdle.isActive()
+        || dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
     dockFitQueued = true;
     QTimer::singleShot(0, this, [this] {
         dockFitQueued = false;
@@ -767,7 +780,8 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
 
 void QC_ApplicationWindow::fitDockLayout()
 {
-    if (dockDragIdle.isActive() || dockFitRunning || !isVisible()) return;
+    if (dockDragIdle.isActive() || windowResizeIdle.isActive()
+        || dockFitRunning || !isVisible()) return;
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
     const auto activateLayout = [this] {
         if (layout()) {
@@ -815,10 +829,13 @@ void QC_ApplicationWindow::fitDockLayout()
     };
     const auto violations = [this, &floor, &available, &windowSize] {
         const QSize minimum = layout()->totalMinimumSize();
-        return QSize(qMax(0, windowSize().width() - available.width())
+        // Normal windows are clamped to the screen separately. Maximized
+        // windows still need dock collapse when the frame exceeds the work area.
+        const bool screenOverflow = isMaximized() || isFullScreen();
+        return QSize((screenOverflow ? qMax(0, windowSize().width() - available.width()) : 0)
                          + qMax(0, minimum.width() - width())
                          + qMax(0, floor.width() - mdiAreaCAD->width()),
-                     qMax(0, windowSize().height() - available.height())
+                     (screenOverflow ? qMax(0, windowSize().height() - available.height()) : 0)
                          + qMax(0, minimum.height() - height())
                          + qMax(0, floor.height() - mdiAreaCAD->height()));
     };
@@ -1025,7 +1042,10 @@ void QC_ApplicationWindow::fitDockLayout()
 void QC_ApplicationWindow::resizeEvent(QResizeEvent* event)
 {
     MainWindowX::resizeEvent(event);
-    if (!dockFitRunning && !dockLayoutApplying) priorityDockName.clear();
+    if (!dockFitRunning && !dockLayoutApplying) {
+        priorityDockName.clear();
+        windowResizeIdle.start();
+    }
     scheduleDockFit();
 }
 

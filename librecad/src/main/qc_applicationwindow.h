@@ -448,6 +448,7 @@ private:
     bool dockFitRunning {false};
     bool dockLayoutApplying {false};
     QTimer dockDragIdle;
+    QTimer windowResizeIdle;
     bool dockRestoreUnsafe {false};
     bool screenWatchInstalled {false};
     QString priorityDockName;

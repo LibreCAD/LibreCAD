@@ -43,7 +43,7 @@ class LC_DockLayoutTests : public QObject {
 
     void settle()
     {
-        QTest::qWait(300);
+        QTest::qWait(400);
     }
 
     static void sendMouse(QWidget* target, QEvent::Type type, const QPoint& global, Qt::MouseButtons buttons)
@@ -1045,6 +1045,52 @@ private slots:
         settle();
         QVERIFY(window->isVisible());
         QVERIFY(window->mdiAreaCAD->height() > 80);
+    }
+
+    void enlargeKeepsSingleStatusBar()
+    {
+        auto assertStatusBarAtBottom = [this] {
+            QCOMPARE(window->findChildren<QStatusBar*>().size(), 1);
+            QVERIFY(window->statusBar()->isVisible());
+            QVERIFY(window->statusBar()->geometry().bottom() >= window->height() - 8);
+            QVERIFY(window->centralWidget()->geometry().bottom() < window->statusBar()->geometry().top());
+            if (auto* snap = window->findChild<QToolBar*>("snap_toolbar")) {
+                QVERIFY(snap->isVisible());
+                QVERIFY(snap->geometry().bottom() < window->statusBar()->geometry().top());
+            }
+            QWidget* hit = window->childAt(window->width() / 2, window->height() - 12);
+            while (hit && hit != window->statusBar()) hit = hit->parentWidget();
+            QCOMPARE(hit, window->statusBar());
+        };
+
+        window->statusBar()->show();
+        const QRect available = qApp->primaryScreen()->availableGeometry();
+        window->setGeometry(available.x() + 20, available.y() + 20,
+                            qMin(700, available.width() - 40),
+                            qMin(480, available.height() - 80));
+        settle();
+        assertStatusBarAtBottom();
+
+        const int startHeight = window->height();
+        for (int height = startHeight + 10; height <= available.height() + 80; height += 10) {
+            window->resize(window->width(), height);
+            QTest::qWait(20);
+        }
+        settle();
+        QVERIFY(available.contains(window->frameGeometry()));
+        assertStatusBarAtBottom();
+
+        window->resize(window->width(), qMax(360, window->height() - 80));
+        settle();
+        assertStatusBarAtBottom();
+
+        for (int height = window->height() + 10; height <= available.height() + 80; height += 10) {
+            window->resize(window->width(), height);
+            QTest::qWait(20);
+        }
+        settle();
+        QVERIFY(available.contains(window->frameGeometry()));
+        assertStatusBarAtBottom();
     }
 };
 
