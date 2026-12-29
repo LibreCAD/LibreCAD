@@ -22,6 +22,7 @@ jobs:
   DetectMsixChanges:
     runs-on: ubuntu-24.04
     outputs:
+      appimage_changed: ${{ steps.msix-changes.outputs.appimage_changed }}
       msix_changed: ${{ steps.msix-changes.outputs.msix_changed }}
       macos_changed: ${{ steps.msix-changes.outputs.macos_changed }}
       arm64_changed: ${{ steps.msix-changes.outputs.arm64_changed }}
@@ -49,6 +50,11 @@ jobs:
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if grep -Eq '^CI/(build-appimg[^/]*|[^/]*-appimage-worker)\.sh$' <<< "$files"; then
+            echo 'appimage_changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'appimage_changed=false' >> "$GITHUB_OUTPUT"
+          fi
           if grep -Eq \
               -e '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' \
               -e '^(plugins/(.*\.(cpp|h|json|rc)|(.*/)?CMakeLists\.txt)|librecad/src/plugins/(document_interface|qc_plugininterface)\.h)$' <<< "$files"; then
@@ -72,7 +78,8 @@ jobs:
           fi
 
   BuildLinux:
-    if: github.event_name == 'push'
+    needs: DetectMsixChanges
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.appimage_changed != 'false'
     runs-on: ubuntu-24.04
     outputs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
@@ -89,9 +96,9 @@ jobs:
           sudo apt-get -y update
           sudo apt-get -qq install qmake6 qt6-base-dev qt6-declarative-dev qt6-image-formats-plugin-pdf qt6-image-formats-plugins qt6-pdf-dev linguist-qt6
           sudo apt-get -qq install qt6-svg-dev libqt6svgwidgets6 qt6-l10n-tools qtchooser qt6-wayland qt6-wayland-dev qt6-tools-dev
-          sudo apt-get -qq install libgl-dev libxcb-cursor0 libmuparser-dev libboost-dev libssl-dev libssl3
+          sudo apt-get -qq install libgl-dev libxcb-cursor0 libboost-dev libssl-dev libssl3
           sudo apt-get -qq install imagemagick librsvg2-bin libfreetype6-dev libicu-dev pkg-config libfuse2 rsync
-          sudo apt-get -qq install cmake
+          sudo apt-get -qq install cmake ninja-build patchelf
 
       - name: Set Dark splash
         # Test setting dark splash screen for `2.2.2_alpha`,
@@ -102,26 +109,16 @@ jobs:
           mkdir -p ${{github.workspace}}/librecad/res/main
           rsync ${{github.workspace}}/desktop/media/splash/librecad01_dark.png ${{github.workspace}}/librecad/res/main/splash_librecad.png
           sed -i 's/Qt::black/Qt::white/g' ${{github.workspace}}/librecad/src/main/main.cpp
-      - name: Build and analyze
+      - name: Build LibreCAD, plugins and the packaged worker test
         run: |
-          echo "cmake"
-          cmake -S . -B unix
-          echo "cmake build"
-          cmake --build unix -j$(nproc)
+          cmake -S . -B unix -G Ninja -DBUILD_TESTS=ON
+          cmake --build unix -j"$(nproc)" --target librecad plugins/all librecad_appimage_worker_tests
 
       - name: Create AppImage
-        run: |
-          QT_FILE_DIR="${{github.workspace}}/../Qt" ./CI/build-appimg.sh
-          # Keep appimagetool's own output name (including its -x86_64
-          # suffix) rather than renaming it away: appimagetool already
-          # embeds AppImage update information (LibreCAD#2754) whose
-          # filename pattern expects that suffix, and it writes a
-          # same-named *.AppImage.zsync sibling that must stay paired
-          # with whatever name the AppImage actually ships under.
-      - name: List files
-        run: |
-          echo ${{ github.workspace }} && ls ${{ github.workspace }}
-        shell: bash
+        run: ./CI/build-appimg.sh
+
+      - name: Test the packaged offset worker through AppRun
+        run: ./CI/test-appimage-worker.sh
 
       - name: Upload artifact
         id: artifact-upload-step
@@ -134,7 +131,8 @@ jobs:
           retention-days: 2
 
   BuildLinuxAarch64:
-    if: github.event_name == 'push'
+    needs: DetectMsixChanges
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.appimage_changed != 'false'
     runs-on: ubuntu-24.04-arm
     outputs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
@@ -143,6 +141,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          submodules: recursive
           persist-credentials: false
 
       - name: Install Qt and dependencies
@@ -150,13 +149,13 @@ jobs:
           sudo apt-get -y update
           sudo apt-get -qq install qmake6 qt6-base-dev qt6-declarative-dev qt6-image-formats-plugin-pdf qt6-image-formats-plugins qt6-pdf-dev linguist-qt6
           sudo apt-get -qq install qt6-svg-dev libqt6svgwidgets6 qt6-l10n-tools qtchooser qt6-wayland qt6-wayland-dev qt6-tools-dev
-          sudo apt-get -qq install libgl-dev libxcb-cursor0 libmuparser-dev libboost-dev libssl-dev libssl3
+          sudo apt-get -qq install libgl-dev libxcb-cursor0 libboost-dev libssl-dev libssl3
           sudo apt-get -qq install imagemagick librsvg2-bin libfreetype6-dev libicu-dev pkg-config libfuse2 rsync
-          sudo apt-get -qq install cmake
+          sudo apt-get -qq install cmake ninja-build patchelf
 
       - name: Install Clang
         run: |
-          sudo apt-get -qq install clang-18 clang-tools-18
+          sudo apt-get -qq install clang-18
 
       - name: Set Dark splash
         # Test setting dark splash screen for `2.2.2_alpha`,
@@ -169,26 +168,19 @@ jobs:
           sed -i 's/Qt::black/Qt::white/g' ${{github.workspace}}/librecad/src/main/main.cpp
           sed -i '/fontweight/d' ${{github.workspace}}/librecad/src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui
 
-      - name: Build and analyze
+      - name: Build LibreCAD, plugins and the packaged worker test
+        env:
+          CC: clang-18
+          CXX: clang++-18
         run: |
-          export CC=clang
-          export CXX=clang++
-          export ANALYZE="scan-build-18 -o out --use-cc=/usr/bin/clang++ --use-analyzer=/usr/bin/clang++ "
-          #${ANALYZE}qmake6 -r librecad.pro CONFIG+=debug_and_release PREFIX=/usr
-          #${ANALYZE}make release -j$(nproc)
-          cmake -S . -B unix
-          cmake --build unix -j$(nproc)
+          cmake -S . -B unix -G Ninja -DBUILD_TESTS=ON
+          cmake --build unix -j"$(nproc)" --target librecad plugins/all librecad_appimage_worker_tests
 
       - name: Create AppImage
-        run: |
-          find unix/
-          ./CI/build-appimg-aarch64.sh
-          #mv LibreCAD*.AppImage LibreCAD-`git describe --always`-aarch64.AppImage
+        run: ./CI/build-appimg.sh
 
-      - name: List files
-        run: |
-          echo ${{ github.workspace }} && ls ${{ github.workspace }}
-        shell: bash
+      - name: Test the packaged offset worker through AppRun
+        run: ./CI/test-appimage-worker.sh
 
       - name: Upload artifact
         id: artifact-upload-step

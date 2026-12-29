@@ -27,7 +27,7 @@ class ExpTo_Csv : public QObject, QC_PluginInterface
 {
     Q_OBJECT
     Q_INTERFACES(QC_PluginInterface)
-    Q_PLUGIN_METADATA(IID LC_DocumentInterface_iid "pointstocsv.json")
+    Q_PLUGIN_METADATA(IID LC_DocumentInterface_iid FILE "pointstocsv.json")
 
     public:
         virtual PluginCapabilities getCapabilities() const Q_DECL_OVERRIDE;

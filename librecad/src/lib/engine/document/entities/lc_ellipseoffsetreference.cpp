@@ -634,13 +634,10 @@ LC_IntersectionStatus ReferenceProviderBuilder::prepareContacts(
         const bool outer = part == 0 ? delta > 0.0 : delta < 0.0;
         for (std::size_t cap = 0; cap < 2; ++cap) {
             if (!provider.cutters[cap]) { continue; }
-            if (!budget.consumeVertices(1)) { return LC_IntersectionStatus::LimitExceeded; }
-            auto& record = ledger->records[part][cap];
-            record.emplace();
-            if (!budget.consumePairs(1)) { return LC_IntersectionStatus::LimitExceeded; }
+            if (!budget.consumeVertices(1) || !budget.consumePairs(1)) { return LC_IntersectionStatus::LimitExceeded; }
             const bool start = cap == 0;
-            record->sourceEnd = start ? 0.0 : duration;
-            record->capEnd = outer ? 0.0 : 1.0;
+            auto& record = ledger->records[part][cap];
+            record = ReferenceProviders::Impl::Contact{{}, start ? 0.0 : duration, outer ? 0.0 : 1.0};
             if (outer) {
                 // Strict support equality forces the same source endpoint and its outward normal.
                 record->parameter = LC_Interval::hull(0.0, duration);
