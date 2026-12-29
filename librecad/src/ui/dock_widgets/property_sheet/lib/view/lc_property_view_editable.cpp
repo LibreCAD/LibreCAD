@@ -38,8 +38,9 @@ LC_PropertyViewEditable::LC_PropertyViewEditable(LC_Property* property)
 }
 
 LC_PropertyViewEditable::~LC_PropertyViewEditable() {
-    if (m_editorHandler != nullptr) {
-        m_editorHandler->cleanup();
+    // cleanup() removes the handler from the list
+    while (!m_editorHandlers.isEmpty()) {
+        m_editorHandlers.last()->cleanup();
     }
 }
 
