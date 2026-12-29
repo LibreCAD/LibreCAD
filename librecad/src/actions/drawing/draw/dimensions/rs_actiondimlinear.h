@@ -72,8 +72,6 @@ protected:
      * Is the angle fixed?
      */
     bool m_fixedAngle = false;
-/** Last status before entering text or angle. */
-    Status m_lastStatus = SetExtPoint1;
 
     void preparePreview(bool alternateMode) override;
     void updateMouseButtonHintForExtPoint2() override;

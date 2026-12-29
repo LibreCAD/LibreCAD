@@ -314,8 +314,6 @@ protected:
     void redrawImmediately(RS2::RedrawMethod method) const;
     void redrawDrawing() const;
     void redrawAll() const;
-    void enableCoordinateInput() const;
-    void disableCoordinateInput() const;
     void initSettings();
     virtual void initFromSettings();
     void updateSnapAngleStep();

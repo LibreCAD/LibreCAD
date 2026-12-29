@@ -69,6 +69,7 @@ protected:
     bool isInVisualSnapStatus(int status) override;
     void setFirstLine(RS_Entity* en, const RS_Vector& pos);
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
+    bool isExpectingText() const override { return getStatus() == SetText; }
     bool doProcessCommand(int status, const QString &command) override;
     void onCoordinateEvent(int status, bool isZero, const RS_Vector &pos) override;
     void updateActionPrompt() override;

@@ -23,6 +23,8 @@
 
 #ifndef LC_MDIAPPLICATIONWINDOW_H
 #define LC_MDIAPPLICATIONWINDOW_H
+#include <QPointer>
+
 #include "mainwindowx.h"
 #include "rs.h"
 
@@ -119,7 +121,7 @@ protected:
     /** MdiArea for MDI */
     QMdiArea* m_mdiAreaCAD{nullptr};
     QMdiSubWindow* m_activeMdiSubWindow{nullptr};
-    QMdiSubWindow* m_currentSubWindow{nullptr};
+    QPointer<QMdiSubWindow> m_currentSubWindow;
     QList<QC_MDIWindow*> m_windowList;
     void doArrangeWindows(RS2::SubWindowMode subwindowMode, bool actuallyDont = false);
     void setTabLayout(RS2::TabShape s, RS2::TabPosition p);

@@ -149,7 +149,6 @@ bool LC_ActionDimOrdinate::doProcessCommand(const int status, const QString& com
         case SetText: {
             setText(command);
             updateOptions();
-            enableCoordinateInput();
             setStatus(m_lastStatus);
             accept = true;
             break;
@@ -158,7 +157,6 @@ bool LC_ActionDimOrdinate::doProcessCommand(const int status, const QString& com
             m_lastStatus = static_cast<State>(getStatus());
             deletePreview();
             if (checkCommand("text", command)) {
-                disableCoordinateInput();
                 setStatus(SetText);
                 accept = true;
             }
@@ -199,7 +197,7 @@ void LC_ActionDimOrdinate::onMouseLeftButtonRelease(const int status, const LC_M
 }
 
 void LC_ActionDimOrdinate::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
-    initPrevious(status);
+    init(status == SetText ? m_lastStatus : status - 1);
 }
 
 QStringList LC_ActionDimOrdinate::doGetAvailableCommands([[maybe_unused]]int status) {
