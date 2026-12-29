@@ -3951,9 +3951,16 @@ if (BUILD_TESTS)
     target_compile_definitions(librecad_offset_worker_process_tests PRIVATE
         LIBRECAD_OFFSET_HELPER_PATH="$<TARGET_FILE:librecad_offset_worker>")
     add_dependencies(librecad_offset_worker_process_tests librecad_offset_worker)
-    add_librecad_filter_micro_test(
-        librecad_offset_worker_client_tests
-        librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
+
+    # AppRun exercises the closed Area case in the first file. Only the
+    # full client suite needs the six additional translation units below.
+    foreach(client IN ITEMS librecad_appimage_worker_tests librecad_offset_worker_client_tests)
+        add_librecad_filter_micro_test(${client}
+            librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
+        set_target_properties(${client} PROPERTIES
+            RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
+        add_dependencies(${client} librecad_offset_worker)
+    endforeach()
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_precision_tests.cpp
@@ -3961,9 +3968,6 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedcache_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_parabola_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_conic_tests.cpp)
-    set_target_properties(librecad_offset_worker_client_tests PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
-    add_dependencies(librecad_offset_worker_client_tests librecad_offset_worker)
     # Fault fixtures live outside the app bundle and cannot replace/install the
     # real helper, including when CTest runs the normal process lane in parallel.
     add_executable(librecad_offset_worker_fault_fixture EXCLUDE_FROM_ALL

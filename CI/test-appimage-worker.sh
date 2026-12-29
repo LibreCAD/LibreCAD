@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Reuse the production client and its closed Area cases without shipping tests.
-client=librecad_offset_worker_client_tests
-cmake -S . -B unix -DBUILD_TESTS=ON
-cmake --build unix --target "$client" -j"$(nproc)"
-
 images=(LibreCAD*.AppImage)
 [[ ${#images[@]} == 1 && -x ${images[0]} ]]
 image="$PWD/${images[0]}"
@@ -14,10 +9,17 @@ trap 'rm -rf "$scratch"' EXIT
 (cd "$scratch" && "$image" --appimage-extract >/dev/null)
 export APPDIR="$scratch/squashfs-root" QT_QPA_PLATFORM=offscreen
 bin="$APPDIR/usr/bin"
+for plugin in unix/plugins/*/*.so; do
+    # A Qt 6.4 plugin built without its sources still produces a .so.
+    nm -D --defined-only "$APPDIR/usr/lib/librecad/${plugin##*/}" | grep ' qt_plugin_instance$'
+done
+test -s "$APPDIR/usr/share/librecad/qm/librecad_de.qm"
+test -s "$APPDIR/usr/share/librecad/qm/plugins_de.qm"
 timeout 60 "$APPDIR/AppRun" --help
 
 # AppRun uses ARGV0 to select an alternate entry point. Give the test the
 # same library search path as the deployed binaries in the disposable copy.
+client=librecad_appimage_worker_tests
 install -m 755 "unix/$client" "$bin/$client"
 patchelf --set-rpath "$(patchelf --print-rpath "$bin/LibreCADOffsetWorker")" "$bin/$client"
 ARGV0="$client.AppImage" timeout 180 "$APPDIR/AppRun" '[worker-client][area][closed]' \
