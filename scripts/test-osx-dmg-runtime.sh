@@ -110,8 +110,12 @@ then
 fi
 MOUNTED=1
 
-APP_BINARY="$MOUNT_POINT/LibreCAD.app/Contents/MacOS/LibreCAD"
+CONTENTS="$MOUNT_POINT/LibreCAD.app/Contents"
+APP_BINARY="$CONTENTS/MacOS/LibreCAD"
 [[ -x $APP_BINARY ]] || fail "LibreCAD executable is missing from the DMG"
+for catalog in librecad_de.qm plugins_de.qm; do
+    [[ -s "$CONTENTS/Resources/qm/$catalog" ]] || fail "Missing translation catalog on the DMG: $catalog"
+done
 
 python3 - "$APP_BINARY" "$ISOLATED_HOME" "$TIMEOUT_SECONDS" <<'PY'
 import os

@@ -3,7 +3,8 @@
 TEMPLATE = lib
 CONFIG += staticlib
 TARGET = librecad_lib
-include(lc_build.pri)
+# fromfile() reads TRANSLATIONS without configuring a build directory.
+!isEmpty(OUT_PWD): include(lc_build.pri)
 
 # Xcode 16 ranlib uses 32-bit sizes and offsets for universal archives.
 # Keep source lines for crash reports without several GiB of debug types per slice.
