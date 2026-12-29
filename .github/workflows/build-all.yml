@@ -44,7 +44,7 @@ jobs:
             exit 0
           fi
           if ! files=$(git diff --name-only HEAD^1 HEAD); then
-            echo '::warning::Could not inspect the PR diff; running the Windows package checks.'
+            echo '::warning::Could not inspect the PR diff; running the applicable package checks.'
             echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
             echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
@@ -70,6 +70,8 @@ jobs:
           fi
           if grep -Eq '^(snapcraft\.yaml|scripts/createSnap\.sh|CI/test-snap-worker\.py)$' <<< "$files"; then
             echo 'snap_changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'snap_changed=false' >> "$GITHUB_OUTPUT"
           fi
           if ! grep -q '^arm64_changed=' "$GITHUB_OUTPUT"; then
             echo 'arm64_changed=false' >> "$GITHUB_OUTPUT"
@@ -208,7 +210,7 @@ jobs:
     needs: DetectMsixChanges
     if: >-
       github.event_name == 'push' ||
-      (github.event.pull_request.head.repo.full_name == github.repository && needs.DetectMsixChanges.outputs.snap_changed == 'true')
+      (github.event.pull_request.head.repo.full_name == github.repository && needs.DetectMsixChanges.outputs.snap_changed != 'false')
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
@@ -242,9 +244,8 @@ jobs:
           retention-days: 2
 
   TestSnap:
-    # Test recipe changes on a clean runner without the build SDK.
+    # Check the exact PR or master artifact on a clean runner without the build SDK.
     needs: BuildSnap
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -897,7 +898,7 @@ jobs:
 
   UpdateAssets:
     if: github.repository_owner == 'LibreCAD' && github.ref == 'refs/heads/master'
-    needs: [BuildLinux, BuildLinuxAarch64, BuildMacOS, BuildWindows64, BuildWindowsARM64, BuildSnap]
+    needs: [BuildLinux, BuildLinuxAarch64, BuildMacOS, BuildWindows64, BuildWindowsARM64, TestSnap]
     runs-on: ubuntu-latest
     permissions:
       contents: write
