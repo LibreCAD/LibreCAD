@@ -9,12 +9,15 @@ trap 'rm -rf "$scratch"' EXIT
 (cd "$scratch" && "$image" --appimage-extract >/dev/null)
 export APPDIR="$scratch/squashfs-root" QT_QPA_PLATFORM=offscreen
 bin="$APPDIR/usr/bin"
+# Verify the paths used from the loader directory after extraction.
+[[ $APPDIR/lib/librecad -ef $APPDIR/usr/lib/librecad ]]
+[[ $APPDIR/share -ef $APPDIR/usr/share ]]
 for plugin in unix/plugins/*/*.so; do
     # A Qt 6.4 plugin built without its sources still produces a .so.
-    nm -D --defined-only "$APPDIR/usr/lib/librecad/${plugin##*/}" | grep ' qt_plugin_instance$'
+    nm -D --defined-only "$APPDIR/lib/librecad/${plugin##*/}" | grep ' qt_plugin_instance$'
 done
-test -s "$APPDIR/usr/share/librecad/qm/librecad_de.qm"
-test -s "$APPDIR/usr/share/librecad/qm/plugins_de.qm"
+test -s "$APPDIR/share/librecad/qm/librecad_de.qm"
+test -s "$APPDIR/share/librecad/qm/plugins_de.qm"
 timeout 60 "$APPDIR/AppRun" --help
 
 # AppRun uses ARGV0 to select an alternate entry point. Give the test the
