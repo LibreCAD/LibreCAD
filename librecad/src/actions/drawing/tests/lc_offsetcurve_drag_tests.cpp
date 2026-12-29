@@ -33,6 +33,7 @@
 #include "lc_visual_snap_manager.h"
 #include "rs_actiondefault.h"
 #include "rs_ellipse.h"
+#include "rs_circle.h"
 #include "rs_entitycontainer.h"
 #include "rs_layer.h"
 #include "rs_line.h"
@@ -1497,4 +1498,91 @@ TEST_CASE("R03 native drag rechecks same document view context after a successfu
         CHECK(f.source->isDeleted()); CHECK(f.graphic.count() == count + 1);
         CHECK(f.graphic.countUndoCycles() == cycles + 1); before.sourceExact();
     }
+}
+
+namespace {
+template<typename Entity>
+void verifyCenterDragCopy(Entity* original, const RS_Vector& center) {
+    REQUIRE(lc::test::application() != nullptr);
+    const bool copy = GENERATE(false, true);
+    CAPTURE(copy);
+    Graphic graphic;
+    graphic.initForNewDocument();
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    view.getViewPort()->setSize(640, 480);
+    view.getViewPort()->setOffsetAndFactor(100, 240, 128);
+    Context context;
+    context.setDocumentAndView(&graphic, &view);
+
+    original->setParent(&graphic);
+    original->setLayer(graphic.getActiveLayer());
+    graphic.addEntity(original);
+    RS_Selection::selectEntitiesList(&graphic, view.getViewPort(), {original}, true);
+
+    auto action = std::make_unique<DragAction>(&context);
+    action->init(0);
+    RS_SnapMode snapMode;
+    snapMode.snapFree = true;
+    action->setSnapMode(snapMode);
+    graphic.setModified(false);
+
+    const auto mouse = [&](QEvent::Type type, const RS_Vector& point, Qt::KeyboardModifiers modifiers) {
+        const auto* viewport = view.getViewPort();
+        const QPointF gui(viewport->toGuiX(point.x), viewport->toGuiY(point.y));
+        QMouseEvent event(type, gui, gui,
+            type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton,
+            type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton,
+            modifiers);
+        if (type == QEvent::MouseMove) action->mouseMoveEvent(&event);
+        else if (type == QEvent::MouseButtonPress) action->mousePressEvent(&event);
+        else action->mouseReleaseEvent(&event);
+    };
+
+    const RS_Vector target = center + RS_Vector{0.25, 0.125};
+    const auto undoCycles = graphic.countUndoCycles();
+    mouse(QEvent::MouseButtonPress, center, Qt::NoModifier);
+    mouse(QEvent::MouseMove, target, Qt::NoModifier);
+    REQUIRE(action->getStatus() == DragAction::MovingRef);
+    const auto modifiers = copy ? Qt::ControlModifier : Qt::NoModifier;
+    mouse(QEvent::MouseButtonPress, target, modifiers);
+    mouse(QEvent::MouseButtonRelease, target, modifiers);
+
+    CHECK(action->getStatus() == DragAction::Neutral);
+    CHECK(graphic.count() == 2);
+    CHECK(graphic.countUndoCycles() == undoCycles + 1);
+    CHECK(original->isDeleted() == !copy);
+    if (copy) CHECK_FALSE(original->isSelected());
+    CHECK(original->getCenter() == center);
+
+    Entity* copied = nullptr;
+    for (auto* entity : graphic) {
+        if (entity != original) {
+            copied = dynamic_cast<Entity*>(entity);
+        }
+    }
+    REQUIRE(copied != nullptr);
+    CHECK(copied->getCenter() == target);
+    CHECK(copied->isSelected());
+
+    REQUIRE(graphic.undo());
+    CHECK_FALSE(original->isDeleted());
+    CHECK(copied->isDeleted());
+    CHECK(original->getCenter() == center);
+
+    REQUIRE(graphic.redo());
+    CHECK(original->isDeleted() == !copy);
+    CHECK_FALSE(copied->isDeleted());
+    CHECK(copied->getCenter() == target);
+}
+} // namespace
+
+TEST_CASE("Ctrl-dragging a circle from its centre creates a copy", "[gui][rs-actiondefault][drag-copy][circle]") {
+    auto* circle = new RS_Circle(nullptr, RS_CircleData{RS_Vector{0, 0}, 2.0});
+    verifyCenterDragCopy(circle, RS_Vector{0, 0});
+}
+
+TEST_CASE("Ctrl-dragging an ellipse from its centre creates a copy", "[gui][rs-actiondefault][drag-copy][ellipse]") {
+    auto* ellipse = new RS_Ellipse(nullptr, RS_EllipseData{{0, 0}, {4, 0}, 0.5, 0, 0, false});
+    verifyCenterDragCopy(ellipse, RS_Vector{0, 0});
 }
