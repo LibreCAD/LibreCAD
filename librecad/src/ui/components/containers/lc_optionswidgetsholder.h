@@ -36,6 +36,7 @@ class LC_OptionsWidgetsHolder : public QWidget{
 public:
     explicit LC_OptionsWidgetsHolder(QWidget *parent = nullptr);
     ~LC_OptionsWidgetsHolder() override;
+    QSize minimumSizeHint() const override;
     void addOptionsWidget(QWidget* optionsWidget) const;
     void removeOptionsWidget(QWidget *optionsWidget) const;
     LC_SnapOptionsWidgetsHolder *getSnapOptionsHolder() const;

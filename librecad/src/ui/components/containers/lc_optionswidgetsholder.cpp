@@ -22,6 +22,9 @@
 
 #include "lc_optionswidgetsholder.h"
 
+#include <QStyleOptionToolButton>
+#include <QToolBar>
+
 #include "lc_shortcuts_manager.h"
 #include "rs_debug.h"
 #include "rs_settings.h"
@@ -35,6 +38,27 @@ LC_OptionsWidgetsHolder::LC_OptionsWidgetsHolder(QWidget *parent)
 
     ui->vCurrentActionLine->setVisible(false);
     ui->lCurrentAction->setToolTip(tr("Current Action:")+ " " + tr("Default"));
+
+    if (auto* toolbar = qobject_cast<QToolBar*>(parent)) {
+        connect(toolbar, &QToolBar::iconSizeChanged, this, [this] { updateGeometry(); });
+        connect(toolbar, &QToolBar::orientationChanged, this, [this] { updateGeometry(); });
+    }
+}
+
+QSize LC_OptionsWidgetsHolder::minimumSizeHint() const {
+    QSize size = QWidget::minimumSizeHint();
+    const auto* toolbar = qobject_cast<QToolBar*>(parentWidget());
+    if (toolbar != nullptr && toolbar->orientation() == Qt::Horizontal) {
+        // Keep an empty options row at least as tall as a normal toolbar button.
+        QStyleOptionToolButton option;
+        option.initFrom(toolbar);
+        option.iconSize = toolbar->iconSize();
+        option.toolButtonStyle = Qt::ToolButtonIconOnly;
+        const QSize buttonSize = toolbar->style()->sizeFromContents(
+            QStyle::CT_ToolButton, &option, option.iconSize, toolbar);
+        size.setHeight(qMax(size.height(), buttonSize.height()));
+    }
+    return size;
 }
 
 LC_OptionsWidgetsHolder::~LC_OptionsWidgetsHolder(){
