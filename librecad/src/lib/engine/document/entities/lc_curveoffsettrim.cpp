@@ -176,8 +176,10 @@ LC_IntersectionStatus findCapIntersections(const OffsetCurves& offsets, const Ar
         }
         onArc = true;
         capParameter = std::clamp(capParameter, arc.a0, arc.a1);
-        root = {sourceSegment.branch, t, branchOffset + cap, capParameter, point,
-                LC_ParametricIntersection::Kind::Transverse};
+        root = {
+            sourceSegment.branch, t, branchOffset + cap, capParameter, point,
+            LC_ParametricIntersection::Kind::Transverse,
+            LC_IntersectionProof::Uncertified, LC_IntersectionDomain{}, LC_IntersectionDomain{}};
         root.point.z = 0.0;
         return true;
     };

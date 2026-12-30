@@ -2251,7 +2251,8 @@ void QC_ApplicationWindow::autoSaveCurrentDrawing() {
     }
 
     const QC_MDIWindow* w = getCurrentMDIWindow();
-    RS_DEBUG->print("QC_ApplicationWindow::autoSaveCurrentDrawing(): current window=%p", w);
+    RS_DEBUG->print("QC_ApplicationWindow::autoSaveCurrentDrawing(): current window=%p",
+                    static_cast<const void*>(w));
     if (w != nullptr) {
         QString autosaveFileName;
         RS_DEBUG->print("QC_ApplicationWindow::autoSaveCurrentDrawing(): calling autoSaveDocument");
