@@ -1943,6 +1943,35 @@ TEST_CASE("Area toggles preserve individually hidden dock choices", "[.gui][dock
     CHECK(window.requestedDockVisibility() == requested);
 }
 
+TEST_CASE("Restoring a layout keeps individually hidden toolbars hidden", "[.gui][dock-window][3159]") {
+    const bool categoriesShown = GENERATE(false, true);
+    const bool orderShown = GENERATE(false, true);
+    CAPTURE(categoriesShown, orderShown);
+    LC_DockLayoutTestAccess::Workspace saved;
+    {
+        DockFixture fixture;
+        auto* categories = fixture.window.findChild<QToolBar*>("categories_toolbar");
+        auto* order = fixture.window.findChild<QToolBar*>("order_toolbar");
+        REQUIRE(categories);
+        REQUIRE(order);
+        fixture.window.getToolbarAreaToggleActions().left->setChecked(true);
+        REQUIRE_FALSE(categories->isHidden());
+        REQUIRE_FALSE(order->isHidden());
+        categories->setVisible(categoriesShown);
+        order->setVisible(orderShown);
+        saved = LC_DockLayoutTestAccess::settingsRoundTrip(LC_DockLayoutTestAccess::capture());
+    }
+
+    // As on the next start: a new window restores the saved layout
+    auto& window = testWindow();
+    auto* leftArea = window.getToolbarAreaToggleActions().left;
+    REQUIRE_FALSE(leftArea->isChecked());
+    LC_DockLayoutTestAccess::restoreWorkspace(saved, window);
+    CHECK(window.findChild<QToolBar*>("categories_toolbar")->isHidden() != categoriesShown);
+    CHECK(window.findChild<QToolBar*>("order_toolbar")->isHidden() != orderShown);
+    CHECK(leftArea->isChecked() == (categoriesShown || orderShown));
+}
+
 TEST_CASE("Collapsed tabs retain user order and selection", "[.gui][dock-window]") {
     DockFixture fixture;
     fixture.isolate();
