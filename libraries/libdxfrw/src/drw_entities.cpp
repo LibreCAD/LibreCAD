@@ -11282,8 +11282,7 @@ void DRW_ArcAlignedText::applyArcApproximation(){
     angle = (mid + M_PI_2) * ARAD;
     // Height from the text-size D2T string when parseable, else a fraction of
     // the radius so the approximation is at least visible.
-    double h = 0.0;
-    try { h = std::stod(m_textSize); } catch (...) { h = 0.0; }
+    const double h = numericValue(m_textSize, 0.0);
     if (h > 0.0)
         height = h;
     else if (height <= 0.0)
@@ -11294,11 +11293,23 @@ void DRW_ArcAlignedText::applyArcApproximation(){
 // it: the DWG body carries these as text ("2.5", "1", "0"), while the DXF path
 // reads them as doubles (group codes 41-46 fall in the double range, so the
 // reader populates doubleData and leaves strData stale — getString() is unsafe
-// here).  %g reproduces the same compact textual form.
+// here). Keep enough decimal digits to recover the original double.
 static std::string arcAlignedD2T(double v){
     char buf[32];
-    std::snprintf(buf, sizeof(buf), "%g", v);
+    std::snprintf(buf, sizeof(buf), "%.*g", std::numeric_limits<double>::max_digits10, v);
     return std::string(buf);
+}
+
+double DRW_ArcAlignedText::numericValue(const UTF8STRING& text, double fallback) {
+    const char *begin = text.c_str();
+    char *end = nullptr;
+    const double value = std::strtod(begin, &end);
+    if (begin == end || !std::isfinite(value))
+        return fallback;
+    const char *limit = begin + text.size();
+    while (end != limit && std::isspace(static_cast<unsigned char>(*end)))
+        ++end;
+    return end == limit ? value : fallback;
 }
 
 static std::string arcAlignedStringOrDefault(const UTF8STRING& value,
