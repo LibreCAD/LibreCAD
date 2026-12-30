@@ -8,8 +8,10 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/generators/catch_generators.hpp>
+#include <QImage>
 #include <QKeyEvent>
 #include <QMouseEvent>
+#include <QPixmap>
 
 #include "lc_cursoroverlayinfo.h"
 #include "lc_curveoffsetinternal.h"
@@ -198,6 +200,70 @@ TEST_CASE_METHOD(OffsetView, "Offset preview through the view matches the releas
     REQUIRE(action->workerReport().sources.size() == 1);
     CHECK(action->workerReport().sources.front().cacheEngineRuns == 0);
     CHECK(action->workerReport().sources.front().reusedCacheCopies == preview.size());
+}
+
+TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset in the view",
+                 "[curve-offset][action][preview][area][gui]") {
+    const double weight = GENERATE(1., .875);
+    const bool inward = GENERATE(true, false);
+    CAPTURE(weight, inward);
+    graphic->setGridOn(false);
+    view->loadSettings(); // The renderer caches the grid setting.
+    view->setAntialiasing(false);
+    view->move(4000, 4000); // Keep the offscreen cursor away from the view.
+    view->show();
+    QCoreApplication::processEvents();
+    auto* viewport = view->getViewPort();
+    viewport->justSetOffsetAndFactor(320, 240, 20.);
+
+    auto* source = new RS_Spline(graphic.get(), RS_SplineData{3, false});
+    for (int i = 0; i < 8; ++i)
+        source->addControlPoint({10. * std::cos(i * M_PI_4), 10. * std::sin(i * M_PI_4)});
+    source->setClosed(true);
+    source->setWeight(4, weight);
+    selectForOffset(source);
+    const auto original = RS_Spline::geometryFingerprint(source->getData());
+    action->setDistanceFixed(true);
+    action->setDistance(.25);
+    action->setOffsetMode(LC_OffsetMode::Area);
+    REQUIRE(view->setCurrentAction(action));
+
+    // At the leftmost knot the basis weights are 1 : 4w : 1. The preview
+    // is five logical pixels from the source, away from either mouse pick.
+    const double left = -10. * (std::sqrt(2.) + 4. * weight) / (2. + 4. * weight);
+    const double expected = left + (inward ? .25 : -.25);
+    const auto sample = [&] {
+        const QImage image = view->grab().toImage();
+        const double scale = image.devicePixelRatio();
+        return image.copy(qRound((viewport->toGuiX(expected) - 2) * scale),
+                          qRound((viewport->toGuiY(0.) - 8) * scale), qRound(4 * scale), qRound(16 * scale));
+    };
+    view->redraw(RS2::RedrawAll, true);
+    sendMouse(QEvent::MouseMove, {inward ? 1. : 12., 1.}, Qt::NoButton, Qt::NoButton);
+    REQUIRE(action->isPreparing());
+    // Keep the same cursor and drawing layers. The event loop below delivers the preview.
+    const QImage before = sample();
+    lc::test::awaitCreation(*action);
+    CHECK(LC_OffsetCreationActionTestAccess::requests(*action) == 1);
+    REQUIRE(action->m_preview->count() == 1);
+    const auto* preview = action->m_preview->firstEntity();
+    REQUIRE(preview->rtti() == RS2::EntitySpline);
+    CHECK(std::abs(preview->getMin().x - expected) < 1e-7);
+    // Area output is a clamped spline whose two endpoints must coincide.
+    const auto start = preview->getStartpoint();
+    const auto end = preview->getEndpoint();
+    REQUIRE(start.valid);
+    REQUIRE(end.valid);
+    CHECK(start.distanceTo(end) < 1e-8);
+    CHECK(sample() != before);
+    action->deletePreviewAndHighlights();
+    view->redraw(RS2::RedrawOverlay, true);
+    CHECK(sample() == before);
+    REQUIRE(graphic->count() == 1);
+    REQUIRE(graphic->firstEntity() == source);
+    CHECK_FALSE(source->isDeleted());
+    CHECK(RS_Spline::geometryFingerprint(source->getData()) == original);
+    CHECK(graphic->countUndoCycles() == 0);
 }
 
 TEST_CASE_METHOD(OffsetView, "Offset view preserves the drawing when quadratic fit verification exceeds its budget",

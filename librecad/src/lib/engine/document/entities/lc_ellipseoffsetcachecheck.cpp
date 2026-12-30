@@ -939,7 +939,7 @@ bool CacheTopologyBuilder::addCut(const CachePathCut& cut, const std::size_t rou
     if (!std::isfinite(score) || !ordering()) { return false; }
     if (!vertices(2)) { return false; }
     index = m_cuts.size();
-    m_cuts.push_back(cut); m_cutInfo.push_back({routeIndex, axis, false, score});
+    m_cuts.push_back(cut); m_cutInfo.push_back({routeIndex, axis, false, score, std::size_t(-1), {}, {}});
     if (m_nearestCut == none || score < m_cutInfo[m_nearestCut].score) { m_nearestCut = index; }
     return true;
 }

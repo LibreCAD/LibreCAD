@@ -59,14 +59,14 @@ RS_MText::RS_MText(const RS_MText& other)
         // copying reparents every cloned child to its owning line. Restore the
         // original relationship only for independently cloned children; borrowed
         // children must never be reparented through a copy.
-        for (int i = 0; i < other.count(); ++i) {
-            const auto* originalLine = dynamic_cast<const LC_TextLine*>(other.entityAt(i));
-            auto* copiedLine = dynamic_cast<LC_TextLine*>(entityAt(i));
+        for (std::size_t i = 0; i < other.count(); ++i) {
+            const auto* originalLine = dynamic_cast<const LC_TextLine*>(other.entityAt(static_cast<int>(i)));
+            auto* copiedLine = dynamic_cast<LC_TextLine*>(entityAt(static_cast<int>(i)));
             if (!originalLine || !copiedLine || originalLine == copiedLine ||
                 !originalLine->isOwner() || originalLine->count() != copiedLine->count()) continue;
-            for (int j = 0; j < originalLine->count(); ++j) {
-                const auto* originalChild = originalLine->entityAt(j);
-                auto* copiedChild = copiedLine->entityAt(j);
+            for (std::size_t j = 0; j < originalLine->count(); ++j) {
+                const auto* originalChild = originalLine->entityAt(static_cast<int>(j));
+                auto* copiedChild = copiedLine->entityAt(static_cast<int>(j));
                 if (originalChild && copiedChild && originalChild != copiedChild &&
                     originalChild->getParent() == &other)
                     copiedChild->setParent(this);
@@ -244,8 +244,8 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources(RetainedGlyphBudg
                 auto* newChildren = dynamic_cast<RS_EntityContainer*>(newEntity);
                 if (oldChildren) {
                     if (!newChildren || oldChildren->count() != newChildren->count()) return false;
-                    for (int i = 0; i < oldChildren->count(); ++i)
-                        pendingPairs.emplace_back(oldChildren->entityAt(i), newChildren->entityAt(i));
+                    for (std::size_t i = 0; i < oldChildren->count(); ++i)
+                        pendingPairs.emplace_back(oldChildren->entityAt(static_cast<int>(i)), newChildren->entityAt(static_cast<int>(i)));
                 }
             }
             return true;
@@ -289,7 +289,7 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources(RetainedGlyphBudg
             auto* to = dynamic_cast<RS_EntityContainer*>(copied);
             if (from) {
                 if (!to || from->count() != to->count()) return {};
-                for (int i = 0; i < from->count(); ++i) copies.emplace_back(from->entityAt(i), to->entityAt(i));
+                for (std::size_t i = 0; i < from->count(); ++i) copies.emplace_back(from->entityAt(static_cast<int>(i)), to->entityAt(static_cast<int>(i)));
             }
         }
         budget.nodes -= visited;
