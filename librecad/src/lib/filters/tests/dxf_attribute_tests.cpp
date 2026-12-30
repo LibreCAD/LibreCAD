@@ -4154,3 +4154,28 @@ TEST_CASE("DXF HATCH rejects incomplete declared streams",
     std::filesystem::remove(path);
   }
 }
+
+TEST_CASE("DXF text and attribute alignments stay within their enum ranges",
+          "[dxf][attrib][alignment]") {
+  struct Text : DRW_Text { using DRW_Text::parseCode; } text;
+  struct Attribute : DRW_Attrib { using DRW_Attrib::parseCode; } attribute;
+  auto parse = [](auto &entity, int code, int value) {
+    std::istringstream input(std::to_string(code) + "\n" +
+                             std::to_string(value) + "\n");
+    std::unique_ptr<dxfReader> reader = std::make_unique<dxfReaderAscii>(&input);
+    int group = 0;
+    return reader->readRec(&group) && entity.parseCode(group, reader);
+  };
+
+  REQUIRE(parse(text, 72, 5));
+  REQUIRE(parse(text, 73, 3));
+  REQUIRE(parse(attribute, 74, 2));
+  CHECK_FALSE(parse(text, 72, 6));
+  CHECK_FALSE(parse(text, 73, -1));
+  CHECK_FALSE(parse(attribute, 74, 4));
+  CHECK(text.alignH == DRW_Text::HFit);
+  CHECK(text.alignV == DRW_Text::VTop);
+  CHECK(attribute.alignV == DRW_Text::VMiddle);
+  REQUIRE(parse(attribute, 73, 25));
+  CHECK(attribute.m_fieldLength == 25);
+}
