@@ -9,6 +9,7 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/windows-qmake.yml'
+      - 'CI/test-snap-worker.py'
 
 permissions:
   contents: read
@@ -19,6 +20,7 @@ concurrency:
 
 jobs:
   verify:
+    name: Windows qmake x64
     runs-on: windows-2022
     timeout-minutes: 180
     steps:

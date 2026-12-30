@@ -35,7 +35,12 @@ if args.worker is None:
         raise SystemExit("Missing Snap worker marker")
 if len(frame) < 5 or int.from_bytes(frame[:4], "big") != len(frame) - 4:
     raise SystemExit(f"Invalid worker frame: {frame[:160]!r}")
-reply = cbor2.loads(frame[4:])
-if reply[:4] != [*header, 0] or reply[4][5] != [[3, [7, [origin, 1.]]]]:
-    raise SystemExit(f"Expected a radius-1 circle, got {reply!r}")
+# This exact circle makes one copy, keeps the source and needs no curve engine.
+# Match the complete wire fixture so trailing data and CBOR booleans in place
+# of numbers (True == 1.0 in Python) cannot pass as a successful reply.
+source = [0, 0, 0, 0, [0, 1, 1], 1, 1, False, 0, 0, 0, 0, 0, 0,
+          [0, 0, 0], True, 0, [0, 0, 0, 0, 0], None]
+produced = [source, [1], [], [], 1, [[3, [7, [origin, 1.]]]]]
+if frame[4:] != cbor2.dumps([*header, 0, produced]):
+    raise SystemExit(f"Expected a radius-1 circle, got {frame[4:164]!r}")
 print("Confined" if args.worker is None else "Direct", "Area offset returned a radius-1 circle")
