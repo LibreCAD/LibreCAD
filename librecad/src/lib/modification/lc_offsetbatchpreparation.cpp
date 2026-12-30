@@ -21,6 +21,7 @@
 #include "lc_hyperbola.h"
 #include "lc_offsetcurve.h"
 #include "rs_spline.h"
+#include "rs_arc.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
@@ -135,8 +136,8 @@ double drawnCurveTolerance(const RS_Entity& source, const RS_Vector& p) {
  * so that its segments stay joined; a lone segment is offset on its own.
  */
 struct LC_SegmentRun {
-    std::vector<RS_Entity*> members;
-    /** The chain offset for a run of two or more segments; null for one. */
+    bool invalidSource = false;
+    /** The chain for a valid run of two or more segments. */
     std::unique_ptr<RS_Entity> chain;
 };
 
@@ -281,17 +282,35 @@ std::vector<std::unique_ptr<LC_SegmentRun>> segmentRuns(const QList<RS_Entity*>&
             }
             found.back().push_back(segments[i]);
         }
-        for (std::vector<RS_Entity*>& members : found) {
+        // A partial chain loses the parent's XData. A lone segment can use the
+        // primitive fallback even when typed capture rejects its projection.
+        const bool projected = LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(*polyline);
+        const auto invalidMember = [](const RS_Entity* member) {
+            using LC_OffsetSourceDetail::finite;
+            if (LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(*member)) return true;
+            if (const auto* arc = dynamic_cast<const RS_Arc*>(member)) {
+                const auto& d = arc->getData();
+                return !d.isValid() || !finite(d.center) || !std::isfinite(d.startAngleDegrees) ||
+                       !std::isfinite(d.otherAngleDegrees) || !std::isfinite(d.angularLength);
+            }
+            if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(member))
+                return !finite(ellipse->getCenter()) || !finite(ellipse->getMajorP());
+            return member->rtti() == RS2::EntityLine &&
+                   (!finite(member->getStartpoint()) || !finite(member->getEndpoint()));
+        };
+        for (const auto& members : found) {
             auto run = std::make_unique<LC_SegmentRun>();
-            if (members.size() == n && n > 1) {
+            if (projected || std::any_of(members.begin(), members.end(), invalidMember)) {
+                run->invalidSource = true;
+            }
+            else if (members.size() == n && n > 1) {
                 run->chain.reset(plainCopy(*polyline)); // every segment: the polyline, closed if it is
                 run->chain->setParent(polyline->getParent());
             }
             else if (members.size() > 1) {
                 run->chain = chainThrough(*polyline, members);
             }
-            run->members = std::move(members);
-            for (const RS_Entity* member : run->members) {
+            for (const RS_Entity* member : members) {
                 runOf[member] = run.get();
             }
             runs.push_back(std::move(run));
@@ -1299,6 +1318,10 @@ LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData
         }
         else if (e->isDeleted() || !e->isVisible() || e->isLocked()) {
             result.status = LC_OffsetSourceStatus::NotVisibleOrLocked;
+        }
+        else if (segmentRun && segmentRun->invalidSource) {
+            result.status = LC_OffsetSourceStatus::OffsetFailed;
+            result.engineStatus = LC_CurveOffsetStatus::InvalidSource;
         }
         else if (!targetUsable) {
             result.status = LC_OffsetSourceStatus::TargetLayerUnavailable;

@@ -825,6 +825,88 @@ TEST_CASE("Ordered offset staging preserves polyline run aliases and whole-sourc
     }
 }
 
+TEST_CASE("Offset checks the parent and selected segments before building a run",
+          "[modification][offset][ordered-preparation][provenance]") {
+    auto source = rectangle();
+    const bool pair = GENERATE(false, true);
+    bool valid = false;
+    SECTION("projected polyline") {
+        source->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_POLYLINE_OCS")});
+    }
+    SECTION("3D polyline") {
+        source->setDrwExtData({std::make_shared<DRW_Variant>(1001, "librecad_polyline_3d")});
+    }
+    SECTION("projected member") {
+        source->entityAt(0)->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_CONIC_OCS")});
+    }
+    SECTION("nonplanar line") {
+        static_cast<RS_Line*>(source->entityAt(0))->setStartpoint({0, 0, 1});
+    }
+    SECTION("arc with invalid center or rendering data") {
+        source = std::make_unique<RS_Polyline>();
+        source->addVertex({0, 0}, .5);
+        source->addVertex({10, 0});
+        source->addVertex({10, 4});
+        source->addVertex({0, 4});
+        auto* arc = dynamic_cast<RS_Arc*>(source->firstEntity());
+        REQUIRE(arc);
+        if (GENERATE(false, true)) arc->getData().center.z = 1;
+        else arc->getData().angularLength = std::numeric_limits<double>::infinity();
+    }
+    SECTION("ordinary parent and unrelated sibling") {
+        source->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_LWPOLYLINE"),
+                               std::make_shared<DRW_Variant>(1000, "LibreCAD_POLYLINE_OCS")});
+        source->entityAt(2)->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_POLYLINE_OCS")});
+        valid = true;
+    }
+    QList<RS_Entity*> selected{source->entityAt(0)};
+    if (pair) selected.prepend(source->entityAt(1));
+    const auto data = towards({5, -1}, 1);
+    BatchGuard direct;
+    const auto outcome = RS_Modification::offsetWithOutcome(data, selected, false, {}, direct.ctx);
+    REQUIRE(outcome.sources.size() == selected.size());
+    for (const auto& row : outcome.sources) {
+        CHECK(row.complete() == valid);
+        if (!valid) CHECK(row.engineStatus == LC_CurveOffsetStatus::InvalidSource);
+    }
+    CHECK(direct.ctx.entitiesToAdd.size() == int(valid));
+    CHECK(direct.ctx.entitiesToDelete.isEmpty());
+
+    LC_OffsetBatchPreparation prepared{data, selected, true, {}};
+    LC_DocumentModificationBatch batch;
+    CHECK(prepared.advance(batch) == !valid);
+    CHECK(prepared.pendingSource() == (valid ? selected.front() : nullptr));
+    CHECK(batch.entitiesToAdd.isEmpty());
+    CHECK(batch.entitiesToDelete.isEmpty());
+}
+
+TEST_CASE("A nonplanar elliptic segment cannot block a valid line in the same batch",
+          "[modification][offset][ordered-preparation][provenance]") {
+    RS_Polyline source{nullptr};
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    RS_EllipseData arc{{15, 0}, {5, 0}, .5, M_PI, 2 * M_PI, false};
+    bool planar = false;
+    SECTION("elevated center") { arc.center.z = 1; }
+    SECTION("tilted axis") { arc.majorP.z = 1; }
+    SECTION("planar segment") { planar = true; }
+    auto* ellipse = new RS_Ellipse(&source, arc);
+    source.RS_EntityContainer::addEntity(ellipse);
+    const auto data = towards({15, -6}, 1.);
+    LC_OffsetBatchPreparation prepared{data, {ellipse, source.firstEntity()}, false, {}};
+    LC_DocumentModificationBatch batch;
+    REQUIRE(prepared.advance(batch) == !planar);
+    if (planar) {
+        CHECK(prepared.pendingSource() == ellipse);
+    } else {
+        REQUIRE(prepared.outcome().sources.size() == 2);
+        CHECK(prepared.outcome().sources[0].engineStatus == LC_CurveOffsetStatus::InvalidSource);
+        CHECK(prepared.outcome().sources[1].complete());
+        CHECK(batch.entitiesToAdd.size() == 1);
+        CHECK(batch.entitiesToDelete.isEmpty());
+    }
+}
+
 TEST_CASE("Curve erosion splits the dumbbell into two closed chains in a single copy", "[modification][offset][join]") {
     const auto source = dumbbell();
     BatchGuard guard;
