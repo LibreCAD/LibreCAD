@@ -32,6 +32,7 @@
 
 #include "dxf_format.h"
 #include "lc_defaults.h"
+#include "lc_fieldclickselection.h"
 #include "lc_releasechecker.h"
 #include "lc_settingsexporter.h"
 #include "main.h"
@@ -249,6 +250,8 @@ void QG_DlgOptionsGeneral::init(){
 
         bool persistSizeOnly = LC_GET_BOOL("PersistDialogRestoreSizeOnly", false);
         cbPersistentDialogSizeOnly->setChecked(persistSizeOnly);
+
+        cbFieldClickSelection->setCurrentIndex(static_cast<int>(LC_FieldClickSelection::mode()));
 
         // scale grid:
         QString scaleGrid = LC_GET_STR("ScaleGrid", "1");
@@ -872,6 +875,7 @@ void QG_DlgOptionsGeneral::ok(){
             LC_SET("ShowKeyboardShortcutsInTooltips", cbShowKeyboardShortcutsInToolTips->isChecked());
             LC_SET("PersistDialogPositions", cbPersistentDialogs->isChecked());
             LC_SET("PersistDialogRestoreSizeOnly", cbPersistentDialogSizeOnly->isChecked());
+            LC_SET("FieldClickSelection", cbFieldClickSelection->currentIndex());
             LC_SET("GridType", cbGridType->currentIndex());
             LC_SET("ExtendAxisLines", cbGridExtendAxisLines->isChecked());
             LC_SET("ExtendModeXAxis", cbXAxisAreas->currentIndex());

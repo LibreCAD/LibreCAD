@@ -15,6 +15,8 @@
   tool can place a PDF page as a picture, as Linux builds already could.
   Windows ARM64 packages still cannot, because Qt ships no PDF module for
   that platform.  Fixes #3103.
+- preference to choose whether clicking in an input field places the cursor or
+  selects the whole value, so that typing replaces it.  Fixes #3125.
 
 ### Removed
 - importshp plugin (superseded by the native SHP filter above; the plugin's

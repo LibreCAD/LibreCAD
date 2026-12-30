@@ -61,6 +61,7 @@
 #include "rs_debug.h"
 
 #ifndef BUILD_TESTS
+#include "lc_fieldclickselection.h"
 #include "lc_iconcolorsoptions.h"
 #include "lc_releasechecker.h"
 #include "qc_applicationwindow.h"
@@ -488,6 +489,7 @@ int main(int argc, char** argv) {
             }
         }
     }
+    app.installEventFilter(new LC_FieldClickSelection(&app));
     initSystem(argv, app);
     const bool setupAccepted = !first_load || showFirstLoadSetupDialog();
 

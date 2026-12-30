@@ -543,6 +543,7 @@ HEADERS += \
     ui/action_options/ellipse/lc_ellipse_1_point_options_filler.h \
     ui/components/status_bar/lc_relzerocoordinateswidget.h \
     ui/dialogs/lc_dialog.h \
+    ui/dialogs/lc_fieldclickselection.h \
     ui/main/lc_mdiapplicationwindow.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_event_context.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_edit_context.h \
@@ -1174,6 +1175,7 @@ SOURCES += \
     ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp \
     ui/components/status_bar/lc_relzerocoordinateswidget.cpp \
     ui/dialogs/lc_dialog.cpp \
+    ui/dialogs/lc_fieldclickselection.cpp \
     ui/main/lc_mdiapplicationwindow.cpp  \
     ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp     \
     ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp     \
