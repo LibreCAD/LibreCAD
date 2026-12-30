@@ -3959,8 +3959,13 @@ if (BUILD_TESTS)
         LIBRECAD_OFFSET_HELPER_PATH="$<TARGET_FILE:librecad_offset_worker>")
     add_dependencies(librecad_offset_worker_process_tests librecad_offset_worker)
 
-    # AppRun exercises the closed Area case in the first file. Only the
-    # full client suite needs the six additional translation units below.
+    # AppRun needs a separate QApplication for the view. The worker client
+    # suite creates a QCoreApplication and runs in its own process.
+    add_librecad_filter_micro_test(librecad_appimage_view_tests
+        librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp)
+    add_dependencies(librecad_appimage_view_tests librecad_offset_test_helper)
+
+    # Only the full client suite needs the six additional translation units below.
     foreach(client IN ITEMS librecad_appimage_worker_tests librecad_offset_worker_client_tests)
         add_librecad_filter_micro_test(${client}
             librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
@@ -3968,6 +3973,7 @@ if (BUILD_TESTS)
             RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
         add_dependencies(${client} librecad_offset_worker)
     endforeach()
+    add_dependencies(librecad_appimage_worker_tests librecad_appimage_view_tests)
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_precision_tests.cpp

@@ -987,7 +987,7 @@ bool exactPolylineSelfNoding(const OffsetSource& source, const PolylineOffsetSou
     result = LC_IntersectionResult{};
     result.work = priorWork;
     result.status = LC_IntersectionStatus::Ok;
-    const auto parameterAt = [&options, evaluationTolerance](const Primitive& primitive, const RS_Vector& point,
+    const auto parameterAt = [evaluationTolerance](const Primitive& primitive, const RS_Vector& point,
                                         double& parameter, double& fraction) {
         const LC_OffsetSegment& segment = primitive.segment;
         if (segment.arc) {
@@ -2088,12 +2088,12 @@ static LC_CurveOffsetMaterializationResult materialize(const RS_Entity& source,
                                                           const double nodeParameterB,
                                                           const double pieceParameterA,
                                                           const double pieceParameterB) {
-                    return nodeBranchA == x.branchA && nodeBranchB == x.branchB &&
+                    return (nodeBranchA == x.branchA && nodeBranchB == x.branchB &&
                                occurrenceConsistent(nodeBranchA, pieceParameterA, nodeParameterA, node.point) &&
-                               occurrenceConsistent(nodeBranchB, pieceParameterB, nodeParameterB, node.point) ||
-                           nodeBranchA == x.branchB && nodeBranchB == x.branchA &&
+                               occurrenceConsistent(nodeBranchB, pieceParameterB, nodeParameterB, node.point)) ||
+                           (nodeBranchA == x.branchB && nodeBranchB == x.branchA &&
                                occurrenceConsistent(nodeBranchA, pieceParameterB, nodeParameterA, node.point) &&
-                               occurrenceConsistent(nodeBranchB, pieceParameterA, nodeParameterB, node.point);
+                               occurrenceConsistent(nodeBranchB, pieceParameterA, nodeParameterB, node.point));
                 };
                 if (options.mode != LC_CurveOffsetMode::Trimmed &&
                     occurrencePairConsistent(node.branchA, node.parameterA, node.branchB, node.parameterB,
@@ -2196,8 +2196,8 @@ LC_CurveOffsetMaterializationResult LC_CurveOffsetInternal::createTrimmedPolylin
     auto resolved = request;
     const auto& path = static_cast<const RS_Polyline&>(*owned);
     if (!path.isClosed() && request.distanceMagnitude > 0.0 && validDirectOptions(options)) {
-        for (int i = 1; i + 1 < path.count(); ++i) {
-            const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(i));
+        for (std::size_t i = 1; i + 1 < path.count(); ++i) {
+            const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(static_cast<int>(i)));
             if (!arc || 2.0 * std::abs(arc->getRadius() - request.distanceMagnitude) > options.tolerance.nodeMerge)
                 continue;
             if (resolved.side == LC_CurveOffsetSide::FromDirectionPoint) {
