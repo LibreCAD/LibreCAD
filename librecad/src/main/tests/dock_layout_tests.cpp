@@ -43,7 +43,7 @@ class LC_DockLayoutTests : public QObject {
 
     void settle()
     {
-        QTest::qWait(300);
+        QTest::qWait(400);
     }
 
     static void sendMouse(QWidget* target, QEvent::Type type, const QPoint& global, Qt::MouseButtons buttons)
@@ -898,10 +898,14 @@ private slots:
         window->showMaximized();
         settle();
         const QSize available = qApp->primaryScreen()->availableGeometry().size();
+        QVERIFY(window->isMaximized());
+        QVERIFY(!window->windowResizeIdle.isActive());
         QVERIFY(window->width() <= available.width());
         QVERIFY(window->height() <= available.height());
         QVERIFY(window->mdiAreaCAD->width() >= qMin(480, qMax(200, window->width() - 100)));
         QVERIFY(window->mdiAreaCAD->height() >= qMin(320, qMax(160, window->height() - 100)));
+        QVERIFY(window->layout()->totalMinimumSize().width() <= window->width());
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
     }
 
     void oversizedRestoredGeometryFitsScreen()
@@ -1045,6 +1049,78 @@ private slots:
         settle();
         QVERIFY(window->isVisible());
         QVERIFY(window->mdiAreaCAD->height() > 80);
+    }
+
+    void enlargeKeepsSingleStatusBar()
+    {
+        auto assertStatusBarAtBottom = [this] {
+            QCOMPARE(window->findChildren<QStatusBar*>().size(), 1);
+            QVERIFY(window->statusBar()->isVisible());
+            QVERIFY(window->statusBar()->geometry().bottom() >= window->height() - 8);
+            QVERIFY(window->centralWidget()->geometry().bottom() < window->statusBar()->geometry().top());
+            if (auto* snap = window->findChild<QToolBar*>("snap_toolbar")) {
+                QVERIFY(snap->isVisible());
+                QVERIFY(snap->geometry().bottom() < window->statusBar()->geometry().top());
+            }
+            QWidget* hit = window->childAt(window->width() / 2, window->height() - 12);
+            while (hit && hit != window->statusBar()) hit = hit->parentWidget();
+            QCOMPARE(hit, window->statusBar());
+        };
+
+        window->statusBar()->show();
+        const QRect available = qApp->primaryScreen()->availableGeometry();
+        window->setGeometry(available.x() + 20, available.y() + 20,
+                            qMin(700, available.width() - 40),
+                            qMin(480, available.height() - 80));
+        settle();
+        assertStatusBarAtBottom();
+
+        const int startHeight = window->height();
+        for (int height = startHeight + 10; height <= available.height() + 80; height += 10) {
+            window->resize(window->width(), height);
+            QTest::qWait(20);
+        }
+        settle();
+        QVERIFY(!window->windowResizeIdle.isActive());
+        QVERIFY(available.contains(window->frameGeometry()));
+        assertStatusBarAtBottom();
+
+        window->resize(window->width(), qMax(360, window->height() - 80));
+        settle();
+        assertStatusBarAtBottom();
+
+        for (int height = window->height() + 10; height <= available.height() + 80; height += 10) {
+            window->resize(window->width(), height);
+            QTest::qWait(20);
+        }
+        settle();
+        QVERIFY(!window->windowResizeIdle.isActive());
+        QVERIFY(available.contains(window->frameGeometry()));
+        assertStatusBarAtBottom();
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
+    }
+
+    void firstRunMaximizeFitsDuringContinuedResizes()
+    {
+        QSettings().setValue("Startup/FirstLoad", true);
+        instance->reset(new QC_ApplicationWindow);
+        window = instance->get();
+        window->prepareWindowForShow();
+        window->showMaximized();
+        QTest::qWait(20);
+        // Font and layout work can keep delivering resize events after maximize.
+        // Dock fitting still has to finish while those events continue.
+        for (int i = 0; i < 10; ++i) {
+            QResizeEvent event(window->size(), window->size());
+            QApplication::sendEvent(window, &event);
+            QTest::qWait(50);
+        }
+        QVERIFY(window->isMaximized());
+        QVERIFY(window->mdiAreaCAD->width() >= qMin(480, qMax(200, window->width() - 100)));
+        QVERIFY(window->mdiAreaCAD->height() >= qMin(320, qMax(160, window->height() - 100)));
+        QVERIFY(window->layout()->totalMinimumSize().width() <= window->width());
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
+        QVERIFY(!window->windowResizeIdle.isActive());
     }
 };
 

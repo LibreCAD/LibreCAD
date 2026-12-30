@@ -476,6 +476,14 @@ void QC_ApplicationWindow::initializeDockLayout()
         else
             scheduleDockFit();
     });
+    // Wait until a normal-window resize stops before clamping or fitting docks.
+    // Maximized and fullscreen windows still fit immediately, including first-run
+    // startup, so a slow layout pass cannot leave the canvas undersized.
+    windowResizeIdle.setSingleShot(true);
+    windowResizeIdle.setInterval(150);
+    connect(&windowResizeIdle, &QTimer::timeout, this, [this] {
+        scheduleDockFit();
+    });
 }
 
 void QC_ApplicationWindow::prepareWindowForShow()
@@ -493,6 +501,7 @@ void QC_ApplicationWindow::clampToAvailableScreen()
     QScreen* screen = screenForFrame(frameGeometry());
     if (!screen) return;
     const QRect available = screen->availableGeometry();
+    if (available.contains(frameGeometry())) return;
     const QSize frameExtra = frameGeometry().size() - size();
     resize(qMin(width(), qMax(1, available.width() - frameExtra.width())),
            qMin(height(), qMax(1, available.height() - frameExtra.height())));
@@ -502,11 +511,19 @@ void QC_ApplicationWindow::clampToAvailableScreen()
                 qMax(available.left(), available.right() - frame.width() + 1)) + offset.x(),
          qBound(available.top(), frame.top(),
                 qMax(available.top(), available.bottom() - frame.height() + 1)) + offset.y());
+    if (layout()) {
+        layout()->invalidate();
+        layout()->activate();
+    }
+    update();
 }
 
 void QC_ApplicationWindow::scheduleDockFit()
 {
-    if (dockDragIdle.isActive() || dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
+    const bool deferForResize = windowResizeIdle.isActive()
+        && !isMaximized() && !isFullScreen();
+    if (dockDragIdle.isActive() || deferForResize
+        || dockFitQueued || dockFitRunning || factoryDockVisibility.isEmpty()) return;
     dockFitQueued = true;
     QTimer::singleShot(0, this, [this] {
         dockFitQueued = false;
@@ -767,7 +784,10 @@ QByteArray QC_ApplicationWindow::dockStateForSaving()
 
 void QC_ApplicationWindow::fitDockLayout()
 {
-    if (dockDragIdle.isActive() || dockFitRunning || !isVisible()) return;
+    const bool deferForResize = windowResizeIdle.isActive()
+        && !isMaximized() && !isFullScreen();
+    if (dockDragIdle.isActive() || deferForResize
+        || dockFitRunning || !isVisible()) return;
     QScopedValueRollback<bool> fitting(dockFitRunning, true);
     const auto activateLayout = [this] {
         if (layout()) {
@@ -1025,7 +1045,13 @@ void QC_ApplicationWindow::fitDockLayout()
 void QC_ApplicationWindow::resizeEvent(QResizeEvent* event)
 {
     MainWindowX::resizeEvent(event);
-    if (!dockFitRunning && !dockLayoutApplying) priorityDockName.clear();
+    if (!dockFitRunning && !dockLayoutApplying) {
+        priorityDockName.clear();
+        if (isMaximized() || isFullScreen())
+            windowResizeIdle.stop();
+        else
+            windowResizeIdle.start();
+    }
     scheduleDockFit();
 }
 
@@ -4664,7 +4690,11 @@ void QC_ApplicationWindow::destroyMenu(const QString& menu_name)
 
 void QC_ApplicationWindow::changeEvent(QEvent* event)
 {
-    if (event->type() == QEvent::WindowStateChange) scheduleDockFit();
+    if (event->type() == QEvent::WindowStateChange) {
+        if (isMaximized() || isFullScreen())
+            windowResizeIdle.stop();
+        scheduleDockFit();
+    }
     // author: ravas
     // returning to LC via Command+Tab won't always activate a subwindow #821
 
