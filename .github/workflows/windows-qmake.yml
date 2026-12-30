@@ -61,10 +61,19 @@ jobs:
         timeout-minutes: 5
         env:
           QT_QPA_PLATFORM: offscreen
+          QT_FORCE_STDERR_LOGGING: '1'
         run: |
           foreach ($exe in 'LibreCAD.exe', 'LibreCADOffsetWorker.exe') {
             if ((& .\scripts\exe-arch.ps1 "windows\$exe") -ne 'AMD64') { throw "Wrong architecture for $exe" }
           }
-          $help = & .\windows\LibreCAD.exe --help 2>&1
-          if ($LASTEXITCODE -ne 0 -or -not ($help -match 'Usage: librecad')) { throw "LibreCAD help failed: $help" }
           python CI/test-snap-worker.py --worker windows/LibreCADOffsetWorker.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # LibreCAD is a GUI executable. Wait for it and capture Qt's stderr explicitly.
+          $log = Join-Path $env:RUNNER_TEMP 'qmake-help.txt'
+          $app = Start-Process -FilePath .\windows\LibreCAD.exe -ArgumentList '--help' `
+            -NoNewWindow -Wait -PassThru -RedirectStandardError $log
+          Get-Content -LiteralPath $log
+          if ($app.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'Usage: librecad' -Quiet)) {
+            throw "LibreCAD --help failed with exit code $($app.ExitCode)"
+          }
