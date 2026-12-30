@@ -99,7 +99,13 @@ def validate_fixture(repo: Path, fixture: object, index: int) -> list[str]:
     if missing:
         errors.append(f"{fixture.get('id', f'fixtures[{index}]')}: missing fields: {', '.join(missing)}")
 
-    fixture_id = str(fixture.get("id", f"fixtures[{index}]"))
+    fixture_id = fixture.get("id")
+    if not isinstance(fixture_id, str) or not fixture_id.strip():
+        fixture_id = f"fixtures[{index}]"
+        errors.append(f"{fixture_id}: id must be a non-empty string")
+    if not isinstance(fixture.get("defaultEnabled"), bool):
+        errors.append(f"{fixture_id}: defaultEnabled must be a boolean")
+
     rel_path = fixture.get("path")
     file_path: Path | None = None
     if not isinstance(rel_path, str) or not rel_path:
@@ -121,12 +127,13 @@ def validate_fixture(repo: Path, fixture: object, index: int) -> list[str]:
         sha = fixture.get("sha256")
         if not isinstance(sha, str) or len(sha) != 64 or any(ch not in "0123456789abcdef" for ch in sha):
             errors.append(f"{fixture_id}: default fixture requires a lowercase 64-character sha256")
-        if fixture.get("license") in {"", None, "unknown"}:
+        license_name = fixture.get("license")
+        if not isinstance(license_name, str) or not license_name.strip() or license_name == "unknown":
             errors.append(f"{fixture_id}: default fixture requires a clear license")
-        if fixture.get("redistribution") not in {"allowed", "repo", "public"}:
+        if fixture.get("redistribution") not in ("allowed", "repo", "public"):
             errors.append(f"{fixture_id}: default fixture redistribution must allow CI use")
         role = fixture.get("evidenceRole")
-        if role not in VALID_EVIDENCE_ROLES:
+        if not isinstance(role, str) or role not in VALID_EVIDENCE_ROLES:
             errors.append(f"{fixture_id}: default fixture requires a valid evidenceRole")
         provenance = fixture.get("provenance")
         has_source_and_license = (isinstance(provenance, dict)
@@ -144,8 +151,8 @@ def validate_fixture(repo: Path, fixture: object, index: int) -> list[str]:
             errors.append(f"{fixture_id}: expectedOutcomes must be an object when present")
         if fixture.get("format") == "DWG":
             version = fixture.get("version")
-            if not isinstance(version, str) or len(version) != 6:
-                errors.append(f"{fixture_id}: default DWG version must be a six-byte magic")
+            if not isinstance(version, str) or len(version) != 6 or not version.isascii():
+                errors.append(f"{fixture_id}: default DWG version must be a six-byte ASCII magic")
             elif file_path is not None and file_path.is_file():
                 magic = file_path.read_bytes()[:6]
                 if magic != version.encode("ascii"):
@@ -163,7 +170,7 @@ def validate_fixture(repo: Path, fixture: object, index: int) -> list[str]:
         if field in fixture and not isinstance(fixture[field], list):
             errors.append(f"{fixture_id}: {field} must be a list")
 
-    if fixture.get("format") not in {None, "DWG", "DXF", "synthetic"}:
+    if fixture.get("format") not in ("DWG", "DXF", "synthetic"):
         errors.append(f"{fixture_id}: format must be DWG, DXF, or synthetic")
     return errors
 
@@ -191,7 +198,7 @@ def validate_manifest(repo: Path, manifest_path: Path) -> list[str]:
                 seen.add(fixture_id)
             if (fixture.get("defaultEnabled") is True
                     and fixture.get("format") == "DWG"
-                    and fixture.get("evidenceRole") in {"reader", "both"}
+                    and fixture.get("evidenceRole") in ("reader", "both")
                     and isinstance(fixture.get("version"), str)):
                 default_reader_versions.add(fixture["version"])
         errors.extend(validate_fixture(repo, fixture, index))
@@ -219,7 +226,7 @@ def validate_oracles(oracles_path: Path) -> list[str]:
             errors.append(f"oracle {name}: entry must be an object")
             continue
         mode = entry.get("mode")
-        if mode not in VALID_ORACLE_MODES:
+        if not isinstance(mode, str) or mode not in VALID_ORACLE_MODES:
             errors.append(f"oracle {name}: mode must be one of {', '.join(sorted(VALID_ORACLE_MODES))}")
         env = entry.get("env")
         if env is not None and (not isinstance(env, str) or not env):

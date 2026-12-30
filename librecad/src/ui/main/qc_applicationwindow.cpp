@@ -3067,8 +3067,11 @@ void QC_ApplicationWindow::changeEvent([[maybe_unused]] QEvent* event) {
 #if defined(Q_OS_MACOS)
     if (event->type() == QEvent::ActivationChange) {
         if (isActiveWindow()) {
-            if (m_currentSubWindow)
+            // A drawing may have closed or changed while a floating dock had focus.
+            if (m_currentSubWindow && !m_mdiAreaCAD->activeSubWindow()
+                && m_mdiAreaCAD->subWindowList().contains(m_currentSubWindow)) {
                 m_mdiAreaCAD->setActiveSubWindow(m_currentSubWindow);
+            }
         }
         else {
             m_currentSubWindow = m_mdiAreaCAD->currentSubWindow();

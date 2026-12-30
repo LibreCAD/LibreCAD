@@ -945,13 +945,17 @@ TEST_CASE("Worker ordinary completions materialize exact plain output with fresh
     }
 }
 
-TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots through the real helper",
+TEST_CASE("Modify Area previews and commits closed typed sources through the real helper",
           "[lc-offsetcurve][worker-client][produce][area][closed]") {
     auto& rt = runtime();
     OwnedClient owned{rt};
     using Kind = LC_OffsetSourceGeometry::Kind;
+    const auto mode = GENERATE(Client::Mode::Preview, Client::Mode::Commit);
+    const bool preview = mode == Client::Mode::Preview;
+    const auto limits = preview ? LC_OffsetBatchLimits::preview() : LC_OffsetBatchLimits{};
     const auto kind = GENERATE(Kind::Circle, Kind::Ellipse, Kind::Spline, Kind::SplinePoints);
-    CAPTURE(kind);
+    const auto weight = kind == Kind::Spline ? GENERATE(1., .875) : 1.;
+    CAPTURE(kind, preview, weight);
     std::unique_ptr<RS_Entity> source;
     if (kind == Kind::Circle) source = std::make_unique<RS_Circle>(nullptr, RS_CircleData{{0, 0}, 2});
     else if (kind == Kind::Ellipse)
@@ -964,7 +968,7 @@ TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots
             for (const auto& p : ring) spline.addControlPoint(p);
             spline.setClosed(true);
             auto data = spline.getData();
-            data.weights.at(4) = .875;
+            data.weights.at(4) = weight;
             source = std::make_unique<RS_Spline>(nullptr, data);
         } else {
             LC_SplinePointsData data{true, false};
@@ -986,7 +990,7 @@ TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots
         const auto expected = RS_Modification::offsetWithOutcome(data, {source.get()}, false, {}, direct);
         REQUIRE(direct.entitiesToAdd.size() == 1);
         std::unique_ptr<RS_Entity> reference{direct.entitiesToAdd.front()};
-        LC_OffsetBatchPreparation staged{data, {source.get()}, false, {}};
+        LC_OffsetBatchPreparation staged{data, {source.get()}, preview, limits};
         LC_DocumentModificationBatch batch;
         LC_OffsetPreviewCache cache;
         REQUIRE_FALSE(staged.advance(batch, &cache));
@@ -995,12 +999,15 @@ TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots
         const auto* op = std::get_if<Req::Produce>(&input->operation);
         REQUIRE(op);
         CHECK_FALSE(op->asOffsetCurve);
+        CHECK(op->preview == preview);
+        CHECK(op->limits.maxSamples == limits.maxSamples);
+        CHECK(op->limits.maxIntersectionPairs == limits.maxIntersectionPairs);
         REQUIRE(op->mode == LC_OffsetMode::Area);
         const auto& typed = std::get<LC_OffsetSourceGeometry>(op->source);
         CHECK(typed.kind() == kind);
         CHECK(Req::Values::encodeSourceGeometry(typed) == Req::Values::encodeSourceGeometry(*before));
         Receipts receipts;
-        REQUIRE(owned.get().submit(*input, Client::Mode::Commit, receipts.into(0)));
+        REQUIRE(owned.get().submit(*input, mode, receipts.into(0)));
         rt.until([&] { return receipts.calls[0] != 0; });
         REQUIRE(staged.accept(completed(receipts.at(0), id, 5)));
         REQUIRE(staged.advance(batch, &cache));
@@ -1019,6 +1026,12 @@ TEST_CASE("Modify Area preserves closed typed sources and returns ordinary roots
             REQUIRE(reference->rtti() == RS2::EntitySpline);
             CHECK(RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*output).getData()) ==
                   RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*reference).getData()));
+            if (kind == Kind::Spline) {
+                // At the leftmost knot the basis weights are 1 : 4w : 1 and the normal is horizontal.
+                const double left = -10. * (std::sqrt(2.) + 4. * weight) / (2. + 4. * weight);
+                const double expectedX = left + (id == 1 ? data.distance : -data.distance);
+                CHECK(std::abs(output->getMin().x - expectedX) < 1e-7);
+            }
         }
     }
 }

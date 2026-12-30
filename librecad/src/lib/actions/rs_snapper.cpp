@@ -1836,15 +1836,6 @@ double RS_Snapper::getCatchDistance(const double catchDistance, const int catchE
     return (m_graphicView != nullptr) ? std::min(catchDistance, toGraphDX(catchEntityGuiRange)) : catchDistance;
 }
 
-// fixme - sand - review
-void RS_Snapper::enableCoordinateInput() const {
-    m_graphicView->enableCoordinateInput();
-}
-
-void RS_Snapper::disableCoordinateInput() const {
-    m_graphicView->disableCoordinateInput();
-}
-
 void RS_Snapper::redraw(const RS2::RedrawMethod method) const {
     // fixme - sand - ucs - decide how it's better to invoke redraw
     //    viewport->requestRedraw(method);

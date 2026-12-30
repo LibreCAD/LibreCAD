@@ -36,7 +36,9 @@
 #include "qg_activelayername.h"
 #include "qg_graphicview.h"
 #include "qg_layerwidget.h"
+#include "rs_actiondimension.h"
 #include "rs_actioninterface.h"
+#include "rs_coordinateevent.h"
 #include "rs_debug.h"
 #include "rs_layer.h"
 #include "rs_system.h"
@@ -1701,6 +1703,115 @@ TEST_CASE("A dropped dock takes priority until the window is resized", "[.gui][d
     window.resize(1274, 950);
     settle();
     CHECK(command->isHidden());
+}
+
+TEST_CASE("Line and Polyline take the next point from the floating command line", "[.gui][dock-window][3452]") {
+    DockFixture fixture;
+    auto& window = fixture.window;
+    window.slotFileNewFromDefaultTemplate();
+    auto* mdi = window.getCurrentMDIWindow();
+    REQUIRE(mdi);
+    DrawingWindowCleanup cleanup{window, mdi};
+    auto* view = mdi->getGraphicView();
+    REQUIRE(view);
+    auto* dock = window.findChild<QDockWidget*>("command_dockwidget");
+    REQUIRE(dock);
+    auto* input = dock->findChild<QLineEdit*>("leCommand");
+    REQUIRE(input);
+    dock->setFloating(true);
+    const auto enter = [&](const QString& text) {
+        window.slotFocusCommandLine();
+        settle(0);
+        REQUIRE(dock->isFloating());
+        REQUIRE(input->isVisible());
+        REQUIRE(QApplication::focusWindow() == dock->windowHandle());
+        REQUIRE(dock->focusWidget() == input);
+        for (const auto ch : text) {
+            QKeyEvent press(QEvent::KeyPress, ch.toUpper().unicode(), Qt::NoModifier, QString(ch));
+            QApplication::sendEvent(QApplication::focusWindow(), &press);
+        }
+        REQUIRE(input->text() == text);
+        QKeyEvent key(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+        QApplication::sendEvent(QApplication::focusWindow(), &key);
+        CHECK(input->text().isEmpty());
+    };
+
+    const auto start = [&](const QString& name) {
+        auto* tool = window.getAction(name);
+        REQUIRE(tool);
+        tool->trigger();
+    };
+    const auto promptForText = [&] {
+        start("DimAligned");
+        auto* dim = dynamic_cast<RS_ActionDimension*>(view->getCurrentAction());
+        REQUIRE(dim);
+        const int status = dim->getStatus();
+        enter("text");
+        REQUIRE(view->getCurrentAction() == dim);
+        REQUIRE(dim->getStatus() != status);
+        return dim;
+    };
+
+    SECTION("A dimension label stays text and Escape restores the pending point") {
+        auto* dim = promptForText();
+        const auto label = GENERATE("@10,10", "Bay A,1", "Line", "help", "?");
+        CAPTURE(label);
+        enter(label);
+        REQUIRE(view->getCurrentAction() == dim);
+        CHECK(dim->getText() == label);
+        enter("3,7");
+        REQUIRE(view->getViewPort()->getRelativeZero() == RS_Vector(3., 7.));
+
+        const int nextPoint = dim->getStatus();
+        enter("text");
+        REQUIRE(dim->getStatus() != nextPoint);
+        QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QApplication::sendEvent(QApplication::focusWindow(), &escape);
+        REQUIRE(view->getCurrentAction() == dim);
+        REQUIRE(dim->getStatus() == nextPoint);
+        CHECK(dim->getText() == label);
+        enter("@10,10");
+        CHECK(mdi->getGraphic()->count() == 0);
+        CHECK(view->getViewPort()->getRelativeZero() == RS_Vector(13., 17.));
+    }
+
+    SECTION("Cancel a dimension option before any points") {
+        const auto name = GENERATE("DimAligned", "DimAngular", "DimRadial", "DimDiametric", "DimOrdinate", "DimLinear", "DimBaseline", "DimContinue");
+        CAPTURE(name);
+        start(name);
+        auto* dim = dynamic_cast<RS_ActionDimension*>(view->getCurrentAction());
+        REQUIRE(dim);
+        const int initial = dim->getStatus();
+        enter(QString(name) == "DimLinear" ? "angle" : "text");
+        REQUIRE(dim->getStatus() != initial);
+        QKeyEvent escape(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QApplication::sendEvent(QApplication::focusWindow(), &escape);
+        REQUIRE(view->getCurrentAction() == dim);
+        CHECK(dim->getStatus() == initial);
+    }
+
+    SECTION("A clicked first point and a typed next point draw one segment") {
+        const bool interruptText = GENERATE(false, true);
+        const bool polyline = GENERATE(false, true);
+        const auto point = GENERATE("13,17", "@10,10");
+        CAPTURE(interruptText, polyline, point);
+        if (interruptText) {
+            promptForText();
+        }
+        start(polyline ? "DrawPolyline" : "DrawLine");
+        auto* action = view->getCurrentAction();
+        REQUIRE(action);
+        REQUIRE(action->rtti() == (polyline ? RS2::ActionDrawPolyline : RS2::ActionDrawLine));
+        RS_CoordinateEvent first(RS_Vector(3., 7.));
+        action->coordinateEvent(&first);
+        enter(point);
+        REQUIRE(mdi->getGraphic()->count() == 1);
+        const auto* entity = mdi->getGraphic()->lastEntity();
+        REQUIRE(entity);
+        CHECK(entity->rtti() == (polyline ? RS2::EntityPolyline : RS2::EntityLine));
+        CHECK(entity->getStartpoint() == RS_Vector(3., 7.));
+        CHECK(entity->getEndpoint() == RS_Vector(13., 17.));
+    }
 }
 
 TEST_CASE("Command remains visible after moving into a disabled dock area", "[.gui][dock-window]") {

@@ -1,70 +1,63 @@
 @echo off
 setlocal enabledelayedexpansion
 call set-windows-env.bat
-pushd ..
-rem Detect if MSVC environment is active (cl.exe available)
-where cl >nul 2>nul
-if %errorlevel% equ 0 (
-    echo Building with MSVC
-    set QMAKE_SPEC=
-    if "%PROCESSOR_ARCHITECTURE%"=="ARM64" (
-        echo Detected ARM64 environment - using win32-arm64-msvc spec
-        set QMAKE_SPEC=-spec win32-arm64-msvc
-        rem Assume Qt 6.x for ARM64 support; adjust if needed via environment or custom.nsh
-    ) else if "%PROCESSOR_ARCHITECTURE%"=="AMD64" (
-        echo Detected x64 environment
-        set QMAKE_SPEC=-spec win32-msvc
-    ) else (
-        echo Detected x86 environment
-        set QMAKE_SPEC=-spec win32-msvc
+pushd .. || exit /b 1
+rem Use the Qt kit's target, including when qmake is a cross-build wrapper.
+set "LC_SPEC="
+set "LC_QT_BINS="
+for /f "tokens=1,* delims=:" %%a in ('qmake -query') do (
+    if "%%a"=="QMAKE_XSPEC" set "LC_SPEC=%%b"
+    if "%%a"=="QT_INSTALL_BINS" set "LC_QT_BINS=%%b"
+)
+if not defined LC_SPEC goto :buildFailed
+if not defined LC_QT_BINS goto :buildFailed
+call qmake librecad.pro -r CONFIG+=release || goto :buildFailed
+if /I "%LC_SPEC:~-5%"=="-msvc" (
+    if /I not "%~1"=="NoClean" (
+        nmake clean || goto :buildFailed
     )
-    qmake.exe librecad.pro -r CONFIG+=release %QMAKE_SPEC%
-    if not _%1==_NoClean (
-        nmake clean
+    nmake release || goto :buildFailed
+) else if /I "%LC_SPEC:~-4%"=="-g++" (
+    if /I not "%~1"=="NoClean" (
+        mingw32-make.exe clean || goto :buildFailed
     )
-    nmake release
+    mingw32-make.exe release -j4 || goto :buildFailed
 ) else (
-    echo Building with MinGW
-    rem MinGW ARM64 support is experimental/non-standard; fallback to x86
-    if "%PROCESSOR_ARCHITECTURE%"=="ARM64" (
-        echo Warning: MinGW ARM64 not supported - falling back to x86 build
-    )
-    qmake.exe librecad.pro -r -spec win32-g++
-    if not _%1==_NoClean (
-        mingw32-make.exe clean
-    )
-    mingw32-make.exe release -j4
+    echo [ERROR] Unsupported Qt target %LC_SPEC%.
+    goto :buildFailed
 )
-if NOT exist windows\LibreCAD.exe (
-    echo "Building windows\LibreCAD.exe failed!"
-    popd
-    exit /b 1
-)
-rem The runtime libraries and the installer have to match the program that was
-rem built, and the machine that builds it does not say what that is: 64-bit
-rem Windows also builds programs for x86 and for ARM64. So ask the program.
+
+rem Both executables and the shared Qt runtime must match before deployment.
+rem Static Qt kits have no Qt6Core.dll.
+set "LC_QT_CORE="
+if exist "%LC_QT_BINS%\Qt6Core.dll" set LC_QT_CORE="%LC_QT_BINS%\Qt6Core.dll"
 set "LC_EXE_ARCH="
-for /f "usebackq delims=" %%a in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\exe-arch.ps1" "windows\LibreCAD.exe"`) do set "LC_EXE_ARCH=%%a"
-if not defined LC_EXE_ARCH (
-    echo [ERROR] Could not tell which architecture windows\LibreCAD.exe is built for.
-    popd
-    exit /b 1
+for %%f in ("windows\LibreCAD.exe" "windows\LibreCADOffsetWorker.exe" %LC_QT_CORE%) do (
+    set "LC_FILE_ARCH="
+    for /f "usebackq delims=" %%a in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\exe-arch.ps1" "%%~f"`) do set "LC_FILE_ARCH=%%a"
+    if not defined LC_FILE_ARCH (
+        echo [ERROR] Missing or invalid executable %%f.
+        goto :buildFailed
+    )
+    if not defined LC_EXE_ARCH set "LC_EXE_ARCH=!LC_FILE_ARCH!"
+    if /I not "!LC_FILE_ARCH!"=="!LC_EXE_ARCH!" (
+        echo [ERROR] %%f is !LC_FILE_ARCH!, expected !LC_EXE_ARCH!.
+        goto :buildFailed
+    )
 )
-echo [INFO] windows\LibreCAD.exe is built for %LC_EXE_ARCH%
+echo [INFO] LibreCAD and LibreCADOffsetWorker are built for %LC_EXE_ARCH%.
 rem LC_ARCH says what the build is expected to be.
 if defined LC_ARCH if /I not "%LC_ARCH%"=="%LC_EXE_ARCH%" (
     echo [ERROR] LC_ARCH is "%LC_ARCH%", but windows\LibreCAD.exe is built for %LC_EXE_ARCH%.
-    popd
-    exit /b 1
+    goto :buildFailed
 )
 echo windeployqt: deploying from %CD%
-windeployqt6.exe --release --compiler-runtime windows\LibreCAD.exe
+windeployqt6.exe --release --compiler-runtime windows\LibreCAD.exe || goto :buildFailed
 rem Copy MSVC runtime DLLs (VCRUNTIME140_1.dll, MSVCP140*.dll, ...) into windows\
 rem so the NSIS installer is self-contained. windeployqt --compiler-runtime on
 rem Qt 6 only copies vc_redist.<arch>.exe (when present), not the DLLs.
 rem Skip silently for non-MSVC builds where vswhere/VC143.CRT won't be available.
-where cl >nul 2>nul
-if %errorlevel% equ 0 (
+if /I "%LC_SPEC:~-5%"=="-msvc" (
     echo Copying MSVC runtime DLLs for %LC_EXE_ARCH% into windows\
     powershell.exe -ExecutionPolicy Bypass -File "%~dp0copy-vc-runtime.ps1" -Architecture %LC_EXE_ARCH% -Destination "%CD%\windows"
     if errorlevel 1 (
@@ -144,5 +137,10 @@ if /I "!LC_EXE_ARCH!"=="AMD64" (
 rem Pass the extracted SCMREVISION to NSIS
 echo "SCMREVISION=%SCMREVISION%"
 set NSIS_FLAGS=!NSIS_FLAGS! /DSCMREVISION="!SCMREVISION!" /DVIProductVersion="!VIProductVersion!"
-makensis.exe !NSIS_FLAGS! %LC_NSIS_FILE%
+makensis.exe !NSIS_FLAGS! %LC_NSIS_FILE% || goto :buildFailed
 popd
+exit /b 0
+
+:buildFailed
+popd
+exit /b 1

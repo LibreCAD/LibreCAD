@@ -164,7 +164,7 @@ void RS_ActionDimAngular::onMouseLeftButtonRelease(const int status, const LC_Mo
 
 void RS_ActionDimAngular::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
     deletePreview();
-    initPrevious(status);
+    init(status == SetText ? m_lastStatus : status - 1);
 }
 
 void RS_ActionDimAngular::onCoordinateEvent(const int status, [[maybe_unused]] bool isZero, const RS_Vector &pos) {
@@ -188,13 +188,11 @@ bool RS_ActionDimAngular::doProcessCommand(int status, const QString &command) {
     if (SetText == status) {
         setText( command);
         updateOptions();
-        enableCoordinateInput();
         setStatus( m_lastStatus);
         accept = true;
     }
     else if (checkCommand( "text", command)) { // command: text
         m_lastStatus = static_cast<Status>(status);
-        disableCoordinateInput();
         setStatus( SetText);
         accept = true;
     }

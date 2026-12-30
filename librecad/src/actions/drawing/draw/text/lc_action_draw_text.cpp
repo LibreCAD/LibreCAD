@@ -212,7 +212,6 @@ bool LC_ActionDrawText::doProcessCommand(const int status, const QString& comman
         case SetPos: {
             if (checkCommand("text", command)) {
                 deletePreview();
-                disableCoordinateInput();
                 setStatus(SetText);
                 accept = true;
             }
@@ -221,7 +220,6 @@ bool LC_ActionDrawText::doProcessCommand(const int status, const QString& comman
         case SetText: {
             setText(command);
             updateOptions();
-            enableCoordinateInput();
             setStatus(SetPos);
             accept = true;
             break;

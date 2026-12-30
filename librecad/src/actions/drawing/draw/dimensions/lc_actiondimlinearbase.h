@@ -46,6 +46,7 @@ protected:
     };
 
     ActionMode m_actionMode = NORMAL;
+    Status m_lastStatus = SetExtPoint1; // Step to resume after entering or canceling text or angle.
 
     bool m_alternateDimDirection = false;
 
@@ -70,6 +71,7 @@ protected:
     void onMouseRightButtonRelease(int status, const LC_MouseEvent* e) override;
     void onMouseMoveEvent(int status, const LC_MouseEvent* e) override;
     bool isInVisualSnapStatus(int status) override;
+    bool isExpectingText() const override { return getStatus() == SetText; }
     void onCoordinateEvent(int status, bool isZero, const RS_Vector& pos) override;
     void updateActionPrompt() override;
     RS_Entity* doTriggerCreateEntity() override;
