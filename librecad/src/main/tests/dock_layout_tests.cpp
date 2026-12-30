@@ -898,10 +898,14 @@ private slots:
         window->showMaximized();
         settle();
         const QSize available = qApp->primaryScreen()->availableGeometry().size();
+        QVERIFY(window->isMaximized());
+        QVERIFY(!window->windowResizeIdle.isActive());
         QVERIFY(window->width() <= available.width());
         QVERIFY(window->height() <= available.height());
         QVERIFY(window->mdiAreaCAD->width() >= qMin(480, qMax(200, window->width() - 100)));
         QVERIFY(window->mdiAreaCAD->height() >= qMin(320, qMax(160, window->height() - 100)));
+        QVERIFY(window->layout()->totalMinimumSize().width() <= window->width());
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
     }
 
     void oversizedRestoredGeometryFitsScreen()
@@ -1077,6 +1081,7 @@ private slots:
             QTest::qWait(20);
         }
         settle();
+        QVERIFY(!window->windowResizeIdle.isActive());
         QVERIFY(available.contains(window->frameGeometry()));
         assertStatusBarAtBottom();
 
@@ -1089,8 +1094,33 @@ private slots:
             QTest::qWait(20);
         }
         settle();
+        QVERIFY(!window->windowResizeIdle.isActive());
         QVERIFY(available.contains(window->frameGeometry()));
         assertStatusBarAtBottom();
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
+    }
+
+    void firstRunMaximizeFitsDuringContinuedResizes()
+    {
+        QSettings().setValue("Startup/FirstLoad", true);
+        instance->reset(new QC_ApplicationWindow);
+        window = instance->get();
+        window->prepareWindowForShow();
+        window->showMaximized();
+        QTest::qWait(20);
+        // Font and layout work can keep delivering resize events after maximize.
+        // Dock fitting still has to finish while those events continue.
+        for (int i = 0; i < 10; ++i) {
+            QResizeEvent event(window->size(), window->size());
+            QApplication::sendEvent(window, &event);
+            QTest::qWait(50);
+        }
+        QVERIFY(window->isMaximized());
+        QVERIFY(window->mdiAreaCAD->width() >= qMin(480, qMax(200, window->width() - 100)));
+        QVERIFY(window->mdiAreaCAD->height() >= qMin(320, qMax(160, window->height() - 100)));
+        QVERIFY(window->layout()->totalMinimumSize().width() <= window->width());
+        QVERIFY(window->layout()->totalMinimumSize().height() <= window->height());
+        QVERIFY(!window->windowResizeIdle.isActive());
     }
 };
 
