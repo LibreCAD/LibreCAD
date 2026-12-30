@@ -603,7 +603,7 @@ struct LC_OffsetCreationSources::Data {
         auto* a = dynamic_cast<RS_EntityContainer*>(&actual); auto* b = dynamic_cast<RS_EntityContainer*>(&copy);
         if (!a || !b) return;
         if (a->count() != b->count()) throw std::runtime_error("Offset source clone membership changed");
-        for (int i = 0; i < a->count(); ++i) bind(*a->entityAt(i), *b->entityAt(i));
+        for (std::size_t i = 0; i < a->count(); ++i) bind(*a->entityAt(static_cast<int>(i)), *b->entityAt(static_cast<int>(i)));
     }
 };
 
@@ -743,7 +743,7 @@ bool LC_OffsetCreationSources::matchesImpl(const RS_Document& document, const RS
         if (node.owner) {
             const auto& container = static_cast<const RS_EntityContainer&>(entity);
             if (!container.isOwner() || container.count() != node.children.size()) return false;
-            for (int i = 0; i < container.count(); ++i) if (container.entityAt(i) != node.children[i]) return false;
+            for (std::size_t i = 0; i < container.count(); ++i) if (container.entityAt(static_cast<int>(i)) != node.children[i]) return false;
         }
     }
     return true;

@@ -751,7 +751,7 @@ bool productionRebase(const LC_OffsetRebaseOutcome& a, ProductionScan& scan,
     }
     return true;
 }
-bool nativeForCopy(const ProductionScan& scan, const Produced& d, const Req::Produce& op, std::size_t copy) {
+bool nativeForCopy(const ProductionScan& scan, const Req::Produce& op, std::size_t copy) {
     if (!op.asOffsetCurve || op.preview || !op.context.topLevel) return false;
     if (op.source.index() == 0) return !scan.plain[copy];
     return op.context.nativeSource && scan.adopted[copy];
@@ -826,7 +826,7 @@ bool produced(const Produced& d, const Req::Produce& op, const ReuseAdmission* r
         while (i >= end && ordinal + 1 < d.copyOutputCounts.size()) end += scan.copies[++ordinal];
         const auto& item = d.outputs[i];
         if ((op.producesPolylines() || op.areaCircle()) && !std::holds_alternative<LC_OffsetSourceGeometry>(item)) return false;
-        const bool nativeExpected = nativeForCopy(scan, d, op, ordinal);
+        const bool nativeExpected = nativeForCopy(scan, op, ordinal);
         Counts c;
         if (const auto* line = std::get_if<Req::Segment>(&item)) {
             if (op.mode == LC_OffsetMode::Area || nativeExpected ||
@@ -886,7 +886,7 @@ bool readProduced(const QCborValue& v, Produced& d, const Req::Produce& op, bool
         std::size_t type;
         Counts c;
         std::size_t minimumDeep = kOffsetDeepEntitiesPerOutputSpline - 1;
-        const bool nativeExpected = nativeForCopy(scan, d, op, ordinal);
+        const bool nativeExpected = nativeForCopy(scan, op, ordinal);
         if (!array(item, 2, output) || !read(output.at(0), type) ||
             ((op.producesPolylines() || op.areaCircle()) && type != 3)) return false;
         if (type == 0) {
@@ -1037,8 +1037,7 @@ struct TrimContext {
     std::optional<Req::Segment> lineCutter;
 };
 TrimContext trimContext(const Req::Request& r, std::size_t roots) {
-    TrimContext c{trimLimits(r)};
-    c.rootCount = roots;
+    TrimContext c{trimLimits(r), 0, 0, roots, false, false, Counts{}, nullptr, std::nullopt};
     const RS_SplineData* data;
     const Req::Cutter* cutter;
     if (r.operation.index() == 2) {

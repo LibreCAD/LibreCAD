@@ -114,7 +114,7 @@ Message decode(const QByteArray& payload, const Limits& limits) {
     if (payload.isEmpty() || payload.size() > limits.frameBytes) {
         result.error = Error::FrameLength; return result;
     }
-    Scan scan{limits, &payload};
+    Scan scan{limits, &payload, 0, Work{}, Error::None};
     scan.work.payloadBytes = payload.size();
     if (quint8(static_cast<unsigned char>(payload.at(0))) >> 5 != 4) result.error = Error::UnsupportedType;
     else if (!scan.read(1)) result.error = scan.error;
@@ -134,13 +134,13 @@ QByteArray encode(const QCborArray& fields, Error* error, const Limits& limits) 
     QByteArray frame;
     if (!valid(limits)) failure = Error::InvalidLimits;
     else {
-        Scan scan{limits};
+        Scan scan{limits, nullptr, 0, Work{}, Error::None};
         if (!scan.value(QCborValue(fields), 1)) failure = scan.error;
         else {
             const auto payload = QCborValue(fields).toCbor();
             if (payload.isEmpty() || payload.size() > limits.frameBytes) failure = Error::FrameLength;
             else {
-                Scan encoded{limits, &payload};
+                Scan encoded{limits, &payload, 0, Work{}, Error::None};
                 if (quint8(static_cast<unsigned char>(payload.at(0))) >> 5 != 4) failure = Error::InvalidCbor;
                 else if (!encoded.read(1)) failure = encoded.error;
                 else if (encoded.offset != payload.size()) failure = Error::InvalidCbor;
