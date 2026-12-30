@@ -25,12 +25,13 @@ done
 timeout 60 "$APPDIR/AppRun" --help
 
 # AppRun uses ARGV0 to select an alternate entry point in the disposable copy.
+worker_rpath=$(patchelf --print-rpath "$bin/LibreCADOffsetWorker")
 run_test() {
     local client=$1 filter=$2 report="$scratch/$1.log"
     install -m 755 "unix/$client" "$bin/$client"
-    patchelf --set-rpath "$(patchelf --print-rpath "$bin/LibreCADOffsetWorker")" "$bin/$client"
+    patchelf --set-rpath "$worker_rpath" "$bin/$client"
     ARGV0="$client.AppImage" timeout 180 "$APPDIR/AppRun" "$filter" \
-        --reporter compact --out "$report" || { cat "$report" >&2; exit 1; }
+        --warn NoAssertions --reporter compact --out "$report" || { cat "$report" >&2; exit 1; }
     # A launcher falling back to the GUI cannot produce the Catch2 report.
     test -s "$report"
     cat "$report"

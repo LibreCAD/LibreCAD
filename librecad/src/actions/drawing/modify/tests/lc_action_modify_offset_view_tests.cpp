@@ -222,6 +222,7 @@ TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset
     source->setClosed(true);
     source->setWeight(4, weight);
     selectForOffset(source);
+    const auto original = RS_Spline::geometryFingerprint(source->getData());
     action->setDistanceFixed(true);
     action->setDistance(.25);
     action->setOffsetMode(LC_OffsetMode::Area);
@@ -246,12 +247,21 @@ TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset
     REQUIRE(action->m_preview->count() == 1);
     const auto* preview = action->m_preview->firstEntity();
     REQUIRE(preview->rtti() == RS2::EntitySpline);
-    CHECK(preview->getMin().x == Catch::Approx(expected).margin(1e-7));
+    CHECK(std::abs(preview->getMin().x - expected) < 1e-7);
+    // Area output is a clamped spline whose two endpoints must coincide.
+    const auto start = preview->getStartpoint();
+    const auto end = preview->getEndpoint();
+    REQUIRE(start.valid);
+    REQUIRE(end.valid);
+    CHECK(start.distanceTo(end) < 1e-8);
     CHECK(sample() != before);
     action->deletePreviewAndHighlights();
     view->redraw(RS2::RedrawAll, true);
     CHECK(sample() == before);
-    CHECK(graphic->count() == 1);
+    REQUIRE(graphic->count() == 1);
+    REQUIRE(graphic->firstEntity() == source);
+    CHECK_FALSE(source->isDeleted());
+    CHECK(RS_Spline::geometryFingerprint(source->getData()) == original);
     CHECK(graphic->countUndoCycles() == 0);
 }
 
