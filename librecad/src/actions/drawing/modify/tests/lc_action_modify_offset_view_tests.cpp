@@ -207,8 +207,8 @@ TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset
     const double weight = GENERATE(1., .875);
     const bool inward = GENERATE(true, false);
     CAPTURE(weight, inward);
-    view->loadSettings();
     graphic->setGridOn(false);
+    view->loadSettings(); // The renderer caches the grid setting.
     view->setAntialiasing(false);
     view->move(4000, 4000); // Keep the offscreen cursor away from the view.
     view->show();
@@ -239,9 +239,10 @@ TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset
                           qRound((viewport->toGuiY(0.) - 8) * scale), qRound(4 * scale), qRound(16 * scale));
     };
     view->redraw(RS2::RedrawAll, true);
-    const QImage before = sample();
     sendMouse(QEvent::MouseMove, {inward ? 1. : 12., 1.}, Qt::NoButton, Qt::NoButton);
     REQUIRE(action->isPreparing());
+    // Keep the same cursor and drawing layers. The event loop below delivers the preview.
+    const QImage before = sample();
     lc::test::awaitCreation(*action);
     CHECK(LC_OffsetCreationActionTestAccess::requests(*action) == 1);
     REQUIRE(action->m_preview->count() == 1);
@@ -256,7 +257,7 @@ TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset
     CHECK(start.distanceTo(end) < 1e-8);
     CHECK(sample() != before);
     action->deletePreviewAndHighlights();
-    view->redraw(RS2::RedrawAll, true);
+    view->redraw(RS2::RedrawOverlay, true);
     CHECK(sample() == before);
     REQUIRE(graphic->count() == 1);
     REQUIRE(graphic->firstEntity() == source);
