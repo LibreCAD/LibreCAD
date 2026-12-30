@@ -159,6 +159,31 @@ const LC_LineType *changedLineTypeDefinition(const RS_Graphic *graphic,
   return nullptr;
 }
 
+// Retain the no-view defaults if the widget has not been laid out yet.
+void setActiveViewGeometry(DRW_Vport &vp, const RS_GraphicView &view) {
+  const auto *viewport = view.getViewPort();
+  const double width = view.getWidth();
+  const double height = view.getHeight();
+  if (!viewport || width <= 0.0 || height <= 0.0)
+    return;
+
+  const RS_Vector scale = viewport->getFactor();
+  if (!std::isfinite(scale.x) || !std::isfinite(scale.y) ||
+      scale.x <= 0.0 || scale.y <= 0.0)
+    return;
+
+  const double viewHeight = height / scale.y;
+  const double x = (width - viewport->getOffsetX()) / scale.x / 2.0;
+  const double y = (height - viewport->getOffsetY()) / scale.y / 2.0;
+  if (!std::isfinite(viewHeight) || !std::isfinite(x) || !std::isfinite(y))
+    return;
+
+  vp.height = viewHeight;
+  vp.ratio = width / height;
+  vp.center.x = x;
+  vp.center.y = y;
+}
+
 } // namespace
 
 void RS_FilterDXFRW::writeLType(const UTF8STRING &lTypeName,
@@ -862,15 +887,8 @@ void RS_FilterDXFRW::writeVports() {
     vp.gridBehavior = 7; // auto
     vp.gridSpacing.y = 10;
   }
-  RS_GraphicView *gv = m_graphic->getGraphicView();
-  if (gv) {
-    LC_GraphicViewport *viewport = gv->getViewPort();
-    RS_Vector fac = viewport->getFactor();
-    vp.height = gv->getHeight() / fac.y;
-    vp.ratio = (double)gv->getWidth() / (double)gv->getHeight();
-    vp.center.x = (gv->getWidth() - viewport->getOffsetX()) / (fac.x * 2.0);
-    vp.center.y = (gv->getHeight() - viewport->getOffsetY()) / (fac.y * 2.0);
-  }
+  if (const auto *view = m_graphic->getGraphicView())
+    setActiveViewGeometry(vp, *view);
   const auto &metadata = m_graphic->dwgAdvancedMetadata();
   if (const auto *activeVport = metadata.findVportTableEntryByName(vp.name)) {
     const bool hasUnsupportedAppData =
