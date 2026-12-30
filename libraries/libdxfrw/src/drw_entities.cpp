@@ -10929,12 +10929,20 @@ bool DRW_Text::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
     case 71:
         textgen = reader->getInt32();
         break;
-    case 72:
-        alignH = (HAlign)reader->getInt32();
+    case 72: {
+        int value = 0;
+        if (!readDxfIntInRange(reader, HLeft, HFit, value))
+            return false;
+        alignH = static_cast<HAlign>(value);
         break;
-    case 73:
-        alignV = (VAlign)reader->getInt32();
+    }
+    case 73: {
+        int value = 0;
+        if (!readDxfIntInRange(reader, VBaseLine, VTop, value))
+            return false;
+        alignV = static_cast<VAlign>(value);
         break;
+    }
     case 1:
         text = reader->getUtf8String();
         break;
@@ -12545,11 +12553,15 @@ bool DRW_Attrib::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
         // alignment from AcDbText (which is code 73 in TEXT but 74 in ATTRIB).
         m_fieldLength = reader->getInt32();
         break;
-    case 74:
+    case 74: {
         // AcDbAttribute vertical alignment (code 74); TEXT uses code 73 for
         // this but ATTRIB moves it here to free code 73 for field length.
-        alignV = (VAlign)reader->getInt32();
+        int value = 0;
+        if (!readDxfIntInRange(reader, VBaseLine, VTop, value))
+            return false;
+        alignV = static_cast<VAlign>(value);
         break;
+    }
     case 280:
         // Lock position flag (R2010+ DXF group code)
         lockPosition = reader->getInt32() != 0;
