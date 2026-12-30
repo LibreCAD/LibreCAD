@@ -101,7 +101,8 @@ void QG_ActionHandler::promoteCommandIfNeeded(const RS2::ActionType id) const {
  */
 std::shared_ptr<RS_ActionInterface> QG_ActionHandler::setCurrentAction(const RS2::ActionType id, void* data) const {
     RS_DEBUG->print("QG_ActionHandler::setCurrentAction()");
-    RS_DEBUG->print("QC_ActionHandler::setCurrentAction: view = %p, document = %p", m_view, m_document);
+    RS_DEBUG->print("QC_ActionHandler::setCurrentAction: view = %p, document = %p",
+                    static_cast<const void*>(m_view), static_cast<const void*>(m_document));
 
     // only global options are allowed without a document:
     if (m_view == nullptr || m_document == nullptr) {
