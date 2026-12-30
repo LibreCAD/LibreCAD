@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Windows qmake
+
+# The regular Windows package jobs use CMake. Keep the full qmake link
+# opt-in, except when a pull request changes this check itself.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/windows-qmake.yml'
+      - 'CI/test-snap-worker.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-qmake-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Windows qmake x64
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jurplel/install-qt-action@v4.5.0
+        env:
+          AQT_CONFIG: ${{ github.workspace }}/.github/aqt-windows.ini
+        with:
+          version: '6.9.*'
+          host: windows
+          arch: win64_msvc2022_64
+          target: desktop
+
+      - name: Install Boost headers and the worker test dependency
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o boost.7z https://archives.boost.io/release/1.87.0/source/boost_1_87_0.7z
+          echo 'db6b7d77a2286ebe79d4aa7252c08b051d271fd8b013b6b18bc7a966552c1139  boost.7z' | sha256sum -c -
+          7z x -y -bso0 boost.7z 'boost_1_87_0/boost/*'
+          test -f boost_1_87_0/boost/version.hpp
+          python -m pip install --only-binary=:all: cbor2==6.3.0
+
+      - name: Build the shared library, worker and GUI
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do set "VSPATH=%%i"
+          if not defined VSPATH exit /b 1
+          call "%VSPATH%\VC\Auxiliary\Build\vcvarsall.bat" x64 || exit /b 1
+          set "BOOST_DIR=%CD%\boost_1_87_0"
+          call qmake -r librecad.pro CONFIG+=release DISABLE_POSTSCRIPT=true "QMAKE_CXXFLAGS+=/MP" || exit /b 1
+          nmake /NOLOGO sub-librecad-release_ordered || exit /b 1
+          if not exist generated\release\librecad_lib\librecad_lib.lib exit /b 1
+
+      - name: Check the native pair and exercise a closed Area offset
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_FORCE_STDERR_LOGGING: '1'
+        run: |
+          foreach ($exe in 'LibreCAD.exe', 'LibreCADOffsetWorker.exe') {
+            if ((& .\scripts\exe-arch.ps1 "windows\$exe") -ne 'AMD64') { throw "Wrong architecture for $exe" }
+          }
+          python CI/test-snap-worker.py --worker windows/LibreCADOffsetWorker.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # LibreCAD is a GUI executable. Wait for it and capture Qt's stderr explicitly.
+          $log = Join-Path $env:RUNNER_TEMP 'qmake-help.txt'
+          $app = Start-Process -FilePath .\windows\LibreCAD.exe -ArgumentList '--help' `
+            -NoNewWindow -Wait -PassThru -RedirectStandardError $log
+          Get-Content -LiteralPath $log
+          if ($app.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'Usage: librecad' -Quiet)) {
+            throw "LibreCAD --help failed with exit code $($app.ExitCode)"
+          }
