@@ -163,12 +163,6 @@ namespace {
         return lc;
     }
 
-    /** Overload with no vertex map and no eps (legacy LoopSorter ctor). */
-    LC_LoopUtils::LC_Loops buildLoops(const RS_EntityContainer* cont,
-                                      const std::vector<std::unique_ptr<RS_EntityContainer>>& allLoops) {
-        return buildLoops(cont, allLoops, nullptr, 0.0);
-    }
-
 // Returns true if the entity forms a closed loop by itself (circle, full ellipse,
 // full-circle arc, closed spline, or zero-length line).
 //

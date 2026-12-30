@@ -1093,7 +1093,7 @@ private:
         if (atFreeEnd(p.segment, point) || atFreeEnd(q.segment, point)) {
             kind = LC_ParametricIntersection::Kind::Endpoint;
         }
-        Found f{{p.branch, t, q.branch, u, point, kind}, q.branch, reachLo, reachHi, distance};
+        Found f{{p.branch, t, q.branch, u, point, kind, {}, {}, {}}, q.branch, reachLo, reachHi, distance};
         LC_ParametricIntersection& x = f.x;
         if (std::make_pair(x.branchB, x.parameterB) < std::make_pair(x.branchA, x.parameterA)) {
             std::swap(x.branchA, x.branchB);

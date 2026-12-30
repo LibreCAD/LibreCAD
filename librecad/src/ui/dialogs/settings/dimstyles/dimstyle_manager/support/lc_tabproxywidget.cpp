@@ -45,7 +45,7 @@ void LC_TabProxyWidget::setTargetWidget(QWidget* targetWidget) {
                                                                    : nullptr;
             if ((proxiesForTargetWidget == nullptr) || (proxiesForTargetWidget->isEmpty())) {
                 // fixme - sand - well, that's ugly enought... yet if we are here - this a severe developer's bug, so let it be for now...
-                printf("LC_TabProxyWidget::setTargetWidget(NULL):  can't proxies-table for target widget %p is %s!\n", targetWidget,
+                printf("LC_TabProxyWidget::setTargetWidget(NULL):  can't proxies-table for target widget %p is %s!\n", static_cast<const void*>(targetWidget),
                        (proxiesForTargetWidget != nullptr) ? "empty" : "missing");
             }
             Q_ASSERT(proxiesForTargetWidget != nullptr && !proxiesForTargetWidget->isEmpty());
