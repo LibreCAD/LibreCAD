@@ -357,7 +357,9 @@ std::unique_ptr<RS_Dimension> RS_DimAligned::cloneRetainedTranslatedCommon(
                 clone=static_cast<const RS_MText*>(child)->cloneWithOwnedGlyphSourcesTranslated(offset,bound,glyphBudget);
             } else {
                 clone.reset(child->clone());
-                if (!clone || typeid(*clone)!=type) return {};
+                if (!clone) return {};
+                const auto& clonedEntity = *clone;
+                if (typeid(clonedEntity) != type) return {};
                 if (type==typeid(RS_Line)) {
                     if (!clone->getMin().valid || !clone->getMax().valid) return {};
                     auto& line=static_cast<RS_Line&>(*clone);

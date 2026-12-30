@@ -164,7 +164,7 @@ namespace {
     }
 
     /** Overload with no vertex map and no eps (legacy LoopSorter ctor). */
-    LC_LoopUtils::LC_Loops buildLoops(const RS_EntityContainer* cont,
+    [[maybe_unused]] LC_LoopUtils::LC_Loops buildLoops(const RS_EntityContainer* cont,
                                       const std::vector<std::unique_ptr<RS_EntityContainer>>& allLoops) {
         return buildLoops(cont, allLoops, nullptr, 0.0);
     }

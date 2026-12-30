@@ -263,7 +263,7 @@ void LC_ActionOffsetCurveUpdateSource::trigger() {
         m_report = {};
         m_report.sourceRefusal = tr("The editable document or view has changed.");
         for (const auto& target : std::as_const(m_targets)) {
-            m_report.outcomes.append({target.id, std::nullopt, m_report.sourceRefusal});
+            m_report.outcomes.append({target.id, std::nullopt, m_report.sourceRefusal, std::nullopt, false});
             ++m_report.refused;
         }
         publishReport();
@@ -695,7 +695,7 @@ bool LC_ActionOffsetCurveUpdateSource::doTriggerModifications(LC_DocumentModific
                 ++m_report.unchanged;
             } else {
                 staged.push_back({original, target.id, std::move(clone), std::move(snapshot),
-                    m_report.outcomes.size()});
+                    m_report.outcomes.size(), false, {}});
                 ++m_report.updated;
             }
             m_report.outcomes.append(std::move(outcome));
