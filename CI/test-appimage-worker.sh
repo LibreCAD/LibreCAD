@@ -16,17 +16,26 @@ for plugin in unix/plugins/*/*.so; do
     # A Qt 6.4 plugin built without its sources still produces a .so.
     nm -D --defined-only "$APPDIR/lib/librecad/${plugin##*/}" | grep ' qt_plugin_instance$'
 done
-test -s "$APPDIR/share/librecad/qm/librecad_de.qm"
-test -s "$APPDIR/share/librecad/qm/plugins_de.qm"
+for ts in librecad/ts/librecad_*.ts plugins/ts/plugins_*.ts; do
+    catalog=${ts##*/}
+    catalog=${catalog%.ts}.qm
+    test -s "unix/$catalog"
+    cmp "unix/$catalog" "$APPDIR/share/librecad/qm/$catalog"
+done
 timeout 60 "$APPDIR/AppRun" --help
 
-# AppRun uses ARGV0 to select an alternate entry point. Give the test the
-# same library search path as the deployed binaries in the disposable copy.
-client=librecad_appimage_worker_tests
-install -m 755 "unix/$client" "$bin/$client"
-patchelf --set-rpath "$(patchelf --print-rpath "$bin/LibreCADOffsetWorker")" "$bin/$client"
-ARGV0="$client.AppImage" timeout 180 "$APPDIR/AppRun" '[worker-client][area][closed]' \
-    --reporter compact --out "$scratch/result" || { cat "$scratch/result" >&2; exit 1; }
-# A launcher falling back to the GUI cannot produce the Catch2 report.
-test -s "$scratch/result"
-cat "$scratch/result"
+# AppRun uses ARGV0 to select an alternate entry point in the disposable copy.
+worker_rpath=$(patchelf --print-rpath "$bin/LibreCADOffsetWorker")
+run_test() {
+    local client=$1 filter=$2 report="$scratch/$1.log"
+    install -m 755 "unix/$client" "$bin/$client"
+    patchelf --set-rpath "$worker_rpath" "$bin/$client"
+    ARGV0="$client.AppImage" timeout 180 "$APPDIR/AppRun" "$filter" \
+        --warn NoAssertions --reporter compact --out "$report" || { cat "$report" >&2; exit 1; }
+    # A launcher falling back to the GUI cannot produce the Catch2 report.
+    test -s "$report"
+    cat "$report"
+}
+
+run_test librecad_appimage_worker_tests '[worker-client][area][closed]'
+run_test librecad_appimage_view_tests '[curve-offset][action][preview][area]'

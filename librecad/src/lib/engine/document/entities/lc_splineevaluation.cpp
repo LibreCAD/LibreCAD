@@ -423,7 +423,12 @@ bool RS_Spline::tryBoundJetImpl(const double a, const double b, LC_CurveJetBound
     const LC_Interval w = normalizeWeights
                               ? inputWeight / LC_Interval::point(weightScale)
                               : inputWeight;
-    result = {ax / w, ay / w, ax1 / w, ay1 / w, ax2 / w, ay2 / w, {}, {}};
+    result.x = ax / w;
+    result.y = ay / w;
+    result.dx = ax1 / w;
+    result.dy = ay1 / w;
+    result.ddx = ax2 / w;
+    result.ddy = ay2 / w;
     result.dddx = ax3 / w;
     result.dddy = ay3 / w;
     if (products) {

@@ -2822,8 +2822,7 @@ if (BUILD_TESTS)
     # A Catch2 listener that gives each test process a settings store of its own
     # (see librecad/src/test/lc_testsettingsisolation.h). It registers itself
     # through a static object, so every test executable that links the
-    # application library lists this file among its sources rather than
-    # reaching it through an archive.
+    # application library needs the object linked directly.
     set(LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE
         librecad/src/test/lc_testsettingsisolation.cpp)
 
@@ -3737,6 +3736,15 @@ if (BUILD_TESTS)
     add_dependencies(librecad_dxf_fast_tests librecad_offset_test_helper)
     add_dependencies(librecad_dwg_fast_tests librecad_offset_test_helper)
 
+    # Compile the two initializers once for the focused tests. Include both
+    # objects directly so the linker cannot skip an unreferenced listener.
+    add_library(librecad_micro_test_isolation OBJECT EXCLUDE_FROM_ALL
+        ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
+        ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE})
+    set_target_properties(librecad_micro_test_isolation PROPERTIES
+        AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(librecad_micro_test_isolation PRIVATE Qt6::Core Catch2::Catch2)
+
     # Build one LibreCAD-linked test translation unit at a time for the
     # incremental loop. The grouped DWG/DXF targets remain useful for family
     # checkpoints, but a focused source edit should not recompile its sibling
@@ -3744,8 +3752,7 @@ if (BUILD_TESTS)
     function(add_librecad_filter_micro_test target source)
         add_executable(${target}
             EXCLUDE_FROM_ALL
-            ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
-            ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
+            $<TARGET_OBJECTS:librecad_micro_test_isolation>
             "${source}"
         )
         set_target_properties(${target} PROPERTIES
@@ -3952,8 +3959,13 @@ if (BUILD_TESTS)
         LIBRECAD_OFFSET_HELPER_PATH="$<TARGET_FILE:librecad_offset_worker>")
     add_dependencies(librecad_offset_worker_process_tests librecad_offset_worker)
 
-    # AppRun exercises the closed Area case in the first file. Only the
-    # full client suite needs the six additional translation units below.
+    # AppRun needs a separate QApplication for the view. The worker client
+    # suite creates a QCoreApplication and runs in its own process.
+    add_librecad_filter_micro_test(librecad_appimage_view_tests
+        librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp)
+    add_dependencies(librecad_appimage_view_tests librecad_offset_test_helper)
+
+    # Only the full client suite needs the six additional translation units below.
     foreach(client IN ITEMS librecad_appimage_worker_tests librecad_offset_worker_client_tests)
         add_librecad_filter_micro_test(${client}
             librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
@@ -3961,6 +3973,7 @@ if (BUILD_TESTS)
             RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
         add_dependencies(${client} librecad_offset_worker)
     endforeach()
+    add_dependencies(librecad_appimage_worker_tests librecad_appimage_view_tests)
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_precision_tests.cpp
@@ -4299,7 +4312,8 @@ if (BUILD_TESTS)
     # The shortcut test loads the built Chinese catalogs, as in librecad_tests.
     target_compile_definitions(librecad_dock_layout_tests PRIVATE
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
-    add_dependencies(librecad_dock_layout_tests librecad_test_translations)
+    # The staged import tests launch the real worker beside the test binary.
+    add_dependencies(librecad_dock_layout_tests librecad_test_translations librecad_offset_test_helper)
     # lc_docklayout_tests.cpp includes qg_activelayername.h, which includes its uic output.
     target_include_directories(librecad_dock_layout_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")

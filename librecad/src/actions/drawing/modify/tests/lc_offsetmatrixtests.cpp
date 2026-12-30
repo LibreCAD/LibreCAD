@@ -26,6 +26,7 @@
 // same (or said why nothing is shown).
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -628,16 +629,19 @@ TEST_CASE("Area on each closed family publishes ordinary geometry in one undo cy
           "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
     SourceMaker make;
     bool circle = false;
+    double weight = 1.;
     SECTION("disk") {
         circle = true;
         make = [](auto* parent) { return new RS_Circle(parent, RS_CircleData{{0, 0}, 2}); };
     }
     SECTION("full ellipse") { make = ellipse(0, 0); }
     SECTION("closed cubic") {
-        make = [](auto* parent) {
+        weight = GENERATE(1., .875);
+        make = [weight](auto* parent) {
             auto* spline = new RS_Spline(parent, RS_SplineData(3, false));
             for (int i = 0; i < 8; ++i) spline->addControlPoint(RS_Vector{10, 0}.rotated(i * M_PI_4));
             spline->setClosed(true);
+            spline->setWeight(4, weight);
             return spline;
         };
     }
@@ -649,7 +653,7 @@ TEST_CASE("Area on each closed family publishes ordinary geometry in one undo cy
         };
     }
     for (bool grow : {false, true}) {
-        CAPTURE(grow);
+        CAPTURE(grow, weight);
         MatrixFixture f(make);
         const auto run = f.run(grow ? RS_Vector{20, 0} : RS_Vector{0, 0}, .25, 1, false, LC_OffsetMode::Area);
         const auto& entity = checkMade(run);

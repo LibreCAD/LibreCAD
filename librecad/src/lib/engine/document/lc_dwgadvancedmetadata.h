@@ -303,7 +303,7 @@ public:
     //! list was read from. Only the export-tolerant authorization fills it
     //! (authorizeDwgFieldListSourceForExport); the strict one refuses such a
     //! member as MissingFieldEndpoint.
-    std::vector<std::uint32_t> framelessMembers;
+    std::vector<std::uint32_t> framelessMembers{};
 
     bool isDwgSource() const noexcept {
       return status != DwgFieldListSourceAuthorizationStatus::NotDwgSource;
