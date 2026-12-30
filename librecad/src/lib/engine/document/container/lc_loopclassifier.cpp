@@ -72,13 +72,6 @@ bool isFiniteV(const RS_Vector& v) {
     return v.valid && std::isfinite(v.x) && std::isfinite(v.y);
 }
 
-/** Normalise angle to [0, 2*pi). Kept for the stable-quadratic helpers. */
-[[maybe_unused]] double normalise2Pi(double a) {
-    double r = std::fmod(a, kTwoPi);
-    if (r < 0) r += kTwoPi;
-    return r;
-}
-
 /** sign(x) with sign(0) = 1 (used in stable quadratic formula). */
 double signPositive(double x) {
     return x < 0.0 ? -1.0 : 1.0;

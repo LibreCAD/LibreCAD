@@ -695,7 +695,7 @@ bool LC_ActionOffsetCurveUpdateSource::doTriggerModifications(LC_DocumentModific
                 ++m_report.unchanged;
             } else {
                 staged.push_back({original, target.id, std::move(clone), std::move(snapshot),
-                    m_report.outcomes.size(), false, {}});
+                    m_report.outcomes.size(), false, {}, nullptr});
                 ++m_report.updated;
             }
             m_report.outcomes.append(std::move(outcome));

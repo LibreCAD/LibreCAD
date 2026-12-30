@@ -631,7 +631,7 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
         if (found != ids.end()) return found->second;
         const auto id = vertices.size();
         ids.emplace(node.block, id);
-        vertices.push_back({node, {}, {}});
+        vertices.push_back({node, {}, {}, false, false});
         work.push_back(id);
         return id;
     };

@@ -550,7 +550,9 @@ bool transformedSplineFinite(const RS_Spline& source, const LC_InsertTransform& 
     if (!finiteSplineState(source)) return false;
     bool offsetFallback = false;
     auto clone = cloneForTransform(source, parts, offsetFallback);
-    if (!clone || offsetFallback || !dynamic_cast<RS_Spline*>(clone.get())) return false;
+    if (!clone || offsetFallback) return false;
+    const auto& clonedSpline = *clone;
+    if (typeid(clonedSpline) != typeid(RS_Spline)) return false;
     auto& spline = static_cast<RS_Spline&>(*clone);
     const bool hadDisplay = source.count() != 0;
     const auto hasDistinctControls = [](const RS_Spline& value) {
@@ -638,14 +640,13 @@ bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& t
     const auto finiteStage = [&] {
         if (!finiteConicState(*clone)) return false;
         if (wasNondegenerate) {
-            if (auto* circle = dynamic_cast<RS_Circle*>(clone.get())) {
-                if (!(circle->getRadius() > 0.0)) return false;
-            }
-            if (auto* arc = dynamic_cast<RS_Arc*>(clone.get())) {
-                if (!(arc->getRadius() > 0.0)) return false;
-            }
-            if (auto* ellipse = dynamic_cast<RS_Ellipse*>(clone.get())) {
-                const auto& d = ellipse->getData();
+            const auto& clonedEntity = *clone;
+            if (typeid(clonedEntity) == typeid(RS_Circle) &&
+                !(static_cast<const RS_Circle&>(clonedEntity).getRadius() > 0.0)) return false;
+            if (typeid(clonedEntity) == typeid(RS_Arc) &&
+                !(static_cast<const RS_Arc&>(clonedEntity).getRadius() > 0.0)) return false;
+            if (typeid(clonedEntity) == typeid(RS_Ellipse)) {
+                const auto& d = static_cast<const RS_Ellipse&>(clonedEntity).getData();
                 // Ellipse reflection reconstructs the major axis by adding and
                 // subtracting the center; rounding can otherwise collapse it.
                 if ((d.majorP.x == 0.0 && d.majorP.y == 0.0) || !(d.ratio > 0.0)) return false;
