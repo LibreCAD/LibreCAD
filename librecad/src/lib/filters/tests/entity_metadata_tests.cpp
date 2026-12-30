@@ -4605,3 +4605,18 @@ TEST_CASE("DXF extended-data parser drops only unbalanced groups",
   CHECK(app->getGroups()->at(0)->getName() == "BEFORE");
   CHECK(app->getGroups()->at(1)->getName() == "AFTER");
 }
+
+TEST_CASE("IMAGEDEF metadata keeps only complete reactor handles",
+          "[metadata][imagedef]") {
+  DRW_ImageDef image;
+  image.handle = 0x791u;
+  image.reactors = {{"000aB", "1"}, {"FFFFFFFF", "2"}, {"100000001", "3"},
+                    {"42xyz", "4"}, {"-1", "5"}, {"0", "6"}};
+  LC_DwgAdvancedMetadata metadata;
+  metadata.addImageDefinition(image);
+  const auto *record = metadata.findImageDefinitionByHandle(image.handle);
+  REQUIRE(record != nullptr);
+  REQUIRE(record->reactorHandles.size() == 2);
+  CHECK(record->reactorHandles[0] == 0xABu);
+  CHECK(record->reactorHandles[1] == 0xFFFFFFFFu);
+}
