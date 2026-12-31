@@ -648,15 +648,15 @@ static bool hasProjectionMarker(const RS_Entity& entity,
 bool hasUnsupportedProjectionProvenance(const RS_Entity& entity) noexcept {
     static constexpr std::array<std::string_view, 2> markers{
         "LibreCAD_CONIC_OCS", "LibreCAD_POLYLINE_OCS"};
-    return hasProjectionMarker(entity, markers);
+    static constexpr std::array<std::string_view, 5> polylineMarkers{
+        "LibreCAD_POLYLINE_MESH", "LibreCAD_POLYLINE_PFACE",
+        "LibreCAD_MLINE", "LibreCAD_UNDERLAY", "LibreCAD_POLYLINE_3D"};
+    return hasProjectionMarker(entity, markers) ||
+           (entity.rtti() == RS2::EntityPolyline && hasProjectionMarker(entity, polylineMarkers));
 }
 
 bool hasUnsupportedPolylineProjectionProvenance(const RS_Polyline& polyline) noexcept {
-    static constexpr std::array<std::string_view, 6> markers{
-        "LibreCAD_POLYLINE_MESH", "LibreCAD_POLYLINE_PFACE",
-        "LibreCAD_MLINE", "LibreCAD_UNDERLAY", "LibreCAD_POLYLINE_3D",
-        "LibreCAD_POLYLINE_OCS"};
-    if (hasProjectionMarker(polyline, markers)) return true;
+    if (hasUnsupportedProjectionProvenance(polyline)) return true;
     // Capturing or reorienting a child copies only its geometry, losing its XData.
     for (const auto* child : polyline) {
         if (!child || hasUnsupportedProjectionProvenance(*child)) return true;
@@ -739,7 +739,7 @@ std::optional<LC_OffsetSourceGeometry> LC_OffsetSourceGeometry::captureForGenera
 
 std::optional<LC_OffsetSourceGeometry> LC_OffsetSourceGeometry::captureImpl(
     const RS_Entity& entity, const bool allowSelfIntersectingPolyline) {
-    if (LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(entity))
+    if (entity.rtti() != RS2::EntityPolyline && LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(entity))
         return std::nullopt;
     const auto wellFormed = [allowSelfIntersectingPolyline](const LC_OffsetSourceGeometry& geometry) {
         return allowSelfIntersectingPolyline ? geometry.isWellFormedForGeneration()
