@@ -286,9 +286,12 @@ RS_Vector RS_Image::doGetNearestDist(const double distance, const RS_Vector& coo
 }
 
 double RS_Image::doGetDistanceToPoint(const RS_Vector& coord, RS_Entity** entity, [[maybe_unused]] RS2::ResolveLevel level,
-                                      [[maybe_unused]] double solidDist) const {
+                                      const double solidDist) const {
     if (entity != nullptr) {
         *entity = const_cast<RS_Image*>(this);
+    }
+    if (solidDist < RS_MAXDOUBLE) {
+        return solidDist;
     }
 
     const RS_VectorSolutions corners = getCorners();

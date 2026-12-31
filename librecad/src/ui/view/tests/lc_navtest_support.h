@@ -68,6 +68,13 @@ struct GraphicViewAccess : QG_GraphicView {
         auto member = &GraphicViewAccess::ucsHighlightStep;
         (view->*member)();
     }
+    static RS_Entity* contextEntityAt(const QG_GraphicView* view, const QPoint pos) {
+        const QMouseEvent event(QEvent::MouseButtonPress, QPointF(pos), QPointF(view->mapToGlobal(pos)), Qt::RightButton,
+                                Qt::RightButton, Qt::NoModifier);
+        RS_Vector clickPos;
+        auto member = &GraphicViewAccess::catchContextEntity;
+        return (view->*member)(&event, clickPos);
+    }
 };
 
 inline QRect subControlRect(const QScrollBar* bar, const QStyle::SubControl control) {

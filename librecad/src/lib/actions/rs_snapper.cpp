@@ -932,11 +932,11 @@ RS_Vector RS_Snapper::snapOnEntity(const RS_Vector& coord, RS_Entity** entity) {
         // entity behind: Delete Free acts on the key entity.
         RS_EntityContainer nearby(nullptr, false);
         m_document->appendNearby(coord, getSnapRange(), nearby);
-        nearby.getDistanceToPoint(coord, &nearest, RS2::ResolveAllButTexts);
+        nearest = nearby.getNearestEntityOverImage(coord, getSnapRange(), nullptr, RS2::ResolveAllButTexts);
     }
     else {
         // the drawing skips every entity that lies farther away than the nearest one found so far
-        m_document->getDistanceToPoint(coord, &nearest, RS2::ResolveAllButTexts);
+        nearest = m_document->getNearestEntityOverImage(coord, getSnapRange(), nullptr, RS2::ResolveAllButTexts);
     }
 
     RS_Vector point(false);
@@ -992,8 +992,8 @@ double RS_Snapper::getSnapDistance() const {
  */
 RS_Vector RS_Snapper::snapDist(const RS_Vector& coord) const {
     //std::cout<<" RS_Snapper::snapDist(RS_Vector coord): distance="<<distance<<std::endl;
-    const RS_Vector vec = m_document->getNearestDist(m_snapDistance, coord, nullptr);
-    return vec;
+    const RS_Entity* entity = m_document->getNearestEntityOverImage(coord, getSnapRange(), nullptr, RS2::ResolveNone);
+    return entity != nullptr ? entity->getNearestDist(m_snapDistance, coord, nullptr) : RS_Vector{false};
 }
 
 /**
@@ -1081,13 +1081,13 @@ RS_Vector RS_Snapper::restrictAngle(const RS_Vector& basePoint, const RS_Vector&
  * @return Pointer to the entity or nullptr.
  */
 RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, const RS2::ResolveLevel level, double* distance) const {
-    // set default distance for points inside solids
-    double dist(0.);
-    RS_Entity* entity = m_document->getNearestEntity(pos, &dist, level);
+    const double catchDistance = getCatchDistance(getSnapRange(), m_catchEntityGuiRange);
+    double dist = 0.;
+    RS_Entity* entity = m_document->getNearestEntityOverImage(pos, catchDistance, &dist, level);
     if (distance != nullptr) {
         *distance = dist;
     }
-    if (entity != nullptr && dist <= getCatchDistance(getSnapRange(), m_catchEntityGuiRange)) {
+    if (entity != nullptr && dist <= catchDistance) {
         RS_DEBUG->print("RS_Snapper::catchEntity: found");
         return entity;
     }
@@ -1166,7 +1166,7 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, const EntityTypeList& e
         }
     }
     double dist = 0.;
-    RS_Entity* entity = matches.getNearestEntity(pos, &dist, RS2::ResolveNone);
+    RS_Entity* entity = matches.getNearestEntityOverImage(pos, catchDistance, &dist, RS2::ResolveNone);
     if (!entity || dist > catchDistance) return nullptr;
     if (entity->getParent() && entity->getParent()->rtti() == RS2::EntityOffsetCurve)
         return entity->getParent();

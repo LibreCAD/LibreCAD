@@ -171,6 +171,8 @@ public:
     void update() override;
     virtual void renameInserts(const QString& oldName, const QString& newName);
     RS_Entity* getNearestEntity(const RS_Vector& coord, double* dist = nullptr, RS2::ResolveLevel level = RS2::ResolveAll) const;
+    RS_Entity* getNearestEntityOverImage(const RS_Vector& coord, double range, double* dist = nullptr,
+                                         RS2::ResolveLevel level = RS2::ResolveAll) const;
     RS_Vector getNearestIntersection(const RS_Vector& coord, double* dist = nullptr, RS_Entity** entity = nullptr, RS_Entity** otherEntity=nullptr) const;
     RS_Vector getNearestVirtualIntersection(const RS_Vector& coord, double angle, double* dist) const;
     virtual RefInfo getNearestSelectedRefInfo(const RS_Vector& coord, double* dist = nullptr) const;
