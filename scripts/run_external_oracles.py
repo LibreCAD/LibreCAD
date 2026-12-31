@@ -191,13 +191,25 @@ def run_libredwg(config: dict[str, Any], corpus: Path) -> tuple[dict[str, Any], 
         return result, 0
 
     failures: list[str] = []
+    launch_errors: list[str] = []
     result["command"] = [str(dwgread_path), "<fixture>"]
     result["checkedFiles"] = len(dwg_files)
     for path in dwg_files:
-        proc = subprocess.run([str(dwgread_path), str(path)], capture_output=True, text=True, timeout=120)
+        try:
+            proc = subprocess.run([str(dwgread_path), str(path)], capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired as exc:
+            failures.append(f"{path}: timeout after {exc.timeout}s")
+            continue
+        except OSError as exc:
+            launch_errors.append(f"{path}: {exc}")
+            continue
         output = proc.stdout + proc.stderr
         if proc.returncode != 0 or FATAL_DWGREAD.search(output):
             failures.append(f"{path}: exit={proc.returncode}")
+    if launch_errors:
+        result["status"] = "error"
+        result["diagnostics"].extend((launch_errors + failures)[:20])
+        return result, 2
     if failures:
         result["status"] = "failed"
         result["diagnostics"].extend(failures[:20])
@@ -230,6 +242,10 @@ def run_oda(repo: Path, config: dict[str, Any], corpus: Path) -> tuple[dict[str,
     result["command"] = command
     try:
         proc = subprocess.run(command, cwd=repo, env=env, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        result["status"] = "failed"
+        result["diagnostics"].append(f"timeout after {exc.timeout}s")
+        return result, 1
     except OSError as exc:
         result["status"] = "error"
         result["diagnostics"].append(str(exc))

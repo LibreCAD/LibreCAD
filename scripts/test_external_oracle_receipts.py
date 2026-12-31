@@ -25,7 +25,7 @@
 #  * ********************************************************************************
 #  */
 
-"""Regression tests for per-fixture external-oracle receipts."""
+"""Regression tests for external-oracle receipts and corpus reports."""
 
 from __future__ import annotations
 
@@ -42,7 +42,71 @@ from pathlib import Path
 from unittest import mock
 
 from oracle_receipts import ReceiptError, validate_receipt, write_receipt_atomic
-from run_external_oracles import receipt_template, run_manifest_receipts
+from run_external_oracles import main, receipt_template, run_libredwg, run_manifest_receipts, run_oda
+
+
+class ExternalOracleCorpusTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.first = self.root / "first.dwg"
+        self.second = self.root / "second.dwg"
+        self.first.touch()
+        self.second.touch()
+        self.config = {
+            "libredwg": {"mode": "required", "path": sys.executable},
+            "oda": {"mode": "required", "path": sys.executable},
+        }
+        tool = mock.patch("run_external_oracles.path_from_env", return_value=sys.executable)
+        tool.start()
+        self.addCleanup(tool.stop)
+
+    def test_libredwg_timeout_keeps_checking_remaining_files(self) -> None:
+        with mock.patch("run_external_oracles.subprocess.run", side_effect=[
+                subprocess.TimeoutExpired("dwgread", 120),
+                subprocess.CompletedProcess([], 0, "", "")]) as run:
+            result, code = run_libredwg(self.config, self.root)
+        self.assertEqual(1, code)
+        self.assertEqual("failed", result["status"])
+        self.assertEqual(2, result["checkedFiles"])
+        self.assertIn(f"{self.first}: timeout after 120s", result["diagnostics"])
+        self.assertEqual([str(self.first), str(self.second)],
+                         [call.args[0][1] for call in run.call_args_list])
+
+    def test_libredwg_start_error_is_reported(self) -> None:
+        with mock.patch("run_external_oracles.subprocess.run", side_effect=[
+                OSError("could not start dwgread"),
+                subprocess.CompletedProcess([], 0, "", "")]) as run:
+            result, code = run_libredwg(self.config, self.root)
+        self.assertEqual(2, code)
+        self.assertEqual("error", result["status"])
+        self.assertIn(str(self.first), result["diagnostics"][0])
+        self.assertIn("could not start dwgread", result["diagnostics"][0])
+        self.assertEqual(2, run.call_count)
+
+    def test_oda_timeout_is_reported(self) -> None:
+        with mock.patch("run_external_oracles.subprocess.run",
+                        side_effect=subprocess.TimeoutExpired("oda", 300)):
+            result, code = run_oda(self.root, self.config, self.root)
+        self.assertEqual(1, code)
+        self.assertEqual("failed", result["status"])
+        self.assertIn("timeout after 300s", result["diagnostics"])
+
+    def test_corpus_timeouts_still_emit_json_report_for_all_oracles(self) -> None:
+        config_path = self.root / "oracles.json"
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        output = io.StringIO()
+        with mock.patch("run_external_oracles.subprocess.run", side_effect=[
+                subprocess.TimeoutExpired("dwgread", 120),
+                subprocess.CompletedProcess([], 0, "", ""),
+                subprocess.TimeoutExpired("oda", 300)]), redirect_stdout(output):
+            code = main(["--config", str(config_path), "--corpus", str(self.root),
+                         "--only", "libredwg", "--only", "oda", "--json"])
+        self.assertEqual(1, code)
+        results = json.loads(output.getvalue())["results"]
+        self.assertEqual(["libredwg", "oda"], [result["name"] for result in results])
+        self.assertEqual(["failed", "failed"], [result["status"] for result in results])
 
 
 class ExternalOracleReceiptTests(unittest.TestCase):
