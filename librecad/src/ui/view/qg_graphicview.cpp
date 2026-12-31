@@ -526,11 +526,12 @@ RS_Entity* QG_GraphicView::catchContextEntity(const QMouseEvent* event, RS_Vecto
     const QPointF mapped = event->pos();
     double distance = RS_MAXDOUBLE;
     const LC_GraphicViewport* viewPort = getViewPort();
+    const double range = viewPort->toUcsDX(g_cursorSize);
 
     clickPos = viewPort->toWorldFromUi(mapped.x(), mapped.y());
-    RS_Entity* entity = doc->getNearestEntity(clickPos, &distance, RS2::ResolveNone);
+    RS_Entity* entity = doc->getNearestEntityOverImage(clickPos, range, &distance, RS2::ResolveNone);
 
-    if (viewPort->toGuiDX(distance) <= g_cursorSize) {
+    if (distance <= range) {
         return entity;
     }
     return nullptr;

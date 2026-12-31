@@ -34,7 +34,10 @@
 
 #include "lc_navtest_support.h"
 #include "lc_viewmath.h"
+#include "rs_image.h"
+#include "rs_line.h"
 #include "rs_math.h"
+#include "rs_settings.h"
 
 using namespace lc::navtest;
 using Catch::Approx;
@@ -1051,4 +1054,27 @@ TEST_CASE("Trackpad navigation leaves a pending default drag alone", "[navigatio
     view->beginClose();
     pinch(view, 0.1);
     CHECK(v->getFactor().x == scale);
+}
+
+TEST_CASE("The context menu and a double click pick a line over an image before the image", "[navigation][image]") {
+    const bool qtReady = lc::test::application() != nullptr;
+    REQUIRE(qtReady);
+    const lc::test::SettingGuard draftMode{RS_SETTINGS, "Appearance", "DraftMode"};
+    draftMode.set(false);
+    RS_Image* image = nullptr;
+    RS_Line* line = nullptr;
+    ViewFixture f(QSize(800, 600), true, [&](RS_Graphic* graphic) {
+        // 100 x 100, without an image file
+        image = new RS_Image(graphic, RS_ImageData(0, {0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {100.0, 100.0}, QString(), 50, 50, 0));
+        graphic->addEntity(image);
+        line = new RS_Line(graphic, {10.0, 50.0}, {90.0, 50.0});
+        graphic->addEntity(line);
+    });
+    f.viewport()->zoomAuto(false, true);
+    const auto at = [&f](const double x, const double y, const int dy) {
+        return QPoint(qRound(f.viewport()->toGuiX(x)), qRound(f.viewport()->toGuiY(y)) + dy);
+    };
+    CHECK(GraphicViewAccess::contextEntityAt(f.view, at(30.0, 50.0, 5)) == line);
+    CHECK(GraphicViewAccess::contextEntityAt(f.view, at(30.0, 80.0, 0)) == image);
+    CHECK(GraphicViewAccess::contextEntityAt(f.view, at(0.0, 50.0, 0) - QPoint(60, 0)) == nullptr);
 }

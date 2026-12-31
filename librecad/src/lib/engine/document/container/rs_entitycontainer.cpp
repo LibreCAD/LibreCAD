@@ -1308,6 +1308,9 @@ RS_Vector RS_EntityContainer::obtainNearestEndpoint(const RS_Vector& coord, doub
 
 RS_Vector RS_EntityContainer::doGetNearestPointOnEntity(const RS_Vector& coord, const bool onEntity, double* dist, RS_Entity** entity) const {
     RS_Vector point(false);
+    if (dist != nullptr) {
+        *dist = RS_MAXDOUBLE; // an output only, not the distance to report for images
+    }
     const RS_Entity *en = getNearestEntity(coord, dist, RS2::ResolveNone);
     // Issue #2670: A container that overrides getDistanceToPoint() for hit-testing (e.g.
     // RS_Hatch reporting a solid-fill hit) can return itself as the nearest
@@ -1697,6 +1700,45 @@ RS_Entity* RS_EntityContainer::getNearestEntity(const RS_Vector& coord, double* 
     }
     RS_DEBUG->print("RS_EntityContainer::getNearestEntity: OK");
     return e;
+}
+
+namespace {
+    // whether the entity is an image or, as a block reference may, holds one
+    bool showsImage(const RS_Entity& entity) {
+        if (entity.rtti() == RS2::EntityImage) {
+            return true;
+        }
+        if (!entity.isContainer()) {
+            return false;
+        }
+        const auto& container = static_cast<const RS_EntityContainer&>(entity);
+        return std::any_of(container.begin(), container.end(), [](const RS_Entity* child) {
+            return child != nullptr && showsImage(*child);
+        });
+    }
+}
+
+/**
+ * The entity to pick at a point. Every point inside an image is on the image, so the nearest entity
+ * would always be the image: it gives way to any other entity closer to the point than range.
+ */
+RS_Entity* RS_EntityContainer::getNearestEntityOverImage(const RS_Vector& coord, const double range, double* dist,
+                                                         const RS2::ResolveLevel level) const {
+    double nearestDist = RS_MAXDOUBLE;
+    RS_Entity* nearest = getNearestEntity(coord, &nearestDist, level);
+    if (nearest != nullptr && nearestDist <= 0. && showsImage(*nearest)) {
+        // measured again with all images at the limit of the range
+        double overDist = range;
+        RS_Entity* over = getNearestEntity(coord, &overDist, level);
+        if (over != nullptr && over != nearest && overDist < range) {
+            nearest = over;
+            nearestDist = overDist;
+        }
+    }
+    if (dist != nullptr) {
+        *dist = nearestDist;
+    }
+    return nearest;
 }
 
 /**
