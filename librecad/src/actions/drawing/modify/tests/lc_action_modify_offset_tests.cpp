@@ -325,16 +325,30 @@ TEST_CASE("Offset creation worker rejects input option selection layer and UCS c
     OffsetFixture f; auto* source = f.ellipse(); f.select({source}); f.start(.125, false);
     f.m_action->setEditableOffsetCurve(true); f.submit(false); REQUIRE(f.m_action->isPreparing());
     observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*f.m_action); });
-    SECTION("geometry") { source->setRatio(.75); }
-    SECTION("option") { f.m_action->setCopiesNumber(2); }
-    SECTION("selection") { const RS_Selection s(&f.m_graphic, f.m_view.getViewPort()); s.deselectAll(); }
-    SECTION("layer") { source->getLayer(false)->lock(true); }
-    SECTION("UCS") { f.m_view.getViewPort()->createUCS({1, 2}, .1); }
-    SECTION("pan") { f.m_view.getViewPort()->zoomPan(10, 5); }
-    SECTION("relative zero") { f.m_view.getViewPort()->setRelativeZero({1, 2}); }
-    lc::test::awaitCreation(*f.m_action);
-    CHECK(f.m_graphic.count() == 1); CHECK(f.m_graphic.countUndoCycles() == 0); CHECK_FALSE(source->isDeleted());
-    CHECK_FALSE(f.m_context.messages.isEmpty());
+    const auto checkUnchanged = [&] {
+        lc::test::awaitCreation(*f.m_action);
+        CHECK(f.m_graphic.count() == 1);
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+        CHECK_FALSE(source->isDeleted());
+        CHECK_FALSE(f.m_context.messages.isEmpty());
+    };
+    SECTION("geometry") { source->setRatio(.75); checkUnchanged(); }
+    SECTION("copies") {
+        if (GENERATE(false, true)) f.m_action->setUseMultipleCopies(true);
+        else f.m_action->setCopiesNumber(2);
+        CHECK_FALSE(f.m_action->isPreparing());
+        CHECK(f.m_context.messages.join(' ').contains("Offset inputs changed"));
+        checkUnchanged();
+    }
+    SECTION("selection") {
+        const RS_Selection s(&f.m_graphic, f.m_view.getViewPort());
+        s.deselectAll();
+        checkUnchanged();
+    }
+    SECTION("layer") { source->getLayer(false)->lock(true); checkUnchanged(); }
+    SECTION("UCS") { f.m_view.getViewPort()->createUCS({1, 2}, .1); checkUnchanged(); }
+    SECTION("pan") { f.m_view.getViewPort()->zoomPan(10, 5); checkUnchanged(); }
+    SECTION("relative zero") { f.m_view.getViewPort()->setRelativeZero({1, 2}); checkUnchanged(); }
 }
 
 TEST_CASE("Offset creation worker cancels Escape suspension and right click without a late publication",
@@ -1488,6 +1502,37 @@ TEST_CASE("Area sends the dumbbell to the worker for both preview and commit wit
     CHECK(f.liveCount(RS2::EntitySpline) == 2);
 }
 
+TEST_CASE("Offset copy controls refresh a stationary preview", "[lc-offsetcurve][creation-worker][gui]") {
+    OffsetFixture f;
+    f.select({f.add(new RS_Circle(&f.m_graphic, RS_CircleData{{0, 0}, 10}))});
+    f.start(.5, true);
+    f.m_action->setOffsetMode(GENERATE(LC_OffsetMode::Curve, LC_OffsetMode::Area));
+    f.m_action->setCopiesNumber(2);
+    REQUIRE_FALSE(f.m_action->isPreparing());
+    f.hoverAt(3, 0);
+    REQUIRE(f.previewCount(RS2::EntityCircle) == 1);
+
+    f.m_action->setUseMultipleCopies(true);
+    lc::test::awaitCreation(*f.m_action);
+    CHECK(f.previewCount(RS2::EntityCircle) == 2);
+    f.m_action->setCopiesNumber(3);
+    lc::test::awaitCreation(*f.m_action);
+    CHECK(f.previewCount(RS2::EntityCircle) == 3);
+    f.m_action->setCopiesNumber(3);
+    f.m_action->setUseMultipleCopies(true);
+    CHECK_FALSE(f.m_action->isPreparing());
+
+    f.m_action->setCopiesNumber(4);
+    if (f.m_action->offsetMode() == LC_OffsetMode::Area) CHECK(f.m_action->isPreparing());
+    f.m_action->setUseMultipleCopies(false);
+    lc::test::awaitCreation(*f.m_action);
+    CHECK(f.previewCount(RS2::EntityCircle) == 1);
+    CHECK(f.m_graphic.countUndoCycles() == 0);
+    f.clickAt(3, 0);
+    CHECK(f.liveCount(RS2::EntityCircle) == 2);
+    CHECK(f.m_graphic.countUndoCycles() == 1);
+}
+
 TEST_CASE("A new offset mode replaces the previous refusal beside the preview",
           "[lc-offsetcurve][creation-worker][area][gui]") {
     OffsetFixture f;
@@ -1536,6 +1581,26 @@ TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-off
         CHECK(f.m_context.messages.isEmpty());
         f.clickAt(1, 2);
     }
+    SECTION("a stationary hover shows the split as soon as the distance changes") {
+        f.m_action->setDistance(.2);
+        REQUIRE_FALSE(f.m_action->isPreparing());
+        f.hoverAt(1, 2);
+        REQUIRE(f.previewCount(RS2::EntitySpline) == 1);
+        SECTION("distance field") {
+            f.m_action->setDistance(.6);
+            REQUIRE(f.m_action->isPreparing());
+        }
+        SECTION("typed distance") {
+            REQUIRE(f.m_action->doProcessCommand(OffsetProbe::SetReferencePoint, QStringLiteral("0.6")));
+        }
+        lc::test::awaitCreation(*f.m_action);
+        CHECK(f.previewCount(RS2::EntitySpline) == 2);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 2);
+        f.m_action->setDistance(.6);
+        CHECK_FALSE(f.m_action->isPreparing());
+        CHECK(f.m_graphic.countUndoCycles() == 0);
+        f.clickAt(1, 2);
+    }
     SECTION("second click picks the inside from a boundary reference") {
         f.m_action->setDistanceFixed(false);
         f.m_action->setDistance(.2); // A stale distance leaves the neck intact.
@@ -1550,15 +1615,32 @@ TEST_CASE("Area bounds and distance input use both sides of the split", "[lc-off
         f.m_action->setUseCurrentLayer(false);
         f.m_action->setUseCurrentAttributes(false);
         double x = .6;
-        SECTION("no intervening mouse move") {}
+        SECTION("no intervening mouse move") { CHECK_FALSE(f.m_action->isPreparing()); }
         SECTION("release differs from pending hover") {
             const auto hover = eventAt(.3, 2);
             f.m_action->onMouseMoveEventSelected(OffsetProbe::SetPosition, &hover);
             REQUIRE(f.m_action->isPreparing());
         }
         SECTION("typed override") {
+            const auto hover = eventAt(.2, 2);
+            f.m_action->onMouseMoveEventSelected(OffsetProbe::SetPosition, &hover);
+            REQUIRE(f.m_action->isPreparing());
             REQUIRE(f.m_action->doProcessCommand(OffsetProbe::SetPosition, QStringLiteral("0.6")));
-            x = 1.2;
+            lc::test::awaitCreation(*f.m_action);
+            CHECK(f.previewCount(RS2::EntitySpline) == 2);
+            CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 2);
+            SECTION("the click uses the typed distance") {
+                REQUIRE(f.m_action->isFixedDistance());
+                x = 1.2;
+            }
+            SECTION("switching back to mouse distance starts a new reference") {
+                f.m_action->setDistanceFixed(false);
+                REQUIRE(f.m_action->getStatus() == OffsetProbe::SetReferencePoint);
+                CHECK(f.m_action->options().coord.distanceTo({.2, 2}) < 1e-8);
+                CHECK_FALSE(f.m_action->options().sideFallback.valid);
+                f.submit(false, {0, 2});
+                REQUIRE(f.m_action->getStatus() == OffsetProbe::SetPosition);
+            }
         }
         const auto event = eventAt(x, 2);
         f.m_action->onMouseLeftButtonReleaseSelected(OffsetProbe::SetPosition, &event);
@@ -1646,37 +1728,45 @@ TEST_CASE("Pending Area production cannot publish after its context changes",
     f.start(1., false);
     auto& options = f.m_action->options();
     f.m_action->setOffsetMode(LC_OffsetMode::Area);
-    bool selected = true;
-    SECTION("timeout") {
-        LC_OffsetCreationActionTestAccess::timeout(*f.m_action, true);
-        f.clickAt(2, 2);
+    const auto checkUnchanged = [&](bool selected = true) {
+        lc::test::awaitCreation(*f.m_action);
+        CHECK(square->isSelected() == selected);
+        CHECK_FALSE(f.m_context.messages.join(' ').contains("Area created"));
         CHECK(f.m_graphic.count() == 1);
         CHECK(f.m_graphic.countUndoCycles() == 0);
-        CHECK(square->isSelected());
-        return;
+        CHECK_FALSE(square->isDeleted());
+    };
+    SECTION("timeout") {
+        LC_OffsetCreationActionTestAccess::timeout(*f.m_action, true);
+        f.submit(false, {2, 2});
+        checkUnchanged();
     }
     SECTION("input changes") {
         f.submit(false, {2, 2});
         observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*f.m_action); });
-        SECTION("mode") { options.mode = LC_OffsetMode::Curve; }
-        SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; }
-        SECTION("source") { square->move({1., 1.}); }
-        SECTION("layer") { square->getLayer(false)->lock(true); }
-        SECTION("UCS") { f.m_view.getViewPort()->createUCS({1, 2}, .1); }
-        SECTION("undo epoch") { LC_UndoSection cycle(&f.m_graphic, f.m_view.getViewPort()); }
+        SECTION("distance") {
+            f.m_action->setDistance(2.);
+            CHECK(f.m_context.messages.join(' ').contains("Offset inputs changed"));
+            CHECK_FALSE(f.m_action->isPreparing());
+            CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 1);
+            checkUnchanged();
+        }
+        SECTION("mode") { options.mode = LC_OffsetMode::Curve; checkUnchanged(); }
+        SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; checkUnchanged(); }
+        SECTION("source") { square->move({1., 1.}); checkUnchanged(); }
+        SECTION("layer") { square->getLayer(false)->lock(true); checkUnchanged(); }
+        SECTION("UCS") { f.m_view.getViewPort()->createUCS({1, 2}, .1); checkUnchanged(); }
+        SECTION("undo epoch") {
+            { LC_UndoSection cycle(&f.m_graphic, f.m_view.getViewPort()); }
+            checkUnchanged();
+        }
         SECTION("selection") {
             const RS_Selection s(&f.m_graphic, f.m_view.getViewPort());
             s.deselectAll();
-            selected = false;
+            checkUnchanged(false);
         }
-        SECTION("cancel") { f.m_action->suspend(); }
-        lc::test::awaitCreation(*f.m_action);
+        SECTION("cancel") { f.m_action->suspend(); checkUnchanged(); }
     }
-    CHECK(square->isSelected() == selected);
-    CHECK_FALSE(f.m_context.messages.join(' ').contains("Area created"));
-    CHECK(f.m_graphic.count() == 1);
-    CHECK(f.m_graphic.countUndoCycles() == 0);
-    CHECK_FALSE(square->isDeleted());
 }
 
 TEST_CASE("Selected segments of a polyline are offset as one chain, and the polyline is kept",

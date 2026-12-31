@@ -188,14 +188,21 @@ void LC_ActionModifyOffset::setOffsetMode(LC_OffsetMode mode) {
     m_offsetData->fillRule = fill;
     m_offsetData->join = join;
     m_offsetData->asOffsetCurve = !area && m_editablePreference;
+    clearPreviewSources();
+    refreshOffsetPreview();
+}
 
-    // Replay only an existing hover, never a pending click or initial panel population.
-    const bool refresh = m_selectionComplete && !isCommitting() &&
+void LC_ActionModifyOffset::refreshOffsetPreview() {
+    m_workerReport.reset();
+    if (isCommitting()) {
+        cancelPreparation(tr("Offset inputs changed; the drawing was not changed."));
+        return;
+    }
+    // Replay only an existing hover, never an initial panel population.
+    const bool refresh = m_selectionComplete &&
         (getStatus() != SetPosition || m_offsetData->sideFallback.valid) &&
         (isPreparing() || (m_hasPreview && m_offsetData->coord.valid));
     cancelPreparation();
-    clearPreviewSources();
-    m_workerReport.reset();
     if (refresh && currentContext()) {
         const QPointer<LC_ActionModifyOffset> alive(this);
         const auto serial = m_serial;
@@ -224,11 +231,7 @@ void LC_ActionModifyOffset::doSaveOptions() {
 }
 
 void LC_ActionModifyOffset::doLoadOptions() {
-    const double dist = loadDouble("Distance", 10.0);
-    setDistance(dist);
-
-    const bool distFixed = loadBool("DistanceFixed",false);
-    setDistanceFixed(distFixed);
+    applyDistance(loadDouble("Distance", 10.0), loadBool("DistanceFixed", false));
 
     const bool curLayer = loadBool("UseCurrentLayer", true);
     setUseCurrentLayer(curLayer);
@@ -239,10 +242,8 @@ void LC_ActionModifyOffset::doLoadOptions() {
     const bool keepOriginals = loadBool("KeepOriginals", true);
     setKeepOriginals(keepOriginals);
 
-    const bool multiCopy  = loadBool("MultipleCopies", false);
-    setUseMultipleCopies(multiCopy);
-
-    setCopiesNumber(std::clamp(loadInt("Copies", 1), 1, RS_OffsetData::kMaximumOffsetCopies));
+    applyCopies(std::clamp(loadInt("Copies", 1), 1, RS_OffsetData::kMaximumOffsetCopies),
+                loadBool("MultipleCopies", false));
     // The interactive default belongs to the saved-options lifecycle, not construction.
     setEditableOffsetCurve(loadBool("EditableOffsetCurve", true));
     m_areaFillRule = load("FillRule", "NonZero") == "EvenOdd" ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero;
@@ -621,15 +622,15 @@ bool LC_ActionModifyOffset::doProcessCommand(const int status, const QString& co
         case SetPosition: {
             bool ok = false;
             const double distance = RS_Math::eval(command, &ok);
+            const QPointer<LC_ActionModifyOffset> alive(this);
             if (ok && distance > RS_TOLERANCE) {
                 accept = true;
-                setDistance(distance);
-                setDistanceFixed(true);
+                applyDistance(distance, true);
             }
             else {
                 commandMessage(tr("Not a valid expression"));
             }
-            updateOptions();
+            if (alive) updateOptions();
             break;
         }
         default:
@@ -676,21 +677,46 @@ LC_ActionOptionsPropertiesFiller* LC_ActionModifyOffset::createOptionsFiller() {
     return new LC_OffsetOptionsFiller();
 }
 
+void LC_ActionModifyOffset::setUseMultipleCopies(bool enabled) {
+    applyCopies(m_offsetData->number, enabled);
+}
+
+void LC_ActionModifyOffset::setCopiesNumber(int number) {
+    applyCopies(number, m_offsetData->multipleCopies);
+}
+
+void LC_ActionModifyOffset::applyCopies(int number, bool multiple) {
+    if (m_offsetData->number == number && m_offsetData->multipleCopies == multiple) return;
+    m_offsetData->number = number;
+    m_offsetData->multipleCopies = multiple;
+    refreshOffsetPreview();
+}
+
 double LC_ActionModifyOffset::getDistance() const {
     return m_offsetData->distance;
 }
 
-void LC_ActionModifyOffset::setDistance(const double distance) const {
-    m_offsetData->distance = distance;
+void LC_ActionModifyOffset::setDistance(double distance) {
+    applyDistance(distance, m_distanceIsFixed);
 }
 
-void LC_ActionModifyOffset::setDistanceFixed(const bool value) {
-    m_distanceIsFixed = value;
-    if (!value){
-        if (getStatus() == SetPosition){
-            setStatus(SetReferencePoint);
-        }
+void LC_ActionModifyOffset::setDistanceFixed(bool fixed) {
+    applyDistance(getDistance(), fixed);
+}
+
+void LC_ActionModifyOffset::applyDistance(double distance, bool fixed) {
+    if (getDistance() == distance && m_distanceIsFixed == fixed) return;
+    const bool restart = m_distanceIsFixed && !fixed && getStatus() == SetPosition;
+    m_offsetData->distance = distance;
+    m_distanceIsFixed = fixed;
+    if (restart) {
+        // Returning to the first pick makes the last hover the new candidate reference.
+        m_offsetData->coord = std::exchange(m_offsetData->sideFallback, RS_Vector(false));
+        const QPointer<LC_ActionModifyOffset> alive(this);
+        setStatus(SetReferencePoint);
+        if (!alive) return;
     }
+    refreshOffsetPreview();
 }
 
 bool LC_ActionModifyOffset::isAllowTriggerOnEmptySelection() {
