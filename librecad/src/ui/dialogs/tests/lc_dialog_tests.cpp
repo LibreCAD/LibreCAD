@@ -43,6 +43,9 @@
 #include "qg_dimoptions.h"
 #include "rs_actiondimaligned.h"
 #include "lc_dialog.h"
+#include "lc_fieldclickselection.h"
+#include "lc_settingguard.h"
+#include "qg_commandedit.h"
 #include "qg_snapmiddleoptions.h"
 
 namespace {
@@ -373,11 +376,109 @@ TEST_CASE("Dialog numeric selection preserves ordinary editing", "[gui][dialog][
         CHECK(editor(f.date)->selectedText() != f.date.text());
     }
     SECTION("showing a dialog again does not duplicate filters") {
-        const auto children = f.number.children().size();
+        const auto children = edit->children().size();
         f.dialog.hide();
         f.dialog.show();
         QApplication::processEvents();
-        CHECK(f.number.children().size() == children);
+        CHECK(edit->children().size() == children);
+    }
+}
+
+TEST_CASE("Clicking an input field follows the user's choice", "[gui][dialog][3125]") {
+    DialogFixture f;
+    using Mode = LC_FieldClickSelection::Mode;
+    lc::test::SettingGuard setting(RS_SETTINGS, "Appearance", "FieldClickSelection");
+    LC_FieldClickSelection filter;
+    qApp->installEventFilter(&filter);
+
+    // These fields are not in an LC_Dialog, like those of the tool options toolbar.
+    QWidget panel;
+    QVBoxLayout panelLayout(&panel);
+    QLineEdit text(&panel);
+    QSpinBox number(&panel);
+    QComboBox color(&panel);
+    QG_CommandEdit command(&panel);
+    QLineEdit start(&panel);
+    for (QWidget* widget : {static_cast<QWidget*>(&start), static_cast<QWidget*>(&text), static_cast<QWidget*>(&number),
+                            static_cast<QWidget*>(&color), static_cast<QWidget*>(&command)}) {
+        panelLayout.addWidget(widget);
+    }
+    text.setText("5.00");
+    number.setValue(40);
+    number.setSuffix(" px");
+    color.setEditable(true);
+    color.setEditText("#a54747");
+    command.setText("line");
+    const auto showPanel = [&] {
+        panel.resize(300, 240);
+        panel.show();
+        panel.activateWindow();
+        QApplication::processEvents();
+        start.setFocus();
+    };
+
+    SECTION("the whole value of every field is selected") {
+        setting.set(static_cast<int>(Mode::SelectAllFields));
+        showPanel();
+        click(text);
+        CHECK(text.selectedText() == "5.00");
+        type(text, "7");
+        CHECK(text.text() == "7");
+        click(*editor(number));
+        CHECK(editor(number)->selectedText() == "40");
+        click(*color.lineEdit());
+        CHECK(color.lineEdit()->selectedText() == "#a54747");
+        // A click in the field that has the focus places the caret.
+        click(*color.lineEdit());
+        CHECK_FALSE(color.lineEdit()->hasSelectedText());
+        // Coming back selects again.
+        click(text);
+        CHECK(text.selectedText() == "7");
+    }
+    SECTION("the command line always places the caret") {
+        setting.set(static_cast<int>(Mode::SelectAllFields));
+        showPanel();
+        click(command);
+        CHECK(command.hasFocus());
+        CHECK_FALSE(command.hasSelectedText());
+    }
+    SECTION("read-only text is not selected") {
+        setting.set(static_cast<int>(Mode::SelectAllFields));
+        text.setReadOnly(true);
+        showPanel();
+        click(text);
+        CHECK_FALSE(text.hasSelectedText());
+    }
+    SECTION("only numbers in dialogs are selected") {
+        setting.set(static_cast<int>(Mode::SelectDialogNumbers));
+        click(*editor(f.number));
+        CHECK(editor(f.number)->selectedText() == f.number.cleanText());
+        showPanel();
+        click(text);
+        CHECK_FALSE(text.hasSelectedText());
+        click(*editor(number));
+        CHECK_FALSE(editor(number)->hasSelectedText());
+    }
+    SECTION("a click only places the caret") {
+        setting.set(static_cast<int>(Mode::PlaceCaret));
+        click(*editor(f.number));
+        REQUIRE(f.number.hasFocus());
+        CHECK_FALSE(editor(f.number)->hasSelectedText());
+    }
+    SECTION("a changed choice applies to fields that are already open") {
+        setting.set(static_cast<int>(Mode::SelectAllFields));
+        showPanel();
+        click(text);
+        REQUIRE(text.hasSelectedText());
+        setting.set(static_cast<int>(Mode::PlaceCaret));
+        start.setFocus();
+        click(text);
+        CHECK(text.hasFocus());
+        CHECK_FALSE(text.hasSelectedText());
+    }
+    SECTION("an unknown stored value falls back to the default") {
+        setting.set(17);
+        CHECK(LC_FieldClickSelection::mode() == Mode::SelectDialogNumbers);
     }
 }
 

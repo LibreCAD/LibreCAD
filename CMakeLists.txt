@@ -1762,6 +1762,8 @@ set (SHARED_SOURCES
      librecad/src/ui/dialogs/file/qg_filedialog.h
      librecad/src/ui/dialogs/lc_dialog.cpp
      librecad/src/ui/dialogs/lc_dialog.h
+     librecad/src/ui/dialogs/lc_fieldclickselection.cpp
+     librecad/src/ui/dialogs/lc_fieldclickselection.h
      librecad/src/ui/dialogs/lc_inputtextdialog.cpp
      librecad/src/ui/dialogs/lc_inputtextdialog.h
      librecad/src/ui/dialogs/main/lc_dlgabout.cpp
