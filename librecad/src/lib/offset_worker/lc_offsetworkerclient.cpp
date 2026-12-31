@@ -444,17 +444,26 @@ LC_OffsetWorkerClient::Outcome LC_OffsetWorkerClient::conclude(Job& job, const Q
     outcome.diagnostics = std::move(job.diagnostics);
     const auto appendDiagnostic = [&outcome](const QByteArray& diagnostic) {
         if (diagnostic.isEmpty()) return;
-        const qsizetype newline = outcome.diagnostics.isEmpty() || outcome.diagnostics.endsWith('\n') ? 0 : 1;
-        const qsizetype available = DiagnosticCap - diagnostic.size() - newline;
-        if (outcome.diagnostics.size() > available) outcome.diagnostics.truncate(available);
-        if (newline && !outcome.diagnostics.isEmpty()) outcome.diagnostics.append('\n');
+        const qsizetype available = DiagnosticCap - diagnostic.size();
+        if (outcome.diagnostics.size() >= available) outcome.diagnostics.truncate(available - 1);
+        if (!outcome.diagnostics.isEmpty() && !outcome.diagnostics.endsWith('\n')) outcome.diagnostics.append('\n');
         outcome.diagnostics.append(diagnostic);
     };
-    if (outcome.status == Status::ProcessFailed && process) {
-        QByteArray processDiagnostic = QByteArrayLiteral("worker-process-state=") +
-            QByteArray::number(int(process->state())) + QByteArrayLiteral(" exit-status=") +
-            QByteArray::number(int(process->exitStatus())) + QByteArrayLiteral(" exit-code=") +
-            QByteArray::number(process->exitCode()) + QByteArrayLiteral(" pid=") +
+    if (!reaped || (outcome.status == Status::ProcessFailed && process)) {
+        // Quarantine releases the QProcess. Keep the original stop reason from the job.
+        QByteArray processDiagnostic;
+        if (!reaped) {
+            processDiagnostic = QByteArrayLiteral("worker-reap-failed stop-status=") +
+                QByteArray::number(job.stopping ? int(*job.stopping) : -1) +
+                QByteArrayLiteral(" elapsed-ms=") + QByteArray::number(outcome.elapsedMilliseconds) +
+                QByteArrayLiteral(" request-limit-ms=") + QByteArray::number(job.limit);
+        } else {
+            processDiagnostic = QByteArrayLiteral("worker-process-state=") +
+                QByteArray::number(int(process->state())) + QByteArrayLiteral(" exit-status=") +
+                QByteArray::number(int(process->exitStatus())) + QByteArrayLiteral(" exit-code=") +
+                QByteArray::number(process->exitCode());
+        }
+        processDiagnostic += QByteArrayLiteral(" pid=") +
             QByteArray::number(job.processId) + QByteArrayLiteral(" started=") +
             QByteArray::number(job.started) + QByteArrayLiteral(" input-closed=") +
             QByteArray::number(job.inputClosed);
@@ -475,6 +484,7 @@ void LC_OffsetWorkerClient::finish(bool reaped) {
     else if (m_queued) {
         auto queued = std::move(m_queued);
         Outcome refused; refused.status = Status::ReapFailed; refused.reaped = false;
+        refused.diagnostics = QByteArrayLiteral("worker-not-started=prior-reap-failure");
         deliver(std::move(queued->callback), std::move(refused));
     }
 }
