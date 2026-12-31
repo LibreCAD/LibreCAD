@@ -32,18 +32,11 @@ rem Static Qt kits have no Qt6Core.dll.
 set "LC_QT_CORE="
 if exist "%LC_QT_BINS%\Qt6Core.dll" set LC_QT_CORE="%LC_QT_BINS%\Qt6Core.dll"
 set "LC_EXE_ARCH="
-for %%f in ("windows\LibreCAD.exe" "windows\LibreCADOffsetWorker.exe" %LC_QT_CORE%) do (
-    set "LC_FILE_ARCH="
-    for /f "usebackq delims=" %%a in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\exe-arch.ps1" "%%~f"`) do set "LC_FILE_ARCH=%%a"
-    if not defined LC_FILE_ARCH (
-        echo [ERROR] Missing or invalid executable %%f.
-        goto :buildFailed
-    )
-    if not defined LC_EXE_ARCH set "LC_EXE_ARCH=!LC_FILE_ARCH!"
-    if /I not "!LC_FILE_ARCH!"=="!LC_EXE_ARCH!" (
-        echo [ERROR] %%f is !LC_FILE_ARCH!, expected !LC_EXE_ARCH!.
-        goto :buildFailed
-    )
+rem Start PowerShell once for the whole set, including on Windows ARM64.
+for /f "usebackq delims=" %%a in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\exe-arch.ps1" "windows\LibreCAD.exe" "windows\LibreCADOffsetWorker.exe" %LC_QT_CORE%`) do set "LC_EXE_ARCH=%%a"
+if not defined LC_EXE_ARCH (
+    echo [ERROR] Missing or invalid executable or mismatched architecture.
+    goto :buildFailed
 )
 echo [INFO] LibreCAD and LibreCADOffsetWorker are built for %LC_EXE_ARCH%.
 rem LC_ARCH says what the build is expected to be.

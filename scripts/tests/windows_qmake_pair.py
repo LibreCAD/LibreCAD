@@ -38,7 +38,7 @@ def verify(root):
         expected = error is None
         if deployed != expected or (result.returncode == 0) != expected or (error and error not in result.stdout):
             raise RuntimeError(f"{case} returned {result.returncode}\n{result.stdout}")
-        print("Passed", case)
+        print("Passed", case, flush=True)
 
     marker = root / "app/clean.marker"
     marker.touch()
@@ -65,11 +65,23 @@ def verify(root):
 
     # Only the GUI is in the project now, so make cannot restore the worker.
     worker = root / "windows/LibreCADOffsetWorker.exe"
-    worker.unlink()
+    saved = worker.with_suffix(".saved")
+    worker.rename(saved)
     build("missing worker", error="Missing or invalid executable")
     # A minimal DOS and PE header with the opposite machine type.
     worker.write_bytes(b"MZ" + bytes(58) + struct.pack("<I4sH", 64, b"PE\0\0", 0x14C))
     build("x86 worker in a 64-bit build", error="is x86, expected")
+
+    # A mismatched runtime must fail without printing the valid pair's architecture.
+    runtime = root / "Qt6Core.dll"
+    worker.rename(runtime)
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+         "scripts/exe-arch.ps1", "windows/LibreCAD.exe", str(saved), runtime.name],
+        cwd=root, timeout=120, capture_output=True, text=True, errors="replace")
+    if result.returncode == 0 or result.stdout.strip() or "Qt6Core.dll is x86, expected" not in result.stderr:
+        raise RuntimeError(f"Unexpected runtime check: {result.stdout} {result.stderr}")
+    print("Passed mismatched Qt runtime", flush=True)
 
 
 if __name__ == "__main__":
