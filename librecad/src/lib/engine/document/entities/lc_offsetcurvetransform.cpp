@@ -292,6 +292,16 @@ bool prepareMirror(Step &step) {
     return std::isfinite(squared) && squared > RS_TOLERANCE2;
 }
 
+// Ellipse grip editing is narrower than exact transform support. For typed
+// sources admit only the spline families whose source and cache move together.
+bool canTransport(const LC_OffsetCurve &curve) {
+    const auto &definition = curve.sourceDefinition();
+    if (!definition) return curve.hasEditableDefinition();
+    using Kind = LC_OffsetSourceGeometry::Kind;
+    const auto kind = definition->source.kind();
+    return (kind == Kind::Spline || kind == Kind::SplinePoints) && curve.isConsistent();
+}
+
 bool apply(RS_Entity &entity, const Step &step) {
     switch (step.kind) {
     case Step::Kind::Move:
@@ -625,7 +635,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
     if (const auto *native = dynamic_cast<const LC_OffsetCurve *>(&source)) {
         auto plain = native->toPlainSpline();
         std::unique_ptr<LC_OffsetCurve> transported;
-        if (!forcePlain && native->hasEditableDefinition())
+        if (!forcePlain && canTransport(*native))
             transported.reset(static_cast<LC_OffsetCurve *>(native->clone()));
         for (std::size_t i = 0; i < steps.size(); ++i) {
             const auto &step = admitted[i];
@@ -645,7 +655,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
             if (transported && (losesDefinition || sameCache(before, plain->getData()))) transported.reset();
             if (transported) {
                 if (!apply(*transported, step)) { result.failedStep = i; return result; }
-                if (!transported->hasEditableDefinition() || !sameCache(transported->getData(), plain->getData()))
+                if (!transported->isConsistent() || !sameCache(transported->getData(), plain->getData()))
                     transported.reset();
             }
         }
