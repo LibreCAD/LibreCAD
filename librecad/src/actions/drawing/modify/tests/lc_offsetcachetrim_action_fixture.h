@@ -365,6 +365,9 @@ public:
         return process ? int(process->state()) : -1;
     }
     static void previewDeadline(LC_OffsetTrimWorker& worker, qint64 value) { worker.m_previewLimit = value; }
+    static auto previewDeadlines(const LC_OffsetTrimWorker& worker) {
+        return std::pair{worker.m_previewLimit, worker.m_client.m_previewLimit};
+    }
     static void clientPreviewDeadline(LC_OffsetTrimWorker& worker, qint64 value) {
         worker.m_client.m_previewLimit = value;
     }
@@ -378,6 +381,16 @@ public:
     static LC_OffsetTrimWorker& worker(LC_ActionModifyTrim& action) { return *action.nativeTrimWorkerForTest(); }
     static void previewDeadline(LC_ActionModifyTrim& action, qint64 value) {
         action.setNativeTrimPreviewDeadlineForTest(value);
+    }
+    static void applyProfilePreviewTimeout(LC_ActionModifyTrim& action,
+            qint64 requested = qEnvironmentVariableIntValue("LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS")) {
+        if (requested <= 0) return;
+        using Limits = LC_OffsetWorkerClient::Deadlines;
+        const auto limit = std::clamp(requested, Limits::preview, Limits::commit);
+        previewDeadline(action, limit);
+        auto& trim = worker(action);
+        LC_OffsetTrimWorkerTestAccess::previewDeadline(trim, limit);
+        LC_OffsetTrimWorkerTestAccess::clientPreviewDeadline(trim, limit);
     }
     static QString previewDiagnostic(const LC_ActionModifyTrim& action) {
         return action.nativeTrimPreviewDiagnosticForTest();

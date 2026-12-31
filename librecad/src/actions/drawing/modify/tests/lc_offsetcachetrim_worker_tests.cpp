@@ -440,6 +440,24 @@ TEST_CASE("Native Trim action reaps a killed real helper and retries",
     trimActionWorkerFailure(false, false); trimActionWorkerFailure(true, false);
 }
 
+TEST_CASE("Trim profile preview limits cover the shared deadline and each worker request",
+          "[lc-offsetcurve][trim-worker-two-stage-diagnostics][trim-profile-deadline]") {
+    using Limits = LC_OffsetWorkerClient::Deadlines;
+    const std::pair<qint64, qint64> cases[] = {
+        {-1, Limits::preview}, {0, Limits::preview}, {1, Limits::preview},
+        {5000, 5000}, {60000, Limits::commit}
+    };
+    for (const auto& [requested, expected] : cases) {
+        CAPTURE(requested);
+        Drawing<true> f;
+        LC_ActionModifyTrimTestAccess::applyProfilePreviewTimeout(*f.action, requested);
+        const auto [shared, client] = LC_OffsetTrimWorkerTestAccess::previewDeadlines(
+            LC_ActionModifyTrimTestAccess::worker(*f.action));
+        CHECK(shared == expected);
+        CHECK(client == expected);
+    }
+}
+
 #ifdef Q_OS_UNIX
 TEST_CASE("Native Trim action reaps a stopped helper after its deadline and retries",
           "[gui][lc-offsetcurve][trim-action][trim-worker-action-fault][timeout]") {
