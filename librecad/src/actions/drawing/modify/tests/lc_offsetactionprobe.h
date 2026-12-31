@@ -48,7 +48,6 @@ public:
     using LC_ActionModifyOffset::doProcessCommand;
     using LC_ActionModifyOffset::onMouseLeftButtonReleaseSelected;
     using LC_ActionModifyOffset::onMouseMoveEventSelected;
-    using LC_ActionModifyOffset::updateActionPromptForSelected;
     using LC_ActionModifyOffset::updateActionPromptForSelection;
     using LC_ActionModifyOffset::onMouseRightButtonReleaseSelected;
     using LC_ActionPreSelectionAwareBase::m_selectedEntities;

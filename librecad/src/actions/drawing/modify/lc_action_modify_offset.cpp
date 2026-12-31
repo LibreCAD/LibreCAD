@@ -709,14 +709,16 @@ void LC_ActionModifyOffset::applyDistance(double distance, bool fixed) {
     const bool restart = m_distanceIsFixed && !fixed && getStatus() == SetPosition;
     m_offsetData->distance = distance;
     m_distanceIsFixed = fixed;
+    const QPointer<LC_ActionModifyOffset> alive(this);
     if (restart) {
         // Returning to the first pick makes the last hover the new candidate reference.
         m_offsetData->coord = std::exchange(m_offsetData->sideFallback, RS_Vector(false));
-        const QPointer<LC_ActionModifyOffset> alive(this);
         setStatus(SetReferencePoint);
         if (!alive) return;
     }
     refreshOffsetPreview();
+    // setStatus already updates the prompt. Redrawing can finish or destroy the action.
+    if (alive && !restart && m_selectionComplete && !isFinished() && currentContext()) updateActionPrompt();
 }
 
 bool LC_ActionModifyOffset::isAllowTriggerOnEmptySelection() {

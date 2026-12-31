@@ -1316,22 +1316,24 @@ TEST_CASE("The prompt says a distance can be typed, fixed or not, at either clic
     RS_Spline* spline = addDrawnSpline(f);
     f.select({spline});
 
-    f.start(5.0, false); // fixed
-    f.m_action->updateActionPromptForSelected(OffsetProbe::SetReferencePoint);
-    CHECK(f.m_context.prompt.contains("enter distance"));
-    CHECK(f.m_context.prompt.contains("5"));
+    f.start(5.0, false);
+    CHECK(f.m_context.prompt.contains("enter distance <5>"));
+    f.m_action->setDistance(10.);
+    CHECK(f.m_context.prompt.contains("enter distance <10>"));
+    f.m_action->setDistanceFixed(false);
+    CHECK(f.m_context.prompt.contains("reference point"));
+    CHECK(f.m_context.prompt.contains("enter distance <10>"));
 
-    startTwoClick(f); // not fixed, distance 10
-    f.m_action->updateActionPromptForSelected(OffsetProbe::SetReferencePoint);
-    CHECK(f.m_context.prompt.contains("enter distance"));
-    CHECK(f.m_context.prompt.contains("10"));
-
-    const LC_MouseEvent first = eventAt(0.0, 0.0);
-    f.m_action->onMouseLeftButtonReleaseSelected(OffsetProbe::SetReferencePoint, &first);
-    const int atPosition = f.m_action->getStatus();
-    REQUIRE(atPosition != OffsetProbe::SetReferencePoint);
-    f.m_action->updateActionPromptForSelected(atPosition);
-    CHECK(f.m_context.prompt.contains("enter distance"));
+    if (GENERATE(false, true)) {
+        f.submit(false, {0, 0});
+        REQUIRE(f.m_action->getStatus() == OffsetProbe::SetPosition);
+        CHECK(f.m_context.prompt.contains("enter distance <10>"));
+    }
+    REQUIRE(f.m_action->doProcessCommand(f.m_action->getStatus(), QStringLiteral("7")));
+    CHECK(f.m_context.prompt.contains("enter distance <7>"));
+    CHECK_FALSE(f.m_context.prompt.contains("reference point"));
+    CHECK(spline->isSelected());
+    CHECK(f.m_graphic.countUndoCycles() == 0);
 }
 
 TEST_CASE("A typed distance fixes it, and the next click offsets by it", "[curve-offset][action]") {
@@ -1750,6 +1752,14 @@ TEST_CASE("Pending Area production cannot publish after its context changes",
             CHECK_FALSE(f.m_action->isPreparing());
             CHECK(LC_OffsetCreationActionTestAccess::requests(*f.m_action) == 1);
             checkUnchanged();
+        }
+        SECTION("a redraw retires the action during a typed distance change") {
+            QObject::connect(&f.m_view, &RS_GraphicView::drawingRedrawRequested, f.m_action.get(),
+                             [&] { f.m_action.reset(); });
+            REQUIRE(f.m_action->doProcessCommand(OffsetProbe::SetReferencePoint, QStringLiteral("2")));
+            CHECK_FALSE(f.m_action);
+            CHECK(square->isSelected());
+            CHECK(f.m_graphic.countUndoCycles() == 0);
         }
         SECTION("mode") { options.mode = LC_OffsetMode::Curve; checkUnchanged(); }
         SECTION("fill rule") { options.fillRule = LC_CurveFillRule::EvenOdd; checkUnchanged(); }
