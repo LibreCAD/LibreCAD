@@ -28,6 +28,12 @@
 
 namespace LC_OffsetSourceDetail {
 namespace {
+bool validOutputArc(const RS_ArcData& arc) noexcept {
+    // Output arcs also carry cached rendering angles over the worker protocol.
+    return arc.isValid() && arc.center.z == 0.0 && std::isfinite(arc.startAngleDegrees) &&
+           std::isfinite(arc.otherAngleDegrees) && std::isfinite(arc.angularLength);
+}
+
 bool finitePoints(const std::vector<RS_Vector>& points) noexcept {
     return points.size() <= MaximumSourceItems &&
            std::all_of(points.begin(), points.end(), LC_OffsetSourceDetail::finite);
@@ -984,8 +990,7 @@ bool LC_OffsetSourceGeometry::isWellFormedOutput() const noexcept {
     return std::visit([](const auto& data) noexcept {
         using T = std::decay_t<decltype(data)>;
         if constexpr (std::is_same_v<T, RS_ArcData>) {
-            return data.isValid() && finite(data.center) && std::isfinite(data.radius) && data.radius > 0.0 &&
-                   std::isfinite(data.angle1) && std::isfinite(data.angle2);
+            return validOutputArc(data);
         } else if constexpr (std::is_same_v<T, RS_CircleData>) {
             return data.isValid() && finite(data.center) && std::isfinite(data.radius) && data.radius > 0.0;
         } else if constexpr (std::is_same_v<T, LC_OffsetPolylineData>) {
@@ -999,8 +1004,7 @@ bool LC_OffsetSourceGeometry::isWellFormedOutput() const noexcept {
                         return finite(value.startpoint) && finite(value.endpoint) &&
                                (value.startpoint.x != value.endpoint.x || value.startpoint.y != value.endpoint.y);
                     else
-                        return value.isValid() && finite(value.center) && std::isfinite(value.radius) &&
-                               value.radius > 0.0 && std::isfinite(value.angle1) && std::isfinite(value.angle2);
+                        return validOutputArc(value);
                 }, segment);
             });
         } else {

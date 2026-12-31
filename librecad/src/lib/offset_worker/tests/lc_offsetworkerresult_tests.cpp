@@ -1448,6 +1448,37 @@ QCborArray producedRoundtrip(const Req::Request& r, const Reply::Produced& d) {
 }
 }
 
+TEST_CASE("Produced arcs preserve finite rendering angles and reject nonfinite ones",
+          "[lc-offsetcurve][worker-protocol][reply][arc]") {
+    auto r = producedRequest();
+    auto& op = std::get<Req::Produce>(r.operation);
+    op.source = LC_OffsetSourceGeometry{RS_ArcData{{0, 0}, 1, pi / 6, 2 * pi / 3, false}};
+    Reply::Produced d;
+    d.source.status = LC_OffsetSourceStatus::Succeeded;
+    d.source.copiesRequested = d.source.copiesMade = 1;
+    d.source.usage = {0, 1, 1};
+    d.copyOutputCounts = {1};
+    d.outputStatus = Reply::OrdinaryStatus::Complete;
+    RS_ArcData arc{{0, 0}, 1.25, pi / 6, 2 * pi / 3, false};
+    arc.startAngleDegrees = 30;
+    arc.otherAngleDegrees = 120;
+    arc.angularLength = 90;
+    d.outputs = {LC_OffsetSourceGeometry{arc}};
+    const auto wire = producedRoundtrip(r, d);
+    qsizetype field = 5;
+    for (auto member : {&RS_ArcData::startAngleDegrees, &RS_ArcData::otherAngleDegrees, &RS_ArcData::angularLength}) {
+        CAPTURE(field);
+        CHECK(wire == patched(wire, {4, 5, 0, 1, 1, field}, arc.*member));
+        auto bad = arc;
+        bad.*member = std::numeric_limits<double>::infinity();
+        d.outputs[0] = LC_OffsetSourceGeometry{bad};
+        CHECK_FALSE(Req::Values::encodeProducedGeometry(LC_OffsetSourceGeometry{bad}));
+        CHECK_FALSE(Reply::encode(producedReply(r, d), r));
+        CHECK_FALSE(Reply::decode(patched(wire, {4, 5, 0, 1, 1, field}, bad.*member), r));
+        ++field;
+    }
+}
+
 TEST_CASE("Produced Curve polylines account exact children independently of fitted pieces",
           "[lc-offsetcurve][worker-protocol][reply][polyline][join]") {
     auto r = producedRequest();
@@ -1473,6 +1504,11 @@ TEST_CASE("Produced Curve polylines account exact children independently of fitt
     reject(bad, patched(patched(wire, {4, 0, 4, 0}, 1), {4, 0, 14, 0}, 1));
     bad = d;
     auto& path = std::get<LC_OffsetPolylineData>(std::get<LC_OffsetSourceGeometry>(bad.outputs[0]).value);
+    auto& arc = std::get<RS_ArcData>(path.segments[1]);
+    const auto saved = arc.angularLength;
+    arc.angularLength = std::numeric_limits<double>::quiet_NaN();
+    reject(bad, patched(wire, {4, 5, 0, 1, 1, 3, 1, 1, 7}, arc.angularLength));
+    arc.angularLength = saved;
     auto& line = std::get<RS_LineData>(path.segments[0]);
     line.endpoint.x = 0.5;
     reject(bad, patched(wire, {4, 5, 0, 1, 1, 3, 0, 1, 1, 0}, 0.5));
