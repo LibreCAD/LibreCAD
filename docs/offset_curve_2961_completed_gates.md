@@ -589,6 +589,54 @@ Additional local checks went beyond those assertions.
   These results cover the tested drawings. Packaged UI and AutoCAD
   acceptance remain open.
 
+### Follow-ups after #3193
+
+On 2026-12-31 `master` was [`d4c18a90a`](https://github.com/LibreCAD/LibreCAD/commit/d4c18a90a0f4e97be866870b09346832f6f39203).
+The [progress vector](#recent-published-commit-snapshots) is unchanged,
+including D 0/8 and H 0/5. No closeout milestone changed or reopened.
+These squash merges landed after [`947d61617`](https://github.com/LibreCAD/LibreCAD/commit/947d616173b6f0d674a72ba9c51b9f079083fdfa).
+They are product, packaging or test work. They do not supply U2–U4, F2
+or F3 evidence.
+
+| Merge | Subject |
+| --- | --- |
+| [#3433](https://github.com/LibreCAD/LibreCAD/pull/3433) | Keep trimmed spline, parabola and hyperbola offsets editable |
+| [#3435](https://github.com/LibreCAD/LibreCAD/pull/3435) | Resolve area offset picks by fill rule and bound region construction |
+| [#3436](https://github.com/LibreCAD/LibreCAD/pull/3436) | Preserve exact lines and arcs in trimmed polyline offsets |
+| [#3439](https://github.com/LibreCAD/LibreCAD/pull/3439) | Carry closed polyline Area offsets through Modify and the worker |
+| [#3446](https://github.com/LibreCAD/LibreCAD/pull/3446) | Expose Area offsets and fill rules in both Modify panels |
+| [#3447](https://github.com/LibreCAD/LibreCAD/pull/3447) | Trim Modify polyline offsets with checked Miter and Round joins |
+| [#3448](https://github.com/LibreCAD/LibreCAD/pull/3448) | Extend Area offsets to circles, full ellipses and closed splines |
+| [#3453](https://github.com/LibreCAD/LibreCAD/pull/3453) | Restore ARM64 AppImage builds and launch the offset worker through AppRun |
+| [#3454](https://github.com/LibreCAD/LibreCAD/pull/3454) | Package the offset worker in the Snap and test it under confinement |
+| [#3460](https://github.com/LibreCAD/LibreCAD/pull/3460) | Compile shared LibreCAD sources once for the qmake GUI and offset worker |
+| [#3473](https://github.com/LibreCAD/LibreCAD/pull/3473) | Compile offset source geometry once and verify closed Area previews |
+| [#3474](https://github.com/LibreCAD/LibreCAD/pull/3474) | Require a matching offset worker before Windows qmake deployment |
+| [#3475](https://github.com/LibreCAD/LibreCAD/pull/3475) | Compile isolation helpers once for focused CMake tests |
+| [#3477](https://github.com/LibreCAD/LibreCAD/pull/3477) | Check closed cubic Area previews in the AppImage view |
+| [#3478](https://github.com/LibreCAD/LibreCAD/pull/3478) | Verify the Windows qmake GUI and offset worker on demand |
+| [#3487](https://github.com/LibreCAD/LibreCAD/pull/3487) | Compile Qt resources once for focused offset and UI tests |
+| [#3488](https://github.com/LibreCAD/LibreCAD/pull/3488) | Refresh Modify → Offset previews and prompts after option changes |
+| [#3489](https://github.com/LibreCAD/LibreCAD/pull/3489) | Validate selected polyline segments before offset preparation |
+| [#3490](https://github.com/LibreCAD/LibreCAD/pull/3490) | Check standalone arc rendering fields before encoding offset requests |
+| [#3491](https://github.com/LibreCAD/LibreCAD/pull/3491) | Compile shared offset and entity replacement test cases once |
+| [#3493](https://github.com/LibreCAD/LibreCAD/pull/3493) | Honor the trim preview test timeout for each worker request |
+| [#3494](https://github.com/LibreCAD/LibreCAD/pull/3494) | Reject nonfinite arc painting angles in offset worker replies |
+| [#3495](https://github.com/LibreCAD/LibreCAD/pull/3495) | Keep projected primitives out of Curve offset replacements |
+| [#3497](https://github.com/LibreCAD/LibreCAD/pull/3497) | Check the Windows GUI, offset worker and Qt architecture in one PowerShell process |
+| [#3503](https://github.com/LibreCAD/LibreCAD/pull/3503) | Keep safe miters on open straight polylines after corner trimming |
+| [#3504](https://github.com/LibreCAD/LibreCAD/pull/3504) | Preserve editable spline offsets through exact Mirror and scale operations |
+| [#3505](https://github.com/LibreCAD/LibreCAD/pull/3505) | Keep full ellipse offset previews visible during equivalent mouse moves |
+| [#3506](https://github.com/LibreCAD/LibreCAD/pull/3506) | Keep the offset worker stop reason when reaping fails |
+
+The two [correctness probes](plan_offset_curve_2961.md#reproduced-correctness-gaps)
+remain the first code work. [#3500](https://github.com/LibreCAD/LibreCAD/issues/3500)
+is addressed by #3503 for the reconstructed open straight polyline.
+[#3501](https://github.com/LibreCAD/LibreCAD/issues/3501) is only partly
+addressed: exact Mirror and uniform scale keep spline definitions, while
+a control-point edit still drops them. [#3502](https://github.com/LibreCAD/LibreCAD/issues/3502)
+still needs a packaged confirmation of ellipse Offset clicks.
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.
