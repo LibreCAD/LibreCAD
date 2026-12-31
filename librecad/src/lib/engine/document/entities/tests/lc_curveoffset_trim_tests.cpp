@@ -1376,6 +1376,55 @@ TEST_CASE("Unsafe extensions preserve just the affected round joins", "[curve-of
     }
 }
 
+TEST_CASE("Clipped straight miters respect direction, clearance and work limits",
+          "[curve-offset][trim][polyline][exact][miter][3500]") {
+    const bool reverse = GENERATE(false, true);
+    const double coordinate = GENERATE(0., 1e9);
+    const RS_Vector origin{coordinate, -coordinate};
+    CAPTURE(reverse, coordinate);
+    const auto side = reverse ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right;
+    RS_Polyline source;
+    const auto make = [&](std::vector<RS_Vector> points) {
+        if (reverse) std::reverse(points.begin(), points.end());
+        for (const auto& point : points) source.addVertex(origin + point.rotated(.37));
+        source.endPolyline();
+    };
+    SECTION("two consecutive inversions cannot be resolved in traversal order") {
+        make({{0, 0}, {4, 0}, {4.5, 1}, {5, 0}, {6, -.5}, {10, 1}});
+        const auto chain = mitered(source, side);
+        CHECK(std::any_of(chain.begin(), chain.end(), [](const auto& s) { return s.arc; }));
+    }
+    SECTION("one collinear continuation and one collapsed interior line") {
+        const double d = 107.056;
+        make({{0, 0}, {50, 20}, {90, 0}, {110, 10}, {120, 0}, {125, 20}, {130, 40}});
+        const auto round = trimPolyline(source, side, d);
+        REQUIRE(round.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(round.entities.size() == 1);
+        const auto rounded = storedSegments(static_cast<const RS_Polyline&>(*round.entities.front()));
+        CHECK(std::any_of(rounded.begin(), rounded.end(), [](const auto& s) { return s.arc; }));
+        auto options = LC_CurveOffset::makeOffsetOptions(source, d);
+        const auto run = [&] {
+            return LC_CurveOffsetInternal::createTrimmedPolylines(source, LC_CurveOffset::makeSideRequest(side, d),
+                options, LC_CurveOffset::makeDirectSourceBudget(), true);
+        };
+        const auto full = run();
+        REQUIRE(full.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(full.entities.size() == 1);
+        const auto chain = storedSegments(static_cast<const RS_Polyline&>(*full.entities.front()));
+        REQUIRE(chain.size() == 5);
+        for (const auto& s : chain) {
+            CHECK_FALSE(s.arc);
+            for (const auto& t : storedSegments(source)) CHECK(segmentDistance(s, t) >= d - 2e-6);
+        }
+        const auto& work = full.intersectionDiagnostics.work;
+        REQUIRE(work.refinementBoxPairs == 6);
+        options.maxIntersectionPairs = work.totalBoxPairs - 1;
+        const auto limited = run();
+        CHECK(limited.status == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(limited.entities.empty());
+    }
+}
+
 TEST_CASE("Two short-span miters charge both checks and just the stored leaves",
           "[curve-offset][trim][polyline][exact][miter][limits]") {
     RS_Polyline source;

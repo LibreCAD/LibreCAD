@@ -1246,6 +1246,7 @@ struct TrimmedPath {
     std::vector<const LC_OffsetCubicPiece*> pieces;
     SegmentChain stored;
     std::vector<Miter> miters;
+    bool clippedCorner{};
     bool closed{};
 };
 
@@ -1422,8 +1423,11 @@ bool reconstructPath(const OffsetSource& source, const PolylineOffsetSource& pol
             const double left = source.closed() && p.sourceCornerParameter == breaks.front()
                                     ? breaks.back() : p.sourceCornerParameter;
             if (!before.arcCentre.valid && !after.arcCentre.valid &&
-                before.sourceT1 == left && after.sourceT0 == p.sourceCornerParameter)
+                before.sourceT1 == left && after.sourceT0 == p.sourceCornerParameter) {
                 path.miters.push_back({chain.size()});
+            } else {
+                path.clippedCorner = true;
+            }
         }
         if (s.arc && std::abs(s.sweep) >= 2.0 * M_PI) {
             if (std::abs(s.sweep) > 2.0 * M_PI + 32.0 * std::numeric_limits<double>::epsilon()) return false;
@@ -1473,6 +1477,19 @@ LC_OffsetSegment relativeTo(LC_OffsetSegment s, const RS_Vector& origin) {
     return s;
 }
 
+// Allow only world-coordinate roundoff at the inclusive four-radius limit.
+double miterBound(double radius, const RS_Vector& vertex, double tolerance) {
+    const double limit = 4.0 * radius;
+    return limit + std::min(tolerance, 8.0 * g_eps * std::max(limit, vertex.magnitude()));
+}
+
+bool chargeMiter(const LC_CurveOffsetOptions& options, LC_IntersectionWorkStats& work) {
+    if (work.totalBoxPairs >= options.maxIntersectionPairs) return false;
+    ++work.totalBoxPairs;
+    ++work.refinementBoxPairs;
+    return true;
+}
+
 // Intersect finite, directed extensions. A tip within 4r of the vertex is
 // at most 5r from either shoulder. An arc taking the long way around to an
 // intersection behind the shoulder is never a continuation.
@@ -1500,12 +1517,9 @@ bool miterTip(const SegmentChain& chain, Miter& proposal, const double tolerance
     const auto outgoing = extend(after.reversed());
     double shortest = std::numeric_limits<double>::infinity();
     bool unique = false;
-    // At the inclusive limit, account only for roundoff in the world-space
-    // shoulders. Using the full geometry tolerance could admit longer tips.
-    const double limit = 4.0 * join.radius;
-    const double slack = std::min(tolerance, 8.0 * g_eps * std::max(limit, join.centre.magnitude()));
+    const double limit = miterBound(join.radius, join.centre, tolerance);
     for (const auto& tip : segmentIntersections(incoming, outgoing, 0.0)) {
-        if (!(tip.magnitude() <= limit + slack)) continue;
+        if (!(tip.magnitude() <= limit)) continue;
         auto legs = std::array{incoming, outgoing};
         const auto reaches = [&](LC_OffsetSegment& leg, const double sweep) {
             moveEndpoint(leg, false, tip);
@@ -1572,9 +1586,7 @@ LC_IntersectionStatus checkTrimmedPaths(const SegmentChain& source, std::vector<
         const auto& chain = path.stored;
         addChain(chain, path.closed);
         for (auto& proposal : path.miters) {
-            if (work.totalBoxPairs >= options.maxIntersectionPairs) return LC_IntersectionStatus::LimitExceeded;
-            ++work.totalBoxPairs;
-            ++work.refinementBoxPairs;
+            if (!chargeMiter(options, work)) return LC_IntersectionStatus::LimitExceeded;
             if (!miterTip(chain, proposal, options.tolerance.evaluation + options.tolerance.nodeMerge)) {
                 proposal.conflict = true;
                 continue;
@@ -1642,6 +1654,93 @@ LC_IntersectionStatus checkTrimmedPaths(const SegmentChain& source, std::vector<
         }
     }
     return LC_IntersectionStatus::Ok;
+}
+
+// A trimmed round join can consume a line whose miter tips would still
+// leave a forward span. Try the shifted lines together, but only for one
+// open chain with intact endpoints. Keep the ordinary proposals on conflict.
+LC_IntersectionStatus recoverLineMiters(const SegmentChain& source, TrimmedPath& path, double d,
+                                        const LC_CurveOffsetOptions& options, LC_IntersectionWorkStats& work) {
+    constexpr auto unchanged = LC_IntersectionStatus::Ok;
+    if (path.closed || source.size() < 3 ||
+        std::any_of(source.begin(), source.end(), [](const auto& s) { return s.arc; })) return unchanged;
+
+    const double tolerance = options.tolerance.evaluation + options.tolerance.nodeMerge;
+    std::vector<TrimmedPath> candidate(1);
+    auto& chain = candidate.front().stored;
+    chain.resize(source.size());
+    std::vector<RS_Vector> directions;
+    directions.reserve(source.size());
+    for (const auto& line : source) directions.push_back((line.b - line.a) / line.length());
+    const auto shift = [d](const RS_Vector& u) { return RS_Vector{-u.y * d, u.x * d}; };
+    chain.front().a = source.front().a + shift(directions.front());
+    chain.back().b = source.back().b + shift(directions.back());
+    if (chain.front().a.distanceTo(path.stored.front().a) > tolerance ||
+        chain.back().b.distanceTo(path.stored.back().b) > tolerance) return unchanged;
+
+    const auto join = [&](size_t i, size_t j) {
+        const auto& v = directions[i];
+        const auto& u = directions[j];
+        const auto& corner = source[i].b;
+        const auto delta = source[j].a - corner;
+        RS_Vector tip;
+        if (j == i + 1) {
+            // The bisector also handles a straight continuation.
+            const double scale = 1.0 + dot(v, u);
+            if (scale <= 0.0) return false;
+            tip = (shift(v) + shift(u)) / scale;
+        } else {
+            const double den = cross(v, u);
+            if (std::abs(den) <= options.angleTolerance) return false;
+            tip = shift(v) + v * (cross(delta + shift(u) - shift(v), u) / den);
+        }
+        const auto point = corner + tip;
+        if (!isFinite(point) || tip.magnitude() > miterBound(std::abs(d), corner, tolerance) ||
+            (tip - delta).magnitude() > miterBound(std::abs(d), source[j].a, tolerance) ||
+            std::abs(cross(v, point - corner) - d) > tolerance ||
+            std::abs(cross(u, point - source[j].a) - d) > tolerance) return false;
+        chain[i].b = chain[j].a = point;
+        return true;
+    };
+    const auto forward = [&](size_t i) { return dot(chain[i].b - chain[i].a, directions[i]) > tolerance; };
+    for (size_t i = 1; i < chain.size(); ++i) {
+        if (!chargeMiter(options, work)) return LC_IntersectionStatus::LimitExceeded;
+        if (!join(i - 1, i)) return unchanged;
+    }
+
+    // Decide which spans collapsed before changing any joints. Never trim
+    // a terminal span or resolve adjacent collapses in traversal order.
+    std::vector<bool> collapsed(chain.size());
+    for (size_t i = 0; i < chain.size(); ++i) collapsed[i] = !forward(i);
+    if (collapsed.front() || collapsed.back()) return unchanged;
+    for (size_t i = 1; i + 1 < chain.size(); ++i) {
+        if (!collapsed[i]) continue;
+        if (collapsed[i + 1]) return unchanged;
+        if (!chargeMiter(options, work)) return LC_IntersectionStatus::LimitExceeded;
+        if (!join(i - 1, i + 1)) return unchanged;
+    }
+    for (const auto* piece : path.pieces) {
+        if (piece->provenance.arcCentre.valid) continue;
+        // A sharp join may trim a shoulder but must still overlap each
+        // retained straight interval. Each line has one adapter span.
+        const auto i = piece->provenance.sourceSpan;
+        if (i >= chain.size() || collapsed[i] ||
+            dot(piece->bezier.back() - chain[i].a, directions[i]) <= tolerance ||
+            dot(chain[i].b - piece->bezier.front(), directions[i]) <= tolerance) return unchanged;
+    }
+    size_t kept = 0;
+    for (size_t i = 0; i < chain.size(); ++i) {
+        if (collapsed[i]) continue;
+        if (!forward(i)) return unchanged;
+        chain[kept++] = chain[i];
+    }
+    chain.resize(kept);
+    const auto status = checkTrimmedPaths(source, candidate, std::abs(d), options, work);
+    if (status == LC_IntersectionStatus::Ok) {
+        path.stored = std::move(chain);
+        path.miters.clear();
+    }
+    return status == LC_IntersectionStatus::LimitExceeded ? status : unchanged;
 }
 
 void applyMiters(TrimmedPath& path) {
@@ -1785,20 +1884,24 @@ static LC_CurveOffsetMaterializationResult materialize(const RS_Entity& source,
             result.status = LC_CurveOffsetStatus::LimitExceeded;
             return result;
         }
-        bool proposals = false;
         for (auto& path : paths) {
             if (!reconstructPath(*adapter, *polyline, path, options, result.sampleUnits, miter)) {
                 result.status = result.sampleUnits > options.maxSamples ? LC_CurveOffsetStatus::LimitExceeded
                                                                        : LC_CurveOffsetStatus::FitFailed;
                 return result;
             }
-            proposals |= !path.miters.empty();
         }
         auto& diagnostics = result.intersectionDiagnostics;
         diagnostics = {};
         diagnostics.stage = LC_CurveOffsetGeometryResult::IntersectionDiagnostics::Stage::MaterializedOutput;
         input = storedSegments(static_cast<const RS_Polyline&>(source));
-        if (proposals) {
+        if (!adapter->closed() && paths.size() == 1 && paths.front().clippedCorner) {
+            diagnostics.status = recoverLineMiters(input, paths.front(), geometry.signedDistance,
+                                                   options, diagnostics.work);
+            result.status = fromIntersectionStatus(diagnostics.status);
+            if (result.status != LC_CurveOffsetStatus::Ok) return result;
+        }
+        if (std::any_of(paths.begin(), paths.end(), [](const auto& p) { return !p.miters.empty(); })) {
             diagnostics.status = checkTrimmedPaths(input, paths, std::abs(geometry.signedDistance), options,
                                                    diagnostics.work, true);
             result.status = fromIntersectionStatus(diagnostics.status);

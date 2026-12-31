@@ -753,6 +753,37 @@ TEST_CASE("Matrix M-P8: a repeated vertex", "[offset][matrix]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Miter keeps short straight supports until they collapse",
+          "[offset][matrix][join][3500][curve-offset][action][preview]") {
+    const bool reverse = GENERATE(false, true);
+    std::vector<Vertex> points{{0, 0}, {50, 20}, {90, 0}, {110, 10}, {120, 0}, {130, 40}};
+    if (reverse) std::reverse(points.begin(), points.end());
+    MatrixFixture f(polyline(points, false));
+    const double distance = std::hypot(17.5, 20.25);
+    const auto run = f.run({103.5, -3.5}, distance, 4, true);
+    REQUIRE(run.outcome.complete());
+    CHECK(run.sourceKept);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.made.size() == 4);
+    for (std::size_t i = 0; i < run.made.size(); ++i) {
+        CAPTURE(i, reverse);
+        const auto* path = dynamic_cast<const RS_Polyline*>(run.made[i]);
+        REQUIRE(path);
+        CHECK_FALSE(path->isClosed());
+        REQUIRE(path->count() == (i == 3 ? 4 : 5));
+        for (const auto* child : *path) CHECK(child->rtti() == RS2::EntityLine);
+        // Intersect the lines of slope -1/2 and +1/2. On copy four the
+        // latter would run backwards, so intersect with slope -1 instead.
+        const double d = distance * (i + 1);
+        const double x = i == 3 ? 150.0 - d * (2 * std::sqrt(2.) - kRoot5) : 90.0;
+        const RS_Vector joint{x, 45.0 - 0.5 * (x + d * kRoot5)};
+        auto vertices = verticesOf(*path);
+        if (reverse) std::reverse(vertices.begin(), vertices.end());
+        CHECK(vertices[2].distanceTo(joint) < 1e-6);
+    }
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P9: the zigzag", "[offset][matrix]") {
     const double s = 0.8 / kRoot5;
     const double m = 0.8 * kRoot5;
