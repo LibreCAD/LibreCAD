@@ -73,6 +73,21 @@ class FixtureManifestTests(unittest.TestCase):
                 errors = self.validate(data)
                 self.assertTrue(any(message in error for error in errors), errors)
 
+    def test_invalid_fixture_list_entries_report_errors(self) -> None:
+        fields = (
+            "featureFamilies", "versionRows", "dwgTsRows", "writerRows",
+            "expectedDiagnostics", "requiredOracles",
+        )
+        for field in fields:
+            for value in (None, 3, True, {}, []):
+                with self.subTest(field=field, value=value):
+                    data = copy.deepcopy(self.data)
+                    fixture = next(f for f in data["fixtures"] if f["defaultEnabled"])
+                    fixture[field] = ["valid", value]
+                    errors = self.validate(data)
+                    self.assertIn(
+                        f"{fixture['id']}: {field}[1] must be a string", errors)
+
     def test_invalid_dwg_evidence_role_reports_error(self) -> None:
         data = copy.deepcopy(self.data)
         fixture = next(f for f in data["fixtures"] if f["defaultEnabled"])
