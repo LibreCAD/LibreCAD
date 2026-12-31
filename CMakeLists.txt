@@ -4721,6 +4721,11 @@ if (BUILD_TESTS)
                 "[modification][offset][area]" --reporter compact)
         set_tests_properties(librecad_offset_area_preparation_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_offset_ordered_preparation_tests
+            COMMAND $<TARGET_FILE:librecad_offset_source_preparation_tests>
+                "[modification][offset][ordered-preparation]" --reporter compact)
+        set_tests_properties(librecad_offset_ordered_preparation_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_library_browser_layout_tests
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[library-browser]" --reporter compact)

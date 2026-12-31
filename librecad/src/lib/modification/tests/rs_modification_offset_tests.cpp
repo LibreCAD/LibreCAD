@@ -880,6 +880,72 @@ TEST_CASE("Offset checks the parent and selected segments before building a run"
     CHECK(batch.entitiesToDelete.isEmpty());
 }
 
+TEST_CASE("Curve offset keeps projected and nonplanar primitives out of both batch paths",
+          "[modification][offset][ordered-preparation][provenance]") {
+    // A projected bulged LWPOLYLINE can import as separate lines and elliptic arcs.
+    RS_Line line{nullptr, RS_LineData{{0, 0}, {10, 0}}};
+    line.setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_POLYLINE_OCS")});
+    RS_Ellipse projected{nullptr, RS_EllipseData{{15, 0}, {5, 0}, .5, M_PI, 2 * M_PI, false}};
+    projected.setDrwExtData({std::make_shared<DRW_Variant>(1001, "librecad_conic_ocs")});
+    RS_Ellipse tilted{nullptr, RS_EllipseData{{15, 0}, {5, 0, 1}, .5, 0, 0, false}};
+    RS_Line elevated{nullptr, RS_LineData{{0, 0, 1}, {10, 0}}};
+    RS_Circle circle{nullptr, RS_CircleData{{0, 0, 1}, 5}};
+    RS_Arc arc{nullptr, RS_ArcData{{0, 0}, 5, 0, M_PI_2, false}};
+    arc.getData().angularLength = std::numeric_limits<double>::infinity();
+    RS_Line valid{nullptr, RS_LineData{{0, 3}, {10, 3}}};
+    valid.setDrwExtData({std::make_shared<DRW_Variant>(1001, "CUSTOM"),
+                         std::make_shared<DRW_Variant>(1000, "LibreCAD_POLYLINE_OCS")});
+    const QList<RS_Entity*> selected{&line, &projected, &tilted, &elevated, &circle, &arc, &valid};
+    const auto data = towards({15, -6}, 1.);
+    const auto check = [&](const LC_OffsetBatchOutcome& outcome, const LC_DocumentModificationBatch& batch) {
+        REQUIRE(outcome.sources.size() == selected.size());
+        for (const auto& row : outcome.sources) {
+            CHECK(row.complete() == (row.source == &valid));
+            if (row.source != &valid) CHECK(row.engineStatus == LC_CurveOffsetStatus::InvalidSource);
+        }
+        CHECK(batch.entitiesToAdd.size() == 1);
+        CHECK(batch.entitiesToDelete == QList<RS_Entity*>{&valid});
+    };
+    BatchGuard direct;
+    const auto outcome = RS_Modification::offsetWithOutcome(data, selected, false, {}, direct.ctx);
+    check(outcome, direct.ctx);
+    LC_OffsetBatchPreparation prepared{data, selected, false, {}};
+    LC_DocumentModificationBatch batch;
+    REQUIRE(prepared.advance(batch));
+    check(prepared.outcome(), batch);
+}
+
+TEST_CASE("Curve offset retains a standalone full-turn arc but rejects an empty sweep",
+          "[modification][offset][ordered-preparation][provenance]") {
+    RS_Arc full{nullptr, RS_ArcData{{0, 0}, 5, 0, 2 * M_PI, false}};
+    RS_Arc empty{nullptr, RS_ArcData{{0, 0}, 5, 0, 0, false}};
+    RS_Arc projected{nullptr, full.getData()};
+    projected.setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_CONIC_OCS")});
+    const QList<RS_Entity*> selected{&full, &empty, &projected};
+    const auto data = towards({8, 0}, 1.);
+    const auto check = [&](const LC_OffsetBatchOutcome& outcome, const LC_DocumentModificationBatch& batch) {
+        REQUIRE(outcome.sources.size() == selected.size());
+        CHECK(outcome.sources[0].complete());
+        CHECK(outcome.sources[1].engineStatus == LC_CurveOffsetStatus::InvalidSource);
+        CHECK(outcome.sources[2].engineStatus == LC_CurveOffsetStatus::InvalidSource);
+        CHECK(batch.entitiesToDelete == QList<RS_Entity*>{&full});
+        REQUIRE(batch.entitiesToAdd.size() == 1);
+        const auto* arc = dynamic_cast<const RS_Arc*>(batch.entitiesToAdd.front());
+        REQUIRE(arc);
+        CHECK(arc->getRadius() == 6.);
+        CHECK(arc->getStartpoint().distanceTo({6, 0}) < 1e-12);
+        CHECK(arc->getEndpoint().distanceTo({6, 0}) < 1e-12);
+        CHECK(arc->getData().angularLength == 360.);
+    };
+    BatchGuard direct;
+    const auto outcome = RS_Modification::offsetWithOutcome(data, selected, false, {}, direct.ctx);
+    check(outcome, direct.ctx);
+    LC_OffsetBatchPreparation prepared{data, selected, false, {}};
+    LC_DocumentModificationBatch batch;
+    REQUIRE(prepared.advance(batch));
+    check(prepared.outcome(), batch);
+}
+
 TEST_CASE("A nonplanar elliptic segment cannot block a valid line in the same batch",
           "[modification][offset][ordered-preparation][provenance]") {
     RS_Polyline source{nullptr};
