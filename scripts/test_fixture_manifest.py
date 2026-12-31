@@ -79,6 +79,13 @@ class FixtureManifestTests(unittest.TestCase):
             "expectedDiagnostics", "requiredOracles",
         )
         for field in fields:
+            with self.subTest(field=field, kind="list"):
+                data = copy.deepcopy(self.data)
+                fixture = next(f for f in data["fixtures"] if f["defaultEnabled"])
+                fixture[field] = None
+                errors = self.validate(data)
+                self.assertIn(
+                    f"{fixture['id']}: {field} must be a list", errors)
             for value in (None, 3, True, {}, []):
                 with self.subTest(field=field, value=value):
                     data = copy.deepcopy(self.data)
