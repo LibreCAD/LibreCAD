@@ -4444,3 +4444,20 @@ TEST_CASE("DWG hatch spline edges round-trip with and without fit points",
         }
     }
 }
+
+TEST_CASE("3DFACE exposes only edge bits through a const reference",
+          "[libdxfrw][3dface]") {
+    DRW_3Dface face;
+    face.basePoint.x = 1.0;
+    face.secPoint.x = 2.0;
+    face.thirdPoint.x = 3.0;
+    face.fourPoint.x = 4.0;
+    face.invisibleflag = 0x19;
+    const DRW_3Dface& view = face;
+    CHECK(view.firstCorner().x == 1.0);
+    CHECK(view.secondCorner().x == 2.0);
+    CHECK(view.thirdCorner().x == 3.0);
+    CHECK(view.fourthCorner().x == 4.0);
+    CHECK(view.edgeFlags() == (DRW_3Dface::FirstEdge | DRW_3Dface::FourthEdge));
+    CHECK(view.invisibleflag == 0x19);
+}
