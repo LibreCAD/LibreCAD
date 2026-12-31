@@ -222,6 +222,33 @@ std::unique_ptr<RS_Entity> chainThrough(const RS_Polyline& polyline, const std::
     return chain;
 }
 
+// Check before copying a segment, queuing a raw ellipse or falling back to
+// a primitive offset. Those paths can lose the source's projection markers.
+bool invalidPrimitive(const RS_Entity* source, bool polylineMember) {
+    using LC_OffsetSourceDetail::finite;
+    if (!polylineMember && !chainable(source)) {
+        if (source->rtti() != RS2::EntityCircle && source->rtti() != RS2::EntityEllipse) return false;
+        const auto geometry = LC_OffsetSourceGeometry::capture(*source);
+        return !geometry || !LC_OffsetWorkerRequest::Values::isSourceGeometryEncodable(*geometry);
+    }
+    if (LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(*source)) return true;
+    if (const auto* arc = dynamic_cast<const RS_Arc*>(source)) {
+        const auto& d = arc->getData();
+        // Full-turn DXF arcs can use the standalone primitive fallback. The
+        // typed worker and polyline segments require distinct endpoints.
+        const bool fullTurn = !polylineMember && d.angularLength == 360. &&
+            std::abs(std::abs(d.angle2 - d.angle1) - 2 * M_PI) <= RS_TOLERANCE_ANGLE &&
+            std::isfinite(d.radius) && d.radius > RS_TOLERANCE;
+        return (!d.isValid() && !fullTurn) || !finite(d.center) || !std::isfinite(d.startAngleDegrees) ||
+               !std::isfinite(d.otherAngleDegrees) || !std::isfinite(d.angularLength);
+    }
+    if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(source))
+        return !finite(ellipse->getCenter()) || !finite(ellipse->getMajorP());
+    // Keep the dedicated zero-length diagnostic for coincident endpoints.
+    return source->rtti() == RS2::EntityLine &&
+           (!finite(source->getStartpoint()) || !finite(source->getEndpoint()));
+}
+
 /**
  * The runs of the selected segments among @p sources, by the segments they
  * hold. A polyline that is itself among the sources takes its segments with
@@ -282,22 +309,9 @@ std::vector<std::unique_ptr<LC_SegmentRun>> segmentRuns(const QList<RS_Entity*>&
             }
             found.back().push_back(segments[i]);
         }
-        // A partial chain loses the parent's XData. A lone segment can use the
-        // primitive fallback even when typed capture rejects its projection.
+        // A partial chain loses the parent's XData.
         const bool projected = LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(*polyline);
-        const auto invalidMember = [](const RS_Entity* member) {
-            using LC_OffsetSourceDetail::finite;
-            if (LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(*member)) return true;
-            if (const auto* arc = dynamic_cast<const RS_Arc*>(member)) {
-                const auto& d = arc->getData();
-                return !d.isValid() || !finite(d.center) || !std::isfinite(d.startAngleDegrees) ||
-                       !std::isfinite(d.otherAngleDegrees) || !std::isfinite(d.angularLength);
-            }
-            if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(member))
-                return !finite(ellipse->getCenter()) || !finite(ellipse->getMajorP());
-            return member->rtti() == RS2::EntityLine &&
-                   (!finite(member->getStartpoint()) || !finite(member->getEndpoint()));
-        };
+        const auto invalidMember = [](const RS_Entity* member) { return invalidPrimitive(member, true); };
         for (const auto& members : found) {
             auto run = std::make_unique<LC_SegmentRun>();
             if (projected || std::any_of(members.begin(), members.end(), invalidMember)) {
@@ -1345,6 +1359,9 @@ LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData
                     throw std::logic_error("Offset source allowance changed");
                 result = stored->second.outcome;
                 ownedRoots = &stored->second.roots;
+            } else if (!segmentRun && data.mode == LC_OffsetMode::Curve && invalidPrimitive(e, false)) {
+                result.status = LC_OffsetSourceStatus::OffsetFailed;
+                result.engineStatus = LC_CurveOffsetStatus::InvalidSource;
             } else if (staged && (data.mode != LC_OffsetMode::Curve || dynamic_cast<const RS_Polyline*>(target))) {
                 staged->pendingOrdinary = ordinaryTarget(data, *target, staged->pendingTypedSource, result);
                 if (staged->pendingOrdinary) {
