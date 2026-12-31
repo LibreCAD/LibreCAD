@@ -468,3 +468,71 @@ TEST_CASE_METHOD(OffsetView, "Offset preview rolls back a failed second adoption
     CHECK(source->counts.live == 0);
     source->counts.overlay = nullptr;
 }
+
+TEST_CASE_METHOD(OffsetView, "Full ellipse reference picks on the same side keep the worker preview",
+                 "[lc-offsetcurve][creation-worker][ellipse][event-pipeline][gui]") {
+    const bool fixed = GENERATE(false, true);
+    CAPTURE(fixed);
+    view->getViewPort()->justSetOffsetAndFactor(320, 240, 20.);
+    auto* source = startEllipse({{0, 0}, {10, 0}, .5, 0, 0, false});
+    source->setUserDefVar("ellipse-source", "keep");
+    auto pen = source->getPen(false); pen.setWidth(RS2::Width07); source->setPen(pen);
+    action->options().useCurrentAttributes = false;
+    action->setEditableOffsetCurve(true);
+    action->setDistance(1.);
+    action->setDistanceFixed(fixed);
+    const auto move = [&](double x) { sendMouse(QEvent::MouseMove, {x, 0}, Qt::NoButton, Qt::NoButton); };
+    const auto click = [&](double x) {
+        sendMouse(QEvent::MouseButtonPress, {x, 0}, Qt::LeftButton, Qt::LeftButton);
+        sendMouse(QEvent::MouseButtonRelease, {x, 0}, Qt::LeftButton, Qt::NoButton);
+    };
+    move(11);
+    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
+    for (double x : {12., 13.}) { // In flight, then from the completed preview.
+        move(x);
+        lc::test::awaitCreation(*action);
+        REQUIRE(action->m_preview->count() == 1);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*action) == 1);
+        const auto* shown = action->m_preview->firstEntity();
+        CHECK(shown->getPen(false) == pen);
+        CHECK(shown->userDefVarCount() == 0);
+        CHECK(shown->getMax().x == Catch::Approx(11.).margin(1e-4));
+    }
+    const auto rejectNonplanar = [&](double x) {
+        auto event = eventAt(x, 0);
+        event.snapPoint.z = 1.;
+        action->onMouseMoveEventSelected(action->getStatus(), &event);
+        lc::test::awaitCreation(*action);
+        CHECK(action->m_preview->isEmpty());
+    };
+    move(14);
+    rejectNonplanar(13); // Neither coalescing nor replay can skip worker input checks.
+    move(10); // An exact boundary pick has no side.
+    lc::test::awaitCreation(*action);
+    CHECK(action->m_preview->isEmpty());
+    CHECK_FALSE(action->workerReport().anySourceSucceeded());
+    move(9);
+    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
+    source->move({.5, 0});
+    move(9);
+    lc::test::awaitCreation(*action);
+    REQUIRE(action->m_preview->count() == 1);
+    CHECK(action->m_preview->firstEntity()->getMax().x == Catch::Approx(9.5).margin(1e-4));
+    CHECK(graphic->countUndoCycles() == 0);
+
+    click(11);
+    if (!fixed) {
+        REQUIRE(action->getStatus() == OffsetProbe::SetPosition);
+        move(12);
+        lc::test::awaitCreation(*action);
+        rejectNonplanar(11); // Same distance, invalid fallback.
+        move(13);
+        click(12);
+    }
+    lc::test::awaitCreation(*action);
+    REQUIRE(graphic->count() == 2);
+    CHECK_FALSE(source->isDeleted());
+    CHECK(graphic->countUndoCycles() == 1);
+    CHECK(graphic->lastEntity()->rtti() == RS2::EntityOffsetCurve);
+    CHECK(graphic->lastEntity()->getMax().x == Catch::Approx(11.5).margin(1e-4));
+}

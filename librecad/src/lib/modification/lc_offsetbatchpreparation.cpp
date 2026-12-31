@@ -18,6 +18,7 @@
 #include <new>
 #include <stdexcept>
 #include "lc_curveoffset.h"
+#include "lc_ellipseoffsetgeometry.h"
 #include "lc_hyperbola.h"
 #include "lc_offsetcurve.h"
 #include "rs_spline.h"
@@ -702,7 +703,8 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSource(const RS_OffsetData& 
 LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetData& data, RS_Entity& source,
     const bool forPreviewOnly, const LC_OffsetBatchLimits& limits, const std::size_t requestDeepLeft,
     std::vector<std::unique_ptr<RS_Entity>>& roots, LC_OffsetSourceOutcome& result,
-    LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* const sourceContext, const int numberOfCopies) {
+    LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* const sourceContext, const int numberOfCopies,
+    const bool cacheOnly) {
     const bool area = data.mode != LC_OffsetMode::Curve;
     std::unique_ptr<RS_Entity> owned;
     const auto* path = dynamic_cast<const RS_Polyline*>(&source);
@@ -914,6 +916,7 @@ LC_OffsetSourceStatus RS_Modification::prepareOffsetSourceImpl(const RS_OffsetDa
                 if (reused && nativeRequested && copy.status != LC_CurveOffsetStatus::Ok) reused = false;
                 if (reused) { ++result.reusedCacheCopies; result.reusedCopies.push_back({num, left}); }
                 else {
+                    if (cacheOnly) return LC_OffsetSourceStatus::OffsetFailed;
                     copy = LC_CurveOffsetMaterializationResult{};
                     if (!samplesLeft || !pairsLeft) copy.status = LC_CurveOffsetStatus::LimitExceeded;
                     else {
@@ -1372,9 +1375,25 @@ LC_OffsetBatchOutcome RS_Modification::offsetWithOutcomeImpl(const RS_OffsetData
                 }
             } else if (staged && (dynamic_cast<const RS_Ellipse *>(target) ||
                                    dynamic_cast<const LC_OffsetCurve *>(target))) {
-                staged->pending = e;
-                staged->remaining = requestDeepLeft;
-                return outcome; // Owned numeric prefixes remain staged, never published or recomputed.
+                // Replay only a complete, already joined ellipse preview. Any
+                // miss still sends the whole source to the worker, as does a click.
+                if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(target);
+                    forPreviewOnly && cache && !cache->empty() && sources.size() == 1 && ellipse &&
+                    !ellipse->isEllipticArc() && LC_EllipseOffsetGeometry::isFinite2D(data.coord) &&
+                    (!data.sideFallback.valid || LC_EllipseOffsetGeometry::isFinite2D(data.sideFallback))) {
+                    result.status = prepareOffsetSourceImpl(data, *target, true, limits, requestDeepLeft,
+                        roots, result, cache, nullptr, numberOfCopies, true);
+                }
+                if (!result.complete()) {
+                    staged->pending = e;
+                    staged->remaining = requestDeepLeft;
+                    return outcome; // Owned numeric prefixes remain staged, never published or recomputed.
+                }
+                for (auto& root : roots) {
+                    root->setPen(target->getPen(false));
+                    root->setLayer(target->getLayer(false));
+                    root->calculateBorders();
+                }
             } else if (staged) {
                 auto typedSource = LC_OffsetSourceGeometry::captureForGeneration(*target);
                 const bool deferSimpleLine = dynamic_cast<const RS_Line *>(target) && entitiesList.size() > 1;

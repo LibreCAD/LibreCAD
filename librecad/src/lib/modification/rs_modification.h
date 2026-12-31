@@ -340,6 +340,7 @@ public:
     LC_OffsetPreviewCache(const LC_OffsetPreviewCache&) = delete;
     LC_OffsetPreviewCache& operator=(const LC_OffsetPreviewCache&) = delete;
 
+    bool empty() const { return m_entries.empty(); }
     /** A copy of a reusable result into @p out, if there is one. */
     bool find(const RS_Entity* source, LC_CurveOffsetSide side, double magnitude, const LC_OffsetSourceBudget& budget,
               LC_CurveOffsetMaterializationResult& out) const;
@@ -762,7 +763,8 @@ private:
     static LC_OffsetSourceStatus prepareOffsetSourceImpl(const RS_OffsetData& data, RS_Entity& source,
         bool forPreviewOnly, const LC_OffsetBatchLimits& limits, std::size_t requestDeepLeft,
         std::vector<std::unique_ptr<RS_Entity>>& roots, LC_OffsetSourceOutcome& result,
-        LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* sourceContext, int numberOfCopies);
+        LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* sourceContext, int numberOfCopies,
+        bool cacheOnly = false);
 
 protected:
     static void trimEnding(const RS_Vector& trimCoord, RS_AtomicEntity* trimmed1, const RS_Vector& is);
