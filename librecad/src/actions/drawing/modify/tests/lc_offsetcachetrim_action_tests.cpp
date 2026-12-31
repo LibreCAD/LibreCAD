@@ -1451,14 +1451,7 @@ TEST_CASE("Closed high-segment polyline Trim Two distinguishes connected and "
     if (pinSide && towardCentre != bool(requestedSide)) return;
     CAPTURE(segmentCount, towardCentre);
     Drawing<true> f;
-    const qint64 requestedPreviewTimeout = qEnvironmentVariableIntValue("LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS");
-    if (requestedPreviewTimeout > 0) {
-      const qint64 previewDeadline = std::clamp<qint64>(requestedPreviewTimeout,
-          LC_OffsetWorkerClient::Deadlines::preview, LC_OffsetWorkerClient::Deadlines::commit);
-      LC_OffsetTrimWorkerTestAccess::previewDeadline(LC_ActionModifyTrimTestAccess::worker(*f.action),
-          previewDeadline);
-      LC_ActionModifyTrimTestAccess::previewDeadline(*f.action, previewDeadline);
-    }
+    LC_ActionModifyTrimTestAccess::applyProfilePreviewTimeout(*f.action);
     RS_Ellipse seed(nullptr, RS_EllipseData{{0, 0}, {1, 0}, 1, 0, .1, false});
     auto initial = LC_OffsetCurve::create(seed, .15, towardCentre);
     REQUIRE(initial);
@@ -1597,13 +1590,6 @@ TEST_CASE("Closed high-segment polyline Trim Two distinguishes connected and "
       f.action->contextTarget(native, nativePick);
       CHECK(f.action->caughtAt(linePick) == line);
       f.action->hover(linePick);
-    }
-    if (requestedPreviewTimeout > 0 && f.action->m_preview->isEmpty()) {
-      CHECK_FALSE(native->isDeleted());
-      CHECK_FALSE(line->isDeleted());
-      CHECK(f.graphic.undoStateEpoch() == epoch);
-      CHECK(RS_Spline::geometryFingerprint(native->getData()) == before);
-      return;
     }
     CHECK_FALSE(f.action->m_preview->isEmpty());
     CHECK_FALSE(native->isDeleted());
