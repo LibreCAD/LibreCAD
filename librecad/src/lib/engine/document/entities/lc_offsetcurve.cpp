@@ -233,7 +233,7 @@ bool transformSourceDefinition(LC_OffsetSourceDefinition &definition, const Matr
     if (!geometryTransformed) return false;
     double distance;
     if (!exactValue(Exact(definition.signedDistance) * Exact(scale) * (reflected ? Exact(-1) : Exact(1)),
-            distance, true)) return false;
+            distance, true) || std::abs(distance) <= RS_TOLERANCE) return false;
     definition.signedDistance = distance;
     return definition.isWellFormed();
 }
@@ -818,16 +818,17 @@ void LC_OffsetCurve::rotate(const RS_Vector &center, const RS_Vector &angle) {
     if (!geo::isFinite2D(angle) || !geo::isFinite2D(center) || (angle.x == 0 && angle.y == 0)) return;
     // A defined curve needs a true unit vector to transport its certificate.
     // Undefined/stale instances retain ordinary spline-shaped transform behavior.
-    if (hasEditableDefinition() && Exact(angle.x)*Exact(angle.x) + Exact(angle.y)*Exact(angle.y) != 1) return;
+    const bool exact = isConsistent();
+    if (exact && Exact(angle.x)*Exact(angle.x) + Exact(angle.y)*Exact(angle.y) != 1) return;
     Matrix matrix{angle.x, -angle.y, angle.y, angle.x, 0, 0};
-    if (setTranslation(matrix, center, hasEditableDefinition())) transform(matrix, 1, false);
+    if (setTranslation(matrix, center, exact)) transform(matrix, 1, false);
 }
 
 void LC_OffsetCurve::scale(const RS_Vector &center, const RS_Vector &factor) {
     if (!geo::isFinite2D(center) || !geo::isFinite2D(factor)) return;
     const double scale = std::abs(factor.x) == std::abs(factor.y) ? std::abs(factor.x) : 0;
     Matrix matrix{factor.x, 0, 0, factor.y, 0, 0};
-    if (setTranslation(matrix, center, scale > 0 && hasEditableDefinition()))
+    if (setTranslation(matrix, center, scale > 0 && isConsistent()))
         transform(matrix, scale, (factor.x < 0) != (factor.y < 0));
 }
 
@@ -842,7 +843,7 @@ void LC_OffsetCurve::mirror(const RS_Vector &a, const RS_Vector &b) {
     const Exact length = dx*dx + dy*dy;
     if (length == 0) return;
     Matrix matrix{};
-    const bool exact = hasEditableDefinition();
+    const bool exact = isConsistent();
     if (!exactValue((dx*dx - dy*dy)/length, matrix[0], exact) ||
         !exactValue(2*dx*dy/length, matrix[1], exact)) return;
     matrix[2] = matrix[1]; matrix[3] = -matrix[0];

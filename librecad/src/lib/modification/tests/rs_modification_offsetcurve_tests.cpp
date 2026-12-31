@@ -5,6 +5,7 @@
  */
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
@@ -546,6 +547,83 @@ TEST_CASE("Native explode first produces one plain spline and only the next expl
     CHECK(second.ctx.entitiesToDelete == QList<RS_Entity*>{plain});
     for (const auto* child : second.ctx.entitiesToAdd) { REQUIRE(child); CHECK(child->rtti() == RS2::EntityLine); }
     before.check();
+}
+
+TEST_CASE("Mirror and uniform scale preserve exact spline offset definitions",
+          "[modification][spline][offsetcurve][scale-tolerance][typed-transform]") {
+    Drawing drawing;
+    RS_Entity* source = nullptr;
+    const bool throughPoints = GENERATE(false, true);
+    CAPTURE(throughPoints);
+    if (!throughPoints) {
+        RS_SplineData data{2, false};
+        data.controlPoints = {{0, 0}, {2, 1}, {4, 0}};
+        data.knotslist = {0, 0, 0, 1, 1, 1};
+        data.weights = {1, 1, 1};
+        source = new RS_Spline(&drawing.graphic, data);
+    } else {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {2, 1}, {4, 0}};
+        source = new LC_SplinePoints(&drawing.graphic, data);
+    }
+    drawing.graphic.addEntity(source);
+    auto options = request();
+    options.distance = .25;
+    options.coord = {2, 3};
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        return RS_Modification::offsetWithOutcome(options, {source}, false, {}, ctx).anySourceSucceeded();
+    }));
+    REQUIRE(drawing.live().size() == 1);
+    auto* curve = dynamic_cast<LC_OffsetCurve*>(drawing.live().front());
+    REQUIRE(curve);
+    REQUIRE(curve->hasGeneralizedSourceDefinition());
+    const auto distance = curve->sourceDefinition()->signedDistance;
+
+    Pending preview;
+    REQUIRE(modify(Operation::Mirror, drawing.live(), true, preview.ctx));
+    REQUIRE(preview.ctx.entitiesToAdd.size() == 1);
+    const auto* plain = dynamic_cast<RS_Spline*>(preview.ctx.entitiesToAdd.front());
+    REQUIRE(plain);
+    CHECK(plain->rtti() == RS2::EntitySpline);
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        return modify(Operation::Mirror, drawing.live(), false, ctx);
+    }));
+    REQUIRE(drawing.live().size() == 1);
+    auto* mirrored = dynamic_cast<LC_OffsetCurve*>(drawing.live().front());
+    REQUIRE(mirrored);
+    REQUIRE(mirrored->hasGeneralizedSourceDefinition());
+    checkSpline(*mirrored, *plain);
+    const auto& definition = *mirrored->sourceDefinition();
+    CHECK(definition.signedDistance == -distance);
+    const auto& value = definition.source.value;
+    const auto& reflected = !throughPoints
+        ? std::get<RS_SplineData>(value).controlPoints
+        : std::get<LC_SplinePointsData>(value).splinePoints;
+    checkPoints(reflected, {{0, 0}, {2, -1}, {4, 0}}, 1e-12);
+    REQUIRE(drawing.graphic.undo());
+    CHECK(drawing.live() == QList<RS_Entity*>{curve});
+    REQUIRE(drawing.graphic.redo());
+    CHECK(drawing.live().contains(mirrored));
+
+    using namespace LC_OffsetCurveTransform;
+    auto scaled = prepare(*mirrored, {Step::scale({0, 0}, {2, 2})});
+    const auto* enlarged = dynamic_cast<LC_OffsetCurve*>(scaled.entity.get());
+    REQUIRE(enlarged);
+    REQUIRE(enlarged->hasGeneralizedSourceDefinition());
+    CHECK(enlarged->sourceDefinition()->signedDistance == -2 * distance);
+    // Neither a distance below the worker minimum nor an oblique mirror
+    // whose off-diagonal term rounds to zero may retain the definition.
+    const double tiny = std::ldexp(1., -40);
+    for (const auto& step : {Step::scale({0, 0}, {tiny, tiny}), Step::mirror({0, 0}, {2, 1}),
+                             Step::mirror({0, 0}, {std::ldexp(1., 400), 1e-250})}) {
+        const auto result = prepare(*mirrored, {step});
+        REQUIRE(result.entity);
+        CHECK(result.keptPlain);
+    }
+
+    mirrored->moveRef(mirrored->getData().controlPoints.front(), {0, 1});
+    REQUIRE_FALSE(mirrored->isConsistent());
+    CHECK(prepare(*mirrored, {Step::mirror({0, 0}, {1, 0})}).keptPlain);
 }
 
 TEST_CASE("Native transformation APIs preserve exact translation and demote uncertifiable direct transforms",
