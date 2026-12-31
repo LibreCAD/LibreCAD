@@ -167,8 +167,15 @@ def validate_fixture(repo: Path, fixture: object, index: int) -> list[str]:
                     errors.append(f"{fixture_id}: DXF $ACADVER {declared_version!r} does not match {version}")
 
     for field in ("featureFamilies", "versionRows", "dwgTsRows", "writerRows", "expectedDiagnostics", "requiredOracles"):
-        if field in fixture and not isinstance(fixture[field], list):
+        if field not in fixture:
+            continue
+        values = fixture[field]
+        if not isinstance(values, list):
             errors.append(f"{fixture_id}: {field} must be a list")
+            continue
+        for item_index, value in enumerate(values):
+            if not isinstance(value, str):
+                errors.append(f"{fixture_id}: {field}[{item_index}] must be a string")
 
     if fixture.get("format") not in ("DWG", "DXF", "synthetic"):
         errors.append(f"{fixture_id}: format must be DWG, DXF, or synthetic")
