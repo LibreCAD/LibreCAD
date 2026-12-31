@@ -125,8 +125,9 @@ void LC_OffsetOptionsWidget::onDistEditingFinished() {
 }
 
 void LC_OffsetOptionsWidget::onFixedDistanceClicked(const bool val) {
-    m_action->setDistanceFixed(val);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setDistanceFixed(val);
+    if (action) action->updateOptions();
 }
 
 void LC_OffsetOptionsWidget::onEditableOffsetCurveClicked(bool enabled) {
@@ -140,8 +141,9 @@ void LC_OffsetOptionsWidget::cbKeepOriginalsClicked(const bool val) {
 }
 
 void LC_OffsetOptionsWidget::cbMultipleCopiesClicked(const bool val) {
-    m_action->setUseMultipleCopies(val);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setUseMultipleCopies(val);
+    if (action) action->updateOptions();
 }
 
 void LC_OffsetOptionsWidget::cbUseCurrentAttributesClicked(const bool val) {
@@ -158,6 +160,7 @@ void LC_OffsetOptionsWidget::onNumberOfCopiesValueChanged(int number) {
     if (number < 1) {
         number = 1;
     }
-    m_action->setCopiesNumber(number);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setCopiesNumber(number);
+    if (action) action->updateOptions();
 }

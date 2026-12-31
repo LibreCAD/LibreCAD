@@ -66,9 +66,11 @@ public:
     void keyPressEvent(QKeyEvent*) override;
     bool isPreparing() const noexcept;
     double getDistance() const;
-    void setDistance(double distance) const;
+    void setDistance(double distance);
     bool isFixedDistance() const {return m_distanceIsFixed;}
     void setDistanceFixed(bool value);
+    void setUseMultipleCopies(bool enabled);
+    void setCopiesNumber(int number);
     bool isEditableOffsetCurve() const;
     void setEditableOffsetCurve(bool enabled);
     LC_OffsetMode offsetMode() const;
@@ -139,6 +141,9 @@ private:
     bool currentContext() const;
     bool selectionNeedsWorker() const;
     void updateSecondPoint(const RS_Vector& point);
+    void applyDistance(double distance, bool fixed);
+    void applyCopies(int number, bool multiple);
+    void refreshOffsetPreview();
     bool refreshPreviewSources();
     void clearPreviewSources();
     void previewOffset();
