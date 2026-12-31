@@ -513,3 +513,22 @@ TEST_CASE("DWG BYDD00301 sample reads cleanly with RTEXT/ARCALIGNEDTEXT dispatch
   INFO("live RTEXT/ARCALIGNEDTEXT instances delivered: " << typed);
   SUCCEED();
 }
+
+TEST_CASE("DXF arc text keeps the precision of group 42", "[dxf][arcalignedtext]") {
+  TextCapture cap;
+  readDxf("0\nSECTION\n2\nENTITIES\n0\nARCALIGNEDTEXT\n8\n0\n"
+          "1\nLabel\n40\n25\n42\n2.123456789\n0\nENDSEC\n0\nEOF\n",
+          cap, "lc_arctext_precision.dxf");
+  const auto *text = cap.findArcText();
+  REQUIRE(text != nullptr);
+  CHECK(text->height == Approx(2.123456789).epsilon(1e-14));
+}
+
+TEST_CASE("Arc text uses its fallback for incomplete sizes", "[dxf][arcalignedtext]") {
+  DRW_ArcAlignedText text;
+  text.m_radius = 30.0;
+  text.height = 0.0;
+  text.m_textSize = "2.5mm";
+  text.applyArcApproximation();
+  CHECK(text.height == Approx(3.0));
+}

@@ -1985,6 +1985,7 @@ public:
     //! deriving DRW_Text::basePoint / angle / height from the arc parameters.
     void applyArcApproximation();
 protected:
+    static double numericValue(const UTF8STRING& text, double fallback);
     void resetDwgState();
     bool parseCode(int code, const std::unique_ptr<dxfReader>& reader) override;
     bool parseDwg(DRW::Version version, dwgBuffer *buf, std::uint32_t bs=0) override;
