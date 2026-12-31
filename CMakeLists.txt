@@ -3755,6 +3755,10 @@ if (BUILD_TESTS)
             $<TARGET_OBJECTS:librecad_micro_test_isolation>
             "${source}"
         )
+        configure_librecad_micro_test(${target})
+    endfunction()
+
+    function(configure_librecad_micro_test target)
         set_target_properties(${target} PROPERTIES
             AUTOMOC OFF
             AUTOUIC OFF
@@ -3784,11 +3788,20 @@ if (BUILD_TESTS)
         )
     endfunction()
 
+    # Keep the same cases in the action and standalone runners, but compile
+    # each shared translation unit only once. Each runner needs just its own cases.
+    add_library(librecad_offsetcurve_test_cases OBJECT EXCLUDE_FROM_ALL
+        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp)
+    configure_librecad_micro_test(librecad_offsetcurve_test_cases)
+    add_library(librecad_entity_replace_test_cases OBJECT EXCLUDE_FROM_ALL
+        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp)
+    configure_librecad_micro_test(librecad_entity_replace_test_cases)
+
     add_librecad_filter_micro_test(
         librecad_offset_source_preparation_tests
         librecad/src/lib/modification/tests/rs_modification_offsetcurveagain_tests.cpp)
     target_sources(librecad_offset_source_preparation_tests PRIVATE
-        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
+        $<TARGET_OBJECTS:librecad_offsetcurve_test_cases>
         librecad/src/lib/modification/tests/rs_modification_offset_tests.cpp)
 
     add_librecad_filter_micro_test(
@@ -3891,12 +3904,12 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetmatrixtests.cpp
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
-        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
+        $<TARGET_OBJECTS:librecad_offsetcurve_test_cases>
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_staging_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_preflight_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_insert_transform_tests.cpp
-        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp
+        $<TARGET_OBJECTS:librecad_entity_replace_test_cases>
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
@@ -4127,7 +4140,7 @@ if (BUILD_TESTS)
 
     add_librecad_filter_micro_test(
         librecad_entity_container_replace_tests
-        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp)
+        $<TARGET_OBJECTS:librecad_entity_replace_test_cases>)
 
     # Keep the mirror regression isolated from the full spline test runner in CI.
     add_librecad_filter_micro_test(

@@ -1208,7 +1208,6 @@ static void appendSegment(LC_OffsetPolylineData& data, const LC_OffsetSegment& s
 
 static std::optional<LC_OffsetSourceGeometry> orderedPolyline(const RS_Polyline& source) {
     if (source.size() > LC_OffsetSourceDetail::MaximumSourceItems ||
-        LC_OffsetSourceDetail::hasUnsupportedProjectionProvenance(source) ||
         LC_OffsetSourceDetail::hasUnsupportedPolylineProjectionProvenance(source)) return std::nullopt;
     // The header determines the first direction even on a two-child ring.
     // Keep both header points for makeEntity's strict continuity checks.

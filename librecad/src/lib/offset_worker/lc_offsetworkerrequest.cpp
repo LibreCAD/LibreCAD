@@ -217,11 +217,11 @@ bool read(const QCborValue& value, RS_SplineData& d) {
 bool readSourceSpline(const QCborValue& value, RS_SplineData& d) {
     return readSpline(value, d, true);
 }
-bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGeneration) {
-    if (!(forGeneration ? source.isWellFormedForGeneration() : source.isWellFormed())) return false;
+// The wire also carries rendering fields that the geometric checks do not need.
+bool validSourceFields(const LC_OffsetSourceGeometry& source) {
     return std::visit([](const auto& data) {
         using T = std::decay_t<decltype(data)>;
-        if constexpr (std::is_same_v<T, RS_EllipseData>) return valid(data);
+        if constexpr (std::is_same_v<T, RS_EllipseData> || std::is_same_v<T, RS_ArcData>) return valid(data);
         if constexpr (std::is_same_v<T, RS_SplineData>) {
             return data.controlPoints.size() <= ControlCap &&
                 data.knotslist.size() <= KnotCap && data.weights.size() <= ControlCap &&
@@ -235,17 +235,21 @@ bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGe
                 valid(data.fitStartTangent) && valid(data.fitEndTangent);
         }
         if constexpr (std::is_same_v<T, LC_OffsetPolylineData>) {
-            // The wire carries the arc's rendering fields as well as its geometry.
             for (const auto& segment : data.segments)
                 if (const auto* arc = std::get_if<RS_ArcData>(&segment); arc && !valid(*arc)) return false;
         }
         return true;
     }, source.value);
 }
+bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGeneration) {
+    return (forGeneration ? source.isWellFormedForGeneration() : source.isWellFormed()) && validSourceFields(source);
+}
 bool valid(const LC_OffsetSourceGeometry& source) { return validSourceGeometry(source, false); }
-bool valid(const LC_OffsetSourceDefinition& definition) { return definition.isWellFormed(); }
+bool valid(const LC_OffsetSourceDefinition& definition) {
+    return definition.isWellFormed() && validSourceFields(definition.source);
+}
 bool validGeneration(const LC_OffsetSourceDefinition& definition) {
-    return definition.isWellFormedForGeneration() && validSourceGeometry(definition.source, true);
+    return definition.isWellFormedForGeneration() && validSourceFields(definition.source);
 }
 bool read(const QCborValue& value, LC_SplinePointsData& data) {
     QCborArray a, splinePoints, controlPoints;
