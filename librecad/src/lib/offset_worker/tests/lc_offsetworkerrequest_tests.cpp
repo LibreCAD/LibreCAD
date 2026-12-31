@@ -845,6 +845,31 @@ TEST_CASE("offset worker shared value codecs use the request layouts and strict 
     CHECK_FALSE(values::encodeCutter(request::Cutter{invalidCache}));
 }
 
+TEST_CASE("Typed arc requests preserve finite rendering angles and reject nonfinite ones",
+          "[lc-offsetcurve][worker-protocol][request][source-definition][arc]") {
+    const auto requests = [](const RS_ArcData& data) {
+        const LC_OffsetSourceDefinition def{LC_OffsetSourceGeometry{data}, .25, .001, false};
+        request::Produce produce;
+        produce.source = def.source;
+        produce.coordinate = point();
+        produce.distance = .25;
+        return std::array<request::Request, 3>{{
+            {token(), produce},
+            {token(), request::GenerateSource{def, runLimits()}},
+            {token(), request::ValidateSourceCache{spline(), def, runLimits()}}}};
+    };
+    for (const auto& input : requests(arc())) roundTrip(input);
+    for (auto member : {&RS_ArcData::startAngleDegrees, &RS_ArcData::otherAngleDegrees, &RS_ArcData::angularLength}) {
+        auto data = arc();
+        data.*member = std::numeric_limits<double>::infinity();
+        for (const auto& input : requests(data)) {
+            CAPTURE(input.operation.index());
+            CHECK_FALSE(request::admitted(input));
+            CHECK_FALSE(request::encode(input));
+        }
+    }
+}
+
 TEST_CASE("offset worker source codecs preserve all typed source families",
           "[lc-offsetcurve][worker-protocol][request][source-definition]") {
     namespace values = request::Values;
