@@ -108,7 +108,6 @@ bool RS_ActionDimLinear::doProcessCommand(const int status, const QString &comma
         case SetText: {
             setText(command);
             updateOptions();
-            enableCoordinateInput();
             setStatus(m_lastStatus);
             accept = true;
             break;
@@ -130,7 +129,6 @@ bool RS_ActionDimLinear::doProcessCommand(const int status, const QString &comma
             m_lastStatus = static_cast<Status>(getStatus());
             deletePreview();
             if (checkCommand("text", command)){
-                disableCoordinateInput();
                 setStatus(SetText);
                 accept = true;
             } else if (!m_fixedAngle && checkCommand("angle", command)){

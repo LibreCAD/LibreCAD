@@ -876,13 +876,15 @@ TEST_CASE("Through edits near a large world center use local geometry not a worl
         return LC_CurveOffset::createEntities(source,
             LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Right, 0.5), options, makeDefaultOffsetSourceBudget());
     };
-    // At this center the producer's tangent floor is 16*.01421/spanWidth.
-    // The .05 span cannot certify unit speed; neither can the short tail of
-    // a 1-radian arc after its mandatory pi/4 break. Both 1.2-radian spans can.
+    // The tangent floor follows the feature size, even at a large world origin.
+    // Both endpoints of this short circular arc must land on the outward offset.
     const RS_Ellipse narrow{nullptr, RS_EllipseData{center, {1, 0}, 1, 0, 0.05, false}};
-    auto unresolved = produce(narrow);
-    CAPTURE(unresolved.status);
-    REQUIRE(unresolved.status == LC_CurveOffsetStatus::UndefinedTangent); CHECK(unresolved.entities.empty());
+    auto shortArcOffset = produce(narrow);
+    REQUIRE(shortArcOffset.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(shortArcOffset.entities.size() == 1);
+    const auto& arc = *shortArcOffset.entities.front();
+    CHECK(arc.getStartpoint().distanceTo(center + RS_Vector{1.5, 0}) < 1e-3);
+    CHECK(arc.getEndpoint().distanceTo(center + RS_Vector::polar(1.5, .05)) < 1e-3);
     const RS_Ellipse source{nullptr, RS_EllipseData{center, {1, 0}, 1, 0, 1.2, false}};
     auto control = produce(source);
     CAPTURE(control.status); REQUIRE(control.status == LC_CurveOffsetStatus::Ok); REQUIRE(control.entities.size() == 1);

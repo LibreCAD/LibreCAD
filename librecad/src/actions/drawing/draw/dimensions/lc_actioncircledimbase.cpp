@@ -149,7 +149,7 @@ void LC_ActionCircleDimBase::onMouseLeftButtonRelease(const int status, const LC
 
 void LC_ActionCircleDimBase::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
     deletePreview();
-    initPrevious(status);
+    init(status == SetText ? m_lastStatus : status - 1);
 }
 
 void LC_ActionCircleDimBase::onCoordinateEvent(const int status, [[maybe_unused]] bool isZero, const RS_Vector &coord) {
@@ -173,13 +173,11 @@ bool LC_ActionCircleDimBase::doProcessCommand(int status, const QString &c) {
     if (status == SetText) {
         setText(c);
         updateOptions();
-        enableCoordinateInput();
         setStatus(m_lastStatus);
         accept = true;
     }
     else if (checkCommand("text", c)) { // command: text
         m_lastStatus = static_cast<Status>(status);
-        disableCoordinateInput();
         setStatus(SetText);
         accept = true;
     }

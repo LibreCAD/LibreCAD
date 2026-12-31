@@ -24,8 +24,8 @@
 #ifndef LC_PROPERTYSHEETWIDGET_H
 #define LC_PROPERTYSHEETWIDGET_H
 
+#include <memory>
 #include <QPointer>
-#include "lc_offsetcurvepropertyqueue.h"
 
 #include "lc_actioncontext.h"
 #include "lc_entitypropertyvaluedelegate.h"
@@ -47,6 +47,7 @@
 class LC_ActionGroupManager;
 class LC_ActionContext;
 class LC_EntityPropertyContainerProvider;
+class LC_OffsetCurvePropertyQueue;
 class QToolButton;
 
 namespace Ui {

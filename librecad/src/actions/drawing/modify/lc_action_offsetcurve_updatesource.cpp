@@ -263,7 +263,7 @@ void LC_ActionOffsetCurveUpdateSource::trigger() {
         m_report = {};
         m_report.sourceRefusal = tr("The editable document or view has changed.");
         for (const auto& target : std::as_const(m_targets)) {
-            m_report.outcomes.append({target.id, std::nullopt, m_report.sourceRefusal});
+            m_report.outcomes.append({target.id, std::nullopt, m_report.sourceRefusal, std::nullopt, false});
             ++m_report.refused;
         }
         publishReport();
@@ -460,6 +460,7 @@ void LC_ActionOffsetCurveUpdateSource::advance(const std::shared_ptr<Work>& work
                 definition.cacheReversed = original.cacheReversed;
             }
             definition.source = work->sourceGeometry;
+            if (!definition.source.supportsTrimmedOffset()) definition.trimmed = false;
             prepared.emplace(LC_OffsetWorkerEdit::prepareSourceDefinition(*row.clone, definition, work->limits));
         }
         if (!current()) { if (alive && m_work == work) completePreparation(work, tr("The Update from Source input changed.")); return; }
@@ -694,7 +695,7 @@ bool LC_ActionOffsetCurveUpdateSource::doTriggerModifications(LC_DocumentModific
                 ++m_report.unchanged;
             } else {
                 staged.push_back({original, target.id, std::move(clone), std::move(snapshot),
-                    m_report.outcomes.size()});
+                    m_report.outcomes.size(), false, {}, nullptr});
                 ++m_report.updated;
             }
             m_report.outcomes.append(std::move(outcome));

@@ -369,7 +369,8 @@ public:
     *               closest to the given point or nullptr if the caller is not
     *               interested in this information.
     * @param level The resolve level.
-    * @param solidDist
+    * @param solidDist If given, images report this instead of their distance, so that the
+    *               entities over them can be found.
     *
     * @sa RS2::ResolveLevel
     *

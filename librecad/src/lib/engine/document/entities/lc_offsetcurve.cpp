@@ -233,7 +233,7 @@ bool transformSourceDefinition(LC_OffsetSourceDefinition &definition, const Matr
     if (!geometryTransformed) return false;
     double distance;
     if (!exactValue(Exact(definition.signedDistance) * Exact(scale) * (reflected ? Exact(-1) : Exact(1)),
-            distance, true)) return false;
+            distance, true) || std::abs(distance) <= RS_TOLERANCE) return false;
     definition.signedDistance = distance;
     return definition.isWellFormed();
 }
@@ -282,6 +282,33 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adopt(const RS_Entity &cache,
     return result;
 }
 
+std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::adoptTrimmed(const RS_Entity &cache,
+    const LC_OffsetSourceGeometry &source, const double signedDistance, const double worldTolerance) {
+    RS_SplineData line;
+    const auto *data = cacheData(cache, line);
+    if (!data) return {};
+    return fromSourceCache(cache, *data,
+        {source, signedDistance, LC_CurveOffset::kDefaultRelativeOffsetTolerance, false, true}, worldTolerance);
+}
+
+std::unique_ptr<LC_OffsetCurve> LC_OffsetCurve::fromSourceCache(const RS_Entity &attributes,
+    const RS_SplineData &cache, LC_OffsetSourceDefinition definition, const double worldTolerance) {
+    if (!definition.isWellFormed() || std::abs(definition.signedDistance) <= RS_TOLERANCE ||
+        !std::isfinite(worldTolerance) || worldTolerance <= 0 || !boundedRepresentation(cache) || !canStageSpline(cache) ||
+        cache.controlPoints.size() < 2 ||
+        !std::all_of(cache.controlPoints.begin(), cache.controlPoints.end(), geo::isFinite2D))
+        return {};
+    const auto display = RS_Spline::displayEntityUpperBound(cache);
+    if (!display || *display > makeDefaultOffsetSourceBudget().maxDeepEntities) return {};
+    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, cache, std::move(definition), worldTolerance)};
+    // Construction must retain the admitted cache without repairing it.
+    if (!curve->validate() || !curve->hasGeneralizedSourceDefinition() ||
+        curve->m_stamp != geometryFingerprint(cache)) return {};
+    if (const auto *previous = dynamic_cast<const LC_OffsetCurve *>(&attributes))
+        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail())) return {};
+    return curve;
+}
+
 LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes,
     const LC_EllipseOffsetDefinition &definition, const LC_OffsetRunLimits &limits) {
     using Refusal = LC_OffsetCurveRefusal;
@@ -292,9 +319,13 @@ LC_OffsetCurveCreateResult LC_OffsetCurve::runEngine(const RS_Entity &attributes
     if (!normalizedDefinition(normalized) || !isValidOffsetBudget(limits.outputBudget) ||
         admission.status() != geo::BudgetStatus::Ok) return result;
     const RS_Ellipse source{nullptr, normalized.basis};
-    const double tolerance = LC_CurveOffset::toleranceFor(source, normalized.distance, normalized.relTolerance);
+    // The fitting tolerance is capped below the offset distance, so it cannot
+    // decide whether that distance is resolvable at the requested scale.
+    double scaleTolerance = 0;
+    const double tolerance = LC_CurveOffset::toleranceFor(source, normalized.distance,
+                                                         normalized.relTolerance, &scaleTolerance);
     if (!std::isfinite(tolerance) || !(tolerance > 0)) return result;
-    if (normalized.distance <= tolerance) { result.refusal = Refusal::TooSmall; return result; }
+    if (normalized.distance <= scaleTolerance) { result.refusal = Refusal::TooSmall; return result; }
     auto options = LC_CurveOffset::makeOffsetOptions(source, normalized.distance, tolerance);
     if (!std::isfinite(options.tolerance.requestedGeometry) || !(options.tolerance.requestedGeometry > 0) ||
         options.maxSamples == 0 || options.maxIntersectionPairs == 0) return result;
@@ -602,12 +633,13 @@ LC_OffsetCurve::LC_OffsetCurve(const RS_Entity &source, const RS_SplineData &cac
 }
 
 LC_OffsetCurve::LC_OffsetCurve(const RS_Entity &source, const RS_SplineData &cache,
-    LC_OffsetSourceDefinition sourceDefinition, const double tolerance,
-    std::vector<RS_Vector> grips, const RS_Vector &midpoint, ReceivedSourceCache)
+    LC_OffsetSourceDefinition sourceDefinition, const double tolerance)
     : RS_Spline(source.getParent(), cache), m_sourceDefinition(std::move(sourceDefinition)),
-      m_worldTolerance(tolerance), m_grips(std::move(grips)), m_cachedMiddlePoint(midpoint) {
+      m_worldTolerance(tolerance), m_grips(cache.controlPoints) {
     RS_Entity::operator=(source);
     calculateBorders();
+    m_cachedMiddlePoint = RS_Spline::getMiddlePoint();
+    if (!geo::isFinite2D(m_cachedMiddlePoint)) m_cachedMiddlePoint = m_grips.front();
     m_closed = isClosed();
     m_stamp = geometryFingerprint(getData());
 }
@@ -786,16 +818,17 @@ void LC_OffsetCurve::rotate(const RS_Vector &center, const RS_Vector &angle) {
     if (!geo::isFinite2D(angle) || !geo::isFinite2D(center) || (angle.x == 0 && angle.y == 0)) return;
     // A defined curve needs a true unit vector to transport its certificate.
     // Undefined/stale instances retain ordinary spline-shaped transform behavior.
-    if (hasEditableDefinition() && Exact(angle.x)*Exact(angle.x) + Exact(angle.y)*Exact(angle.y) != 1) return;
+    const bool exact = isConsistent();
+    if (exact && Exact(angle.x)*Exact(angle.x) + Exact(angle.y)*Exact(angle.y) != 1) return;
     Matrix matrix{angle.x, -angle.y, angle.y, angle.x, 0, 0};
-    if (setTranslation(matrix, center, hasEditableDefinition())) transform(matrix, 1, false);
+    if (setTranslation(matrix, center, exact)) transform(matrix, 1, false);
 }
 
 void LC_OffsetCurve::scale(const RS_Vector &center, const RS_Vector &factor) {
     if (!geo::isFinite2D(center) || !geo::isFinite2D(factor)) return;
     const double scale = std::abs(factor.x) == std::abs(factor.y) ? std::abs(factor.x) : 0;
     Matrix matrix{factor.x, 0, 0, factor.y, 0, 0};
-    if (setTranslation(matrix, center, scale > 0 && hasEditableDefinition()))
+    if (setTranslation(matrix, center, scale > 0 && isConsistent()))
         transform(matrix, scale, (factor.x < 0) != (factor.y < 0));
 }
 
@@ -810,7 +843,7 @@ void LC_OffsetCurve::mirror(const RS_Vector &a, const RS_Vector &b) {
     const Exact length = dx*dx + dy*dy;
     if (length == 0) return;
     Matrix matrix{};
-    const bool exact = hasEditableDefinition();
+    const bool exact = isConsistent();
     if (!exactValue((dx*dx - dy*dy)/length, matrix[0], exact) ||
         !exactValue(2*dx*dy/length, matrix[1], exact)) return;
     matrix[2] = matrix[1]; matrix[3] = -matrix[0];

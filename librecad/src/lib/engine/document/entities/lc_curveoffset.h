@@ -168,10 +168,12 @@ struct LC_CurveOffsetOptions {
     /** Exact offset evaluations per source. */
     std::size_t maxSamples{0};
     std::size_t maxOutputBranches{0};
-    /** Box pairs an intersection query may examine. */
+    /** Box pairs per intersection query, including its node matching and region assembly comparisons. */
     std::size_t maxIntersectionPairs{0};
     std::size_t maxDistanceMapBoxes{0};
+    /** Per-stage region limit on source fragments, candidate curves, cut occurrences and split edges. */
     std::size_t maxArrangementEdges{0};
+    /** Reserved positive limit. RegionBoundary traces cycles without enumerating faces. */
     std::size_t maxArrangementFaces{0};
     /**
      * Topology mode for Direct: find where the offset meets itself and split
@@ -179,6 +181,8 @@ struct LC_CurveOffsetOptions {
      * incident to it. The geometry is the same; only the pieces differ.
      */
     bool nodeIntersections{false};
+    /** Rounding already present in polyline vertices before moving to a local frame. */
+    double sourceRoundoff{0.0};
 };
 
 /** Where a piece came from: an interval of one source span, and the distance. */
@@ -296,7 +300,7 @@ struct LC_CurveOffsetGeometryResult {
         bool hasFailureDomain{false};
         LC_IntersectionDomain failureDomain{};
         unsigned failureDepth{0};
-        /** Noding endpoint/crossing-to-node comparisons, sharing maxIntersectionPairs with work.totalBoxPairs. */
+        /** Node matching and region duplicate/successor scans share maxIntersectionPairs with work.totalBoxPairs. */
         std::size_t nodeMatchComparisons{0};
     } intersectionDiagnostics;
     /**
@@ -398,9 +402,9 @@ struct LC_OffsetSideResolution {
     LC_CurveOffsetStatus status{LC_CurveOffsetStatus::InvalidSource};
     /** Left or Right when status is Ok. */
     LC_CurveOffsetSide side{LC_CurveOffsetSide::FromDirectionPoint};
-    /** The source parameters nearest to the direction point. */
+    /** Nearest parameters for curve picks. Empty for region picks. */
     std::vector<double> occurrences;
-    /** How far the direction point is from the source, when status is Ok. */
+    /** Nearest distance for successful curve picks. NaN for region picks. */
     double distance{std::numeric_limits<double>::quiet_NaN()};
 };
 
@@ -430,8 +434,10 @@ inline constexpr std::size_t kDefaultMaxIntersectionPairs = std::size_t{1} << 20
 bool isSupportedSource(const RS_Entity& source);
 
 double relativeOffsetTolerance(const RS_Entity& source);
-/** Geometry tolerance including the numeric floor; NaN for invalid source/distance/factor. */
-double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor);
+/** Geometry tolerance, or NaN on invalid input. @p scaleTolerance receives
+ * the scale-relative threshold before the fitting tolerance is capped. */
+double toleranceFor(const RS_Entity& source, double distanceMagnitude, double relativeFactor,
+                    double* scaleTolerance = nullptr);
 
 /**
  * Direct-mode options with tolerances derived from the source's scale and the
@@ -461,10 +467,19 @@ inline LC_OffsetSourceBudget makeDirectSourceBudget() {
 /**
  * The side of @p source that @p directionPoint lies on, from the source
  * parameters nearest to it. AmbiguousSide if the point is on the curve or
- * equally near occurrences disagree.
+ * equally near occurrences disagree. For RegionBoundary use resolveRegionSide.
  */
 LC_OffsetSideResolution resolveSide(const RS_Entity& source, const RS_Vector& directionPoint,
                                     const LC_CurveOffsetOptions& options);
+
+/**
+ * Classify a RegionBoundary direction request at the first copy's magnitude.
+ * Reuse Left (filled, shrink) or Right (unfilled, grow) for every copy.
+ * Only a pick within boundary tolerance retries with a valid fallback.
+ */
+LC_OffsetSideResolution resolveRegionSide(const RS_Entity& source, const LC_CurveOffsetRequest& request,
+                                          const LC_CurveOffsetOptions& options,
+                                          const RS_Vector& fallback = RS_Vector{false});
 
 /**
  * The Direct offset of @p source as cubic Bezier branches; no entity is made.
@@ -496,13 +511,6 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
                                                         const LC_OffsetSourceBudget& budget);
 
 /**
- * RS_Entity::createOffset() for splines: the Trimmed offset (makeOffsetOptions())
- * through @p coord at |@p distance| with default limits. The entities are
- * released only when the whole result is valid; a failure, and an offset
- * trimmed away entirely, give an empty vector. Callers that must tell those
- * apart use createEntities().
- */
-/**
  * Removes the reversed branches of @p branches too small to keep: a
  * swallowtail between two cusps within twice @p merge, whose neighbours then
  * meet at its middle and run on as one branch, or a tail whose only cusp is
@@ -514,7 +522,16 @@ LC_CurveOffsetMaterializationResult materializeBranches(const RS_Entity& source,
 void collapseTinyReversals(std::vector<LC_OffsetBranch>& branches, double merge,
                            std::vector<LC_CurveOffsetTinyReversalCollapse>* diagnostics = nullptr);
 
-std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, double distance);
+/**
+ * RS_Entity::createOffset() for splines: the Trimmed offset (makeOffsetOptions())
+ * through @p coord at |@p distance| with default limits. The entities are
+ * released only when the whole result is valid; a failure, and an offset
+ * trimmed away entirely, give an empty vector. Callers that must tell those
+ * apart use createEntities(). With @p editable, retain the typed source of a
+ * single spline or line. Other results keep their ordinary geometry.
+ */
+std::vector<RS_Entity*> createLegacyOffset(const RS_Entity& source, const RS_Vector& coord, double distance,
+                                            bool editable = false);
 
 /**
  * createLegacyOffset() with the limits a hover preview can afford: an eighth

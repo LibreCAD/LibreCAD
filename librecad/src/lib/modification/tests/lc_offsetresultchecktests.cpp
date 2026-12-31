@@ -19,10 +19,7 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  ******************************************************************************/
 
-// LC_OffsetResultCheck: the exact segment geometry, and the verdicts of the
-// gate Modify > Offset applies to what RS_Polyline::offset() makes. Each
-// legacy result is made with RS_Polyline::offset() on a copy, as the gate
-// sees it.
+// Exact segment geometry and legacy RS_Polyline::offset() behavior.
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -438,8 +435,7 @@ TEST_CASE("Each criterion of the legacy check alone makes an offset invalid", "[
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("The legacy offsets the polyline tests of Modify Offset expect are valid", "[offset][check]") {
-    // lc_action_modify_offset_tests.cpp, every test that makes a polyline: a
-    // gate that refused one of them would change what the tool does today
+    // Preserve the legacy behavior on the original Modify > Offset fixtures.
     struct Case {
         const char* name;
         std::vector<Vertex> vertices;

@@ -10617,8 +10617,8 @@ TEST_CASE("RS_FilterDXFRW handles reflected planar curves stably in DWG",
   // entities below retain the older normalized-WCS representation.
   CHECK(normalized.m_circles[0].basePoint.x == 10.0);
   CHECK(normalized.m_arcs[0].basePoint.x == 20.0);
-  CHECK(normalized.m_ellipses[0].basePoint.x == -30.0);
-  CHECK(normalized.m_ellipses[0].secPoint.x == -5.0);
+  CHECK(normalized.m_ellipses[0].basePoint.x == 30.0);
+  CHECK(normalized.m_ellipses[0].secPoint.x == 5.0);
   CHECK(normalized.m_traces[0].basePoint.x == -1.0);
   CHECK(normalized.m_traces[0].secPoint.x == -4.0);
   CHECK(normalized.m_traces[0].thirdPoint.x == -7.0);
@@ -30563,9 +30563,27 @@ TEST_CASE("RS_FilterDXFRW preserves reflected MINSERT source fields across DWG "
     const RS_InsertData data = insert->getData();
     CHECK(data.name == QStringLiteral("GRID_SYMBOL"));
     // A reflected non-uniform MINSERT of a rotated nested INSERT composes
-    // to shear.  The source INSERT must survive, while the derived cache
-    // remains empty rather than containing an incorrect partial expansion.
-    REQUIRE(insert->count() == 0);
+    // to shear.  The source INSERT must survive, and its 3 x 2 array is
+    // expanded with the line of the nested block.
+    REQUIRE(insert->count() == 6);
+    for (int column = 0; column < 3; ++column) {
+      for (int row = 0; row < 2; ++row) {
+        CAPTURE(column, row);
+        const auto *segment = dynamic_cast<const RS_Line *>(
+            insert->entityAt(2 * column + row));
+        REQUIRE(segment != nullptr);
+        // Both blocks have base (1, 2). Array spacing is rotated with
+        // the grid, but only the block geometry takes the grid scale.
+        const auto expected = [column, row](double t) {
+          const double x = 2.0 * (3.0 + t * std::cos(0.25)) + 5.0 * column;
+          const double y = -3.0 * (3.0 + t * std::sin(0.25)) + 6.0 * row;
+          return RS_Vector(-10.0 - x * std::cos(0.5) + y * std::sin(0.5),
+                           20.0 + x * std::sin(0.5) + y * std::cos(0.5));
+        };
+        CHECK(segment->getStartpoint().distanceTo(expected(0.0)) < 1e-9);
+        CHECK(segment->getEndpoint().distanceTo(expected(2.0)) < 1e-9);
+      }
+    }
     CHECK(data.insertionPoint.x == Catch::Approx(10.0));
     CHECK(data.insertionPoint.y == Catch::Approx(20.0));
     CHECK(data.insertionPoint.z == Catch::Approx(30.0));

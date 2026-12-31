@@ -42,6 +42,7 @@ After building, the script copies all necessary resources to match the NSIS pack
 ```
 windows/
 ├── LibreCAD.exe
+├── LibreCADOffsetWorker.exe
 ├── platforms/          (Qt platform plugins)
 ├── imageformats/       (Qt image format plugins)
 ├── styles/            (Qt style plugins)
@@ -65,7 +66,7 @@ This ensures the portable build works identically to the installed version.
 
 Automatically extracts version information from:
 1. Git repository (`git describe --always`)
-2. Source code (`librecad/src/src.pro` LC_VERSION)
+2. Source code (`librecad/src/lc_build.pri` LC_VERSION)
 3. Fallback default: `2.2.2-alpha`
 
 ## Usage
@@ -101,14 +102,17 @@ set LC_SKIP_NSIS=1
 build-windows.bat
 ```
 
-Output: `windows\LibreCAD.exe` (portable version)
+Keep `windows\LibreCAD.exe` and `windows\LibreCADOffsetWorker.exe` together.
+The GUI launches the worker from its own directory.
 
 ### Check the Architecture
 
-The runtime libraries and the installer follow the program that was built:
-`build-windows.bat` reads the architecture from `windows\LibreCAD.exe`, not
-from the machine it runs on. Set `LC_ARCH` to have the build stop when the
-program is not what you expect:
+Use the target Qt kit on `PATH`. The script uses its qmake specification
+to select NMake or MinGW Make. A failed qmake, clean or release step stops
+the build even when an older executable is present. Before deployment the
+script checks the PE architecture of the GUI and worker against each other
+and the kit's `Qt6Core.dll` when present. Set `LC_ARCH` to also require a
+specific target (AMD64, ARM64 or x86).
 
 ```batch
 set LC_ARCH=AMD64

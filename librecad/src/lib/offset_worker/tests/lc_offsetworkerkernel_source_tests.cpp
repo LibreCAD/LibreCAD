@@ -120,6 +120,76 @@ void checkHighDegreeCache(const RS_SplineData& data, const RS_Spline& source,
 }
 } // namespace
 
+TEST_CASE("Area circles preserve exact picks and stop at the first collapsed radius",
+          "[lc-offsetcurve][worker-kernel][produce][area][closed]") {
+    const auto center = GENERATE(RS_Vector{0, 0}, RS_Vector{1e9, -1e9});
+    CAPTURE(center);
+    RS_Circle source{nullptr, RS_CircleData{center, 2}};
+    req::Produce op;
+    op.mode = LC_OffsetMode::Area;
+    op.source = LC_OffsetSourceGeometry{source.getData()};
+    op.distance = 1.;
+    op.coordinate = center + RS_Vector{2, 0};
+    const auto ambiguous = seriesParity(source, op);
+    CHECK(ambiguous.source.engineStatus == LC_CurveOffsetStatus::AmbiguousSide);
+    op.fallback = center + RS_Vector{1.75, 0};
+    op.copies = 3;
+    const auto inset = seriesParity(source, op);
+    REQUIRE(inset.source.status == LC_OffsetSourceStatus::Succeeded);
+    CHECK(inset.source.stoppedBy == LC_OffsetSourceStatus::Vanished);
+    CHECK(inset.source.copiesMade == 1);
+    CHECK_FALSE(inset.source.resolvedSide);
+    CHECK(inset.source.cacheEngineRuns == 0);
+    REQUIRE(inset.outputs.size() == 1);
+    CHECK(std::get<RS_CircleData>(std::get<LC_OffsetSourceGeometry>(inset.outputs[0]).value).radius == 1.);
+    auto limited = op;
+    limited.limits.maxDeepEntitiesPerRequest = 1;
+    const auto exhausted = seriesParity(source, limited);
+    CHECK(exhausted.source.status == LC_OffsetSourceStatus::LimitExceeded);
+    CHECK(exhausted.outputs.empty());
+    limited.copies = 1;
+    CHECK(seriesParity(source, limited).source.status == LC_OffsetSourceStatus::Succeeded);
+    op.distance = 3.;
+    CHECK(seriesParity(source, op).source.status == LC_OffsetSourceStatus::Vanished);
+    op.distance = 1.;
+    // An unambiguous outside pick takes precedence over the inside fallback.
+    op.coordinate = center + RS_Vector{2.25, 0};
+    const auto growth = seriesParity(source, op);
+    REQUIRE(growth.outputs.size() == 3);
+    for (std::size_t i = 0; i < growth.outputs.size(); ++i) {
+        const auto& circle = std::get<RS_CircleData>(std::get<LC_OffsetSourceGeometry>(growth.outputs[i]).value);
+        CHECK(circle.radius == 3. + i);
+    }
+    op.limits.maxDeepEntitiesPerRequest = 2;
+    CHECK(seriesParity(source, op).source.status == LC_OffsetSourceStatus::LimitExceeded);
+}
+
+TEST_CASE("Area spline production preserves the inner loop only with EvenOdd growth",
+          "[lc-offsetcurve][worker-kernel][produce][area][closed]") {
+    RS_Spline source{nullptr, RS_SplineData{3, false}};
+    for (int i = 0; i < 16; ++i) {
+        const double angle = 2. * M_PI * i / 16.;
+        const double radius = 10. + 22. * std::cos(angle);
+        source.addControlPoint({radius * std::cos(angle), radius * std::sin(angle)});
+    }
+    source.setClosed(true);
+    const auto geometry = LC_OffsetSourceGeometry::captureForGeneration(source);
+    REQUIRE(geometry);
+    req::Produce op;
+    op.mode = LC_OffsetMode::Area;
+    op.source = *geometry;
+    op.distance = 1.;
+    op.coordinate = {40, 0};
+    for (auto rule : {LC_CurveFillRule::NonZero, LC_CurveFillRule::EvenOdd}) {
+        op.fillRule = rule;
+        const auto value = seriesParity(source, op);
+        REQUIRE(value.source.status == LC_OffsetSourceStatus::Succeeded);
+        CHECK(value.source.resolvedSide == LC_CurveOffsetSide::Right);
+        REQUIRE(value.outputs.size() == (rule == LC_CurveFillRule::NonZero ? 1u : 2u));
+        for (const auto& output : value.outputs) CHECK(std::holds_alternative<RS_SplineData>(output));
+    }
+}
+
 TEST_CASE("offset worker op7 generates and transports a typed source without cache authority",
           "[lc-offsetcurve][worker-kernel][source-generation]") {
     RS_SplineData spline{2, false};

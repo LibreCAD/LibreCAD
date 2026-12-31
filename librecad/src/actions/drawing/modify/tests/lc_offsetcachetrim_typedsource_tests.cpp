@@ -894,17 +894,7 @@ TEST_CASE("T Trim Two trims a worker-created high-origin ellipse offset",
     const auto [axisRatio, rotation] = profiles.at(ellipseProfile);
     CAPTURE(frame, axisRatio, rotation, boundedArc, towardCentre, ellipseFirst);
     Drawing<true> f;
-    const qint64 requestedPreviewTimeout =
-        qEnvironmentVariableIntValue("LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS");
-    if (requestedPreviewTimeout > 0) {
-      const qint64 previewDeadline = std::clamp<qint64>(
-          requestedPreviewTimeout, LC_OffsetWorkerClient::Deadlines::preview,
-          LC_OffsetWorkerClient::Deadlines::commit);
-      LC_OffsetTrimWorkerTestAccess::previewDeadline(
-          LC_ActionModifyTrimTestAccess::worker(*f.action), previewDeadline);
-      LC_ActionModifyTrimTestAccess::previewDeadline(*f.action,
-                                                     previewDeadline);
-    }
+    LC_ActionModifyTrimTestAccess::applyProfilePreviewTimeout(*f.action);
     const bool largestFrame = frame == 1e13;
     const double sourceRadius = largestFrame ? 1e6 : 1e5;
     const double offsetDistance =
@@ -1777,14 +1767,7 @@ TEST_CASE("T Trim Two action trims worker-created mixed-bulge and high-segment p
             (pinOrder && requestedOrder != int(polylineFirst))) continue;
         CAPTURE(segmentCount, profileKind, sourceBulge, addThirdSpan, trimLineSpan, polylineFirst);
         Drawing<true> f;
-        const qint64 requestedPreviewTimeout = qEnvironmentVariableIntValue("LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS");
-        if (requestedPreviewTimeout > 0) {
-            const qint64 previewDeadline = std::clamp<qint64>(requestedPreviewTimeout,
-                LC_OffsetWorkerClient::Deadlines::preview, LC_OffsetWorkerClient::Deadlines::commit);
-            LC_OffsetTrimWorkerTestAccess::previewDeadline(LC_ActionModifyTrimTestAccess::worker(*f.action),
-                previewDeadline);
-            LC_ActionModifyTrimTestAccess::previewDeadline(*f.action, previewDeadline);
-        }
+        LC_ActionModifyTrimTestAccess::applyProfilePreviewTimeout(*f.action);
         RS_Ellipse seed(nullptr, RS_EllipseData{{0, 0}, {1, 0}, 1, 0, .1, false});
         auto initial = LC_OffsetCurve::create(seed, .15, false);
         REQUIRE(initial);

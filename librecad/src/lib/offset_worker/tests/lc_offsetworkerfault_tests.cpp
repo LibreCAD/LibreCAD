@@ -384,19 +384,35 @@ TEST_CASE("Worker client kills before quarantine when one event turn skips the k
         }
     } guard{LC_OffsetWorkerClientTestAccess::process(client)};
     REQUIRE(guard.child); REQUIRE(guard.child->state() == QProcess::Running);
+    const auto pid = guard.child->processId();
+    REQUIRE(pid > 0);
     time = Client::Deadlines::preview; LC_OffsetWorkerClientTestAccess::tick(client);
+    // A replacement queued after the timeout must not overwrite its cause.
+    REQUIRE(client.submit(request(2), Client::Mode::Preview, receipts.into(1)));
     // Do not observe the 100ms kill tick at all. A late event must still issue
     // kill before quarantining; otherwise this fixture stays alive for 10s.
     time += Client::Deadlines::terminate + Client::Deadlines::reap;
     LC_OffsetWorkerClientTestAccess::tick(client);
-    rt.until([&] { return receipts.calls[0] != 0; });
+    rt.until([&] { return receipts.calls[0] && receipts.calls[1]; });
     const auto& outcome = receipts.at(0);
     CHECK(outcome.status == Client::Status::ReapFailed); CHECK_FALSE(outcome.reaped);
     CHECK_FALSE(outcome.completed); CHECK_FALSE(outcome.exactGeometryWorkKnown);
     CHECK(outcome.elapsedMilliseconds == time); CHECK_FALSE(client.busy());
-    CHECK_FALSE(client.submit(request(2), Client::Mode::Preview, receipts.into(1)));
+    CHECK(outcome.diagnostics.contains("LC_OFFSET_FAULT_STALLED\n"));
+    const QByteArray reason = QByteArrayLiteral("\nworker-reap-failed stop-status=") +
+        QByteArray::number(int(Client::Status::TimedOut)) + QByteArrayLiteral(" elapsed-ms=") +
+        QByteArray::number(time) + QByteArrayLiteral(" request-limit-ms=") +
+        QByteArray::number(Client::Deadlines::preview) + QByteArrayLiteral(" pid=") + QByteArray::number(pid) +
+        QByteArrayLiteral(" started=1 input-closed=1");
+    CHECK(outcome.diagnostics.endsWith(reason));
+    CHECK(outcome.diagnostics.size() <= 65536);
+    const auto& queued = receipts.at(1);
+    CHECK(queued.status == Client::Status::ReapFailed); CHECK_FALSE(queued.reaped);
+    CHECK_FALSE(queued.completed); CHECK_FALSE(queued.exactGeometryWorkKnown);
+    CHECK(queued.diagnostics == "worker-not-started=prior-reap-failure");
+    CHECK_FALSE(client.submit(request(3), Client::Mode::Preview, receipts.into(2)));
     rt.until([&] { return guard.child.isNull(); }); // Real exit/notifier cleanup, not a claimed reap.
-    rt.poll(); CHECK(receipts.calls[0] == 1); CHECK(receipts.calls[1] == 0);
+    rt.poll(); CHECK(receipts.calls[0] == 1); CHECK(receipts.calls[1] == 1); CHECK(receipts.calls[2] == 0);
 }
 
 TEST_CASE("Blocking completion observes the caller deadline after a successful helper exits", Tags) {

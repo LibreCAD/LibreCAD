@@ -72,13 +72,6 @@ bool isFiniteV(const RS_Vector& v) {
     return v.valid && std::isfinite(v.x) && std::isfinite(v.y);
 }
 
-/** Normalise angle to [0, 2*pi). */
-double normalise2Pi(double a) {
-    double r = std::fmod(a, kTwoPi);
-    if (r < 0) r += kTwoPi;
-    return r;
-}
-
 /** sign(x) with sign(0) = 1 (used in stable quadratic formula). */
 double signPositive(double x) {
     return x < 0.0 ? -1.0 : 1.0;
@@ -298,7 +291,7 @@ void appendArcPieces(const RS_Arc& arc,
     if (!(r > 0.0)) return;
 
     const double a1 = arc.isReversed() ? arc.getAngle2() : arc.getAngle1();
-    const double a2 = arc.isReversed() ? arc.getAngle1() : arc.getAngle2();
+    // (a2, the walk's terminal angle, is implied by a1 + sweep.)
     // The parameter walk goes from a1 to a2 at angular length sweep. For an
     // entity with isReversed() = true, revertDirection has swapped angle1 and
     // angle2, so getStartpoint returns the point at a2 and getEndpoint the
@@ -401,7 +394,7 @@ void appendEllipsePieces(const RS_Ellipse& ell,
         std::abs(ell.getAngleLength() - kTwoPi) < RS_TOLERANCE_ANGLE;
 
     const double a1 = ell.isReversed() ? ell.getAngle2() : ell.getAngle1();
-    const double a2 = ell.isReversed() ? ell.getAngle1() : ell.getAngle2();
+    // (a2, the walk's terminal angle, is implied by a1 + sweep.)
     const double sweep = fullCircle ? kTwoPi : std::abs(ell.getAngleLength());
     if (sweep <= 0.0) return;
     // The parameter walk goes from a1 (= angle at the piece-0 start) to a2.
@@ -555,9 +548,7 @@ void appendHyperbolaPieces(const LC_Hyperbola& hyp,
     splits.push_back(phi2);
     std::sort(splits.begin(), splits.end());
 
-    auto yAtPhi = [&](double ph) {
-        return c.y + A * std::cosh(ph) + B * std::sinh(ph);
-    };
+    // (yAtPhi, the closed-form y(phi), is unused; pointAt via getPoint is used instead.)
     auto pointAt = [&](double ph) {
         return hyp.getPoint(ph, d.reversed);
     };

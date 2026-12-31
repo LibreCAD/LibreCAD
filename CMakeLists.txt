@@ -1457,6 +1457,7 @@ set (SHARED_SOURCES
      librecad/src/main/lc_application.h
      librecad/src/main/lc_crash_handler.cpp
      librecad/src/main/lc_crash_handler.h
+     librecad/src/main/lc_release_label.cpp
      librecad/src/main/qc_dialogfactory.cpp
      librecad/src/main/qc_dialogfactory.h
      librecad/src/plugins/document_interface.h
@@ -1761,6 +1762,8 @@ set (SHARED_SOURCES
      librecad/src/ui/dialogs/file/qg_filedialog.h
      librecad/src/ui/dialogs/lc_dialog.cpp
      librecad/src/ui/dialogs/lc_dialog.h
+     librecad/src/ui/dialogs/lc_fieldclickselection.cpp
+     librecad/src/ui/dialogs/lc_fieldclickselection.h
      librecad/src/ui/dialogs/lc_inputtextdialog.cpp
      librecad/src/ui/dialogs/lc_inputtextdialog.h
      librecad/src/ui/dialogs/main/lc_dlgabout.cpp
@@ -2393,12 +2396,12 @@ set (SHARED_SOURCES
      librecad/src/lib/actions/options/lc_property_sheet_interface.h
 )
 
-set (MUPARSER_SOURCES
+# Compile the bundled parser once for the application archive and Plot Equation.
+add_library(lc_muparser OBJECT
      libraries/muparser/include/muParser.h
      libraries/muparser/include/muParserBase.h
      libraries/muparser/include/muParserBytecode.h
      libraries/muparser/include/muParserCallback.h
-     #    libraries/muparser/include/muParserDLL.h
      libraries/muparser/include/muParserDef.h
      libraries/muparser/include/muParserError.h
      libraries/muparser/include/muParserFixes.h
@@ -2410,11 +2413,16 @@ set (MUPARSER_SOURCES
      libraries/muparser/src/muParserBase.cpp
      libraries/muparser/src/muParserBytecode.cpp
      libraries/muparser/src/muParserCallback.cpp
-     #    libraries/muparser/src/muParserDLL.cpp
      libraries/muparser/src/muParserError.cpp
      libraries/muparser/src/muParserInt.cpp
      libraries/muparser/src/muParserTokenReader.cpp
 )
+
+set_target_properties(lc_muparser PROPERTIES
+    POSITION_INDEPENDENT_CODE ON AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+target_include_directories(lc_muparser PUBLIC libraries/muparser/include)
+# Match Qt's Windows Unicode settings in the parser and its callers.
+target_link_libraries(lc_muparser PRIVATE Qt6::Core)
 
 # Static library from shared sources
 add_subdirectory(libraries/qtbidi)
@@ -2442,7 +2450,6 @@ endif()
 file(TO_CMAKE_PATH "${LC_PLUGIN_INSTALL_DIR}" LC_PLUGIN_INSTALL_DIR)
 
 qt_add_library (librecad_lib STATIC
-                ${MUPARSER_SOURCES}
                 ${SHARED_SOURCES}
 )
 # MUPARSER_STATIC, LC_VERSION and LC_PRERELEASE are already set for every
@@ -2459,6 +2466,7 @@ target_include_directories(librecad_lib PRIVATE
 )
 
 target_link_libraries (librecad_lib PRIVATE
+                       lc_muparser
                        lcqtbidi
                        LibreCAD::OpenType
                        Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network
@@ -2501,7 +2509,6 @@ endif ()
 
 set (MAIN_SOURCES
      librecad/src/main/main.cpp
-    librecad/src/main/lc_release_label.cpp
     librecad/src/main/console_command_utils.cpp
     librecad/src/main/console_command_utils.h
     librecad/src/main/console_dxf2dwg.cpp
@@ -2582,7 +2589,6 @@ target_link_libraries (librecad PRIVATE
 # A headless helper for one request, or one batch. Keep it beside the application so the parent
 # never resolves a command from PATH or from drawing-controlled metadata.
 add_executable(librecad_offset_worker
-    librecad/src/main/lc_release_label.cpp
     librecad/src/lib/offset_worker/lc_offsetworkerkernel.cpp
     librecad/src/lib/offset_worker/lc_offsetworkermain.cpp
 )
@@ -2818,8 +2824,7 @@ if (BUILD_TESTS)
     # A Catch2 listener that gives each test process a settings store of its own
     # (see librecad/src/test/lc_testsettingsisolation.h). It registers itself
     # through a static object, so every test executable that links the
-    # application library lists this file among its sources rather than
-    # reaching it through an archive.
+    # application library needs the object linked directly.
     set(LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE
         librecad/src/test/lc_testsettingsisolation.cpp)
 
@@ -2971,6 +2976,7 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
+        librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_layout_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_offsetcurve_source_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_action_offsetcurve_restoreoriginal_tests.cpp
@@ -3147,6 +3153,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dock_widgets/ucs_list/tests/lc_ucslistmodel_tests.cpp
         librecad/src/ui/dock_widgets/views_list/tests/lc_namedviewsmodel_tests.cpp
         librecad/src/lib/generators/layers/tests/lc_layersexporter_tests.cpp
+        librecad/src/lib/generators/makercamsvg/tests/lc_makercamsvg_tests.cpp
         librecad/src/ui/main/persistence/tests/lc_documentsstorage_tests.cpp
         librecad/src/ui/main/persistence/tests/lc_dwg_save_filter_tests.cpp
         librecad/src/ui/main/tests/lc_mdiwindow_close_tests.cpp
@@ -3246,7 +3253,6 @@ if (BUILD_TESTS)
     add_executable(librecad_text_bidi_tests EXCLUDE_FROM_ALL
         ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/engine/document/entities/tests/text_bidi_regression_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_textbidi_tests.cpp
         librecad/src/lib/engine/document/entities/tests/rs_mtext_bidi_tests.cpp
@@ -3601,7 +3607,6 @@ if (BUILD_TESTS)
     )
     add_executable(librecad_dwg_fast_tests
         EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_TEST_SOURCE}
@@ -3639,7 +3644,6 @@ if (BUILD_TESTS)
     # checks remain available without rebuilding the complete test executable.
     add_executable(librecad_dwg_write_fast_tests
         EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
         librecad/src/lib/filters/tests/dwg_write_smoke_tests.cpp
@@ -3699,7 +3703,6 @@ if (BUILD_TESTS)
     )
     add_executable(librecad_dxf_fast_tests
         EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_TEST_SOURCE}
@@ -3735,6 +3738,25 @@ if (BUILD_TESTS)
     add_dependencies(librecad_dxf_fast_tests librecad_offset_test_helper)
     add_dependencies(librecad_dwg_fast_tests librecad_offset_test_helper)
 
+    # Compile the two initializers once for the focused tests. Include both
+    # objects directly so the linker cannot skip an unreferenced listener.
+    add_library(librecad_micro_test_isolation OBJECT EXCLUDE_FROM_ALL
+        ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
+        ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE})
+    set_target_properties(librecad_micro_test_isolation PROPERTIES
+        AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(librecad_micro_test_isolation PRIVATE Qt6::Core Catch2::Catch2)
+
+    # Compile the Qt resources once, only for focused tests that need them.
+    # Link the objects directly so their registration runs in every consumer.
+    add_library(librecad_micro_test_resources OBJECT EXCLUDE_FROM_ALL ${LIBRECAD_RES})
+    set_target_properties(librecad_micro_test_resources PROPERTIES
+        AUTOMOC OFF AUTOUIC OFF AUTORCC ON)
+    target_link_libraries(librecad_micro_test_resources PRIVATE Qt6::Core)
+    if (MSVC)
+        target_compile_options(librecad_micro_test_resources PRIVATE /bigobj)
+    endif ()
+
     # Build one LibreCAD-linked test translation unit at a time for the
     # incremental loop. The grouped DWG/DXF targets remain useful for family
     # checkpoints, but a focused source edit should not recompile its sibling
@@ -3742,11 +3764,13 @@ if (BUILD_TESTS)
     function(add_librecad_filter_micro_test target source)
         add_executable(${target}
             EXCLUDE_FROM_ALL
-            librecad/src/main/lc_release_label.cpp
-            ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
-            ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
+            $<TARGET_OBJECTS:librecad_micro_test_isolation>
             "${source}"
         )
+        configure_librecad_micro_test(${target})
+    endfunction()
+
+    function(configure_librecad_micro_test target)
         set_target_properties(${target} PROPERTIES
             AUTOMOC OFF
             AUTOUIC OFF
@@ -3776,11 +3800,20 @@ if (BUILD_TESTS)
         )
     endfunction()
 
+    # Keep the same cases in the action and standalone runners, but compile
+    # each shared translation unit only once. Each runner needs just its own cases.
+    add_library(librecad_offsetcurve_test_cases OBJECT EXCLUDE_FROM_ALL
+        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp)
+    configure_librecad_micro_test(librecad_offsetcurve_test_cases)
+    add_library(librecad_entity_replace_test_cases OBJECT EXCLUDE_FROM_ALL
+        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp)
+    configure_librecad_micro_test(librecad_entity_replace_test_cases)
+
     add_librecad_filter_micro_test(
         librecad_offset_source_preparation_tests
         librecad/src/lib/modification/tests/rs_modification_offsetcurveagain_tests.cpp)
     target_sources(librecad_offset_source_preparation_tests PRIVATE
-        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
+        $<TARGET_OBJECTS:librecad_offsetcurve_test_cases>
         librecad/src/lib/modification/tests/rs_modification_offset_tests.cpp)
 
     add_librecad_filter_micro_test(
@@ -3840,8 +3873,7 @@ if (BUILD_TESTS)
     target_include_directories(librecad_offset_properties_dialog_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    target_sources(librecad_offset_properties_dialog_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_properties_dialog_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_offset_properties_dialog_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_properties_dialog_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_properties_sheet_tests
@@ -3851,8 +3883,7 @@ if (BUILD_TESTS)
     target_include_directories(librecad_offset_properties_sheet_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    target_sources(librecad_offset_properties_sheet_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_properties_sheet_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_offset_properties_sheet_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_properties_sheet_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_grip_tests
@@ -3860,8 +3891,7 @@ if (BUILD_TESTS)
     target_include_directories(librecad_offset_grip_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    target_sources(librecad_offset_grip_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_grip_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_offset_grip_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_grip_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_update_source_tests
@@ -3869,8 +3899,7 @@ if (BUILD_TESTS)
     target_include_directories(librecad_offset_update_source_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    target_sources(librecad_offset_update_source_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_update_source_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_offset_update_source_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_update_source_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_creation_action_tests
@@ -3883,17 +3912,17 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_offsetcurve_enable_tests.cpp
         librecad/src/actions/drawing/modify/tests/lc_offsetmatrixtests.cpp
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
-        librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
+        $<TARGET_OBJECTS:librecad_offsetcurve_test_cases>
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_staging_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_preflight_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_insert_transform_tests.cpp
-        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp
+        $<TARGET_OBJECTS:librecad_entity_replace_test_cases>
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
-        ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_creation_action_tests PROPERTIES AUTORCC ON)
+        librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_layout_tests.cpp
+        $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_creation_action_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_source_persistence_tests
@@ -3903,8 +3932,7 @@ if (BUILD_TESTS)
     target_include_directories(librecad_offset_source_persistence_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    target_sources(librecad_offset_source_persistence_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_offset_source_persistence_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_offset_source_persistence_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_dependencies(librecad_offset_source_persistence_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_trim_tests
@@ -3917,11 +3945,10 @@ if (BUILD_TESTS)
     target_sources(librecad_offset_trim_tests PRIVATE
         librecad/src/lib/modification/tests/lc_offsetcachetrim_tests.cpp
         librecad/src/lib/modification/tests/lc_offsetcachetrim_component_tests.cpp
-        ${LIBRECAD_RES})
+        $<TARGET_OBJECTS:librecad_micro_test_resources>)
     target_include_directories(librecad_offset_trim_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include"
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include_$<CONFIG>")
-    set_target_properties(librecad_offset_trim_tests PROPERTIES AUTORCC ON)
     add_dependencies(librecad_offset_trim_tests librecad_offset_test_helper)
     add_librecad_filter_micro_test(
         librecad_offset_worker_edit_tests
@@ -3949,9 +3976,22 @@ if (BUILD_TESTS)
     target_compile_definitions(librecad_offset_worker_process_tests PRIVATE
         LIBRECAD_OFFSET_HELPER_PATH="$<TARGET_FILE:librecad_offset_worker>")
     add_dependencies(librecad_offset_worker_process_tests librecad_offset_worker)
-    add_librecad_filter_micro_test(
-        librecad_offset_worker_client_tests
-        librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
+
+    # AppRun needs a separate QApplication for the view. The worker client
+    # suite creates a QCoreApplication and runs in its own process.
+    add_librecad_filter_micro_test(librecad_appimage_view_tests
+        librecad/src/actions/drawing/modify/tests/lc_action_modify_offset_view_tests.cpp)
+    add_dependencies(librecad_appimage_view_tests librecad_offset_test_helper)
+
+    # Only the full client suite needs the six additional translation units below.
+    foreach(client IN ITEMS librecad_appimage_worker_tests librecad_offset_worker_client_tests)
+        add_librecad_filter_micro_test(${client}
+            librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_tests.cpp)
+        set_target_properties(${client} PROPERTIES
+            RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
+        add_dependencies(${client} librecad_offset_worker)
+    endforeach()
+    add_dependencies(librecad_appimage_worker_tests librecad_appimage_view_tests)
     target_sources(librecad_offset_worker_client_tests PRIVATE
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_polyline_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_precision_tests.cpp
@@ -3959,13 +3999,9 @@ if (BUILD_TESTS)
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_typedcache_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_parabola_tests.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerclient_conic_tests.cpp)
-    set_target_properties(librecad_offset_worker_client_tests PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "$<TARGET_FILE_DIR:librecad>")
-    add_dependencies(librecad_offset_worker_client_tests librecad_offset_worker)
     # Fault fixtures live outside the app bundle and cannot replace/install the
     # real helper, including when CTest runs the normal process lane in parallel.
     add_executable(librecad_offset_worker_fault_fixture EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/offset_worker/tests/lc_offsetworkerfaultfixture.cpp)
     target_include_directories(librecad_offset_worker_fault_fixture PRIVATE ${SHARED_INCLUDES})
     target_compile_features(librecad_offset_worker_fault_fixture PRIVATE cxx_std_17)
@@ -3989,7 +4025,6 @@ if (BUILD_TESTS)
     # nonreturning Generate loop compiled ONLY into this uninstalled test helper.
     # Its fixed sibling name is isolated from both the product and fault lanes.
     add_executable(librecad_offset_worker_geometry_timeout_fixture EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/offset_worker/lc_offsetworkerkernel.cpp
         librecad/src/lib/offset_worker/lc_offsetworkermain.cpp)
     target_include_directories(librecad_offset_worker_geometry_timeout_fixture PRIVATE ${SHARED_INCLUDES})
@@ -4110,7 +4145,7 @@ if (BUILD_TESTS)
 
     add_librecad_filter_micro_test(
         librecad_entity_container_replace_tests
-        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp)
+        $<TARGET_OBJECTS:librecad_entity_replace_test_cases>)
 
     # Keep the mirror regression isolated from the full spline test runner in CI.
     add_librecad_filter_micro_test(
@@ -4159,7 +4194,6 @@ if (BUILD_TESTS)
     # This standalone main interposes C++ allocation only in its own process.
     # Never link these overrides into a Catch2 or application executable.
     add_executable(librecad_entity_container_replace_failure_tests EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_failure_tests.cpp)
     set_target_properties(librecad_entity_container_replace_failure_tests PROPERTIES
         AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
@@ -4177,7 +4211,6 @@ if (BUILD_TESTS)
     # Standalone publication and offset ownership fault checks. Never link
     # these global-new overrides into librecad_tests, a Catch runner or the app.
     add_executable(librecad_offsetcurve_batch_failure_tests EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_batch_failure_tests.cpp)
     set_target_properties(librecad_offsetcurve_batch_failure_tests PROPERTIES
         AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
@@ -4195,7 +4228,6 @@ if (BUILD_TESTS)
     # ordinary fast-lane registration may pull in its allocator interposition.
     # The registered kernel is supplied by librecad_lib, not compiled here.
     add_executable(librecad_offset_cache_trim_failure_tests EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/modification/tests/lc_offsetcachetrim_failure_tests.cpp)
     set_target_properties(librecad_offset_cache_trim_failure_tests PROPERTIES
         AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
@@ -4213,7 +4245,6 @@ if (BUILD_TESTS)
     # Verify the public cache-check publication debit in an isolated process.
     # The global-new fault injector must never enter Catch or application runs.
     add_executable(librecad_offset_cache_check_failure_tests EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         librecad/src/lib/engine/document/entities/tests/lc_offset_cache_check_failure_tests.cpp)
     set_target_properties(librecad_offset_cache_check_failure_tests PROPERTIES
         AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
@@ -4294,12 +4325,12 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_dock_layout_tests
         librecad/src/ui/main/tests/lc_docklayout_tests.cpp)
-    target_sources(librecad_dock_layout_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_dock_layout_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_dock_layout_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     # The shortcut test loads the built Chinese catalogs, as in librecad_tests.
     target_compile_definitions(librecad_dock_layout_tests PRIVATE
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
-    add_dependencies(librecad_dock_layout_tests librecad_test_translations)
+    # The staged import tests launch the real worker beside the test binary.
+    add_dependencies(librecad_dock_layout_tests librecad_test_translations librecad_offset_test_helper)
     # lc_docklayout_tests.cpp includes qg_activelayername.h, which includes its uic output.
     target_include_directories(librecad_dock_layout_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
@@ -4319,8 +4350,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlglinetypeeditor_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgexportlinetypes_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
-        ${LIBRECAD_RES})
-    set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)
+        $<TARGET_OBJECTS:librecad_micro_test_resources>)
     # Later rungs test widgets whose headers include their uic output.
     target_include_directories(librecad_linetype_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
@@ -4328,18 +4358,16 @@ if (BUILD_TESTS)
         librecad_layer_ui_tests
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
     # Share the Qt resources with the block-save and file-dialog tests.
-    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES}
+    target_sources(librecad_layer_ui_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>
         librecad/src/lib/engine/document/layers/tests/lc_layernames_tests.cpp
         librecad/src/ui/dialogs/tests/lc_filedialog_tests.cpp
         librecad/src/ui/dock_widgets/views_list/tests/lc_namedviewsmodel_tests.cpp)
-    set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
     target_include_directories(librecad_layer_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
     add_librecad_filter_micro_test(
         librecad_colorbox_ui_tests
         librecad/src/ui/components/comboboxes/tests/lc_colorbox_tests.cpp)
-    target_sources(librecad_colorbox_ui_tests PRIVATE ${LIBRECAD_RES})
-    set_target_properties(librecad_colorbox_ui_tests PROPERTIES AUTORCC ON)
+    target_sources(librecad_colorbox_ui_tests PRIVATE $<TARGET_OBJECTS:librecad_micro_test_resources>)
     add_librecad_filter_micro_test(
         librecad_dimension_clipboard_tests
         librecad/src/lib/engine/document/entities/tests/lc_dimension_clipboard_tests.cpp)
@@ -4347,8 +4375,7 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_dimarc_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_property_copy_tests.cpp
         librecad/src/ui/main/tests/lc_docklayout_tests.cpp
-        ${LIBRECAD_RES})
-    set_target_properties(librecad_dimension_clipboard_tests PROPERTIES AUTORCC ON)
+        $<TARGET_OBJECTS:librecad_micro_test_resources>)
     target_compile_definitions(librecad_dimension_clipboard_tests PRIVATE
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
     add_dependencies(librecad_dimension_clipboard_tests librecad_test_translations)
@@ -4380,7 +4407,6 @@ if (BUILD_TESTS)
     add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
-        librecad/src/main/lc_release_label.cpp
         ${LIBRECAD_TEST_SETTINGS_ISOLATION_SOURCE}
         ${LIBRECAD_TEST_TEMP_DIRECTORY_SOURCE}
         librecad/src/main/console_command_utils.cpp
@@ -4689,6 +4715,21 @@ if (BUILD_TESTS)
                 "[lc-offsetcurve][import-session][snapshot][identity]" --reporter compact)
         set_tests_properties(librecad_offset_import_identity_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_offset_area_preparation_tests
+            COMMAND $<TARGET_FILE:librecad_offset_source_preparation_tests>
+                "[modification][offset][area]" --reporter compact)
+        set_tests_properties(librecad_offset_area_preparation_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_offset_ordered_preparation_tests
+            COMMAND $<TARGET_FILE:librecad_offset_source_preparation_tests>
+                "[modification][offset][ordered-preparation]" --reporter compact)
+        set_tests_properties(librecad_offset_ordered_preparation_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_library_browser_layout_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[library-browser]" --reporter compact)
+        set_tests_properties(librecad_library_browser_layout_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_translation_fallback_tests
             COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)

@@ -37,6 +37,18 @@
 
 #include "rs_settings.h"
 
+namespace {
+// Settings can bypass the widget options dialog. Use its largest supported
+// dimensions to keep button sizes and the all-tools grid width in range.
+int validColumnCount(int columns) {
+  return columns > 0 && columns <= 60 ? columns : 5;
+}
+
+int validIconSize(int pixels) {
+  return pixels > 0 && pixels <= 150 ? pixels : 24;
+}
+}
+
 LC_CADDockWidget::LC_CADDockWidget(QWidget *parent, const bool allTools)
     : QDockWidget(parent), m_frame(new QFrame(this)),
       m_gridLayout(new QGridLayout), m_allTools{allTools} {
@@ -64,7 +76,7 @@ LC_CADDockWidget::LC_CADDockWidget(QWidget *parent, const bool allTools)
 void LC_CADDockWidget::addSpacers(QGridLayout *layout, const int columns) {
   const auto verticalSpacer = new QSpacerItem(0, 0, QSizePolicy::Policy::Minimum,
                                         QSizePolicy::Policy::Expanding);
-  const int filledRows = layout->count() / columns;
+  const int filledRows = layout->count() / validColumnCount(columns);
   layout->addItem(verticalSpacer, filledRows + 1, 0, 1, 1);
 
   // auto hSpacer = new QSpacerItem(0, 0, QSizePolicy::Policy::Expanding,
@@ -72,7 +84,9 @@ void LC_CADDockWidget::addSpacers(QGridLayout *layout, const int columns) {
   // filledRows + 1, 1);
 }
 
-void LC_CADDockWidget::addActions(const QList<QAction *> &list, int columns, const int iconSize, const bool flatButton) {
+void LC_CADDockWidget::addActions(const QList<QAction *> &list, int columns, int iconSize, const bool flatButton) {
+  columns = validColumnCount(columns);
+  iconSize = validIconSize(iconSize);
   for (const auto&item : list) {
     auto *toolButton = new QToolButton(this);
     toolButton->setDefaultAction(item);
@@ -82,10 +96,6 @@ void LC_CADDockWidget::addActions(const QList<QAction *> &list, int columns, con
     toolButton->setFixedSize(QSize(iconSize + 8, iconSize + 8));
 
     const int count = m_gridLayout->count();
-    if (columns == 0) {
-       columns = 5;
-    }
-
     m_gridLayout->addWidget(toolButton, count / columns, count % columns);
   }
 
@@ -95,7 +105,9 @@ void LC_CADDockWidget::addActions(const QList<QAction *> &list, int columns, con
   m_frame->setLineWidth(2);
 }
 
-void LC_CADDockWidget::doUpdateWidgetSettings(int leftToolbarColumnsCount, const int leftToolbarIconSize, const bool leftToolbarFlatIcons) {
+void LC_CADDockWidget::doUpdateWidgetSettings(int leftToolbarColumnsCount, int leftToolbarIconSize, const bool leftToolbarFlatIcons) {
+  leftToolbarColumnsCount = validColumnCount(leftToolbarColumnsCount);
+  leftToolbarIconSize = validIconSize(leftToolbarIconSize);
   const QSize size(leftToolbarIconSize, leftToolbarIconSize);
 
   QList<QToolButton *> widgets = m_frame->findChildren<QToolButton *>();
@@ -103,10 +115,6 @@ void LC_CADDockWidget::doUpdateWidgetSettings(int leftToolbarColumnsCount, const
   auto *newGridLayout = new QGridLayout();
   newGridLayout->setSpacing(0);
   newGridLayout->setContentsMargins(0, 0, 0, 0);
-
-  if (leftToolbarColumnsCount == 0) {
-    leftToolbarColumnsCount = 5;
-  }
 
   foreach (QToolButton *w, widgets) {
     w->setAutoRaise(leftToolbarFlatIcons);

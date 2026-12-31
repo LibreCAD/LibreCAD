@@ -49,8 +49,6 @@ protected:
 * Aligned dimension data.
 */
     std::unique_ptr<RS_DimAlignedData> m_edata;
-/** Last status before entering text. */
-    Status m_lastStatus = SetExtPoint1;
     void reset() override;
     void setExtensionPoint1(const RS_Vector& p) override;
     void setExtensionPoint2(const RS_Vector& p) override;

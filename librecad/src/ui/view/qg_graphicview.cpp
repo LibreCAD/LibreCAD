@@ -330,7 +330,7 @@ QG_GraphicView::QG_GraphicView(QWidget* parent, RS_Document* doc, LC_ActionConte
     setAttribute(Qt::WA_NoMousePropagation);
 
     // Issue #2264: prevents macOS from applying text-related features like the Caps Lock indicator to the non-text canvas
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     setAttribute(Qt::WA_InputMethodEnabled, false); setInputMethodHints(Qt::ImhNone);
 #endif
 }
@@ -526,11 +526,12 @@ RS_Entity* QG_GraphicView::catchContextEntity(const QMouseEvent* event, RS_Vecto
     const QPointF mapped = event->pos();
     double distance = RS_MAXDOUBLE;
     const LC_GraphicViewport* viewPort = getViewPort();
+    const double range = viewPort->toUcsDX(g_cursorSize);
 
     clickPos = viewPort->toWorldFromUi(mapped.x(), mapped.y());
-    RS_Entity* entity = doc->getNearestEntity(clickPos, &distance, RS2::ResolveNone);
+    RS_Entity* entity = doc->getNearestEntityOverImage(clickPos, range, &distance, RS2::ResolveNone);
 
-    if (viewPort->toGuiDX(distance) <= g_cursorSize) {
+    if (distance <= range) {
         return entity;
     }
     return nullptr;

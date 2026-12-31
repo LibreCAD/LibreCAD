@@ -57,6 +57,9 @@ namespace {
         return entity;
     }
 
+    void stageParallelCurve(const RS_Vector& coord, double distance, int number, const RS_Entity* source,
+                            QList<RS_Entity*>& created, bool preview, bool plainCache);
+
     bool nativeParallelRequest(const RS_Vector& coord, int number) {
         // Match the drawing tools' 1..99 copy range before any cache clone.
         return number > 0 && number < 100 && coord.valid && std::isfinite(coord.x) &&
@@ -160,6 +163,7 @@ void RS_Creation::createParallelThrough(const RS_Vector& coord, const int number
     }
 
     if (dist < RS_MAXDOUBLE) {
+        if (plain) return stageParallelCurve(coord, dist, number, e, createdEntities, forPreview, true);
         return createParallel(coord, dist, number, e, symmetric, createdEntities, forPreview);
     }
 }
@@ -409,6 +413,12 @@ void RS_Creation::createParallelCurve(const RS_Vector& coord, const double dista
         e = plain.get();
     }
 
+    stageParallelCurve(coord, distance, number, e, createdEntities, forPreview, plain != nullptr);
+}
+
+namespace {
+void stageParallelCurve(const RS_Vector& coord, const double distance, const int number, const RS_Entity* e,
+                        QList<RS_Entity*>& createdEntities, const bool forPreview, const bool plainCache) {
     // A curve offset may change type and have several pieces, so each copy is
     // independently generated. A failed copy ends the series instead of
     // adding an unchanged clone: a larger distance on the same side fails too.
@@ -416,13 +426,12 @@ void RS_Creation::createParallelCurve(const RS_Vector& coord, const double dista
     for (int i = 1; i <= number; ++i) {
         // the pointer asks for every copy again on every move: a preview is
         // offset within the smaller limits it can afford
-        const bool composite = e->rtti() == RS2::EntityPolyline;
-        auto copy = composite
-            ? (forPreview ? LC_CurveOffset::createPreviewOffset(*e, coord, i * distance)
-                          : LC_CurveOffset::createLegacyOffset(*e, coord, i * distance))
-            : (forPreview && LC_CurveOffset::isSupportedSource(*e)
-                ? LC_CurveOffset::createPreviewOffset(*e, coord, i * distance)
-                : e->createOffset(coord, i * distance));
+        // A native curve's temporary display cache is never a new spline source.
+        const bool ordinary = plainCache || e->rtti() == RS2::EntityPolyline;
+        auto copy = forPreview && (ordinary || LC_CurveOffset::isSupportedSource(*e))
+            ? LC_CurveOffset::createPreviewOffset(*e, coord, i * distance)
+            : ordinary ? LC_CurveOffset::createLegacyOffset(*e, coord, i * distance)
+                       : e->createOffset(coord, i * distance);
         struct UnclaimedOffsets {
             std::vector<RS_Entity*>& entities;
             ~UnclaimedOffsets() { for (auto* entity : entities) delete entity; }
@@ -446,6 +455,7 @@ void RS_Creation::createParallelCurve(const RS_Vector& coord, const double dista
     createdEntities.swap(prepared);
     for (auto& entity : staged) entity.release();
 }
+} // namespace
 
 /**
  * Creates a bisecting line of the angle between the entities

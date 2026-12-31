@@ -1,392 +1,26 @@
 # LibreCAD project file
 # (c) Ries van Twisk (librecad@rvt.dds.nl)
-TEMPLATE = app
+TEMPLATE = lib
+CONFIG += staticlib
+TARGET = librecad_lib
+# fromfile() reads TRANSLATIONS without configuring a build directory.
+!isEmpty(OUT_PWD): include(lc_build.pri)
 
-DISABLE_POSTSCRIPT = false
+# Xcode 16 ranlib uses 32-bit sizes and offsets for universal archives.
+# Keep source lines for crash reports without several GiB of debug types per slice.
+macx:CONFIG(release, debug|release):contains(QMAKE_COMPILER, clang):count(QMAKE_APPLE_DEVICE_ARCHS, 2) {
+    QMAKE_CXXFLAGS -= -g
+    QMAKE_CXXFLAGS += -gline-tables-only
 
-#uncomment to enable a Debugging menu entry for basic unit testing
-#DEFINES += LC_DEBUGGING
-
-DEFINES += DWGSUPPORT
-DEFINES -= JWW_WRITE_SUPPORT
-
-LC_VERSION="2.2.2.6-alpha"
-LC_PRERELEASE = "true";
-
-VERSION=$${LC_VERSION}
-
-# Store intermedia stuff somewhere else
-GENERATED_DIR = ../../generated/librecad
-# Use common project definitions.
-include(../../common.pri)
-include(./boost.pri)
-include(./muparser.pri)
-
-CONFIG += qt \
-    warn_on \
-    link_prl \
-    verbose \
-    depend_includepath
-
-QT += widgets printsupport network
-CONFIG += c++17
-
-# Native OpenType shaping is available only through an explicit, versioned font
-# profile; enabling the backend does not replace any existing LFF font. Pass
-# LIBRECAD_ENABLE_OPENTYPE=true to qmake to build the experimental backend.
-isEmpty(LIBRECAD_ENABLE_OPENTYPE): LIBRECAD_ENABLE_OPENTYPE = false
-!contains(LIBRECAD_ENABLE_OPENTYPE, ^(true|false)$): error("LIBRECAD_ENABLE_OPENTYPE must be true or false")
-equals(LIBRECAD_ENABLE_OPENTYPE, true) {
-    DEFINES += LC_WITH_OPENTYPE=1
-    # Explicit overrides support native Windows toolchains without pkg-config.
-    # Supply complete link inputs (including dependencies for static libraries).
-    !isEmpty(LIBRECAD_OPENTYPE_INCLUDEPATH):!isEmpty(LIBRECAD_OPENTYPE_LIBS) {
-        INCLUDEPATH += $$LIBRECAD_OPENTYPE_INCLUDEPATH
-        LIBS += $$LIBRECAD_OPENTYPE_LIBS
-    } else {
-        !packagesExist(harfbuzz): error("HarfBuzz development package not found; supply LIBRECAD_OPENTYPE_INCLUDEPATH/LIBRECAD_OPENTYPE_LIBS or set LIBRECAD_ENABLE_OPENTYPE=false")
-        !system($$pkgConfigExecutable() --atleast-version=2.6.0 harfbuzz): error("HarfBuzz >= 2.6.0 is required")
-        # freetype2.pc reports the libtool ABI version, not the FreeType release;
-        # the runtime source checks FREETYPE_MAJOR/MINOR in the actual headers.
-        !packagesExist(freetype2): error("FreeType development package not found; supply LIBRECAD_OPENTYPE_INCLUDEPATH/LIBRECAD_OPENTYPE_LIBS or set LIBRECAD_ENABLE_OPENTYPE=false")
-        CONFIG += link_pkgconfig
-        PKGCONFIG += harfbuzz freetype2
-    }
-} else {
-    DEFINES += LC_WITH_OPENTYPE=0
+    # Keep one precompiled header per compiler slice, private to this archive.
+    CONFIG += precompile_header
+    PRECOMPILED_HEADER = lc_shared_pch.h
+    PRECOMPILED_DIR = $$GENERATED_DIR/pch
 }
 
-# Qt 6 uic can generate string-based connections. Qt 5 uic does not
-# understand this option, so keep qmake builds compatible with both.
-greaterThan(QT_MAJOR_VERSION, 5): QMAKE_UIC_FLAGS += --connections string
-
-*-g++ {
-    # QMAKE_CXXFLAGS += -fext-numeric-literals
-}
-
-GEN_LIB_DIR = ../../generated/lib
-msvc {
-    PRE_TARGETDEPS += $$GEN_LIB_DIR/dxfrw.lib \
-            $$GEN_LIB_DIR/jwwlib.lib \
-            $$GEN_LIB_DIR/shapelib.lib \
-            $$GEN_LIB_DIR/lcqtbidi.lib
-} else {
-    PRE_TARGETDEPS += $$GEN_LIB_DIR/libdxfrw.a \
-            $$GEN_LIB_DIR/libjwwlib.a \
-            $$GEN_LIB_DIR/libshapelib.a \
-            $$GEN_LIB_DIR/liblcqtbidi.a
-}
-
-DESTDIR = $${INSTALLDIR}
-# Unquoted: main.cpp stringifies it with XSTR(), as CMakeLists.txt does.
-DEFINES += QC_APPDIR=librecad
-
-# Let RS_System find plugins installed to LIBRECAD_PLUGIN_INSTALL_DIR.
-!isEmpty(LIBRECAD_PLUGIN_INSTALL_DIR) {
-    DEFINES += "LC_PLUGIN_INSTALL_DIR=\"\\\"$$LIBRECAD_PLUGIN_INSTALL_DIR\\\"\""
-}
-
-# Make translations at the end of the process
-unix {
-    LC_VERSION=$$system([ "$(which git)x" != "x" -a -d ../../.git ] && echo "$(git describe --always)" || echo "$${LC_VERSION}")
-
-    macx {
-        greaterThan(QT_MAJOR_VERSION, 5) {
-            # Qt6's qyieldcpu.h uses __yield() without including <arm_acle.h>,
-            # which breaks the Apple Silicon build. Force-include a small guarded
-            # prefix header; it is a no-op on the x86_64 slice, so this also works
-            # for universal (arm64 + x86_64) builds. See mac_arm_acle_prefix.h.
-            QMAKE_CXXFLAGS += -include $$PWD/mac_arm_acle_prefix.h
-        }
-        TARGET = LibreCAD
-        # CFBundleShortVersionString/CFBundleVersion must be numeric x.y.z, so
-        # reduce LC_VERSION to that ("2.2.2_alpha1-618-g27add5380" -> "2.2.2"),
-        # matching what the CMake build derives from PROJECT_VERSION. Uses cut
-        # rather than a sed regex because qmake eats the backslashes.
-        VERSION=$$system(echo "$${LC_VERSION}" | sed -e 's/^v//' | cut -d- -f1 | cut -d_ -f1 | cut -d. -f1-3)
-        QMAKE_INFO_PLIST = Info.plist.app
-        ICON = ../res/images/librecad.icns
-        contains(DISABLE_POSTSCRIPT, false) {
-            QMAKE_POST_LINK = /bin/sh $$_PRO_FILE_PWD_/../../scripts/postprocess-osx.sh $$OUT_PWD/$${DESTDIR}/$${TARGET}.app/ $$[QT_INSTALL_BINS];
-            # PlistBuddy's Set takes no type argument (only Add does), so a
-            # literal "string" here ended up in the value.
-            QMAKE_POST_LINK += /usr/libexec/PlistBuddy -c \"Set :CFBundleGetInfoString $${TARGET} $${LC_VERSION}\" $$OUT_PWD/$${DESTDIR}/$${TARGET}.app/Contents/Info.plist;
-        }
-    }
-    else {
-        TARGET = librecad
-        RC_FILE = ../res/images/librecad.icns
-        contains(DISABLE_POSTSCRIPT, false) {
-            QMAKE_POST_LINK = cd $$_PRO_FILE_PWD_/../.. && scripts/postprocess-unix.sh $$[QT_INSTALL_BINS]
-        }
-        DEFINES -=  QT_NO_SHORTCUT
-    }
-}
-win32 {
-    TARGET = LibreCAD
-
-    # A GUI program, as in the 2.2.1 releases (no console window behind the
-    # main window). For a console window with the debug output, run qmake with
-    # CONFIG+=console.
-
-    # add MSYSGIT_DIR = PathToGitBinFolder (without quotes) in custom.pro file, for commit hash in about dialog
-    !isEmpty( MSYSGIT_DIR ) {
-        LC_VERSION = $$system( \"$$MSYSGIT_DIR/git.exe\" describe || echo "$${LC_VERSION}")
-    }
-
-    RC_FILE = ../res/images/librecad.rc
-    RC_ICONS = ../res/images/librecad.ico
-    contains(DISABLE_POSTSCRIPT, false) {
-        QMAKE_POST_LINK = "$$_PRO_FILE_PWD_/../../scripts/postprocess-win.bat" $$LC_VERSION
-    }
-
-    msvc {
-        QMAKE_CXXFLAGS += /bigobj
-    } else {
-        QMAKE_CXXFLAGS += -Wa,-mbig-obj
-    }
-
-    LIBS += -ldbghelp -ldwmapi
-}
-
-DEFINES += LC_VERSION=\"$$LC_VERSION\"
-DEFINES += LC_PRERELEASE=\"$$LC_PRERELEASE\"
-
-# Pass NO_TIMESTAMP=true to qmake to omit the build date (reproducible builds).
-isEmpty(NO_TIMESTAMP): NO_TIMESTAMP = false
-!contains(NO_TIMESTAMP, ^(true|false)$): error("NO_TIMESTAMP must be true or false")
-equals(NO_TIMESTAMP, true): DEFINES += NO_TIMESTAMP
-
-# Additional libraries to load
-LIBS += -L../../generated/lib  \
-    -ldxfrw \
-    -ljwwlib \
-    -lshapelib \
-    -llcqtbidi
-
-INCLUDEPATH += \
-    ../../libraries/lciconengine \
-    ../../libraries/libdxfrw/src \
-    ../../libraries/libdxfrw/src/intern \
-    ../../libraries/jwwlib/src \
-    ../../libraries/shapelib/src \
-    ../../libraries/qtbidi \
-    cmd \
-    lib/actions \
-    lib/actions/visual_snap \
-    lib/actions/options \
-    lib/creation \
-    lib/debug \
-    lib/engine \
-    lib/engine/document \
-    lib/engine/document/blocks \
-    lib/engine/document/container \
-    lib/engine/document/dimstyles \
-    lib/engine/document/entities \
-    lib/engine/document/entities/support \
-    lib/engine/document/fonts \
-    lib/engine/document/io \
-    lib/engine/document/layers \
-    lib/engine/document/linetypes \
-    lib/engine/document/patterns \
-    lib/engine/document/selection \
-    lib/engine/document/textstyles \
-    lib/engine/document/ucs \
-    lib/engine/document/variables \
-    lib/engine/document/views \
-    lib/engine/clipboard \
-    lib/engine/overlays \
-    lib/engine/overlays/angles_base \
-    lib/engine/overlays/highlight \
-    lib/engine/overlays/preview \
-    lib/engine/overlays/references \
-    lib/engine/overlays/crosshair \
-    lib/engine/overlays/info_cursor \
-    lib/engine/overlays/overlay_box \
-    lib/engine/overlays/ucs_mark \
-    lib/engine/undo \
-    lib/engine/utils \
-    lib/engine/settings \
-    lib/fileio \
-    lib/filters \
-    lib/generators \
-    lib/generators/makercamsvg \
-    lib/generators/layers \
-    lib/generators/image \
-    lib/gui \
-    lib/gui/grid \
-    lib/gui/render \
-    lib/gui/render/headless \
-    lib/gui/render/widget \
-    lib/information \
-    lib/math \
-    lib/modification \
-    lib/selection \
-    lib/selection/metaentity \
-    lib/selection/metaentity/entities \
-    lib/printing \
-    lib/properties \
-    actions \
-    actions/dock_widgets \
-    actions/dock_widgets/block \
-    actions/dock_widgets/entity_info \
-    actions/dock_widgets/layer \
-    actions/dock_widgets/library \
-    actions/dock_widgets/ucs_list \
-    actions/drawing \
-    actions/drawing/draw \
-    actions/drawing/draw/arc \
-    actions/drawing/draw/circle \
-    actions/drawing/draw/curve \
-    actions/drawing/draw/spline \
-    actions/drawing/draw/dimensions \
-    actions/drawing/draw/ellipse \
-    actions/drawing/draw/hatch \
-    actions/drawing/draw/image \
-    actions/drawing/draw/line \
-    actions/drawing/draw/point \
-    actions/drawing/draw/rect \
-    actions/drawing/draw/polygon \
-    actions/drawing/draw/misc \
-    actions/drawing/draw/line/shapes \
-    actions/drawing/draw/line/misc \
-    actions/drawing/draw/line/shapes/rect \
-    actions/drawing/draw/line/shapes/polygon \
-    actions/drawing/draw/polyline \
-    actions/drawing/draw/text \
-    actions/drawing/edit \
-    actions/drawing/info \
-    actions/drawing/pick \
-    actions/drawing/modify \
-    actions/drawing/pen \
-    actions/drawing/rel_zero \
-    actions/drawing/selection \
-    actions/drawing/snap \
-    actions/drawing/zoom \
-    actions/file \
-    actions/options \
-    actions/print_preview \
-    ui \
-    ui/action_options \
-    ui/action_options/circle \
-    ui/action_options/curve \
-    ui/action_options/spline \
-    ui/action_options/dimensions \
-    ui/action_options/edit \
-    ui/action_options/image \
-    ui/action_options/info \
-    ui/action_options/insert \
-    ui/action_options/line \
-    ui/action_options/rect \
-    ui/action_options/polygon \
-    ui/action_options/misc \
-    ui/action_options/modify \
-    ui/action_options/ellipse \
-    ui/action_options/other \
-    ui/action_options/polyline \
-    ui/action_options/point \
-    ui/action_options/print_preview \
-    ui/action_options/selection \
-    ui/action_options/snap \
-    ui/action_options/text \
-    ui/actions \
-    ui/components \
-    ui/components/relative_position_assistant \
-    ui/components/comboboxes \
-    ui/components/containers \
-    ui/components/creators \
-    ui/components/layouts \
-    ui/components/pen \
-    ui/components/status_bar \
-    ui/components/toolbars \
-    ui/components/utils \
-    ui/dialogs \
-    ui/dialogs/actions \
-    ui/dialogs/actions/modify \
-    ui/dialogs/actions/quick_selection \
-    ui/dialogs/modify \
-    ui/dialogs/entity \
-    ui/dialogs/creators \
-    ui/dialogs/file \
-    ui/dialogs/file/export \
-    ui/dialogs/file/export/layers \
-    ui/dialogs/file/export/image \
-    ui/dialogs/file/export/makercam \
-    ui/dialogs/main \
-    ui/dialogs/settings \
-    ui/dialogs/settings/dimstyles \
-    ui/dialogs/settings/dimstyles/dimstyle_manager \
-    ui/dialogs/settings/dimstyles/dimstyle_manager/support \
-    ui/dialogs/settings/options_device \
-    ui/dialogs/settings/options_drawing \
-    ui/dialogs/settings/options_general \
-    ui/dialogs/settings/options_widget \
-    ui/dialogs/settings/shortcuts \
-    ui/dock_widgets \
-    ui/dock_widgets/block_widget \
-    ui/dock_widgets/command_line \
-    ui/dock_widgets/entity_info \
-    ui/dock_widgets/layer_widget \
-    ui/dock_widgets/layers_tree \
-    ui/dock_widgets/library_widget \
-    ui/dock_widgets/pen_palette \
-    ui/dock_widgets/pen_wizard \
-    ui/dock_widgets/property_sheet \
-    ui/dock_widgets/property_sheet/lib \
-    ui/dock_widgets/property_sheet/lib/properties \
-    ui/dock_widgets/property_sheet/lib/view \
-    ui/dock_widgets/property_sheet/lib/view/edit \
-    ui/dock_widgets/property_sheet/lib/widgets \
-    ui/dock_widgets/property_sheet/lib/widgets/sheet \
-    ui/dock_widgets/property_sheet/metaentity \
-    ui/dock_widgets/property_sheet/metaentity/entities \
-    ui/dock_widgets/property_sheet/metaentity/entities/document \
-    ui/dock_widgets/property_sheet/properties \
-    ui/dock_widgets/property_sheet/properties/action \
-    ui/dock_widgets/property_sheet/properties/bool \
-    ui/dock_widgets/property_sheet/properties/color \
-    ui/dock_widgets/property_sheet/properties/double \
-    ui/dock_widgets/property_sheet/properties/enum \
-    ui/dock_widgets/property_sheet/properties/int \
-    ui/dock_widgets/property_sheet/properties/layer \
-    ui/dock_widgets/property_sheet/properties/linetype \
-    ui/dock_widgets/property_sheet/properties/linewidth \
-    ui/dock_widgets/property_sheet/properties/rect \
-    ui/dock_widgets/property_sheet/properties/rsvector \
-    ui/dock_widgets/property_sheet/properties/string \
-    ui/dock_widgets/views_list \
-    ui/dock_widgets/ucs_list \
-    ui/dock_widgets/workspaces \
-    ui/dock_widgets/cad \
-    ui/main \
-    ui/main/init \
-    ui/main/persistence \
-    ui/main/release_check \
-    ui/main/support \
-    ui/main/fontviewer \
-    ui/main/workspaces \
-    ui/view \
-    main \
-    main/console_dxf2pdf \
-    test \
-    plugins \
-    ../res  \
-    ../res/arrows \
-    ../res/controls \
-    ../res/dxf \
-    ../res/gdt \
-    ../res/icons \
-    ../res/images \
-
-
-RESOURCES += ../res/arrows/arrows.qrc
-RESOURCES += ../res/controls/controls.qrc
-RESOURCES += ../res/dxf/dxf.qrc
-RESOURCES += ../res/gdt/gdt.qrc
-RESOURCES += ../res/icons/icons.qrc
-RESOURCES += ../res/images/images.qrc
-RESOURCES += ../../licenses/licenses.qrc
-
+DESTDIR = $$LC_SHARED_DIR
+# Removing a source must also remove its old object from the archive.
+PRE_TARGETDEPS += $$relative_path($$_PRO_FILE_, $$OUT_PWD)
 
 # ################################################################################
 # Library
@@ -536,7 +170,6 @@ HEADERS += \
     lib/actions/options/lc_action_options_editor_typed.h \
     lib/actions/options/lc_action_options_properties_filler.h \
     lib/actions/options/lc_action_options_support.h \
-    lib/actions/options/lc_property_sheet_interface.h \
     lib/actions/options/lc_tool_options_properties_container_provider.h \
     lib/actions/options/lc_action_options_base.h \
     lib/creation/rs_creation.h \
@@ -558,7 +191,6 @@ HEADERS += \
     lib/engine/overlays/references/lc_refconstructionline.h \
     lib/engine/overlays/references/lc_refellipse.h \
     lib/engine/overlays/references/lc_refline.h \
-    lib/engine/overlays/references/lc_refpoint.h \
     lib/engine/overlays/references/lc_refpoint.h \
     lib/engine/overlays/references/lc_ref_snap_arc.h \
     lib/engine/overlays/references/lc_ref_snap_circle.h \
@@ -756,7 +388,6 @@ HEADERS += \
     ui/dialogs/settings/options_widget/lc_dlgiconssetup.h \
     ui/dialogs/settings/dimstyles/lc_dimstyleitem.h \
     ui/dialogs/settings/dimstyles/lc_dimstyleslistmodel.h \
-    ui/dialogs/settings/dimstyles/lc_dimstylestreemodel.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewgraphicview.h \
     ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.h \
@@ -775,9 +406,6 @@ HEADERS += \
     ui/main/lc_appwindowaware.h \
     ui/main/lc_defaultactioncontext.h \
     ui/main/persistence/lc_documentsstorage.h \
-    lib/gui/render/widget/lc_graphicviewrenderer.cpp \
-    lib/gui/render/widget/lc_printpreviewviewrenderer.cpp \
-    lib/gui/render/widget/lc_widgetviewportrenderer.cpp \
     lib/modification/lc_align.h \
     ui/action_options/lc_action_options_properties_filler_base.h \
     ui/action_options/curve/lc_arc_2points_options_widget.h \
@@ -900,9 +528,6 @@ HEADERS += \
     lib/math/rs_math.h \
     lib/math/lc_interval.h \
     lib/math/lc_quadratic.h \
-    main/console_command_utils.h \
-    main/console_dxf2png.h \
-    test/lc_simpletests.h \
     lib/generators/makercamsvg/lc_makercamsvg.h \
     lib/generators/makercamsvg/lc_xmlwriterinterface.h \
     lib/generators/makercamsvg/lc_xmlwriterqxmlstreamwriter.h \
@@ -918,6 +543,7 @@ HEADERS += \
     ui/action_options/ellipse/lc_ellipse_1_point_options_filler.h \
     ui/components/status_bar/lc_relzerocoordinateswidget.h \
     ui/dialogs/lc_dialog.h \
+    ui/dialogs/lc_fieldclickselection.h \
     ui/main/lc_mdiapplicationwindow.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_event_context.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_edit_context.h \
@@ -1163,7 +789,6 @@ SOURCES += \
     lib/engine/overlays/angles_base/lc_overlayanglesbasemark.cpp \
     lib/engine/overlays/info_cursor/lc_cursoroverlayinfo.cpp \
     lib/engine/overlays/lc_overlayentitiescontainer.cpp \
-    lib/engine/overlays/lc_overlayentity.cpp \
     lib/engine/overlays/lc_overlaysmanager.cpp \
     lib/engine/overlays/references/lc_refconstructionline.cpp \
     lib/engine/overlays/ucs_mark/lc_overlayrelativezero.cpp \
@@ -1532,9 +1157,6 @@ SOURCES += \
     lib/engine/lc_linetypenames.cpp \
     lib/engine/rs_color.cpp \
     lib/engine/rs_pen.cpp \
-    main/console_command_utils.cpp \
-    main/console_dxf2png.cpp \
-    test/lc_simpletests.cpp \
     lib/generators/makercamsvg/lc_xmlwriterqxmlstreamwriter.cpp \
     lib/generators/makercamsvg/lc_makercamsvg.cpp \
     lib/engine/document/entities/rs_atomicentity.cpp \
@@ -1553,6 +1175,7 @@ SOURCES += \
     ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp \
     ui/components/status_bar/lc_relzerocoordinateswidget.cpp \
     ui/dialogs/lc_dialog.cpp \
+    ui/dialogs/lc_fieldclickselection.cpp \
     ui/main/lc_mdiapplicationwindow.cpp  \
     ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp     \
     ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp     \
@@ -2065,7 +1688,6 @@ HEADERS += ui/action_options/lc_action_options_manager.h \
     ui/dialogs/file/export/makercam/qg_dlgoptionsmakercam.h \
     ui/dialogs/file/export/layers/lc_filedialogservice.h \
     ui/dialogs/file/qg_filedialog.h \
-    ui/dialogs/main/qg_dlginitial.h \
     ui/dialogs/main/qg_exitdialog.h \
     ui/dialogs/qg_dialogfactory.h \
     ui/dialogs/settings/options_device/lc_deviceoptions.h \
@@ -2265,7 +1887,6 @@ SOURCES +=  ui/action_options/circle/lc_circle_by_arc_options_widget.cpp \
     ui/dialogs/file/export/makercam/qg_dlgoptionsmakercam.cpp \
     ui/dialogs/file/export/layers/lc_filedialogservice.cpp \
     ui/dialogs/file/qg_filedialog.cpp \
-    ui/dialogs/main/qg_dlginitial.cpp \
     ui/dialogs/main/qg_exitdialog.cpp \
     ui/dialogs/qg_dialogfactory.cpp \
     ui/dialogs/settings/options_device/lc_deviceoptions.cpp \
@@ -2317,7 +1938,6 @@ SOURCES +=  ui/action_options/circle/lc_circle_by_arc_options_widget.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_factory.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_multiple.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_part.cpp \
-    ui/dock_widgets/property_sheet/lib/view/lc_property_view_typed_compound.h \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_with_values.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_with_value.cpp \
     ui/dock_widgets/property_sheet/lib/view/lc_property_view_utils.cpp \
@@ -2536,7 +2156,6 @@ FORMS = ui/action_options/circle/lc_circle_by_arc_options_widget.ui \
        ui/dialogs/lc_inputtextdialog.ui \
        ui/dialogs/main/lc_dlgabout.ui \
        ui/dialogs/main/lc_dlgnewversionavailable.ui \
-       ui/dialogs/main/qg_dlginitial.ui \
        ui/dialogs/main/qg_exitdialog.ui \
        ui/dialogs/settings/options_device/lc_deviceoptions.ui \
        ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.ui \
@@ -2580,10 +2199,7 @@ HEADERS += \
     plugins/intern/qc_actiongetpoint.h \
     plugins/intern/qc_actiongetselect.h \
     plugins/intern/qc_actiongetent.h \
-    main/main.h \
-    main/console_dxf2dwg.h \
-    main/console_dxf2pdf/console_dxf2pdf.h \
-    main/console_dxf2pdf/pdf_print_loop.h
+    main/main.h
 
 SOURCES += \
     main/qc_dialogfactory.cpp \
@@ -2591,11 +2207,7 @@ SOURCES += \
     plugins/intern/qc_actiongetpoint.cpp \
     plugins/intern/qc_actiongetselect.cpp \
     plugins/intern/qc_actiongetent.cpp \
-    main/main.cpp \
-    main/lc_release_label.cpp \
-    main/console_dxf2dwg.cpp \
-    main/console_dxf2pdf/console_dxf2pdf.cpp \
-    main/console_dxf2pdf/pdf_print_loop.cpp
+    main/lc_release_label.cpp
 
 # If C99 emulation is needed, add the respective source files.
 contains(DEFINES, EMU_C99) {
@@ -2604,6 +2216,13 @@ contains(DEFINES, EMU_C99) {
     HEADERS += main/emu_c99.h
 }
 
+
+# Keep lupdate on src.pro aware of the GUI without compiling it in the archive.
+lupdate_only {
+    include(lc_app_sources.pri)
+    # Keep the historical debugging menu strings out of production objects.
+    SOURCES += test/lc_simpletests.cpp
+}
 
 # ################################################################################
 # Translations

@@ -57,18 +57,8 @@ if !errorlevel! equ 0 (
 )
 if /I not "!SCMREVISION!"=="unknown" goto :eof
 
-rem Fallback: parse LC_VERSION from src.pro
-set "line="
-for /f "delims=" %%l in ('findstr /R /C:"^[ \t]*LC_VERSION[ \t]*=" "!REPO_ROOT!\librecad\src\src.pro" 2^>nul') do set "line=%%l"
-if defined line (
-    for /f "tokens=1,* delims==" %%a in ("!line!") do set "value=%%b"
-    for /f "tokens=*" %%i in ("!value!") do set "value=%%i"
-    if "!value:~0,1!"=="\"" if "!value:~-1!"=="\"" (
-        set "SCMREVISION=!value:~1,-1!"
-    ) else (
-        set "SCMREVISION=!value!"
-    )
-)
+rem Read only the literal fallback, excluding Git expressions inside qmake scopes.
+for /f "tokens=1,* delims==" %%a in ('findstr /B /L /C:"LC_VERSION=" "!REPO_ROOT!\librecad\src\lc_build.pri" 2^>nul') do set "SCMREVISION=%%~b"
 if /I not "!SCMREVISION!"=="unknown" goto :eof
 
 echo [WARNING] Could not determine SCMREVISION; using default

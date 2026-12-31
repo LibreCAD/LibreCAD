@@ -8,6 +8,7 @@
 
 #include <QScopeGuard>
 
+#include "lc_actioninfomessagebuilder.h"
 #include "lc_curveoffset.h"
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_refline.h"
@@ -105,6 +106,8 @@ void LC_ActionModifyOffset::showPreviewStatus(const LC_OffsetBatchOutcome& outco
 
 void LC_ActionModifyOffset::previewOffset() try {
     const QPointer<LC_ActionModifyOffset> alive(this);
+    if (getStatus() == SetPosition && isInfoCursorForModificationEnabled())
+        msg(tr("Offset")).linear(tr("Distance:"), m_offsetData->distance).toInfoCursorZone2(false);
     if (selectionNeedsWorker()) {
         beginPreparation(true);
         if (alive && m_work && getStatus() == SetPosition && m_showRefEntitiesOnPreview) (void)publishPreview({}, m_work);

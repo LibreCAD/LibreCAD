@@ -340,7 +340,7 @@ bool LC_SplinePoints::offset(const RS_Vector& coord, const double distance) {
 }
 
 std::vector<RS_Entity*> LC_SplinePoints::createOffset(const RS_Vector& coord, const double& distance) const {
-    return LC_CurveOffset::createLegacyOffset(*this, coord, distance);
+    return LC_CurveOffset::createLegacyOffset(*this, coord, distance, true);
 }
 
 std::vector<RS_Entity*> LC_SplinePoints::offsetTwoSides(const double distance) const {

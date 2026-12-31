@@ -47,7 +47,8 @@ DRW_ImageDefinitionReactor imageDefinitionReactorFromMetadata(
 
 struct AnnotationFrame {
   std::array<std::optional<DRW_Coord>, 3> points;
-  std::optional<double> thickness;
+  std::optional<double> scalar; // 1040: text thickness or hatch family angle
+  std::string pattern;
 };
 
 AnnotationFrame readAnnotationFrame(const RS_Entity *entity, const char *target) {
@@ -69,9 +70,11 @@ AnnotationFrame readAnnotationFrame(const RS_Entity *entity, const char *target)
       if (readXDataCoord(value.get(), code, point) == XDataReadResult::Valid)
         frame.points[code - 1010] = point;
     } else if (inGroup && code == 1040) {
-      double thickness;
-      if (readXDataDouble(value.get(), code, thickness) == XDataReadResult::Valid)
-        frame.thickness = thickness;
+      double scalar;
+      if (readXDataDouble(value.get(), code, scalar) == XDataReadResult::Valid)
+        frame.scalar = scalar;
+    } else if (inGroup && code == 1000) {
+      readXDataString(value.get(), code, frame.pattern);
     }
   }
   return frame;
@@ -80,14 +83,18 @@ AnnotationFrame readAnnotationFrame(const RS_Entity *entity, const char *target)
 struct HatchExtrusionSidecar {
   double elevation = 0.0;
   DRW_Coord extrusion{0.0, 0.0, 1.0};
+  std::optional<double> localAngle;
 };
 
 std::optional<HatchExtrusionSidecar>
-extractHatchExtrusionSidecar(const RS_Entity *entity) {
+extractHatchExtrusionSidecar(const RS_Hatch *entity) {
   const auto frame = readAnnotationFrame(entity, kHatchExtrusionMarker);
   if (!frame.points[0] || !frame.points[1])
     return std::nullopt;
-  return HatchExtrusionSidecar{frame.points[0]->z, *frame.points[1]};
+  const bool samePattern = entity->getPattern().compare(
+      QString::fromUtf8(frame.pattern.c_str()), Qt::CaseInsensitive) == 0;
+  return HatchExtrusionSidecar{frame.points[0]->z, *frame.points[1],
+                               samePattern ? frame.scalar : std::nullopt};
 }
 
 void removeSidecarGroup(DRW_Entity &entity, const char *target) {
@@ -131,10 +138,10 @@ struct TextOcsSidecar {
 
 std::optional<TextOcsSidecar> extractTextOcsSidecar(const RS_Entity *entity) {
   const auto frame = readAnnotationFrame(entity, kTextOcsMarker);
-  if (!frame.points[0] || !frame.points[1] || !frame.points[2] || !frame.thickness)
+  if (!frame.points[0] || !frame.points[1] || !frame.points[2] || !frame.scalar)
     return std::nullopt;
   return TextOcsSidecar{frame.points[0]->z, frame.points[1]->z,
-                        *frame.points[2], *frame.thickness};
+                        *frame.points[2], *frame.scalar};
 }
 
 struct MTextOcsSidecar {
@@ -332,15 +339,22 @@ void appendHatchLoopEdges(DRW_HatchLoop& loop,
       ell->secPoint.x = el->getMajorP().x;
       ell->secPoint.y = el->getMajorP().y;
       ell->ratio = el->getRatio();
-      double rot = el->getMajorP().angle();
-      double startAng =
-          el->getCenter().angleTo(el->getStartpoint()) - rot;
-      double endAng = el->getCenter().angleTo(el->getEndpoint()) - rot;
-      if (startAng < 0) startAng = M_PI * 2 + startAng;
-      if (endAng < 0) endAng = M_PI * 2 + endAng;
-      ell->staparam = startAng;
-      ell->endparam = endAng;
-      ell->isccw = !el->isReversed();
+      if (el->isEllipticArc()) {
+        // HATCH stores polar angles about the major axis. Work in the local
+        // frame so a far-away center does not cost endpoint precision.
+        ell->isccw = !el->isReversed();
+        const auto polarAngle = [&](double parameter) {
+          const double y = ell->ratio * std::sin(parameter);
+          return RS_Math::correctAngle(
+              std::atan2(ell->isccw ? y : -y, std::cos(parameter)));
+        };
+        ell->staparam = polarAngle(el->getAngle1());
+        ell->endparam = polarAngle(el->getAngle2());
+      } else {
+        ell->staparam = 0.0;
+        ell->endparam = 2 * M_PI;
+        ell->isccw = true;
+      }
       loop.objlist.push_back(ell);
     } else if (ed->rtti() == RS2::EntitySplinePoints) {
       loop.objlist.push_back(makeDrwSplineFromSplinePoints(
@@ -888,11 +902,13 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch *h) {
 
   DRW_Hatch ha;
   getEntityAttributes(&ha, h);
-  if (const auto ocs = extractHatchExtrusionSidecar(h)) {
+  const auto ocs = extractHatchExtrusionSidecar(h);
+  if (ocs) {
     ha.basePoint.z = ocs->elevation;
     ha.extPoint = ocs->extrusion;
     removeSidecarGroup(ha, kHatchExtrusionMarker);
   }
+  const bool mirrored = isMirroredHatch(ha);
   ha.solid = h->isSolid();
   ha.scale = h->getScale();
   ha.angle = h->getAngle();
@@ -914,12 +930,21 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch *h) {
     ha.hstyle = 0;
     ha.doubleflag = 0;
   } else {
-    const LC_HatchDefinitionLines::ExportLines definition =
-        LC_HatchDefinitionLines::forExport(*h);
-    ha.patternLines.clear();
-    ha.patternLines.reserve(definition.lines.size());
-    for (const auto& line : definition.lines)
-      ha.patternLines.push_back(line);
+    double localAngle = M_PI / 4.0;
+    if (mirrored && ocs) {
+      localAngle = ocs->localAngle.value_or(fallbackHatchFamilyAngle(h->getPattern()));
+      ha.angle = mirroredHatchAngle(ha.angle, localAngle);
+    }
+    auto definition =
+        LC_HatchDefinitionLines::forExport(*h, RS_Math::rad2deg(localAngle));
+    ha.patternLines = std::move(definition.lines);
+    if (mirrored) {
+      for (auto &line : ha.patternLines) {
+        line.angle = RS_Math::correctAngle(M_PI - line.angle);
+        line.baseX = -line.baseX;
+        line.offsetX = -line.offsetX;
+      }
+    }
     ha.deflines = static_cast<int>(ha.patternLines.size());
     ha.hpattern = 2;
     ha.hstyle = 0;
@@ -930,6 +955,8 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch *h) {
 
   for (const auto& loop : loops) {
     if (!loop.edges) continue;
+    if (mirrored)
+      loop.edges->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
     auto lData = std::make_shared<DRW_HatchLoop>(
         LC_HatchDefinitionLines::boundaryPathFlags(loop.depth));
     appendHatchLoopEdges(*lData, *loop.edges);

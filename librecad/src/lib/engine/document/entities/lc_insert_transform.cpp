@@ -307,9 +307,56 @@ LC_InsertTransform::decompose(LC_InsertTransformParts& result) const {
     if (scaleY == LC_InsertTransform::Zero)
         return LC_InsertTransformDecompositionStatus::Degenerate;
 
+    result.preAngle = LC_InsertTransform::Zero;
     result.scaleX = col0;
     result.scaleY = scaleY;
     result.angle = angle;
+    result.reversesOrientation = scaleY < LC_InsertTransform::Zero;
+    return LC_InsertTransformDecompositionStatus::Ok;
+}
+
+LC_InsertTransformDecompositionStatus
+LC_InsertTransform::decomposeForExpansion(LC_InsertTransformParts& result) const {
+    const auto status = decompose(result);
+    if (status != LC_InsertTransformDecompositionStatus::Shear)
+        return status;
+
+    // The singular value decomposition of the linear part. Halve before adding, for large values.
+    const double e = 0.5 * a + 0.5 * d;
+    const double f = 0.5 * a - 0.5 * d;
+    const double g = 0.5 * b + 0.5 * c;
+    const double h = 0.5 * b - 0.5 * c;
+    const double scaleX = std::hypot(e, h) + std::hypot(f, g);
+    if (!std::isfinite(scaleX))
+        return LC_InsertTransformDecompositionStatus::NonFinite;
+    if (scaleX == Zero)
+        return LC_InsertTransformDecompositionStatus::Degenerate;
+
+    // Compute det / scaleX without first rounding a / scaleX and b / scaleX,
+    // which can turn identical columns into a nonzero determinant. Remove the
+    // same power of two from scaleX and the larger column to avoid overflow.
+    int exponent;
+    const double fraction = std::frexp(scaleX, &exponent);
+    const bool first = std::max(std::abs(a), std::abs(b)) >= std::max(std::abs(c), std::abs(d));
+    const double ax = first ? std::scalbn(a, -exponent) : a;
+    const double ay = first ? std::scalbn(b, -exponent) : b;
+    const double bx = first ? c : std::scalbn(c, -exponent);
+    const double by = first ? d : std::scalbn(d, -exponent);
+    const double product = ay * bx;
+    // Compensate for rounding in the subtracted product for nearly parallel columns.
+    const double determinant = std::fma(ax, by, -product) + std::fma(-ay, bx, product);
+    const double scaleY = determinant / fraction;
+    const double sum = std::atan2(h, e);
+    const double difference = std::atan2(g, f);
+    if (!std::isfinite(scaleY))
+        return LC_InsertTransformDecompositionStatus::NonFinite;
+    if (scaleY == LC_InsertTransform::Zero)
+        return LC_InsertTransformDecompositionStatus::Degenerate;
+
+    result.preAngle = 0.5 * (sum - difference);
+    result.scaleX = scaleX;
+    result.scaleY = scaleY;
+    result.angle = 0.5 * (sum + difference);
     result.reversesOrientation = scaleY < LC_InsertTransform::Zero;
     return LC_InsertTransformDecompositionStatus::Ok;
 }

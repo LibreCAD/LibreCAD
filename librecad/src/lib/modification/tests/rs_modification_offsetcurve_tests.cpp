@@ -5,6 +5,7 @@
  */
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
@@ -351,6 +352,69 @@ TEST_CASE("Native wrapping adopts a real cached producer result under an effort 
     REQUIRE(adopted); CHECK(adopted->hasEditableDefinition()); checkSpline(*adopted, *cached);
 }
 
+TEST_CASE("Typed spline offsets adopt once per copy and respect the shared display budget",
+          "[modification][offsetcurve][typed-adoption]") {
+    Drawing drawing;
+    RS_SplineData line{1, false};
+    line.controlPoints = {{0, 0}, {10, 0}};
+    line.knotslist = {0, 0, 1, 1};
+    line.weights = {1, 1};
+    auto* source = new RS_Spline(&drawing.graphic, line);
+    drawing.graphic.addEntity(source);
+    decorate(*source, drawing.graphic.getActiveLayer());
+    const SourceState before{*source};
+    auto data = request();
+    data.coord = {5, 0};
+    data.sideFallback = {5, -2};
+    data.distance = -.25;
+    data.multipleCopies = true;
+    data.number = 2;
+    LC_OffsetPreviewCache cache;
+    for (const bool preview : {true, false}) {
+        Pending pending;
+        const auto batch = RS_Modification::offsetWithOutcome(data, {source}, preview, {}, pending.ctx, &cache);
+        const auto& result = single(batch);
+        REQUIRE(result.complete());
+        REQUIRE(result.createdEntities.size() == 2);
+        CHECK(result.adoptionAttempts == (preview ? 0 : 2));
+        CHECK(result.copiesKeptPlain == 0);
+        if (!preview) CHECK(result.reusedCacheCopies == 2);
+        for (int i = 0; i < 2; ++i) {
+            const auto* entity = result.createdEntities[i];
+            const double d = -.25 * (i + 1);
+            CHECK(entity->getStartpoint().y == d);
+            if (preview) { CHECK(entity->rtti() == RS2::EntityLine); continue; }
+            const auto* curve = dynamic_cast<const LC_OffsetCurve*>(entity);
+            REQUIRE(curve);
+            REQUIRE(curve->hasGeneralizedSourceDefinition());
+            CHECK(curve->sourceDefinition()->signedDistance == d);
+            CHECK(curve->getData().degree == 1);
+            CHECK(curve->sourceHandle() == 0);
+            CHECK(curve->lineage() != source->lineage());
+            checkValueAttributes(*curve, *source);
+        }
+    }
+    for (const bool editable : {true, false}) {
+        data.asOffsetCurve = editable;
+        LC_OffsetBatchLimits limits;
+        if (editable) limits.maxDeepEntitiesPerRequest = 2;
+        Pending pending;
+        const auto batch = RS_Modification::offsetWithOutcome(data, {source}, false, limits, pending.ctx);
+        const auto& result = single(batch);
+        REQUIRE(result.complete());
+        CHECK(result.usage.deepEntities == 2);
+        REQUIRE(result.keptPlain.size() == (editable ? 2 : 0));
+        for (const auto& kept : result.keptPlain) CHECK(kept.reason == LC_OffsetPlainReason::OutputBudget);
+        for (const auto* entity : result.createdEntities) CHECK(entity->rtti() == RS2::EntityLine);
+    }
+    RS_Spline detached{nullptr, line};
+    decorate(detached, drawing.graphic.getActiveLayer());
+    Pending pending;
+    const auto fallback = RS_Modification::offsetWithOutcome(request(), {&detached}, false, {}, pending.ctx);
+    keptPlain(single(fallback), LC_OffsetPlainReason::NotTopLevel);
+    before.check();
+}
+
 TEST_CASE("Detached and non-document ellipse offsets remain visible plain geometry with a reason",
           "[modification][offsetcurve][fallback]") {
     Drawing drawing;
@@ -483,6 +547,83 @@ TEST_CASE("Native explode first produces one plain spline and only the next expl
     CHECK(second.ctx.entitiesToDelete == QList<RS_Entity*>{plain});
     for (const auto* child : second.ctx.entitiesToAdd) { REQUIRE(child); CHECK(child->rtti() == RS2::EntityLine); }
     before.check();
+}
+
+TEST_CASE("Mirror and uniform scale preserve exact spline offset definitions",
+          "[modification][spline][offsetcurve][scale-tolerance][typed-transform]") {
+    Drawing drawing;
+    RS_Entity* source = nullptr;
+    const bool throughPoints = GENERATE(false, true);
+    CAPTURE(throughPoints);
+    if (!throughPoints) {
+        RS_SplineData data{2, false};
+        data.controlPoints = {{0, 0}, {2, 1}, {4, 0}};
+        data.knotslist = {0, 0, 0, 1, 1, 1};
+        data.weights = {1, 1, 1};
+        source = new RS_Spline(&drawing.graphic, data);
+    } else {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {2, 1}, {4, 0}};
+        source = new LC_SplinePoints(&drawing.graphic, data);
+    }
+    drawing.graphic.addEntity(source);
+    auto options = request();
+    options.distance = .25;
+    options.coord = {2, 3};
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        return RS_Modification::offsetWithOutcome(options, {source}, false, {}, ctx).anySourceSucceeded();
+    }));
+    REQUIRE(drawing.live().size() == 1);
+    auto* curve = dynamic_cast<LC_OffsetCurve*>(drawing.live().front());
+    REQUIRE(curve);
+    REQUIRE(curve->hasGeneralizedSourceDefinition());
+    const auto distance = curve->sourceDefinition()->signedDistance;
+
+    Pending preview;
+    REQUIRE(modify(Operation::Mirror, drawing.live(), true, preview.ctx));
+    REQUIRE(preview.ctx.entitiesToAdd.size() == 1);
+    const auto* plain = dynamic_cast<RS_Spline*>(preview.ctx.entitiesToAdd.front());
+    REQUIRE(plain);
+    CHECK(plain->rtti() == RS2::EntitySpline);
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        return modify(Operation::Mirror, drawing.live(), false, ctx);
+    }));
+    REQUIRE(drawing.live().size() == 1);
+    auto* mirrored = dynamic_cast<LC_OffsetCurve*>(drawing.live().front());
+    REQUIRE(mirrored);
+    REQUIRE(mirrored->hasGeneralizedSourceDefinition());
+    checkSpline(*mirrored, *plain);
+    const auto& definition = *mirrored->sourceDefinition();
+    CHECK(definition.signedDistance == -distance);
+    const auto& value = definition.source.value;
+    const auto& reflected = !throughPoints
+        ? std::get<RS_SplineData>(value).controlPoints
+        : std::get<LC_SplinePointsData>(value).splinePoints;
+    checkPoints(reflected, {{0, 0}, {2, -1}, {4, 0}}, 1e-12);
+    REQUIRE(drawing.graphic.undo());
+    CHECK(drawing.live() == QList<RS_Entity*>{curve});
+    REQUIRE(drawing.graphic.redo());
+    CHECK(drawing.live().contains(mirrored));
+
+    using namespace LC_OffsetCurveTransform;
+    auto scaled = prepare(*mirrored, {Step::scale({0, 0}, {2, 2})});
+    const auto* enlarged = dynamic_cast<LC_OffsetCurve*>(scaled.entity.get());
+    REQUIRE(enlarged);
+    REQUIRE(enlarged->hasGeneralizedSourceDefinition());
+    CHECK(enlarged->sourceDefinition()->signedDistance == -2 * distance);
+    // Neither a distance below the worker minimum nor an oblique mirror
+    // whose off-diagonal term rounds to zero may retain the definition.
+    const double tiny = std::ldexp(1., -40);
+    for (const auto& step : {Step::scale({0, 0}, {tiny, tiny}), Step::mirror({0, 0}, {2, 1}),
+                             Step::mirror({0, 0}, {std::ldexp(1., 400), 1e-250})}) {
+        const auto result = prepare(*mirrored, {step});
+        REQUIRE(result.entity);
+        CHECK(result.keptPlain);
+    }
+
+    mirrored->moveRef(mirrored->getData().controlPoints.front(), {0, 1});
+    REQUIRE_FALSE(mirrored->isConsistent());
+    CHECK(prepare(*mirrored, {Step::mirror({0, 0}, {1, 0})}).keptPlain);
 }
 
 TEST_CASE("Native transformation APIs preserve exact translation and demote uncertifiable direct transforms",

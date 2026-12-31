@@ -27,6 +27,9 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#ifdef LC_QMAKE_VERSION
+#include "lc_build_version.h"
+#endif
 
 #define STR(x)   #x
 #define XSTR(x)  STR(x)
@@ -50,7 +53,7 @@ QStringList takeLiteralFileArguments(int& argc, char** argv);
 QStringList handleArgs(int argc, char** argv, const QList<int>& argClean);
 
 /**
- * @brief LCReleaseLabel return a label for the current release based on LC_VERSION in src.pro
+ * @brief LCReleaseLabel return a label for the current release based on LC_VERSION in lc_build.pri
  * @return "Release Candidate" - if LC_VERSION contains rc;
  *         "BETA" - if LC_VERSION contains beta
  *         "ALPHA" - if LC_VERSION contains alpha

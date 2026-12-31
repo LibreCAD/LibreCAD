@@ -2,6 +2,7 @@
 #include "lc_action_modify_offset.h"
 
 #include <array>
+#include <cmath>
 #include <cstring>
 #include <limits>
 #include <map>
@@ -10,15 +11,18 @@
 #include <utility>
 
 #include <QElapsedTimer>
+#include <QScopedValueRollback>
 #include <QTimer>
 
 #include "lc_curveoffset.h"
+#include "lc_ellipseoffsetgeometry.h"
 #include "lc_graphicviewport.h"
 #include "lc_offsetbatchpreparation.h"
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_offsetcurvepublication.h"
 #include "../../../lib/offset_worker/lc_offsetworkerclient.h"
 #include "rs_document.h"
+#include "rs_ellipse.h"
 #include "rs_graphic.h"
 #include "rs_modification.h"
 #include "rs_preview.h"
@@ -32,7 +36,24 @@ namespace {
         return a.number == b.number && a.useCurrentAttributes == b.useCurrentAttributes &&
             a.useCurrentLayer == b.useCurrentLayer && a.keepOriginals == b.keepOriginals &&
             a.multipleCopies == b.multipleCopies && a.asOffsetCurve == b.asOffsetCurve &&
+            a.mode == b.mode && a.fillRule == b.fillRule && a.join == b.join &&
             sameValue(a.distance, b.distance) && sameValue(a.coord, b.coord) && sameValue(a.sideFallback, b.sideFallback);
+    }
+    // Resolve full ellipse reference picks on the frozen source exactly as
+    // batch preparation does. Never infer a side on a tie.
+    bool sameEllipsePick(const RS_OffsetData& a, const RS_OffsetData& b, const QList<RS_Entity*>& sources) {
+        if (a.mode != LC_OffsetMode::Curve || sources.size() != 1) return false;
+        const auto* ellipse = dynamic_cast<const RS_Ellipse*>(sources.front());
+        if (!ellipse || ellipse->isEllipticArc() || !LC_EllipseOffsetGeometry::isFinite2D(a.coord) ||
+            !LC_EllipseOffsetGeometry::isFinite2D(b.coord) ||
+            (b.sideFallback.valid && !LC_EllipseOffsetGeometry::isFinite2D(b.sideFallback))) return false;
+        if (sameValue(a.coord, b.coord)) return true;
+        if (a.sideFallback.valid || b.sideFallback.valid || !sameValue(a.distance, b.distance)) return false;
+        const auto options = LC_CurveOffset::makeOffsetOptions(*ellipse, std::abs(a.distance));
+        const auto first = LC_CurveOffset::resolveSide(*ellipse, a.coord, options);
+        const auto next = LC_CurveOffset::resolveSide(*ellipse, b.coord, options);
+        return first.status == LC_CurveOffsetStatus::Ok && next.status == LC_CurveOffsetStatus::Ok &&
+            first.side == next.side;
     }
     bool sameActivePen(const RS_Pen& a, const RS_Pen& b) {
         return a == b && a.getFlags() == b.getFlags() && a.getLineTypeId() == b.getLineTypeId() &&
@@ -116,9 +137,15 @@ void LC_ActionModifyOffset::cancelPreparation(const QString& reason) {
 }
 
 void LC_ActionModifyOffset::beginPreparation(bool preview) {
-    cancelPreparation();
     const QPointer<LC_ActionModifyOffset> alive(this);
     try {
+        if (preview && m_work && m_work->preview && m_guardTimer->isActive() &&
+            sameEllipsePick(m_work->options, *m_offsetData, m_work->inputs->sources())) {
+            // Follow the cursor only in the guard. The requested geometry stays frozen.
+            QScopedValueRollback pick(m_work->options.coord, m_offsetData->coord);
+            if (currentWork(m_work)) { pick.commit(); return; }
+        }
+        cancelPreparation();
         QElapsedTimer elapsed; elapsed.start();
         if (!currentContext() || m_serial == std::numeric_limits<qint64>::max() ||
             m_document->undoStateEpoch() > std::uint64_t(std::numeric_limits<qint64>::max())) return;
@@ -151,9 +178,10 @@ void LC_ActionModifyOffset::advance(const std::shared_ptr<Work>& work) {
     try {
         if (work->expired()) { cancelPreparation(tr("Offset preparation timed out; the drawing was not changed.")); return; }
         if (!currentWork(work)) { cancelPreparation(tr("Offset inputs changed; the drawing was not changed.")); return; }
-        if (work->preparation->advance(work->batch, m_previewCache.get())) { completePreparation(work); return; }
+        auto* cache = work->options.mode == LC_OffsetMode::Curve ? m_previewCache.get() : nullptr;
+        if (work->preparation->advance(work->batch, cache)) { completePreparation(work); return; }
         if (m_requestId == std::numeric_limits<qint64>::max()) throw std::length_error("Offset request identity exhausted");
-        auto request = work->preparation->request({++m_requestId, work->serial, work->serial, qint64(work->undoEpoch)}, m_previewCache.get());
+        auto request = work->preparation->request({++m_requestId, work->serial, work->serial, qint64(work->undoEpoch)}, cache);
         if (!request) throw std::runtime_error("Offset source transport admission refused");
         const bool submitted = m_worker->submit(*request, work->preview ? LC_OffsetWorkerClient::Mode::Preview : LC_OffsetWorkerClient::Mode::Commit,
             [alive, work](LC_OffsetWorkerClient::Outcome outcome) {
@@ -184,10 +212,10 @@ void LC_ActionModifyOffset::completePreparation(const std::shared_ptr<Work>& wor
     const QPointer<LC_ActionModifyOffset> alive(this);
     if (work->preview) {
         if (!currentWork(work)) { cancelPreparation(); return; }
+        m_guardTimer->stop(); // A hover reentering publication needs a fresh preparation.
         deletePreview(); m_preview->clear();
         if (publishPreview(batch.entitiesToAdd, work)) work->preparation->release();
         if (!alive || m_work != work) return;
-        m_guardTimer->stop();
         showPreviewStatus(*report);
         if (!alive || m_work != work) return;
         drawPreview();

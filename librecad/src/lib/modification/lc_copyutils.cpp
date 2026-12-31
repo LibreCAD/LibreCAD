@@ -631,7 +631,7 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
         if (found != ids.end()) return found->second;
         const auto id = vertices.size();
         ids.emplace(node.block, id);
-        vertices.push_back({node});
+        vertices.push_back({node, {}, {}, false, false});
         work.push_back(id);
         return id;
     };
@@ -698,7 +698,7 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
     std::vector<unsigned char> state(vertices.size(), 0);
     std::vector<std::size_t> height(vertices.size(), 1);
     std::vector<Frame> stack;
-    for (const auto root : roots) {
+    for (const auto& root : roots) {
         if (!root.strict && !vertices[root.id].reachesPlanned) continue;
         if (state[root.id] == 2) continue;
         state[root.id] = 1;
@@ -783,7 +783,7 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
                 } else {
                     LC_InsertTransformParts parts;
                     if (leaves++ >= budget.maxDerivedEntities ||
-                        item.transform.decompose(parts) != LC_InsertTransformDecompositionStatus::Ok ||
+                        item.transform.decomposeForExpansion(parts) != LC_InsertTransformDecompositionStatus::Ok ||
                         !lcInsertPrimitiveTransformFinite(*entity, item.transform, parts))
                         return false;
                 }

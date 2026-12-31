@@ -766,15 +766,17 @@ public:
     }
 
     //! first corner in WCS
-    const DRW_Coord & firstCorner() { return basePoint; }
+    const DRW_Coord & firstCorner() const { return basePoint; }
     //! second corner in WCS
-    const DRW_Coord & secondCorner() { return secPoint; }
+    const DRW_Coord & secondCorner() const { return secPoint; }
     //! third corner in WCS
-    const DRW_Coord & thirdCorner() { return thirdPoint; }
+    const DRW_Coord & thirdCorner() const { return thirdPoint; }
     //! fourth corner in WCS
-    const DRW_Coord & fourthCorner() { return fourPoint; }
+    const DRW_Coord & fourthCorner() const { return fourPoint; }
     //! edge visibility flags
-    InvisibleEdgeFlags edgeFlags() { return (InvisibleEdgeFlags)invisibleflag; }
+    InvisibleEdgeFlags edgeFlags() const {
+        return static_cast<InvisibleEdgeFlags>(invisibleflag & AllEdges);
+    }
 
 protected:
     //! interpret code in dxf reading process or dispatch to inherited class
@@ -1985,6 +1987,7 @@ public:
     //! deriving DRW_Text::basePoint / angle / height from the arc parameters.
     void applyArcApproximation();
 protected:
+    static double numericValue(const UTF8STRING& text, double fallback);
     void resetDwgState();
     bool parseCode(int code, const std::unique_ptr<dxfReader>& reader) override;
     bool parseDwg(DRW::Version version, dwgBuffer *buf, std::uint32_t bs=0) override;

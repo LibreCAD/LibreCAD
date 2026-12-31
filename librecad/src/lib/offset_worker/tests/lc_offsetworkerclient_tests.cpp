@@ -945,6 +945,97 @@ TEST_CASE("Worker ordinary completions materialize exact plain output with fresh
     }
 }
 
+TEST_CASE("Modify Area previews and commits closed typed sources through the real helper",
+          "[lc-offsetcurve][worker-client][produce][area][closed]") {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    using Kind = LC_OffsetSourceGeometry::Kind;
+    const auto mode = GENERATE(Client::Mode::Preview, Client::Mode::Commit);
+    const bool preview = mode == Client::Mode::Preview;
+    const auto limits = preview ? LC_OffsetBatchLimits::preview() : LC_OffsetBatchLimits{};
+    const auto kind = GENERATE(Kind::Circle, Kind::Ellipse, Kind::Spline, Kind::SplinePoints);
+    const auto weight = kind == Kind::Spline ? GENERATE(1., .875) : 1.;
+    CAPTURE(kind, preview, weight);
+    std::unique_ptr<RS_Entity> source;
+    if (kind == Kind::Circle) source = std::make_unique<RS_Circle>(nullptr, RS_CircleData{{0, 0}, 2});
+    else if (kind == Kind::Ellipse)
+        source = std::make_unique<RS_Ellipse>(nullptr, RS_EllipseData{{0, 0}, {8, 0}, .5, 0, 0, true});
+    else {
+        std::vector<RS_Vector> ring;
+        for (int i = 0; i < 8; ++i) ring.emplace_back(10. * std::cos(M_PI_4 * i), 10. * std::sin(M_PI_4 * i));
+        if (kind == Kind::Spline) {
+            RS_Spline spline{nullptr, RS_SplineData{3, false}};
+            for (const auto& p : ring) spline.addControlPoint(p);
+            spline.setClosed(true);
+            auto data = spline.getData();
+            data.weights.at(4) = weight;
+            source = std::make_unique<RS_Spline>(nullptr, data);
+        } else {
+            LC_SplinePointsData data{true, false};
+            data.splinePoints = ring;
+            data.fitTolerance = 1e-5;
+            source = std::make_unique<LC_SplinePoints>(nullptr, data);
+        }
+    }
+    const auto before = LC_OffsetSourceGeometry::captureForGeneration(*source);
+    REQUIRE(before);
+    for (int id : {1, 2}) {
+        CAPTURE(id);
+        RS_OffsetData data;
+        data.mode = LC_OffsetMode::Area;
+        data.asOffsetCurve = true;
+        data.distance = kind == Kind::Circle ? 1. : .25;
+        data.coord = id == 1 ? RS_Vector{0, 0} : RS_Vector{20, 0};
+        LC_DocumentModificationBatch direct;
+        const auto expected = RS_Modification::offsetWithOutcome(data, {source.get()}, false, {}, direct);
+        REQUIRE(direct.entitiesToAdd.size() == 1);
+        std::unique_ptr<RS_Entity> reference{direct.entitiesToAdd.front()};
+        LC_OffsetBatchPreparation staged{data, {source.get()}, preview, limits};
+        LC_DocumentModificationBatch batch;
+        LC_OffsetPreviewCache cache;
+        REQUIRE_FALSE(staged.advance(batch, &cache));
+        const auto input = staged.request(token(id), &cache);
+        REQUIRE(input);
+        const auto* op = std::get_if<Req::Produce>(&input->operation);
+        REQUIRE(op);
+        CHECK_FALSE(op->asOffsetCurve);
+        CHECK(op->preview == preview);
+        CHECK(op->limits.maxSamples == limits.maxSamples);
+        CHECK(op->limits.maxIntersectionPairs == limits.maxIntersectionPairs);
+        REQUIRE(op->mode == LC_OffsetMode::Area);
+        const auto& typed = std::get<LC_OffsetSourceGeometry>(op->source);
+        CHECK(typed.kind() == kind);
+        CHECK(Req::Values::encodeSourceGeometry(typed) == Req::Values::encodeSourceGeometry(*before));
+        Receipts receipts;
+        REQUIRE(owned.get().submit(*input, mode, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        REQUIRE(staged.accept(completed(receipts.at(0), id, 5)));
+        REQUIRE(staged.advance(batch, &cache));
+        REQUIRE(batch.entitiesToAdd.size() == 1);
+        auto* output = batch.entitiesToAdd.front(); // Owned by staged until publication.
+        const auto& row = staged.outcome().sources.front();
+        CHECK(row.adoptionAttempts == 0);
+        CHECK(row.usage.deepEntities == expected.sources.front().usage.deepEntities);
+        if (kind == Kind::Circle) {
+            REQUIRE(output->rtti() == RS2::EntityCircle);
+            CHECK(output->getRadius() == (id == 1 ? 1. : 3.));
+            CHECK(output->getRadius() == reference->getRadius());
+        } else {
+            CHECK(row.resolvedSide == (id == 1 ? LC_CurveOffsetSide::Left : LC_CurveOffsetSide::Right));
+            REQUIRE(output->rtti() == RS2::EntitySpline);
+            REQUIRE(reference->rtti() == RS2::EntitySpline);
+            CHECK(RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*output).getData()) ==
+                  RS_Spline::geometryFingerprint(static_cast<RS_Spline&>(*reference).getData()));
+            if (kind == Kind::Spline) {
+                // At the leftmost knot the basis weights are 1 : 4w : 1 and the normal is horizontal.
+                const double left = -10. * (std::sqrt(2.) + 4. * weight) / (2. + 4. * weight);
+                const double expectedX = left + (id == 1 ? data.distance : -data.distance);
+                CHECK(std::abs(output->getMin().x - expectedX) < 1e-7);
+            }
+        }
+    }
+}
+
 TEST_CASE("Worker Produce completions materialize ordered native copies without publication authority", Tags) {
     auto& rt = runtime(); OwnedClient owned{rt}; Receipts receipts;
     RS_EntityContainer owner; RS_Layer layer{QStringLiteral("produce local")};
@@ -1469,6 +1560,96 @@ TEST_CASE("Cached Produce carries action-wide eviction across a fresh helper pro
     CHECK_FALSE(parent.find(otherSources.front().get(), LC_CurveOffsetSide::Left, 1, budget, found));
     CHECK(parent.find(&source, after->entries.front().side, after->entries.front().magnitude, budget, found));
     CHECK(found.status == LC_CurveOffsetStatus::Ok);
+}
+
+TEST_CASE("Joined editable offsets retain their source through preview reuse and file reload",
+          "[lc-offsetcurve][worker-client][typed-adoption]") {
+    auto& rt = runtime();
+    OwnedClient client{rt};
+    REQUIRE(lc::test::ensureSettings());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    // Beyond the vertex curvature radius Direct has three branches, Trimmed one.
+    const bool hyperbola = GENERATE(false, true);
+    const auto geometry = hyperbola
+        ? LC_OffsetSourceGeometry{LC_HyperbolaData{{0, 0}, {3, 0}, 1., -1.5, 1.5, false}}
+        : LC_OffsetSourceGeometry{LC_ParabolaData{{RS_Vector{-4, 4}, RS_Vector{0, -4}, RS_Vector{4, 4}}}};
+    const double distance = hyperbola ? -4. : 2.5;
+    auto original = geometry.makeEntity(&graphic);
+    REQUIRE(original);
+    auto* source = original.get();
+    source->setLayer(graphic.getActiveLayer());
+    graphic.addEntity(original.release());
+    RS_OffsetData data;
+    data.coord = hyperbola ? RS_Vector{10, 0} : RS_Vector{0, 5};
+    data.distance = std::abs(distance);
+    data.keepOriginals = true;
+    data.asOffsetCurve = true;
+    LC_OffsetPreviewCache cache;
+    RS_SplineData saved;
+    for (const bool preview : {true, false}) {
+        LC_OffsetBatchPreparation staged{data, {source}, preview, {}};
+        LC_DocumentModificationBatch batch;
+        REQUIRE_FALSE(staged.advance(batch, &cache));
+        const int id = preview ? 1 : 2;
+        auto request = staged.request(token(id), &cache);
+        REQUIRE(request);
+        Receipts receipts;
+        REQUIRE(client.get().submit(*request, Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        REQUIRE(staged.accept(completed(receipts.at(0), id, 6)));
+        REQUIRE(staged.advance(batch, &cache));
+        REQUIRE(batch.entitiesToAdd.size() == 1);
+        if (preview) {
+            CHECK(batch.entitiesToAdd.front()->rtti() == RS2::EntitySpline);
+            continue;
+        }
+        const auto& outcome = staged.outcome().sources.front();
+        CHECK(outcome.reusedCacheCopies == 1);
+        CHECK(outcome.cacheEngineRuns == 0);
+        CHECK(outcome.adoptionAttempts == 1);
+        CHECK(outcome.copiesKeptPlain == 0);
+        auto* curve = dynamic_cast<LC_OffsetCurve*>(batch.entitiesToAdd.front());
+        REQUIRE(curve);
+        REQUIRE(curve->hasGeneralizedSourceDefinition());
+        CHECK(curve->sourceDefinition()->source.kind() == geometry.kind());
+        CHECK(curve->sourceDefinition()->signedDistance == distance);
+        CHECK(curve->sourceDefinition()->trimmed);
+        if (hyperbola) curve->revertDirection();
+        REQUIRE(curve->sourceDefinition()->cacheReversed == hyperbola);
+        saved = curve->getData();
+        auto direct = *curve->sourceDefinition();
+        direct.trimmed = false;
+        REQUIRE(client.get().submit({token(3), Req::ValidateSourceCache{saved, direct, {}}},
+                                    Client::Mode::Commit, receipts.into(1)));
+        rt.until([&] { return receipts.calls[1] != 0; });
+        const auto& rejected = completed(receipts.at(1), 3, 8);
+        CHECK_FALSE(rejected.nativeValidatedSource(*source));
+        staged.release();
+        curve->setParent(&graphic);
+        graphic.addEntity(curve);
+    }
+    lc::test::OutputDirectory directory("offset-trimmed-series");
+    for (const auto format : {RS2::FormatDXFRW2018, RS2::FormatDWG2018}) {
+        CAPTURE(format);
+        const auto path = directory.file(format == RS2::FormatDXFRW2018 ? "curve.dxf" : "curve.dwg");
+        REQUIRE(lc::test::exportDrawing(graphic, path, format));
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, format));
+        int found = 0;
+        for (const auto* entity : reopened) {
+            const auto* native = dynamic_cast<const LC_OffsetCurve*>(entity);
+            if (!native) continue;
+            ++found;
+            REQUIRE(native->hasGeneralizedSourceDefinition());
+            exactCache(native->getData(), saved);
+            CHECK(native->sourceDefinition()->trimmed);
+            CHECK(native->sourceDefinition()->cacheReversed == hyperbola);
+            CHECK(native->sourceDefinition()->source.kind() == geometry.kind());
+            CHECK(native->sourceDefinition()->signedDistance == distance);
+        }
+        CHECK(found == 1);
+    }
 }
 
 TEST_CASE("Ordered mixed offset batches retain numeric prefixes and bind exact helper requests",

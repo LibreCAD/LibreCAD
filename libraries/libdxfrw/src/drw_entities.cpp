@@ -6049,15 +6049,12 @@ bool DRW_Ellipse::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
 }
 
 void DRW_Ellipse::applyExtrusion(){
-    if (haveExtrusion) {
-        calculateAxis(extPoint);
-        extrudePoint(extPoint, &basePoint);
-        extrudePoint(extPoint, &secPoint);
-        double intialparam = staparam;
-        if (extPoint.z < 0.){
-            staparam = M_PIx2 - endparam;
-            endparam = M_PIx2 - intialparam;
-        }
+    // The center and the major axis are in WCS, unlike the center of a circle
+    // or an arc. Seen from +Z, only the parameter runs the other way.
+    if (haveExtrusion && extPoint.z < 0.) {
+        const double initialparam = staparam;
+        staparam = M_PIx2 - endparam;
+        endparam = M_PIx2 - initialparam;
     }
 }
 
@@ -10932,12 +10929,20 @@ bool DRW_Text::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
     case 71:
         textgen = reader->getInt32();
         break;
-    case 72:
-        alignH = (HAlign)reader->getInt32();
+    case 72: {
+        int value = 0;
+        if (!readDxfIntInRange(reader, HLeft, HFit, value))
+            return false;
+        alignH = static_cast<HAlign>(value);
         break;
-    case 73:
-        alignV = (VAlign)reader->getInt32();
+    }
+    case 73: {
+        int value = 0;
+        if (!readDxfIntInRange(reader, VBaseLine, VTop, value))
+            return false;
+        alignV = static_cast<VAlign>(value);
         break;
+    }
     case 1:
         text = reader->getUtf8String();
         break;
@@ -11285,8 +11290,7 @@ void DRW_ArcAlignedText::applyArcApproximation(){
     angle = (mid + M_PI_2) * ARAD;
     // Height from the text-size D2T string when parseable, else a fraction of
     // the radius so the approximation is at least visible.
-    double h = 0.0;
-    try { h = std::stod(m_textSize); } catch (...) { h = 0.0; }
+    const double h = numericValue(m_textSize, 0.0);
     if (h > 0.0)
         height = h;
     else if (height <= 0.0)
@@ -11297,11 +11301,23 @@ void DRW_ArcAlignedText::applyArcApproximation(){
 // it: the DWG body carries these as text ("2.5", "1", "0"), while the DXF path
 // reads them as doubles (group codes 41-46 fall in the double range, so the
 // reader populates doubleData and leaves strData stale — getString() is unsafe
-// here).  %g reproduces the same compact textual form.
+// here). Keep enough decimal digits to recover the original double.
 static std::string arcAlignedD2T(double v){
     char buf[32];
-    std::snprintf(buf, sizeof(buf), "%g", v);
+    std::snprintf(buf, sizeof(buf), "%.*g", std::numeric_limits<double>::max_digits10, v);
     return std::string(buf);
+}
+
+double DRW_ArcAlignedText::numericValue(const UTF8STRING& text, double fallback) {
+    const char *begin = text.c_str();
+    char *end = nullptr;
+    const double value = std::strtod(begin, &end);
+    if (begin == end || !std::isfinite(value))
+        return fallback;
+    const char *limit = begin + text.size();
+    while (end != limit && std::isspace(static_cast<unsigned char>(*end)))
+        ++end;
+    return end == limit ? value : fallback;
 }
 
 static std::string arcAlignedStringOrDefault(const UTF8STRING& value,
@@ -12548,11 +12564,15 @@ bool DRW_Attrib::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
         // alignment from AcDbText (which is code 73 in TEXT but 74 in ATTRIB).
         m_fieldLength = reader->getInt32();
         break;
-    case 74:
+    case 74: {
         // AcDbAttribute vertical alignment (code 74); TEXT uses code 73 for
         // this but ATTRIB moves it here to free code 73 for field length.
-        alignV = (VAlign)reader->getInt32();
+        int value = 0;
+        if (!readDxfIntInRange(reader, VBaseLine, VTop, value))
+            return false;
+        alignV = static_cast<VAlign>(value);
         break;
+    }
     case 280:
         // Lock position flag (R2010+ DXF group code)
         lockPosition = reader->getInt32() != 0;
@@ -13797,6 +13817,7 @@ bool DRW_Hatch::parseCode(int code, const std::unique_ptr<dxfReader>& reader){
             break;
         }
         if (arc) arc->isccw = reader->getInt32();
+        else if (ellipse) ellipse->isccw = reader->getInt32();
         // polyline path: 73 is the is-closed flag -> set bit 0 only, leaving the
         // rest of pline->flags untouched (order-independent vs code 72).
         else if (pline) pline->flags = (pline->flags & ~1) | (reader->getInt32() ? 1 : 0);
@@ -15166,7 +15187,16 @@ bool DRW_Hatch::encodeDwgBoundaryData(DRW::Version version, dwgBufferW *buf,
         if (!(lp->type & 2)) {
             buf->putBitLong(static_cast<std::int32_t>(lp->objlist.size()));
             for (const auto& seg : lp->objlist) {
-                if (const auto* ln = dynamic_cast<const DRW_Line*>(seg.get())) {
+                // DRW_Ellipse derives from DRW_Line. Test the derived type first.
+                if (const auto* el = dynamic_cast<const DRW_Ellipse*>(seg.get())) {
+                    buf->putRawChar8(3);  // ellipse arc
+                    buf->put2RawDouble(el->basePoint);
+                    buf->put2RawDouble(el->secPoint);
+                    buf->putBitDouble(el->ratio);
+                    buf->putBitDouble(el->staparam);
+                    buf->putBitDouble(el->endparam);
+                    buf->putBit(static_cast<std::uint8_t>(el->isccw));
+                } else if (const auto* ln = dynamic_cast<const DRW_Line*>(seg.get())) {
                     buf->putRawChar8(1);  // line
                     buf->put2RawDouble(ln->basePoint);
                     buf->put2RawDouble(ln->secPoint);
@@ -15177,14 +15207,6 @@ bool DRW_Hatch::encodeDwgBoundaryData(DRW::Version version, dwgBufferW *buf,
                     buf->putBitDouble(arc->staangle);
                     buf->putBitDouble(arc->endangle);
                     buf->putBit(static_cast<std::uint8_t>(arc->isccw));
-                } else if (const auto* el = dynamic_cast<const DRW_Ellipse*>(seg.get())) {
-                    buf->putRawChar8(3);  // ellipse arc
-                    buf->put2RawDouble(el->basePoint);
-                    buf->put2RawDouble(el->secPoint);
-                    buf->putBitDouble(el->ratio);
-                    buf->putBitDouble(el->staparam);
-                    buf->putBitDouble(el->endparam);
-                    buf->putBit(static_cast<std::uint8_t>(el->isccw));
                 } else if (const auto* sp = dynamic_cast<const DRW_Spline*>(seg.get())) {
                     buf->putRawChar8(4);  // spline
                     buf->putBitLong(sp->degree);

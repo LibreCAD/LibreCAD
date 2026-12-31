@@ -1481,20 +1481,6 @@ TEST_CASE("Worker client joins typed source generation for every modeled source 
             offset.keepOriginals = true;
             LC_OffsetBatchPreparation prepared{offset, {entity.get()}, false, {}};
             LC_DocumentModificationBatch batch;
-            if (sources[i].kind() == LC_OffsetSourceGeometry::Kind::Polyline) {
-                REQUIRE(prepared.advance(batch));
-                REQUIRE(prepared.outcome().sources.size() == 1);
-                CHECK(prepared.outcome().sources.front().complete());
-                REQUIRE_FALSE(batch.entitiesToAdd.empty());
-                for (const RS_Entity* generated : batch.entitiesToAdd) {
-                    REQUIRE(generated);
-                    CHECK(generated->rtti() == RS2::EntityPolyline);
-                    persistOutput(*generated, i);
-                }
-                prepared.release();
-                qDeleteAll(batch.entitiesToAdd);
-                continue;
-            }
             REQUIRE_FALSE(prepared.advance(batch));
             const qint64 requestId = nextRequestId++;
             const auto workerRequest = prepared.request(token(requestId));

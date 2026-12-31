@@ -188,7 +188,7 @@ void LC_ActionDimLinearBase::onMouseLeftButtonRelease(const int status, const LC
 
 void LC_ActionDimLinearBase::onMouseRightButtonRelease(const int status, [[maybe_unused]] const LC_MouseEvent* e) {
     deletePreview();
-    initPrevious(status);
+    init(status == SetText || status == SetAngle ? m_lastStatus : status - 1);
 }
 
 void LC_ActionDimLinearBase::onCoordinateEvent(const int status, [[maybe_unused]] bool isZero, const RS_Vector &pos) {

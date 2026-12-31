@@ -41,6 +41,9 @@
 #include "lc_actiongroupmanager.h"
 #include "lc_actiontestsupport.h"
 #include "lc_property_container.h"
+#include "lc_property_double.h"
+#include "lc_property_editor_handler_base.h"
+#include "lc_property_view_editable.h"
 #include "lc_propertysheet_widget_options.h"
 #include "lc_propertysheetwidget.h"
 #include "rs_graphic.h"
@@ -79,6 +82,20 @@ int liveLines(const RS_Graphic& graphic) {
     }
     return count;
 }
+
+class TestEditableView final : public LC_PropertyViewEditable {
+public:
+    explicit TestEditableView(LC_Property* property) : LC_PropertyViewEditable(property) {}
+protected:
+    QWidget* doCreateValueEditor(QWidget*, const QRect&, const EditActivationContext*) override { return nullptr; }
+};
+
+class TestEditorHandler final : public LC_PropertyEditorHandlerBase {
+public:
+    TestEditorHandler(LC_PropertyViewEditable* view, QWidget& editor) : LC_PropertyEditorHandlerBase(view, editor) {}
+    void doUpdateEditor() override {}
+    bool hasView() const { return view() != nullptr; }
+};
 
 void switchOffSectionsForTests(LC_PropertySheetWidget& sheet) {
     sheet.getOptions()->noSelectionWorkspace = false;
@@ -282,4 +299,22 @@ TEST_CASE("Tool options do not outlive their view", "[gui][properties][3017]") {
     graphic.getPlotSettings()->setPaperFormat(RS2::A3, false);
     sheet.updateFormats();
     CHECK(sheet.isEnabled());
+}
+
+TEST_CASE("A new editor of a property value replaces the closed one", "[gui][properties][lifetime]") {
+    (void)lc::test::application();
+    LC_PropertyDouble property(nullptr);
+    auto view = std::make_unique<TestEditableView>(&property);
+    auto closedEditor = std::make_unique<QWidget>();
+    QWidget editor;
+    // a closed editor waits for its deletion while the next one is opened
+    const auto* closedHandler = new TestEditorHandler(view.get(), *closedEditor);
+    REQUIRE(closedHandler->hasView());
+    const auto* handler = new TestEditorHandler(view.get(), editor);
+    CHECK_FALSE(closedHandler->hasView());
+
+    closedEditor.reset();
+    CHECK(handler->hasView());
+    view.reset();
+    CHECK_FALSE(handler->hasView());
 }

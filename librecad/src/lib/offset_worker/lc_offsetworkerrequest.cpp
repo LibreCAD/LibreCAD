@@ -13,6 +13,28 @@
 #include <utility>
 
 namespace LC_OffsetWorkerRequest {
+const LC_OffsetPolylineData* Produce::polyline() const {
+    const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
+    return geometry ? std::get_if<LC_OffsetPolylineData>(&geometry->value) : nullptr;
+}
+
+const RS_CircleData* Produce::areaCircle() const {
+    const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
+    return mode == LC_OffsetMode::Area && geometry ? std::get_if<RS_CircleData>(&geometry->value) : nullptr;
+}
+
+bool Produce::hasValidPolicy(bool cached) const {
+    const auto* path = polyline();
+    if ((mode == LC_OffsetMode::Area || path) &&
+        (cached || asOffsetCurve || context.nativeSource || context.nativeDefinition)) return false;
+    if (mode == LC_OffsetMode::Curve)
+        return fillRule == LC_CurveFillRule::NonZero &&
+            (join == LC_OffsetJoin::Miter || (path && join == LC_OffsetJoin::Round));
+    const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&source);
+    return mode == LC_OffsetMode::Area && geometry && geometry->supportsArea() && join == LC_OffsetJoin::Miter &&
+        (fillRule == LC_CurveFillRule::NonZero || fillRule == LC_CurveFillRule::EvenOdd);
+}
+
 namespace {
 constexpr std::size_t ControlCap = Values::MaximumSourceControlPoints;
 constexpr std::size_t KnotCap = Values::MaximumSourceKnots;
@@ -195,10 +217,11 @@ bool read(const QCborValue& value, RS_SplineData& d) {
 bool readSourceSpline(const QCborValue& value, RS_SplineData& d) {
     return readSpline(value, d, true);
 }
-bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGeneration) {
-    if (!(forGeneration ? source.isWellFormedForGeneration() : source.isWellFormed())) return false;
+// The wire also carries rendering fields that the geometric checks do not need.
+bool validSourceFields(const LC_OffsetSourceGeometry& source) {
     return std::visit([](const auto& data) {
         using T = std::decay_t<decltype(data)>;
+        if constexpr (std::is_same_v<T, RS_EllipseData> || std::is_same_v<T, RS_ArcData>) return valid(data);
         if constexpr (std::is_same_v<T, RS_SplineData>) {
             return data.controlPoints.size() <= ControlCap &&
                 data.knotslist.size() <= KnotCap && data.weights.size() <= ControlCap &&
@@ -211,13 +234,22 @@ bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGe
                 data.controlPoints.size() <= ControlCap &&
                 valid(data.fitStartTangent) && valid(data.fitEndTangent);
         }
+        if constexpr (std::is_same_v<T, LC_OffsetPolylineData>) {
+            for (const auto& segment : data.segments)
+                if (const auto* arc = std::get_if<RS_ArcData>(&segment); arc && !valid(*arc)) return false;
+        }
         return true;
     }, source.value);
 }
+bool validSourceGeometry(const LC_OffsetSourceGeometry& source, const bool forGeneration) {
+    return (forGeneration ? source.isWellFormedForGeneration() : source.isWellFormed()) && validSourceFields(source);
+}
 bool valid(const LC_OffsetSourceGeometry& source) { return validSourceGeometry(source, false); }
-bool valid(const LC_OffsetSourceDefinition& definition) { return definition.isWellFormed(); }
+bool valid(const LC_OffsetSourceDefinition& definition) {
+    return definition.isWellFormed() && validSourceFields(definition.source);
+}
 bool validGeneration(const LC_OffsetSourceDefinition& definition) {
-    return definition.isWellFormedForGeneration() && validSourceGeometry(definition.source, true);
+    return definition.isWellFormedForGeneration() && validSourceFields(definition.source);
 }
 bool read(const QCborValue& value, LC_SplinePointsData& data) {
     QCborArray a, splinePoints, controlPoints;
@@ -273,23 +305,18 @@ bool readGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source, cons
 bool read(const QCborValue& value, LC_OffsetSourceGeometry& source) {
     return readGeometry(value, source, false);
 }
-bool readGenerationGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source) {
-    return readGeometry(value, source, false, true);
-}
 bool readProducedGeometry(const QCborValue& value, LC_OffsetSourceGeometry& source) {
     return readGeometry(value, source, true);
 }
-bool read(const QCborValue& value, LC_OffsetSourceDefinition& definition) {
+bool read(const QCborValue& value, LC_OffsetSourceDefinition& definition, const bool generation = false) {
+    // Original four-field packets are Direct. Only Trimmed appends a true marker.
     QCborArray a;
-    return array(value, 4, a) && read(a.at(0), definition.source) &&
+    if (!array(value, 4, a) && (!array(value, 5, a) || !a.at(4).isBool() || !a.at(4).toBool()))
+        return false;
+    definition.trimmed = a.size() == 5;
+    return readGeometry(a.at(0), definition.source, false, generation) &&
         number(a.at(1), definition.signedDistance) && number(a.at(2), definition.relativeTolerance) &&
-        boolean(a.at(3), definition.cacheReversed) && valid(definition);
-}
-bool readGenerationDefinition(const QCborValue& value, LC_OffsetSourceDefinition& definition) {
-    QCborArray a;
-    return array(value, 4, a) && readGenerationGeometry(a.at(0), definition.source) &&
-        number(a.at(1), definition.signedDistance) && number(a.at(2), definition.relativeTolerance) &&
-        boolean(a.at(3), definition.cacheReversed) && validGeneration(definition);
+        boolean(a.at(3), definition.cacheReversed) && (generation ? validGeneration(definition) : valid(definition));
 }
 bool valid(const LC_EllipseOffsetDefinition& d) {
     return valid(d.basis) && d.basis.ratio > 0 && std::isfinite(d.distance) && d.distance > 0 &&
@@ -443,17 +470,24 @@ bool valid(const LC_OffsetBatchLimits& l) {
     run.maxIntersectionPairs = l.maxIntersectionPairs;
     return valid(run) && l.maxDeepEntitiesPerRequest <= kDefaultOffsetDeepEntitiesPerRequest;
 }
-bool valid(const Produce& op) {
-    if (op.source.valueless_by_exception() || !std::visit([](const auto& d) { return valid(d); }, op.source) || !valid(op.coordinate) ||
+bool valid(const Produce& op, bool cached = false) {
+    if (!op.hasValidPolicy(cached) || op.source.valueless_by_exception() || !valid(op.coordinate) ||
         (op.minimum && !valid(*op.minimum)) || (op.maximum && !valid(*op.maximum)) || (op.fallback && !valid(*op.fallback)) ||
         !std::isfinite(op.distance) || op.copies < 1 || op.copies > RS_OffsetData::kMaximumOffsetCopies || !valid(op.limits))
         return false;
-    if (op.source.index() != 1 && (op.context.nativeSource || op.context.nativeDefinition))
+    if (op.mode == LC_OffsetMode::Area || op.polyline()) {
+        const auto& geometry = std::get<LC_OffsetSourceGeometry>(op.source);
+        return (!op.polyline() || Values::fitsPolylineRequest(geometry, op.minimum.has_value(),
+                                                              op.maximum.has_value(), op.fallback.has_value())) &&
+            validSourceGeometry(geometry, op.mode == LC_OffsetMode::Area);
+    }
+    if (!std::visit([](const auto& d) { return valid(d); }, op.source) ||
+        (op.source.index() != 1 && (op.context.nativeSource || op.context.nativeDefinition)))
         return false;
     return (!op.context.nativeDefinition || (op.context.nativeSource && valid(*op.context.nativeDefinition)));
 }
 bool valid(const CachedProduce& op) {
-    return valid(op.produce) && op.cache.admitted();
+    return valid(op.produce, true) && op.cache.admitted();
 }
 bool optionalPoint(const QCborValue& v, std::optional<RS_Vector>& out) {
     out.reset();
@@ -487,11 +521,11 @@ bool scanProduceSpline(const QCborValue& value) {
                 return false;
     return true;
 }
-bool readProduce(const QCborArray& a, Produce& op) {
+bool readProduce(const QCborArray& a, Produce& op, bool cached = false) {
     QCborArray source, context, bounds, limits, output;
-    std::size_t tag, copies;
+    std::size_t tag, copies, mode, fill, join;
     const auto hard = makeDefaultOffsetSourceBudget();
-    if (a.size() != 10 || !array(a.at(0), 2, source) || !count(source.at(0), 2, tag) || !array(a.at(1), 3, context) ||
+    if (a.size() != 13 || !array(a.at(0), 2, source) || !count(source.at(0), 2, tag) || !array(a.at(1), 3, context) ||
         !boolean(context.at(0), op.context.topLevel) || !boolean(context.at(1), op.context.nativeSource) || !array(a.at(2), 2, bounds) ||
         !optionalPoint(bounds.at(0), op.minimum) || !optionalPoint(bounds.at(1), op.maximum) || !read(a.at(3), op.coordinate) ||
         !optionalPoint(a.at(4), op.fallback) || !number(a.at(5), op.distance) ||
@@ -502,9 +536,15 @@ bool readProduce(const QCborArray& a, Produce& op) {
         !count(output.at(2), hard.maxDeepEntities, op.limits.perSource.maxDeepEntities) ||
         !count(limits.at(1), LC_CurveOffset::kDefaultMaxSamples, op.limits.maxSamples) ||
         !count(limits.at(2), LC_CurveOffset::kDefaultMaxIntersectionPairs, op.limits.maxIntersectionPairs) ||
-        !count(limits.at(3), kDefaultOffsetDeepEntitiesPerRequest, op.limits.maxDeepEntitiesPerRequest))
+        !count(limits.at(3), kDefaultOffsetDeepEntitiesPerRequest, op.limits.maxDeepEntitiesPerRequest) ||
+        !count(a.at(10), std::size_t(LC_OffsetMode::Area), mode) ||
+        !count(a.at(11), std::size_t(LC_CurveFillRule::EvenOdd), fill) ||
+        !count(a.at(12), std::size_t(LC_OffsetJoin::Round), join))
         return false;
     op.copies = int(copies);
+    op.mode = static_cast<LC_OffsetMode>(mode);
+    op.fillRule = static_cast<LC_CurveFillRule>(fill);
+    op.join = static_cast<LC_OffsetJoin>(join);
     if (!context.at(2).isNull()) {
         LC_EllipseOffsetDefinition definition;
         if (!read(context.at(2), definition))
@@ -529,14 +569,12 @@ bool readProduce(const QCborArray& a, Produce& op) {
         op.source = std::move(d);
     }
     else {
-        if (!source.at(1).isArray())
+        LC_OffsetSourceGeometry geometry;
+        if (!readGeometry(source.at(1), geometry, false, op.mode == LC_OffsetMode::Area))
             return false;
-        const auto geometry = Values::decodeSourceGeometry(source.at(1).toArray());
-        if (!geometry)
-            return false;
-        op.source = *geometry;
+        op.source = std::move(geometry);
     }
-    return valid(op);
+    return valid(op, cached);
 }
 
 bool readPreview(const QCborArray& a, LC_OffsetPreviewSnapshot* out) {
@@ -739,8 +777,10 @@ QCborArray fields(const LC_OffsetSourceGeometry& source) {
                 source.value)};
 }
 QCborArray fields(const LC_OffsetSourceDefinition& definition) {
-    return {fields(definition.source), definition.signedDistance, definition.relativeTolerance,
+    QCborArray a{fields(definition.source), definition.signedDistance, definition.relativeTolerance,
         definition.cacheReversed};
+    if (definition.trimmed) a.append(true);
+    return a;
 }
 QCborArray fields(const LC_EllipseOffsetDefinition& d) {
     return {fields(d.basis), d.distance, d.towardCentre, d.cacheReversed, d.relTolerance};
@@ -792,17 +832,7 @@ QCborArray fields(const Produce &op) {
   const auto &c = op.context;
   const auto &l = op.limits;
   const auto &b = l.perSource;
-  const QCborValue source = std::visit(
-      [](const auto &data) -> QCborValue {
-        using T = std::decay_t<decltype(data)>;
-        if constexpr (std::is_same_v<T, LC_OffsetSourceGeometry>) {
-          const auto encoded = Values::encodeSourceGeometry(data);
-          return encoded ? QCborValue(*encoded) : QCborValue{};
-        } else {
-          return fields(data);
-        }
-      },
-      op.source);
+  const auto source = std::visit([](const auto &data) { return fields(data); }, op.source);
   return {QCborArray{qint64(op.source.index()), source},
           QCborArray{c.topLevel, c.nativeSource,
                      c.nativeDefinition
@@ -819,7 +849,8 @@ QCborArray fields(const Produce &op) {
                                 qint64(b.maxOutputEntities),
                                 qint64(b.maxDeepEntities)},
                      qint64(l.maxSamples), qint64(l.maxIntersectionPairs),
-                     qint64(l.maxDeepEntitiesPerRequest)}};
+                     qint64(l.maxDeepEntitiesPerRequest)},
+          qint64(op.mode), qint64(op.fillRule), qint64(op.join)};
 }
 QCborArray fields(const LC_OffsetPreviewSnapshot &snapshot) {
   QCborArray entries;
@@ -892,6 +923,19 @@ std::optional<QCborArray> encodeSourceGeometry(const LC_OffsetSourceGeometry& so
 }
 bool isSourceGeometryEncodable(const LC_OffsetSourceGeometry& source) {
     return valid(source);
+}
+bool fitsPolylineRequest(const LC_OffsetSourceGeometry& source, bool hasMinimum, bool hasMaximum, bool hasFallback) {
+    const auto* polyline = std::get_if<LC_OffsetPolylineData>(&source.value);
+    if (!polyline) return false;
+    // Envelope and body array (9), tagged polyline up to the segment array (17),
+    // remaining Produce fields (28). A point replacing a null adds four scalars.
+    std::size_t left = LC_OffsetWorkerWire::Limits{}.items - 54 - 4u * (hasMinimum + hasMaximum + hasFallback);
+    for (const auto& segment : polyline->segments) {
+        const std::size_t items = std::holds_alternative<RS_LineData>(segment) ? 13 : 15;
+        if (items > left) return false;
+        left -= items;
+    }
+    return true;
 }
 std::optional<LC_OffsetSourceGeometry> decodeSourceGeometry(const QCborArray& a) {
     LC_OffsetSourceGeometry source;
@@ -1001,7 +1045,7 @@ std::optional<Request> decode(const QCborArray& a) {
     case 6: {
         CachedProduce op;
         if (body.size() != 2 || !body.at(0).isArray() || !body.at(1).isArray() ||
-            !Values::scanPreview(body.at(1).toArray()) || !readProduce(body.at(0).toArray(), op.produce)) break;
+            !Values::scanPreview(body.at(1).toArray()) || !readProduce(body.at(0).toArray(), op.produce, true)) break;
         auto cache = Values::decodePreview(body.at(1).toArray());
         if (!cache) break;
         op.cache = std::move(*cache);
@@ -1009,7 +1053,7 @@ std::optional<Request> decode(const QCborArray& a) {
     }
     case 7: {
         GenerateSource op;
-        if (body.size() == 2 && readGenerationDefinition(body.at(0), op.definition) &&
+        if (body.size() == 2 && read(body.at(0), op.definition, true) &&
             read(body.at(1), op.limits))
             return Request{token, std::move(op)};
         break;

@@ -59,8 +59,6 @@ public:
     void keyReleaseEvent(QKeyEvent* e);
 
     void commandEvent(RS_CommandEvent* e);
-    void enableCoordinateInput();
-    void disableCoordinateInput();
 
     void setDefaultAction(RS_ActionInterface* action);
     RS_ActionInterface* getDefaultAction() const;
@@ -82,7 +80,6 @@ private:
     std::shared_ptr<RS_ActionInterface> m_defaultAction{nullptr};
     std::shared_ptr<RS_ActionInterface> m_currentAction{nullptr};
     QList<std::shared_ptr<RS_ActionInterface>> m_currentActions;
-    bool m_coordinateInputEnabled{true};
     bool checkLastActionFinishedAndUncheckQAction();
     void switchToDefaultAction();
 };

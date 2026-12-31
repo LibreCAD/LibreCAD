@@ -52,11 +52,16 @@ enum class LC_InsertSourceEditStatus {
     Unrepresentable
 };
 
+/**
+ * The steps which apply a transform to an entity: rotate by preAngle, scale, reflect,
+ * rotate by angle.
+ */
 struct LC_InsertTransformParts {
     double scaleX = 1.0;
     double scaleY = 1.0;
     double angle = 0.0;
     bool reversesOrientation = false;
+    double preAngle = 0.0; // only used by decomposeForExpansion()
 };
 
 /**
@@ -70,11 +75,9 @@ struct LC_InsertTransform {
      * How far, relative to the columns' lengths, a transform's columns may be from
      * perpendicular (its |dot| over col0 * col1) and still count as a rotation with scale
      * factors. Composing a few rotations, or rebuilding the angle and scale factors from a
-     * matrix, leaves a few ulps (about 4e-16) of that, and a nested block's expansion is
-     * refused as a whole when it is rejected, so this is many orders above the rounding.
-     * A real shear (a non-uniform scale under a rotated block) is far above it. What is
-     * accepted at the limit is a position error of 1e-9 times the distance of a point of the
-     * block from the block's origin: a nanometre on a metre.
+     * matrix, leaves a few ulps (about 4e-16) of rounding. Above the tolerance, source
+     * edits are refused and expansion needs a second rotation. At the limit the position
+     * error is 1e-9 times the distance from the block's origin (a nanometre on a metre).
      */
     static constexpr double ShearTolerance = 1e-9;
     /**
@@ -112,6 +115,13 @@ struct LC_InsertTransform {
 
     [[nodiscard]] LC_InsertTransformDecompositionStatus
     decompose(LC_InsertTransformParts& result) const;
+
+    /**
+     * As decompose(), but splits a shear, too: into a rotation, scale factors, and a second
+     * rotation. An INSERT cannot store that, but the entities of a block can be drawn with it.
+     */
+    [[nodiscard]] LC_InsertTransformDecompositionStatus
+    decomposeForExpansion(LC_InsertTransformParts& result) const;
 
 private:
     static RS_Vector mapArrayOffset(const RS_Vector& spacing, int column, int row,

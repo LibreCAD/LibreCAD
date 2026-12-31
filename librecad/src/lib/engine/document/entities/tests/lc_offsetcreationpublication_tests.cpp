@@ -397,6 +397,20 @@ TEST_CASE("Offset source capture and worker requests characterize spline fit bin
         workerShell.getData() = *decodedRaw;
         CHECK_FALSE(workerShell.hasCurrentFitDefinition());
 
+        // Editable Produce uses the frozen typed spline, including the fit fields.
+        offset.asOffsetCurve = true;
+        LC_OffsetBatchPreparation editable{offset, snapshot->sources(), false, {}};
+        REQUIRE_FALSE(editable.advance(batch));
+        const auto typedProduce = editable.request({72, 73, 79, 83});
+        REQUIRE(typedProduce);
+        const auto packet = req::encode(*typedProduce);
+        REQUIRE(packet);
+        const auto replay = req::decode(*packet);
+        REQUIRE(replay);
+        const auto& value = std::get<req::Produce>(replay->operation).source;
+        REQUIRE(std::holds_alternative<LC_OffsetSourceGeometry>(value));
+        CHECK(req::Values::encodeSourceGeometry(std::get<LC_OffsetSourceGeometry>(value)) == baseline);
+
         // Typed source requests retain the four fit fields but still cannot
         // distinguish stale binding from a current object with the same data.
         const req::Request typedRequest{{71,73,79,83},

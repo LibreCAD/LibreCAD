@@ -131,8 +131,6 @@ public:
     void processEnterKey() const;
     void commandEvent(RS_CommandEvent *e) const;
     void keyPressEvent(QKeyEvent *event) override;
-    void enableCoordinateInput() const;
-    void disableCoordinateInput() const;
     void zoomAuto(bool axis=true) const;
 
     virtual void updateGridStatusWidget(QString) = 0;

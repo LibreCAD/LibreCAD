@@ -23,21 +23,24 @@
 // action: the source pre-selected, a fixed distance, one click at the pick,
 // Keep Originals off as the matrix was measured. Each row checks the outcome,
 // what was committed, the command line, and that the hover preview showed the
-// same (or said why nothing is shown). Rows that refuse a polyline pin the
-// interim safety net and change when polylines are offset by the engine.
+// same (or said why nothing is shown).
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <functional>
 #include <memory>
 #include <vector>
 
 #include <QStringList>
+#include <QTemporaryDir>
 
 #include "lc_action_modify_offset.h"
 #include "lc_offsetcurveactiontestsupport.h"
 #include "lc_actiontestsupport.h"
+#include "lc_offsetfiletestsupport.h"
 #include "lc_cursoroverlayinfo.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
@@ -82,6 +85,7 @@ public:
 struct Shape {
     RS2::EntityType type;
     std::vector<RS_Vector> points;
+    std::uint64_t spline = 0;
 };
 
 Shape shapeOf(const RS_Entity& e) {
@@ -97,6 +101,8 @@ Shape shapeOf(const RS_Entity& e) {
     }
     else {
         shape.points = {e.getStartpoint(), e.getEndpoint(), e.getMin(), e.getMax()};
+        if (e.rtti() == RS2::EntitySpline)
+            shape.spline = RS_Spline::geometryFingerprint(static_cast<const RS_Spline&>(e).getData());
     }
     return shape;
 }
@@ -106,7 +112,7 @@ bool sameShapes(const std::vector<Shape>& a, const std::vector<Shape>& b) {
         return false;
     }
     for (std::size_t i = 0; i < a.size(); ++i) {
-        if (a[i].type != b[i].type || a[i].points.size() != b[i].points.size()) {
+        if (a[i].type != b[i].type || a[i].spline != b[i].spline || a[i].points.size() != b[i].points.size()) {
             return false;
         }
         for (std::size_t k = 0; k < a[i].points.size(); ++k) {
@@ -217,7 +223,8 @@ SourceMaker ellipse(const double from, const double to) {
 }
 
 const QString kNothingLeft = QStringLiteral("nothing is left at this distance");
-const QString kNotTrimmed = QStringLiteral("its offset would cross itself, which polylines do not support yet");
+const QString kTopology = QStringLiteral("the offset touches itself where it cannot be trimmed reliably");
+const QString kInvalid = QStringLiteral("it cannot be offset");
 
 QString refusal(const QString& reason) {
     return QStringLiteral("1 of 1 selected entities could not be offset: ") + reason;
@@ -260,15 +267,21 @@ struct MatrixFixture {
 
     ~MatrixFixture() {
         m_action.reset();
+        LC_SET_ONE("Appearance", "MaxPreview", 100);
     }
 
     MatrixFixture(const MatrixFixture&) = delete;
     MatrixFixture& operator=(const MatrixFixture&) = delete;
 
-    Run run(const RS_Vector& pick, const double distance, const int copies = 1, const bool keepOriginals = false) {
+    Run run(const RS_Vector& pick, const double distance, const int copies = 1, const bool keepOriginals = false,
+            LC_OffsetMode mode = LC_OffsetMode::Curve, LC_CurveFillRule fill = LC_CurveFillRule::NonZero,
+            LC_OffsetJoin join = LC_OffsetJoin::Miter) {
         Run result;
         // the outcome, from a request the tool would make, not applied
         RS_OffsetData data;
+        data.mode = mode;
+        data.fillRule = fill;
+        data.join = join;
         data.coord = pick;
         data.distance = distance;
         data.keepOriginals = keepOriginals;
@@ -286,6 +299,9 @@ struct MatrixFixture {
         }
 
         m_action = std::make_unique<MatrixProbe>(&m_context);
+        m_action->setOffsetMode(mode);
+        m_action->setFillRule(fill);
+        m_action->setOffsetJoin(join);
         m_action->setDistanceFixed(true);
         m_action->setDistance(distance);
         m_action->setKeepOriginals(keepOriginals);
@@ -305,6 +321,9 @@ struct MatrixFixture {
             result.preview.push_back(shapeOf(*e));
         }
         result.previewInfo = m_action->m_infoCursorOverlayData->getZone2();
+        CHECK(m_graphic.count() == 1);
+        CHECK_FALSE(m_source->isDeleted());
+        CHECK(m_context.messages.isEmpty());
 
         // the click, which triggers at a fixed distance
         const LC_MouseEvent click = eventAt(pick.x, pick.y);
@@ -351,6 +370,73 @@ const RS_Polyline& madePolyline(const Run& run, const bool keepOriginals = false
     return static_cast<const RS_Polyline&>(made);
 }
 
+void checkSplit(const Run& run, RS2::EntityType type, bool kept = false) {
+    REQUIRE(run.outcome.complete());
+    CHECK(run.outcome.copiesMade == 1);
+    CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{2});
+    CHECK(run.sourceKept == kept);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.made.size() == 2);
+    for (const auto* root : run.made) {
+        REQUIRE(root->rtti() == type);
+        if (type == RS2::EntityPolyline) {
+            const auto* ring = static_cast<const RS_Polyline*>(root);
+            REQUIRE(ring->isClosed());
+            REQUIRE(ring->last());
+            CHECK(ring->last()->getStartpoint().distanceTo(ring->getEndpoint()) < 1e-7);
+            CHECK(ring->last()->getEndpoint().distanceTo(ring->getStartpoint()) < 1e-7);
+        } else {
+            CHECK(root->getStartpoint().distanceTo(root->getEndpoint()) < 1e-7);
+        }
+    }
+    auto* left = run.made.front();
+    auto* right = run.made.back();
+    if (left->getMin().x > right->getMin().x) std::swap(left, right);
+    CHECK(left->getMin().x < 2);
+    CHECK(left->getMax().x > 2);
+    CHECK(left->getMax().x < 6);
+    CHECK(right->getMin().x > 6);
+    CHECK(right->getMin().x < 10);
+    CHECK(right->getMax().x > 10);
+}
+
+// Each ordinary root must reopen exactly once, independent of the file's entity order.
+void checkAreaDrawing(RS_Graphic& drawing, const Run& run) {
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    for (const auto& lane : lc::test::drawingLanes) {
+        CAPTURE(lane.extension);
+        const auto path = std::filesystem::path(dir.filePath(QString::fromLatin1(lane.extension)).toStdString());
+        REQUIRE(lc::test::exportDrawing(drawing, path, lane.format));
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, lane.format));
+        std::vector<const RS_Entity*> unmatched(run.made.begin(), run.made.end());
+        if (run.sourceKept) unmatched.push_back(run.outcome.source);
+        for (const auto* entity : reopened) {
+            if (entity->isDeleted()) continue;
+            const auto match = std::find_if(unmatched.begin(), unmatched.end(), [&](const auto* original) {
+                if (entity->rtti() != original->rtti()) return false;
+                if (entity->rtti() == RS2::EntityCircle)
+                    return entity->getCenter().distanceTo(original->getCenter()) < 1e-8 &&
+                           std::abs(entity->getRadius() - original->getRadius()) < 1e-8;
+                // Display tessellation can change on reload. Compare the defining cubic instead.
+                if (entity->rtti() != RS2::EntitySpline) return false;
+                const auto& a = static_cast<const RS_Spline*>(entity)->getData();
+                const auto& b = static_cast<const RS_Spline*>(original)->getData();
+                return a.degree == b.degree && a.knotslist == b.knotslist && a.weights == b.weights &&
+                       std::equal(a.controlPoints.begin(), a.controlPoints.end(),
+                                  b.controlPoints.begin(), b.controlPoints.end(),
+                                  [](const auto& u, const auto& v) { return u.distanceTo(v) < 1e-8; });
+            });
+            REQUIRE(match != unmatched.end());
+            if (entity->rtti() == RS2::EntitySpline)
+                CHECK(entity->getStartpoint().distanceTo(entity->getEndpoint()) < 1e-7);
+            unmatched.erase(match);
+        }
+        CHECK(unmatched.empty());
+    }
+}
+
 // exact values of the matrix's rounded ones
 const double kRoot5 = std::sqrt(5.0);
 
@@ -373,14 +459,12 @@ TEST_CASE("Matrix: refused and vanished polylines keep their source", "[offset][
     const std::vector<Row> rows{
         {"M-P1 at 2", rectangle(), {5, 1.5}, 2.0, vanished, kNothingLeft},
         {"M-P1 at 3", rectangle(), {5, 1.5}, 3.0, vanished, kNothingLeft},
-        {"M-P2 at 0.5", openU(), {0.5, 2.5}, 0.5, refused, kNotTrimmed},
+        {"M-P2 at 0.5", openU(), {0.5, 2.5}, 0.5, refused, kTopology},
         {"M-P2 at 0.6", openU(), {0.5, 2.5}, 0.6, vanished, kNothingLeft},
-        {"M-P5 at 2", semicircleU(), {4.5, 2}, 2.0, refused, kNotTrimmed},
+        {"M-P5 at 2", semicircleU(), {4.5, 2}, 2.0, refused, kTopology},
         {"M-P5 at 3", semicircleU(), {4.5, 2}, 3.0, vanished, kNothingLeft},
-        {"M-P6 at 0.6", dumbbell(), {1, 2}, 0.6, refused, kNotTrimmed},
-        {"M-P7", polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true), {9, 5}, 1.0, refused, kNotTrimmed},
-        {"M-P8", polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false), {4, 1}, 1.0, refused, kNotTrimmed},
-        {"M-P9c", zigzag(), {3, 1}, 1.2, refused, kNotTrimmed},
+        {"M-P7", polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true), {9, 5}, 1.0, refused, kInvalid},
+        {"M-P8", polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false), {4, 1}, 1.0, refused, kInvalid},
         {"M-P11 at 2", twoArcCircle(), {2, 0.5}, 2.0, vanished, kNothingLeft},
     };
     for (const Row& row : rows) {
@@ -404,10 +488,10 @@ TEST_CASE("Matrix M-P1: the 10 x 4 rectangle", "[offset][matrix]") {
         CHECK(runsThrough(madePolyline(f.run({5, 1.5}, 1.0, 1, true), true), {{1, 1}, {9, 1}, {9, 3}, {1, 3}}));
     }
     SECTION("shrunk to a sliver or past its size") {
-        // 1.9999999 made a legitimate sliver 2e-7 wide: it is within the band
-        // every exact offset vanishes in, a deliberate change; 2 a zero-area
-        // loop, 2.0000001 an inverted sliver, 3 an inverted 4 x 2 rectangle
-        for (const double d : {1.9999999, 2.0, 2.0000001, 3.0}) {
+        // The long, positive-width sliver is unresolved, not empty.
+        MatrixFixture thin(rectangle());
+        checkNothingMade(thin.run({5, 1.5}, 1.9999999), LC_OffsetSourceStatus::OffsetFailed, kTopology);
+        for (const double d : {2.0, 2.0000001, 3.0}) {
             INFO("d = " << d);
             MatrixFixture f(rectangle());
             checkNothingMade(f.run({5, 1.5}, d), LC_OffsetSourceStatus::Vanished, kNothingLeft);
@@ -436,8 +520,8 @@ TEST_CASE("Matrix M-P2: the open U", "[offset][matrix]") {
     SECTION("at 0.5 its bottom has no length") {
         MatrixFixture f(openU());
         const Run run = f.run({0.5, 2.5}, 0.5);
-        checkNothingMade(run, LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
-        CHECK(run.outcome.detail == LC_OffsetFailureDetail::PolylineNotTrimmed);
+        checkNothingMade(run, LC_OffsetSourceStatus::OffsetFailed, kTopology);
+        CHECK(run.outcome.engineStatus == LC_CurveOffsetStatus::AmbiguousTopology);
     }
     SECTION("at 0.6 its arms swap") {
         MatrixFixture f(openU());
@@ -467,6 +551,16 @@ TEST_CASE("Matrix M-P3, M-P4, M-P10: corners that need no trimming", "[offset][m
         CHECK(runsThrough(madePolyline(three.run({5, 5}, 3.0)),
                           {{6 / kRoot5, -3 / kRoot5}, {5, 10 - 3 * kRoot5}, {10 - 6 / kRoot5, -3 / kRoot5}}));
     }
+    SECTION("Round keeps the exposed quarter circle at the origin") {
+        MatrixFixture f(l);
+        const auto& path = madePolyline(f.run({-1, -1}, 1, 1, false, LC_OffsetMode::Curve,
+                                              LC_CurveFillRule::NonZero, LC_OffsetJoin::Round));
+        REQUIRE(path.count() == 3);
+        const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(1));
+        REQUIRE(arc);
+        CHECK(arc->getCenter().distanceTo({0, 0}) < 1e-8);
+        CHECK(std::abs(arc->getRadius() - 1) < 1e-8);
+    }
     SECTION("M-P10: a square grown by 1") {
         MatrixFixture f(polyline({{0, 0}, {10, 0}, {10, 10}, {0, 10}}, true));
         const RS_Polyline& offset = madePolyline(f.run({-0.5, 5}, 1.0));
@@ -492,11 +586,11 @@ TEST_CASE("Matrix M-P5: the semicircle U", "[offset][matrix]") {
     }
     SECTION("at 2 its arc would wrap to the whole circle") {
         MatrixFixture f(semicircleU());
-        checkNothingMade(f.run({4.5, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        checkNothingMade(f.run({4.5, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kTopology);
     }
     SECTION("M-P5c: picked at the arc's centre") {
         MatrixFixture f(semicircleU());
-        checkNothingMade(f.run({4, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        checkNothingMade(f.run({4, 2}, 2.0), LC_OffsetSourceStatus::OffsetFailed, kTopology);
     }
     SECTION("at 3 nothing is left") {
         MatrixFixture f(semicircleU());
@@ -505,6 +599,126 @@ TEST_CASE("Matrix M-P5: the semicircle U", "[offset][matrix]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Area publishes each dumbbell contour once", "[offset][matrix][area][lc-offsetcurve][creation-worker]") {
+    MatrixFixture f(dumbbell());
+    SECTION("one distance, two independent drawing entities") {
+        const auto run = f.run({1, 2}, .6, 1, false, LC_OffsetMode::Area);
+        checkSplit(run, RS2::EntitySpline);
+        CHECK(run.messages == QStringList{"Area created 2 contours"});
+        checkAreaDrawing(f.m_graphic, run);
+    }
+    SECTION("two distances, three contours") {
+        const auto run = f.run({1, 2}, .3, 2, true, LC_OffsetMode::Area, LC_CurveFillRule::EvenOdd);
+        CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{1, 2});
+        CHECK(run.messages == QStringList{"Area created 3 contours"});
+        CHECK(run.sourceKept);
+        CHECK(run.made.size() == 3);
+        CHECK(sameShapes(run.preview, run.madeShapes));
+    }
+    SECTION("singular second distance keeps both the source and the first contour") {
+        const auto run = f.run({1, 2}, .25, 2, false, LC_OffsetMode::Area);
+        CHECK(run.outcome.stoppedBy == LC_OffsetSourceStatus::OffsetFailed);
+        CHECK(run.sourceKept);
+        CHECK(run.made.size() == 1);
+        REQUIRE(run.messages.size() == 1);
+        CHECK(run.messages.front().startsWith("Only 1 of 2"));
+    }
+}
+
+TEST_CASE("Area on each closed family publishes ordinary geometry in one undo cycle",
+          "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    SourceMaker make;
+    bool circle = false;
+    double weight = 1.;
+    SECTION("disk") {
+        circle = true;
+        make = [](auto* parent) { return new RS_Circle(parent, RS_CircleData{{0, 0}, 2}); };
+    }
+    SECTION("full ellipse") { make = ellipse(0, 0); }
+    SECTION("closed cubic") {
+        weight = GENERATE(1., .875);
+        make = [weight](auto* parent) {
+            auto* spline = new RS_Spline(parent, RS_SplineData(3, false));
+            for (int i = 0; i < 8; ++i) spline->addControlPoint(RS_Vector{10, 0}.rotated(i * M_PI_4));
+            spline->setClosed(true);
+            spline->setWeight(4, weight);
+            return spline;
+        };
+    }
+    SECTION("closed fit points") {
+        make = [](auto* parent) {
+            LC_SplinePointsData fit{true, false};
+            fit.splinePoints = {{-4, 0}, {0, 3}, {4, 0}, {0, -3}};
+            return new LC_SplinePoints(parent, fit);
+        };
+    }
+    for (bool grow : {false, true}) {
+        CAPTURE(grow, weight);
+        MatrixFixture f(make);
+        const auto run = f.run(grow ? RS_Vector{20, 0} : RS_Vector{0, 0}, .25, 1, false, LC_OffsetMode::Area);
+        const auto& entity = checkMade(run);
+        CHECK(entity.rtti() == (circle ? RS2::EntityCircle : RS2::EntitySpline));
+        if (circle) CHECK(entity.getRadius() == (grow ? 2.25 : 1.75));
+        else CHECK(entity.getStartpoint().distanceTo(entity.getEndpoint()) < 1e-7);
+        CHECK((entity.getMax().x > f.m_source->getMax().x) == grow);
+        REQUIRE(f.m_graphic.undo());
+        CHECK_FALSE(f.m_source->isDeleted());
+        CHECK(entity.isDeleted());
+        REQUIRE(f.m_graphic.redo());
+        CHECK(f.m_source->isDeleted());
+        CHECK_FALSE(entity.isDeleted());
+        checkAreaDrawing(f.m_graphic, run);
+    }
+}
+
+TEST_CASE("Area keeps the source circle when a later copy collapses",
+          "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    MatrixFixture f([](auto* parent) { return new RS_Circle(parent, RS_CircleData{{3, 4}, 2}); });
+    const auto run = f.run({3, 4}, 1., 3, false, LC_OffsetMode::Area);
+    REQUIRE(run.outcome.succeeded());
+    CHECK(run.outcome.stoppedBy == LC_OffsetSourceStatus::Vanished);
+    CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{1});
+    CHECK(run.sourceKept);
+    REQUIRE(run.made.size() == 1);
+    auto* circle = run.made.front();
+    REQUIRE(circle->rtti() == RS2::EntityCircle);
+    CHECK(circle->getCenter() == f.m_source->getCenter());
+    CHECK(circle->getRadius() == 1.);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.messages.size() == 1);
+    CHECK(run.messages.front().contains("Only 1 of 3 copies fit"));
+    REQUIRE(f.m_graphic.undo());
+    CHECK(circle->isDeleted());
+    CHECK_FALSE(f.m_source->isDeleted());
+    REQUIRE(f.m_graphic.redo());
+    CHECK_FALSE(circle->isDeleted());
+    CHECK_FALSE(f.m_source->isDeleted());
+    checkAreaDrawing(f.m_graphic, run);
+}
+
+TEST_CASE("Area fill reaches a twice-wound spline through Modify", "[offset][matrix][area][closed][lc-offsetcurve][creation-worker]") {
+    const SourceMaker limacon = [](auto* parent) {
+        auto* spline = new RS_Spline(parent, RS_SplineData(3, false));
+        for (int k = 0; k < 16; ++k) {
+            const double angle = k * M_PI / 8;
+            const double r = 10 + 22 * std::cos(angle);
+            spline->addControlPoint({r * std::cos(angle), r * std::sin(angle)});
+        }
+        spline->setClosed(true);
+        return spline;
+    };
+    for (const auto rule : {LC_CurveFillRule::NonZero, LC_CurveFillRule::EvenOdd}) {
+        MatrixFixture f(limacon);
+        const auto run = f.run({50, 0}, 1, 1, false, LC_OffsetMode::Area, rule);
+        const std::size_t contours = rule == LC_CurveFillRule::EvenOdd ? 2 : 1;
+        REQUIRE(run.outcome.complete());
+        CHECK(run.outcome.copyOutputCounts == std::vector<std::size_t>{contours});
+        CHECK(sameShapes(run.preview, run.madeShapes));
+        REQUIRE(run.made.size() == contours);
+        checkAreaDrawing(f.m_graphic, run);
+    }
+}
+
 TEST_CASE("Matrix M-P6: the dumbbell", "[offset][matrix]") {
     const std::vector<RS_Vector> ring{{0.4, 0.4},  {3.6, 0.4},  {3.6, 1.9}, {8.4, 1.9}, {8.4, 0.4}, {11.6, 0.4},
                                       {11.6, 3.6}, {8.4, 3.6}, {8.4, 2.1}, {3.6, 2.1}, {3.6, 3.6}, {0.4, 3.6}};
@@ -520,34 +734,63 @@ TEST_CASE("Matrix M-P6: the dumbbell", "[offset][matrix]") {
     }
     SECTION("shrunk by 0.6: the neck's offsets cross") {
         MatrixFixture f(dumbbell());
-        checkNothingMade(f.run({1, 2}, 0.6), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        const auto split = f.run({1, 2}, .6);
+        checkSplit(split, RS2::EntityPolyline);
+        CHECK(split.messages.isEmpty());
     }
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P7: the bow tie", "[offset][matrix]") {
-    // its offset crosses the source: refused until polylines are trimmed
     MatrixFixture f(polyline({{0, 0}, {10, 10}, {10, 0}, {0, 10}}, true));
-    checkNothingMade(f.run({9, 5}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+    checkNothingMade(f.run({9, 5}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kInvalid);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P8: a repeated vertex", "[offset][matrix]") {
-    // two gaps and a segment of no length: refused until polylines are trimmed
     MatrixFixture f(polyline({{0, 0}, {5, 0}, {5, 0}, {5, 5}}, false));
-    checkNothingMade(f.run({4, 1}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+    checkNothingMade(f.run({4, 1}, 1.0), LC_OffsetSourceStatus::OffsetFailed, kInvalid);
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+TEST_CASE("Miter keeps short straight supports until they collapse",
+          "[offset][matrix][join][3500][curve-offset][action][preview]") {
+    const bool reverse = GENERATE(false, true);
+    std::vector<Vertex> points{{0, 0}, {50, 20}, {90, 0}, {110, 10}, {120, 0}, {130, 40}};
+    if (reverse) std::reverse(points.begin(), points.end());
+    MatrixFixture f(polyline(points, false));
+    const double distance = std::hypot(17.5, 20.25);
+    const auto run = f.run({103.5, -3.5}, distance, 4, true);
+    REQUIRE(run.outcome.complete());
+    CHECK(run.sourceKept);
+    CHECK(sameShapes(run.preview, run.madeShapes));
+    REQUIRE(run.made.size() == 4);
+    for (std::size_t i = 0; i < run.made.size(); ++i) {
+        CAPTURE(i, reverse);
+        const auto* path = dynamic_cast<const RS_Polyline*>(run.made[i]);
+        REQUIRE(path);
+        CHECK_FALSE(path->isClosed());
+        REQUIRE(path->count() == (i == 3 ? 4 : 5));
+        for (const auto* child : *path) CHECK(child->rtti() == RS2::EntityLine);
+        // Intersect the lines of slope -1/2 and +1/2. On copy four the
+        // latter would run backwards, so intersect with slope -1 instead.
+        const double d = distance * (i + 1);
+        const double x = i == 3 ? 150.0 - d * (2 * std::sqrt(2.) - kRoot5) : 90.0;
+        const RS_Vector joint{x, 45.0 - 0.5 * (x + d * kRoot5)};
+        auto vertices = verticesOf(*path);
+        if (reverse) std::reverse(vertices.begin(), vertices.end());
+        CHECK(vertices[2].distanceTo(joint) < 1e-6);
+    }
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 TEST_CASE("Matrix M-P9: the zigzag", "[offset][matrix]") {
     const double s = 0.8 / kRoot5;
     const double m = 0.8 * kRoot5;
-    SECTION("M-P9a: picked below between two teeth, offset above: not fixed yet") {
-        // a tie between two segments; the engine's wedge rule settles it once
-        // polylines are offset by it
+    SECTION("M-P9a: both nearest teeth agree on the lower side") {
         MatrixFixture f(zigzag());
         CHECK(runsThrough(madePolyline(f.run({3, -0.5}, 0.8)),
-                          {{-2 * s, s}, {1, 2 + m}, {2, m}, {3, 2 + m}, {4, m}, {5, 2 + m}, {6 + 2 * s, s}}));
+                          {{2 * s, -s}, {1, 2 - m}, {2, -m}, {3, 2 - m}, {4, -m}, {5, 2 - m}, {6 - 2 * s, -s}}));
     }
     SECTION("M-P9b: picked under a peak") {
         MatrixFixture f(zigzag());
@@ -558,9 +801,18 @@ TEST_CASE("Matrix M-P9: the zigzag", "[offset][matrix]") {
         MatrixFixture f(zigzag());
         CHECK(madePolyline(f.run({3, 1}, 0.8, 1, true), true).count() == 6);
     }
-    SECTION("M-P9c: its end stubs run backwards") {
+    SECTION("M-P9c: the inverted stubs are trimmed back to two clipped arcs") {
         MatrixFixture f(zigzag());
-        checkNothingMade(f.run({3, 1}, 1.2), LC_OffsetSourceStatus::OffsetFailed, kNotTrimmed);
+        const auto& path = madePolyline(f.run({3, 1}, 1.2));
+        const double y = -std::sqrt(1.2 * 1.2 - 1);
+        CHECK(runsThrough(path, {{1, y}, {3, y}, {5, y}}));
+        REQUIRE(path.count() == 2);
+        for (int i = 0; i < 2; ++i) {
+            const auto* arc = dynamic_cast<const RS_Arc*>(path.entityAt(i));
+            REQUIRE(arc);
+            CHECK(arc->getCenter().distanceTo({2. + 2. * i, 0}) < 1e-7);
+            CHECK(std::abs(arc->getRadius() - 1.2) < 1e-7);
+        }
     }
 }
 

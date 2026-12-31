@@ -2,6 +2,7 @@
 // RS_FilterDXFRW's import of inserts, tables, text, dimensions, leaders, hatches and images.
 
 #include "lc_filterdxfrwdetail.h"
+#include "lc_loopclassifier.h"
 
 using namespace LC_FilterDxfrwDetail;
 
@@ -1362,16 +1363,86 @@ void RS_FilterDXFRW::snapSplineEdgeEndpoints(RS_EntityContainer *hatchLoop) {
   }
 }
 
+namespace {
+/**
+ * Converts the angle of a point on an ellipse, measured from the major axis,
+ * to the ellipse parameter of that point.
+ */
+double ellipseAngleToParameter(double angle, double ratio) {
+  return RS_Math::correctAngle(
+      std::atan2(std::sin(angle), ratio * std::cos(angle)));
+}
+
+// Older LibreCAD writers emitted clockwise angles without negating
+// them. Only change interpretation when it restores the directed joins of
+// the original path. Unordered endpoint matches can select the wrong half.
+void restoreLegacyClockwiseEllipses(RS_EntityContainer &loop) {
+  if (loop.count() < 2)
+    return;
+
+  const auto clockwiseArc = [](RS_Entity *edge) -> RS_Ellipse * {
+    if (edge->rtti() != RS2::EntityEllipse)
+      return nullptr;
+    auto *ellipse = static_cast<RS_Ellipse *>(edge);
+    return ellipse->isEllipticArc() && ellipse->isReversed() ? ellipse : nullptr;
+  };
+  const RS_Vector min = loop.getMin();
+  const RS_Vector max = loop.getMax();
+  const double tolerance = LC_LoopUtils::hatchTolerance(
+      (max - min).magnitude(), std::max({std::abs(min.x), std::abs(min.y),
+                                        std::abs(max.x), std::abs(max.y)}));
+
+  const auto joinsMatch = [&](bool legacy) {
+    RS_Entity *previous = loop.last();
+    auto *left = clockwiseArc(previous);
+    for (RS_Entity *edge : loop) {
+      auto *right = clockwiseArc(edge);
+      if (left || right) {
+        const auto end = legacy && left ? left->getEllipsePoint(-left->getAngle2())
+                                        : previous->getEndpoint();
+        const auto start = legacy && right ? right->getEllipsePoint(-right->getAngle1())
+                                           : edge->getStartpoint();
+        if (!end.valid || !start.valid || end.distanceTo(start) > tolerance)
+          return false;
+      }
+      previous = edge;
+      left = right;
+    }
+    return true;
+  };
+  if (joinsMatch(false) || !joinsMatch(true))
+    return;
+
+  for (RS_Entity *edge : loop) {
+    if (auto *ellipse = clockwiseArc(edge)) {
+      ellipse->setAngle1(RS_Math::correctAngle(-ellipse->getAngle1()));
+      ellipse->setAngle2(RS_Math::correctAngle(-ellipse->getAngle2()));
+    }
+  }
+  loop.calculateBorders();
+}
+} // namespace
+
 /**
  * Implementation of the method which handles hatch entities.
  */
 void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
   RS_DEBUG->print("RS_FilterDXF::addHatch()");
-  const double hatchAngle =
+  double hatchAngle =
       importedHatchAngle(data->angle, m_legacyHatchRadians, data->solid != 0);
+  const QString pattern = QString::fromUtf8(data->name.c_str());
+  std::optional<double> localAngle;
+  if (isMirroredHatch(*data) && !data->solid) {
+    if (!m_legacyHatchRadians && !data->patternLines.empty()) {
+      localAngle = RS_Math::correctAngle(data->patternLines.front().angle -
+                                         hatchAngle);
+    } else {
+      localAngle = fallbackHatchFamilyAngle(pattern);
+    }
+    hatchAngle = mirroredHatchAngle(hatchAngle, *localAngle);
+  }
   const auto hatch = new RS_Hatch(
-      m_currentContainer, RS_HatchData(data->solid, data->scale, hatchAngle,
-                                       QString::fromUtf8(data->name.c_str())));
+      m_currentContainer, RS_HatchData(data->solid, data->scale, hatchAngle, pattern));
   setEntityAttributes(hatch, data);
   // Strip the approximate definition-line tag the writer may have added so
   // a round-trip through LibreCAD never duplicates it: the re-export rebuilds
@@ -1394,18 +1465,36 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         1010, DRW_Coord(0.0, 0.0, data->basePoint.z)));
     payload.push_back(std::make_shared<DRW_Variant>(
         1011, DRW_Coord(data->extPoint.x, data->extPoint.y, data->extPoint.z)));
+    if (localAngle) {
+      // Match the original name on export so changing the pattern does not
+      // reuse a definition from a different pattern.
+      payload.push_back(std::make_shared<DRW_Variant>(1000, data->name));
+      payload.push_back(std::make_shared<DRW_Variant>(1040, *localAngle));
+    }
     appendTypeSidecar(hatch, kHatchExtrusionMarker, std::move(payload));
   }
   m_currentContainer->appendEntity(hatch);
+  addHatchBoundaryLoops(*hatch, *data);
+  RS_DEBUG->print("hatch->update()");
+  if (hatch->validate()) {
+    hatch->update();
+  } else {
+    m_graphic->removeEntity(hatch);
+    RS_DEBUG->print(RS_Debug::D_ERROR, "RS_FilterDXFRW::endEntity(): updating "
+                                       "hatch failed: invalid hatch area");
+  }
+}
 
-  for (size_t i = 0; i < data->looplist.size(); i++) {
-    auto &loop = data->looplist.at(i);
+void RS_FilterDXFRW::addHatchBoundaryLoops(RS_Hatch &hatch,
+                                            const DRW_Hatch &data) {
+  const bool mirrored = isMirroredHatch(data);
+  for (const auto &loop : data.looplist) {
     if ((loop->type & 32) == 32) {
       continue;
     }
-    const auto hatchLoop = new RS_EntityContainer(hatch);
+    const auto hatchLoop = new RS_EntityContainer(&hatch);
     hatchLoop->setLayer(nullptr);
-    hatch->addEntity(hatchLoop);
+    hatch.addEntity(hatchLoop);
 
     if ((loop->type & 2) == 2) { // polyline, convert to lines & arcs
       if (loop->objlist.empty())
@@ -1467,36 +1556,17 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
         }
         case DRW::ELLIPSE: {
           const auto e2 = static_cast<DRW_Ellipse *>(ent.get());
-          double ang1 = e2->staparam;
-          double ang2 = e2->endparam;
-          if (fabs(ang2 - 2. * M_PI) < 1.0e-10 && fabs(ang1) < 1.0e-10) {
-            ang2 = 0.0;
-          } else {
-            // convert angle to parameter
-            ang1 = atan(tan(ang1) / e2->ratio);
-            ang2 = atan(tan(ang2) / e2->ratio);
-            if (ang1 < 0) {
-              // quadrant 2 & 4
-              ang1 += M_PI;
-              if (e2->staparam > M_PI) {
-                // quadrant 4
-                ang1 += M_PI;
-              }
-            } else if (e2->staparam > M_PI) {
-              // 3 quadrant
-              ang1 += M_PI;
-            }
-            if (ang2 < 0) {
-              // quadrant 2 & 4
-              ang2 += M_PI;
-              if (e2->endparam > M_PI) {
-                // quadrant 4
-                ang2 += M_PI;
-              }
-            } else if (e2->endparam > M_PI) {
-              // 3 quadrant
-              ang2 += M_PI;
-            }
+          double ang1 = 0.0;
+          double ang2 = 0.0;
+          // Only coincident directions make a full ellipse. A wrapped
+          // interval can exceed one turn and still describe a partial arc.
+          const double sweep =
+              std::remainder(e2->endparam - e2->staparam, 2. * M_PI);
+          if (std::abs(sweep) > 1.0e-10) {
+            // The angles of a clockwise edge are stored negated, as for arcs.
+            const double sign = e2->isccw ? 1.0 : -1.0;
+            ang1 = ellipseAngleToParameter(sign * e2->staparam, e2->ratio);
+            ang2 = ellipseAngleToParameter(sign * e2->endparam, e2->ratio);
           }
           e = new RS_Ellipse{hatchLoop,
                              {{e2->basePoint.x, e2->basePoint.y},
@@ -1520,21 +1590,16 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
           hatchLoop->addEntity(e);
         }
       }
+      restoreLegacyClockwiseEllipses(*hatchLoop);
       // After all explicit-segment edges are attached, snap spline
       // endpoints to neighboring line endpoints if a tiny float gap
       // is the only thing standing between LoopExtractor and a closed
       // chain. See plan §C.1.
       snapSplineEdgeEndpoints(hatchLoop);
     }
-  }
-
-  RS_DEBUG->print("hatch->update()");
-  if (hatch->validate()) {
-    hatch->update();
-  } else {
-    m_graphic->removeEntity(hatch);
-    RS_DEBUG->print(RS_Debug::D_ERROR, "RS_FilterDXFRW::endEntity(): updating "
-                                       "hatch failed: invalid hatch area");
+    // All edges were read in OCS. Reflect the completed loop only once.
+    if (mirrored)
+      hatchLoop->mirror(RS_Vector(0.0, 0.0), RS_Vector(0.0, 1.0));
   }
 }
 

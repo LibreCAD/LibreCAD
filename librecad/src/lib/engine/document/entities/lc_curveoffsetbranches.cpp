@@ -401,6 +401,9 @@ public:
             breakCusps[0] = true;
         }
         branches.assign(1, LC_OffsetBranch{});
+        // A single restricted region fragment may split again at interior cusps.
+        const auto branchLimit = m_options.mode == LC_CurveOffsetMode::RegionBoundary
+                                   ? m_options.maxArrangementEdges : std::numeric_limits<size_t>::max();
         // what lies between each branch and the next: a cusp, or the join at a break
         std::vector<size_t> after; // a join index, or npos for a cusp
         constexpr size_t cusp = std::numeric_limits<size_t>::max();
@@ -411,6 +414,7 @@ public:
             const double a = breaks[span];
             const double b = breaks[span + 1];
             if (span > 0 && (breakCusps[span] || joins[span].kind != SourceJoin::Kind::Smooth)) {
+                if (branches.size() >= branchLimit) return LC_CurveOffsetStatus::LimitExceeded;
                 after.push_back(joins[span].kind != SourceJoin::Kind::Smooth ? span : cusp);
                 branches.emplace_back();
             }
@@ -427,6 +431,7 @@ public:
                         if (status != LC_CurveOffsetStatus::Ok) {
                             return status;
                         }
+                        if (branches.size() >= branchLimit) return LC_CurveOffsetStatus::LimitExceeded;
                         after.push_back(cusp);
                         branches.emplace_back();
                         from = *next;
@@ -1735,7 +1740,8 @@ private:
                 continue;
             }
 
-            if (m_pieces >= m_budget.maxCubicPieces || m_pieces >= m_budget.maxOutputEntities) {
+            // Charge fitted pieces here. Only materialized chains consume the root budget.
+            if (m_pieces >= m_budget.maxCubicPieces) {
                 return LC_CurveOffsetStatus::LimitExceeded;
             }
             LC_OffsetCubicPiece cubic;

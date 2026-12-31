@@ -39,6 +39,9 @@ workflows:
     '.github/workflows/text-foundations.yml':
         - 'actions/checkout@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
+    '.github/workflows/windows-qmake.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'jurplel/install-qt-action@v4.5.0'
 dependencies:
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'

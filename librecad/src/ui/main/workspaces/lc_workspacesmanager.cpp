@@ -29,11 +29,28 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMessageBox>
+#include <QSignalBlocker>
+#include <QToolBar>
+
+#include <algorithm>
 
 #include "qc_applicationwindow.h"
 #include "rs_debug.h"
 #include "rs_settings.h"
 #include "rs_system.h"
+
+namespace {
+    // The restored window state already holds the visibility of each toolbar. The area action follows it
+    // without emitting toggled(), which would show or hide every toolbar of the area.
+    void syncToolbarAreaAction(const QC_ApplicationWindow& appWin, QAction* action, const Qt::ToolBarArea area) {
+        const auto toolbars = appWin.findChildren<QToolBar*>();
+        const bool anyShown = std::any_of(toolbars.cbegin(), toolbars.cend(), [&appWin, area](const QToolBar* toolbar) {
+            return !toolbar->isHidden() && !toolbar->isFloating() && appWin.toolBarArea(toolbar) == area;
+        });
+        const QSignalBlocker blocker(action);
+        action->setChecked(anyShown);
+    }
+}
 
 LC_WorkspacesManager::LC_WorkspacesManager() = default;
 
@@ -282,10 +299,10 @@ void LC_WorkspacesManager::restoreGeometryAndState(const LC_Workspace &workspace
     appWin.setDockAreaSizes(workspace.dockAreaSizes);
 
     const auto& tbAreas = appWin.getToolbarAreaToggleActions();
-    tbAreas.left->setChecked(workspace.tbAreaLeftActive);
-    tbAreas.right->setChecked(workspace.tbAreaRightActive);
-    tbAreas.bottom->setChecked(workspace.tbAreaBottomActive);
-    tbAreas.top->setChecked(workspace.tbAreaToptActive);
+    syncToolbarAreaAction(appWin, tbAreas.left, Qt::LeftToolBarArea);
+    syncToolbarAreaAction(appWin, tbAreas.right, Qt::RightToolBarArea);
+    syncToolbarAreaAction(appWin, tbAreas.bottom, Qt::BottomToolBarArea);
+    syncToolbarAreaAction(appWin, tbAreas.top, Qt::TopToolBarArea);
     // dockAreas.floating->setChecked(workspace.docAreaFloatingActive);
 
     appWin.rebuildMenuIfNecessary();

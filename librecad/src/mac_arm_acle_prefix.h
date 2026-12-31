@@ -20,7 +20,9 @@
 **
 **********************************************************************/
 
-// Prefix header force-included on macOS builds (see librecad/src/src.pro).
+#pragma once
+
+// Prefix header force-included on macOS builds (see common.pri).
 //
 // Qt6's qyieldcpu.h calls __yield() without including <arm_acle.h>, which
 // breaks compilation on Apple Silicon. Pulling the header in here fixes that,

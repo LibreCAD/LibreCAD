@@ -32,6 +32,7 @@
 #include "lc_entity_property_containerprovider.h"
 #include "lc_entitymetauiutils.h"
 #include "lc_graphicviewport.h"
+#include "lc_offsetcurvepropertyqueue.h"
 #include "lc_properties_sheet.h"
 #include "lc_property_container.h"
 #include "lc_property_double.h"
@@ -794,6 +795,9 @@ void LC_PropertySheetWidget::checkSectionCollapsed(LC_PropertyContainer* result)
 void LC_PropertySheetWidget::onSectionPropertyChanged(const LC_PropertyChangeReason reason) {
     if (reason.testFlag(PropertyChangeReasonStateLocal)) {
         const auto property = qobject_cast<LC_Property*>(sender());
+        if (!property) {
+            return;
+        }
         const QString name = property->getName();
         const bool collapsed = property->isCollapsed();
         markContainerCollapsed(name, collapsed);

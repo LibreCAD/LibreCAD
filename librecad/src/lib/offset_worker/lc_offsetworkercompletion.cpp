@@ -57,32 +57,13 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetWorkerCompletion::nativeSource(const RS
 
     RS_SplineData cache;
     if (!LC_OffsetWorkerSourceCache::combine(result->ordinary, cache)) return {};
-    RS_Spline checked{nullptr, cache};
-    if (!checked.validate() || RS_Spline::geometryFingerprint(checked.getData()) !=
-        RS_Spline::geometryFingerprint(cache)) return {};
-    const auto display = RS_Spline::displayEntityUpperBound(cache);
-    if (!display || *display > makeDefaultOffsetSourceBudget().maxDeepEntities) return {};
-
     auto source = request->definition.source.makeEntity();
     const double magnitude = std::abs(request->definition.signedDistance);
     if (!source || !std::isfinite(magnitude) || magnitude <= RS_TOLERANCE) return {};
     const auto options = LC_OffsetWorkerTolerance::directOptions(request->definition, *source);
     if (!options) return {};
-    const double tolerance = options->tolerance.requestedGeometry;
-
-    std::vector<RS_Vector> grips = cache.controlPoints;
-    RS_Vector midpoint = checked.getMiddlePoint();
-    if (!LC_EllipseOffsetGeometry::isFinite2D(midpoint)) midpoint = cache.controlPoints.front();
-    if (!LC_EllipseOffsetGeometry::isFinite2D(midpoint) ||
-        !std::all_of(grips.begin(), grips.end(), LC_EllipseOffsetGeometry::isFinite2D)) return {};
-    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, cache,
-        request->definition, tolerance, std::move(grips), midpoint,
-        LC_OffsetCurve::ReceivedSourceCache{})};
-    if (!curve->validate() || !curve->hasGeneralizedSourceDefinition() ||
-        RS_Spline::geometryFingerprint(curve->getData()) != RS_Spline::geometryFingerprint(cache)) return {};
-    if (const auto* previous = dynamic_cast<const LC_OffsetCurve*>(&attributes))
-        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail())) return {};
-    return curve;
+    return LC_OffsetCurve::fromSourceCache(attributes, cache, request->definition,
+        options->tolerance.requestedGeometry);
 }
 
 std::unique_ptr<LC_OffsetCurve> LC_OffsetWorkerCompletion::nativeValidatedSource(const RS_Entity& attributes) const {
@@ -93,26 +74,13 @@ std::unique_ptr<LC_OffsetCurve> LC_OffsetWorkerCompletion::nativeValidatedSource
         result->refusal != LC_OffsetCurveRefusal::None || result->engineRuns != 1 ||
         result->engineStatus != LC_CurveOffsetStatus::Ok || result->ordinaryStatus != LC_OffsetWorkerResult::OrdinaryStatus::None ||
         !result->ordinary.empty()) return {};
-    RS_Spline checked{nullptr, request->cache};
-    if (!checked.validate() || RS_Spline::geometryFingerprint(checked.getData()) !=
-        RS_Spline::geometryFingerprint(request->cache)) return {};
     auto source = request->definition.source.makeEntity();
     const double magnitude = std::abs(request->definition.signedDistance);
     if (!source || !std::isfinite(magnitude) || magnitude <= RS_TOLERANCE) return {};
     const auto options = LC_OffsetWorkerTolerance::directOptions(request->definition, *source);
     if (!options) return {};
-    const double tolerance = options->tolerance.requestedGeometry;
-    auto grips = request->cache.controlPoints;
-    RS_Vector midpoint = checked.getMiddlePoint();
-    if (!LC_EllipseOffsetGeometry::isFinite2D(midpoint)) midpoint = request->cache.controlPoints.front();
-    if (!LC_EllipseOffsetGeometry::isFinite2D(midpoint)) return {};
-    std::unique_ptr<LC_OffsetCurve> curve{new LC_OffsetCurve(attributes, request->cache,
-        request->definition, tolerance, std::move(grips), midpoint, LC_OffsetCurve::ReceivedSourceCache{})};
-    if (!curve->validate() || !curve->hasGeneralizedSourceDefinition() ||
-        RS_Spline::geometryFingerprint(curve->getData()) != RS_Spline::geometryFingerprint(request->cache)) return {};
-    if (const auto* previous = dynamic_cast<const LC_OffsetCurve*>(&attributes))
-        if (!curve->setOwnedExtensions(previous->unknownOwnedFlags(), previous->unknownOwnedTail())) return {};
-    return curve;
+    return LC_OffsetCurve::fromSourceCache(attributes, request->cache, request->definition,
+        options->tolerance.requestedGeometry);
 }
 
 std::optional<std::vector<std::unique_ptr<RS_Entity>>>
@@ -191,6 +159,7 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
     out.rebases = result->rebases;
     if (s.status != LC_OffsetSourceStatus::Succeeded) return prepared;
 
+    const bool area = input->mode == LC_OffsetMode::Area;
     const bool copyMetadata = input->asOffsetCurve && !input->preview &&
         (input->source.index() == 0 || input->context.nativeSource);
     LC_OffsetCurveXData::ParseResult foreign;
@@ -217,7 +186,10 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
             const auto* native = std::get_if<LC_OffsetWorkerResult::Curve>(&value);
             const auto& cache = native ? native->cache : std::get<RS_SplineData>(value);
             const auto display = RS_Spline::displayEntityUpperBound(cache);
-            if (!display || *display > deepCap - deep) return std::nullopt;
+            // The display bound is the global spline ceiling, not the number
+            // of leaves in an Area contour. Charge each bounded scratch spline
+            // by its actual display before constructing the next one.
+            if (!display || (!area && *display > deepCap - deep)) return std::nullopt;
             if (native) {
                 // Only this joined, request-bound completion can use ReceivedCache.
                 entity.reset(new LC_OffsetCurve(attributes, cache, native->definition,
@@ -227,6 +199,7 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
             const auto& spline = static_cast<const RS_Spline&>(*entity);
             if (!spline.validate() || RS_Spline::geometryFingerprint(spline.getData()) !=
                 RS_Spline::geometryFingerprint(cache)) return std::nullopt;
+            if (area && (!spline.count() || spline.count() > *display)) return std::nullopt;
             if (native && !static_cast<const LC_OffsetCurve&>(*entity).hasEditableDefinition()) return std::nullopt;
         }
         if (copyMetadata) {
@@ -243,6 +216,14 @@ LC_OffsetWorkerCompletion::produced(const RS_Entity& attributes) const {
         if (cost.status != LC_OffsetTreeStatus::Ok) return std::nullopt;
         deep += cost.deepEntities;
         prepared.entities.push_back(std::move(entity));
+    }
+    if (area || input->producesPolylines()) {
+        // A shared child between two contours escapes per-root accounting.
+        std::vector<const RS_Entity*> roots;
+        roots.reserve(prepared.entities.size());
+        for (const auto& root : prepared.entities) roots.push_back(root.get());
+        const auto all = measureOffsetOutput(roots, deepCap);
+        if (all.status != LC_OffsetTreeStatus::Ok || all.deepEntities != s.usage.deepEntities) return std::nullopt;
     }
     out.usage.deepEntities = deep;
     return prepared;

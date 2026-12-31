@@ -256,6 +256,7 @@ LC_PropertiesEditingWidgetOffsetCurve::LC_PropertiesEditingWidgetOffsetCurve(QWi
             next.cacheReversed = current.cacheReversed;
         }
         next.source = *geometry;
+        if (!next.source.supportsTrimmedOffset()) next.trimmed = false;
         applySourceDefinition(next, witness);
     });
     connect(ui->cbSourceType, qOverload<int>(&QComboBox::currentIndexChanged), this,
@@ -1004,7 +1005,7 @@ void LC_PropertiesEditingWidgetOffsetCurve::processSourceHighlightScanSlice() {
             m_watchMutationRevision == m_scanMutationRevision &&
             document->entityListRevision() == m_scanEntityListRevision &&
             document->undoStateEpoch() == m_scanUndoEpoch &&
-            document->getEntityList().size() == m_scanEntityCount;
+            document->getEntityList().size() == qsizetype(m_scanEntityCount);
     };
     if (!snapshotMatches()) {
         if (!document || !m_sourceHighlightVisible) clearSourceWatch();
@@ -1082,7 +1083,7 @@ void LC_PropertiesEditingWidgetOffsetCurve::completeSourceHighlightScan() {
         m_watchMutationRevision != m_scanMutationRevision ||
         document->entityListRevision() != m_scanEntityListRevision ||
         document->undoStateEpoch() != m_scanUndoEpoch ||
-        document->getEntityList().size() != m_scanEntityCount) {
+        document->getEntityList().size() != qsizetype(m_scanEntityCount)) {
         if (!document || !m_sourceHighlightVisible) clearSourceWatch();
         else if (document != m_scanDocument) refreshSourceHighlight(false);
         else beginSourceHighlightScan(true);

@@ -52,6 +52,7 @@
 #include "lc_settingguard.h"
 #include "rs_arc.h"
 #include "rs_actiondefault.h"
+#include "rs_actioninfoangle.h"
 #include "rs_block.h"
 #include "rs_circle.h"
 #include "rs_constructionline.h"
@@ -59,6 +60,7 @@
 #include "rs_ellipse.h"
 #include "rs_grid.h"
 #include "rs_hatch.h"
+#include "rs_image.h"
 #include "rs_information.h"
 #include "rs_insert.h"
 #include "rs_layer.h"
@@ -95,6 +97,8 @@ public:
     using RS_Snapper::getSnapRange;
     using RS_Snapper::m_keyEntity;
     using RS_Snapper::m_snapMode;
+    using RS_Snapper::m_snapDistance;
+    using RS_Snapper::snapDist;
 
     RS_Vector onEntity(const RS_Vector& coord) {
         RS_Entity* entity = nullptr;
@@ -149,6 +153,21 @@ protected:
 
 private:
     std::shared_ptr<GeometryCalls> m_calls;
+};
+
+class AngleProbe final : public RS_ActionInfoAngle {
+public:
+    using RS_ActionInfoAngle::RS_ActionInfoAngle;
+    using RS_ActionInfoAngle::SetEntity1;
+    using RS_ActionInfoAngle::SetEntity2;
+
+    void back() { onMouseRightButtonRelease(getStatus(), nullptr); }
+
+    void pick(double x, double y, bool control = false) {
+        auto event = eventAt(x, y);
+        event.isControl = control;
+        onMouseLeftButtonRelease(getStatus(), &event);
+    }
 };
 
 class RoundProbe final : public LC_ActionModifyRound {
@@ -1037,6 +1056,104 @@ TEST_CASE("an untyped catch at ResolveAllButTextImage passes over text to the en
     CHECK(f.m_action->catchEntity(RS_Vector{5.0, 0.5}, RS2::ResolveAllButTextImage) == line);
 }
 
+RS_Image* addImage(RS_EntityContainer& container, const RS_Vector& corner) {
+    // 100 x 100, without an image file
+    auto* image = new RS_Image(&container, RS_ImageData(0, corner, {1.0, 0.0}, {0.0, 1.0}, {100.0, 100.0}, QString(), 50, 50, 0));
+    container.addEntity(image);
+    return image;
+}
+
+// Issues #1259 and #906: every point inside an image is on the image, which made it nearer than any
+// line traced over it unless the cursor was exactly on the line.
+TEST_CASE("entities over an image are caught and snapped to before the image", "[snap][catch][image]") {
+    ActionFixture<SnapperProbe> f;
+    const lc::test::SettingGuard draftMode{RS_SETTINGS, "Appearance", "DraftMode"};
+    draftMode.set(false);
+    // the view shows one unit per pixel
+    RS_Image* image = addImage(f.m_graphic, {0.0, 0.0});
+    RS_Line* line = addLine(f.m_graphic, {10.0, 50.0}, {90.0, 50.0});
+    const RS_Vector nearLine{30.0, 52.0};
+    const RS_Vector farFromLine{30.0, 85.0};
+    const RS_Vector nearEdge{99.0, 85.0};
+    REQUIRE(f.m_action->getSnapRange() > 2.0);
+    REQUIRE(f.m_action->getSnapRange() < 35.0);
+
+    for (const RS2::ResolveLevel level : {RS2::ResolveNone, RS2::ResolveAll}) {
+        CAPTURE(level);
+        CHECK(f.m_action->catchEntity(nearLine, level) == line);
+        CHECK(f.m_action->catchEntity(farFromLine, level) == image);
+        CHECK(f.m_action->catchEntity(nearEdge, level) == image);
+        CHECK(f.m_action->catchEntity(RS_Vector{200.0, 200.0}, level) == nullptr);
+    }
+    const EntityTypeList types{RS2::EntityLine, RS2::EntityImage};
+    CHECK(f.m_action->catchEntity(nearLine, types) == line);
+    CHECK(f.m_action->catchEntity(farFromLine, types) == image);
+    CHECK(f.m_action->catchEntity(nearLine, RS2::EntityImage) == image);
+
+    for (const bool freeSnap : {true, false}) {
+        CAPTURE(freeSnap);
+        f.m_action->m_snapMode.snapFree = freeSnap;
+        CHECK(f.m_action->onEntity(nearLine).distanceTo(RS_Vector{30.0, 50.0}) == Catch::Approx(0.0).margin(1e-9));
+        CHECK(f.m_action->m_keyEntity == line);
+        CHECK(f.m_action->onEntity(farFromLine).distanceTo(farFromLine) == Catch::Approx(0.0).margin(1e-9));
+        CHECK(f.m_action->m_keyEntity == image);
+    }
+
+    // 20 from the start of the line, instead of along the border of the image
+    f.m_action->m_snapDistance = 20.0;
+    CHECK(f.m_action->snapDist(nearLine).distanceTo(RS_Vector{30.0, 50.0}) == Catch::Approx(0.0).margin(1e-9));
+
+    // a point inside the image is still on it, for hovering and for callers that give no distance
+    double distance = -1.0;
+    REQUIRE(f.m_action->catchEntity(farFromLine, RS2::ResolveNone, &distance) == image);
+    CHECK(distance == 0.0);
+    CHECK(image->getDistanceToPoint(farFromLine) == 0.0);
+    CHECK(image->isPointOnEntity(farFromLine, 0.1));
+}
+
+TEST_CASE("the image under the cursor is caught before the edge of its neighbour", "[snap][catch][image]") {
+    ActionFixture<SnapperProbe> f;
+    const lc::test::SettingGuard draftMode{RS_SETTINGS, "Appearance", "DraftMode"};
+    draftMode.set(false);
+    RS_Image* left = addImage(f.m_graphic, {0.0, 0.0});
+    RS_Image* right = addImage(f.m_graphic, {99.0, 0.0});
+    CHECK(f.m_action->catchEntity(RS_Vector{95.0, 50.0}, RS2::ResolveNone) == left);
+    CHECK(f.m_action->catchEntity(RS_Vector{104.0, 50.0}, RS2::ResolveNone) == right);
+
+    // nor does the edge of the neighbour hide a line over the images
+    RS_Line* line = addLine(f.m_graphic, {10.0, 42.0}, {190.0, 42.0});
+    CHECK(f.m_action->catchEntity(RS_Vector{95.0, 50.0}, RS2::ResolveNone) == line);
+}
+
+TEST_CASE("a block reference is hit everywhere on the image it holds", "[snap][catch][image]") {
+    ActionFixture<SnapperProbe> f;
+    const lc::test::SettingGuard draftMode{RS_SETTINGS, "Appearance", "DraftMode"};
+    draftMode.set(false);
+    auto* block = new RS_Block(&f.m_graphic, RS_BlockData("photo", RS_Vector{0.0, 0.0}, false));
+    addImage(*block, {0.0, 0.0});
+    block->addEntity(new RS_Line(block, RS_Vector{0.0, 30.0}, RS_Vector{100.0, 30.0}));
+    f.m_graphic.addBlock(block);
+    auto* insert = new RS_Insert(&f.m_graphic, RS_InsertData("photo", {0.0, 0.0}, {1.0, 1.0}, 0.0, 1, 1, {0.0, 0.0}));
+    f.m_graphic.addEntity(insert);
+    insert->update();
+    for (const RS_Vector& point : {RS_Vector{50.0, 70.0}, RS_Vector{85.0, 70.0}, RS_Vector{50.0, 40.0}}) {
+        double distance = -1.0;
+        CHECK(f.m_action->catchEntity(point, RS2::ResolveNone, &distance) == insert);
+        CHECK(distance == 0.0);
+    }
+    RS_Line* line = addLine(f.m_graphic, {10.0, 70.0}, {90.0, 70.0});
+    CHECK(f.m_action->catchEntity(RS_Vector{50.0, 72.0}, RS2::ResolveNone) == line);
+}
+
+TEST_CASE("in draft mode an image is caught by its edges only", "[snap][catch][image]") {
+    ActionFixture<SnapperProbe> f;
+    const lc::test::SettingGuard draftMode{RS_SETTINGS, "Appearance", "DraftMode"};
+    draftMode.set(true);
+    RS_Image* image = addImage(f.m_graphic, {0.0, 0.0});
+    CHECK(f.m_action->catchEntity(RS_Vector{50.0, 50.0}, RS2::ResolveNone) == nullptr);
+    CHECK(f.m_action->catchEntity(RS_Vector{99.0, 50.0}, RS2::ResolveNone) == image);
+}
+
 TEST_CASE("ResolveAllButTexts never descends into text geometry", "[snap][text]") {
     RS_EntityContainer container(nullptr);
     auto* text = new RS_Text(&container, textData({0.0, 0.0}));
@@ -1544,6 +1661,54 @@ TEST_CASE("only geometry of the drawing itself is editable", "[information][modi
     CHECK_FALSE(RS_Information::isTrimmable(insertLine));
     CHECK_FALSE(RS_Information::isTrimmable(insertSegment));
     CHECK_FALSE(RS_Information::isTrimmable(boundary));
+}
+
+TEST_CASE("Angle measurement ignores invalid picks and forgets completed pairs", "[actions][snap][angle]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    lc::test::TestGraphicView view;
+    view.setDocument(&drawing);
+    struct Context final : LC_ActionContext {
+        QStringList messages;
+        void commandMessage(const QString& message) override { messages << message; }
+    } context;
+    context.setDocumentAndView(&drawing, &view);
+    drawing.addEntity(new RS_Line(&drawing, {0., 0.}, {120., 0.}));
+    drawing.addEntity(new RS_Line(&drawing, {0., 0.}, {0., 120.}));
+    drawing.addEntity(new RS_Circle(&drawing, {{60., 60.}, 10.}));
+    AngleProbe angle(&context);
+
+    angle.pick(70., 60.); // circle
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity1);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    angle.pick(40., 0., true); // Ctrl measures a single line
+    CHECK(angle.getStatus() == AngleProbe::SetEntity1);
+    REQUIRE_FALSE(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.pick(40., 0.);
+    angle.pick(70., 60.); // invalid second pick
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity2);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    context.messages.clear();
+    angle.pick(0., 40.);
+    CHECK(angle.getStatus() == AngleProbe::SetEntity1);
+    REQUIRE_FALSE(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.pick(40., 0.);
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity2);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
+    context.messages.clear();
+
+    angle.back();
+    REQUIRE(angle.getStatus() == AngleProbe::SetEntity1);
+    angle.trigger();
+    CHECK(context.messages.isEmpty());
 }
 
 TEST_CASE("Fillet trims two lines of the drawing, but never a line inside a block reference",

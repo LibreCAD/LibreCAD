@@ -206,9 +206,9 @@ std::unique_ptr<trimRequest::Request> RS_Modification::storedCacheTrimRequest(
         const auto conicValue = storedTrimCutter(targetConic ? target : cutter);
         if (!conicValue) return {};
         std::optional<storedTrim::Pick> cachePick;
-        if (both) cachePick = storedTrim::Pick{targetConic ? cutterPick : targetPick};
+        if (both) cachePick = storedTrim::Pick{targetConic ? cutterPick : targetPick, {}, {}};
         request->operation = trimRequest::TrimConic{native->getData(), *conicValue,
-            {targetConic ? targetPick : cutterPick}, cachePick, *remaining};
+            {targetConic ? targetPick : cutterPick, {}, {}}, cachePick, *remaining};
     } else {
         const auto& source = previous ? cutter : target;
         const auto& limit = previous ? target : cutter;
@@ -223,7 +223,7 @@ std::unique_ptr<trimRequest::Request> RS_Modification::storedCacheTrimRequest(
         } else return {};
         const auto value = storedTrimCutter(limit); if (!value) return {};
         request->operation = trimRequest::TrimCache{std::move(cache), *value,
-            {previous ? cutterPick : targetPick}, *remaining};
+            {previous ? cutterPick : targetPick, {}, {}}, *remaining};
     }
     return trimRequest::admitted(*request) ? std::move(request) : nullptr;
 }
@@ -242,7 +242,8 @@ struct LC_StoredCacheTrimPreparation::Data {
 LC_StoredCacheTrimPreparation::LC_StoredCacheTrimPreparation(const RS_Entity& target,
     const RS_Vector& targetPick, const RS_Entity& cutter, const RS_Vector& cutterPick,
     bool both, const storedTrim::Limits& limits)
-    : m_data(std::make_unique<Data>(Data{target, targetPick, cutter, cutterPick, both, false, limits})) {}
+    : m_data(std::make_unique<Data>(Data{target, targetPick, cutter, cutterPick, both, false, limits,
+                                          nullptr, nullptr, nullptr, nullptr, nullptr})) {}
 LC_StoredCacheTrimPreparation::~LC_StoredCacheTrimPreparation() = default;
 
 std::unique_ptr<trimRequest::Request> LC_StoredCacheTrimPreparation::request(const trimRequest::Token& token) {
@@ -452,9 +453,9 @@ LC_TrimResult RS_Modification::trimStoredCacheImpl(RS_Document& document, RS_Ent
             const std::size_t ci = conic(&target) ? 0 : 1, ni = 1 - ci;
             const auto* cache = ci == 0 ? nativeB : nativeA;
             if (!cache) return refuse(trim::Refusal::UnsupportedLayout);
-            const trim::Pick cp{ci == 0 ? targetPick : cutterPick};
+            const trim::Pick cp{ci == 0 ? targetPick : cutterPick, {}, {}};
             std::optional<trim::Pick> np;
-            if (both) np = trim::Pick{ni == 0 ? targetPick : cutterPick};
+            if (both) np = trim::Pick{ni == 0 ? targetPick : cutterPick, {}, {}};
             trim::Result pair;
             if (completed) {
                 auto received = consumeStoredTrimConic(completed->firstRequest, completed->first,
@@ -482,11 +483,11 @@ LC_TrimResult RS_Modification::trimStoredCacheImpl(RS_Document& document, RS_Ent
                     const auto* receipt = i == 0 ? &completed->first : completed->second;
                     if (!retained || !receipt) return refuse(trim::Refusal::InvalidInput);
                     auto received = consumeStoredTrimCache(*retained, *receipt, *raw,
-                        i == 0 ? cutter : target, {i == 0 ? targetPick : cutterPick}, remaining);
+                        i == 0 ? cutter : target, {i == 0 ? targetPick : cutterPick, {}, {}}, remaining);
                     if (!received) return refuse(trim::Refusal::InvalidInput);
                     prepared[i] = std::move(*received);
                 } else prepared[i] = trim::prepare(*raw, i == 0 ? cutter : target,
-                    {i == 0 ? targetPick : cutterPick}, remaining, options.cancellation);
+                    {i == 0 ? targetPick : cutterPick, {}, {}}, remaining, options.cancellation);
                 if (!debit(prepared[i].work)) return refuse(trim::Refusal::LimitExceeded);
                 if (prepared[i].refusal != trim::Refusal::None) return refuse(prepared[i].refusal);
                 if (prepared[i].fragments.empty()) return refuse(trim::Refusal::Arithmetic);

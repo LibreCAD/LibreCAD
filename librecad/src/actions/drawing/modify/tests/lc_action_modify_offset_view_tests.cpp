@@ -8,8 +8,10 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/generators/catch_generators.hpp>
+#include <QImage>
 #include <QKeyEvent>
 #include <QMouseEvent>
+#include <QPixmap>
 
 #include "lc_cursoroverlayinfo.h"
 #include "lc_curveoffsetinternal.h"
@@ -198,6 +200,70 @@ TEST_CASE_METHOD(OffsetView, "Offset preview through the view matches the releas
     REQUIRE(action->workerReport().sources.size() == 1);
     CHECK(action->workerReport().sources.front().cacheEngineRuns == 0);
     CHECK(action->workerReport().sources.front().reusedCacheCopies == preview.size());
+}
+
+TEST_CASE_METHOD(OffsetView, "Area hover paints the worker's closed cubic offset in the view",
+                 "[curve-offset][action][preview][area][gui]") {
+    const double weight = GENERATE(1., .875);
+    const bool inward = GENERATE(true, false);
+    CAPTURE(weight, inward);
+    graphic->setGridOn(false);
+    view->loadSettings(); // The renderer caches the grid setting.
+    view->setAntialiasing(false);
+    view->move(4000, 4000); // Keep the offscreen cursor away from the view.
+    view->show();
+    QCoreApplication::processEvents();
+    auto* viewport = view->getViewPort();
+    viewport->justSetOffsetAndFactor(320, 240, 20.);
+
+    auto* source = new RS_Spline(graphic.get(), RS_SplineData{3, false});
+    for (int i = 0; i < 8; ++i)
+        source->addControlPoint({10. * std::cos(i * M_PI_4), 10. * std::sin(i * M_PI_4)});
+    source->setClosed(true);
+    source->setWeight(4, weight);
+    selectForOffset(source);
+    const auto original = RS_Spline::geometryFingerprint(source->getData());
+    action->setDistanceFixed(true);
+    action->setDistance(.25);
+    action->setOffsetMode(LC_OffsetMode::Area);
+    REQUIRE(view->setCurrentAction(action));
+
+    // At the leftmost knot the basis weights are 1 : 4w : 1. The preview
+    // is five logical pixels from the source, away from either mouse pick.
+    const double left = -10. * (std::sqrt(2.) + 4. * weight) / (2. + 4. * weight);
+    const double expected = left + (inward ? .25 : -.25);
+    const auto sample = [&] {
+        const QImage image = view->grab().toImage();
+        const double scale = image.devicePixelRatio();
+        return image.copy(qRound((viewport->toGuiX(expected) - 2) * scale),
+                          qRound((viewport->toGuiY(0.) - 8) * scale), qRound(4 * scale), qRound(16 * scale));
+    };
+    view->redraw(RS2::RedrawAll, true);
+    sendMouse(QEvent::MouseMove, {inward ? 1. : 12., 1.}, Qt::NoButton, Qt::NoButton);
+    REQUIRE(action->isPreparing());
+    // Keep the same cursor and drawing layers. The event loop below delivers the preview.
+    const QImage before = sample();
+    lc::test::awaitCreation(*action);
+    CHECK(LC_OffsetCreationActionTestAccess::requests(*action) == 1);
+    REQUIRE(action->m_preview->count() == 1);
+    const auto* preview = action->m_preview->firstEntity();
+    REQUIRE(preview->rtti() == RS2::EntitySpline);
+    CHECK(std::abs(preview->getMin().x - expected) < 1e-7);
+    // Area output is a clamped spline whose two endpoints must coincide.
+    const auto start = preview->getStartpoint();
+    const auto end = preview->getEndpoint();
+    REQUIRE(start.valid);
+    REQUIRE(end.valid);
+    CHECK(start.distanceTo(end) < 1e-8);
+    CHECK(sample() != before);
+    action->deletePreviewAndHighlights();
+    view->redraw(RS2::RedrawOverlay, true);
+    CHECK(sample() == before);
+    REQUIRE(graphic->count() == 1);
+    REQUIRE(graphic->firstEntity() == source);
+    CHECK_FALSE(source->isDeleted());
+    CHECK(RS_Spline::geometryFingerprint(source->getData()) == original);
+    CHECK(graphic->countUndoCycles() == 0);
 }
 
 TEST_CASE_METHOD(OffsetView, "Offset view preserves the drawing when quadratic fit verification exceeds its budget",
@@ -401,4 +467,72 @@ TEST_CASE_METHOD(OffsetView, "Offset preview rolls back a failed second adoption
     CHECK(source->counts.overlay->empty());
     CHECK(source->counts.live == 0);
     source->counts.overlay = nullptr;
+}
+
+TEST_CASE_METHOD(OffsetView, "Full ellipse reference picks on the same side keep the worker preview",
+                 "[lc-offsetcurve][creation-worker][ellipse][event-pipeline][gui]") {
+    const bool fixed = GENERATE(false, true);
+    CAPTURE(fixed);
+    view->getViewPort()->justSetOffsetAndFactor(320, 240, 20.);
+    auto* source = startEllipse({{0, 0}, {10, 0}, .5, 0, 0, false});
+    source->setUserDefVar("ellipse-source", "keep");
+    auto pen = source->getPen(false); pen.setWidth(RS2::Width07); source->setPen(pen);
+    action->options().useCurrentAttributes = false;
+    action->setEditableOffsetCurve(true);
+    action->setDistance(1.);
+    action->setDistanceFixed(fixed);
+    const auto move = [&](double x) { sendMouse(QEvent::MouseMove, {x, 0}, Qt::NoButton, Qt::NoButton); };
+    const auto click = [&](double x) {
+        sendMouse(QEvent::MouseButtonPress, {x, 0}, Qt::LeftButton, Qt::LeftButton);
+        sendMouse(QEvent::MouseButtonRelease, {x, 0}, Qt::LeftButton, Qt::NoButton);
+    };
+    move(11);
+    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
+    for (double x : {12., 13.}) { // In flight, then from the completed preview.
+        move(x);
+        lc::test::awaitCreation(*action);
+        REQUIRE(action->m_preview->count() == 1);
+        CHECK(LC_OffsetCreationActionTestAccess::requests(*action) == 1);
+        const auto* shown = action->m_preview->firstEntity();
+        CHECK(shown->getPen(false) == pen);
+        CHECK(shown->userDefVarCount() == 0);
+        CHECK(shown->getMax().x == Catch::Approx(11.).margin(1e-4));
+    }
+    const auto rejectNonplanar = [&](double x) {
+        auto event = eventAt(x, 0);
+        event.snapPoint.z = 1.;
+        action->onMouseMoveEventSelected(action->getStatus(), &event);
+        lc::test::awaitCreation(*action);
+        CHECK(action->m_preview->isEmpty());
+    };
+    move(14);
+    rejectNonplanar(13); // Neither coalescing nor replay can skip worker input checks.
+    move(10); // An exact boundary pick has no side.
+    lc::test::awaitCreation(*action);
+    CHECK(action->m_preview->isEmpty());
+    CHECK_FALSE(action->workerReport().anySourceSucceeded());
+    move(9);
+    observeCreation([&] { return LC_OffsetCreationActionTestAccess::busy(*action); });
+    source->move({.5, 0});
+    move(9);
+    lc::test::awaitCreation(*action);
+    REQUIRE(action->m_preview->count() == 1);
+    CHECK(action->m_preview->firstEntity()->getMax().x == Catch::Approx(9.5).margin(1e-4));
+    CHECK(graphic->countUndoCycles() == 0);
+
+    click(11);
+    if (!fixed) {
+        REQUIRE(action->getStatus() == OffsetProbe::SetPosition);
+        move(12);
+        lc::test::awaitCreation(*action);
+        rejectNonplanar(11); // Same distance, invalid fallback.
+        move(13);
+        click(12);
+    }
+    lc::test::awaitCreation(*action);
+    REQUIRE(graphic->count() == 2);
+    CHECK_FALSE(source->isDeleted());
+    CHECK(graphic->countUndoCycles() == 1);
+    CHECK(graphic->lastEntity()->rtti() == RS2::EntityOffsetCurve);
+    CHECK(graphic->lastEntity()->getMax().x == Catch::Approx(11.5).margin(1e-4));
 }

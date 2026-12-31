@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "../lc_offsetworkerrequest.h"
+#include "lc_offsetworkerwire.h"
 
 #include <catch2/catch_test_macros.hpp>
 #include <QCborMap>
@@ -218,6 +219,7 @@ void same(const request::Produce& a, const request::Produce& b) {
     point(a.minimum, b.minimum); point(a.maximum, b.maximum); point(a.fallback, b.fallback);
     same(a.coordinate, b.coordinate); same(a.distance, b.distance);
     CHECK(a.copies == b.copies); CHECK(a.asOffsetCurve == b.asOffsetCurve); CHECK(a.preview == b.preview);
+    CHECK(a.mode == b.mode); CHECK(a.fillRule == b.fillRule); CHECK(a.join == b.join);
     CHECK(a.limits.perSource.maxCubicPieces == b.limits.perSource.maxCubicPieces);
     CHECK(a.limits.perSource.maxOutputEntities == b.limits.perSource.maxOutputEntities);
     CHECK(a.limits.perSource.maxDeepEntities == b.limits.perSource.maxDeepEntities);
@@ -380,12 +382,12 @@ TEST_CASE("offset worker request owns and bitwise round trips every operation an
     same(expected, *later);
 }
 
-TEST_CASE("offset worker request has exact version two positional shapes",
+TEST_CASE("offset worker request has exact positional shapes",
           "[lc-offsetcurve][worker-protocol][request]") {
     for (const auto& value : fixtures()) {
         const auto root = encoded(value);
-        REQUIRE(root.size() == 4); CHECK(root.at(0).isInteger()); CHECK(root.at(0).toInteger() == 10);
-        CHECK_FALSE(request::decode(changed(root, {0}, 4)));
+        REQUIRE(root.size() == 4); CHECK(root.at(0).isInteger()); CHECK(root.at(0).toInteger() == 12);
+        CHECK_FALSE(request::decode(changed(root, {0}, 11)));
         const auto t = root.at(1).toArray();
         REQUIRE(t.size() == 4); CHECK(t.at(0).toInteger() == value.token.requestId);
         CHECK(t.at(1).toInteger() == value.token.generation);
@@ -843,6 +845,31 @@ TEST_CASE("offset worker shared value codecs use the request layouts and strict 
     CHECK_FALSE(values::encodeCutter(request::Cutter{invalidCache}));
 }
 
+TEST_CASE("Typed arc requests preserve finite rendering angles and reject nonfinite ones",
+          "[lc-offsetcurve][worker-protocol][request][source-definition][arc]") {
+    const auto requests = [](const RS_ArcData& data) {
+        const LC_OffsetSourceDefinition def{LC_OffsetSourceGeometry{data}, .25, .001, false};
+        request::Produce produce;
+        produce.source = def.source;
+        produce.coordinate = point();
+        produce.distance = .25;
+        return std::array<request::Request, 3>{{
+            {token(), produce},
+            {token(), request::GenerateSource{def, runLimits()}},
+            {token(), request::ValidateSourceCache{spline(), def, runLimits()}}}};
+    };
+    for (const auto& input : requests(arc())) roundTrip(input);
+    for (auto member : {&RS_ArcData::startAngleDegrees, &RS_ArcData::otherAngleDegrees, &RS_ArcData::angularLength}) {
+        auto data = arc();
+        data.*member = std::numeric_limits<double>::infinity();
+        for (const auto& input : requests(data)) {
+            CAPTURE(input.operation.index());
+            CHECK_FALSE(request::admitted(input));
+            CHECK_FALSE(request::encode(input));
+        }
+    }
+}
+
 TEST_CASE("offset worker source codecs preserve all typed source families",
           "[lc-offsetcurve][worker-protocol][request][source-definition]") {
     namespace values = request::Values;
@@ -1199,7 +1226,7 @@ TEST_CASE("offset worker CheckThrough owns raw values and bounds every membershi
 }
 
 
-TEST_CASE("Produce requests freeze protocol five raw sources context bounds and copy-series limits",
+TEST_CASE("Produce requests freeze raw sources context bounds and copy-series limits",
           "[lc-offsetcurve][worker-protocol][request][produce]") {
     request::Produce op;
     op.source = ellipse(); op.context.topLevel = true;
@@ -1207,19 +1234,26 @@ TEST_CASE("Produce requests freeze protocol five raw sources context bounds and 
     op.fallback = point(8, 9); op.distance = -.125; op.copies = 100; op.asOffsetCurve = true;
     const request::Request input{{71, 73, 79, 83}, op};
     const auto wire = request::encode(input); REQUIRE(wire);
-    CHECK(wire->at(0).toInteger() == 10); CHECK(wire->at(2).toInteger() == 5);
-    REQUIRE(wire->at(3).toArray().size() == 10);
+    CHECK(wire->at(0).toInteger() == 12); CHECK(wire->at(2).toInteger() == 5);
+    REQUIRE(wire->at(3).toArray().size() == 13);
+    CHECK(at(*wire, {3, 10}).toInteger(-1) == 0);
+    CHECK(at(*wire, {3, 11}).toInteger(-1) == 0);
+    CHECK(at(*wire, {3, 12}).toInteger(-1) == 0);
     const auto decoded = request::decode(*wire); REQUIRE(decoded);
     CHECK(request::encode(*decoded) == wire); same(input, *decoded);
     const auto& owned = std::get<request::Produce>(decoded->operation);
     CHECK(owned.distance == -.125); CHECK(owned.copies == 100); REQUIRE(owned.minimum);
     CHECK(owned.minimum->z == 0); CHECK(std::signbit(owned.minimum->z));
-    for (qint64 old : {1, 2, 3, 4}) CHECK_FALSE(request::decode(changed(*wire, {0}, old)));
+    for (qint64 old : {1, 2, 3, 4, 10, 11}) CHECK_FALSE(request::decode(changed(*wire, {0}, old)));
+    auto oldBody = wire->at(3).toArray();
+    oldBody.removeLast();
+    CHECK_FALSE(request::decode(changed(*wire, {3}, oldBody)));
     for (const auto& bad : {
             changed(*wire, {2}, 6), changed(*wire, {3, 0, 0}, 2), changed(*wire, {3, 1, 1}, true),
             changed(*wire, {3, 6}, 0), changed(*wire, {3, 6}, 101), changed(*wire, {3, 6}, 1.0),
             changed(*wire, {3, 5}, 1), changed(*wire, {3, 5}, std::numeric_limits<double>::infinity()),
             changed(*wire, {3, 8}, 1), changed(*wire, {3, 2, 0, 2}, 1.0),
+            changed(*wire, {3, 10}, 1), changed(*wire, {3, 11}, 1), changed(*wire, {3, 12}, 1),
             changed(*wire, {3, 9, 3}, qint64(kDefaultOffsetDeepEntitiesPerRequest) + 1),
             changed(*wire, {3, 9, 1}, qint64(LC_CurveOffset::kDefaultMaxSamples) + 1),
             changed(*wire, {3, 9, 2}, qint64(LC_CurveOffset::kDefaultMaxIntersectionPairs) + 1)})
@@ -1253,6 +1287,171 @@ TEST_CASE("Produce requests freeze protocol five raw sources context bounds and 
     }
 }
 
+TEST_CASE("Only uncached Curve polylines transport a selectable corner policy",
+          "[lc-offsetcurve][worker-protocol][request][produce][polyline][join]") {
+    request::Produce op;
+    op.source = LC_OffsetSourceGeometry{LC_OffsetPolylineData{{0, 0}, {2, 3}, false,
+        {RS_LineData{{0, 0}, {2, 0}}, RS_LineData{{2, 0}, {2, 3}}}}};
+    op.coordinate = {3, -1};
+    op.distance = 1.;
+    roundTrip({token(), op});
+    op.join = LC_OffsetJoin::Round;
+    roundTrip({token(), op});
+    const auto root = encoded({token(), op});
+    CHECK(at(root, {3, 12}).toInteger(-1) == 1);
+    for (const auto& bad : {changed(root, {3, 12}, 2), changed(root, {3, 12}, -1),
+                            changed(root, {3, 12}, 1.0), changed(root, {3, 12}, true),
+                            changed(root, {3, 7}, true), changed(root, {3, 11}, 1)})
+        CHECK_FALSE(request::decode(bad));
+    REQUIRE_FALSE(request::admitted({token(), request::CachedProduce{op, {}}}));
+    const auto cache = request::Values::encodePreview({});
+    REQUIRE(cache);
+    CHECK_FALSE(request::decode({root.at(0), root.at(1), 6, QCborArray{root.at(3), *cache}}));
+    op.join = static_cast<LC_OffsetJoin>(2);
+    CHECK_FALSE(request::admitted({token(), op}));
+}
+
+TEST_CASE("Area Produce transports a closed crossing polyline without admitting it to Curve or caches",
+          "[lc-offsetcurve][worker-protocol][request][produce][area]") {
+    const LC_OffsetPolylineData bowTie{
+        {0, 0}, {0, 0}, true,
+        {RS_LineData{{0, 0}, {4, 4}}, RS_LineData{{4, 4}, {0, 4}},
+         RS_LineData{{0, 4}, {4, 0}}, RS_LineData{{4, 0}, {0, 0}}}};
+    request::Produce op;
+    op.source = LC_OffsetSourceGeometry{bowTie};
+    op.coordinate = {1, 2};
+    op.distance = 0.2;
+    CHECK_FALSE(request::encode({token(), op}));
+    op.mode = LC_OffsetMode::Area;
+    roundTrip({token(), op});
+    op.fillRule = LC_CurveFillRule::EvenOdd;
+    roundTrip({token(), op});
+    const auto root = encoded({token(), op});
+    CHECK(at(root, {3, 10}).toInteger() == 1);
+    CHECK(at(root, {3, 11}).toInteger() == 1);
+    for (const auto& bad : {changed(root, {3, 10}, 2), changed(root, {3, 11}, -1),
+                            changed(root, {3, 10}, true), changed(root, {3, 11}, 1.0),
+                            changed(root, {3, 7}, true), changed(root, {3, 1, 1}, true),
+                            changed(root, {3, 0, 1, 1, 2}, false), changed(root, {3, 12}, 1)})
+        CHECK_FALSE(request::decode(bad));
+    CHECK_FALSE(request::decode(changed(changed(root, {3, 10}, 0), {3, 11}, 0)));
+    CHECK_FALSE(request::admitted({token(), request::CachedProduce{op, {}}}));
+    const auto cache = request::Values::encodePreview({});
+    REQUIRE(cache);
+    CHECK_FALSE(request::decode({root.at(0), root.at(1), 6, QCborArray{root.at(3), *cache}}));
+    const auto refused = [&](request::Produce bad) {
+        CHECK_FALSE(request::admitted({token(), bad}));
+        CHECK_FALSE(request::encode({token(), bad}));
+    };
+    auto bad = op; bad.mode = static_cast<LC_OffsetMode>(2); refused(bad);
+    bad = op; bad.fillRule = static_cast<LC_CurveFillRule>(2); refused(bad);
+    bad = op; bad.asOffsetCurve = true; refused(bad);
+    bad = op; bad.source = ellipse(); refused(bad);
+    bad = op;
+    auto& open = std::get<LC_OffsetPolylineData>(std::get<LC_OffsetSourceGeometry>(bad.source).value);
+    open.closed = false;
+    open.segments.resize(2);
+    open.endpoint = {0, 4};
+    REQUIRE(std::get<LC_OffsetSourceGeometry>(bad.source).isWellFormed());
+    refused(bad);
+    bad.source = LC_OffsetSourceGeometry{LC_OffsetPolylineData{{1, 0}, {1, 0}, true,
+        {RS_ArcData{{0, 0}, 1, 0, M_PI, false}, RS_LineData{{-1, 0}, {1, 0}}}}};
+    roundTrip({token(), bad});
+    auto& mixed = std::get<LC_OffsetPolylineData>(std::get<LC_OffsetSourceGeometry>(bad.source).value);
+    std::get<RS_ArcData>(mixed.segments.front()).angularLength = std::numeric_limits<double>::infinity();
+    refused(bad);
+}
+
+TEST_CASE("Area admits only closed typed families without discarding fit or rational data",
+          "[lc-offsetcurve][worker-protocol][request][produce][area][closed]") {
+    request::Produce op;
+    op.mode = LC_OffsetMode::Area;
+    op.fillRule = LC_CurveFillRule::EvenOdd;
+    op.coordinate = {0, 0};
+    op.distance = .25;
+    const auto accepted = [&](LC_OffsetSourceGeometry source) {
+        op.source = std::move(source);
+        roundTrip({token(), op});
+        CHECK_FALSE(request::admitted({token(), request::CachedProduce{op, {}}}));
+    };
+    const auto refused = [&](LC_OffsetSourceGeometry source) {
+        op.source = std::move(source);
+        CHECK_FALSE(request::encode({token(), op}));
+    };
+    accepted({circle()});
+    refused({arc()});
+    RS_EllipseData full{{0, 0}, {6, 0}, .5, 0, 0, true};
+    accepted({full});
+    full.angle2 = 1e-12; // A forged whole-ellipse flag cannot close a gap.
+    refused({full});
+    full.angle2 = 0.;
+    full.isArc = true;
+    refused({full});
+
+    RS_SplineData wrapped{2, true};
+    wrapped.controlPoints = {{0, 0}, {5, 0}, {5, 5}, {0, 5}, {0, 0}, {5, 0}};
+    wrapped.knotslist = {-2, -1, 0, 1, 2, 3, 4, 5, 6};
+    wrapped.weights = {1., 1.25, 1., .75, 1., 1.25};
+    wrapped.fitPoints = {{2, 0}, {5, 3}};
+    wrapped.fitTolerance = 1e-6;
+    accepted({wrapped});
+    auto wire = encoded({token(), op});
+    CHECK_FALSE(request::decode(changed(wire, {3, 0, 1, 1, 2, 5}, 1.5)));
+    wrapped.weights.back() = 1.;
+    refused({wrapped});
+    wrapped.weights.clear();
+    accepted({wrapped});
+    wrapped.controlPoints.back().x = 6.;
+    refused({wrapped});
+    wrapped.setClosed(false);
+    wrapped.m_closedFlag = true; // A DXF flag is not the adapter's closure test.
+    refused({wrapped});
+
+    LC_SplinePointsData points{true, false};
+    points.splinePoints = {{0, 0}, {5, 0}, {5, 5}, {0, 5}};
+    points.fitTolerance = 1e-5;
+    accepted({points});
+    points.closed = false;
+    points.splinePoints.push_back(points.splinePoints.front());
+    refused({points});
+}
+
+TEST_CASE("Area production checks the exact wire item budget before staging",
+          "[lc-offsetcurve][worker-protocol][request][produce][area]") {
+    // 20,160 lines plus both bounds leave two items. One arc fits in place
+    // of a line, but a second arc or a fallback point exceeds the frame.
+    LC_OffsetPolylineData polygon;
+    polygon.closed = true;
+    polygon.startpoint = polygon.endpoint = {10, 0};
+    RS_Vector previous = polygon.startpoint;
+    const int count = 20160;
+    for (int i = 1; i <= count; ++i) {
+        const double angle = 2.0 * M_PI * i / count;
+        const auto next = i == count ? polygon.startpoint : RS_Vector{10 * std::cos(angle), 10 * std::sin(angle)};
+        polygon.segments.emplace_back(RS_LineData{previous, next});
+        previous = next;
+    }
+    request::Produce op;
+    op.mode = LC_OffsetMode::Area;
+    op.minimum = RS_Vector{-10, -10}; op.maximum = RS_Vector{10, 10};
+    op.coordinate = {0, 0}; op.distance = 0.2;
+    op.source = LC_OffsetSourceGeometry{std::move(polygon)};
+    auto& geometry = std::get<LC_OffsetSourceGeometry>(op.source);
+    REQUIRE(request::Values::fitsPolylineRequest(geometry, true, true, false));
+    const auto frame = LC_OffsetWorkerWire::encode(encoded({token(), op}));
+    const auto message = LC_OffsetWorkerWire::decode(frame.mid(4));
+    REQUIRE(message);
+    CHECK(message.work.items == LC_OffsetWorkerWire::Limits{}.items - 2);
+    op.fallback = RS_Vector{0, 1};
+    CHECK_FALSE(request::admitted({token(), op}));
+    auto& segments = std::get<LC_OffsetPolylineData>(geometry.value).segments;
+    const double step = 2.0 * M_PI / count;
+    segments[0] = RS_ArcData{{0, 0}, 10, 0, step, false};
+    CHECK(request::Values::fitsPolylineRequest(geometry, true, true, false));
+    segments[1] = RS_ArcData{{0, 0}, 10, step, 2 * step, false};
+    CHECK_FALSE(request::Values::fitsPolylineRequest(geometry, true, true, false));
+}
+
 TEST_CASE("Cached Produce appends operation six with owned bounded ordinary preview values",
           "[lc-offsetcurve][worker-protocol][request][preview-portable]") {
     request::CachedProduce op;
@@ -1265,9 +1464,9 @@ TEST_CASE("Cached Produce appends operation six with owned bounded ordinary prev
     op.cache.entries.push_back(entry);
     const request::Request input{token(), op};
     const auto wire = request::encode(input); REQUIRE(wire);
-    CHECK(wire->at(0).toInteger() == 10); CHECK(wire->at(2).toInteger() == 6);
+    CHECK(wire->at(0).toInteger() == 12); CHECK(wire->at(2).toInteger() == 6);
     REQUIRE(wire->at(3).toArray().size() == 2);
-    CHECK(at(*wire, {3, 0}).toArray().size() == 10);
+    CHECK(at(*wire, {3, 0}).toArray().size() == 13);
     CHECK(at(*wire, {3, 1}).toArray().size() == 4);
     auto decoded = request::decode(*wire); REQUIRE(decoded); same(input, *decoded);
     CHECK(request::encode(*decoded) == wire);

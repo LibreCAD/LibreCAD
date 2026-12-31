@@ -1144,12 +1144,19 @@ TEST_CASE("DXF filter preserves reflected planar curve conventions once",
   REQUIRE(countRecords(out, "ARC") == 1);
   REQUIRE(countRecords(out, "ELLIPSE") == 1);
   // CIRCLE and ARC retain their source OCS plane metadata so editable
-  // geometry can be exported back to the original source fields. ELLIPSE
-  // remains on the normalized WCS path used by its existing implementation.
+  // geometry can be exported back to the original source fields. The center
+  // and the major axis of an ELLIPSE are in WCS already; its normal is
+  // normalized by reversing the parameter range.
   CHECK(firstGroupValueAsDouble(out, "CIRCLE", "10") == 10.0);
   CHECK(firstGroupValueAsDouble(out, "ARC", "10") == 20.0);
-  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == -30.0);
-  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == -5.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == 30.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "20") == 40.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == 5.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "21") == 1.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "41") ==
+        Catch::Approx(2.0 * M_PI - 1.75).margin(1e-9));
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "42") ==
+        Catch::Approx(2.0 * M_PI - 0.25).margin(1e-9));
   for (const char *record : {"CIRCLE", "ARC"}) {
     CHECK(recordGroupValues(out, record, "210") ==
           std::vector<std::string>{"0"});
@@ -1555,11 +1562,23 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
             "75\n0\n76\n1\n98\n0\n"
             "0\nENDSEC\n0\nEOF\n");
 
+  const auto checkWorldBoundary = [](RS_Graphic &drawing) {
+    auto *hatch = dynamic_cast<RS_Hatch *>(drawing.first());
+    REQUIRE(hatch);
+    REQUIRE(hatch->isSolid());
+    hatch->calculateBorders();
+    CHECK(hatch->getMin().x == Catch::Approx(-3.0));
+    CHECK(hatch->getMax().x == Catch::Approx(-1.0));
+    CHECK(hatch->getMin().y == Catch::Approx(2.0));
+    CHECK(hatch->getMax().y == Catch::Approx(4.0));
+  };
+
   RS_Graphic graphic;
   {
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic, QString::fromStdString(src),
                               RS2::FormatDXFRW));
+    checkWorldBoundary(graphic);
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
                               RS2::FormatDXFRW));
   }
@@ -1600,6 +1619,7 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic2, QString::fromStdString(out),
                               RS2::FormatDXFRW));
+    checkWorldBoundary(graphic2);
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
@@ -1621,6 +1641,7 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(fromDwg, QString::fromStdString(dwg),
                               RS2::FormatDWG));
+    checkWorldBoundary(fromDwg);
     REQUIRE(filter.fileExport(fromDwg, QString::fromStdString(dwgOut),
                               RS2::FormatDXFRW));
   }

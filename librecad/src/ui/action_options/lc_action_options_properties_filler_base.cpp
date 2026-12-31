@@ -210,13 +210,8 @@ void LC_ActionOptionsPropertiesFillerBase::addIntSpinbox(const LC_Property::Name
     auto* property = new LC_PropertyInt(container, false);
     property->setNames(names);
 
-    LC_PropertyViewDescriptor descriptor(LC_PropertyIntSpinBoxView::VIEW_NAME);
-    descriptor.attributes[LC_PropertyIntSpinBoxView::ATTR_MIN] = 1;
-    descriptor.attributes[LC_PropertyIntSpinBoxView::ATTR_STEP] = minVal;
-    if (maxVal > 0) {
-        descriptor.attributes[LC_PropertyIntSpinBoxView::ATTR_MAX] = maxVal;
-    }
-    property->setViewDescriptor(descriptor);
+    property->setMinValue(minVal);
+    if (maxVal > 0) property->setMaxValue(maxVal);
 
     createDelegatedStorage<LC_PropertyEnumValueType>(property, funGet, funSet);
 

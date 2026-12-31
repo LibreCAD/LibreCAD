@@ -1390,128 +1390,6 @@ const FileInfo kTestFiles[] = {
     {"visualization_-_sun_and_sky_demo.dwg", true},
 };
 
-// ---- DRW_Hatch → RS_Hatch pipeline (mirrors RS_FilterDXFRW::addHatch)
-// ----------
-
-// Builds an RS_Hatch with boundary loops populated from DRW_Hatch data.
-// Replicates the boundary-construction logic of RS_FilterDXFRW::addHatch
-// without needing a live document context.  Does NOT call update(); caller owns
-// the result.
-RS_Hatch *buildRS_Hatch(const DRW_Hatch *data) {
-  auto *hatch = new RS_Hatch(
-      nullptr, RS_HatchData(data->solid != 0, data->scale, data->angle,
-                            QString::fromUtf8(data->name.c_str())));
-
-  for (const auto &loop : data->looplist) {
-    if (loop->type & 32)
-      continue; // skip textbox-boundary loops
-
-    auto *hatchLoop = new RS_EntityContainer(hatch);
-    hatchLoop->setLayer(nullptr);
-    hatch->addEntity(hatchLoop);
-
-    if (loop->type & 2) {
-      // Polyline boundary: convert to line/arc segments via RS_Polyline.
-      if (loop->objlist.empty())
-        continue;
-      auto *pline = static_cast<DRW_LWPolyline *>(loop->objlist.at(0).get());
-      RS_Polyline poly{
-          nullptr,
-          RS_PolylineData(RS_Vector(false), RS_Vector(false), pline->flags)};
-      for (const auto &v : pline->vertlist)
-        poly.addVertex(RS_Vector{v->x, v->y}, v->bulge);
-      for (RS_Entity *e :
-           lc::LC_ContainerTraverser{poly, RS2::ResolveNone}.entities()) {
-        RS_Entity *tmp = e->clone();
-        tmp->reparent(hatchLoop);
-        tmp->setLayer(nullptr);
-        hatchLoop->addEntity(tmp);
-      }
-    } else {
-      // Explicit-segment boundary: line, arc, ellipse, spline.
-      // Mirrors RS_FilterDXFRW::addHatch dispatch including the
-      // DRW::SPLINE arm — keep this in lock-step.
-      for (const auto &seg : loop->objlist) {
-        RS_Entity *e = nullptr;
-        switch (seg->eType) {
-        case DRW::LINE: {
-          auto *l = static_cast<DRW_Line *>(seg.get());
-          e = new RS_Line(hatchLoop, {{l->basePoint.x, l->basePoint.y},
-                                      {l->secPoint.x, l->secPoint.y}});
-          break;
-        }
-        case DRW::ARC: {
-          auto *a = static_cast<DRW_Arc *>(seg.get());
-          RS_Vector ctr{a->basePoint.x, a->basePoint.y};
-          if (a->isccw && a->staangle < 1e-6 &&
-              a->endangle > RS_Math::deg2rad(360) - 1e-6) {
-            e = new RS_Circle(hatchLoop, {ctr, a->radious});
-          } else if (a->isccw) {
-            e = new RS_Arc(
-                hatchLoop,
-                RS_ArcData(ctr, a->radious, RS_Math::correctAngle(a->staangle),
-                           RS_Math::correctAngle(a->endangle), false));
-          } else {
-            e = new RS_Arc(
-                hatchLoop,
-                RS_ArcData(ctr, a->radious,
-                           RS_Math::correctAngle(2 * M_PI - a->staangle),
-                           RS_Math::correctAngle(2 * M_PI - a->endangle),
-                           true));
-          }
-          break;
-        }
-        case DRW::ELLIPSE: {
-          auto *el = static_cast<DRW_Ellipse *>(seg.get());
-          double a1 = el->staparam, a2 = el->endparam;
-          if (std::abs(a2 - 2. * M_PI) < 1e-10 && std::abs(a1) < 1e-10) {
-            a2 = 0.;
-          } else {
-            // Mirror of RS_FilterDXFRW::addHatch ellipse angle conversion.
-            a1 = std::atan(std::tan(a1) / el->ratio);
-            a2 = std::atan(std::tan(a2) / el->ratio);
-            if (a1 < 0) {
-              a1 += M_PI;
-              if (el->staparam > M_PI)
-                a1 += M_PI;
-            } else if (el->staparam > M_PI)
-              a1 += M_PI;
-            if (a2 < 0) {
-              a2 += M_PI;
-              if (el->endparam > M_PI)
-                a2 += M_PI;
-            } else if (el->endparam > M_PI)
-              a2 += M_PI;
-          }
-          e = new RS_Ellipse(hatchLoop, {{el->basePoint.x, el->basePoint.y},
-                                         {el->secPoint.x, el->secPoint.y},
-                                         el->ratio,
-                                         a1,
-                                         a2,
-                                         !el->isccw});
-          break;
-        }
-        case DRW::SPLINE: {
-          e = RS_FilterDXFRW::buildHatchSplineEdge(
-              hatchLoop, static_cast<DRW_Spline *>(seg.get()));
-          break;
-        }
-        default:
-          break;
-        }
-        if (e) {
-          e->setLayer(nullptr);
-          hatchLoop->addEntity(e);
-        }
-      }
-      // Snap spline endpoints to neighboring line endpoints if a
-      // tiny float gap is the only thing blocking LoopExtractor.
-      RS_FilterDXFRW::snapSplineEdgeEndpoints(hatchLoop);
-    }
-  }
-  return hatch;
-}
-
 struct HatchFillResult {
   std::string pattern;
   bool solid;
@@ -1533,7 +1411,10 @@ public:
 
   void addHatch(const DRW_Hatch *e) override {
     TypeTrackingIface::addHatch(e);
-    std::unique_ptr<RS_Hatch> hatch{buildRS_Hatch(e)};
+    auto hatch = std::make_unique<RS_Hatch>(
+        nullptr, RS_HatchData(e->solid != 0, e->scale, e->angle,
+                              QString::fromUtf8(e->name.c_str())));
+    RS_FilterDXFRW::addHatchBoundaryLoops(*hatch, *e);
 
     RS_Hatch::RS_HatchError error;
     int rootLoops, allLoops;

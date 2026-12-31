@@ -654,6 +654,9 @@ result::Produced seriesParity(RS_Entity& source, const req::Produce& op) {
     RS_OffsetData data; data.coord = op.coordinate; data.sideFallback = op.fallback.value_or(RS_Vector{false});
     data.distance = op.distance; data.number = op.copies; data.multipleCopies = true; data.keepOriginals = true;
     data.asOffsetCurve = op.asOffsetCurve;
+    data.mode = op.mode;
+    data.fillRule = op.fillRule;
+    data.join = op.join;
     LC_OffsetSourceOutcome expected;
     std::vector<std::unique_ptr<RS_Entity>> roots;
     expected.status = RS_Modification::prepareOffsetSource(data, source, op.preview, op.limits,
@@ -677,6 +680,11 @@ result::Produced seriesParity(RS_Entity& source, const req::Produce& op) {
             } else if (const auto* line = std::get_if<req::Segment>(&output)) {
                 REQUIRE(dynamic_cast<const RS_Line*>(roots[i].get()));
                 CHECK(line->start == roots[i]->getStartpoint()); CHECK(line->end == roots[i]->getEndpoint());
+            } else if (const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&output)) {
+                const auto expectedShape = LC_OffsetSourceGeometry::captureForGeneration(*roots[i]);
+                REQUIRE(expectedShape);
+                CHECK(req::Values::encodeProducedGeometry(*geometry) ==
+                      req::Values::encodeProducedGeometry(*expectedShape));
             } else {
                 const auto* spline = dynamic_cast<const RS_Spline*>(roots[i].get()); REQUIRE(spline);
                 CHECK_FALSE(dynamic_cast<const LC_OffsetCurve*>(roots[i].get()));

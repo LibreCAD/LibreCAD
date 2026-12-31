@@ -39,6 +39,7 @@
 #include <QList>
 
 #include "lc_copyutils.h"
+#include "lc_curveoffset.h"
 #include "lc_ellipseoffsetgeometry.h"
 #include "lc_offsetoutputbudget.h"
 #include "lc_offsetcurveagain.h"
@@ -68,9 +69,6 @@ namespace LC_OffsetWorkerRequest { struct Request; struct Token; }
 class LC_SelectedSet;
 class LC_UndoSection;
 struct LC_DocumentModificationBatch;
-struct LC_CurveOffsetMaterializationResult;
-enum class LC_CurveOffsetSide;
-enum class LC_CurveOffsetStatus;
 namespace LC_OffsetCurveTransform { class Steps; }
 
 struct LC_ModifyOperationFlags {
@@ -122,8 +120,16 @@ struct RS_BoundData {
 };
 
 /**
- * Holds the data needed for offset modifications.
+ * The band, relative to the larger of a source's extent and the distance,
+ * within which an exact offset has nothing left: the curve-offset engine's
+ * tolerance and classification margin (lc_curveoffset.cpp, trimBranches()).
  */
+inline constexpr double kOffsetVanishBand = 1.25e-6;
+
+enum class LC_OffsetMode { Curve, Area };
+enum class LC_OffsetJoin { Miter, Round };
+
+/** Holds the data needed for offset modifications. */
 struct RS_OffsetData : LC_ModifyOperationFlags {
     /**
      * An execution bound, not only a widget limit: saved settings and the
@@ -151,6 +157,11 @@ struct RS_OffsetData : LC_ModifyOperationFlags {
     double distance = 0.;
     /** Programmatic requests opt in; Modify Offset loads its saved interactive default separately. */
     bool asOffsetCurve = false;
+    /** Area offsets the filled set of a closed outline and always returns ordinary entities. */
+    LC_OffsetMode mode{LC_OffsetMode::Curve};
+    LC_CurveFillRule fillRule{LC_CurveFillRule::NonZero};
+    /** Corner policy for Curve polyline offsets only. */
+    LC_OffsetJoin join{LC_OffsetJoin::Miter};
 };
 
 /**
@@ -211,14 +222,13 @@ enum class LC_OffsetFailureDetail {
     Unbounded,
     /** A polyline with elliptic segments, which only lines and arcs may be. */
     EllipticSegments,
-    /** A polyline whose offset would cross itself, come too near, run backwards or break apart. */
-    PolylineNotTrimmed,
     /** A source two of whose pieces run over each other. */
     SourceRetraces,
     /** A distance of RS_TOLERANCE or less. */
     InvalidDistance,
     /** The reference point is on the entity, and no second click shows the side. */
-    AmbiguousSide
+    AmbiguousSide,
+    RequiresClosedOutline
 };
 
 enum class LC_OffsetPlainReason {
@@ -330,6 +340,7 @@ public:
     LC_OffsetPreviewCache(const LC_OffsetPreviewCache&) = delete;
     LC_OffsetPreviewCache& operator=(const LC_OffsetPreviewCache&) = delete;
 
+    bool empty() const { return m_entries.empty(); }
     /** A copy of a reusable result into @p out, if there is one. */
     bool find(const RS_Entity* source, LC_CurveOffsetSide side, double magnitude, const LC_OffsetSourceBudget& budget,
               LC_CurveOffsetMaterializationResult& out) const;
@@ -752,7 +763,8 @@ private:
     static LC_OffsetSourceStatus prepareOffsetSourceImpl(const RS_OffsetData& data, RS_Entity& source,
         bool forPreviewOnly, const LC_OffsetBatchLimits& limits, std::size_t requestDeepLeft,
         std::vector<std::unique_ptr<RS_Entity>>& roots, LC_OffsetSourceOutcome& result,
-        LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* sourceContext, int numberOfCopies);
+        LC_OffsetPreviewCache* cache, const LC_OffsetSourceContext* sourceContext, int numberOfCopies,
+        bool cacheOnly = false);
 
 protected:
     static void trimEnding(const RS_Vector& trimCoord, RS_AtomicEntity* trimmed1, const RS_Vector& is);

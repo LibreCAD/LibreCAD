@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <charconv>
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
@@ -303,7 +304,7 @@ public:
     //! list was read from. Only the export-tolerant authorization fills it
     //! (authorizeDwgFieldListSourceForExport); the strict one refuses such a
     //! member as MissingFieldEndpoint.
-    std::vector<std::uint32_t> framelessMembers;
+    std::vector<std::uint32_t> framelessMembers{};
 
     bool isDwgSource() const noexcept {
       return status != DwgFieldListSourceAuthorizationStatus::NotDwgSource;
@@ -13057,11 +13058,10 @@ private:
   static std::uint32_t parseHexHandle(const std::string &text) {
     if (text.empty())
       return 0;
-    try {
-      return static_cast<std::uint32_t>(std::stoul(text, nullptr, 16));
-    } catch (...) {
-      return 0;
-    }
+    std::uint32_t handle = 0;
+    const char *end = text.data() + text.size();
+    const auto result = std::from_chars(text.data(), end, handle, 16);
+    return result.ec == std::errc{} && result.ptr == end ? handle : 0;
   }
 
   static ExternalReferencePathDiagnostic

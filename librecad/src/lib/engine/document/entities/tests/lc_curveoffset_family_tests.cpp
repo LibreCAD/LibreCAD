@@ -2,6 +2,10 @@
 // Direct offsets of fit-point splines, spline points, parabolas, polylines, splines and hyperbolas.
 
 #include "lc_curveoffset_fixture.h"
+#include "lc_curveoffsetengine.h"
+#include "lc_filtertestsupport.h"
+
+#include <QTemporaryDir>
 
 TEST_CASE("Consistent tangent-constrained linear spline can be offset",
           "[curve-offset][direct][fit-points][tangents][linear]") {
@@ -1099,6 +1103,198 @@ TEST_CASE("Reversed parabola traversal retains exact offset normals",
             REQUIRE_FALSE(result.branches.empty());
             CHECK(maxDeviation(result, exactCurve) <= options.tolerance.requestedGeometry);
         }
+    }
+}
+
+TEST_CASE("Orienting polyline children preserves the input header checks",
+          "[curve-offset][trim][polyline][exact]") {
+    RS_Polyline source;
+    source.addVertex({0, 0});
+    source.addVertex({10, 0});
+    source.addVertex({10, 10});
+    source.endPolyline();
+    const auto options = LC_CurveOffset::makeOffsetOptions(source, 1.0);
+    SECTION("inconsistent endpoint") { source.setEndpoint({100, 100}); }
+    SECTION("nonplanar start") { source.setStartpoint({0, 0, 1}); }
+    const auto result = LC_CurveOffsetInternal::createTrimmedPolylines(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1.0),
+        options, LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(result.status == LC_CurveOffsetStatus::InvalidSource);
+    CHECK(result.entities.empty());
+}
+
+TEST_CASE("Exact offsets validate projection metadata before copying children",
+          "[curve-offset][trim][polyline][exact][provenance]") {
+    RS_Polyline source;
+    source.addVertex({0, 0}, 1.0);
+    source.addVertex({4, 0});
+    source.endPolyline();
+    auto* arc = source.entityAt(0);
+    REQUIRE(arc);
+    bool supported = false;
+    SECTION("projected conic") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, "LibreCAD_CONIC_OCS")});
+    }
+    SECTION("malformed application name") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, 42)});
+    }
+    SECTION("unrelated application data") {
+        arc->setDrwExtData({std::make_shared<DRW_Variant>(1001, "CUSTOM_APP"),
+                            std::make_shared<DRW_Variant>(1000, "LibreCAD_CONIC_OCS")});
+        supported = true;
+    }
+    CHECK(LC_OffsetSourceGeometry::capture(source).has_value() == supported);
+    const auto result = LC_CurveOffsetInternal::createTrimmedPolylines(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 1),
+        LC_CurveOffset::makeOffsetOptions(source, 1), LC_CurveOffset::makeDirectSourceBudget());
+    CHECK(result.status == (supported ? LC_CurveOffsetStatus::Ok : LC_CurveOffsetStatus::InvalidSource));
+    CHECK(result.entities.size() == (supported ? 1u : 0u));
+}
+
+TEST_CASE("Two-child rings admit both joints but reject retracing arcs",
+          "[curve-offset][trim][polyline][exact][bulge]") {
+    RS_Polyline source;
+    double closingBulge = 0.0;
+    SECTION("diameter and semicircle") { closingBulge = 0.0; }
+    SECTION("lens") { closingBulge = 0.5; }
+    SECTION("semicircle traversed twice") { closingBulge = -1.0; }
+    const bool lens = closingBulge > 0.0;
+    const bool retraced = closingBulge < 0.0;
+    source.addVertex({0, 0}, lens ? 0.5 : 1.0);
+    source.addVertex({4, 0}, closingBulge);
+    source.setClosed(true);
+    source.endPolyline();
+    CHECK(LC_OffsetSourceGeometry::capture(source).has_value() == !retraced);
+
+    const auto result = LC_CurveOffsetInternal::createTrimmedPolylines(
+        source, LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 0.5),
+        LC_CurveOffset::makeOffsetOptions(source, 0.5), LC_CurveOffset::makeDirectSourceBudget());
+    if (retraced) {
+        CHECK(result.status == LC_CurveOffsetStatus::InvalidSource);
+        CHECK(result.entities.empty());
+        return;
+    }
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+    REQUIRE(offset);
+    REQUIRE(offset->isClosed());
+    const auto chain = storedSegments(*offset);
+    REQUIRE(chain.size() == 2);
+    CHECK(std::count_if(chain.begin(), chain.end(), [](const auto& segment) { return segment.arc; }) ==
+          (lens ? 2 : 1));
+    // Intersect the inset supports. The lens has two circles of radius 2
+    // about (2, ±1.5), the semicircle has radius 1.5 and a chord at y = -0.5.
+    const double halfChord = std::sqrt(lens ? 1.75 : 2.0);
+    for (const auto& segment : chain) {
+        CHECK(std::abs(segment.a.x - 2.0) == Approx(halfChord).margin(1e-8));
+        CHECK(segment.a.y == Approx(lens ? 0.0 : -0.5).margin(1e-8));
+        if (segment.arc) CHECK(segment.radius == Approx(lens ? 2.0 : 1.5));
+    }
+    CHECK(chain[0].b.distanceTo(chain[1].a) < 1e-8);
+    CHECK(chain[1].b.distanceTo(chain[0].a) < 1e-8);
+    CHECK(signedArea(chain) > 0.0);
+}
+
+TEST_CASE("Trimmed tangent lines and opposite bulges survive a DXF round trip",
+          "[curve-offset][trim][polyline][exact][bulge][dxf]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    RS_Polyline source;
+    source.addVertex({-4, 4});
+    source.addVertex({-4, 0}, 1.0);
+    source.addVertex({4, 0}, -1.0);
+    source.addVertex({12, 0});
+    source.addVertex({12, -4});
+    source.endPolyline();
+    const auto request = LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 0.5);
+    const auto options = LC_CurveOffset::makeOffsetOptions(source, 0.5);
+    const auto budget = LC_CurveOffset::makeDirectSourceBudget();
+    const auto ordinary = LC_CurveOffset::createEntities(source, request, options, budget);
+    REQUIRE(ordinary.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(ordinary.entities.size() == 1);
+    CHECK(dynamic_cast<const RS_Spline*>(ordinary.entities.front().get()) != nullptr);
+
+    auto result = LC_CurveOffsetInternal::createTrimmedPolylines(source, request, options, budget);
+    REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+    REQUIRE(result.entities.size() == 1);
+    auto* offset = dynamic_cast<RS_Polyline*>(result.entities.front().get());
+    REQUIRE(offset);
+    CHECK(offset->getParent() == nullptr);
+
+    const auto checkChain = [](const RS_Polyline& polyline) {
+        CHECK_FALSE(polyline.isClosed());
+        const auto segments = storedSegments(polyline);
+        REQUIRE(segments.size() == 4);
+        const RS_Vector ends[]{{-3.5, 4}, {-3.5, 0}, {3.5, 0}, {12.5, 0}, {12.5, -4}};
+        CHECK(polyline.getStartpoint().distanceTo(ends[0]) < 1e-8);
+        CHECK(polyline.getEndpoint().distanceTo(ends[4]) < 1e-8);
+        CHECK(polyline.getMin().distanceTo({-3.5, -4}) < 1e-8);
+        CHECK(polyline.getMax().distanceTo({12.5, 4.5}) < 1e-8);
+        for (std::size_t i = 0; i < segments.size(); ++i) {
+            CAPTURE(i);
+            CHECK(polyline.entityAt(static_cast<int>(i))->getParent() == &polyline);
+            CHECK(segments[i].a.distanceTo(ends[i]) < 1e-8);
+            CHECK(segments[i].b.distanceTo(ends[i + 1]) < 1e-8);
+            CHECK(segments[i].arc == (i == 1 || i == 2));
+        }
+        CHECK(segments[1].centre.distanceTo({0, 0}) < 1e-8);
+        CHECK(segments[1].radius == Approx(3.5));
+        CHECK(segments[1].sweep == Approx(M_PI));
+        CHECK(segments[2].centre.distanceTo({8, 0}) < 1e-8);
+        CHECK(segments[2].radius == Approx(4.5));
+        CHECK(segments[2].sweep == Approx(-M_PI));
+    };
+    checkChain(*offset);
+
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("offset.dxf"));
+    RS_Graphic original;
+    offset->setParent(&original);
+    offset->setLayer(original.getActiveLayer());
+    original.addEntity(result.entities.front().release());
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(original, path, RS2::FormatDXFRW));
+    RS_Graphic imported;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(imported, path, RS2::FormatDXFRW));
+    REQUIRE(imported.count() == 1);
+    const auto* restored = dynamic_cast<const RS_Polyline*>(imported.entityAt(0));
+    REQUIRE(restored);
+    checkChain(*restored);
+}
+
+TEST_CASE("Exact offsets preserve directed major sweeps and never reflect a collapsed radius",
+          "[curve-offset][trim][polyline][exact][bulge][major]") {
+    for (const bool reverse : {false, true}) {
+        CAPTURE(reverse);
+        RS_Polyline source;
+        source.addVertex({reverse ? 10.0 : 0.0, 0}, reverse ? -2.0 : 2.0);
+        source.addVertex({reverse ? 0.0 : 10.0, 0});
+        source.endPolyline();
+        const auto inset = [&](double d) {
+            const auto side = reverse ? LC_CurveOffsetSide::Right : LC_CurveOffsetSide::Left;
+            return LC_CurveOffsetInternal::createTrimmedPolylines(
+                source, LC_CurveOffset::makeSideRequest(side, d), LC_CurveOffset::makeOffsetOptions(source, d),
+                LC_CurveOffset::makeDirectSourceBudget());
+        };
+        const auto result = inset(0.5);
+        REQUIRE(result.status == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.entities.size() == 1);
+        const auto* offset = dynamic_cast<const RS_Polyline*>(result.entities.front().get());
+        REQUIRE(offset);
+        const auto segments = storedSegments(*offset);
+        REQUIRE(segments.size() == 1);
+        const auto& arc = segments.front();
+        REQUIRE(arc.arc);
+        CHECK(arc.centre.distanceTo({5, -3.75}) < 1e-8);
+        CHECK(arc.radius == Approx(5.75));
+        CHECK(arc.a.distanceTo({reverse ? 9.6 : 0.4, -0.3}) < 1e-8);
+        CHECK(arc.b.distanceTo({reverse ? 0.4 : 9.6, -0.3}) < 1e-8);
+        CHECK(std::tan(arc.sweep / 4.0) == Approx(reverse ? -2.0 : 2.0));
+        CHECK(inset(6.25).entities.empty());
+        CHECK(inset(7.0).entities.empty());
     }
 }
 

@@ -65,6 +65,7 @@ protected:
     void onMouseMoveEvent(int status, const LC_MouseEvent* e) override;
     bool isInVisualSnapStatus(int status) override;
     void setDimSourceEntity(RS_Entity* en, bool controlPressed, const RS_Vector& pos);
+    bool isExpectingText() const override { return getStatus() == SetText; }
     bool doProcessCommand(int status, const QString &c) override;
     void onCoordinateEvent(int status, bool isZero, const RS_Vector &coord) override;
     virtual RS_Vector preparePreview(RS_Entity *en, RS_Vector &position, bool forcePosition) = 0;

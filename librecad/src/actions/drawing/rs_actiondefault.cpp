@@ -1353,18 +1353,28 @@ void RS_ActionDefault::onMouseMovingRefCompleted(const LC_MouseEvent* e) {
         clone->moveRef(m_actionData->v1, m_actionData->v2 - m_actionData->v1);
     }
 
+    const bool copyFromCenter = ctrlPressed &&
+        (type == RS2::EntityCircle || type == RS2::EntityEllipse) &&
+        m_actionData->v1 == refMovingEntity->getCenter();
+
     if (m_document != nullptr) {
-        // delete and add this into undo
-        m_document->undoableModify(m_viewport, [refMovingEntity, clone](LC_DocumentModificationBatch& ctx)-> bool {
-                            ctx.dontSetActiveLayerAndPen();
-                            clone->setLayer(refMovingEntity->getLayer());
-                            clone->setPen(refMovingEntity->getPen(false));
-                            ctx += clone;
-                            ctx -= refMovingEntity;
-                            return true;
-                        }, [](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
-                            doc->select(ctx.entitiesToAdd);
-                        });
+        m_document->undoableModify(m_viewport,
+            [refMovingEntity, clone, copyFromCenter](LC_DocumentModificationBatch& ctx)-> bool {
+                ctx.dontSetActiveLayerAndPen();
+                clone->setLayer(refMovingEntity->getLayer());
+                clone->setPen(refMovingEntity->getPen(false));
+                ctx += clone;
+                if (!copyFromCenter) {
+                    ctx -= refMovingEntity;
+                }
+                return true;
+            },
+            [copyFromCenter, refMovingEntity](const LC_DocumentModificationBatch& ctx, RS_Document* doc)-> void {
+                if (copyFromCenter) {
+                    doc->unselect(refMovingEntity);
+                }
+                doc->select(ctx.entitiesToAdd);
+            });
     }
     goToNeutralStatus();
     deleteSnapper();

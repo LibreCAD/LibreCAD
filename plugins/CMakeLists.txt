@@ -1,34 +1,18 @@
-include_directories(
-../librecad/src/plugins
-../libraries/muparser/include
-)
-
-set(PLUGIN_HEADERS
-  ../../librecad/src/plugins/qc_plugininterface.h
-  ../../librecad/src/plugins/document_interface.h
-  ../../librecad/src/plugins/document_interface.h
-  ../../libraries/muparser/include/muParser.h
-  ../../libraries/muparser/include/muParserBase.h
-  ../../libraries/muparser/include/muParserBytecode.h
-  ../../libraries/muparser/include/muParserCallback.h
-  ../../libraries/muparser/include/muParserDef.h
-  ../../libraries/muparser/include/muParserDLL.h
-  ../../libraries/muparser/include/muParserError.h
-  ../../libraries/muparser/include/muParserFixes.h
-  ../../libraries/muparser/include/muParserInt.h
-  ../../libraries/muparser/include/muParserTemplateMagic.h
-  ../../libraries/muparser/include/muParserToken.h
-  ../../libraries/muparser/include/muParserTokenReader.h
-  ../../libraries/muparser/src/muParser.cpp
-  ../../libraries/muparser/src/muParserBase.cpp
-  ../../libraries/muparser/src/muParserBytecode.cpp
-  ../../libraries/muparser/src/muParserCallback.cpp
-  ../../libraries/muparser/src/muParserDLL.cpp
-  ../../libraries/muparser/src/muParserError.cpp
-  ../../libraries/muparser/src/muParserInt.cpp
-  ../../libraries/muparser/src/muParserTokenReader.cpp
-
-   )
+function(add_librecad_plugin name)
+    # Qt 6.4 ignores source arguments to qt_add_plugin. Add them explicitly
+    # so the AppImages contain loadable plugins on Ubuntu 24.04.
+    qt_add_plugin(${name} SHARED)
+    target_sources(${name} PRIVATE ${ARGN})
+    if(WIN32)
+        target_sources(${name} PRIVATE plugin.rc)
+    endif()
+    target_include_directories(${name} PRIVATE "${PROJECT_SOURCE_DIR}/librecad/src/plugins")
+    target_compile_definitions(${name} PRIVATE DWGSUPPORT)
+    target_link_libraries(${name} PRIVATE Qt6::Core Qt6::Widgets)
+    install(TARGETS ${name}
+        BUNDLE DESTINATION ${LIBRECAD_PLUGIN_INSTALL_DIR}
+        LIBRARY DESTINATION ${LIBRECAD_PLUGIN_INSTALL_DIR})
+endfunction()
 
 set(PLUGIN_TS_FILES
     plugins_ar.ts

@@ -5,6 +5,7 @@
  */
 #include "lc_offsetworkerresult.h"
 #include "lc_offsetworkerwire.h"
+#include "lc_offsetbatchpreparation.h"
 
 #include <QCborValue>
 #include <algorithm>
@@ -83,6 +84,7 @@ template<class T> constexpr qint64 enumMax() {
     else if constexpr (std::is_same_v<T, Reason>) return qint64(Reason::LimitExceeded);
     else if constexpr (std::is_same_v<T, Status>) return qint64(Status::LimitExceeded);
     else if constexpr (std::is_same_v<T, LC_OffsetSourceStatus>) return qint64(LC_OffsetSourceStatus::LimitExceeded);
+    // RequiresClosedOutline is a selection refusal before worker submission.
     else if constexpr (std::is_same_v<T, LC_OffsetFailureDetail>) return qint64(LC_OffsetFailureDetail::AmbiguousSide);
     else if constexpr (std::is_same_v<T, LC_OffsetPlainReason>) return qint64(LC_OffsetPlainReason::UndefinedDefinition);
     else if constexpr (std::is_same_v<T, LC_OffsetCurveAgain::Refusal>) return qint64(LC_OffsetCurveAgain::Refusal::FinalNotProvedUntrimmed);
@@ -496,6 +498,53 @@ bool admitReuse(ReuseAdmission& out, const SourceDiagnostics& source, const Req:
     out.count = count;
     return true;
 }
+bool uncachedDiagnostics(const SourceDiagnostics& s, const Req::Produce& op) {
+    using Source = LC_OffsetSourceStatus;
+    const auto runs = s.cacheEngineRuns;
+    const auto& attempted = s.attemptedOutputUsage;
+    // No reuse or rebase. Every attempt spends the remaining source budget.
+    const bool exhausted = runs && s.engineStatus == Status::LimitExceeded;
+    if ((runs != 0) != s.resolvedSide.has_value() ||
+        s.sampleUnits > runs * produceSamples(op) + (exhausted ? 1 : 0) ||
+        !usage(attempted, produceBudget(op)) || s.usage.deepEntities > attempted.deepEntities ||
+        (s.detail != LC_OffsetFailureDetail::None && !(s.status == Source::OffsetFailed &&
+            !runs && s.detail == LC_OffsetFailureDetail::InvalidDistance &&
+            s.engineStatus == Status::Ok && std::abs(op.distance) <= RS_TOLERANCE))) return false;
+    if (s.status == Source::Succeeded) {
+        // A failed final attempt can consume work without publishing its roots.
+        return s.stoppedBy == Source::OffsetFailed || (s.attemptedDeepCountComplete &&
+            s.usage.cubicPieces == attempted.cubicPieces && s.usage.outputEntities == attempted.outputEntities &&
+            s.usage.deepEntities == attempted.deepEntities);
+    }
+    if (s.status == Source::Vanished) return runs == 1 && zero(attempted);
+    if (s.stoppedBy != Source::Succeeded) return false;
+    if (s.status == Source::OffsetFailed) {
+        if (s.engineStatus != Status::Ok) return runs <= 1;
+        return !runs && (s.detail == LC_OffsetFailureDetail::InvalidDistance ||
+            !isValidOffsetBudget(op.limits.perSource) || !std::isfinite(op.copies * op.distance));
+    }
+    return s.status == Source::LimitExceeded;
+}
+// Replay the exact circle pick, including the drawing tolerance and second click.
+// A zero radius denotes disappearance. An ambiguous pick has no expected radius.
+std::optional<double> areaRadius(const Req::Produce& op, int copy) {
+    const auto& circle = *op.areaCircle();
+    const RS_Vector r{circle.radius, circle.radius};
+    const double extent = (circle.center - r).distanceTo(circle.center + r);
+    const auto onCircle = [&](const RS_Vector& p) {
+        return std::abs(p.distanceTo(circle.center) - circle.radius) <=
+            LC_OffsetBatchPreparation::pickTolerance(extent, p);
+    };
+    const auto* pick = &op.coordinate;
+    if (onCircle(*pick)) {
+        if (!op.fallback || onCircle(*op.fallback)) return std::nullopt;
+        pick = &*op.fallback;
+    }
+    const double distance = std::abs(copy * op.distance);
+    if (pick->distanceTo(circle.center) > circle.radius) return circle.radius + distance;
+    const double radius = circle.radius - distance;
+    return radius < RS_TOLERANCE || radius <= kOffsetVanishBand * std::max(extent, distance) ? 0.0 : radius;
+}
 bool legacySource(const Req::Produce& op);
 bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t groups,
     std::size_t plain, std::size_t rebases, std::size_t outputs, const ReuseAdmission* reused = nullptr) {
@@ -503,7 +552,8 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
     const auto cap = produceBudget(op);
     const bool legacy = legacySource(op);
     const std::size_t copies = std::size_t(op.copies);
-    if (!admitted(s) || !admitted(d.outputStatus) || s.copiesRequested != op.copies ||
+    if (!op.hasValidPolicy(reused != nullptr) || !admitted(s) || !admitted(d.outputStatus) ||
+        s.copiesRequested != op.copies ||
         s.copiesMade > op.copies || s.sourceRemoved || groups != std::size_t(s.copiesMade) ||
         s.copiesKeptPlain != int(plain) || plain > groups || rebases > copies ||
         s.rebaseEngineRuns > rebases || s.cacheEngineRuns > copies ||
@@ -512,6 +562,23 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
         s.intersectionPairAllowance > copies * producePairs(op) ||
         s.adoptionAttempts > copies || !checkWorkBound(s.adoptionCheckWork, s.adoptionAttempts) ||
         !usage(s.usage, cap)) return false;
+    if (op.areaCircle()) {
+        if (s.cacheEngineRuns || s.sampleUnits || s.resolvedSide ||
+            s.usage.outputEntities != std::size_t(s.copiesMade) || s.usage.deepEntities != s.usage.outputEntities)
+            return false;
+        // Exact copies cannot fail partway through a series. A collapsed
+        // radius stops it, and exhausting the budget discards all copies.
+        if (s.stoppedBy != LC_OffsetSourceStatus::Succeeded && s.stoppedBy != LC_OffsetSourceStatus::Vanished)
+            return false;
+        if ((s.copiesMade || s.status == LC_OffsetSourceStatus::Vanished) && s.detail != LC_OffsetFailureDetail::None)
+            return false;
+        if (s.stoppedBy == LC_OffsetSourceStatus::Vanished) {
+            // Preparation checks the remaining budget before testing the next radius.
+            if ((s.status != LC_OffsetSourceStatus::Succeeded && s.status != LC_OffsetSourceStatus::Vanished) ||
+                s.usage.outputEntities >= cap.maxOutputEntities || s.usage.deepEntities >= cap.maxDeepEntities ||
+                areaRadius(op, s.copiesMade + 1) != 0.0) return false;
+        }
+    } else if ((op.mode == LC_OffsetMode::Area || op.producesPolylines()) && !uncachedDiagnostics(s, op)) return false;
     if (s.resolvedSide && *s.resolvedSide != LC_CurveOffsetSide::Left &&
         *s.resolvedSide != LC_CurveOffsetSide::Right) return false;
     const bool wrap = op.asOffsetCurve && !op.preview;
@@ -525,6 +592,10 @@ bool productionHeader(const Produced& d, const Req::Produce& op, std::size_t gro
     if (!usage(s.attemptedOutputUsage, attempted) ||
         (!s.attemptedDeepCountComplete && !s.attemptedOutputUsage.outputEntities)) return false;
     const bool success = s.status == LC_OffsetSourceStatus::Succeeded;
+    // The kernel rejects the whole series before attempting the first copy.
+    if ((success || s.status == LC_OffsetSourceStatus::Vanished) &&
+        (!isValidOffsetBudget(cap) || std::abs(op.distance) <= RS_TOLERANCE ||
+         !std::isfinite(op.copies * op.distance))) return false;
     if (success) {
         const auto completedOrStopped = std::size_t(s.copiesMade) + (s.copiesMade < op.copies ? 1 : 0);
         if (legacy) {
@@ -586,40 +657,35 @@ bool productionPlain(const LC_OffsetPlainOutcome& p, ProductionScan& scan, const
 bool legacySource(const Req::Produce& op) {
     const auto* source = std::get_if<LC_OffsetSourceGeometry>(&op.source);
     if (!source) return false;
+    if (op.mode == LC_OffsetMode::Area) return op.areaCircle() != nullptr;
     using Kind = LC_OffsetSourceGeometry::Kind;
     const auto kind = source->kind();
-    return kind == Kind::Line || kind == Kind::Arc || kind == Kind::Circle || kind == Kind::Polyline;
+    return kind == Kind::Line || kind == Kind::Arc || kind == Kind::Circle;
 }
-bool producedGeometryCounts(const LC_OffsetSourceGeometry& geometry, Counts& counts, std::size_t cap) {
-    if (!geometry.isWellFormedOutput()) return false;
-    using Kind = LC_OffsetSourceGeometry::Kind;
-    switch (geometry.kind()) {
-    case Kind::Line:
-        counts = {1, 2, 0};
-        break;
-    case Kind::Arc:
-    case Kind::Circle:
-        counts = {1, 0, 0};
-        break;
-    case Kind::Polyline: {
-        const auto& polyline = std::get<LC_OffsetPolylineData>(geometry.value);
-        if (polyline.segments.size() > cap) return false;
-        std::size_t controls = 0;
-        for (const auto& segment : polyline.segments)
-            if (std::holds_alternative<RS_LineData>(segment) && !add(controls, 2, 32768)) return false;
-        counts = {polyline.segments.size(), controls, 0};
-        break;
+bool producedGeometryCounts(const LC_OffsetSourceGeometry& geometry, const Req::Produce& op,
+                            std::size_t ordinal, Counts& counts, std::size_t cap) {
+    const auto* source = std::get_if<LC_OffsetSourceGeometry>(&op.source);
+    if (!source || geometry.kind() != source->kind() || !geometry.isWellFormedOutput()) return false;
+    if (op.mode == LC_OffsetMode::Area) {
+        const auto* circle = op.areaCircle();
+        if (!circle) return false;
+        const auto& actual = std::get<RS_CircleData>(geometry.value);
+        if (actual.center.x != circle->center.x || actual.center.y != circle->center.y ||
+            areaRadius(op, int(ordinal + 1)) != actual.radius) return false;
     }
-    default:
-        return false;
+    if (const auto* path = std::get_if<LC_OffsetPolylineData>(&geometry.value)) {
+        // Closed sources yield only cycles. Open ones may split into chains and cycles.
+        // Only Area inputs may cross. A trimmed result must also be simple at the seam.
+        if (path->segments.size() > cap || (op.polyline()->closed && !path->closed) ||
+            !geometry.isWellFormed()) return false;
+        counts.spans = path->segments.size();
+        for (const auto& segment : path->segments)
+            if (std::holds_alternative<RS_LineData>(segment)) counts.controls += 2;
+    } else {
+        // Ordinary circular arcs and circles take one leaf each.
+        counts = {1, 0, 0};
     }
     return counts.spans <= cap;
-}
-std::size_t producedGeometryDepth(const LC_OffsetSourceGeometry& geometry) {
-    if (geometry.kind() != LC_OffsetSourceGeometry::Kind::Polyline) return 1;
-    // measureOffsetOutput() counts leaves, not container nodes. A polyline's
-    // emitted line/arc children are therefore its complete deep-entity cost.
-    return std::get<LC_OffsetPolylineData>(geometry.value).segments.size();
 }
 bool productionRebase(const LC_OffsetRebaseOutcome& a, ProductionScan& scan,
     const Produced& d, const Req::Produce& op, const ReuseAdmission* reused = nullptr) {
@@ -685,7 +751,7 @@ bool productionRebase(const LC_OffsetRebaseOutcome& a, ProductionScan& scan,
     }
     return true;
 }
-bool nativeForCopy(const ProductionScan& scan, const Produced& d, const Req::Produce& op, std::size_t copy) {
+bool nativeForCopy(const ProductionScan& scan, const Req::Produce& op, std::size_t copy) {
     if (!op.asOffsetCurve || op.preview || !op.context.topLevel) return false;
     if (op.source.index() == 0) return !scan.plain[copy];
     return op.context.nativeSource && scan.adopted[copy];
@@ -709,6 +775,10 @@ bool productionDefinition(const Curve& curve, std::size_t ordinal, const Produce
 }
 bool productionTail(const ProductionScan& scan, const Produced& d, const Req::Produce& op) {
     if (scan.roots != d.source.usage.outputEntities || scan.rebaseRuns != d.source.rebaseEngineRuns) return false;
+    // Several validated pieces may combine into one exact child. Every child is a leaf.
+    if (op.producesPolylines() && d.outputStatus == OrdinaryStatus::Complete &&
+        (scan.geometry.spans > d.source.usage.cubicPieces ||
+         scan.geometry.spans != d.source.usage.deepEntities)) return false;
     if (op.source.index() == 1 && op.context.nativeSource && op.asOffsetCurve && !op.preview) {
         if (scan.cacheRuns != d.source.cacheEngineRuns || scan.pairAllowance != d.source.intersectionPairAllowance) return false;
     } else if (d.source.intersectionPairAllowance != d.source.cacheEngineRuns * producePairs(op)) return false;
@@ -727,6 +797,22 @@ bool productionTail(const ProductionScan& scan, const Produced& d, const Req::Pr
     }
     return true;
 }
+bool closedAreaCache(const RS_SplineData& data) {
+    // chainEntity splits one Bezier at its midpoint and uses that same point
+    // at both ends of the clamped spline. A periodic flag cannot seal a gap.
+    const auto& p = data.controlPoints;
+    if (data.m_periodicFlag || data.m_closedFlag || data.fitTangentsConstrained || p.size() < 4) return false;
+    const auto atStart = [&](const RS_Vector& q) { return q.x == p.front().x && q.y == p.front().y; };
+    if (!atStart(p.back())) return false;
+    // A point or a line traced in both directions cannot bound a filled region.
+    const auto next = std::find_if_not(p.begin() + 1, p.end(), atStart);
+    if (next == p.end()) return false;
+    const auto axis = *next - p.front();
+    return std::any_of(next + 1, p.end(), [&](const RS_Vector& q) {
+        const double cross = axis.crossP(q - p.front()).z;
+        return std::isfinite(cross) && cross != 0;
+    });
+}
 bool produced(const Produced& d, const Req::Produce& op, const ReuseAdmission* reused = nullptr) {
     if (!productionHeader(d, op, d.copyOutputCounts.size(), d.keptPlain.size(), d.rebases.size(), d.outputs.size(), reused)) return false;
     ProductionScan scan;
@@ -735,26 +821,28 @@ bool produced(const Produced& d, const Req::Produce& op, const ReuseAdmission* r
     for (const auto& p : d.keptPlain) if (!productionPlain(p, scan, d, op)) return false;
     for (const auto& a : d.rebases) if (!productionRebase(a, scan, d, op, reused)) return false;
     std::size_t ordinal = 0, end = scan.copies[0];
-    const auto cap = produceBudget(op);
+    const auto spanLimit = d.storedSpanLimit(op);
     for (std::size_t i = 0; i < d.outputs.size(); ++i) {
         while (i >= end && ordinal + 1 < d.copyOutputCounts.size()) end += scan.copies[++ordinal];
         const auto& item = d.outputs[i];
-        const bool nativeExpected = nativeForCopy(scan, d, op, ordinal);
+        if ((op.producesPolylines() || op.areaCircle()) && !std::holds_alternative<LC_OffsetSourceGeometry>(item)) return false;
+        const bool nativeExpected = nativeForCopy(scan, op, ordinal);
         Counts c;
         if (const auto* line = std::get_if<Req::Segment>(&item)) {
-            if (nativeExpected || !admitted(line->start) || !admitted(line->end)) return false;
+            if (op.mode == LC_OffsetMode::Area || nativeExpected ||
+                !admitted(line->start) || !admitted(line->end)) return false;
             c = {1, 2, 0};
         } else if (const auto* data = std::get_if<RS_SplineData>(&item)) {
-            if (nativeExpected || !cache(*data, c, cap.maxCubicPieces)) return false;
+            if (nativeExpected || !cache(*data, c, spanLimit) ||
+                (op.mode == LC_OffsetMode::Area && !closedAreaCache(*data))) return false;
         } else if (const auto* value = std::get_if<Curve>(&item)) {
             if (!nativeExpected || scan.copies[ordinal] != 1 ||
-                !curve(*value, c, cap.maxCubicPieces) || !productionDefinition(*value, ordinal, d, op)) return false;
+                !curve(*value, c, spanLimit) || !productionDefinition(*value, ordinal, d, op)) return false;
         } else if (const auto* geometry = std::get_if<LC_OffsetSourceGeometry>(&item)) {
-            if (!legacySource(op) || nativeExpected || !producedGeometryCounts(*geometry, c, cap.maxCubicPieces)) return false;
+            if (nativeExpected || !producedGeometryCounts(*geometry, op, ordinal, c, spanLimit)) return false;
         } else return false;
-        if (!ordinaryCount(scan.geometry, c, cap.maxCubicPieces)) return false;
-        if (!add(scan.minimumDeep, item.index() == 0 ? 1 : item.index() == 3 ?
-                producedGeometryDepth(std::get<LC_OffsetSourceGeometry>(item)) :
+        if (!ordinaryCount(scan.geometry, c, spanLimit)) return false;
+        if (!add(scan.minimumDeep, item.index() == 0 || item.index() == 3 ? c.spans :
                 kOffsetDeepEntitiesPerOutputSpline - 1,
                 d.source.usage.deepEntities)) return false;
     }
@@ -791,44 +879,44 @@ bool readProduced(const QCborValue& v, Produced& d, const Req::Produce& op, bool
         if (materialize) d.rebases.push_back(r);
     }
     std::size_t ordinal = 0, end = scan.copies[0], index = 0;
-    const auto cap = produceBudget(op);
+    const auto spanLimit = d.storedSpanLimit(op);
     for (const auto& item : outputs) {
         while (index >= end && ordinal + 1 < std::size_t(groups.size())) end += scan.copies[++ordinal];
         QCborArray output, segment;
         std::size_t type;
         Counts c;
         std::size_t minimumDeep = kOffsetDeepEntitiesPerOutputSpline - 1;
-        const bool nativeExpected = nativeForCopy(scan, d, op, ordinal);
-        if (!array(item, 2, output) || !read(output.at(0), type)) return false;
+        const bool nativeExpected = nativeForCopy(scan, op, ordinal);
+        if (!array(item, 2, output) || !read(output.at(0), type) ||
+            ((op.producesPolylines() || op.areaCircle()) && type != 3)) return false;
         if (type == 0) {
             Req::Segment line;
-            if (nativeExpected || !array(output.at(1), 2, segment) ||
+            if (op.mode == LC_OffsetMode::Area || nativeExpected || !array(output.at(1), 2, segment) ||
                 !read(segment.at(0), line.start) || !read(segment.at(1), line.end)) return false;
             c = {1, 2, 0};
             minimumDeep = 1;
             if (materialize) d.outputs.emplace_back(line);
         } else if (type == 1) {
-            if (nativeExpected || !scanCache(output.at(1), c, cap.maxCubicPieces)) return false;
+            if (nativeExpected || !scanCache(output.at(1), c, spanLimit)) return false;
             if (materialize) {
                 auto data = Req::Values::decodeCache(output.at(1).toArray());
-                if (!data) return false;
+                if (!data || (op.mode == LC_OffsetMode::Area && !closedAreaCache(*data))) return false;
                 d.outputs.emplace_back(std::move(*data));
             }
         } else if (type == 2) {
             Curve value;
             if (!nativeExpected || scan.copies[ordinal] != 1 ||
-                !readCurve(output.at(1), value, c, cap.maxCubicPieces, materialize) ||
+                !readCurve(output.at(1), value, c, spanLimit, materialize) ||
                 !productionDefinition(value, ordinal, d, op)) return false;
             if (materialize) d.outputs.emplace_back(std::move(value));
         } else if (type == 3) {
             if (!output.at(1).isArray() || nativeExpected) return false;
             auto geometry = Req::Values::decodeProducedGeometry(output.at(1).toArray());
-            if (!geometry || !legacySource(op) ||
-                !producedGeometryCounts(*geometry, c, cap.maxCubicPieces)) return false;
-            minimumDeep = producedGeometryDepth(*geometry);
+            if (!geometry || !producedGeometryCounts(*geometry, op, ordinal, c, spanLimit)) return false;
+            minimumDeep = c.spans;
             if (materialize) d.outputs.emplace_back(std::move(*geometry));
         } else return false;
-        if (!ordinaryCount(scan.geometry, c, cap.maxCubicPieces) ||
+        if (!ordinaryCount(scan.geometry, c, spanLimit) ||
             !add(scan.minimumDeep, minimumDeep, d.source.usage.deepEntities)) return false;
         ++index;
     }
@@ -949,8 +1037,7 @@ struct TrimContext {
     std::optional<Req::Segment> lineCutter;
 };
 TrimContext trimContext(const Req::Request& r, std::size_t roots) {
-    TrimContext c{trimLimits(r)};
-    c.rootCount = roots;
+    TrimContext c{trimLimits(r), 0, 0, roots, false, false, Counts{}, nullptr, std::nullopt};
     const RS_SplineData* data;
     const Req::Cutter* cutter;
     if (r.operation.index() == 2) {

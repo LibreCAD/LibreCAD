@@ -29,6 +29,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "lc_offset_options_widget.h"
 
 #include "lc_action_modify_offset.h"
+#include "rs_modification.h"
 #include <QSignalBlocker>
 #include "ui_lc_offset_options_widget.h"
 
@@ -44,6 +45,21 @@ LC_OffsetOptionsWidget::LC_OffsetOptionsWidget(): ui(new Ui::LC_OffsetOptionsWid
     connect(ui->leDist, &QLineEdit::editingFinished, this, &LC_OffsetOptionsWidget::onDistEditingFinished);
     connect(ui->sbNumberOfCopies, &QSpinBox::valueChanged, this, &LC_OffsetOptionsWidget::onNumberOfCopiesValueChanged);
     connect(ui->cbFixedDistance, &QCheckBox::clicked, this, &LC_OffsetOptionsWidget::onFixedDistanceClicked);
+    connect(ui->cbOffsetMode, &QComboBox::currentIndexChanged, this, [this](int index) {
+        const QPointer<LC_ActionModifyOffset> action(m_action);
+        action->setOffsetMode(index == 1 ? LC_OffsetMode::Area : LC_OffsetMode::Curve);
+        if (action) action->updateOptions();
+    });
+    connect(ui->cbFillRule, &QComboBox::currentIndexChanged, this, [this](int index) {
+        const QPointer<LC_ActionModifyOffset> action(m_action);
+        action->setFillRule(index == 1 ? LC_CurveFillRule::EvenOdd : LC_CurveFillRule::NonZero);
+        if (action) action->updateOptions();
+    });
+    connect(ui->cbOffsetJoin, &QComboBox::currentIndexChanged, this, [this](int index) {
+        const QPointer<LC_ActionModifyOffset> action(m_action);
+        action->setOffsetJoin(index == 1 ? LC_OffsetJoin::Round : LC_OffsetJoin::Miter);
+        if (action) action->updateOptions();
+    });
     connect(ui->cbEditableOffsetCurve, &QCheckBox::clicked, this,
         &LC_OffsetOptionsWidget::onEditableOffsetCurveClicked);
     pickDistanceSetup("distance", ui->tbPickDistance, ui->leDist);
@@ -76,7 +92,8 @@ void LC_OffsetOptionsWidget::doUpdateByAction(RS_ActionInterface* a) {
     const QSignalBlocker distanceSignals(ui->leDist), fixedSignals(ui->cbFixedDistance),
         multipleSignals(ui->cbMultipleCopies), numberSignals(ui->sbNumberOfCopies),
         layerSignals(ui->cbCurrentLayer), attributeSignals(ui->cbCurrentAttr),
-        originalSignals(ui->cbKeepOriginals), nativeSignals(ui->cbEditableOffsetCurve);
+        originalSignals(ui->cbKeepOriginals), nativeSignals(ui->cbEditableOffsetCurve),
+        modeSignals(ui->cbOffsetMode), fillSignals(ui->cbFillRule), joinSignals(ui->cbOffsetJoin);
     ui->leDist->setText(dist);
     ui->leDist->setEnabled(distanceFixed);
     ui->tbPickDistance->setEnabled(distanceFixed);
@@ -88,6 +105,14 @@ void LC_OffsetOptionsWidget::doUpdateByAction(RS_ActionInterface* a) {
     ui->cbCurrentLayer->setChecked(useCurrentLayer);
     ui->cbCurrentAttr->setChecked(useCurrentAttributes);
     ui->cbKeepOriginals->setChecked(keepOriginals);
+    const bool area = m_action->offsetMode() == LC_OffsetMode::Area;
+    ui->cbOffsetMode->setCurrentIndex(area ? 1 : 0);
+    ui->cbFillRule->setVisible(area);
+    ui->cbFillRule->setCurrentIndex(m_action->fillRule() == LC_CurveFillRule::EvenOdd ? 1 : 0);
+    ui->cbOffsetJoin->setVisible(!area);
+    ui->cbOffsetJoin->setEnabled(!area);
+    ui->cbOffsetJoin->setCurrentIndex(m_action->offsetJoin() == LC_OffsetJoin::Round ? 1 : 0);
+    ui->cbEditableOffsetCurve->setEnabled(!area);
     ui->cbEditableOffsetCurve->setChecked(m_action->isEditableOffsetCurve());
 }
 
@@ -100,8 +125,9 @@ void LC_OffsetOptionsWidget::onDistEditingFinished() {
 }
 
 void LC_OffsetOptionsWidget::onFixedDistanceClicked(const bool val) {
-    m_action->setDistanceFixed(val);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setDistanceFixed(val);
+    if (action) action->updateOptions();
 }
 
 void LC_OffsetOptionsWidget::onEditableOffsetCurveClicked(bool enabled) {
@@ -115,8 +141,9 @@ void LC_OffsetOptionsWidget::cbKeepOriginalsClicked(const bool val) {
 }
 
 void LC_OffsetOptionsWidget::cbMultipleCopiesClicked(const bool val) {
-    m_action->setUseMultipleCopies(val);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setUseMultipleCopies(val);
+    if (action) action->updateOptions();
 }
 
 void LC_OffsetOptionsWidget::cbUseCurrentAttributesClicked(const bool val) {
@@ -133,6 +160,7 @@ void LC_OffsetOptionsWidget::onNumberOfCopiesValueChanged(int number) {
     if (number < 1) {
         number = 1;
     }
-    m_action->setCopiesNumber(number);
-    m_action->updateOptions();
+    const QPointer<LC_ActionModifyOffset> action(m_action);
+    action->setCopiesNumber(number);
+    if (action) action->updateOptions();
 }

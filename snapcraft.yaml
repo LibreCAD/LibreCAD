@@ -29,12 +29,9 @@ apps:
     desktop: usr/share/applications/org.librecad.librecad.desktop
     common-id: org.librecad.librecad.desktop
     environment:
-      SNAP_DESKTOP_RUNTIME: $SNAP
       QTCHOOSER_NO_GLOBAL_DIR: 1
       QT_SELECT: snappy-qt6
       HOME: $SNAP_USER_DATA
-      QTDIR: /snap/kde-qt6-core24-sdk/current/qt6
-      QT_PLUGIN_PATH: /snap/kde-qt6-core24-sdk/current/qt6/plugins
 
     extensions:
       - kde-neon-6
@@ -110,11 +107,9 @@ parts:
       - libcups2-dev
       - libv4lconvert0
     override-build: |
-      # craftctl default
-      #export QT_SELECT=qt6
-      #pwd
       cmake ../../..
-      make -r -j$(nproc)
+      # The application target also builds its worker and both sets of catalogs.
+      make -r -j"$(nproc)" librecad
 
     #stage-packages:
       #- libfreetype6
@@ -124,27 +119,14 @@ parts:
       - -usr/share/pkgconfig
 
     override-stage: |
-      #echo "1"
-      #echo $PWD 
-      #find .. -type f -name librecad
-      echo "current folder"
-      pwd
-      ls
-      pushd ..
-      echo "parent folder"
-      pwd
-      ls
-      popd
       export SRC_DIR=../parts/librecad/build/
-      echo $CRAFT_STAGE
       mkdir -p $CRAFT_STAGE/usr/bin
       mkdir -p $CRAFT_STAGE/usr/share/icons
       mkdir -p $CRAFT_STAGE/usr/share/librecad/resources/qm
       mkdir -p $CRAFT_STAGE/usr/share/applications
       mkdir -p usr/bin
       mkdir -p usr/share/librecad
-      cp -a $SRC_DIR/librecad $CRAFT_STAGE/usr/bin/
-      #cp -a $SRC_DIR/ttf2lff $CRAFT_STAGE/usr/bin/
+      install -m 0755 "$SRC_DIR/librecad" "$SRC_DIR/LibreCADOffsetWorker" "$CRAFT_STAGE/usr/bin/"
       cp -a $SRC_DIR/*.qm $CRAFT_STAGE/usr/share/librecad/resources/qm
       rsync -vaut ../librecad/support/* $CRAFT_STAGE/usr/share/librecad/resources/
       export DESKTOP_DIR=../parts/librecad/src/desktop
