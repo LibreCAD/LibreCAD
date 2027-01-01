@@ -10,6 +10,7 @@
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
+#include "rs_constructionline.h"
 #include "rs_ellipse.h"
 #include "rs_line.h"
 
@@ -517,6 +518,34 @@ void intersectLine(const RS_Spline& spline, const std::vector<Piece>& pieces,
         }
         collectPolynomialHits(spline, piece, bern, hits, [&](const RS_Vector& point) {
             return onSegment(line, point);
+        });
+    }
+}
+
+void intersectConstructionLine(const RS_Spline& spline, const std::vector<Piece>& pieces,
+                               const RS_Vector& origin, const RS_ConstructionLine& line,
+                               RS_VectorSolutions& hits) {
+    const RS_Vector delta = line.getPoint2() - line.getPoint1();
+    if (!delta.valid || !(delta.squared() > 0)) {
+        return;
+    }
+    // A construction line is infinite. The finite-segment clip used for an
+    // RS_Line would drop hits outside the two definition points.
+    const LC_Quadratic quadratic = line.getQuadratic();
+    const std::vector<double> ce = quadratic.getCoefficients();
+    if (ce.size() < 3) {
+        return;
+    }
+    const long double a = ce[0];
+    const long double b = ce[1];
+    const long double c = ce[2] + a * origin.x + b * origin.y;
+    for (const Piece& piece : pieces) {
+        std::vector<long double> bern(piece.controls.size());
+        for (size_t i = 0; i < piece.controls.size(); ++i) {
+            bern[i] = a * piece.controls[i].x + b * piece.controls[i].y + c * piece.controls[i].w;
+        }
+        collectPolynomialHits(spline, piece, bern, hits, [&](const RS_Vector& point) {
+            return line.isPointOnEntity(point, 1e-7 * pointScale(point));
         });
     }
 }
@@ -1037,6 +1066,11 @@ bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
     case RS2::EntityLine:
     case RS2::EntityCircle:
         return true;
+    case RS2::EntityConstructionLine: {
+        const auto* line = static_cast<const RS_ConstructionLine*>(other);
+        const RS_Vector delta = line->getPoint2() - line->getPoint1();
+        return delta.valid && delta.squared() > 0;
+    }
     case RS2::EntityArc:
         return static_cast<const RS_Arc*>(other)->getRadius() > 0;
     case RS2::EntityEllipse:
@@ -1067,6 +1101,9 @@ RS_VectorSolutions RS_Spline::getIntersection(const RS_Entity* other) const {
     switch (other->rtti()) {
     case RS2::EntityLine:
         intersectLine(*this, pieces, origin, *static_cast<const RS_Line*>(other), hits);
+        break;
+    case RS2::EntityConstructionLine:
+        intersectConstructionLine(*this, pieces, origin, *static_cast<const RS_ConstructionLine*>(other), hits);
         break;
     case RS2::EntityCircle:
         intersectCircle(*this, pieces, origin, *static_cast<const RS_Circle*>(other), hits);

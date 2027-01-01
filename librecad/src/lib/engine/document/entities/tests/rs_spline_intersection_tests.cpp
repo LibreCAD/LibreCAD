@@ -14,6 +14,7 @@
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
+#include "rs_constructionline.h"
 #include "rs_ellipse.h"
 #include "rs_information.h"
 #include "rs_line.h"
@@ -257,6 +258,31 @@ TEST_CASE("Cubic spline line intersection matches an independent sample",
         CHECK(hit.y == Approx(1.0).margin(1e-6));
     }
     CHECK(RS_Information::getIntersection(&cubic, &line, true).size() == 2);
+}
+
+TEST_CASE("A spline intersects an infinite construction line on the curve",
+          "[RS_Spline][intersection][spline-intersect]") {
+    RS_Spline cubic = makeSpline(3, {{0, 0}, {0, 2}, {2, 2}, {2, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
+    cubic.update();
+    const RS_Vector first(0.37390096630005892, 1.2);
+    const RS_Vector second(1.626099033699941, 1.2);
+
+    const RS_ConstructionLine crossing(nullptr, RS_ConstructionLineData({-1, 1.2}, {3, 1.2}));
+    requirePublished(cubic, crossing, {first, second}, 1e-6);
+
+    // The defining points sit between the two crossings. A finite line on
+    // that span misses the curve, and the construction line still meets it.
+    const RS_Line shortLine(RS_Vector(0.8, 1.2), RS_Vector(1.2, 1.2));
+    CHECK(RS_Information::getIntersection(&cubic, &shortLine, true).empty());
+    const RS_ConstructionLine shortSpan(nullptr, RS_ConstructionLineData({0.8, 1.2}, {1.2, 1.2}));
+    requirePublished(cubic, shortSpan, {first, second}, 1e-6);
+
+    const RS_ConstructionLine exterior(nullptr, RS_ConstructionLineData({-1, 1.6}, {3, 1.6}));
+    requirePublished(cubic, exterior, {}, 1e-6);
+
+    const RS_ConstructionLine degenerate(nullptr, RS_ConstructionLineData({1, 1.2}, {1, 1.2}));
+    CHECK_FALSE(cubic.usesCurveIntersection(&degenerate));
+    CHECK(cubic.getIntersection(&degenerate).empty());
 }
 
 TEST_CASE("A spline intersects a finite parabola or hyperbola on the span",

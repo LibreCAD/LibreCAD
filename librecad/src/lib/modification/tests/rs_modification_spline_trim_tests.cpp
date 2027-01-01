@@ -13,6 +13,7 @@
 #include "lc_division.h"
 #include "lc_parabola.h"
 #include "rs_arc.h"
+#include "rs_constructionline.h"
 #include "rs_entitycontainer.h"
 #include "rs_information.h"
 #include "rs_line.h"
@@ -261,4 +262,20 @@ TEST_CASE("A spline meets a spline-points curve and a bounded arc on the curve",
     parabolaDrawing.addEntity(chord.clone());
     LC_Division parabolaDivision{&parabolaDrawing};
     CHECK(parabolaDivision.collectAllIntersectionsWithEntity(&parabola).size() == 2);
+
+    RS_Spline cubic = cubicSpline();
+    const RS_ConstructionLine construction(nullptr, RS_ConstructionLineData({-1, 1.2}, {3, 1.2}));
+    CHECK(cubic.usesCurveIntersection(&construction));
+    const RS_VectorSolutions constructionHits = RS_Information::getIntersection(&cubic, &construction, true);
+    REQUIRE(constructionHits.size() == 2);
+    RS_EntityContainer constructionDrawing;
+    constructionDrawing.addEntity(cubic.clone());
+    LC_Division constructionDivision{&constructionDrawing};
+    const QVector<RS_Vector> constructionDivided = constructionDivision.collectAllIntersectionsWithEntity(&construction);
+    REQUIRE(constructionDivided.size() == 2);
+    for (const RS_Vector& hit : constructionDivided) {
+        CHECK(cubic.isPointOnEntity(hit, 1e-6));
+        CHECK(construction.isPointOnEntity(hit, 1e-6));
+        CHECK(hit.y == Approx(1.2).margin(1e-6));
+    }
 }
