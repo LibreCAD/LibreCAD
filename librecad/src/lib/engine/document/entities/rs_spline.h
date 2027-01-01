@@ -160,13 +160,14 @@ public:
 
   /**
    * Analytic intersections with a line, full circle, full ellipse or another
-   * spline. Display chords are not used. Bounded arcs stay empty.
+   * spline, including a closed spline. Display chords are not used. Bounded
+   * arcs stay empty.
    */
   RS_VectorSolutions getIntersection(const RS_Entity *other) const;
 
   /**
-   * True when trim and divide should intersect this open spline as the curve.
-   * Closed splines, bounded arcs and spline-points stay on their current paths.
+   * True when trim and divide should intersect this spline as the curve.
+   * Bounded arcs and spline-points stay on their current paths.
    */
   bool usesCurveIntersection(const RS_Entity *other) const;
 

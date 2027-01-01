@@ -1,6 +1,6 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Trim and divide against an RS_Spline use the curve, not the display chords.
-// Closed splines, spline-points pairs and bounded arcs stay on their current paths.
+// Spline-points pairs and bounded arcs stay on their current paths.
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -131,7 +131,7 @@ TEST_CASE("Dividing a line against a cubic spline collects the curve intersectio
     }
 }
 
-TEST_CASE("Closed splines, spline-points pairs and bounded arcs stay open",
+TEST_CASE("A closed spline intersects a line on the curve",
           "[RS_Spline][intersection][spline-trim]") {
     RS_SplineData closedData(2, true);
     closedData.controlPoints = {{0, 0}, {2, 0}, {2, 2}, {0, 2}};
@@ -139,10 +139,57 @@ TEST_CASE("Closed splines, spline-points pairs and bounded arcs stay open",
     RS_Spline closed(nullptr, closedData);
     closed.update();
     RS_Line line{nullptr, RS_Vector{-1.0, 1.0}, RS_Vector{3.0, 1.0}};
-    CHECK_FALSE(closed.usesCurveIntersection(&line));
-    CHECK(closed.getIntersection(&line).empty());
-    CHECK(RS_Information::getIntersection(&closed, &line, true).empty());
+    CHECK(closed.usesCurveIntersection(&line));
+    const RS_VectorSolutions hits = RS_Information::getIntersection(&closed, &line, true);
+    REQUIRE(hits.size() == 2);
+    std::vector<RS_Vector> points;
+    for (const RS_Vector& hit : hits) {
+        if (hit.valid) {
+            points.push_back(hit);
+        }
+    }
+    std::sort(points.begin(), points.end(), [](const RS_Vector& a, const RS_Vector& b) {
+        return a.x < b.x;
+    });
+    REQUIRE(points.size() == 2);
+    CHECK(points[0].distanceTo(RS_Vector{0.0, 1.0}) <= 1e-6);
+    CHECK(points[1].distanceTo(RS_Vector{2.0, 1.0}) <= 1e-6);
+    CHECK(closed.isPointOnEntity(points[0], 1e-6));
+    CHECK(closed.isPointOnEntity(points[1], 1e-6));
 
+    RS_EntityContainer drawing;
+    drawing.addEntity(closed.clone());
+    LC_Division division{&drawing};
+    QVector<RS_Vector> divided = division.collectAllIntersectionsWithEntity(&line);
+    std::vector<RS_Vector> dividedPoints;
+    for (const RS_Vector& hit : divided) {
+        if (hit.valid) {
+            dividedPoints.push_back(hit);
+        }
+    }
+    std::sort(dividedPoints.begin(), dividedPoints.end(), [](const RS_Vector& a, const RS_Vector& b) {
+        return a.x < b.x;
+    });
+    REQUIRE(dividedPoints.size() == 2);
+    CHECK(dividedPoints[0].distanceTo(RS_Vector{0.0, 1.0}) <= 1e-6);
+    CHECK(dividedPoints[1].distanceTo(RS_Vector{2.0, 1.0}) <= 1e-6);
+
+    LC_DocumentModificationBatch ctx;
+    const LC_TrimResult trimmed = RS_Modification::trim(RS_Vector{2.5, 1.0}, &line,
+                                                        RS_Vector{1.0, 1.0}, &closed,
+                                                        false, ctx);
+    REQUIRE(trimmed.trimmed1 != nullptr);
+    const RS_Vector end = trimmed.trimmed1->getEndpoint();
+    const RS_Vector start = trimmed.trimmed1->getStartpoint();
+    const RS_Vector cut = end.distanceTo(RS_Vector{2.0, 1.0}) < start.distanceTo(RS_Vector{2.0, 1.0})
+        ? end : start;
+    CHECK(cut.distanceTo(RS_Vector{2.0, 1.0}) <= 1e-6);
+    CHECK(closed.isPointOnEntity(cut, 1e-6));
+    qDeleteAll(ctx.entitiesToAdd);
+}
+
+TEST_CASE("Spline-points pairs and bounded arcs stay open",
+          "[RS_Spline][intersection][spline-trim]") {
     RS_Spline open = cubicSpline();
     LC_SplinePointsData pointsData{false, false};
     pointsData.useControlPoints = true;

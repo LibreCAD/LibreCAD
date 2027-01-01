@@ -339,16 +339,24 @@ bool insertKnotLocal(std::vector<RS_Vector>& controls, std::vector<double>& weig
 
 bool extractPieces(const RS_Spline& source, std::vector<Piece>& pieces, RS_Vector& origin) {
     pieces.clear();
-    if (!source.validate() || source.isClosed()) {
+    if (!source.validate()) {
         return false;
     }
     const int degree = source.getDegree();
     if (degree < 1 || degree > RS_Spline::MaxSupportedDegree) {
         return false;
     }
-    std::vector<RS_Vector> controls = source.getControlPoints();
-    std::vector<double> weights = source.getWeights();
-    std::vector<double> knots = source.getKnotVector();
+    // Public getters unwrap a closed spline and drop the wrapped seam. The
+    // stored net is the curve that evaluation uses, including that seam.
+    std::vector<RS_Vector> controls = source.isClosed()
+        ? source.getData().controlPoints
+        : source.getControlPoints();
+    std::vector<double> weights = source.isClosed()
+        ? source.getData().weights
+        : source.getWeights();
+    std::vector<double> knots = source.isClosed()
+        ? source.getData().knotslist
+        : source.getKnotVector();
     const std::vector<double> breaks = source.getBreakParameters();
     if (breaks.size() < 2 || weights.size() != controls.size()) {
         return false;
@@ -922,7 +930,7 @@ void intersectSpline(const RS_Spline& first, const RS_Spline& second, RS_VectorS
 } // namespace
 
 bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
-    if (other == nullptr || other == this || isClosed() || !validate()) {
+    if (other == nullptr || other == this || !validate()) {
         return false;
     }
     switch (other->rtti()) {
@@ -932,7 +940,7 @@ bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
     case RS2::EntityEllipse:
         return !static_cast<const RS_Ellipse*>(other)->isEllipticArc();
     case RS2::EntitySpline:
-        return !static_cast<const RS_Spline*>(other)->isClosed();
+        return static_cast<const RS_Spline*>(other)->validate();
     default:
         return false;
     }
