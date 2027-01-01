@@ -19,6 +19,7 @@
 #include <QPainterPath>
 #include "lc_interval.h"
 #include "lc_quadratic.h"
+#include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_ellipse.h"
 #include "rs_information.h"
@@ -1049,7 +1050,7 @@ static RS_VectorSolutions getLocalConicSegmentIntersect(const RS_Entity& entity,
     const IntersectionExact dx = IntersectionExact(end.x)-IntersectionExact(start.x);
     const IntersectionExact dy = IntersectionExact(end.y)-IntersectionExact(start.y);
     IntersectionExact a=0, b=0, c=0;
-    if (entity.rtti() == RS2::EntityCircle) {
+    if (entity.rtti() == RS2::EntityCircle || entity.rtti() == RS2::EntityArc) {
         const double radius = entity.getRadius();
         if (!finiteIntersectionPoint(RS_Vector{radius,0}) || radius <= 0.) return result;
         const IntersectionExact r(radius);
@@ -1133,6 +1134,84 @@ static RS_VectorSolutions getLocalConicSegmentIntersect(const RS_Entity& entity,
     return result;
 }
 
+static double boundedTolerance(const RS_Entity& entity) {
+    const double radius = entity.getRadius();
+    if (!(radius > 0) || !std::isfinite(radius)) {
+        return 0;
+    }
+    // Distance tolerance. A default absolute tolerance would cover a tiny
+    // arc entirely, so scale it with the radius.
+    return radius < 1.0 ? 1e-6 * radius : 1e-7 * radius;
+}
+
+static bool onBoundedConic(const RS_Entity& entity, const RS_Vector& point) {
+    if (entity.rtti() == RS2::EntityArc) {
+        const double tolerance = boundedTolerance(entity);
+        return tolerance > 0 && entity.isPointOnEntity(point, tolerance);
+    }
+    const auto* ellipse = entity.rtti() == RS2::EntityEllipse
+        ? static_cast<const RS_Ellipse*>(&entity) : nullptr;
+    if (ellipse == nullptr || !ellipse->isEllipticArc()) {
+        return true;
+    }
+    // Ellipse membership is a unitless residual. An absolute residual, and the
+    // default point-on-entity tolerance, cover a tiny elliptic arc entirely.
+    const double major = ellipse->getMajorRadius();
+    const double ratio = ellipse->getRatio();
+    if (!(major > 0) || !(ratio > 0) || !std::isfinite(major) || !std::isfinite(ratio)) {
+        return false;
+    }
+    const RS_Vector local = (point - ellipse->getCenter()).rotate(-ellipse->getAngle());
+    const double angle = std::atan2(local.y / ratio, local.x);
+    if (RS_Math::isAngleBetween(angle, ellipse->getAngle1(), ellipse->getAngle2(), ellipse->isReversed())) {
+        return true;
+    }
+    const double slack = major < 1.0 ? 1e-6 * major : 1e-7 * major;
+    return point.distanceTo(ellipse->getStartpoint()) <= slack
+        || point.distanceTo(ellipse->getEndpoint()) <= slack;
+}
+
+static bool isBoundedConic(const RS_Entity& entity) {
+    if (entity.rtti() == RS2::EntityArc) {
+        return true;
+    }
+    const auto* ellipse = entity.rtti() == RS2::EntityEllipse
+        ? static_cast<const RS_Ellipse*>(&entity) : nullptr;
+    return ellipse != nullptr && ellipse->isEllipticArc();
+}
+
+static RS_VectorSolutions keepBoundedHits(const RS_Entity& entity, const RS_VectorSolutions& hits) {
+    if (!isBoundedConic(entity)) {
+        return hits;
+    }
+    RS_VectorSolutions kept;
+    for (const RS_Vector& hit : hits) {
+        if (!hit.valid || !onBoundedConic(entity, hit)) {
+            continue;
+        }
+        bool duplicate = false;
+        for (const RS_Vector& existing : kept) {
+            double merge = 1e-9;
+            if (entity.rtti() == RS2::EntityArc) {
+                merge = boundedTolerance(entity);
+            } else if (entity.rtti() == RS2::EntityEllipse) {
+                const double major = entity.getRadius();
+                if (major > 0 && std::isfinite(major) && major < 1.0) {
+                    merge = 1e-9 * major;
+                }
+            }
+            if (existing.distanceTo(hit) <= merge) {
+                duplicate = true;
+                break;
+            }
+        }
+        if (!duplicate) {
+            kept.push_back(hit);
+        }
+    }
+    return kept;
+}
+
 RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) const {
     RS_VectorSolutions ret;
 
@@ -1140,14 +1219,15 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
     if (n < 2 || e1 == nullptr) {
         return ret;
     }
-    // Only built-in full conics have the contract assumed by this solver;
-    // subclasses may override getQuadratic(), and bounded arc filtering needs
-    // a certified angular-side decision before those types can be admitted.
+    // Built-in full conics and bounded arcs use the local segment solver.
+    // Subclasses may override getQuadratic(), so those stay on that definition.
     const bool fullCircle=typeid(*e1) == typeid(RS_Circle);
+    const bool arc=e1->rtti() == RS2::EntityArc;
     const auto* ellipse=typeid(*e1) == typeid(RS_Ellipse) ? static_cast<const RS_Ellipse*>(e1) : nullptr;
     const bool fullEllipse=ellipse && !ellipse->isEllipticArc();
-    if (!m_data.closed && n == 2 && (fullCircle || fullEllipse)) {
-        return getLocalConicSegmentIntersect(*e1, m_data.controlPoints[0], m_data.controlPoints[1]);
+    const bool ellipticArc=ellipse && ellipse->isEllipticArc();
+    if (!m_data.closed && n == 2 && (fullCircle || fullEllipse || arc || ellipticArc)) {
+        return keepBoundedHits(*e1, getLocalConicSegmentIntersect(*e1, m_data.controlPoints[0], m_data.controlPoints[1]));
     }
 
     LC_Quadratic lcQuad = e1->getQuadratic();
@@ -1184,14 +1264,14 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
         vStart = m_data.controlPoints.at(0);
         vEnd = m_data.controlPoints.at(1);
         if (n < 3) {
-            return getQuadraticLineIntersect(dQuadCoefs, vStart, vEnd);
+            return keepBoundedHits(*e1, getQuadraticLineIntersect(dQuadCoefs, vStart, vEnd));
         }
 
         vControl = vEnd;
         vEnd = m_data.controlPoints.at(2);
         if (n < 4) {
             addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
-            return ret;
+            return keepBoundedHits(*e1, ret);
         }
 
         vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
@@ -1212,7 +1292,7 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
         addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
     }
 
-    return ret;
+    return keepBoundedHits(*e1, ret);
 }
 
 RS_VectorSolutions LC_SplinePoints::getIntersection(const RS_Entity* e1, const RS_Entity* e2) {

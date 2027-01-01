@@ -1017,7 +1017,6 @@ TEST_CASE("Spline-points line intersections respect bounded topology",
 TEST_CASE("Spline-points line intersects bounded circle and arc conics",
           "[spline][LC_SplinePoints][intersection][conic-line]") {
     const RS_Circle circle(RS_CircleData({0,0},1.));
-    const RS_Arc arc(RS_ArcData({0,0},1.,0.,std::acos(-1.)*.5,false));
     SECTION("secant has two independently known intersections in both directions") {
         for (bool reversed : {false,true}) {
             const auto spline = reversed ? fromControlPoints({{2,0},{-2,0}})
@@ -1147,20 +1146,47 @@ TEST_CASE("Spline-points line intersects bounded circle and arc conics",
         CHECK(LC_SplinePoints::getIntersection(&line,nullptr).empty());
         CHECK(LC_SplinePoints::getIntersection(nullptr,nullptr).empty());
     }
-    SECTION("selected bounded arc cases retain their old generic result") {
+    SECTION("bounded arcs keep only hits on the angular span") {
         const double pi=std::acos(-1.);
         for (double radius : {1.,1e-8,1e-100}) {
+            CAPTURE(radius);
             const auto chord=fromControlPoints({{-2*radius,.5*radius},{2*radius,.5*radius}});
             const RS_Arc arc(RS_ArcData({0,0},radius,0.,pi/2.,false));
-            CHECK(LC_SplinePoints::getIntersection(&chord,&arc).empty());
-            CHECK(RS_Information::getIntersection(&chord,&arc,true).empty());
-            CHECK(RS_Information::getIntersection(&arc,&chord,true).empty());
+            for (bool wrapper : {false,true}) {
+                const auto hits = wrapper ? RS_Information::getIntersection(&chord,&arc,true)
+                                          : LC_SplinePoints::getIntersection(&chord,&arc);
+                REQUIRE(hits.size() == 1);
+                CHECK(hits[0].x / radius == Approx(std::sqrt(0.75)).epsilon(1e-8));
+                CHECK(hits[0].y / radius == Approx(0.5).epsilon(1e-8));
+                CHECK(arc.isPointOnEntity(hits[0], radius < 1. ? 1e-6 * radius : 1e-7 * radius));
+            }
+            const RS_Arc opposite(RS_ArcData({0,0},radius,pi,1.5*pi,false));
+            CHECK(LC_SplinePoints::getIntersection(&chord,&opposite).empty());
+            CHECK(RS_Information::getIntersection(&opposite,&chord,true).empty());
+
             RS_EllipseData data{{0,0},{2*radius,0},.5,0.,pi/2.,false};
             const RS_Ellipse ellipticArc(nullptr,data);
-            CHECK(LC_SplinePoints::getIntersection(&chord,&ellipticArc).empty());
-            CHECK(RS_Information::getIntersection(&chord,&ellipticArc,true).empty());
-            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).empty());
+            const auto ellipticHits = LC_SplinePoints::getIntersection(&chord,&ellipticArc);
+            REQUIRE(ellipticHits.size() == 1);
+            CHECK(ellipticHits[0].x / radius == Approx(std::sqrt(3.)).epsilon(1e-7));
+            CHECK(ellipticHits[0].y / radius == Approx(0.5).epsilon(1e-7));
+            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).size() == 1);
+            RS_EllipseData lowerData{{0,0},{2*radius,0},.5,pi,1.5*pi,false};
+            const RS_Ellipse lowerEllipse(nullptr,lowerData);
+            CHECK(LC_SplinePoints::getIntersection(&chord,&lowerEllipse).empty());
         }
+
+        const auto peak=fromControlPoints({{0,0},{1,2},{2,0}});
+        const RS_Arc lower(RS_ArcData({1,0},1.,pi,2.*pi,false));
+        const auto lowerHits=LC_SplinePoints::getIntersection(&peak,&lower);
+        REQUIRE(lowerHits.size() == 2);
+        for (const auto& hit : lowerHits) {
+            CHECK(hit.y == Approx(0.).margin(1e-8));
+            CHECK(lower.isPointOnEntity(hit, 1e-7));
+        }
+        const RS_Arc upper(RS_ArcData({1,0},1.,0.,pi,false));
+        const auto upperHits=LC_SplinePoints::getIntersection(&peak,&upper);
+        REQUIRE(upperHits.size() == 3);
     }
 
 }
