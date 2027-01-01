@@ -42,6 +42,7 @@
 #include "rs_information.h"
 #include "lc_quadratic.h"
 #include "lc_parabola.h"
+#include "lc_hyperbola.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
@@ -1187,6 +1188,83 @@ TEST_CASE("Spline-points line intersects bounded circle and arc conics",
         const RS_Arc upper(RS_ArcData({1,0},1.,0.,pi,false));
         const auto upperHits=LC_SplinePoints::getIntersection(&peak,&upper);
         REQUIRE(upperHits.size() == 3);
+    }
+    SECTION("finite parabola and hyperbola keep only hits on the span") {
+        const LC_ParabolaData parabolaData({RS_Vector{-1., 0.25}, RS_Vector{0., -0.25}, RS_Vector{1., 0.25}});
+        REQUIRE(parabolaData.isValid());
+        const LC_Parabola parabola(nullptr, parabolaData);
+        const auto chord=fromControlPoints({{-2., 0.1}, {2., 0.1}});
+        for (bool wrapper : {false, true}) {
+            const auto hits = wrapper ? RS_Information::getIntersection(&chord, &parabola, true)
+                                      : LC_SplinePoints::getIntersection(&chord, &parabola);
+            REQUIRE(hits.size() == 2);
+            std::vector<double> xs;
+            for (const auto& hit : hits) {
+                xs.push_back(hit.x);
+                CHECK(hit.y == Approx(0.1).margin(1e-12));
+                CHECK(parabola.isPointOnEntity(hit, 1e-7));
+            }
+            std::sort(xs.begin(), xs.end());
+            CHECK(xs[0] == Approx(-std::sqrt(0.4)).margin(1e-12));
+            CHECK(xs[1] == Approx(std::sqrt(0.4)).margin(1e-12));
+            CHECK(RS_Information::getIntersection(&parabola, &chord, true).size() == 2);
+        }
+        // The supporting parabola meets y=0.3 outside the finite ends.
+        const auto exterior=fromControlPoints({{-2., 0.3}, {2., 0.3}});
+        CHECK(LC_SplinePoints::getIntersection(&exterior, &parabola).empty());
+        CHECK(RS_Information::getIntersection(&parabola, &exterior, true).empty());
+
+        const auto peak=fromControlPoints({{0,0}, {1,2}, {2,0}});
+        const auto peakHits=LC_SplinePoints::getIntersection(&peak, &parabola);
+        REQUIRE(peakHits.size() == 1);
+        CHECK(peakHits[0].x == Approx(0.).margin(1e-12));
+        CHECK(peakHits[0].y == Approx(0.).margin(1e-12));
+
+        const auto closed=fromControlPoints({{0,0}, {2,0}, {2,2}, {0,2}}, true);
+        const auto closedHits=LC_SplinePoints::getIntersection(&closed, &parabola);
+        REQUIRE(closedHits.size() == 1);
+        CHECK(closedHits[0].y == Approx(closedHits[0].x * closedHits[0].x / 4.).margin(1e-9));
+        CHECK(closedHits[0].x > 0.);
+        CHECK(closedHits[0].x < 1.);
+        CHECK(parabola.isPointOnEntity(closedHits[0], 1e-7));
+
+        const LC_Hyperbola hyperbola(nullptr, LC_HyperbolaData({0, 0}, {2, 0}, 0.5, -1., 1., false));
+        const auto vertical=fromControlPoints({{2.5, -2.}, {2.5, 2.}});
+        const auto hyperbolaHits=LC_SplinePoints::getIntersection(&vertical, &hyperbola);
+        REQUIRE(hyperbolaHits.size() == 2);
+        for (const auto& hit : hyperbolaHits) {
+            CHECK(hit.x == Approx(2.5).margin(1e-12));
+            CHECK(std::abs(hit.y) == Approx(0.75).margin(1e-12));
+            CHECK(hyperbola.isPointOnEntity(hit, 1e-7));
+        }
+        CHECK(RS_Information::getIntersection(&hyperbola, &vertical, true).size() == 2);
+        // The supporting hyperbola also crosses the left branch.
+        const auto leftBranch=fromControlPoints({{-2.5, -2.}, {-2.5, 2.}});
+        CHECK(LC_SplinePoints::getIntersection(&leftBranch, &hyperbola).empty());
+        CHECK(RS_Information::getIntersection(&hyperbola, &leftBranch, true).empty());
+
+        for (double scale : {1e-4, 1e-6, 1e-8}) {
+            CAPTURE(scale);
+            const LC_ParabolaData smallData({RS_Vector{-scale, 0.25 * scale}, RS_Vector{0., -0.25 * scale}, RS_Vector{scale, 0.25 * scale}});
+            REQUIRE(smallData.isValid());
+            const LC_Parabola small(nullptr, smallData);
+            const auto smallChord=fromControlPoints({{-2. * scale, 0.1 * scale}, {2. * scale, 0.1 * scale}});
+            const auto smallHits=LC_SplinePoints::getIntersection(&smallChord, &small);
+            REQUIRE(smallHits.size() == 2);
+            std::vector<double> smallXs;
+            for (const auto& hit : smallHits) {
+                smallXs.push_back(hit.x / scale);
+                CHECK(hit.y / scale == Approx(0.1).margin(1e-8));
+            }
+            std::sort(smallXs.begin(), smallXs.end());
+            CHECK(smallXs[0] == Approx(-std::sqrt(0.4)).margin(1e-8));
+            CHECK(smallXs[1] == Approx(std::sqrt(0.4)).margin(1e-8));
+            const auto smallPeak=fromControlPoints({{0., 0.}, {scale, 2. * scale}, {2. * scale, 0.}});
+            const auto smallPeakHits=LC_SplinePoints::getIntersection(&smallPeak, &small);
+            REQUIRE(smallPeakHits.size() == 1);
+            CHECK(smallPeakHits[0].x / scale == Approx(0.).margin(1e-8));
+            CHECK(smallPeakHits[0].y / scale == Approx(0.).margin(1e-8));
+        }
     }
 
 }

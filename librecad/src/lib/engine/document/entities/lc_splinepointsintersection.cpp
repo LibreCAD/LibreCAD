@@ -945,14 +945,21 @@ RS_VectorSolutions getQuadraticLineIntersect(const std::vector<double>& dQuadCoe
     }
 
     std::vector<double> dSol(0, 0.);
+    // Degree follows the coefficient scale. An absolute cutoff treats a small
+    // but nonzero quadratic as a constant and drops both chord roots.
+    const double polyScale = std::max({std::abs(a0), std::abs(a1), std::abs(a2)});
+    const auto leading = [polyScale](double coefficient) {
+        return polyScale > 0.0 && std::isfinite(polyScale)
+            && std::abs(coefficient) > RS_TOLERANCE * polyScale;
+    };
 
-    if (std::abs(a2) > RS_TOLERANCE) {
-        std::vector<double> dCoefs(2, 0.);
-        dCoefs.push_back(a1 / a2);
-        dCoefs.push_back(a0 / a2);
+    if (leading(a2)) {
+        // quadraticSolver accepts only the monic pair. A size-2 fill followed
+        // by push_back makes a four-element vector and drops every root.
+        const std::vector<double> dCoefs{a1 / a2, a0 / a2};
         dSol = RS_Math::quadraticSolver(dCoefs);
     }
-    else if (std::abs(a1) > RS_TOLERANCE) {
+    else if (leading(a1)) {
         dSol.push_back(-a0 / a1);
     }
 
@@ -999,26 +1006,31 @@ void addQuadraticQuadIntersect(RS_VectorSolutions* pVS, const std::vector<double
 
     std::vector<double> dSol(0, 0.);
     std::vector<double> dCoefs(0, 0.);
+    const double polyScale = std::max({std::abs(a0), std::abs(a1), std::abs(a2), std::abs(a3), std::abs(a4)});
+    const auto leading = [polyScale](double coefficient) {
+        return polyScale > 0.0 && std::isfinite(polyScale)
+            && std::abs(coefficient) > RS_TOLERANCE * polyScale;
+    };
 
-    if (std::abs(a4) > RS_TOLERANCE) {
+    if (leading(a4)) {
         dCoefs.push_back(a3 / a4);
         dCoefs.push_back(a2 / a4);
         dCoefs.push_back(a1 / a4);
         dCoefs.push_back(a0 / a4);
         dSol = RS_Math::quarticSolver(dCoefs);
     }
-    else if (std::abs(a3) > RS_TOLERANCE) {
+    else if (leading(a3)) {
         dCoefs.push_back(a2 / a3);
         dCoefs.push_back(a1 / a3);
         dCoefs.push_back(a0 / a3);
         dSol = RS_Math::cubicSolver(dCoefs);
     }
-    else if (std::abs(a2) > RS_TOLERANCE) {
+    else if (leading(a2)) {
         dCoefs.push_back(a1 / a2);
         dCoefs.push_back(a0 / a2);
         dSol = RS_Math::quadraticSolver(dCoefs);
     }
-    else if (std::abs(a1) > RS_TOLERANCE) {
+    else if (leading(a1)) {
         dSol.push_back(-a0 / a1);
     }
 
@@ -1171,6 +1183,10 @@ static bool onBoundedConic(const RS_Entity& entity, const RS_Vector& point) {
         || point.distanceTo(ellipse->getEndpoint()) <= slack;
 }
 
+static bool isFiniteOpenConic(const RS_Entity& entity) {
+    return entity.rtti() == RS2::EntityParabola || entity.rtti() == RS2::EntityHyperbola;
+}
+
 static bool isBoundedConic(const RS_Entity& entity) {
     if (entity.rtti() == RS2::EntityArc) {
         return true;
@@ -1180,27 +1196,52 @@ static bool isBoundedConic(const RS_Entity& entity) {
     return ellipse != nullptr && ellipse->isEllipticArc();
 }
 
+static double finiteCurveTolerance(const RS_Entity& entity) {
+    if (isBoundedConic(entity) && entity.rtti() == RS2::EntityArc) {
+        return boundedTolerance(entity);
+    }
+    const RS_Vector size = entity.getSize();
+    const double span = std::hypot(size.x, size.y);
+    if (!(span > 0) || !std::isfinite(span)) {
+        return 0;
+    }
+    // Distance tolerance scaled to the finite curve. The default absolute
+    // tolerance covers a tiny parabola or hyperbola entirely.
+    return span < 1.0 ? 1e-6 * span : 1e-7 * span;
+}
+
+static bool onFiniteCurve(const RS_Entity& entity, const RS_Vector& point) {
+    if (isBoundedConic(entity)) {
+        return onBoundedConic(entity, point);
+    }
+    if (!isFiniteOpenConic(entity)) {
+        return true;
+    }
+    const double tolerance = finiteCurveTolerance(entity);
+    return tolerance > 0 && entity.isPointOnEntity(point, tolerance);
+}
+
 static RS_VectorSolutions keepBoundedHits(const RS_Entity& entity, const RS_VectorSolutions& hits) {
-    if (!isBoundedConic(entity)) {
+    if (!isBoundedConic(entity) && !isFiniteOpenConic(entity)) {
         return hits;
     }
     RS_VectorSolutions kept;
     for (const RS_Vector& hit : hits) {
-        if (!hit.valid || !onBoundedConic(entity, hit)) {
+        if (!hit.valid || !onFiniteCurve(entity, hit)) {
             continue;
         }
         bool duplicate = false;
         for (const RS_Vector& existing : kept) {
             double merge = 1e-9;
-            if (entity.rtti() == RS2::EntityArc) {
-                merge = boundedTolerance(entity);
+            if (entity.rtti() == RS2::EntityArc || isFiniteOpenConic(entity)) {
+                merge = finiteCurveTolerance(entity);
             } else if (entity.rtti() == RS2::EntityEllipse) {
                 const double major = entity.getRadius();
                 if (major > 0 && std::isfinite(major) && major < 1.0) {
                     merge = 1e-9 * major;
                 }
             }
-            if (existing.distanceTo(hit) <= merge) {
+            if (merge > 0 && existing.distanceTo(hit) <= merge) {
                 duplicate = true;
                 break;
             }
