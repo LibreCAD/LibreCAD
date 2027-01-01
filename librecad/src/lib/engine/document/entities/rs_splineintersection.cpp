@@ -1,10 +1,12 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
-// Analytic intersections of an RS_Spline with lines, full conics and other splines.
+// Analytic intersections of an RS_Spline with lines, conics, arcs and other splines.
 
 #include "rs_spline.h"
 
 #include "lc_curvejet.h"
 #include "lc_quadratic.h"
+#include "lc_splinepoints.h"
+#include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_ellipse.h"
 #include "rs_line.h"
@@ -517,11 +519,11 @@ void intersectLine(const RS_Spline& spline, const std::vector<Piece>& pieces,
     }
 }
 
-void intersectCircle(const RS_Spline& spline, const std::vector<Piece>& pieces,
-                     const RS_Vector& origin, const RS_Circle& circle, RS_VectorSolutions& hits) {
-    const RS_Vector center = circle.getCenter();
-    const long double radius = circle.getRadius();
-    if (!(radius > 0)) {
+template <typename Accept>
+void intersectCircleLocus(const RS_Spline& spline, const std::vector<Piece>& pieces,
+                          const RS_Vector& origin, const RS_Vector& center, const long double radius,
+                          RS_VectorSolutions& hits, Accept accept) {
+    if (!(radius > 0) || !center.valid) {
         return;
     }
     const long double cx = center.x - origin.x;
@@ -538,18 +540,35 @@ void intersectCircle(const RS_Spline& spline, const std::vector<Piece>& pieces,
         }
         auto bern = addBernstein(multiplyBernstein(xShift, xShift), multiplyBernstein(yShift, yShift));
         bern = addBernstein(bern, scaleBernstein(multiplyBernstein(w, w), -radius * radius));
-        collectPolynomialHits(spline, piece, bern, hits, [&](const RS_Vector& point) {
-            const double residual = std::abs(point.distanceTo(center) - static_cast<double>(radius));
-            return residual <= 1e-7 * pointScale(point);
-        });
+        collectPolynomialHits(spline, piece, bern, hits, accept);
     }
+}
+
+void intersectCircle(const RS_Spline& spline, const std::vector<Piece>& pieces,
+                     const RS_Vector& origin, const RS_Circle& circle, RS_VectorSolutions& hits) {
+    const RS_Vector center = circle.getCenter();
+    const long double radius = circle.getRadius();
+    intersectCircleLocus(spline, pieces, origin, center, radius, hits, [&](const RS_Vector& point) {
+        const double residual = std::abs(point.distanceTo(center) - static_cast<double>(radius));
+        return residual <= 1e-7 * pointScale(point);
+    });
+}
+
+void intersectArc(const RS_Spline& spline, const std::vector<Piece>& pieces,
+                  const RS_Vector& origin, const RS_Arc& arc, RS_VectorSolutions& hits) {
+    const RS_Vector center = arc.getCenter();
+    const long double radius = arc.getRadius();
+    intersectCircleLocus(spline, pieces, origin, center, radius, hits, [&](const RS_Vector& point) {
+        const double residual = std::abs(point.distanceTo(center) - static_cast<double>(radius));
+        // The circle equation finds the supporting circle. The arc itself keeps
+        // only the angular span, including its endpoints.
+        return residual <= 1e-7 * pointScale(point)
+            && arc.isPointOnEntity(point, 1e-7 * pointScale(point));
+    });
 }
 
 void intersectEllipse(const RS_Spline& spline, const std::vector<Piece>& pieces,
                       const RS_Vector& origin, const RS_Ellipse& ellipse, RS_VectorSolutions& hits) {
-    if (ellipse.isEllipticArc()) {
-        return;
-    }
     const RS_Vector center = ellipse.getCenter();
     const RS_Vector major = ellipse.getMajorP();
     const double majorRadius = major.magnitude();
@@ -901,6 +920,24 @@ void intersectPiecesResultant(const RS_Spline& first, const Piece& a, const RS_S
     }
 }
 
+bool segmentData(const LC_SplinePointsSegment& segment, RS_SplineData& data) {
+    if (segment.kind == LC_SplinePointsSegment::Kind::Line) {
+        data = RS_SplineData(1, false);
+        data.controlPoints = {segment.start, segment.end};
+        data.knotslist = {0, 0, 1, 1};
+        data.weights = {1, 1};
+        return true;
+    }
+    if (segment.kind == LC_SplinePointsSegment::Kind::Quadratic) {
+        data = RS_SplineData(2, false);
+        data.controlPoints = {segment.start, segment.control, segment.end};
+        data.knotslist = {0, 0, 0, 1, 1, 1};
+        data.weights = {1, 1, 1};
+        return true;
+    }
+    return false;
+}
+
 void intersectSpline(const RS_Spline& first, const RS_Spline& second, RS_VectorSolutions& hits) {
     std::vector<Piece> sharedA;
     std::vector<Piece> sharedB;
@@ -927,6 +964,26 @@ void intersectSpline(const RS_Spline& first, const RS_Spline& second, RS_VectorS
     }
 }
 
+void intersectSplinePoints(const RS_Spline& spline, const LC_SplinePoints& points,
+                           RS_VectorSolutions& hits) {
+    const size_t count = points.getSegmentCount();
+    for (size_t index = 0; index < count; ++index) {
+        LC_SplinePointsSegment segment;
+        if (!points.tryGetSegment(index, segment)) {
+            continue;
+        }
+        RS_SplineData data;
+        if (!segmentData(segment, data)) {
+            continue;
+        }
+        RS_Spline piece(nullptr, data);
+        if (!piece.validate()) {
+            continue;
+        }
+        intersectSpline(spline, piece, hits);
+    }
+}
+
 } // namespace
 
 bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
@@ -937,10 +994,14 @@ bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
     case RS2::EntityLine:
     case RS2::EntityCircle:
         return true;
+    case RS2::EntityArc:
+        return static_cast<const RS_Arc*>(other)->getRadius() > 0;
     case RS2::EntityEllipse:
-        return !static_cast<const RS_Ellipse*>(other)->isEllipticArc();
+        return true;
     case RS2::EntitySpline:
         return static_cast<const RS_Spline*>(other)->validate();
+    case RS2::EntitySplinePoints:
+        return static_cast<const LC_SplinePoints*>(other)->getSegmentCount() > 0;
     default:
         return false;
     }
@@ -963,11 +1024,17 @@ RS_VectorSolutions RS_Spline::getIntersection(const RS_Entity* other) const {
     case RS2::EntityCircle:
         intersectCircle(*this, pieces, origin, *static_cast<const RS_Circle*>(other), hits);
         break;
+    case RS2::EntityArc:
+        intersectArc(*this, pieces, origin, *static_cast<const RS_Arc*>(other), hits);
+        break;
     case RS2::EntityEllipse:
         intersectEllipse(*this, pieces, origin, *static_cast<const RS_Ellipse*>(other), hits);
         break;
     case RS2::EntitySpline:
         intersectSpline(*this, *static_cast<const RS_Spline*>(other), hits);
+        break;
+    case RS2::EntitySplinePoints:
+        intersectSplinePoints(*this, *static_cast<const LC_SplinePoints*>(other), hits);
         break;
     default:
         break;

@@ -1,6 +1,5 @@
 /* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
 // Trim and divide against an RS_Spline use the curve, not the display chords.
-// Spline-points pairs and bounded arcs stay on their current paths.
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -13,7 +12,6 @@
 
 #include "lc_division.h"
 #include "rs_arc.h"
-#include "rs_ellipse.h"
 #include "rs_entitycontainer.h"
 #include "rs_information.h"
 #include "rs_line.h"
@@ -188,23 +186,61 @@ TEST_CASE("A closed spline intersects a line on the curve",
     qDeleteAll(ctx.entitiesToAdd);
 }
 
-TEST_CASE("Spline-points pairs and bounded arcs stay open",
-          "[RS_Spline][intersection][spline-trim]") {
+TEST_CASE("A spline meets a spline-points curve and a bounded arc on the curve",
+          "[RS_Spline][intersection][spline-trim][lc_division]") {
     RS_Spline open = cubicSpline();
     LC_SplinePointsData pointsData{false, false};
     pointsData.useControlPoints = true;
-    pointsData.controlPoints = {{0, 1}, {1, 1}, {2, 1}};
+    pointsData.controlPoints = {{-1, 1.2}, {3, 1.2}};
     LC_SplinePoints points(nullptr, pointsData);
     points.update();
-    CHECK_FALSE(open.usesCurveIntersection(&points));
-    CHECK(RS_Information::getIntersection(&open, &points, true).empty());
-    CHECK(RS_Information::getIntersection(&points, &open, true).empty());
+    CHECK(open.usesCurveIntersection(&points));
+    const RS_VectorSolutions pairHits = RS_Information::getIntersection(&open, &points, true);
+    const auto expected = analyticHits();
+    REQUIRE(pairHits.size() == expected.size());
+    for (const RS_Vector& hit : expected) {
+        double best = 1e9;
+        for (const RS_Vector& published : pairHits) {
+            best = std::min(best, published.distanceTo(hit));
+        }
+        CHECK(best <= 1e-6);
+        CHECK(points.isPointOnEntity(hit, 1e-6));
+    }
+    CHECK(RS_Information::getIntersection(&points, &open, true).size() == expected.size());
 
+    RS_EntityContainer drawing;
+    drawing.addEntity(open.clone());
+    LC_Division division{&drawing};
+    QVector<RS_Vector> divided = division.collectAllIntersectionsWithEntity(&points);
+    REQUIRE(divided.size() == static_cast<int>(expected.size()));
+
+    RS_SplineData peakData(2, false);
+    peakData.controlPoints = {{0, 0}, {1, 2}, {2, 0}};
+    peakData.knotslist = {0, 0, 0, 1, 1, 1};
+    peakData.weights = {1, 1, 1};
+    RS_Spline peak(nullptr, peakData);
+    peak.update();
     const RS_Arc arc(RS_ArcData({1, 0}, 1.0, 0.0, std::acos(-1.0), false));
-    CHECK_FALSE(open.usesCurveIntersection(&arc));
-    CHECK(open.getIntersection(&arc).empty());
-    CHECK(RS_Information::getIntersection(&open, &arc, true).empty());
-    const RS_Ellipse ellipticArc(nullptr, RS_EllipseData{{1, 0}, {2, 0}, 0.5, 0.0, std::acos(-1.0), false});
-    CHECK_FALSE(open.usesCurveIntersection(&ellipticArc));
-    CHECK(open.getIntersection(&ellipticArc).empty());
+    CHECK(peak.usesCurveIntersection(&arc));
+    const RS_VectorSolutions arcHits = RS_Information::getIntersection(&peak, &arc, true);
+    REQUIRE(arcHits.size() == 3);
+    double peakDistance = 1e9;
+    for (const RS_Vector& hit : arcHits) {
+        peakDistance = std::min(peakDistance, hit.distanceTo(RS_Vector{1.0, 1.0}));
+    }
+    CHECK(peakDistance <= 1e-6);
+    CHECK(peak.isPointOnEntity(RS_Vector{1.0, 1.0}, 1e-6));
+
+    RS_EntityContainer arcDrawing;
+    arcDrawing.addEntity(peak.clone());
+    LC_Division arcDivision{&arcDrawing};
+    QVector<RS_Vector> arcDivided = arcDivision.collectAllIntersectionsWithEntity(&arc);
+    REQUIRE(arcDivided.size() == 3);
+    bool sawPeak = false;
+    for (const RS_Vector& hit : arcDivided) {
+        if (hit.distanceTo(RS_Vector{1.0, 1.0}) <= 1e-6) {
+            sawPeak = true;
+        }
+    }
+    CHECK(sawPeak);
 }

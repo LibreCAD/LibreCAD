@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "lc_splinebuilders.h"
+#include "lc_splinepoints.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_ellipse.h"
@@ -151,11 +152,47 @@ TEST_CASE("Quadratic spline conic intersections publish each distinct root once"
     }
 
     const RS_Arc arc(RS_ArcData({1, 0}, 1.0, 0.0, std::acos(-1.0), false));
-    CHECK(spline.getIntersection(&arc).empty());
-    CHECK(RS_Information::getIntersection(&spline, &arc, true).empty());
+    requirePublished(spline, arc, {RS_Vector(0, 0), RS_Vector(1, 1), RS_Vector(2, 0)}, 1e-7);
+    const RS_Arc lower(RS_ArcData({1, 0}, 1.0, std::acos(-1.0), 2.0 * std::acos(-1.0), false));
+    requirePublished(spline, lower, {RS_Vector(0, 0), RS_Vector(2, 0)}, 1e-7);
+
     const RS_Ellipse ellipticArc(nullptr, RS_EllipseData{{1, 0}, {2, 0}, 0.5, 0.0, std::acos(-1.0), false});
-    CHECK(spline.getIntersection(&ellipticArc).empty());
-    CHECK(RS_Information::getIntersection(&spline, &ellipticArc, true).empty());
+    requirePublished(spline, ellipticArc, {RS_Vector(1, 1)}, 1e-7);
+    const RS_Ellipse lowerEllipse(nullptr, RS_EllipseData{{1, 0}, {2, 0}, 0.5, std::acos(-1.0), 2.0 * std::acos(-1.0), false});
+    requirePublished(spline, lowerEllipse, {}, 1e-7);
+}
+
+TEST_CASE("A spline intersects a spline-points curve on the shared locus",
+          "[RS_Spline][intersection][spline-intersect]") {
+    RS_Spline cubic = makeSpline(3, {{0, 0}, {0, 2}, {2, 2}, {2, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
+    cubic.update();
+
+    LC_SplinePointsData lineData{false, false};
+    lineData.useControlPoints = true;
+    lineData.controlPoints = {{-1, 1.2}, {3, 1.2}};
+    LC_SplinePoints line(nullptr, lineData);
+    line.update();
+    const double disc = std::sqrt(0.2);
+    const auto cubicPoint = [](const double t) {
+        const double u = 1.0 - t;
+        return RS_Vector(6.0 * u * t * t + 2.0 * t * t * t, 6.0 * u * u * t + 6.0 * u * t * t);
+    };
+    requirePublished(cubic, line, {cubicPoint((1.0 - disc) / 2.0), cubicPoint((1.0 + disc) / 2.0)}, 1e-6);
+
+    LC_SplinePointsData missData{false, false};
+    missData.useControlPoints = true;
+    missData.controlPoints = {{-1, 3}, {3, 3}};
+    LC_SplinePoints miss(nullptr, missData);
+    miss.update();
+    requirePublished(cubic, miss, {}, 1e-6);
+
+    const RS_Spline peak = quadraticPeak();
+    LC_SplinePointsData tangentData{false, false};
+    tangentData.useControlPoints = true;
+    tangentData.controlPoints = {{0, 1}, {1, 1}, {2, 1}};
+    LC_SplinePoints tangent(nullptr, tangentData);
+    tangent.update();
+    requirePublished(peak, tangent, {RS_Vector(1, 1)}, 1e-6);
 }
 
 TEST_CASE("Nested quadratic spline pairs recover the shared tangent",
