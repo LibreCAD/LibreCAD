@@ -40,6 +40,8 @@
 #include "rs_arc.h"
 #include "rs_ellipse.h"
 #include "rs_information.h"
+#include "rs_line.h"
+#include "lc_curvejet.h"
 #include "lc_quadratic.h"
 #include "lc_parabola.h"
 #include "lc_hyperbola.h"
@@ -1267,6 +1269,37 @@ TEST_CASE("Spline-points line intersects bounded circle and arc conics",
         }
     }
 
+}
+
+TEST_CASE("A quadratic spline-points hit stays on the curve",
+          "[spline][LC_SplinePoints][intersection][nearest]") {
+    // The peak crosses y=0.5 at two interior points. The nearest-point cubic
+    // for those hits has a vanishing quadratic term, and the old root made
+    // each hit look 0.58 away from the curve.
+    const auto peak = fromControlPoints({{0, 0}, {1, 2}, {2, 0}});
+    LC_CurveJet jet;
+    REQUIRE(peak.tryEvaluateJet((1.0 - std::sqrt(0.5)) / 2.0, LC_CurveEvaluationSide::Interior, jet));
+    REQUIRE(jet.point.valid);
+    CHECK(jet.point.y == Approx(0.5).margin(1e-12));
+    double distance = -1.0;
+    const RS_Vector nearest = peak.getNearestPointOnEntity(jet.point, true, &distance);
+    REQUIRE(nearest.valid);
+    CHECK(nearest.distanceTo(jet.point) <= 1e-9);
+    CHECK(distance <= 1e-9);
+    CHECK(peak.isPointOnEntity(jet.point, 1e-9));
+
+    const RS_Line line(nullptr, RS_Vector{-1.0, 0.5}, RS_Vector{3.0, 0.5});
+    const auto direct = LC_SplinePoints::getIntersection(&peak, &line);
+    REQUIRE(direct.size() == 2);
+    const auto published = RS_Information::getIntersection(&peak, &line, true);
+    const auto reversed = RS_Information::getIntersection(&line, &peak, true);
+    REQUIRE(published.size() == 2);
+    REQUIRE(reversed.size() == 2);
+    for (const RS_Vector& hit : published) {
+        CHECK(peak.isPointOnEntity(hit, 1e-7));
+        CHECK(line.isPointOnEntity(hit, 1e-7));
+        CHECK(hit.y == Approx(0.5).margin(1e-9));
+    }
 }
 
 TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",

@@ -1435,14 +1435,12 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
     //std::cout<<"p="<<p<<"\tq="<<q<<std::endl;
     const double discriminant = (1. / 27) * p * p * p + (1. / 4) * q * q;
     if (std::abs(p) < 1.0e-75) {
-        ans.push_back(std::cbrt(q));
-        ans[0] -= shift;
-        //        DEBUG_HEADER
-        //        std::cout<<"cubic: one root: "<<ans[0]<<std::endl;
-        return ans;
+        // The depressed cubic is t^3 + q = 0, so the real root is cbrt(-q).
+        // cbrt(q) returned the opposite root, and the early return skipped
+        // the residual refinement used by the other branches.
+        ans.push_back(std::cbrt(-q) - shift);
     }
-    //std::cout<<"discriminant="<<discriminant<<std::endl;
-    if (!std::signbit(discriminant)) {
+    else if (!std::signbit(discriminant)) {
         const std::vector<double> ce2 = {{q, -1. / 27 * p * p * p}};
         const auto r = quadraticSolver(ce2);
         if (r.empty()) {
