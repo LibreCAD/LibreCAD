@@ -255,8 +255,56 @@ void LC_ActionsShortcutsDialog::doSelectItem(const QModelIndex& itemIndex) {
 void LC_ActionsShortcutsDialog::onFilteringMaskChanged() {
     const QString mask = ui->leFilter->text();
     const bool highlightMode = ui->cbMatchHighlight->isChecked();
+    LC_ShortcutsTreeView* treeView = ui->tvMappingsTree;
+
+    // Model rows can move when the filter is cleared, so remember identities
+    // rather than row numbers (the old items are deleted during the rebuild).
+    QString groupId;
+    QString actionId;
+    if (m_mappingTreeModel->isRegexpApplied() && mask.trimmed().isEmpty()) {
+        const QModelIndexList selected = treeView->selectionModel()->selectedIndexes();
+        if (!selected.isEmpty()) {
+            const auto* item = m_mappingTreeModel->getItemForIndex(selected.first());
+            if (item->isGroup()) {
+                groupId = item->getGroupId();
+            }
+            else {
+                groupId = item->parent()->getGroupId();
+                actionId = item->getShortcutInfo()->getName();
+            }
+        }
+    }
+
     m_mappingTreeModel->setFilteringRegexp(mask, highlightMode);
     rebuildModel(false);
+
+    if (!groupId.isEmpty()) {
+        for (int row = 0; row < m_mappingTreeModel->rowCount(QModelIndex()); ++row) {
+            const QModelIndex groupIndex = m_mappingTreeModel->index(row, 0, QModelIndex());
+            const auto* group = m_mappingTreeModel->getItemForIndex(groupIndex);
+            if (group->getGroupId() != groupId) {
+                continue;
+            }
+            QModelIndex selectedIndex = groupIndex;
+            if (!actionId.isEmpty()) {
+                selectedIndex = QModelIndex();
+                for (int child = 0; child < m_mappingTreeModel->rowCount(groupIndex); ++child) {
+                    const QModelIndex childIndex = m_mappingTreeModel->index(child, 0, groupIndex);
+                    const auto* item = m_mappingTreeModel->getItemForIndex(childIndex);
+                    if (item->getShortcutInfo()->getName() == actionId) {
+                        selectedIndex = childIndex;
+                        break;
+                    }
+                }
+            }
+            if (selectedIndex.isValid()) {
+                treeView->selectionModel()->setCurrentIndex(
+                    selectedIndex, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+                treeView->scrollTo(selectedIndex);
+            }
+            break;
+        }
+    }
 }
 
 void LC_ActionsShortcutsDialog::onRecordButtonToggled(const bool on) {

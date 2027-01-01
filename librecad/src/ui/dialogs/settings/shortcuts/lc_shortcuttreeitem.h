@@ -30,10 +30,11 @@
 class LC_ShortcutTreeItem{
 public:
     LC_ShortcutTreeItem(LC_ShortcutTreeItem* parent, const QAction* action, LC_ShortcutInfo*shortcutInfo);
-    LC_ShortcutTreeItem(LC_ShortcutTreeItem* parent, const QIcon &ic, const QString &name, const QString &desc);
+    LC_ShortcutTreeItem(LC_ShortcutTreeItem* parent, const QIcon &ic, const QString &name, const QString &desc, const QString &groupId = {});
     virtual ~LC_ShortcutTreeItem();
     QIcon getIcon();
     QString getName();
+    const QString& getGroupId() const { return m_groupId; }
     LC_ShortcutInfo* getShortcutInfo() const;
     LC_ShortcutTreeItem* addChild(const QAction* action, LC_ShortcutInfo *shortcutInfo);
     void addChild(LC_ShortcutTreeItem* child) {m_childItems << child;}
@@ -59,6 +60,7 @@ private:
     QIcon m_icon;
     QString m_text;
     QString m_description;
+    QString m_groupId;
     bool m_matched {false};
     bool m_group {false};
 };
