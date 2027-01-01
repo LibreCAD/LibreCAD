@@ -4,6 +4,8 @@
 #include "rs_spline.h"
 
 #include "lc_curvejet.h"
+#include "lc_hyperbola.h"
+#include "lc_parabola.h"
 #include "lc_quadratic.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
@@ -964,6 +966,47 @@ void intersectSpline(const RS_Spline& first, const RS_Spline& second, RS_VectorS
     }
 }
 
+void intersectHyperbola(const RS_Spline& spline, const std::vector<Piece>& pieces,
+                        const RS_Vector& origin, const LC_Hyperbola& hyperbola,
+                        RS_VectorSolutions& hits) {
+    if (!hyperbola.isValid()) {
+        return;
+    }
+    const std::vector<double> ce = hyperbola.getQuadratic().getCoefficients();
+    if (ce.size() < 6) {
+        return;
+    }
+    const long double a = ce[0];
+    const long double b = ce[1];
+    const long double c = ce[2];
+    const long double d = ce[3];
+    const long double e = ce[4];
+    const long double f = ce[5];
+    const long double ox = origin.x;
+    const long double oy = origin.y;
+    // World coefficients become a local quadratic after the piece origin shift.
+    const long double localD = 2.0L * a * ox + b * oy + d;
+    const long double localE = b * ox + 2.0L * c * oy + e;
+    const long double localF = a * ox * ox + b * ox * oy + c * oy * oy + d * ox + e * oy + f;
+    for (const Piece& piece : pieces) {
+        const auto x = componentBernstein(piece, 0);
+        const auto y = componentBernstein(piece, 1);
+        const auto w = componentBernstein(piece, 2);
+        auto bern = addBernstein(
+            scaleBernstein(multiplyBernstein(x, x), a),
+            scaleBernstein(multiplyBernstein(x, y), b));
+        bern = addBernstein(bern, scaleBernstein(multiplyBernstein(y, y), c));
+        bern = addBernstein(bern, scaleBernstein(multiplyBernstein(x, w), localD));
+        bern = addBernstein(bern, scaleBernstein(multiplyBernstein(y, w), localE));
+        bern = addBernstein(bern, scaleBernstein(multiplyBernstein(w, w), localF));
+        collectPolynomialHits(spline, piece, bern, hits, [&](const RS_Vector& point) {
+            // The implicit equation covers both branches. The stored hyperbola
+            // keeps only its finite span.
+            return hyperbola.isPointOnEntity(point, 1e-7 * pointScale(point));
+        });
+    }
+}
+
 void intersectSplinePoints(const RS_Spline& spline, const LC_SplinePoints& points,
                            RS_VectorSolutions& hits) {
     const size_t count = points.getSegmentCount();
@@ -1002,6 +1045,10 @@ bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
         return static_cast<const RS_Spline*>(other)->validate();
     case RS2::EntitySplinePoints:
         return static_cast<const LC_SplinePoints*>(other)->getSegmentCount() > 0;
+    case RS2::EntityParabola:
+        return static_cast<const LC_Parabola*>(other)->getSegmentCount() > 0;
+    case RS2::EntityHyperbola:
+        return static_cast<const LC_Hyperbola*>(other)->isValid();
     default:
         return false;
     }
@@ -1035,6 +1082,13 @@ RS_VectorSolutions RS_Spline::getIntersection(const RS_Entity* other) const {
         break;
     case RS2::EntitySplinePoints:
         intersectSplinePoints(*this, *static_cast<const LC_SplinePoints*>(other), hits);
+        break;
+    case RS2::EntityParabola:
+        // A parabola is stored as the same quadratic spline-points segment.
+        intersectSplinePoints(*this, *static_cast<const LC_Parabola*>(other), hits);
+        break;
+    case RS2::EntityHyperbola:
+        intersectHyperbola(*this, pieces, origin, *static_cast<const LC_Hyperbola*>(other), hits);
         break;
     default:
         break;

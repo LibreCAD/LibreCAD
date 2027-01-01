@@ -8,6 +8,8 @@
 #include <cmath>
 #include <vector>
 
+#include "lc_hyperbola.h"
+#include "lc_parabola.h"
 #include "lc_splinebuilders.h"
 #include "lc_splinepoints.h"
 #include "rs_arc.h"
@@ -255,4 +257,52 @@ TEST_CASE("Cubic spline line intersection matches an independent sample",
         CHECK(hit.y == Approx(1.0).margin(1e-6));
     }
     CHECK(RS_Information::getIntersection(&cubic, &line, true).size() == 2);
+}
+
+TEST_CASE("A spline intersects a finite parabola or hyperbola on the span",
+          "[RS_Spline][intersection][spline-intersect]") {
+    const LC_ParabolaData parabolaData({RS_Vector{-1, 0.25}, RS_Vector{0, -0.25}, RS_Vector{1, 0.25}});
+    REQUIRE(parabolaData.isValid());
+    const LC_Parabola parabola(nullptr, parabolaData);
+
+    RS_Spline chord = makeSpline(2, {{-2, 0.1}, {0, 0.1}, {2, 0.1}}, {0, 0, 0, 1, 1, 1});
+    chord.update();
+    const double abscissa = std::sqrt(0.4);
+    requirePublished(chord, parabola, {RS_Vector(-abscissa, 0.1), RS_Vector(abscissa, 0.1)}, 1e-6);
+
+    RS_Spline exterior = makeSpline(2, {{-2, 0.3}, {0, 0.3}, {2, 0.3}}, {0, 0, 0, 1, 1, 1});
+    exterior.update();
+    requirePublished(exterior, parabola, {}, 1e-6);
+
+    const RS_Spline peak = quadraticPeak();
+    requirePublished(peak, parabola, {RS_Vector(0, 0)}, 1e-6);
+    CHECK_FALSE(parabola.isPointOnEntity(RS_Vector(1.6, 0.64), 1e-6));
+
+    RS_Spline cubic = makeSpline(3, {{0, 0}, {0, 2}, {2, 2}, {2, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
+    cubic.update();
+    requirePublished(cubic, parabola, {RS_Vector(0, 0)}, 1e-6);
+    CHECK_FALSE(parabola.isPointOnEntity(RS_Vector(1.8445420032585624, 0.8505838004462785), 1e-6));
+
+    const LC_Hyperbola hyperbola(nullptr, LC_HyperbolaData({0, 0}, {2, 0}, 0.5, -1.0, 1.0, false));
+    REQUIRE(hyperbola.isValid());
+    RS_Spline cross = makeSpline(2, {{2, 0.75}, {3, 0.75}, {4, 0.75}}, {0, 0, 0, 1, 1, 1});
+    cross.update();
+    requirePublished(cross, hyperbola, {RS_Vector(2.5, 0.75)}, 1e-6);
+
+    RS_Spline left = makeSpline(2, {{-4, 0.75}, {-3, 0.75}, {-2, 0.75}}, {0, 0, 0, 1, 1, 1});
+    left.update();
+    requirePublished(left, hyperbola, {}, 1e-6);
+
+    RS_SplineData closedData(2, true);
+    closedData.controlPoints = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+    closedData.weights = {1, 1, 1, 1};
+    RS_Spline closed(nullptr, closedData);
+    closed.update();
+    const auto closedHits = distinctHits(closed.getIntersection(&parabola));
+    REQUIRE(closedHits.size() == 2);
+    for (const RS_Vector& hit : closedHits) {
+        requireResidual(closed, parabola, hit, 1e-6);
+        CHECK(std::abs(hit.x) == Approx(0.983305).margin(1e-5));
+    }
+    CHECK(RS_Information::getIntersection(&closed, &parabola, true).size() == 2);
 }

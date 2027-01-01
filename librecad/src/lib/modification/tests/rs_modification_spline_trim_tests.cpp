@@ -11,6 +11,7 @@
 #include <QtAlgorithms>
 
 #include "lc_division.h"
+#include "lc_parabola.h"
 #include "rs_arc.h"
 #include "rs_entitycontainer.h"
 #include "rs_information.h"
@@ -243,4 +244,21 @@ TEST_CASE("A spline meets a spline-points curve and a bounded arc on the curve",
         }
     }
     CHECK(sawPeak);
+
+    const LC_ParabolaData parabolaData({RS_Vector{-1, 0.25}, RS_Vector{0, -0.25}, RS_Vector{1, 0.25}});
+    REQUIRE(parabolaData.isValid());
+    const LC_Parabola parabola(nullptr, parabolaData);
+    RS_SplineData chordData(2, false);
+    chordData.controlPoints = {{-2, 0.1}, {0, 0.1}, {2, 0.1}};
+    chordData.knotslist = {0, 0, 0, 1, 1, 1};
+    chordData.weights = {1, 1, 1};
+    RS_Spline chord(nullptr, chordData);
+    chord.update();
+    CHECK(chord.usesCurveIntersection(&parabola));
+    const RS_VectorSolutions parabolaHits = RS_Information::getIntersection(&chord, &parabola, true);
+    REQUIRE(parabolaHits.size() == 2);
+    RS_EntityContainer parabolaDrawing;
+    parabolaDrawing.addEntity(chord.clone());
+    LC_Division parabolaDivision{&parabolaDrawing};
+    CHECK(parabolaDivision.collectAllIntersectionsWithEntity(&parabola).size() == 2);
 }
