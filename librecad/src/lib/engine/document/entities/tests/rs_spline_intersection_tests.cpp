@@ -1,0 +1,199 @@
+/* Copyright (C) 2026 LibreCAD.org. SPDX-License-Identifier: GPL-2.0-or-later */
+// Analytic RS_Spline intersections: count, residual, domain and distinct roots.
+
+#include <catch2/catch_approx.hpp>
+#include <catch2/catch_test_macros.hpp>
+
+#include <algorithm>
+#include <cmath>
+#include <vector>
+
+#include "lc_splinebuilders.h"
+#include "rs_arc.h"
+#include "rs_circle.h"
+#include "rs_ellipse.h"
+#include "rs_information.h"
+#include "rs_line.h"
+#include "rs_spline.h"
+
+using Catch::Approx;
+
+namespace {
+
+std::vector<RS_Vector> distinctHits(const RS_VectorSolutions& hits) {
+    std::vector<RS_Vector> points;
+    for (const RS_Vector& hit : hits) {
+        if (!hit.valid) {
+            continue;
+        }
+        const bool duplicate = std::any_of(points.begin(), points.end(), [&](const RS_Vector& kept) {
+            return kept.distanceTo(hit) <= 1e-8 * std::max({1.0, std::abs(hit.x), std::abs(hit.y)});
+        });
+        if (!duplicate) {
+            points.push_back(hit);
+        }
+    }
+    std::sort(points.begin(), points.end(), [](const RS_Vector& a, const RS_Vector& b) {
+        return a.x < b.x || (a.x == b.x && a.y < b.y);
+    });
+    return points;
+}
+
+RS_Spline quadraticPeak(const RS_Vector& shift = {}, const double scale = 1.0) {
+    RS_Spline spline = makeSpline(2, {
+        RS_Vector(0, 0) * scale + shift,
+        RS_Vector(1, 2) * scale + shift,
+        RS_Vector(2, 0) * scale + shift
+    }, {0, 0, 0, 1, 1, 1});
+    spline.update();
+    return spline;
+}
+
+void requireResidual(const RS_Spline& spline, const RS_Entity& other, const RS_Vector& hit,
+                     const double margin) {
+    REQUIRE(hit.valid);
+    CHECK(spline.isPointOnEntity(hit, margin));
+    CHECK(other.isPointOnEntity(hit, margin));
+    double t0 = 0;
+    double t1 = 0;
+    REQUIRE(spline.getParameterDomain(t0, t1));
+    CHECK(t1 > t0);
+}
+
+void requirePublished(const RS_Spline& spline, const RS_Entity& other,
+                      const std::vector<RS_Vector>& expected, const double margin) {
+    const auto direct = distinctHits(spline.getIntersection(&other));
+    const auto published = distinctHits(RS_Information::getIntersection(&spline, &other, true));
+    const auto reversed = distinctHits(RS_Information::getIntersection(&other, &spline, true));
+    if (direct.size() != expected.size()) {
+        for (const RS_Vector& hit : direct) {
+            UNSCOPED_INFO("direct hit " << hit.x << " " << hit.y);
+        }
+    }
+    REQUIRE(direct.size() == expected.size());
+    REQUIRE(published.size() == expected.size());
+    REQUIRE(reversed.size() == expected.size());
+    REQUIRE(spline.getIntersection(&other).size() == expected.size());
+    for (size_t i = 0; i < expected.size(); ++i) {
+        CHECK(direct[i].x == Approx(expected[i].x).margin(margin));
+        CHECK(direct[i].y == Approx(expected[i].y).margin(margin));
+        CHECK(published[i].distanceTo(expected[i]) <= margin);
+        CHECK(reversed[i].distanceTo(expected[i]) <= margin);
+        requireResidual(spline, other, direct[i], margin);
+    }
+}
+
+} // namespace
+
+TEST_CASE("Quadratic spline line intersections keep tangents and shallow secants",
+          "[RS_Spline][intersection][spline-intersect]") {
+    const RS_Spline spline = quadraticPeak();
+    const RS_Line tangent(RS_Vector(-1, 1), RS_Vector(3, 1));
+    requirePublished(spline, tangent, {RS_Vector(1, 1)}, 1e-7);
+
+    const RS_Line shallow(RS_Vector(-1, 1.0 - 1e-4), RS_Vector(3, 1.0 - 1e-4));
+    const double height = 1.0 - 1e-4;
+    const double root = std::sqrt(1.0 - height);
+    const double left = 0.5 * (1.0 - root);
+    const double right = 0.5 * (1.0 + root);
+    requirePublished(spline, shallow,
+                     {RS_Vector(2.0 * left, height), RS_Vector(2.0 * right, height)}, 1e-7);
+
+    const RS_Line exterior(RS_Vector(-1, 1.1), RS_Vector(3, 1.1));
+    requirePublished(spline, exterior, {}, 1e-7);
+
+    const RS_Line reversed(RS_Vector(3, 1), RS_Vector(-1, 1));
+    requirePublished(spline, reversed, {RS_Vector(1, 1)}, 1e-7);
+}
+
+TEST_CASE("Quadratic spline intersections survive scale and translation",
+          "[RS_Spline][intersection][spline-intersect]") {
+    const RS_Vector shift(1e6, -2e6);
+    const RS_Spline moved = quadraticPeak(shift, 1.0);
+    const RS_Line line(RS_Vector(-1, 1) + shift, RS_Vector(3, 1) + shift);
+    requirePublished(moved, line, {RS_Vector(1, 1) + shift}, 1e-5);
+
+    const RS_Spline scaled = quadraticPeak({}, 1e3);
+    const RS_Line scaledLine(RS_Vector(-1e3, 1e3), RS_Vector(3e3, 1e3));
+    requirePublished(scaled, scaledLine, {RS_Vector(1e3, 1e3)}, 1e-4);
+
+    const RS_Circle circle(RS_CircleData(RS_Vector(1, 0) + shift, 1.0));
+    requirePublished(moved, circle,
+                     {RS_Vector(0, 0) + shift, RS_Vector(1, 1) + shift, RS_Vector(2, 0) + shift},
+                     1e-5);
+}
+
+TEST_CASE("Quadratic spline conic intersections publish each distinct root once",
+          "[RS_Spline][intersection][spline-intersect]") {
+    const RS_Spline spline = quadraticPeak();
+    const RS_Circle circle(RS_CircleData({1, 0}, 1.0));
+    requirePublished(spline, circle, {RS_Vector(0, 0), RS_Vector(1, 1), RS_Vector(2, 0)}, 1e-7);
+
+    const RS_Circle shallow(RS_CircleData({1, 0}, 1.0 - 1e-4));
+    const auto shallowHits = distinctHits(spline.getIntersection(&shallow));
+    REQUIRE(shallowHits.size() == 4);
+    for (const RS_Vector& hit : shallowHits) {
+        requireResidual(spline, shallow, hit, 1e-7);
+    }
+    CHECK(RS_Information::getIntersection(&spline, &shallow, true).size() == 4);
+
+    const RS_Circle exterior(RS_CircleData({1, 0}, 0.5));
+    requirePublished(spline, exterior, {}, 1e-7);
+
+    const RS_Ellipse ellipse(nullptr, RS_EllipseData{{1, 0}, {2, 0}, 0.5, 0, 0, false});
+    requirePublished(spline, ellipse, {RS_Vector(1, 1)}, 1e-7);
+
+    const RS_Ellipse shallowEllipse(nullptr, RS_EllipseData{{1, 0}, {2, 0}, (1.0 - 1e-4) / 2.0, 0, 0, false});
+    const auto ellipseHits = distinctHits(spline.getIntersection(&shallowEllipse));
+    REQUIRE(ellipseHits.size() == 2);
+    for (const RS_Vector& hit : ellipseHits) {
+        requireResidual(spline, shallowEllipse, hit, 1e-6);
+    }
+
+    const RS_Arc arc(RS_ArcData({1, 0}, 1.0, 0.0, std::acos(-1.0), false));
+    CHECK(spline.getIntersection(&arc).empty());
+    CHECK(RS_Information::getIntersection(&spline, &arc, true).empty());
+    const RS_Ellipse ellipticArc(nullptr, RS_EllipseData{{1, 0}, {2, 0}, 0.5, 0.0, std::acos(-1.0), false});
+    CHECK(spline.getIntersection(&ellipticArc).empty());
+    CHECK(RS_Information::getIntersection(&spline, &ellipticArc, true).empty());
+}
+
+TEST_CASE("Nested quadratic spline pairs recover the shared tangent",
+          "[RS_Spline][intersection][spline-intersect]") {
+    RS_Spline first = quadraticPeak();
+    RS_Spline second = makeSpline(2, {{0, 1}, {1, 1}, {2, 1}}, {0, 0, 0, 1, 1, 1});
+    second.update();
+    requirePublished(first, second, {RS_Vector(1, 1)}, 1e-6);
+
+    RS_Spline chord = makeSpline(2, {{0, 0}, {1, 0}, {2, 0}}, {0, 0, 0, 1, 1, 1});
+    chord.update();
+    const auto ends = distinctHits(first.getIntersection(&chord));
+    REQUIRE(ends.size() == 2);
+    CHECK(ends[0].distanceTo(RS_Vector(0, 0)) <= 1e-6);
+    CHECK(ends[1].distanceTo(RS_Vector(2, 0)) <= 1e-6);
+
+    RS_Spline multi = makeSpline(2, {{0, 0}, {1, 2}, {2, 0}, {3, 2}, {4, 0}},
+                                 {0, 0, 0, 1, 2, 3, 3, 3});
+    multi.update();
+    const RS_Line peaks(RS_Vector(-1, 1), RS_Vector(5, 1));
+    requirePublished(multi, peaks, {
+        RS_Vector(0.6111111111111112, 1),
+        RS_Vector(1.5, 1),
+        RS_Vector(2.5, 1),
+        RS_Vector(3.388888888888889, 1)
+    }, 1e-6);
+}
+
+TEST_CASE("Cubic spline line intersection matches an independent sample",
+          "[RS_Spline][intersection][spline-intersect]") {
+    RS_Spline cubic = makeSpline(3, {{0, 0}, {0, 2}, {2, 2}, {2, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
+    cubic.update();
+    const RS_Line line(RS_Vector(-1, 1), RS_Vector(3, 1));
+    const auto hits = distinctHits(cubic.getIntersection(&line));
+    REQUIRE(hits.size() == 2);
+    for (const RS_Vector& hit : hits) {
+        requireResidual(cubic, line, hit, 1e-6);
+        CHECK(hit.y == Approx(1.0).margin(1e-6));
+    }
+    CHECK(RS_Information::getIntersection(&cubic, &line, true).size() == 2);
+}

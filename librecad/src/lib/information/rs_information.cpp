@@ -33,6 +33,7 @@
 #include "lc_quadratic.h"
 #include "lc_rect.h"
 #include "lc_splinepoints.h"
+#include "rs_spline.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_debug.h"
@@ -455,7 +456,12 @@ RS_VectorSolutions RS_Information::getIntersection(const RS_Entity* entity1, con
         }
     }
 
-    if (e1Type == RS2::EntitySplinePoints || e2Type == RS2::EntitySplinePoints) {
+    if (e1Type == RS2::EntitySpline || e2Type == RS2::EntitySpline) {
+        const RS_Entity* spline = e1Type == RS2::EntitySpline ? entity1 : entity2;
+        const RS_Entity* other = spline == entity1 ? entity2 : entity1;
+        ret = static_cast<const RS_Spline*>(spline)->getIntersection(other);
+    }
+    else if (e1Type == RS2::EntitySplinePoints || e2Type == RS2::EntitySplinePoints) {
         ret = LC_SplinePoints::getIntersection(entity1, entity2);
     }
     else {

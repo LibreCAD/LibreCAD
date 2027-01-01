@@ -101,6 +101,14 @@ namespace {
 
     RS_VectorSolutions findIntersection(const RS_Entity& trimEntity, const RS_Entity& limitEntity, double tolerance = 1e-4) {
         RS_VectorSolutions sol;
+        if (limitEntity.rtti() == RS2::EntitySpline) {
+            const auto* spline = static_cast<const RS_Spline*>(&limitEntity);
+            if (spline->usesCurveIntersection(&trimEntity)) {
+                // The display polyline is only a drawing of the spline. Trim
+                // against the curve so the published point stays on the locus.
+                return RS_Information::getIntersection(&trimEntity, spline, false);
+            }
+        }
         if (limitEntity.isAtomic()) {
             // intersection(s) of the two entities:
             return RS_Information::getIntersection(&trimEntity, &limitEntity, false);
