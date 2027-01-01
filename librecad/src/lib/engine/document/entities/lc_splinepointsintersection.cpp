@@ -23,6 +23,7 @@
 #include "rs_ellipse.h"
 #include "rs_information.h"
 #include "rs_line.h"
+#include "rs_spline.h"
 #include "rs_math.h"
 #include "lc_splinemidpoint.h"
 
@@ -1230,6 +1231,11 @@ RS_VectorSolutions LC_SplinePoints::getIntersection(const RS_Entity* e1, const R
             return {spline->getLineIntersect(e2->getStartpoint(), e2->getEndpoint())};
         case RS2::EntitySplinePoints:
             return {spline->getSplinePointsIntersect(static_cast<LC_SplinePoints*>(const_cast<RS_Entity*>(e2)))};
+        case RS2::EntitySpline:
+            // An RS_Spline is a container, so getQuadratic() does not describe
+            // the curve. Use the spline solver, which already intersects the
+            // spline-points segments.
+            return static_cast<const RS_Spline*>(e2)->getIntersection(spline);
         default:
             return {spline->getQuadraticIntersect(e2)};
     }

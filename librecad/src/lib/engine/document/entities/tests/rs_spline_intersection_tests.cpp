@@ -178,6 +178,26 @@ TEST_CASE("A spline intersects a spline-points curve on the shared locus",
         return RS_Vector(6.0 * u * t * t + 2.0 * t * t * t, 6.0 * u * u * t + 6.0 * u * t * t);
     };
     requirePublished(cubic, line, {cubicPoint((1.0 - disc) / 2.0), cubicPoint((1.0 + disc) / 2.0)}, 1e-6);
+    const auto sortedHits = [](RS_VectorSolutions hits) {
+        std::vector<RS_Vector> points;
+        for (const RS_Vector& hit : hits) {
+            if (hit.valid) {
+                points.push_back(hit);
+            }
+        }
+        std::sort(points.begin(), points.end(), [](const RS_Vector& a, const RS_Vector& b) {
+            return a.x < b.x || (a.x == b.x && a.y < b.y);
+        });
+        return points;
+    };
+    const auto direct = sortedHits(LC_SplinePoints::getIntersection(&line, &cubic));
+    const auto directReversed = sortedHits(LC_SplinePoints::getIntersection(&cubic, &line));
+    REQUIRE(direct.size() == 2);
+    REQUIRE(directReversed.size() == 2);
+    CHECK(direct[0].distanceTo(cubicPoint((1.0 - disc) / 2.0)) <= 1e-6);
+    CHECK(direct[1].distanceTo(cubicPoint((1.0 + disc) / 2.0)) <= 1e-6);
+    CHECK(directReversed[0].distanceTo(direct[0]) <= 1e-8);
+    CHECK(directReversed[1].distanceTo(direct[1]) <= 1e-8);
 
     LC_SplinePointsData missData{false, false};
     missData.useControlPoints = true;
@@ -185,6 +205,8 @@ TEST_CASE("A spline intersects a spline-points curve on the shared locus",
     LC_SplinePoints miss(nullptr, missData);
     miss.update();
     requirePublished(cubic, miss, {}, 1e-6);
+    CHECK(LC_SplinePoints::getIntersection(&miss, &cubic).empty());
+    CHECK(LC_SplinePoints::getIntersection(&cubic, &miss).empty());
 
     const RS_Spline peak = quadraticPeak();
     LC_SplinePointsData tangentData{false, false};
