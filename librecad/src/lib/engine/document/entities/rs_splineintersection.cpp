@@ -12,7 +12,9 @@
 #include "rs_circle.h"
 #include "rs_constructionline.h"
 #include "rs_ellipse.h"
+#include "rs_entitycontainer.h"
 #include "rs_line.h"
+#include "rs_polyline.h"
 
 #include <algorithm>
 #include <cmath>
@@ -1071,6 +1073,8 @@ bool RS_Spline::usesCurveIntersection(const RS_Entity* other) const {
         const RS_Vector delta = line->getPoint2() - line->getPoint1();
         return delta.valid && delta.squared() > 0;
     }
+    case RS2::EntityPolyline:
+        return static_cast<const RS_EntityContainer*>(other)->count() > 0;
     case RS2::EntityArc:
         return static_cast<const RS_Arc*>(other)->getRadius() > 0;
     case RS2::EntityEllipse:
@@ -1127,6 +1131,18 @@ RS_VectorSolutions RS_Spline::getIntersection(const RS_Entity* other) const {
     case RS2::EntityHyperbola:
         intersectHyperbola(*this, pieces, origin, *static_cast<const LC_Hyperbola*>(other), hits);
         break;
+    case RS2::EntityPolyline: {
+        const auto* polyline = static_cast<const RS_EntityContainer*>(other);
+        for (const RS_Entity* child : *polyline) {
+            if (child == nullptr) {
+                continue;
+            }
+            for (const RS_Vector& hit : getIntersection(child)) {
+                publish(hits, hit);
+            }
+        }
+        break;
+    }
     default:
         break;
     }

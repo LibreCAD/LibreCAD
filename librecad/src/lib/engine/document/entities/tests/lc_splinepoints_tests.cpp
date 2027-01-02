@@ -41,6 +41,7 @@
 #include "rs_ellipse.h"
 #include "rs_information.h"
 #include "rs_line.h"
+#include "rs_polyline.h"
 #include "lc_curvejet.h"
 #include "lc_quadratic.h"
 #include "lc_parabola.h"
@@ -1298,6 +1299,20 @@ TEST_CASE("A quadratic spline-points hit stays on the curve",
     for (const RS_Vector& hit : published) {
         CHECK(peak.isPointOnEntity(hit, 1e-7));
         CHECK(line.isPointOnEntity(hit, 1e-7));
+        CHECK(hit.y == Approx(0.5).margin(1e-9));
+    }
+
+    RS_Polyline polyline(nullptr);
+    polyline.addVertex(RS_Vector{-1.0, 0.5});
+    polyline.addVertex(RS_Vector{3.0, 0.5});
+    const auto polylineHits = RS_Information::getIntersection(&peak, &polyline, true);
+    const auto polylineReversed = RS_Information::getIntersection(&polyline, &peak, true);
+    REQUIRE(polylineHits.size() == 2);
+    REQUIRE(polylineReversed.size() == 2);
+    REQUIRE(LC_SplinePoints::getIntersection(&peak, &polyline).size() == 2);
+    for (const RS_Vector& hit : polylineHits) {
+        CHECK(peak.isPointOnEntity(hit, 1e-7));
+        CHECK(polyline.isPointOnEntity(hit, 1e-7));
         CHECK(hit.y == Approx(0.5).margin(1e-9));
     }
 }

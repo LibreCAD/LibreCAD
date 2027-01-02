@@ -17,6 +17,7 @@
 #include "rs_entitycontainer.h"
 #include "rs_information.h"
 #include "rs_line.h"
+#include "rs_polyline.h"
 #include "rs_modification.h"
 #include "rs_spline.h"
 #include "lc_splinepoints.h"
@@ -277,5 +278,24 @@ TEST_CASE("A spline meets a spline-points curve and a bounded arc on the curve",
         CHECK(cubic.isPointOnEntity(hit, 1e-6));
         CHECK(construction.isPointOnEntity(hit, 1e-6));
         CHECK(hit.y == Approx(1.2).margin(1e-6));
+    }
+
+    RS_Polyline polyline(nullptr);
+    polyline.addVertex(RS_Vector{-1, 1.2});
+    polyline.addVertex(RS_Vector{3, 1.2});
+    CHECK(cubic.usesCurveIntersection(&polyline));
+    const RS_VectorSolutions polylineHits = RS_Information::getIntersection(&cubic, &polyline, true);
+    REQUIRE(polylineHits.size() == 2);
+    RS_EntityContainer polylineDrawing;
+    polylineDrawing.addEntity(cubic.clone());
+    LC_Division polylineDivision{&polylineDrawing};
+    const QVector<RS_Vector> polylineDivided = polylineDivision.collectAllIntersectionsWithEntity(&polyline);
+    REQUIRE(polylineDivided.size() == 2);
+    for (const RS_Vector& hit : polylineDivided) {
+        CHECK(cubic.isPointOnEntity(hit, 1e-6));
+        CHECK(polyline.isPointOnEntity(hit, 1e-6));
+        CHECK(hit.y == Approx(1.2).margin(1e-6));
+        // The display chord crosses y=1.2 near x=1.62510, about 1e-3 off the curve.
+        CHECK(std::abs(hit.x - 1.6251041666666666) > 5e-4);
     }
 }

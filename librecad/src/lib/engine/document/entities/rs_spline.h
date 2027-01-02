@@ -159,9 +159,9 @@ public:
   RS_Entity *clone() const override;
 
   /**
-   * Analytic intersections with a line, construction line, circle, arc,
-   * ellipse, elliptic arc, spline-points curve or another spline, including
-   * a closed spline. Display chords are not used.
+   * Analytic intersections with a line, construction line, polyline, circle,
+   * arc, ellipse, elliptic arc, spline-points curve or another spline,
+   * including a closed spline. Display chords are not used.
    */
   RS_VectorSolutions getIntersection(const RS_Entity *other) const;
 

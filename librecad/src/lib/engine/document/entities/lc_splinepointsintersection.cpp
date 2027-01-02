@@ -23,6 +23,7 @@
 #include "rs_circle.h"
 #include "rs_ellipse.h"
 #include "rs_information.h"
+#include "rs_entitycontainer.h"
 #include "rs_line.h"
 #include "rs_spline.h"
 #include "rs_math.h"
@@ -1357,6 +1358,33 @@ RS_VectorSolutions LC_SplinePoints::getIntersection(const RS_Entity* e1, const R
             // the curve. Use the spline solver, which already intersects the
             // spline-points segments.
             return static_cast<const RS_Spline*>(e2)->getIntersection(spline);
+        case RS2::EntityPolyline: {
+            // A polyline is a container. Intersect each child and keep the
+            // distinct hits.
+            RS_VectorSolutions hits;
+            const auto* polyline = static_cast<const RS_EntityContainer*>(e2);
+            for (const RS_Entity* child : *polyline) {
+                if (child == nullptr) {
+                    continue;
+                }
+                for (const RS_Vector& hit : getIntersection(spline, child)) {
+                    if (!hit.valid) {
+                        continue;
+                    }
+                    bool duplicate = false;
+                    for (const RS_Vector& kept : hits) {
+                        if (kept.distanceTo(hit) <= 1e-8) {
+                            duplicate = true;
+                            break;
+                        }
+                    }
+                    if (!duplicate) {
+                        hits.push_back(hit);
+                    }
+                }
+            }
+            return hits;
+        }
         default:
             return {spline->getQuadraticIntersect(e2)};
     }

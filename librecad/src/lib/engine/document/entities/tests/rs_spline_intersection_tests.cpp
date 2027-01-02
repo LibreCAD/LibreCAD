@@ -18,6 +18,7 @@
 #include "rs_ellipse.h"
 #include "rs_information.h"
 #include "rs_line.h"
+#include "rs_polyline.h"
 #include "rs_spline.h"
 
 using Catch::Approx;
@@ -283,6 +284,34 @@ TEST_CASE("A spline intersects an infinite construction line on the curve",
     const RS_ConstructionLine degenerate(nullptr, RS_ConstructionLineData({1, 1.2}, {1, 1.2}));
     CHECK_FALSE(cubic.usesCurveIntersection(&degenerate));
     CHECK(cubic.getIntersection(&degenerate).empty());
+}
+
+TEST_CASE("A spline intersects a polyline container on the child curve",
+          "[RS_Spline][intersection][spline-intersect]") {
+    RS_Spline cubic = makeSpline(3, {{0, 0}, {0, 2}, {2, 2}, {2, 0}}, {0, 0, 0, 0, 1, 1, 1, 1});
+    cubic.update();
+    const RS_Vector first(0.37390096630005892, 1.2);
+    const RS_Vector second(1.626099033699941, 1.2);
+
+    RS_Polyline crossing(nullptr);
+    crossing.addVertex(RS_Vector{-1, 1.2});
+    crossing.addVertex(RS_Vector{3, 1.2});
+    CHECK(cubic.usesCurveIntersection(&crossing));
+    requirePublished(cubic, crossing, {first, second}, 1e-6);
+
+    const RS_Line upright(RS_Vector(first.x, 0.0), RS_Vector(first.x, 2.0));
+    const auto lineHits = distinctHits(RS_Information::getIntersection(&upright, &crossing, true));
+    REQUIRE(lineHits.size() == 1);
+    CHECK(lineHits[0].distanceTo(first) <= 1e-6);
+
+    RS_Polyline exterior(nullptr);
+    exterior.addVertex(RS_Vector{-1, 1.6});
+    exterior.addVertex(RS_Vector{3, 1.6});
+    requirePublished(cubic, exterior, {}, 1e-6);
+
+    const RS_Polyline empty(nullptr);
+    CHECK_FALSE(cubic.usesCurveIntersection(&empty));
+    CHECK(RS_Information::getIntersection(&cubic, &empty, true).empty());
 }
 
 TEST_CASE("A spline intersects a finite parabola or hyperbola on the span",

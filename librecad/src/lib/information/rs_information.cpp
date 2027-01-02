@@ -27,6 +27,9 @@
 
 #include "rs_information.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "lc_containertraverser.h"
 #include "lc_loopclassifier.h"
 #include "lc_parabola.h"
@@ -456,7 +459,35 @@ RS_VectorSolutions RS_Information::getIntersection(const RS_Entity* entity1, con
         }
     }
 
-    if (e1Type == RS2::EntitySpline || e2Type == RS2::EntitySpline) {
+    // A polyline is a container. Its quadratic does not describe the children,
+    // and the spline solvers do not walk that container themselves.
+    if (e1Type == RS2::EntityPolyline || e2Type == RS2::EntityPolyline) {
+        const RS_Entity* polyline = e1Type == RS2::EntityPolyline ? entity1 : entity2;
+        const RS_Entity* other = polyline == entity1 ? entity2 : entity1;
+        const auto* container = static_cast<const RS_EntityContainer*>(polyline);
+        for (const RS_Entity* child : lc::LC_ContainerTraverser{*container, RS2::ResolveAll}.entities()) {
+            if (child == nullptr || child == other) {
+                continue;
+            }
+            const RS_VectorSolutions childHits = getIntersection(child, other, onEntities);
+            for (const RS_Vector& hit : childHits) {
+                if (!hit.valid) {
+                    continue;
+                }
+                bool duplicate = false;
+                for (const RS_Vector& kept : ret) {
+                    if (kept.distanceTo(hit) <= 1e-8 * std::max({1.0, std::abs(hit.x), std::abs(hit.y)})) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+                if (!duplicate) {
+                    ret.push_back(hit);
+                }
+            }
+        }
+    }
+    else if (e1Type == RS2::EntitySpline || e2Type == RS2::EntitySpline) {
         const RS_Entity* spline = e1Type == RS2::EntitySpline ? entity1 : entity2;
         const RS_Entity* other = spline == entity1 ? entity2 : entity1;
         ret = static_cast<const RS_Spline*>(spline)->getIntersection(other);
