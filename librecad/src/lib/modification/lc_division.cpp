@@ -34,6 +34,7 @@
 #include "rs_information.h"
 #include "rs_line.h"
 #include "rs_math.h"
+#include "rs_spline.h"
 #include "rs_vector.h"
 
 class RS_EntityContainer;
@@ -547,6 +548,14 @@ QVector<RS_Vector> LC_Division::collectAllIntersectionsWithEntity(const RS_Entit
         // consider only visible entities
         if (e != nullptr && e->isVisible()) {
             // select containers / groups:
+            if (e->rtti() == RS2::EntitySpline) {
+                const auto* spline = static_cast<const RS_Spline*>(e);
+                if (spline->usesCurveIntersection(entity)) {
+                    sol = RS_Information::getIntersection(entity, spline, true);
+                    addPointsFromSolutionToList(sol, result);
+                    continue;
+                }
+            }
             if (e->isContainer()) {
                 // additional handling for containers
                 const auto* ec = static_cast<const RS_EntityContainer*>(e);

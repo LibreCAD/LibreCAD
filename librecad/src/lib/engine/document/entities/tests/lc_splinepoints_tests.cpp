@@ -40,8 +40,12 @@
 #include "rs_arc.h"
 #include "rs_ellipse.h"
 #include "rs_information.h"
+#include "rs_line.h"
+#include "rs_polyline.h"
+#include "lc_curvejet.h"
 #include "lc_quadratic.h"
 #include "lc_parabola.h"
+#include "lc_hyperbola.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
@@ -1017,7 +1021,6 @@ TEST_CASE("Spline-points line intersections respect bounded topology",
 TEST_CASE("Spline-points line intersects bounded circle and arc conics",
           "[spline][LC_SplinePoints][intersection][conic-line]") {
     const RS_Circle circle(RS_CircleData({0,0},1.));
-    const RS_Arc arc(RS_ArcData({0,0},1.,0.,std::acos(-1.)*.5,false));
     SECTION("secant has two independently known intersections in both directions") {
         for (bool reversed : {false,true}) {
             const auto spline = reversed ? fromControlPoints({{2,0},{-2,0}})
@@ -1147,22 +1150,171 @@ TEST_CASE("Spline-points line intersects bounded circle and arc conics",
         CHECK(LC_SplinePoints::getIntersection(&line,nullptr).empty());
         CHECK(LC_SplinePoints::getIntersection(nullptr,nullptr).empty());
     }
-    SECTION("selected bounded arc cases retain their old generic result") {
+    SECTION("bounded arcs keep only hits on the angular span") {
         const double pi=std::acos(-1.);
         for (double radius : {1.,1e-8,1e-100}) {
+            CAPTURE(radius);
             const auto chord=fromControlPoints({{-2*radius,.5*radius},{2*radius,.5*radius}});
             const RS_Arc arc(RS_ArcData({0,0},radius,0.,pi/2.,false));
-            CHECK(LC_SplinePoints::getIntersection(&chord,&arc).empty());
-            CHECK(RS_Information::getIntersection(&chord,&arc,true).empty());
-            CHECK(RS_Information::getIntersection(&arc,&chord,true).empty());
+            for (bool wrapper : {false,true}) {
+                const auto hits = wrapper ? RS_Information::getIntersection(&chord,&arc,true)
+                                          : LC_SplinePoints::getIntersection(&chord,&arc);
+                REQUIRE(hits.size() == 1);
+                CHECK(hits[0].x / radius == Approx(std::sqrt(0.75)).epsilon(1e-8));
+                CHECK(hits[0].y / radius == Approx(0.5).epsilon(1e-8));
+                CHECK(arc.isPointOnEntity(hits[0], radius < 1. ? 1e-6 * radius : 1e-7 * radius));
+            }
+            const RS_Arc opposite(RS_ArcData({0,0},radius,pi,1.5*pi,false));
+            CHECK(LC_SplinePoints::getIntersection(&chord,&opposite).empty());
+            CHECK(RS_Information::getIntersection(&opposite,&chord,true).empty());
+
             RS_EllipseData data{{0,0},{2*radius,0},.5,0.,pi/2.,false};
             const RS_Ellipse ellipticArc(nullptr,data);
-            CHECK(LC_SplinePoints::getIntersection(&chord,&ellipticArc).empty());
-            CHECK(RS_Information::getIntersection(&chord,&ellipticArc,true).empty());
-            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).empty());
+            const auto ellipticHits = LC_SplinePoints::getIntersection(&chord,&ellipticArc);
+            REQUIRE(ellipticHits.size() == 1);
+            CHECK(ellipticHits[0].x / radius == Approx(std::sqrt(3.)).epsilon(1e-7));
+            CHECK(ellipticHits[0].y / radius == Approx(0.5).epsilon(1e-7));
+            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).size() == 1);
+            RS_EllipseData lowerData{{0,0},{2*radius,0},.5,pi,1.5*pi,false};
+            const RS_Ellipse lowerEllipse(nullptr,lowerData);
+            CHECK(LC_SplinePoints::getIntersection(&chord,&lowerEllipse).empty());
+        }
+
+        const auto peak=fromControlPoints({{0,0},{1,2},{2,0}});
+        const RS_Arc lower(RS_ArcData({1,0},1.,pi,2.*pi,false));
+        const auto lowerHits=LC_SplinePoints::getIntersection(&peak,&lower);
+        REQUIRE(lowerHits.size() == 2);
+        for (const auto& hit : lowerHits) {
+            CHECK(hit.y == Approx(0.).margin(1e-8));
+            CHECK(lower.isPointOnEntity(hit, 1e-7));
+        }
+        const RS_Arc upper(RS_ArcData({1,0},1.,0.,pi,false));
+        const auto upperHits=LC_SplinePoints::getIntersection(&peak,&upper);
+        REQUIRE(upperHits.size() == 3);
+    }
+    SECTION("finite parabola and hyperbola keep only hits on the span") {
+        const LC_ParabolaData parabolaData({RS_Vector{-1., 0.25}, RS_Vector{0., -0.25}, RS_Vector{1., 0.25}});
+        REQUIRE(parabolaData.isValid());
+        const LC_Parabola parabola(nullptr, parabolaData);
+        const auto chord=fromControlPoints({{-2., 0.1}, {2., 0.1}});
+        for (bool wrapper : {false, true}) {
+            const auto hits = wrapper ? RS_Information::getIntersection(&chord, &parabola, true)
+                                      : LC_SplinePoints::getIntersection(&chord, &parabola);
+            REQUIRE(hits.size() == 2);
+            std::vector<double> xs;
+            for (const auto& hit : hits) {
+                xs.push_back(hit.x);
+                CHECK(hit.y == Approx(0.1).margin(1e-12));
+                CHECK(parabola.isPointOnEntity(hit, 1e-7));
+            }
+            std::sort(xs.begin(), xs.end());
+            CHECK(xs[0] == Approx(-std::sqrt(0.4)).margin(1e-12));
+            CHECK(xs[1] == Approx(std::sqrt(0.4)).margin(1e-12));
+            CHECK(RS_Information::getIntersection(&parabola, &chord, true).size() == 2);
+        }
+        // The supporting parabola meets y=0.3 outside the finite ends.
+        const auto exterior=fromControlPoints({{-2., 0.3}, {2., 0.3}});
+        CHECK(LC_SplinePoints::getIntersection(&exterior, &parabola).empty());
+        CHECK(RS_Information::getIntersection(&parabola, &exterior, true).empty());
+
+        const auto peak=fromControlPoints({{0,0}, {1,2}, {2,0}});
+        const auto peakHits=LC_SplinePoints::getIntersection(&peak, &parabola);
+        REQUIRE(peakHits.size() == 1);
+        CHECK(peakHits[0].x == Approx(0.).margin(1e-12));
+        CHECK(peakHits[0].y == Approx(0.).margin(1e-12));
+
+        const auto closed=fromControlPoints({{0,0}, {2,0}, {2,2}, {0,2}}, true);
+        const auto closedHits=LC_SplinePoints::getIntersection(&closed, &parabola);
+        REQUIRE(closedHits.size() == 1);
+        CHECK(closedHits[0].y == Approx(closedHits[0].x * closedHits[0].x / 4.).margin(1e-9));
+        CHECK(closedHits[0].x > 0.);
+        CHECK(closedHits[0].x < 1.);
+        CHECK(parabola.isPointOnEntity(closedHits[0], 1e-7));
+
+        const LC_Hyperbola hyperbola(nullptr, LC_HyperbolaData({0, 0}, {2, 0}, 0.5, -1., 1., false));
+        const auto vertical=fromControlPoints({{2.5, -2.}, {2.5, 2.}});
+        const auto hyperbolaHits=LC_SplinePoints::getIntersection(&vertical, &hyperbola);
+        REQUIRE(hyperbolaHits.size() == 2);
+        for (const auto& hit : hyperbolaHits) {
+            CHECK(hit.x == Approx(2.5).margin(1e-12));
+            CHECK(std::abs(hit.y) == Approx(0.75).margin(1e-12));
+            CHECK(hyperbola.isPointOnEntity(hit, 1e-7));
+        }
+        CHECK(RS_Information::getIntersection(&hyperbola, &vertical, true).size() == 2);
+        // The supporting hyperbola also crosses the left branch.
+        const auto leftBranch=fromControlPoints({{-2.5, -2.}, {-2.5, 2.}});
+        CHECK(LC_SplinePoints::getIntersection(&leftBranch, &hyperbola).empty());
+        CHECK(RS_Information::getIntersection(&hyperbola, &leftBranch, true).empty());
+
+        for (double scale : {1e-4, 1e-6, 1e-8}) {
+            CAPTURE(scale);
+            const LC_ParabolaData smallData({RS_Vector{-scale, 0.25 * scale}, RS_Vector{0., -0.25 * scale}, RS_Vector{scale, 0.25 * scale}});
+            REQUIRE(smallData.isValid());
+            const LC_Parabola small(nullptr, smallData);
+            const auto smallChord=fromControlPoints({{-2. * scale, 0.1 * scale}, {2. * scale, 0.1 * scale}});
+            const auto smallHits=LC_SplinePoints::getIntersection(&smallChord, &small);
+            REQUIRE(smallHits.size() == 2);
+            std::vector<double> smallXs;
+            for (const auto& hit : smallHits) {
+                smallXs.push_back(hit.x / scale);
+                CHECK(hit.y / scale == Approx(0.1).margin(1e-8));
+            }
+            std::sort(smallXs.begin(), smallXs.end());
+            CHECK(smallXs[0] == Approx(-std::sqrt(0.4)).margin(1e-8));
+            CHECK(smallXs[1] == Approx(std::sqrt(0.4)).margin(1e-8));
+            const auto smallPeak=fromControlPoints({{0., 0.}, {scale, 2. * scale}, {2. * scale, 0.}});
+            const auto smallPeakHits=LC_SplinePoints::getIntersection(&smallPeak, &small);
+            REQUIRE(smallPeakHits.size() == 1);
+            CHECK(smallPeakHits[0].x / scale == Approx(0.).margin(1e-8));
+            CHECK(smallPeakHits[0].y / scale == Approx(0.).margin(1e-8));
         }
     }
 
+}
+
+TEST_CASE("A quadratic spline-points hit stays on the curve",
+          "[spline][LC_SplinePoints][intersection][nearest]") {
+    // The peak crosses y=0.5 at two interior points. The nearest-point cubic
+    // for those hits has a vanishing quadratic term, and the old root made
+    // each hit look 0.58 away from the curve.
+    const auto peak = fromControlPoints({{0, 0}, {1, 2}, {2, 0}});
+    LC_CurveJet jet;
+    REQUIRE(peak.tryEvaluateJet((1.0 - std::sqrt(0.5)) / 2.0, LC_CurveEvaluationSide::Interior, jet));
+    REQUIRE(jet.point.valid);
+    CHECK(jet.point.y == Approx(0.5).margin(1e-12));
+    double distance = -1.0;
+    const RS_Vector nearest = peak.getNearestPointOnEntity(jet.point, true, &distance);
+    REQUIRE(nearest.valid);
+    CHECK(nearest.distanceTo(jet.point) <= 1e-9);
+    CHECK(distance <= 1e-9);
+    CHECK(peak.isPointOnEntity(jet.point, 1e-9));
+
+    const RS_Line line(nullptr, RS_Vector{-1.0, 0.5}, RS_Vector{3.0, 0.5});
+    const auto direct = LC_SplinePoints::getIntersection(&peak, &line);
+    REQUIRE(direct.size() == 2);
+    const auto published = RS_Information::getIntersection(&peak, &line, true);
+    const auto reversed = RS_Information::getIntersection(&line, &peak, true);
+    REQUIRE(published.size() == 2);
+    REQUIRE(reversed.size() == 2);
+    for (const RS_Vector& hit : published) {
+        CHECK(peak.isPointOnEntity(hit, 1e-7));
+        CHECK(line.isPointOnEntity(hit, 1e-7));
+        CHECK(hit.y == Approx(0.5).margin(1e-9));
+    }
+
+    RS_Polyline polyline(nullptr);
+    polyline.addVertex(RS_Vector{-1.0, 0.5});
+    polyline.addVertex(RS_Vector{3.0, 0.5});
+    const auto polylineHits = RS_Information::getIntersection(&peak, &polyline, true);
+    const auto polylineReversed = RS_Information::getIntersection(&polyline, &peak, true);
+    REQUIRE(polylineHits.size() == 2);
+    REQUIRE(polylineReversed.size() == 2);
+    REQUIRE(LC_SplinePoints::getIntersection(&peak, &polyline).size() == 2);
+    for (const RS_Vector& hit : polylineHits) {
+        CHECK(peak.isPointOnEntity(hit, 1e-7));
+        CHECK(polyline.isPointOnEntity(hit, 1e-7));
+        CHECK(hit.y == Approx(0.5).margin(1e-9));
+    }
 }
 
 TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",

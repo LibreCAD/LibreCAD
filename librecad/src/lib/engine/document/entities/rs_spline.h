@@ -158,6 +158,18 @@ public:
   /** Clone the spline */
   RS_Entity *clone() const override;
 
+  /**
+   * Analytic intersections with a line, construction line, polyline, circle,
+   * arc, ellipse, elliptic arc, spline-points curve or another spline,
+   * including a closed spline. Display chords are not used.
+   */
+  RS_VectorSolutions getIntersection(const RS_Entity *other) const;
+
+  /**
+   * True when trim and divide should intersect this spline as the curve.
+   */
+  bool usesCurveIntersection(const RS_Entity *other) const;
+
   /** Get spline data reference */
   RS_SplineData &getData();
 
@@ -452,6 +464,7 @@ public:
   friend class RS_FilterDXFRW;
   friend class LC_OffsetCreationSources;
 protected:
+  bool doIsPointOnEntity(const RS_Vector &coord, double tolerance) const override;
     /** Publish staged data/display children without invoking update() or listeners midcommit. */
     OwnedReplacement replacePreparedSpline(RS_Spline &prepared);
     /** Keep a stale fit definition stale when staging a known representation transform. */

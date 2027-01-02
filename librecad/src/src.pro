@@ -1008,6 +1008,7 @@ SOURCES += \
     lib/engine/settings/rs_settings.cpp \
     lib/engine/document/entities/rs_solid.cpp \
     lib/engine/document/entities/rs_spline.cpp \
+    lib/engine/document/entities/rs_splineintersection.cpp \
     lib/engine/document/entities/lc_splineevaluation.cpp \
     lib/engine/document/entities/lc_splinepoints.cpp \
     lib/engine/document/entities/lc_splinepointsoffset.cpp \

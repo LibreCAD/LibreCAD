@@ -272,7 +272,13 @@ TEST_CASE("Trim cuts at a spline where the line crosses it, wherever the spline 
             return entity->rtti() == RS2::EntityRefPoint;
         });
         REQUIRE(cut != references.end());
-        CHECK(distanceToDrawn(*spline, static_cast<const RS_Point*>(*cut)->getPos()) < 1e-6);
+        const RS_Vector previewCut = static_cast<const RS_Point*>(*cut)->getPos();
+        // The line x=20 crosses this cubic at y=29.822511211353614. The drawn
+        // chords miss that point by about 0.027, so the cut has to stay on the curve.
+        CHECK(std::abs(previewCut.x - 20.0) < 1e-6);
+        CHECK(std::abs(previewCut.y - 29.822511211353614) < 1e-6);
+        CHECK(spline->isPointOnEntity(previewCut, 1e-6));
+        CHECK(distanceToDrawn(*spline, previewCut) > 1e-3);
     }
 
     SECTION("in the drawing") {
@@ -284,7 +290,11 @@ TEST_CASE("Trim cuts at a spline where the line crosses it, wherever the spline 
         const RS_Entity* trimmed = lastEntity(f.m_graphic);
         REQUIRE(trimmed->rtti() == RS2::EntityLine);
         CHECK(trimmed->getEndpoint().distanceTo({20.0, 80.0}) < RS_TOLERANCE);
-        CHECK(distanceToDrawn(*spline, trimmed->getStartpoint()) < 1e-6);
+        const RS_Vector trimmedCut = trimmed->getStartpoint();
+        CHECK(std::abs(trimmedCut.x - 20.0) < 1e-6);
+        CHECK(std::abs(trimmedCut.y - 29.822511211353614) < 1e-6);
+        CHECK(spline->isPointOnEntity(trimmedCut, 1e-6));
+        CHECK(distanceToDrawn(*spline, trimmedCut) > 1e-3);
     }
 
     CHECK_FALSE(containsDeleted(*spline));
